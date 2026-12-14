@@ -299,9 +299,9 @@ export interface ExchangeAuthCodeProjectsLocationsConnectionsRequest extends Exc
 /** AccessCredentials includes the OAuth access token, and the other fields returned along with it. */
 export interface AccessCredentials {
   /** OAuth access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** OAuth refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** Duration till the access token expires. */
   expiresIn?: string | undefined;
 }

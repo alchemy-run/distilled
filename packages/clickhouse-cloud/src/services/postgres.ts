@@ -270,11 +270,11 @@ export interface PostgresService {
   createdAt?: string | undefined;
   isPrimary?: boolean | undefined;
   /** Connection string to the Postgres service. Embeds the service password, so it is only returned when the service is created or its password is reset. Omitted from every other response when Postgres credential redaction is enabled for the organization. Not guaranteed to be present -- treat as optional. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Username for the Postgres service */
   username?: string | undefined;
   /** Password for the Postgres service. Only returned when the service is created or its password is reset. Omitted from every other response when Postgres credential redaction is enabled for the organization. Not guaranteed to be present -- treat as optional. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Hostname for the Postgres service */
   hostname?: string | undefined;
   deletionProtection?: boolean | undefined;
@@ -725,7 +725,7 @@ export interface UpdatePostgresServicePasswordRequest {
 }
 export interface PostgresServicePasswordResource {
   /** New Postgres superuser password. Provided only if there was no 'password' in the request. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Postgres status, which initiates a process. */
 export type UpdatePostgresServiceStateRequestCommand = "restart" | "promote" | "switchover";

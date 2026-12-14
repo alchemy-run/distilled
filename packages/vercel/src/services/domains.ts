@@ -531,7 +531,7 @@ export interface UpdateDomainResponseBodyCase0 {
 }
 export interface UpdateDomainResponseBodyCase1 {
   moved: boolean;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type UpdateDomainResponseBodyCase2CustomNameserversList = Array<string>;
 export type UpdateDomainResponseBodyCase2EchMode = "auto" | "disabled" | "enabled";

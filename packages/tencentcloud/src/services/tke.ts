@@ -1886,7 +1886,7 @@ export interface DescribeClusterKubeconfigRequest {
   region?: string | undefined;
 }
 export interface DescribeClusterKubeconfigResponse {
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeClusterLevelAttributeRequest {
@@ -2314,13 +2314,13 @@ export interface DescribeClusterSecurityRequest {
 }
 export interface DescribeClusterSecurityResponse {
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CertificationAuthority?: string | undefined;
   ClusterExternalEndpoint?: string | undefined;
   Domain?: string | undefined;
   PgwEndpoint?: string | undefined;
   SecurityPolicy?: StringList | null | undefined;
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   JnsGwEndpoint?: string | null | undefined;
   RequestId?: string | undefined;
 }
@@ -2503,7 +2503,7 @@ export interface IPAddress {
 export type IPAddressList = Array<IPAddress>;
 export interface ClusterCredential {
   CACert?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface ClusterPublicLB {
   Enabled: boolean;
@@ -2522,7 +2522,7 @@ export interface DescribeEKSClusterCredentialResponse {
   PublicLB?: ClusterPublicLB | undefined;
   InternalLB?: ClusterInternalLB | undefined;
   ProxyLB?: boolean | undefined;
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeEKSClustersRequest {
@@ -2758,7 +2758,7 @@ export interface DescribeExternalNodeScriptRequest {
 }
 export interface DescribeExternalNodeScriptResponse {
   Link?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Command?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -3673,7 +3673,7 @@ export interface DescribeTKEEdgeExternalKubeconfigRequest {
   region?: string | undefined;
 }
 export interface DescribeTKEEdgeExternalKubeconfigResponse {
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTKEEdgeScriptRequest {
@@ -3687,7 +3687,7 @@ export interface DescribeTKEEdgeScriptRequest {
 }
 export interface DescribeTKEEdgeScriptResponse {
   Link?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Command?: string | undefined;
   ScriptVersion?: string | null | undefined;
   RequestId?: string | undefined;

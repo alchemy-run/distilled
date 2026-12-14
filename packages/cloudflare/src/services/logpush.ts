@@ -279,7 +279,7 @@ export interface CreateJobForAccountResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -347,7 +347,7 @@ export interface CreateJobForZoneResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -503,7 +503,7 @@ export interface GetJobForAccountResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -545,7 +545,7 @@ export interface GetJobForZoneResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -759,7 +759,7 @@ export interface LogpushJob {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -961,7 +961,7 @@ export interface UpdateJobForAccountResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */
@@ -1029,7 +1029,7 @@ export interface UpdateJobForZoneResponse {
   /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
   /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
   /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
   /** Flag that indicates if the job is enabled. */

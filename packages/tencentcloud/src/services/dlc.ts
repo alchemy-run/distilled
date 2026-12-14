@@ -510,7 +510,7 @@ export interface BindApiKeyRequest {
 export interface ApiKeyResponseInfo {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -915,7 +915,7 @@ export interface CreateApiKeyRequest {
 export interface CreateApiKeyResponse {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -1593,7 +1593,7 @@ export interface CreateLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -2787,7 +2787,7 @@ export interface MysqlConnection {
   InstanceName?: string | undefined;
   JDBCUrl?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NetWork?: NetWork | undefined;
 }
 export interface HiveConnection {
@@ -2805,7 +2805,7 @@ export interface RangerConnection {
   ServiceName?: string | undefined;
   ServiceUrl?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface LakeHouseConnection {
   MetastoreEndpointServiceId?: string | undefined;
@@ -2820,7 +2820,7 @@ export interface PostgreSQLConnection {
   Ip?: string | undefined;
   Port?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   InstanceName?: string | undefined;
   NetWork?: NetWork | undefined;
@@ -3981,8 +3981,8 @@ export interface DescribeLakeFsTaskResultRequest {
 }
 export interface LakeFileSystemToken {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   IssueTime?: number | undefined;
 }
@@ -4596,8 +4596,8 @@ export interface DescribeResultDownloadResponse {
   Status?: string | undefined;
   Reason?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSaleRegionsRequest {
@@ -6192,7 +6192,7 @@ export interface GetLabDetailResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -6721,7 +6721,7 @@ export interface ListApiKeysRequest {
 export interface ApiKeyInfo {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -7374,7 +7374,7 @@ export interface LabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   NetworkConfig?: string | undefined;
 }
 export type LabResponseList = Array<LabResponse>;
@@ -8399,7 +8399,7 @@ export interface StartLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -8592,7 +8592,7 @@ export interface StopLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -8798,7 +8798,7 @@ export interface UpdateApiKeyStatusRequest {
 export interface UpdateApiKeyStatusResponse {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -9141,7 +9141,7 @@ export interface UpdateLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;

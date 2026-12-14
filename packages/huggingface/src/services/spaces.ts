@@ -245,11 +245,11 @@ export interface GenerateJwtResponseEncryptedToken {
 }
 export interface GenerateJwtResponse {
   /** The JWT token with Bearer prefix */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Token expiration timestamp in seconds (JWT standard) */
   exp?: number | undefined;
   /** The JWT token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Encrypted JWT token and key ID (only if encrypted=true was requested) */
   encryptedToken?: GenerateJwtResponseEncryptedToken | undefined;
 }
@@ -1343,7 +1343,7 @@ export interface XetReadTokenRequest {
 export interface XetReadTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface XetWriteTokenRequest {
   namespace: string;
@@ -1353,7 +1353,7 @@ export interface XetWriteTokenRequest {
 export interface XetWriteTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export type AssignResourceGroupError = HuggingFaceOpError;
 /** Assign resource group Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible. */

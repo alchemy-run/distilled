@@ -1623,7 +1623,7 @@ export interface IssueLinkTokenRequest {
 }
 export interface IssueLinkTokenResponse {
   /** Link token. Link tokens are valid for 10 minutes and can only be used once. */
-  linkToken: string | Redacted.Redacted<string>;
+  linkToken: Redacted.Redacted<string>;
 }
 export interface LeaveGroupRequest {
   /** Group ID */
@@ -1959,7 +1959,7 @@ export interface SentMessage {
   /** ID of the sent message. */
   id: string;
   /** Quote token of the message. Only included when a message object that can be specified as a quote target was sent as a push or reply message. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Array of sent messages. */
 export type PushMessageResponseSentMessagesList = Array<SentMessage>;

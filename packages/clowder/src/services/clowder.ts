@@ -177,10 +177,10 @@ export interface CreateResourceRequest {
 }
 export type CreateResourceResponseType = "compose" | "database" | "manifests";
 export type CreateResourceResponseVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type CreateResourceResponseBuiltinsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateResourceResponseGit {
   connectionId: string | null;
@@ -309,7 +309,7 @@ export interface GetBucketCredentialsRequest {
 }
 export interface GetBucketCredentialsResponse {
   accessKey: string;
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
 }
 export interface GetClusterRequest {
   clusterId: string;
@@ -354,10 +354,10 @@ export interface GetResourceRequest {
 }
 export type GetResourceResponseType = "compose" | "database" | "manifests";
 export type GetResourceResponseVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type GetResourceResponseBuiltinsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type GetResourceResponseGit = CreateResourceResponseGit;
 export type GetResourceResponseLatestDeploymentStatus =
@@ -440,10 +440,10 @@ export interface ListResourcesRequest {
 }
 export type ListResourcesResponseBodyItemType = "compose" | "database" | "manifests";
 export type ListResourcesResponseBodyItemVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListResourcesResponseBodyItemBuiltinsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListResourcesResponseBodyItemGit = CreateResourceResponseGit;
 export type ListResourcesResponseBodyItemLatestDeploymentStatus =
@@ -558,10 +558,10 @@ export interface UpdateResourceRequest {
 }
 export type UpdateResourceResponseType = "compose" | "database" | "manifests";
 export type UpdateResourceResponseVariablesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type UpdateResourceResponseBuiltinsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type UpdateResourceResponseGit = CreateResourceResponseGit;
 export type UpdateResourceResponseLatestDeploymentStatus =

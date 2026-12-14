@@ -1123,7 +1123,7 @@ export interface Vmwareengine_Credentials {
   /** Initial username. */
   username?: string | undefined;
   /** Initial password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */

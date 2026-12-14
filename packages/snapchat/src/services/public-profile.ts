@@ -598,7 +598,7 @@ export interface GetGroupConversationResponseConversation {
   /** Unique identifier for a conversation. */
   conversation_id?: string | undefined;
   /** Token for the conversation. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetGroupConversationResponse {
   request_id?: string | undefined;

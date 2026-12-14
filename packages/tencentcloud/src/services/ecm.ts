@@ -289,7 +289,7 @@ export interface KeyPair {
   ProjectId?: number | null | undefined;
   Description?: string | null | undefined;
   PublicKey?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   AssociatedInstanceIds?: StringList | null | undefined;
   CreatedTime?: string | null | undefined;
 }

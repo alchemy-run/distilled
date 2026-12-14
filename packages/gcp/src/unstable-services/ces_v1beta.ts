@@ -4129,7 +4129,7 @@ export interface GenerateChatTokenProjectsLocationsAppsSessionsRequest extends G
 /** Response message for WidgetService.GenerateChatToken. */
 export interface GenerateChatTokenResponse {
   /** The session scoped token for chat widget to authenticate with Session APIs. */
-  chatToken?: string | Redacted.Redacted<string> | undefined;
+  chatToken?: Redacted.Redacted<string> | undefined;
   /** The time at which the chat token expires. */
   expireTime?: string | undefined;
 }

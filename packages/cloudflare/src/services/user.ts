@@ -940,7 +940,7 @@ export interface CreateTokenResponse {
   /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
   /** The token value. */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteFirewallAccessRuleRequest {
   /** Unique identifier for a rule. */
@@ -2517,7 +2517,7 @@ export interface RollTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
-export type RollTokenResponse = string | Redacted.Redacted<string>;
+export type RollTokenResponse = Redacted.Redacted<string>;
 export interface UpdateLoadBalancerMonitorRequest {
   monitorId: string;
   /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */

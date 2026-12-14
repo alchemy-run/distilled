@@ -465,9 +465,9 @@ export interface CreateKeyResponse {
   /** Identifier. */
   id?: string | null | undefined;
   /** The signing key in JWK format. */
-  jwk?: string | Redacted.Redacted<string> | null | undefined;
+  jwk?: Redacted.Redacted<string> | null | undefined;
   /** The signing key in PEM format. */
-  pem?: string | Redacted.Redacted<string> | null | undefined;
+  pem?: Redacted.Redacted<string> | null | undefined;
 }
 /** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use `*` for wildcard subdomains. An empty array allows videos to be viewed on any origin. */
 export type LiveInputRecordingAllowedOrigins = Array<string>;
@@ -514,34 +514,34 @@ export interface LiveInputPlayback {
 /** Details for streaming to an live input using RTMPS. */
 export interface InputRtmps {
   /** The secret key to use when streaming via RTMPS to a live input. */
-  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  streamKey?: Redacted.Redacted<string> | null | undefined;
   /** The RTMPS URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** Details for playback from an live input using RTMPS. */
 export interface PlaybackRtmps {
   /** The secret key to use for playback via RTMPS. */
-  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  streamKey?: Redacted.Redacted<string> | null | undefined;
   /** The URL used to play live video over RTMPS. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** Details for streaming to a live input using SRT. */
 export interface InputSrt {
   /** The secret key to use when streaming via SRT to a live input. */
-  passphrase?: string | Redacted.Redacted<string> | null | undefined;
+  passphrase?: Redacted.Redacted<string> | null | undefined;
   /** The identifier of the live input to use when streaming via SRT. */
   streamId?: string | null | undefined;
   /** The SRT URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** Details for playback from an live input using SRT. */
 export interface PlaybackSrt {
   /** The secret key to use for playback via SRT. */
-  passphrase?: string | Redacted.Redacted<string> | null | undefined;
+  passphrase?: Redacted.Redacted<string> | null | undefined;
   /** The identifier of the live input to use for playback via SRT. */
   streamId?: string | null | undefined;
   /** The URL used to play live video over SRT. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** The connection status of a live input. */
 export type LiveInputStatus =
@@ -556,12 +556,12 @@ export type LiveInputStatus =
 /** Details for streaming to a live input using WebRTC. */
 export interface InputWebrtc {
   /** The WebRTC URL you provide to the broadcaster, which they stream live video to. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** Details for playback from a live input using WebRTC. */
 export interface PlaybackWebrtc {
   /** The URL used to play live video over WebRTC. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateLiveInputResponse {
   /** The date and time the live input was created. */
@@ -615,11 +615,11 @@ export interface CreateLiveInputOutputResponse {
   /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | null | undefined;
   /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  streamKey?: Redacted.Redacted<string> | null | undefined;
   /** A unique identifier for the output. */
   uid?: string | null | undefined;
   /** The URL an output uses to restream. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 /** Specifies the TUS protocol version. This value must be included in every upload request. Notes: The only supported version of TUS protocol is 1.0.0. */
 export type TusResumable = "1.0.0";
@@ -758,7 +758,7 @@ export interface CreateVideosTokenRequest {
 }
 export interface CreateVideosTokenResponse {
   /** The signed token used with the signed URLs feature. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateWatermarkRequest {
   /** The account identifier tag. */
@@ -1354,7 +1354,7 @@ export interface GetWebhookResponse {
   /** The URL where webhooks will be sent. */
   notification_url?: string | null | undefined;
   /** The secret used to verify webhook signatures. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ListKeysRequest {
   /** Identifier. */
@@ -1384,11 +1384,11 @@ export interface StreamOutput {
   /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | null | undefined;
   /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  streamKey?: Redacted.Redacted<string> | null | undefined;
   /** A unique identifier for the output. */
   uid?: string | null | undefined;
   /** The URL an output uses to restream. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 export type ListLiveInputOutputsResponseResult = Array<StreamOutput>;
 export interface ListLiveInputOutputsResponse {
@@ -1599,7 +1599,7 @@ export interface ReplaceWebhookResponse {
   /** The URL where webhooks will be sent. */
   notification_url?: string | null | undefined;
   /** The secret used to verify webhook signatures. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RotateLiveInputKeysRequest {
   /** Identifier. */
@@ -1711,11 +1711,11 @@ export interface UpdateLiveInputOutputResponse {
   /** When enabled, live video streamed to the associated live input will be sent to the output URL. When disabled, live video will not be sent to the output URL, even when streaming to the associated live input. Use this to control precisely when you start and stop simulcasting to specific destinations like YouTube and Twitch. */
   enabled?: boolean | null | undefined;
   /** The streamKey used to authenticate against an output's target. */
-  streamKey?: string | Redacted.Redacted<string> | null | undefined;
+  streamKey?: Redacted.Redacted<string> | null | undefined;
   /** A unique identifier for the output. */
   uid?: string | null | undefined;
   /** The URL an output uses to restream. */
-  url?: string | Redacted.Redacted<string> | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UploadVideosCaptionLanguageRequest {
   /** Identifier. */

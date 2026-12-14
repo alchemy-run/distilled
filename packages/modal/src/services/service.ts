@@ -88,7 +88,7 @@ export interface CreateServiceUserRequest {
 }
 export interface CreateServiceUserResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   serviceUserId: string;
   expiresAt?: string | undefined;
 }
@@ -160,7 +160,7 @@ export interface RotateServiceUserRequest {
 export interface RotateServiceUserResponseRotationInfo {
   serviceUserName: string;
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   expiresAt?: string | undefined;
 }
 export type RotateServiceUserResponseRotationInfoList =

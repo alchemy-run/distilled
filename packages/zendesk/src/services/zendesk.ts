@@ -1245,7 +1245,7 @@ export interface OAuthClientObject {
   /** The scopes this client is restricted to. An empty array means the client is unrestricted. */
   scopes?: OAuthClientObjectScopesList | undefined;
   /** The client secret. Generated automatically on creation and returned in full only at that time */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The time of the last update of the client */
   updated_at?: string | undefined;
   /** The API url of this record */
@@ -1923,7 +1923,7 @@ export interface ApprovalAttachmentUploadResponseApprovalAttachmentUpload {
   /** Size of the staged file in bytes. */
   size: number;
   /** Single-use token to pass in `approval_attachment_tokens` when creating the approval request. Expires 24 hours after staging. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ApprovalAttachmentUploadResponse {
   approval_attachment_upload: ApprovalAttachmentUploadResponseApprovalAttachmentUpload;
@@ -5907,7 +5907,7 @@ export interface TargetObject {
   /** Can be filled if it is a "message" resource */
   message_id?: string | undefined;
   /** The 37Signals password for the Basecamp account (only writable) */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The ID of the project in Basecamp where updates should be pushed */
   project_id?: string | undefined;
   /** "todo" or "message" */
@@ -5917,7 +5917,7 @@ export interface TargetObject {
   /** Can be filled if it is a "todo" resource */
   todo_list_id?: string | undefined;
   /** Get the API token from My info > Show your tokens > Token for feed readers or the Basecamp API in your Basecamp account */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The 37Signals username of the account you use to log in to Basecamp */
   username?: string | undefined;
   preserve_format?: boolean | undefined;
@@ -5934,7 +5934,7 @@ export interface TargetObject {
   us_small_business_account?: string | undefined;
   email?: string | undefined;
   subject?: string | undefined;
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   account_name?: string | undefined;
   owner_by?: string | undefined;
   requested_by?: string | undefined;
@@ -5942,7 +5942,7 @@ export interface TargetObject {
   story_title?: string | undefined;
   story_type?: string | undefined;
   /** only writable */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** "application/json", "application/xml", or "application/x-www-form-urlencoded" */
   content_type?: string | undefined;
   group_id?: string | undefined;
@@ -7109,11 +7109,11 @@ export interface SatisfactionRatingResponse {
 export interface CreateTokenForGrantTypeRequest {}
 export interface OAuthTokenForGrantTypesObject {
   /** The access token */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds the access token is valid. Must be greater than or equal to 300 seconds (5 minutes) and less than or equal to 172,800 seconds (2 days), or less than refresh_token_expires_in, whichever is smallest. Defaults to null for clients created before April 30, 2026. Clients created on or after that date have a default value of 1,800 seconds (30 minutes). */
   expires_in?: number | undefined;
   /** The refresh token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Number of seconds the refresh token is valid. Must be greater than or equal to 604,800 seconds (7 days) or `expires_in` (if given), and less than or equal to 7,776,000 seconds (90 days). Defaults to 2,592,000 seconds (30 days) */
   refresh_token_expires_in?: number | undefined;
   /** The valid scopes for this token. See [Scope](#scope) below */
@@ -9697,13 +9697,13 @@ export interface OauthTokenObject {
   /** Automatically assigned upon creation */
   id?: number | undefined;
   /** The refresh token, if generated */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The time the refresh token will expire */
   refresh_token_expires_at?: string | null | undefined;
   /** An array of the valid scopes for this token. See [Scopes](#scopes) below */
   scopes?: OauthTokenObjectScopesList | undefined;
   /** The access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The API url of this record */
   url?: string | undefined;
   /** The latest time this token was used for authentication */
@@ -9829,7 +9829,7 @@ export interface CurrentUserResponseUser {
   /** Any of the user's identities is verified. See [User Identities](/api-reference/ticketing/users/user_identities) */
   verified?: boolean | undefined;
   /** CSRF token required by some Zendesk APIs. */
-  authenticity_token?: string | Redacted.Redacted<string> | undefined;
+  authenticity_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 export interface CurrentUserResponse {
@@ -13461,9 +13461,9 @@ export interface RemoteAuthenticationObject {
   /** The sign-in button label */
   label?: string | undefined;
   /** For the "oidc" auth mode only. */
-  masked_client_secret?: string | Redacted.Redacted<string> | undefined;
+  masked_client_secret?: Redacted.Redacted<string> | undefined;
   /** For the "jwt" auth mode only. The token is a shared secret between you and Zendesk. It must never be publicized */
-  masked_secret?: string | Redacted.Redacted<string> | undefined;
+  masked_secret?: Redacted.Redacted<string> | undefined;
   /** The name of the remote configuration. It's good to use something recognizable like the identity provider's name */
   name: string;
   priority?: number | undefined;
@@ -15277,7 +15277,7 @@ export interface RemoveOrganizationTagsRequest {
 export interface RenewCurrentSessionRequest {}
 export interface RenewSessionResponse {
   /** A token of authenticity for the request */
-  authenticity_token?: string | Redacted.Redacted<string> | undefined;
+  authenticity_token?: Redacted.Redacted<string> | undefined;
 }
 /** The ids of the object's custom fields, in the desired order. Required */
 export type ReorderCustomObjectFieldsRequestCustomObjectFieldIdsList = Array<string>;
@@ -15635,7 +15635,7 @@ export type SuspendedTicketsAttachmentsResponseUploadAttachmentsList = Array<Att
 export interface SuspendedTicketsAttachmentsResponseUpload {
   attachments?: SuspendedTicketsAttachmentsResponseUploadAttachmentsList | undefined;
   /** Token for subsequent request */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface SuspendedTicketsAttachmentsResponse {
   upload?: SuspendedTicketsAttachmentsResponseUpload | undefined;
@@ -18638,7 +18638,7 @@ export interface AttachmentUploadResponseUpload {
   attachment?: AttachmentObject | undefined;
   attachments?: AttachmentUploadResponseUploadAttachmentsList | undefined;
   /** Token for subsequent request */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface AttachmentUploadResponse {
   upload?: AttachmentUploadResponseUpload | undefined;

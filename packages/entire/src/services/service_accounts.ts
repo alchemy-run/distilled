@@ -82,7 +82,7 @@ export interface CreateServiceAccountSecretOutputBody {
   /** User-Agent of the last exchange. */
   last_used_user_agent?: string | undefined;
   /** The secret. Store it now: it is not shown again. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   [key: string]: unknown;
 }
 export interface DeleteBindingRequest {

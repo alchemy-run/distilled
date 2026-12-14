@@ -57,7 +57,7 @@ export interface AccessToken {
   /** The access token name. */
   name: string;
   /** The access token value in JWT format. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   /** The access token creation timestamp in UTC. */
   createdAt: string;
   /** The access token expiration timestamp in UTC. */

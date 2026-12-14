@@ -68,11 +68,11 @@ export interface CancelWalletOrdersRequest {
 export interface CreateApiKeyRequest {}
 export interface ApiKeyResponse {
   /** UUID of the API key */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** Base64-encoded secret key for HMAC authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Hex-encoded passphrase for secret decryption */
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
 }
 export interface CreateBuilderApiKeyRequest {}
 /** Response containing a newly created builder API key */
@@ -80,9 +80,9 @@ export interface BuilderApiKeyResponse {
   /** Unique UUID identifier for the builder API key */
   key: string;
   /** Base64-encoded secret key for HMAC authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Hex-encoded passphrase for secret decryption */
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
 }
 /** Order side */
 export type OrderSide = "BUY" | "SELL";

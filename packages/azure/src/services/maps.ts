@@ -648,9 +648,9 @@ export interface MapsAccountKeys {
   /** The last updated date and time of the primary key. */
   primaryKeyLastUpdated?: string | undefined;
   /** The primary key for accessing the Maps REST APIs. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary key for accessing the Maps REST APIs. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** The last updated date and time of the secondary key. */
   secondaryKeyLastUpdated?: string | undefined;
 }
@@ -681,7 +681,7 @@ export interface ListAccountSasRequest {
 /** A new Sas token which can be used to access the Maps REST APIs and is controlled by the specified Managed identity permissions on Azure (IAM) Role Based Access Control. */
 export interface MapsAccountSasToken {
   /** The shared access signature access token. */
-  accountSasToken?: string | Redacted.Redacted<string> | undefined;
+  accountSasToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ListMapOperationsRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */

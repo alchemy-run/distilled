@@ -1557,7 +1557,7 @@ export interface ServerProperties {
   /** Name of the login designated as the first password based administrator assigned to your instance of PostgreSQL. Must be specified the first time that you enable password based authentication on a server. Once set to a given value, it cannot be changed for the rest of the life of a server. If you disable password based authentication on a server which had it enabled, this password based role isn't deleted. */
   administratorLogin?: string | undefined;
   /** Password assigned to the administrator login. As long as password authentication is enabled, this password can be changed at any time. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of PostgreSQL database engine. */
   version?: string | undefined;
   /** Minor version of PostgreSQL database engine. */

@@ -875,7 +875,7 @@ export interface AccountInfo {
   Host?: string | undefined;
   User?: string | undefined;
   ModifyTime?: string | undefined;
-  ModifyPasswordTime?: string | Redacted.Redacted<string> | undefined;
+  ModifyPasswordTime?: Redacted.Redacted<string> | undefined;
   MaxUserConnections?: number | undefined;
   OpenCam?: boolean | undefined;
 }

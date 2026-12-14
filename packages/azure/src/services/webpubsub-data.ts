@@ -254,7 +254,7 @@ export interface GenerateClientTokenRequest {
 /** The response object containing the client access token */
 export interface ClientTokenResponse {
   /** Access token for the client to connect Azure Web PubSub service */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetServiceStatusRequest {
   /** HTTP or HTTPS endpoint for the Web PubSub service instance */

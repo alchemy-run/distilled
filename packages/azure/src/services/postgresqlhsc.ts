@@ -215,7 +215,7 @@ export interface ClusterProperties {
   /** The administrator's login name of the servers in the cluster. */
   administratorLogin?: string | undefined;
   /** The password of the administrator login. Required for creation. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Provisioning state of the cluster */
   provisioningState?: string | undefined;
   /** A state of a cluster/server that is visible to user. */
@@ -304,7 +304,7 @@ export type ProvisioningState = "Succeeded" | "Canceled" | "InProgress" | "Faile
 /** The properties of a cluster role. */
 export interface RoleProperties {
   /** The password of the cluster role. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Provisioning state of the role */
   provisioningState?: ProvisioningState | undefined;
 }

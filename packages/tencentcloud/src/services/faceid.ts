@@ -238,7 +238,7 @@ export interface DetectAuthRequest {
 }
 export interface DetectAuthResponse {
   Url?: string | undefined;
-  BizToken?: string | Redacted.Redacted<string> | undefined;
+  BizToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface EncryptedPhoneVerificationRequest {
@@ -474,7 +474,7 @@ export interface GetEidTokenRequest {
   region?: string | undefined;
 }
 export interface GetEidTokenResponse {
-  EidToken?: string | Redacted.Redacted<string> | undefined;
+  EidToken?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -526,7 +526,7 @@ export interface GetFaceidRiskInfoTokenRequest {
   region?: string | undefined;
 }
 export interface GetFaceidRiskInfoTokenResponse {
-  FaceIdToken?: string | Redacted.Redacted<string> | undefined;
+  FaceIdToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetFaceIdTokenRequest {
@@ -544,7 +544,7 @@ export interface GetFaceIdTokenRequest {
   region?: string | undefined;
 }
 export interface GetFaceIdTokenResponse {
-  FaceIdToken?: string | Redacted.Redacted<string> | undefined;
+  FaceIdToken?: Redacted.Redacted<string> | undefined;
   ClientConfig?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -561,7 +561,7 @@ export interface GetNFCTokenRequest {
   region?: string | undefined;
 }
 export interface GetNFCTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetWeChatBillDetailsRequest {
@@ -584,7 +584,7 @@ export interface ChargeDetail {
 }
 export type ChargeDetailList = Array<ChargeDetail>;
 export interface WeChatBillDetail {
-  BizToken?: string | Redacted.Redacted<string> | undefined;
+  BizToken?: Redacted.Redacted<string> | undefined;
   ChargeCount?: number | undefined;
   ChargeDetails?: ChargeDetailList | undefined;
   RuleId?: string | undefined;

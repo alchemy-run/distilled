@@ -1386,7 +1386,7 @@ export interface DescribeDynamicInstanceDetailResponse {
   Env?: NameValueList | undefined;
   SupportExternalKerberosService?: boolean | undefined;
   KerberosCluster?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   HeadGroupSpec?: DynamicInstanceGroupSpec | undefined;
   WorkerGroupSpecs?: DynamicInstanceGroupSpecList | undefined;
   StorageConfigEnabled?: boolean | undefined;

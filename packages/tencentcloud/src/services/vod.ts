@@ -47,8 +47,8 @@ export interface ApplyUploadRequest {
 }
 export interface TempCertificate {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
 }
 export interface ApplyUploadResponse {
@@ -410,7 +410,7 @@ export interface CreateAigcApiTokenRequest {
   region?: string | undefined;
 }
 export interface CreateAigcApiTokenResponse {
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AigcAudioCloneInputFileInfo {
@@ -2443,7 +2443,7 @@ export interface AigcModelQuotaWithUsage {
 export type AigcModelQuotaWithUsageList = Array<AigcModelQuotaWithUsage>;
 export interface AigcQuotaItem {
   QuotaType?: string | undefined;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaLimit?: number | undefined;
   Usage?: number | undefined;
   QuotaPeriod?: string | undefined;
@@ -2488,7 +2488,7 @@ export interface AigcTextDetailData {
   StatusCode?: number | undefined;
   Model?: string | undefined;
   SubAppId?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Stream?: boolean | undefined;
   InputTokens?: number | undefined;
   OutputTokens?: number | undefined;

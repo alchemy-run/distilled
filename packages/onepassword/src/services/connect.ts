@@ -239,7 +239,7 @@ export interface Field {
   /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
   purpose?: FieldPurpose | undefined;
   label?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If value is not present then a new value should be generated for this field */
   generate?: boolean | undefined;
   recipe?: GeneratorRecipe | undefined;

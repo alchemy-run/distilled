@@ -3638,7 +3638,7 @@ export interface GoogleCloudConnectorsV1AuthConfigOauth2ClientCredentials {
 /** AuthConfig defines details of a authentication type. */
 export interface GoogleCloudConnectorsV1AuthConfig {
   /** Optional. Identifier key for auth config */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** SSH Public Key. */
   sshPublicKey?: GoogleCloudConnectorsV1AuthConfigSshPublicKey | undefined;
   /** Optional. List containing additional auth configs. */

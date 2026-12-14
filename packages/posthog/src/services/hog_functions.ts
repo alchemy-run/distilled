@@ -667,7 +667,7 @@ export interface HogFunctionPublishResponseOutput {
   /** The staged draft's timestamp, for reference; publishing is confirmed via confirm_token. */
   draft_updated_at: string | null;
   /** Echo this back with confirm=true to publish the previewed draft. Only set on previews. */
-  confirm_token: string | Redacted.Redacted<string> | null;
+  confirm_token: Redacted.Redacted<string> | null;
   /** Config fields publishing would change (hog, inputs_schema, inputs, filters, mappings, masking). Only set on previews. */
   changed_fields: HogFunctionPublishResponseOutputChangedFieldsList | null;
   /** The function after publishing (only set when published=true). */

@@ -956,7 +956,7 @@ export interface PrimingJob {
   /** The priming job name. */
   primingJobName: string;
   /** The URL for the priming manifest file to download. This file must be readable from the HPC Cache. When the file is in Azure blob storage the URL should include a Shared Access Signature (SAS) granting read permissions on the blob. */
-  primingManifestUrl: string | Redacted.Redacted<string>;
+  primingManifestUrl: Redacted.Redacted<string>;
   /** The unique identifier of the priming job. */
   primingJobId?: string | undefined;
   /** The state of the priming operation. */

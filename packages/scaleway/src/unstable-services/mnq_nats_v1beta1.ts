@@ -64,7 +64,7 @@ export interface File {
   /** File name. */
   name?: string | undefined;
   /** File content. */
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export interface NatsCredentials {
   /** ID of the credentials. */

@@ -119,7 +119,7 @@ export interface DescribeLicenseRequest {
   region?: string | undefined;
 }
 export interface DescribeLicenseResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface PartnerLicenseData {

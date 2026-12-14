@@ -652,7 +652,7 @@ export interface GetClusterKubeConfigRequest {
 export interface ScalewayStdFile {
   name?: string | undefined;
   content_type?: string | undefined;
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export interface GetClusterKubeConfigRawRequest {
   /** The region you want to target */

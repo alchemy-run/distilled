@@ -582,7 +582,7 @@ export interface HmacKey {
   /** Key metadata. */
   metadata?: HmacKeyMetadata | undefined;
   /** HMAC secret key material. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteBucketAccessControlsRequest {
   /** Selector specifying which fields to include in a partial response. */

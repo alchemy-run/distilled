@@ -278,17 +278,17 @@ export interface AdminGetUserAuthTokensRequest {
 }
 /** UserToken represents a user token */
 export interface UserToken {
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
   AuthTokenSeen?: boolean | undefined;
   ClientIp?: string | undefined;
   CreatedAt?: number | undefined;
   ExternalSessionId?: number | undefined;
   Id?: number | undefined;
-  PrevAuthToken?: string | Redacted.Redacted<string> | undefined;
+  PrevAuthToken?: Redacted.Redacted<string> | undefined;
   RevokedAt?: number | undefined;
   RotatedAt?: number | undefined;
   SeenAt?: number | undefined;
-  UnhashedToken?: string | Redacted.Redacted<string> | undefined;
+  UnhashedToken?: Redacted.Redacted<string> | undefined;
   UpdatedAt?: number | undefined;
   UserAgent?: string | undefined;
   UserId?: number | undefined;
@@ -371,7 +371,7 @@ export interface CreateAnnotationResponse {
 }
 export interface CreateCloudMigrationTokenRequest {}
 export interface CreateAccessTokenResponseDTO {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Target data query */
 export type CorrelationConfigTargetMap = { [key: string]: unknown | undefined };
@@ -534,7 +534,7 @@ export interface EmailDTO {
 }
 export type PublicDashboardRecipientsList = Array<EmailDTO>;
 export interface PublicDashboard {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   createdAt?: string | undefined;
   createdBy?: number | undefined;
@@ -2114,7 +2114,7 @@ export type ListDevicesResponseBodyList = Array<DeviceDTO>;
 export type ListDevicesResponse = ListDevicesResponseBodyList;
 export interface ListPublicDashboardsRequest {}
 export interface PublicDashboardListResponse {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   dashboardUid?: string | undefined;
   isEnabled?: boolean | undefined;
   slug?: string | undefined;

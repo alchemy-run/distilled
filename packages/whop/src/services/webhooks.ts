@@ -525,7 +525,7 @@ export interface Webhook {
   /** Destination URL where webhook payloads are delivered via HTTP POST. */
   url: string;
   /** Secret key used to sign webhook payloads. Use it to verify the HMAC signature of each delivery. Returned in the create response. `null` on later reads by API keys and OAuth apps. */
-  webhook_secret: string | Redacted.Redacted<string> | null;
+  webhook_secret: Redacted.Redacted<string> | null;
 }
 export interface DeleteWebhookRequest {
   /** Webhook ID, prefixed `hook_`. */
@@ -909,7 +909,7 @@ export interface WebhookListItem {
   /** Destination URL where webhook payloads are delivered via HTTP POST. */
   url: string;
   /** Secret key used to sign webhook payloads. Use it to verify the HMAC signature of each delivery. Returned in the create response. `null` on later reads by API keys and OAuth apps. */
-  webhook_secret: string | Redacted.Redacted<string> | null;
+  webhook_secret: Redacted.Redacted<string> | null;
 }
 export type ListWebhooksResponseDataList = Array<WebhookListItem>;
 export type ListWebhooksResponsePageInfo = ListWebhookDeliveriesResponsePageInfo;

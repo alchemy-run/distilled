@@ -2907,7 +2907,7 @@ export interface CreateSessionResponse {
   id: string;
   mode: Mode;
   /** The client access token for the Checkout Session. Use the client access token to initialize Mollie Components. */
-  clientAccessToken: string | Redacted.Redacted<string>;
+  clientAccessToken: Redacted.Redacted<string>;
   status: SessionStatus;
   amount: Amount;
   /** A user-friendly description of the Checkout Session that may be shown to the customer during the checkout process. Any payment created for the Checkout Session will use the same description. */
@@ -3319,7 +3319,7 @@ export interface CreateWebhookResponse {
   status: WebhookStatus;
   mode: Mode;
   /** The subscription's secret. */
-  webhookSecret: string | Redacted.Redacted<string>;
+  webhookSecret: Redacted.Redacted<string>;
   /** An object with several relevant URLs. Every URL object will contain an `href` and a `type` field. */
   _links: EntityInvoiceTemplateLinks;
 }
@@ -5145,7 +5145,7 @@ export interface GetPartnerStatusRequest {
 export type GetPartnerStatusResponsePartnerType = "oauth" | "signuplink" | "useragent";
 export interface GetPartnerStatusResponseUserAgentTokensItem {
   /** The unique User-Agent token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The date from which the token is active, in ISO 8601 format. */
   startsAt?: string | undefined;
   /** The date until when the token will be active, in ISO 8601 format. Will be `null` if the token does not have an end date (yet). */
@@ -5702,7 +5702,7 @@ export interface GetSessionResponse {
   id: string;
   mode: Mode;
   /** The client access token for the Checkout Session. Use the client access token to initialize Mollie Components. */
-  clientAccessToken: string | Redacted.Redacted<string>;
+  clientAccessToken: Redacted.Redacted<string>;
   status: SessionStatus;
   amount: Amount;
   /** A user-friendly description of the Checkout Session that may be shown to the customer during the checkout process. Any payment created for the Checkout Session will use the same description. */

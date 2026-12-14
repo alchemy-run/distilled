@@ -444,9 +444,9 @@ export interface RoutingCosmosDBSqlApiProperties {
   /** Managed identity properties of routing cosmos DB container endpoint. */
   identity?: ManagedIdentity | undefined;
   /** The primary key of the cosmos DB account. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary key of the cosmos DB account. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** The name of the cosmos DB database in the cosmos DB account. */
   databaseName: string;
   /** The name of the cosmos DB sql container in the cosmos DB database. */

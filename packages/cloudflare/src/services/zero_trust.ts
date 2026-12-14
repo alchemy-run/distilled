@@ -2940,7 +2940,7 @@ export interface AzureADScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -2994,7 +2994,7 @@ export interface AccessCentrifyScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3048,7 +3048,7 @@ export interface AccessFacebookScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3102,7 +3102,7 @@ export interface AccessGithubScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3156,7 +3156,7 @@ export interface AccessGoogleScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3210,7 +3210,7 @@ export interface GoogleAppsScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3264,7 +3264,7 @@ export interface AccessLinkedinScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3318,7 +3318,7 @@ export interface AccessOidcScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3372,7 +3372,7 @@ export interface AccessDuoScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3426,7 +3426,7 @@ export interface AccessOktaScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3480,7 +3480,7 @@ export interface AccessOneloginScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3534,7 +3534,7 @@ export interface AccessPingoneScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3588,7 +3588,7 @@ export interface AccessSamlScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3642,7 +3642,7 @@ export interface AccessYandexScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3696,7 +3696,7 @@ export interface AccessOnetimepinScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3750,7 +3750,7 @@ export interface AccessCloudflareScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -3804,7 +3804,7 @@ export interface AccessPasskeysScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -4172,7 +4172,7 @@ export interface CreateAccessServiceTokenForAccountResponse {
   /** The Client ID for the service token. Access will check for this value in the `CF-Access-Client-ID` request header. */
   clientId?: string | null | undefined;
   /** The Client Secret for the service token. Access will check for this value in the `CF-Access-Client-Secret` request header. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   createdAt?: string | null | undefined;
   /** The duration for how long the service token will be valid. Must be in the format `300ms` or `2h45m`, or the special value `forever` for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h). */
   duration?: string | null | undefined;
@@ -4206,7 +4206,7 @@ export interface CreateAccessServiceTokenForZoneResponse {
   /** The Client ID for the service token. Access will check for this value in the `CF-Access-Client-ID` request header. */
   clientId?: string | null | undefined;
   /** The Client Secret for the service token. Access will check for this value in the `CF-Access-Client-Secret` request header. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   createdAt?: string | null | undefined;
   /** The duration for how long the service token will be valid. Must be in the format `300ms` or `2h45m`, or the special value `forever` for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h). */
   duration?: string | null | undefined;
@@ -4941,7 +4941,7 @@ export interface CreateDeviceOverrideCodeRequest {
 }
 export interface CreateDeviceOverrideCodeResponse {
   /** Uninstall protection override code. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export type CreateDevicePostureIntegrationRequestConfig = { [key: string]: string | undefined };
 /** The type of device posture integration. */
@@ -5912,7 +5912,7 @@ export interface CreateDlpDatasetResponse {
   encodingVersion: number;
   maxCells: number;
   /** The secret to use for Exact Data Match datasets. This is not present in Custom Wordlists. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** The version to use when uploading the dataset. */
   version: number;
 }
@@ -5994,7 +5994,7 @@ export interface CreateDlpEmailAccountMappingRequest {
   authRequirements: AddinAuth;
 }
 export interface CreateDlpEmailAccountMappingResponse {
-  addinIdentifierToken: string | Redacted.Redacted<string>;
+  addinIdentifierToken: Redacted.Redacted<string>;
   authRequirements: AddinAuth;
 }
 /** Triggered if all conditions match. */
@@ -9032,7 +9032,7 @@ export interface AzureADOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9091,7 +9091,7 @@ export interface AccessCentrifyOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9145,7 +9145,7 @@ export interface AccessFacebookOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9195,7 +9195,7 @@ export interface AccessGithubOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9245,7 +9245,7 @@ export interface AccessGoogleOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9305,7 +9305,7 @@ export interface GoogleAppsOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9355,7 +9355,7 @@ export interface AccessLinkedinOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9421,7 +9421,7 @@ export interface AccessOidcOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9456,7 +9456,14 @@ export interface AccessOidcOutput {
   type: AccessOidcOutputType;
 }
 /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-export type AccessDuoConfig2 = AccessDuoConfig;
+export interface AccessDuoConfig2 {
+  /** The client ID from the Duo Generic OIDC Relying Party metadata. */
+  clientId?: string | null | undefined;
+  /** The client secret from the Duo Generic OIDC Relying Party metadata. */
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
+  /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
+  issuerUrl?: string | null | undefined;
+}
 /** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. */
 export type AccessDuoIdentityUpdateBehavior = "automatic" | "reauth" | "no_action";
 /** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. */
@@ -9470,7 +9477,7 @@ export interface AccessDuoScimConfig2 {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9494,7 +9501,7 @@ export type AccessDuoType2 =
   | "cloudflare";
 export interface AccessDuo2 {
   /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-  config: AccessDuoConfig;
+  config: AccessDuoConfig2;
   /** UUID. */
   id?: string | null | undefined;
   /** The name of the identity provider, shown to users on the login page. */
@@ -9524,7 +9531,7 @@ export interface AccessOktaOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9581,7 +9588,7 @@ export interface AccessOneloginOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9638,7 +9645,7 @@ export interface AccessPingoneOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9715,7 +9722,7 @@ export interface AccessSamlScimConfig2 {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9765,7 +9772,7 @@ export interface AccessYandexOutputScimConfig {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -9814,7 +9821,7 @@ export interface AccessCloudflareScimConfig2 {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -11262,7 +11269,7 @@ export interface GetDeviceRegistrationOverrideCodeRequest {
 }
 /** Admin override codes keyed by the number of hours they remain valid. */
 export type GetDeviceRegistrationOverrideCodeResponseDisableForTime = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface GetDeviceRegistrationOverrideCodeResponse {
   /** Admin override codes keyed by the number of hours they remain valid. */
@@ -12202,7 +12209,7 @@ export interface GetDlpEmailAccountMappingRequest {
   accountId: string;
 }
 export interface GetDlpEmailAccountMappingResponse {
-  addinIdentifierToken: string | Redacted.Redacted<string>;
+  addinIdentifierToken: Redacted.Redacted<string>;
   authRequirements: AddinAuth;
 }
 export interface GetDlpEmailRuleRequest {
@@ -13505,7 +13512,7 @@ export interface AccessOnetimepinScimConfig2 {
   /** A flag to remove a user's seat in Zero Trust when they have been deprovisioned in the Identity Provider. This cannot be enabled unless user_deprovision is also enabled. */
   seatDeprovision?: boolean | null | undefined;
   /** A read-only token generated when the SCIM integration is enabled for the first time. It is redacted on subsequent requests. If you lose this you will need to refresh it at /access/identity_providers/:idpID/refresh_scim_secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** A flag to enable revoking a user's session in Access and Gateway when they have been deprovisioned in the Identity Provider. */
   userDeprovision?: boolean | null | undefined;
 }
@@ -14926,15 +14933,15 @@ export interface ListDeviceOverrideCodesRequest {
 }
 export interface DisableForTime {
   /** Override code that is valid for 1 hour. */
-  "1"?: string | Redacted.Redacted<string> | null | undefined;
+  "1"?: Redacted.Redacted<string> | null | undefined;
   /** Override code that is valid for 3 hours. */
-  "3"?: string | Redacted.Redacted<string> | null | undefined;
+  "3"?: Redacted.Redacted<string> | null | undefined;
   /** Override code that is valid for 6 hours. */
-  "6"?: string | Redacted.Redacted<string> | null | undefined;
+  "6"?: Redacted.Redacted<string> | null | undefined;
   /** Override code that is valid for 12 hour2. */
-  "12"?: string | Redacted.Redacted<string> | null | undefined;
+  "12"?: Redacted.Redacted<string> | null | undefined;
   /** Override code that is valid for 24 hour.2. */
-  "24"?: string | Redacted.Redacted<string> | null | undefined;
+  "24"?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ListDeviceOverrideCodesResponse {
   disableForTime?: DisableForTime | null | undefined;
@@ -16829,7 +16836,7 @@ export interface PrepareDlpDatasetUploadResponse {
   columns?: PrepareDlpDatasetUploadResponseColumns | null | undefined;
   encodingVersion: number;
   maxCells: number;
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   version: number;
 }
 export interface RefreshAccessServiceTokenRequest {
@@ -17085,7 +17092,7 @@ export interface RotateAccessServiceTokenResponse {
   /** The Client ID for the service token. Access will check for this value in the `CF-Access-Client-ID` request header. */
   clientId?: string | null | undefined;
   /** The Client Secret for the service token. Access will check for this value in the `CF-Access-Client-Secret` request header. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   createdAt?: string | null | undefined;
   /** The duration for how long the service token will be valid. Must be in the format `300ms` or `2h45m`, or the special value `forever` for non-expiring tokens. Valid time units are: ns, us (or µs), ms, s, m, h. The default is 1 year in hours (8760h). */
   duration?: string | null | undefined;

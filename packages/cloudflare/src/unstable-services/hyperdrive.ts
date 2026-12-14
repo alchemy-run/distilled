@@ -75,7 +75,7 @@ export interface CreateHyperdriveDatabaseSignatureResponse {
   /** The Cloudflare account the signature authorizes. This is the identifier the signature is computed over, and is passed to the integration partner's CLI. */
   accountId: string;
   /** Hex-encoded signature authorizing the database creation. */
-  signature: string | Redacted.Redacted<string>;
+  signature: Redacted.Redacted<string>;
   /** Unix timestamp, in seconds, at which the signature was issued. The integration partner uses it to verify the signature and reject stale authorizations. */
   timestamp: string;
 }

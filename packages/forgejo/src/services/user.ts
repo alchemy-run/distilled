@@ -273,7 +273,7 @@ export interface RegisterUserRunnerRequest {
 }
 export interface RegisterRunnerResponse {
   id?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   uuid?: string | undefined;
 }
 export type SearchUserRequestSort =
@@ -420,7 +420,7 @@ export interface UserCreateOAuth2ApplicationRequest {
 export type OAuth2ApplicationRedirectUrisList = Array<string>;
 export interface OAuth2Application {
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   confidential_client?: boolean | undefined;
   created?: string | undefined;
   id?: number | undefined;
@@ -461,7 +461,7 @@ export interface AccessToken {
   /** Indicates that an access token only has access to the specified repositories. Will be null if the access token is not limited to a set of specified repositories. */
   repositories?: AccessTokenRepositoriesList | undefined;
   scopes?: AccessTokenScopesList | undefined;
-  sha1?: string | Redacted.Redacted<string> | undefined;
+  sha1?: Redacted.Redacted<string> | undefined;
   token_last_eight: string;
 }
 export interface UserCurrentCheckFollowingRequest {

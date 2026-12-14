@@ -50,7 +50,7 @@ export interface AccessInfo {
   Ip?: string | undefined;
   Port?: number | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AccessURL?: string | undefined;
 }
 export interface AccessDevicesResponse {
@@ -812,8 +812,8 @@ export interface AppAsset {
   AgentInputSubmit?: number | undefined;
   UserNameType?: string | undefined;
   UserNameValue?: string | undefined;
-  PasswordType?: string | Redacted.Redacted<string> | undefined;
-  PasswordValue?: string | Redacted.Redacted<string> | undefined;
+  PasswordType?: Redacted.Redacted<string> | undefined;
+  PasswordValue?: Redacted.Redacted<string> | undefined;
   SubmitType?: string | undefined;
   SubmitValue?: string | undefined;
 }
@@ -913,7 +913,7 @@ export interface ChangePwdTaskInfo {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   AccountSet?: StringList | undefined;
   DeviceSet?: DeviceList | undefined;
   Type?: number | undefined;
@@ -1837,7 +1837,7 @@ export interface ReplaySessionRequest {
   region?: string | undefined;
 }
 export interface ReplayInformation {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   StartTime?: string | undefined;
   Address?: string | undefined;
   ReplayType?: number | undefined;

@@ -2502,7 +2502,7 @@ export interface CreateZoneTransferTsigResponse {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteDnssecRequest {
   /** Identifier. */
@@ -3384,7 +3384,7 @@ export interface GetZoneTransferTsigResponse {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface ImportRecordRequest {
   /** Identifier. */
@@ -3600,7 +3600,7 @@ export interface SecondaryDnsTsig {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type ListZoneTransferTsigsResponseResult = Array<SecondaryDnsTsig>;
 export interface ListZoneTransferTsigsResponse {
@@ -3854,7 +3854,7 @@ export interface UpdateZoneTransferTsigResponse {
   /** TSIG key name. */
   name: string;
   /** TSIG secret. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type BulkApplyRecordsError = CloudflareOpError;
 /** Batch DNS Records Send a Batch of DNS Record API calls to be executed together. Notes: - Although Cloudflare will execute the batched operations in a single database transaction, Cloudflare's distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/batch-record-changes/ "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts */

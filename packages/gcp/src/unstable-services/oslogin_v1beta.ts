@@ -182,7 +182,7 @@ export interface SecurityKey {
   /** Public key text in SSH format, defined by [RFC4253]("https://www.ietf.org/rfc/rfc4253.txt") section 6.6. */
   publicKey?: string | undefined;
   /** Hardware-backed private key text in SSH format. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** The Web Authentication protocol type. */
   webAuthn?: WebAuthn | undefined;
 }

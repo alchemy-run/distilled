@@ -306,7 +306,7 @@ export interface ConnectorConfigMirrorMaker {
 }
 export interface ExternalS3Storage {
   /** ID of the AWS access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** S3 endpoint. */
   endpoint: string;
   /** AWS region. Default is 'us-east-1'. */

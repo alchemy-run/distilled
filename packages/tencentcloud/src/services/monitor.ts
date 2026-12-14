@@ -2699,7 +2699,7 @@ export interface PrometheusInstancesItem {
   SpecName?: string | null | undefined;
   AutoRenewFlag?: number | null | undefined;
   IsNearExpire?: number | null | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | null | undefined;
+  AuthToken?: Redacted.Redacted<string> | null | undefined;
   RemoteWrite?: string | null | undefined;
   ApiRootPath?: string | null | undefined;
   ProxyAddress?: string | null | undefined;

@@ -162,7 +162,7 @@ export type TelemetryLinkResponseStatus =
   | "deleting";
 export interface TelemetryLinkResponse {
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The point in time the resource was created. */
   createTime: string;
   /** The description is a longer text chosen by the user to provide more context for the resource. */

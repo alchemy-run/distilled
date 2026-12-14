@@ -182,7 +182,7 @@ export interface AppServiceCertificateOrderProperties {
   /** Certificate distinguished name. */
   distinguishedName?: string | undefined;
   /** Domain verification token. */
-  domainVerificationToken?: string | Redacted.Redacted<string> | undefined;
+  domainVerificationToken?: Redacted.Redacted<string> | undefined;
   /** Duration in years (must be 1). */
   validityInYears?: number | undefined;
   /** Certificate key size. */

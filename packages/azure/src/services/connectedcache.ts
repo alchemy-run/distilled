@@ -715,13 +715,13 @@ export interface CacheNodeInstallProperties {
   /** Mcc cache node resource Id. */
   cacheNodeId?: string | undefined;
   /** Mcc primary account key. Internal to Mcc. */
-  primaryAccountKey?: string | Redacted.Redacted<string> | undefined;
+  primaryAccountKey?: Redacted.Redacted<string> | undefined;
   /** Mcc secondary account key. Internal to Mcc. */
-  secondaryAccountKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryAccountKey?: Redacted.Redacted<string> | undefined;
   /** Mcc Iot Central temporary device registration key, used once. */
-  registrationKey?: string | Redacted.Redacted<string> | undefined;
+  registrationKey?: Redacted.Redacted<string> | undefined;
   /** Mcc Tls certificate provisioning key. */
-  tlsCertificateProvisioningKey?: string | Redacted.Redacted<string> | undefined;
+  tlsCertificateProvisioningKey?: Redacted.Redacted<string> | undefined;
   /** Cache node resource drive configurations. */
   driveConfiguration?: CacheNodeInstallPropertiesDriveConfigurationList | undefined;
   /** proxyUrl configuration of the cache node */
@@ -873,7 +873,7 @@ export interface CustomerEntity {
   /** Customer resource flag for requiring verification of signup code as boolean. */
   verifySignupCode?: boolean | undefined;
   /** Customer resource phrase for verifying signup. */
-  verifySignupPhrase?: string | Redacted.Redacted<string> | undefined;
+  verifySignupPhrase?: Redacted.Redacted<string> | undefined;
 }
 /** Model representing customer for connected cache resource */
 export interface AdditionalCustomerProperties {

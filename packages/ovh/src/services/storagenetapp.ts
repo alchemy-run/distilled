@@ -358,7 +358,7 @@ export interface StorageMetricsToken {
   /** Token expiration date */
   expiry?: string | undefined;
   /** Generated token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetStorageNetappNetworkRequest {
   /** Service name */

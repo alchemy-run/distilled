@@ -234,7 +234,7 @@ export interface RecallToken {
   /** Optional. Optional expiration time of the token */
   expireTime?: string | undefined;
   /** Required. Value of the Recall token as it is provided by the client via LinkPersona RPC */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Recall tokens for a game. */
 export interface GamePlayerToken {
@@ -260,7 +260,7 @@ export interface GeneratePlayGroupingApiTokenAccesstokensRequest {
 /** Token data returned from GeneratePlayGroupingApiToken RPC. */
 export interface PlayGroupingApiToken {
   /** Value of the token. */
-  tokenValue?: string | Redacted.Redacted<string> | undefined;
+  tokenValue?: Redacted.Redacted<string> | undefined;
 }
 /** Response for the GeneratePlayGroupingApiToken RPC. */
 export interface GeneratePlayGroupingApiTokenResponse {

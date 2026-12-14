@@ -1734,7 +1734,7 @@ export interface Client {
   /** The client's unique ID */
   _clientId: string;
   /** The client secret. This will only be shown upon creation. */
-  _clientSecret?: string | Redacted.Redacted<string> | undefined;
+  _clientSecret?: Redacted.Redacted<string> | undefined;
   /** The client's redirect URI */
   redirectUri: string;
   /** Timestamp of client creation date */
@@ -1833,7 +1833,7 @@ export interface Environment {
   /** A human-friendly name for the new environment */
   name: string;
   /** The SDK key for the environment. Use this for authorization in server-side SDKs. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** The mobile key for the environment. Use this for authorization in mobile SDKs. */
   mobileKey: string;
   /** The color used to indicate this environment in the UI */
@@ -2032,7 +2032,7 @@ export interface Integration {
   /** Slack webhook receiver URL. Only used for legacy Slack webhook integrations. */
   url?: string | undefined;
   /** Datadog API key. Only used for legacy Datadog webhook integrations. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** List of custom role keys the team will access */
 export type CreateTeamRequestCustomRoleKeysList = Array<string>;
@@ -2237,7 +2237,7 @@ export interface Token {
   /** Base role for the token */
   role?: string | undefined;
   /** The token value. When creating or resetting, contains the entire token value. Otherwise, contains the last four characters. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Whether this is a service token or a personal token */
   serviceToken?: boolean | undefined;
   /** The location and content type of related resources */
@@ -2722,7 +2722,7 @@ export interface Webhook {
   /** The URL to which LaunchDarkly sends an HTTP POST payload for this webhook */
   url: string;
   /** The secret for this webhook */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether this webhook sends a bearer token. The token itself is never returned. */
   hasBearerToken?: boolean | undefined;
   /** Represents a Custom role policy, defining a resource kinds filter the webhook responds to. */

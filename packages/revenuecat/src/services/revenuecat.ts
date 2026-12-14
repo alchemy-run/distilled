@@ -448,7 +448,7 @@ export interface PaddleAppPaddle {
   /** Whether the app is tied to the sandbox environment. */
   paddle_is_sandbox?: boolean | undefined;
   /** Paddle Server-side API key provided on the Paddle dashboard, masked for security. Only a short recognizable prefix is returned, followed by ****. Null when no key is configured. */
-  paddle_api_key?: string | Redacted.Redacted<string> | null | undefined;
+  paddle_api_key?: Redacted.Redacted<string> | null | undefined;
   [key: string]: unknown;
 }
 export interface PaddleApp {
@@ -1335,7 +1335,7 @@ export interface Authentication {
   /** String representing the object's type. Objects of the same type share the same value. Always has the value `authentication`. */
   object: AuthenticationObject;
   /** A short-lived RevenueCat access token authenticating the given `app_user_id`. Present it as a Bearer token on behalf of the subscriber. It is not backed by an IAM user and cannot be refreshed. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The date when the access token expires, in ms since epoch. */
   expires_at: number;
 }
@@ -2770,7 +2770,7 @@ export interface IAMFirebaseAuthenticationMethod {
   /** Firebase project id. */
   firebase_project_id: string;
   /** Firebase web API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Firebase auth domain. */
   auth_domain: string;
   [key: string]: unknown;
@@ -7176,7 +7176,7 @@ export interface WebhookIntegration {
   /** Whether the webhook integration sends events. A disabled webhook integration keeps its settings but sends no events until it is set back to active. */
   status: WebhookIntegrationStatus;
   /** The plaintext HMAC signing secret. Only returned in the response to a rotate request. */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
   /** The timestamp in ms since epoch when the webhook integration was created */
   created_at: number;
 }

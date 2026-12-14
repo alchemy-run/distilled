@@ -1491,9 +1491,9 @@ export interface DescribeFileCertificateRequest {
   region?: string | undefined;
 }
 export interface DescribeFileCertificateResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   StartTime?: number | undefined;
   ExpiredTime?: number | undefined;
   BucketAddress?: string | undefined;
@@ -1948,7 +1948,7 @@ export interface Kafka {
   KafkaTopic?: string | undefined;
   KafkaVersion?: string | undefined;
   SaslUserName?: string | undefined;
-  SaslPassword?: string | Redacted.Redacted<string> | undefined;
+  SaslPassword?: Redacted.Redacted<string> | undefined;
   SaslMechanism?: string | undefined;
   SinkId?: number | undefined;
 }
@@ -2017,9 +2017,9 @@ export interface DescribeReleaseFileSignRequest {
   region?: string | undefined;
 }
 export interface DescribeReleaseFileSignResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   StartTime?: number | undefined;
   ExpiredTime?: number | undefined;
   RequestId?: string | undefined;
@@ -3488,7 +3488,7 @@ export interface DescribeTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeTokenResponse {
-  Data?: string | Redacted.Redacted<string> | undefined;
+  Data?: Redacted.Redacted<string> | undefined;
   Code?: number | undefined;
   Message?: string | undefined;
   RequestId?: string | undefined;

@@ -199,7 +199,7 @@ export interface DescribeObjectResponse {
   /** The metadata of the requested object. */
   metadata?: VaultObjectMetadata | undefined;
   /** The decrypted value of the secret. Only set if the object was created with `revealable` set to true. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A few most recent previous versions of the object, for audit purposes. */
   previous: VaultObjectMetadataList;
 }

@@ -1965,7 +1965,7 @@ export interface AIGWGatewayVerifyOAuthConfig {
   JwksCacheTtl?: number | undefined;
   IntrospectionEndpoint?: string | undefined;
   IntrospectionClientId?: string | undefined;
-  IntrospectionClientSecret?: string | Redacted.Redacted<string> | undefined;
+  IntrospectionClientSecret?: Redacted.Redacted<string> | undefined;
   IntrospectionCacheTtl?: number | undefined;
   ScopeWhitelist?: string | undefined;
   TokenHeader?: string | undefined;
@@ -2279,7 +2279,7 @@ export interface DescribeCloudNativeAPIGatewaySecretKeyRequest {
   region?: string | undefined;
 }
 export interface AIGWSimpleSecretKey {
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Status?: string | undefined;
   SecretType?: string | undefined;
@@ -2301,9 +2301,9 @@ export interface CNAPIGwSecretKey {
   OIDCCredentialConfig?: AIGWOIDCCredentialConfig | undefined;
   Provider?: string | undefined;
   ResourceType?: string | undefined;
-  SecretKeyId?: string | Redacted.Redacted<string> | undefined;
+  SecretKeyId?: Redacted.Redacted<string> | undefined;
   SecretType?: string | undefined;
-  SecretValue?: string | Redacted.Redacted<string> | undefined;
+  SecretValue?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   SyncStatus?: string | undefined;
   SourceType?: string | undefined;

@@ -1090,9 +1090,9 @@ export interface GetSharedKeySharedKeysRequest {
 /** The shared keys for a workspace. */
 export interface SharedKeys {
   /** The primary shared key of a workspace. */
-  primarySharedKey?: string | Redacted.Redacted<string> | undefined;
+  primarySharedKey?: Redacted.Redacted<string> | undefined;
   /** The secondary shared key of a workspace. */
-  secondarySharedKey?: string | Redacted.Redacted<string> | undefined;
+  secondarySharedKey?: Redacted.Redacted<string> | undefined;
 }
 export interface GetStorageInsightConfigRequest {
   /** The ID of the target subscription. The value must be an UUID. */

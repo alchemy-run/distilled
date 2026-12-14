@@ -354,7 +354,7 @@ export interface SiteToken {
   /** The domain scope this token is valid for. */
   domain?: string | undefined;
   /** The domain-scoped secure token value (ESUT). */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type SiteTokenList = Array<SiteToken>;
 /** Response message for `GeneratePlatformSiteTokens`. */

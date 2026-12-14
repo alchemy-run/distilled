@@ -292,7 +292,7 @@ export interface KeyPair {
   AssociatedInstanceIds?: StringList | undefined;
   AssociatedInstanceSet?: AssociatedInstanceInfoList | undefined;
   CreatedTime?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   Tags?: TagList | undefined;
 }
 export interface CreateKeyPairResponse {

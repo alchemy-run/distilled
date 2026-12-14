@@ -107,7 +107,7 @@ export interface AddGatewayRequest {
 }
 export interface AddGatewayResponse {
   GatewayId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RegisterCenterUrl?: string | undefined;
   TelemetryUrl?: string | undefined;
   RequestId?: string | undefined;
@@ -313,7 +313,7 @@ export interface GatewayInfo {
   InstanceSize?: number | undefined;
   GatewayIp?: string | undefined;
   Username?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RegisterCenterUrl?: string | undefined;
   TelemetryUrl?: string | undefined;
 }

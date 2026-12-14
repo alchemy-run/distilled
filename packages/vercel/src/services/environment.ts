@@ -315,7 +315,7 @@ export interface CreateSharedEnvVariableResponseCreatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type CreateSharedEnvVariableResponseCreatedList =
   Array<CreateSharedEnvVariableResponseCreatedItem>;
@@ -674,7 +674,7 @@ export interface GetSharedEnvVarResponse {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSharedEnvVariableRequest {
   search?: string | undefined;
@@ -774,7 +774,7 @@ export interface ListSharedEnvVariableResponseDataItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type ListSharedEnvVariableResponseDataList = Array<ListSharedEnvVariableResponseDataItem>;
 /** This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data. */
@@ -1143,7 +1143,7 @@ export interface UpdateSharedEnvVariableResponseUpdatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateSharedEnvVariableResponseUpdatedList =
   Array<UpdateSharedEnvVariableResponseUpdatedItem>;

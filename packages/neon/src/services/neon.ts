@@ -286,7 +286,7 @@ export interface ApiKeyCreateResponse {
   /** The API key's unique numeric ID. Distinct from the API key token (`key`). */
   id: number;
   /** The generated 64-bit token required to access the Neon API */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   /** The user-specified API key name */
   name: string;
   /** A timestamp indicating when the API key was created */
@@ -365,7 +365,7 @@ export interface CreateOrgApiKeyResponse {
   /** The API key's unique numeric ID. Distinct from the API key token (`key`). */
   id: number;
   /** The generated 64-bit token required to access the Neon API */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   /** The user-specified API key name */
   name: string;
   /** A timestamp indicating when the API key was created */
@@ -599,7 +599,7 @@ export interface ConnectionParameters {
   /** Name of the Postgres database used in the connection URI. */
   database: string;
   /** Authentication password for the role, used in the connection URI. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Postgres role used to authenticate the database connection. */
   role: string;
   /** Hostname of the compute endpoint. Use `pooler_host` for the pooled connection hostname. */
@@ -609,7 +609,7 @@ export interface ConnectionParameters {
 }
 export interface ConnectionDetails {
   /** The connection URI is defined as specified here: [Connection URIs](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS) The connection URI can be used to connect to a Postgres database with psql or defined in a DATABASE_URL environment variable. When creating a branch from a parent with more than one role or database, the response body does not include a connection URI. */
-  connection_uri: string | Redacted.Redacted<string>;
+  connection_uri: Redacted.Redacted<string>;
   /** Individual components of the connection URI (host, port, database, role, and password) as discrete fields, for programmatic use rather than parsing the sibling `connection_uri` string. */
   connection_parameters: ConnectionParameters;
 }
@@ -621,7 +621,7 @@ export interface Role {
   /** Postgres role name within the branch. */
   name: string;
   /** The role password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether or not the role is system-protected */
   protected?: boolean | undefined;
   /** Authentication method configured for this role: `password`, `oauth`, `oidc`, or `no_login`. */
@@ -1791,7 +1791,7 @@ export interface StandardEmailServerResponse {
   /** Username for authenticating with the SMTP server. */
   username: string;
   /** On GET, returned redacted (empty) for ordinary callers, while callers with project-credential read permission receive the stored password -- do not assume this field is empty. Update (PATCH) responses always return it redacted (empty) regardless of permission. Provide a value on update to set or rotate the password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Email address used as the From address on outgoing auth emails. */
   sender_email: string;
   /** Display name shown as the sender in outgoing emails. */
@@ -1893,7 +1893,7 @@ export interface NeonAuthOauthProvider {
   /** Public identifier for the OAuth application, issued by the provider when the application is registered. */
   client_id?: string | undefined;
   /** Masked OAuth client secret for the provider. For `apple`, a masked fingerprint of the Sign in with Apple `.p8` private key; the key itself is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Tenant ID of the Microsoft OAuth provider. Present only for the Microsoft OAuth provider when a tenant is configured. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Present only for the Apple OAuth provider. */
@@ -2144,7 +2144,7 @@ export interface GetProjectBranchRolePasswordRequest {
 }
 export interface RolePasswordResponse {
   /** The role password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface GetProjectBranchSchemaRequest {
   /** The Neon project ID */

@@ -35,9 +35,9 @@ export interface PostNodesByNodeVncshellRequest {
 }
 export interface PostNodesByNodeVncshellResult {
   cert: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }

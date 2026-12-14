@@ -2410,7 +2410,7 @@ export interface TaskRunErrorResponse {
   /** Machine-readable error code */
   code?: string | undefined;
   /** After confirmed warm startup nondelivery, echo this token in X-PostHog-Warm-Retry to retry the same run and message within 60 seconds. */
-  retry_token?: string | Redacted.Redacted<string> | undefined;
+  retry_token?: Redacted.Redacted<string> | undefined;
   /** Why PostHog Desktop access was denied, when applicable. * `startup_plan` - startup_plan * `prepaid_credits` - prepaid_credits */
   reason?: DesktopAccessReasonEnum | undefined;
   /** Request field associated with the error */

@@ -2090,10 +2090,10 @@ export interface CreateAccessTokenRequest {
   refresh_token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreateAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   expires_in?: number | undefined;
   scope?: string | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   refresh_token_expires_in?: number | undefined;
 }
 export interface CreateAdAccountRequest {
@@ -9346,7 +9346,7 @@ export interface InitializeUploadVideoResponseValue {
   uploadUrlsExpireAt?: number | undefined;
   video?: string | undefined;
   uploadInstructions?: InitializeUploadVideoResponseValueUploadInstructionsList | undefined;
-  uploadToken?: string | Redacted.Redacted<string> | undefined;
+  uploadToken?: Redacted.Redacted<string> | undefined;
 }
 export interface InitializeUploadVideoResponse {
   value?: InitializeUploadVideoResponseValue | undefined;

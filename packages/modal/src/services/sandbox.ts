@@ -648,7 +648,7 @@ export interface SandboxCreateConnectTokenRequest {
 }
 export interface SandboxCreateConnectTokenResponse {
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SandboxCreateConnectTokenV2Request {
   sandboxId?: string | undefined;
@@ -658,7 +658,7 @@ export interface SandboxCreateConnectTokenV2Request {
 }
 export interface SandboxCreateConnectTokenV2Response {
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SandboxCreateV2Request {
   appId?: string | undefined;
@@ -682,7 +682,7 @@ export interface SandboxCreateV2Response {
   metadata?: SandboxHandleMetadata | undefined;
   commandRouterAccess?: CommandRouterAccess | undefined;
   /** Signed app and workspace id of the sandbox. Sent as the x-modal-sandbox-token metadata header. */
-  sandboxToken: string | Redacted.Redacted<string>;
+  sandboxToken: Redacted.Redacted<string>;
 }
 export interface SandboxGetByNameRequest {
   name?: string | undefined;

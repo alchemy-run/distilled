@@ -42,8 +42,8 @@ export interface CreateAgentAppRequest {
 }
 export interface CreateAgentAppResp {
   ID?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
 }
 export interface CreateAgentAppResponse {
@@ -424,7 +424,7 @@ export interface DescribeAgentAppRequest {
 }
 export interface AgentAppSecretKeyVO {
   SecretID?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
 }
 export type AgentAppSecretKeyVOList = Array<AgentAppSecretKeyVO>;
 export interface DescribeAgentAppResp {

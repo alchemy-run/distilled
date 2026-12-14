@@ -282,7 +282,7 @@ export interface CreateSfuAppResponse {
   /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
   /** Bearer token */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
@@ -300,7 +300,7 @@ export interface CreateTurnKeyResponse {
   /** A short description of a TURN key, not shown to end users. */
   name: string;
   /** Bearer token */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
@@ -411,7 +411,7 @@ export type RelaysTokensRotateResponseType = "publish_subscribe" | "subscribe";
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface RotateRelayTokenResponse {
   /** New token value (shown once). Treat as sensitive. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: RelaysTokensRotateResponseType;
 }
 export interface UpdateSfuAppRequest {

@@ -108,7 +108,7 @@ export type CredentialsHostsList = Array<string>;
 export interface Credentials {
   host: string;
   hosts?: CredentialsHostsList | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   scheme?: string | undefined;
   uri?: string | undefined;

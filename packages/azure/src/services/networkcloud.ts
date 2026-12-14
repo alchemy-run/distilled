@@ -826,7 +826,7 @@ export type BareMetalMachineProvisioningState =
 /** BareMetalMachineProperties represents the properties of a bare metal machine. */
 export interface BareMetalMachineProperties {
   /** The connection string for the baseboard management controller including IP address and protocol. */
-  bmcConnectionString: string | Redacted.Redacted<string>;
+  bmcConnectionString: Redacted.Redacted<string>;
   /** The credentials of the baseboard management controller on this bare metal machine. */
   bmcCredentials: AdministrativeCredentials;
   /** The MAC address of the BMC device. */
@@ -1713,7 +1713,7 @@ export type ClustersCreateOrUpdateResponseTagsMap = { [key: string]: string | un
 /** BareMetalMachineConfigurationData represents configuration for the bare metal machine. */
 export interface BareMetalMachineConfigurationData {
   /** The connection string for the baseboard management controller including IP address and protocol. */
-  bmcConnectionString?: string | Redacted.Redacted<string> | undefined;
+  bmcConnectionString?: Redacted.Redacted<string> | undefined;
   /** The credentials of the baseboard management controller on this bare metal machine. The password field is expected to be an Azure Key Vault key URL. Until the cluster is converted to utilize managed identity by setting the secret archive settings, the actual password value should be provided instead. */
   bmcCredentials: AdministrativeCredentials;
   /** The MAC address of the BMC for this machine. */
@@ -3905,7 +3905,7 @@ export interface VirtualMachineProperties {
   /** Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used in preference to this property. */
   networkData?: string | undefined;
   /** The Base64 encoded cloud-init network data. */
-  networkDataContent?: string | Redacted.Redacted<string> | undefined;
+  networkDataContent?: Redacted.Redacted<string> | undefined;
   /** The scheduling hints for the virtual machine. */
   placementHints?: VirtualMachinePropertiesPlacementHintsList | undefined;
   /** The list of ssh public keys. Each key will be added to the virtual machine using the cloud-init ssh_authorized_keys mechanism for the adminUsername. */
@@ -3915,7 +3915,7 @@ export interface VirtualMachineProperties {
   /** Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in preference to this property. */
   userData?: string | undefined;
   /** The Base64 encoded cloud-init user data. */
-  userDataContent?: string | Redacted.Redacted<string> | undefined;
+  userDataContent?: Redacted.Redacted<string> | undefined;
   /** Field Deprecated, use virtualizationModel instead. The type of the virtio interface. */
   virtioInterface?: VirtualMachinePropertiesVirtioInterface | undefined;
   /** The type of the device model to use. */

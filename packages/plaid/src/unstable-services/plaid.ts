@@ -383,7 +383,7 @@ export interface BetaPartnerCustomerV1EnableResponse {
   end_customer_client_id?: string | undefined;
   status?: PartnerEndCustomerStatus | undefined;
   product_statuses?: PartnerEndCustomerProductStatuses | undefined;
-  production_secret?: string | Redacted.Redacted<string> | undefined;
+  production_secret?: Redacted.Redacted<string> | undefined;
   request_id?: string | undefined;
   [key: string]: unknown;
 }

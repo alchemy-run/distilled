@@ -13623,7 +13623,7 @@ export interface IndicesAnalyzeExplainAnalyzeToken {
   /** The frequency of the term. */
   termFrequency: number;
   /** The token string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The type of the token. */
   type: string;
 }
@@ -13680,7 +13680,7 @@ export interface IndicesAnalyzeAnalyzeToken {
   /** The starting character offset of the token. */
   start_offset: number;
   /** The token string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The type of the token. */
   type: string;
 }
@@ -32690,7 +32690,7 @@ export interface SecurityCommonApiKeyCreateResponse {
   /** The unique identifier for the key (used for revocation). */
   id?: string | undefined;
   /** The plaintext API key. Only returned once at creation time. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityCreateRoleRequestClusterPermissionsList = Array<string>;
 export type SecurityCommonIndexPermissionIndexPatternsList = Array<string>;
@@ -33045,7 +33045,7 @@ export interface SecurityCommonGenerateOBOToken {
   /** The name of the entity requesting token. */
   user?: string | undefined;
   /** The generated OBO token. */
-  authenticationToken?: string | Redacted.Redacted<string> | undefined;
+  authenticationToken?: Redacted.Redacted<string> | undefined;
   /** The duration of the token. */
   durationSeconds?: string | undefined;
 }
@@ -33409,9 +33409,9 @@ export interface SecurityCommonDashboardsInfo {
   /** A list of available sign-in options. */
   sign_in_options?: SecurityCommonDashboardsInfoSignInOptionsList | undefined;
   /** The error message when a password validation fails. */
-  password_validation_error_message?: string | Redacted.Redacted<string> | undefined;
+  password_validation_error_message?: Redacted.Redacted<string> | undefined;
   /** The regular expression used perform password validation. */
-  password_validation_regex?: string | Redacted.Redacted<string> | undefined;
+  password_validation_regex?: Redacted.Redacted<string> | undefined;
   /** Indicates whether API tokens are enabled. */
   api_tokens_enabled?: boolean | undefined;
   /** Indicates whether resource sharing is enabled. */
@@ -33698,7 +33698,7 @@ export interface SecurityGetUserRequest {
 export type SecurityCommonUserBackendRolesList = Array<string>;
 export type SecurityCommonUserOpendistroSecurityRolesList = Array<string>;
 export interface SecurityCommonUser {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   hash?: string | undefined;
   /** Whether the user is reserved. Only accepted from a super admin (admin certificate) or a REST API admin; otherwise rejected as an invalid key. */
   reserved?: boolean | undefined;

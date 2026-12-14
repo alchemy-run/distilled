@@ -102,7 +102,7 @@ export interface PullCredential {
   /** Unique name for the OCI registry pull credential. */
   name?: string | undefined;
   /** The password for the OCI registry pull-credentials. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username for the OCI registry pull-credentials. */
   username: string;
 }

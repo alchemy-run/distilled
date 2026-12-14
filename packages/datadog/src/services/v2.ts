@@ -6389,7 +6389,7 @@ export interface CreateAWSAccountRequest {
 /** AWS Authentication config to integrate your account using an access key pair. */
 export interface AWSAuthConfigKeysOutput {
   /** AWS Access Key ID. */
-  access_key_id: string | Redacted.Redacted<string>;
+  access_key_id: Redacted.Redacted<string>;
 }
 /** AWS Authentication config. */
 export type AWSAuthConfigOutput = AWSAuthConfigKeysOutput | AWSAuthConfigRole;
@@ -8164,7 +8164,7 @@ export type ConfluentAccountResponseAttributesTagsList = Array<string>;
 /** The attributes of a Confluent account. */
 export interface ConfluentAccountResponseAttributes {
   /** The API key associated with your Confluent account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A list of Confluent resources associated with the Confluent account. */
   resources?: ConfluentAccountResponseAttributesResourcesList | undefined;
   /** A list of strings representing tags. Can be a single key, or key-value pairs separated by a colon. */
@@ -22656,7 +22656,7 @@ export interface CreateStatuspageAccountRequest {
 /** The attributes from a Statuspage account response. */
 export interface StatuspageAccountResponseAttributes {
   /** The Statuspage API key for your Statuspage account. The value is always returned masked. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Statuspage account data from a response. */
 export interface StatuspageAccountResponseData {
@@ -37458,7 +37458,7 @@ export interface Metadata {
   /** Number of entities included in the response. */
   count: number;
   /** The token that identifies the request. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Total number of entities across all pages. */
   total: number;
 }

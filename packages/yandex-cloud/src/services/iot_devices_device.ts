@@ -389,7 +389,7 @@ export interface DevicePassword {
 export type DevicePasswordList = Array<DevicePassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified device. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: Redacted.Redacted<DevicePasswordList>;
 }
 export interface UpdateDeviceRequest {
   /** ID of the device to update. To get a device ID make a [DeviceService.List] request. */

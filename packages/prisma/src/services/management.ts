@@ -178,8 +178,8 @@ export interface CreateBucketKeyResponseData {
   valueHint: string;
   role: CreateBucketKeyResponseDataRole;
   createdAt: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
-  accessKeyId: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   endpoint: string;
   bucketName: string;
 }
@@ -194,7 +194,7 @@ export type CreateConnectionResponseDataKind = "postgres" | "accelerate";
 export interface CreateConnectionResponseDataEndpointsDirect {
   host: string;
   port: number;
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 export type CreateConnectionResponseDataEndpointsPooled =
   CreateConnectionResponseDataEndpointsDirect;
@@ -221,7 +221,7 @@ export interface CreateConnectionResponseData {
   kind: CreateConnectionResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -259,7 +259,7 @@ export interface CreateConnectionRotateResponseData {
   kind: CreateConnectionRotateResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -333,7 +333,7 @@ export type CreateDatabaseResponseDataConnectionsItemKind = "postgres" | "accele
 export interface CreateDatabaseResponseDataConnectionsItemEndpointsDirect {
   host: string;
   port: number;
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDatabaseResponseDataConnectionsItemEndpointsPooled =
   CreateDatabaseResponseDataConnectionsItemEndpointsDirect;
@@ -434,7 +434,7 @@ export interface CreateDatabaseConnectionResponseData {
   kind: CreateDatabaseConnectionResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -592,7 +592,7 @@ export interface CreateProjectResponseDataDatabaseApiKeysItem {
   kind: CreateProjectResponseDataDatabaseApiKeysItemKind;
   endpoints: CreateDatabaseRestoreResponseDataConnectionsItemEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
 }
@@ -619,7 +619,7 @@ export interface CreateProjectResponseDataDatabase {
   /** Deprecated: use `connections[]` instead. */
   apiKeys: CreateProjectResponseDataDatabaseApiKeysList;
   /** Deprecated: use `connections[].endpoints.direct.connectionString` or `connections[].endpoints.pooled.connectionString`. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string> | null;
   /** Deprecated: use `connections[].endpoints.direct` instead. */
   directConnection: CreateConnectionResponseDataDirectConnection | null;
 }
@@ -731,7 +731,7 @@ export interface CreateProjectDatabaseResponseDataApiKeysItem {
   kind: CreateProjectDatabaseResponseDataApiKeysItemKind;
   endpoints: CreateDatabaseRestoreResponseDataConnectionsItemEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
 }
@@ -759,7 +759,7 @@ export interface CreateProjectDatabaseResponseData {
   /** Deprecated: use `connections[]` instead. */
   apiKeys: CreateProjectDatabaseResponseDataApiKeysList;
   /** Deprecated: use `connections[].endpoints.direct.connectionString` or `connections[].endpoints.pooled.connectionString`. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string> | null;
   /** Deprecated: use `connections[].endpoints.direct` instead. */
   directConnection: CreateConnectionResponseDataDirectConnection | null;
 }
@@ -790,7 +790,7 @@ export interface CreateWorkspaceServiceTokenResponseData {
   valueHint: string;
   createdAt: string;
   expiresAt?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateWorkspaceServiceTokenResponse {
   data: CreateWorkspaceServiceTokenResponseData;

@@ -141,7 +141,7 @@ export interface ClassifierCopyAuthorization {
   /** URL of the copied document classifier in the target account. */
   targetClassifierLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }
@@ -445,7 +445,7 @@ export interface ModelCopyAuthorization {
   /** URL of the copied document model in the target account. */
   targetModelLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }

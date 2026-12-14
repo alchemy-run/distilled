@@ -220,14 +220,14 @@ export interface AuthOidcRequest {
   identity: string;
 }
 export interface AuthOidcResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expires_at: string;
 }
 export interface AuthorizeCliAuthRequest {
   code: string | Redacted.Redacted<string>;
 }
 export interface AuthorizeCliAuthResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   name: string;
   dashboard_url: string;
 }
@@ -932,7 +932,7 @@ export interface GenerateCliAuthRequest {
 }
 export interface GenerateCliAuthResponse {
   code: string;
-  polling_code: string | Redacted.Redacted<string>;
+  polling_code: Redacted.Redacted<string>;
   auth_url: string;
 }
 export interface GetChangeRequestPolicyRequest {
@@ -1109,8 +1109,8 @@ export interface GetSecretResponseValueRawValueType {
 }
 export type GetSecretResponseValueComputedValueType = GetSecretResponseValueRawValueType;
 export interface GetSecretResponseValue {
-  raw?: string | Redacted.Redacted<string> | null | undefined;
-  computed?: string | Redacted.Redacted<string> | null | undefined;
+  raw?: Redacted.Redacted<string> | null | undefined;
+  computed?: Redacted.Redacted<string> | null | undefined;
   note?: string | undefined;
   rawVisibility?: GetSecretResponseValueRawVisibility | undefined;
   computedVisibility?: string | undefined;
@@ -1783,8 +1783,8 @@ export type ListSecretsResponseSecretsValueRawVisibility = "unmasked" | "masked"
 export type ListSecretsResponseSecretsValueRawValueType = GetSecretResponseValueRawValueType;
 export type ListSecretsResponseSecretsValueComputedValueType = GetSecretResponseValueRawValueType;
 export interface ListSecretsResponseSecretsValue {
-  raw?: string | Redacted.Redacted<string> | null | undefined;
-  computed?: string | Redacted.Redacted<string> | null | undefined;
+  raw?: Redacted.Redacted<string> | null | undefined;
+  computed?: Redacted.Redacted<string> | null | undefined;
   note?: string | undefined;
   rawVisibility?: ListSecretsResponseSecretsValueRawVisibility | undefined;
   computedVisibility?: string | undefined;
@@ -2812,7 +2812,7 @@ export interface SecretsUpdateNoteRequest {
   note: string;
 }
 export interface SecretsUpdateNoteResponse {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   note?: string | undefined;
 }
 /** Workplace permissions to grant */
@@ -2953,7 +2953,7 @@ export interface ServiceAccountTokensCreateResponseApiToken {
 }
 export interface ServiceAccountTokensCreateResponse {
   api_token?: ServiceAccountTokensCreateResponseApiToken | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   success?: boolean | undefined;
 }
 export interface ServiceAccountTokensDeleteRequest {
@@ -3006,7 +3006,7 @@ export interface ServiceTokensCreateResponseToken {
   name?: string | undefined;
   slug?: string | undefined;
   created_at?: string | undefined;
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   config?: string | undefined;
   environment?: string | undefined;
   project?: string | undefined;
@@ -3059,7 +3059,7 @@ export interface ShareSecretRequest {
 export interface ShareSecretResponse {
   url?: string | undefined;
   authenticated_url?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   success?: boolean | undefined;
 }
 export interface ShareSecretEncryptedRequest {
@@ -3347,8 +3347,8 @@ export type UpdateSecretResponseSecretsValueRawVisibility = "unmasked" | "masked
 export type UpdateSecretResponseSecretsValueRawValueType = GetSecretResponseValueRawValueType;
 export type UpdateSecretResponseSecretsValueComputedValueType = GetSecretResponseValueRawValueType;
 export interface UpdateSecretResponseSecretsValue {
-  raw?: string | Redacted.Redacted<string> | null | undefined;
-  computed?: string | Redacted.Redacted<string> | null | undefined;
+  raw?: Redacted.Redacted<string> | null | undefined;
+  computed?: Redacted.Redacted<string> | null | undefined;
   note?: string | undefined;
   rawVisibility?: UpdateSecretResponseSecretsValueRawVisibility | undefined;
   computedVisibility?: string | undefined;

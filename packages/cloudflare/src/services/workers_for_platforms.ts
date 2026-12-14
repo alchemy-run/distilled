@@ -639,7 +639,7 @@ export interface CreateDispatchNamespaceScriptAssetUploadSessionResponse {
   /** The requests to make to upload assets. */
   buckets?: CreateDispatchNamespaceScriptAssetUploadSessionBuckets | null | undefined;
   /** A JWT to use as authentication for uploading assets. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDispatchNamespaceScriptTagRequest {
   /** Identifier. */

@@ -64,7 +64,7 @@ export interface CreateNamespaceRepoResponse {
   id: string;
   name: string;
   remote: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CreateNamespaceTokenRequestScope = "read" | "write";
 export interface CreateNamespaceTokenRequest {
@@ -80,7 +80,7 @@ export type CreateNamespaceTokenResponseScope = "read" | "write";
 export interface CreateNamespaceTokenResponse {
   expiresAt: string;
   id: string;
-  plaintext: string | Redacted.Redacted<string>;
+  plaintext: Redacted.Redacted<string>;
   scope: CreateNamespaceTokenResponseScope;
 }
 export interface DeleteNamespaceRequest {
@@ -119,7 +119,7 @@ export interface ForkNamespaceRepoResponse {
   name: string;
   objects: number;
   remote: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetNamespaceRequest {
   /** Cloudflare account ID. */
@@ -293,7 +293,7 @@ export interface ImportNamespaceRepoResponse {
   id: string;
   name: string;
   remote: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ListNamespaceReposRequestSort = "created_at" | "updated_at" | "last_push_at" | "name";
 export type ListNamespaceReposRequestDirection = "asc" | "desc";

@@ -361,7 +361,7 @@ export interface BrokerPassword {
 export type BrokerPasswordList = Array<BrokerPassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified broker. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: Redacted.Redacted<BrokerPasswordList>;
 }
 export interface UpdateBrokerRequest {
   /** ID of the broker to update. To get a broker ID make a [BrokerService.List] request. */

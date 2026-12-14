@@ -47,7 +47,7 @@ export interface ServerCert {
   CertId?: string | null | undefined;
   CertName?: string | null | undefined;
   Certificate?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   ExpireTime?: string | null | undefined;
   DeployTime?: string | null | undefined;
   Message?: string | null | undefined;

@@ -1832,7 +1832,7 @@ export interface PostNodesByNodeLxcByVmidMtunnelRequest {
 }
 export interface PostNodesByNodeLxcByVmidMtunnelResult {
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
 }
 export type PostNodesByNodeLxcByVmidMtunnelResponse = PostNodesByNodeLxcByVmidMtunnelResult;
@@ -1872,7 +1872,7 @@ export interface PostNodesByNodeLxcByVmidSpiceproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidSpiceproxyResult {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   proxy: string;
   "tls-port": number;
   type: string;
@@ -1926,7 +1926,7 @@ export interface PostNodesByNodeLxcByVmidTermproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidTermproxyResult {
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }
@@ -1940,9 +1940,9 @@ export interface PostNodesByNodeLxcByVmidVncproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidVncproxyResult {
   cert: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }

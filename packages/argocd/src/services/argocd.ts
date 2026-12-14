@@ -956,7 +956,7 @@ export interface CreateAccountServiceTokenRequest {
   id?: string | undefined;
 }
 export interface AccountCreateTokenResponse {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateApplicationServiceRequest {
   upsert?: boolean | undefined;
@@ -1847,7 +1847,7 @@ export interface CreateProjectServiceTokenRequest {
 }
 /** ProjectTokenResponse wraps the created token or returns an empty string if deleted. */
 export interface ProjectProjectTokenResponse {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateRepoCredsServiceRepositoryCredentialsRequest {
   /** Whether to create in upsert mode. */
@@ -1881,22 +1881,22 @@ export interface CreateRepoCredsServiceRepositoryCredentialsRequest {
 export interface V1alpha1RepoCreds {
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   /** InsecureOCIForceHttp specifies whether the connection to the repository uses TLS at _all_. If true, no TLS. This flag is applicable for OCI repos only. */
   insecureOCIForceHttp?: boolean | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   proxy?: string | undefined;
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repoCreds. Can be either "git", "helm" or "oci". "git" is assumed if empty or absent. */
@@ -1987,9 +1987,9 @@ export type V1alpha1RepositorySparsePathsList = Array<string>;
 export interface V1alpha1Repository {
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
-  azureServicePrincipalClientSecret?: string | Redacted.Redacted<string> | undefined;
+  azureServicePrincipalClientSecret?: Redacted.Redacted<string> | undefined;
   azureServicePrincipalTenantId?: string | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   connectionState?: V1alpha1ConnectionState | undefined;
   /** Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. */
   depth?: number | undefined;
@@ -1997,11 +1997,11 @@ export interface V1alpha1Repository {
   enableLfs?: boolean | undefined;
   enableOCI?: boolean | undefined;
   forceHttpBasicAuth?: boolean | undefined;
-  gcpServiceAccountKey?: string | Redacted.Redacted<string> | undefined;
+  gcpServiceAccountKey?: Redacted.Redacted<string> | undefined;
   githubAppEnterpriseBaseUrl?: string | undefined;
   githubAppID?: number | undefined;
   githubAppInstallationID?: number | undefined;
-  githubAppPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  githubAppPrivateKey?: Redacted.Redacted<string> | undefined;
   inheritedCreds?: boolean | undefined;
   insecure?: boolean | undefined;
   insecureIgnoreHostKey?: boolean | undefined;
@@ -2009,14 +2009,14 @@ export interface V1alpha1Repository {
   insecureOCIForceHttp?: boolean | undefined;
   name?: string | undefined;
   noProxy?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
   /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
   sparsePaths?: V1alpha1RepositorySparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
   tlsClientCertKey?: string | undefined;
   /** Type specifies the type of the repo. Can be either "git" or "helm. "git" is assumed if empty or absent. */
@@ -2081,7 +2081,7 @@ export interface CreateSessionServiceRequest {
 }
 /** SessionResponse wraps the created token or returns an empty string if deleted. */
 export interface SessionSessionResponse {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAccountServiceTokenRequest {
   name: string;
@@ -2588,7 +2588,7 @@ export interface ClusterSettings {
   kustomizeOptions?: V1alpha1KustomizeOptions | undefined;
   kustomizeVersions?: ClusterSettingsKustomizeVersionsList | undefined;
   oidcConfig?: ClusterOIDCConfig | undefined;
-  passwordPattern?: string | Redacted.Redacted<string> | undefined;
+  passwordPattern?: Redacted.Redacted<string> | undefined;
   plugins?: ClusterSettingsPluginsList | undefined;
   resourceOverrides?: ClusterSettingsResourceOverridesMap | undefined;
   resourceViewEnabled?: boolean | undefined;

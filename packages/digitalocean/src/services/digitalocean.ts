@@ -407,7 +407,7 @@ export interface AddDatabaseConnectionPoolRequest {
 }
 export interface ConnectionPoolConnection {
   /** A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be able to be constructed by the other attributes. */
-  uri?: string | Redacted.Redacted<string> | undefined;
+  uri?: Redacted.Redacted<string> | undefined;
   /** The name of the default database. */
   database?: string | undefined;
   /** The FQDN pointing to the database cluster's current primary node. */
@@ -417,7 +417,7 @@ export interface ConnectionPoolConnection {
   /** The default user for the database.<br><br>Requires `database:view_credentials` scope. */
   user?: string | undefined;
   /** The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A boolean value indicating if the connection should be made over SSL. */
   ssl?: boolean | undefined;
 }
@@ -515,11 +515,11 @@ export interface DatabaseUser {
   /** A string representing the database user's role. The value will be either "primary" or "normal". */
   role?: DatabaseUserRole | undefined;
   /** A randomly generated password for the database user.<br>Requires `database:view_credentials` scope. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Access certificate for TLS client authentication. (Kafka only) */
   access_cert?: string | undefined;
   /** Access key for TLS client authentication. (Kafka only) */
-  access_key?: string | Redacted.Redacted<string> | undefined;
+  access_key?: Redacted.Redacted<string> | undefined;
   mysql_settings?: MysqlSettings | undefined;
   settings?: UserSettings | undefined;
 }
@@ -1886,7 +1886,7 @@ export interface ApiAgentAPIKeyInfo {
   deleted_at?: string | undefined;
   /** Name */
   name: string;
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** Uuid */
   uuid: string;
 }
@@ -1895,7 +1895,7 @@ export type ApiAgentApiKeyInfosList = Array<ApiAgentAPIKeyInfo>;
 /** Agent API Key */
 export interface ApiAgentAPIKey {
   /** Api key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
 }
 /** Api keys */
 export type ApiAgentApiKeysList = Array<ApiAgentAPIKey>;
@@ -1956,7 +1956,7 @@ export interface ApiDeployment {
 /** Description missing */
 export interface ApiAgentFunction {
   /** Api key */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Creation date / time */
   created_at?: string | undefined;
   /** Created by user id from DO */
@@ -3266,7 +3266,7 @@ export type ChatCompletionTokenLogprobBytesList = Array<number>;
 export type ChatCompletionTopLogprobItemBytesList = Array<number>;
 export interface ChatCompletionTopLogprobItem {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token. */
   logprob: number;
   bytes: ChatCompletionTopLogprobItemBytesList | null;
@@ -3275,7 +3275,7 @@ export interface ChatCompletionTopLogprobItem {
 export type ChatCompletionTokenLogprobTopLogprobsList = Array<ChatCompletionTopLogprobItem>;
 export interface ChatCompletionTokenLogprob {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value -9999.0 is used to signify that the token is very unlikely. */
   logprob: number;
   /** A list of integers representing the UTF-8 bytes representation of the token. Can be null if there is no bytes representation for the token. */
@@ -4094,7 +4094,7 @@ export type DatabaseClusterReadDbNamesList = Array<string>;
 /** The connection details for OpenSearch dashboard. */
 export interface DatabaseClusterReadUiConnection {
   /** This is provided as a convenience and should be able to be constructed by the other attributes. */
-  uri?: string | Redacted.Redacted<string> | undefined;
+  uri?: Redacted.Redacted<string> | undefined;
   /** The FQDN pointing to the opensearch cluster's current primary node. */
   host?: string | undefined;
   /** The port on which the opensearch dashboard is listening. */
@@ -4102,14 +4102,14 @@ export interface DatabaseClusterReadUiConnection {
   /** The default user for the opensearch dashboard.<br><br>Requires `database:view_credentials` scope. */
   user?: string | undefined;
   /** The randomly generated password for the default user.<br><br>Requires `database:view_credentials` scope. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A boolean value indicating if the connection should be made over SSL. */
   ssl?: boolean | undefined;
 }
 /** The connection details for Schema Registry. */
 export interface DatabaseClusterReadSchemaRegistryConnection {
   /** This is provided as a convenience and should be able to be constructed by the other attributes. */
-  uri?: string | Redacted.Redacted<string> | undefined;
+  uri?: Redacted.Redacted<string> | undefined;
   /** The FQDN pointing to the schema registry connection uri. */
   host?: string | undefined;
   /** The port on which the schema registry is listening. */
@@ -4117,7 +4117,7 @@ export interface DatabaseClusterReadSchemaRegistryConnection {
   /** The default user for the schema registry.<br><br>Requires `database:view_credentials` scope. */
   user?: string | undefined;
   /** The randomly generated password for the schema registry.<br><br>Requires `database:view_credentials` scope. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A boolean value indicating if the connection should be made over SSL. */
   ssl?: boolean | undefined;
 }
@@ -4715,7 +4715,7 @@ export interface DedicatedInferenceAccessToken {
   /** Name of the token. */
   name?: string | undefined;
   /** Token value; only returned once on create. Store securely. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   created_at?: string | undefined;
   /** When true, the token is managed by DigitalOcean (for example, system-provisioned). When false, the token was created by the user. */
   is_managed?: boolean | undefined;
@@ -5809,7 +5809,7 @@ export interface NamespaceInfo {
   /** The namespace's Universally Unique Identifier. */
   uuid: string;
   /** A random alpha numeric string. This key is used in conjunction with the namespace's UUID to authenticate a user to use the namespace via `doctl`, DigitalOcean's official CLI. */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateFunctionNamespaceResponse {
   namespace: NamespaceInfo;
@@ -5824,7 +5824,7 @@ export interface CreateFunctionsAccessKeyRequest {
 }
 export interface AccessKeyCreateResponse {
   /** The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely store it. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The access key's unique identifier with prefix 'dof_v1_'. */
   id: string;
   /** The access key's name. */
@@ -6271,9 +6271,9 @@ export interface CreateGenaiOauth2DropboxTokensRequest {
 /** The dropbox oauth2 token and refresh token */
 export interface ApiDropboxOauth2GetTokensOutput {
   /** The refresh token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateGenaiOpenaiApiKeyRequest {
   /** OpenAI API key */
@@ -6626,7 +6626,7 @@ export interface AgentManifestSpecSandboxMountsItem {
   /** Names a declared tenantSecret slot in spec.secrets. */
   accessKeyRef: string;
   /** Names a declared tenantSecret slot in spec.secrets. */
-  secretKeyRef: string | Redacted.Redacted<string>;
+  secretKeyRef: Redacted.Redacted<string>;
 }
 /** Requested data mounts. Accepted, not yet enforced (returns a warning). accessKeyRef/secretKeyRef name declared tenantSecret slots in spec.secrets, validated at create; declare those slots with env: false so the keys stay mount-scoped and out of the guest env. */
 export type AgentManifestSpecSandboxMountsList = Array<AgentManifestSpecSandboxMountsItem>;
@@ -6739,7 +6739,7 @@ export interface AgentManifestSpecSecretsItem {
   provider?: string | undefined;
   ref?: string | undefined;
   /** Write-only tenantSecret plaintext; never persisted or returned. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** For source oauth only: the user_id of the provider connection the secret uses, instead of your team's connection for provider. Requires naming connections in secrets to be enabled for your team. Only a secret with actor can switch to another connection on a running session (see the session update operation). */
   actor?: string | undefined;
   /** Whether the resolved credential is injected into the guest env. Omitted means true; false is for mount-only slots (tenantSecret only). */
@@ -9271,7 +9271,7 @@ export interface CreateMicrovmAccessTokenResponseAccessToken {
   /** When the token expires. Absent when the token does not expire. */
   expires_at?: string | undefined;
   /** The token value. Use it as a bearer token against the MicroVM's endpoint. Shown once, in this response only. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateMicrovmAccessTokenResponse {
   access_token?: CreateMicrovmAccessTokenResponseAccessToken | undefined;
@@ -10799,7 +10799,7 @@ export interface CreateSpacesKeyRequest {
 export type KeyCreateResponseGrantsList = Array<Grant>;
 export interface KeyCreateResponse {
   /** The secret key used to access the bucket. We return secret keys only once upon creation. Make sure to copy the key and securely store it. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
   /** The access key's name. */
   name: string;
   /** The list of permissions for the access key. */
@@ -11707,7 +11707,7 @@ export interface ApiModelAPIKeyInfo {
   deleted_at?: string | undefined;
   /** Name */
   name?: string | undefined;
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** Uuid */
   uuid?: string | undefined;
 }
@@ -16396,9 +16396,9 @@ export interface Credentials {
   /** A base64 encoding of bytes representing the x509 client certificate data for access the cluster. This is only returned for clusters without support for token-based authentication. Newly created Kubernetes clusters do not return credentials using certificate-based authentication. For additional information, [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate). */
   client_certificate_data?: string | null | undefined;
   /** A base64 encoding of bytes representing the x509 client key data for access the cluster. This is only returned for clusters without support for token-based authentication. Newly created Kubernetes clusters do not return credentials using certificate-based authentication. For additional information, [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate). */
-  client_key_data?: string | Redacted.Redacted<string> | null | undefined;
+  client_key_data?: Redacted.Redacted<string> | null | undefined;
   /** An access token used to authenticate with the cluster. This is only returned for clusters with support for token-based authentication. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A time value given in ISO8601 combined date and time format that represents when the access token expires. */
   expires_at?: string | undefined;
 }
@@ -17639,7 +17639,7 @@ export interface GetSecuritySecretRequest {
   region: string;
 }
 /** Key-value pairs stored in the secret. */
-export type SecretValuesMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type SecretValuesMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export interface Secret {
   /** The name of the secret. */
   secret: string;
@@ -17963,7 +17963,7 @@ export interface GetVectorDatabaseCredentialsRequest {
 }
 export interface VectordbGetVectorDBAdminCredentialsResponse {
   /** API token for that user. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** Database user id from the cluster secret (opaque; matches what was provisioned). */
   user_id?: string | undefined;
 }
@@ -18321,7 +18321,7 @@ export interface Trigger {
 export interface CreateTriggerResponse {
   trigger: Trigger;
   /** The generated webhook secret. Present for webhook triggers only and shown EXACTLY ONCE - it is never returned again. Paste it into the external system's webhook configuration. */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface HarnessDeleteTriggerRequest {
   /** The trigger UUID. */
@@ -18445,7 +18445,7 @@ export interface HarnessPostTriggerRotateSecretRequest {
 }
 export interface RotateSecretResponse {
   /** The new webhook secret, shown once. */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
   /** The instant the outgoing secret stops verifying deliveries. Omitted when grace_period_seconds=0. */
   previous_secret_expires_at?: string | undefined;
   /** True when grace_period_seconds=0 retired the old secret on this call. Exactly one of this and previous_secret_expires_at is present. */

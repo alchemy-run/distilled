@@ -5699,7 +5699,7 @@ export interface RecordOperation {
   resultInfo?: ResultInfo | null | undefined;
   status?: OperationStatus | undefined;
   /** The access token required to retrieve the recording. */
-  recordingAccessToken?: string | Redacted.Redacted<string> | null | undefined;
+  recordingAccessToken?: Redacted.Redacted<string> | null | undefined;
   /** The location where the recording is located. */
   recordingLocation?: string | null | undefined;
 }

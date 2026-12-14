@@ -351,7 +351,7 @@ export interface UserOutput {
   /** The timestamp when the user was last updated */
   lastUpdated?: string | undefined;
   /** The timestamp when the user's password was last updated */
-  passwordChanged?: string | Redacted.Redacted<string> | null | undefined;
+  passwordChanged?: Redacted.Redacted<string> | null | undefined;
   profile?: UserProfile | undefined;
   /** The ID of the realm in which the user is residing. See [Realms](/openapi/okta-management/management/tags/realm). */
   realmId?: string | undefined;

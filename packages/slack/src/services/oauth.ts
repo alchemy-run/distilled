@@ -35,7 +35,7 @@ export interface BeginShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A new xoxp access token to replace the token with a shorter secret. Not yet active until completeShortTokenRotation is called. */
-  new_token: string | Redacted.Redacted<string>;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
@@ -49,7 +49,7 @@ export interface CompleteShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The new xoxp access token, now active. The previous token is no longer valid. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface OauthAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
@@ -84,7 +84,7 @@ export interface OauthAccessResponseScopes {
 }
 export interface OauthAccessResponseBot {
   bot_user_id?: string | undefined;
-  bot_access_token?: string | Redacted.Redacted<string> | undefined;
+  bot_access_token?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
 }
 export interface OauthAccessResponseUser {
@@ -98,7 +98,7 @@ export interface OauthAccessResponseUser {
   image_192?: string | undefined;
   image_512?: string | undefined;
   scope?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
 }
 export interface OauthAccessResponseTeam {
@@ -129,14 +129,14 @@ export interface OauthAccessResponse {
   app_user_id?: string | undefined;
   team_name?: string | undefined;
   team_id: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   authorizing_user?: OauthAccessResponseAuthorizingUser | undefined;
   installer_user?: OauthAccessResponseAuthorizingUser | undefined;
   scopes?: OauthAccessResponseScopes | undefined;
   scope?: string | undefined;
   user_id?: string | undefined;
   bot?: OauthAccessResponseBot | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   expires_in?: number | undefined;
   user?: OauthAccessResponseUser | undefined;
   team?: OauthAccessResponseTeam | undefined;
@@ -185,7 +185,7 @@ export interface V2AccessResponseAuthedUser {
   /** ID of the installing user. If a user token was requested, this is also the ID of the user to which the user token authenticates. */
   id: string;
   /** A user token. Only presented if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of the access token. Only present if a user token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseAuthedUserTokenType | undefined;
   /** Comma-separated list of scopes granted to the user token. Only present if a user token was requested at the start of the auth flow. */
@@ -193,7 +193,7 @@ export interface V2AccessResponseAuthedUser {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Details about a newly-created incoming webhook. Only present if an incoming webhook was requested at the start of the auth flow. */
 export interface V2AccessResponseIncomingWebhook {
@@ -210,7 +210,7 @@ export interface V2AccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A bot access token. Only present if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of access token. Only present if a bot token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseTokenType | undefined;
   /** Comma-separated list of scopes granted to the token. Only present if a bot token was requested at the start of the auth flow. */
@@ -226,7 +226,7 @@ export interface V2AccessResponse {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
   /** Details about the installing user, and the user token if one was requested at the start of the auth flow. */
@@ -255,11 +255,11 @@ export interface V2ExchangeResponse {
   /** The user ID of the user corresponding to the token. Only present if a legacy user access token is being exchanged. */
   user_id?: string | undefined;
   /** A new xoxe.xox(b|p) expiring access token to replace the legacy token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Duration (in seconds) until the new access token expires. */
   expires_in: number;
   /** The xoxe refresh token to obtain a new access token after the one returned expires. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   team?: unknown | null | undefined;
   enterprise?: unknown | null | undefined;
 }
@@ -291,7 +291,7 @@ export interface V2UserAccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A user access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The type of access token. */
   token_type: V2UserAccessResponseTokenType;
   /** Comma-separated list of scopes granted to the token. */
@@ -305,7 +305,7 @@ export interface V2UserAccessResponse {
   /** Time until this credential expires, if it expires at all */
   expires_in?: number | undefined;
   /** Refresh token for this credential */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
 }

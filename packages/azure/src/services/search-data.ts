@@ -6009,7 +6009,7 @@ export interface IndexesAnalyzeRequest {
 /** Information about a token returned by an analyzer. */
 export interface AnalyzedTokenInfo {
   /** The token returned by the analyzer. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The index of the first character of the token in the input text. */
   startOffset: number;
   /** The index of the last character of the token in the input text. */

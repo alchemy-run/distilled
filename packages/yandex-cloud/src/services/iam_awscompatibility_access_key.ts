@@ -54,7 +54,7 @@ export interface CreateAccessKeyResponse {
   /** AccessKey resource. */
   accessKey?: AccessKey | undefined;
   /** Secret access key. The key is AWS compatible. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteAccessKeyRequest {
   /** ID of the access key to delete. To get the access key ID, use a [AccessKeyService.List] request. */

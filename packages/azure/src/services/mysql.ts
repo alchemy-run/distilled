@@ -684,7 +684,7 @@ export interface ServerProperties {
   /** The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). */
   administratorLogin?: string | undefined;
   /** The password of the administrator login (required for server creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of MySQL. 8.0.21 stands for MySQL 8.0, 5.7.44 stands for MySQL 5.7 */
   version?: ServerVersion | undefined;
   /** Major version and actual engine version */

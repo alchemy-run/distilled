@@ -206,7 +206,7 @@ export interface PaymentInstrumentCrypto {
   /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
   sender_address: string | null;
   /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
-  token: string | Redacted.Redacted<string> | null;
+  token: Redacted.Redacted<string> | null;
   /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
   token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */
@@ -428,7 +428,7 @@ export interface SetupIntent {
   /** The checkout configuration this setup was created through, prefixed `ch_`. Null for a setup created through this API rather than a hosted checkout. */
   checkout_configuration_id: string | null;
   /** The credential a buyer's surface presents to poll this setup and set its return URL -- hand it to the elements' `handleNextAction`. Only on setups created through this API, and always null in list responses -- retrieve the setup intent for it. */
-  client_secret: string | Redacted.Redacted<string> | null;
+  client_secret: Redacted.Redacted<string> | null;
   /** When the setup intent was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** Setup intent ID, prefixed `sint_`. */
@@ -672,7 +672,7 @@ export interface PaymentNextActionAwaitConfirmation {
 }
 export interface PaymentNextActionCollectCardPresentData {
   /** The client secret the reader collects and confirms this payment with. Treat it as a secret, and treat the value as opaque. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes. */
 export type PaymentNextActionCollectCardPresentType = "collect_card_present";

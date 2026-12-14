@@ -120,7 +120,7 @@ export interface EnvVar {
   /** Optional metadata associated with the environment variable when managed via the function secrets API */
   metadata?: EnvVarMetadataMap | null | undefined;
   /** Redacted preview of the stored secret value */
-  preview_secret?: string | Redacted.Redacted<string> | null | undefined;
+  preview_secret?: Redacted.Redacted<string> | null | undefined;
   /** Optional classification for the secret (for example, the AI provider name) */
   secret_type?: string | null | undefined;
   /** The category of the secret: env_var for regular environment variables, ai_provider for AI provider API keys, sandbox_provider for sandbox provider credentials, automation_integration for automation delivery credentials */

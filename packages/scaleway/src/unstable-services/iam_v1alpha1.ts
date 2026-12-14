@@ -179,7 +179,7 @@ export interface APIKey {
   /** Access key of the API key. */
   access_key?: string | undefined;
   /** Secret key of the API Key. */
-  secret_key?: string | Redacted.Redacted<string> | null | undefined;
+  secret_key?: Redacted.Redacted<string> | null | undefined;
   /** ID of application that bears the API key. Precisely one of application_id, user_id can be set. */
   application_id?: string | null | undefined;
   /** ID of user that bears the API key. Precisely one of application_id, user_id can be set. */
@@ -299,7 +299,7 @@ export interface CreateScimTokenResponse {
   /** The SCIM token metadata. */
   token?: ScimToken | undefined;
   /** The Bearer Token to use to authenticate to SCIM endpoints. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSSHKeyRequest {
   /** Name of the SSH key. Max length is 1000. */
@@ -414,7 +414,7 @@ export interface CreateUserMFAOTPRequest {
   user_id: string;
 }
 export interface MFAOTP {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAPIKeyRequest {
   /** Access key to delete. */
@@ -718,7 +718,7 @@ export interface InitiateUserConnectionRequest {
 }
 export interface InitiateUserConnectionResponse {
   /** Token to be used in JoinUserConnection. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface JoinUserConnectionRequest {
   /** User ID. */

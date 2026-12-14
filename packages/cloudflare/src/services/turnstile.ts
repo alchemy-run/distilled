@@ -136,7 +136,7 @@ export interface CreateWidgetResponse {
   /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
   /** Secret key for this widget. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
@@ -171,7 +171,7 @@ export interface DeleteWidgetResponse {
   /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
   /** Secret key for this widget. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
@@ -206,7 +206,7 @@ export interface GetWidgetResponse {
   /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
   /** Secret key for this widget. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
@@ -295,7 +295,7 @@ export interface RotateWidgetSecretResponse {
   /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
   /** Secret key for this widget. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
@@ -345,7 +345,7 @@ export interface UpdateWidgetResponse {
   /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
   /** Secret key for this widget. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }

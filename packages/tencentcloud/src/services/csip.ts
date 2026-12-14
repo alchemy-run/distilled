@@ -1243,7 +1243,7 @@ export interface CreateIaCAccessTokenRequest {
   region?: string | undefined;
 }
 export interface CreateIaCAccessTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateIaCFileExportJobRequest {
@@ -2887,7 +2887,7 @@ export interface DescribeAIAnalysisRobotInfoRequest {
 }
 export interface DescribeAIAnalysisRobotInfoResponse {
   URL?: string | undefined;
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   AesKey?: string | undefined;
   BotID?: string | undefined;
   QrcodeImageContext?: string | undefined;
@@ -2901,7 +2901,7 @@ export interface DescribeAIAnalysisSMTPResponse {
   Exist?: boolean | undefined;
   AccountName?: string | undefined;
   Type?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAILinkSettingRequest {
@@ -7066,8 +7066,8 @@ export interface MachineUser {
   LoginType?: string | undefined;
   MachineInfo?: MachineBaseInfo | undefined;
   Name?: string | undefined;
-  PasswordChangeTime?: string | Redacted.Redacted<string> | undefined;
-  PasswordDueTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordChangeTime?: Redacted.Redacted<string> | undefined;
+  PasswordDueTime?: Redacted.Redacted<string> | undefined;
   PasswordLockDays?: number | undefined;
   PasswordStatus?: number | undefined;
   Shell?: string | undefined;
@@ -7973,7 +7973,7 @@ export interface DescribeDspmAssetLoginCredentialRequest {
 }
 export interface DescribeDspmAssetLoginCredentialResponse {
   Account?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ValidateStart?: string | undefined;
   ValidateEnd?: string | undefined;
   RequestId?: string | undefined;
@@ -10317,7 +10317,7 @@ export interface CICDToken {
   Id?: number | undefined;
   AppId?: number | undefined;
   Name?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Period?: number | undefined;
   FileCnt?: number | undefined;
   LastScanStatus?: string | undefined;
@@ -11116,13 +11116,13 @@ export interface CredentialEffectScope {
 }
 export interface AccessCredentialOutput {
   Key?: string | undefined;
-  Value?: string | Redacted.Redacted<string> | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 export type AccessCredentialOutputList = Array<AccessCredentialOutput>;
 export interface STSCredentialOutput {
   System?: string | undefined;
   SecretID?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface DescribeKeySandboxCredentialResponse {
   CredentialId?: string | undefined;
@@ -12444,7 +12444,7 @@ export interface AssetViewWeakPassRisk {
   AppId?: string | undefined;
   Nick?: string | undefined;
   Uin?: string | undefined;
-  PasswordType?: string | Redacted.Redacted<string> | undefined;
+  PasswordType?: Redacted.Redacted<string> | undefined;
   From?: string | undefined;
   VULType?: string | undefined;
   VULURL?: string | undefined;
@@ -17208,7 +17208,7 @@ export interface VerifyDspmAssetLoginCodeRequest {
 }
 export interface VerifyDspmAssetLoginCodeResponse {
   Account?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ValidateStart?: string | undefined;
   ValidateEnd?: string | undefined;
   RequestId?: string | undefined;

@@ -761,7 +761,7 @@ export interface GetPasswordProjectsAlertsRequest {
 /** Response message for GetPassword. */
 export interface GetPasswordResponse {
   /** The decrypted cleartext password for the compromised credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetProjectsAlertsRequest {
   /** Selector specifying which fields to include in a partial response. */

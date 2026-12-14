@@ -220,7 +220,7 @@ export interface ServerRescueServer {
   /** Rescue user name. */
   user?: string | undefined;
   /** Rescue password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CommitmentPeriod =
   | "unknown_period"
@@ -468,7 +468,7 @@ export interface BMCAccess {
   /** The login to use for the BMC (Baseboard Management Controller) access authentication. */
   login?: string | undefined;
   /** The password to use for the BMC (Baseboard Management Controller) access authentication. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The date after which the BMC (Baseboard Management Controller) access will be closed. (RFC 3339 format) */
   expires_at?: string | null | undefined;
   /** ID of the server. */

@@ -315,7 +315,7 @@ export interface CreateWebTokenEnterprisesRequest extends AdministratorWebTokenS
 /** A token authorizing an admin to access an iframe. */
 export interface AdministratorWebToken {
   /** An opaque token to be passed to the Play front-end to generate an iframe. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteEntitlementsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -454,7 +454,7 @@ export interface GenerateAuthenticationTokenUsersRequest {
 /** An AuthenticationToken is used by the EMM's device policy client on a device to provision the given EMM-managed user on that device. */
 export interface AuthenticationToken {
   /** The authentication token to be passed to the device policy client on the device where it can be used to provision the account for which this token was generated. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type StringList = Array<string>;
 export interface GenerateEnterpriseUpgradeUrlEnterprisesRequest {
@@ -487,7 +487,7 @@ export interface SignupInfo {
   /** A URL under which the Admin can sign up for an enterprise. The page pointed to cannot be rendered in an iframe. */
   url?: string | undefined;
   /** An opaque token that will be required, along with the Enterprise Token, for obtaining the enterprise resource from CompleteSignup. */
-  completionToken?: string | Redacted.Redacted<string> | undefined;
+  completionToken?: Redacted.Redacted<string> | undefined;
   /** Deprecated. */
   kind?: string | undefined;
 }

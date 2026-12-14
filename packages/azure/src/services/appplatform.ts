@@ -236,9 +236,7 @@ export type ApmPropertiesProvisioningState =
 /** Non-sensitive properties for the APM */
 export type ApmPropertiesPropertiesMap = { [key: string]: string | undefined };
 /** Sensitive properties for the APM */
-export type ApmPropertiesSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type ApmPropertiesSecretsMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Properties of an APM */
 export interface ApmProperties {
   /** APM Type */
@@ -2808,7 +2806,7 @@ export type GatewayPropertiesEnvironmentVariablesPropertiesMap = {
 };
 /** Sensitive properties */
 export type GatewayPropertiesEnvironmentVariablesSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Environment variables of Spring Cloud Gateway */
 export interface GatewayPropertiesEnvironmentVariables {

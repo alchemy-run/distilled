@@ -350,7 +350,7 @@ export interface EmailMxplanAccount {
   /** Enable or disable anti-virus and anti-spam */
   mailingFilter?: EmailMxplanAccountMailingFilterList | null | undefined;
   /** Time of account's password last update */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Default email for this mailbox */
   primaryEmailAddress?: string | undefined;
   /** Account maximum size */

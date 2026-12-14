@@ -517,7 +517,7 @@ export interface HybridConnectionConfig {
   /** Name of the relay. */
   relay?: string | undefined;
   /** Sender access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** TenantID of the relay */
   relayTid?: string | undefined;
   /** Type of relay */
@@ -528,7 +528,7 @@ export interface CredentialResult {
   /** The name of the credential. */
   name?: string | undefined;
   /** Base64-encoded Kubernetes configuration file. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Base64-encoded Kubernetes configuration file. */
 export type CredentialResultsKubeconfigsList = Array<CredentialResult>;

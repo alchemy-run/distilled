@@ -347,13 +347,13 @@ export interface GetUserpoolResponse {
   /** User settings for this userpool. */
   userSettings?: UserSettings | undefined;
   /** Password quality policy for this userpool. */
-  passwordQualityPolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordQualityPolicy?: Redacted.Redacted<PasswordQualityPolicy> | undefined;
   /** Password lifetime policy for this userpool. */
-  passwordLifetimePolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordLifetimePolicy?: Redacted.Redacted<PasswordLifetimePolicy> | undefined;
   /** Bruteforce protection policy for this userpool. */
   bruteforceProtectionPolicy?: BruteforceProtectionPolicy | undefined;
   /** Password blacklist policy for this userpool. */
-  passwordBlacklistPolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordBlacklistPolicy?: Redacted.Redacted<PasswordBlacklistPolicy> | undefined;
 }
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
@@ -488,13 +488,13 @@ export interface Userpool {
   /** User settings for this userpool. */
   userSettings?: UserSettings | undefined;
   /** Password quality policy for this userpool. */
-  passwordQualityPolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordQualityPolicy?: Redacted.Redacted<PasswordQualityPolicy> | undefined;
   /** Password lifetime policy for this userpool. */
-  passwordLifetimePolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordLifetimePolicy?: Redacted.Redacted<PasswordLifetimePolicy> | undefined;
   /** Bruteforce protection policy for this userpool. */
   bruteforceProtectionPolicy?: BruteforceProtectionPolicy | undefined;
   /** Password blacklist policy for this userpool. */
-  passwordBlacklistPolicy?: string | Redacted.Redacted<string> | undefined;
+  passwordBlacklistPolicy?: Redacted.Redacted<PasswordBlacklistPolicy> | undefined;
 }
 export type UserpoolList = Array<Userpool>;
 export interface ListUserpoolsResponse {

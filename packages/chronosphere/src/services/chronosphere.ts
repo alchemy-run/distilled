@@ -1859,7 +1859,7 @@ export interface Configv1ServiceAccount {
   /** Timestamp of when the ServiceAccount was last updated. Cannot be set by clients. */
   updated_at?: string | undefined;
   /** token is the generated API token of the service account. Cannot be set by clients. token is only set once by the server in the CreateServiceAccount response. ReadServiceAccount will always return an empty token. Therefore, when creating a service account, clients are responsible for securely storing the response token on their end, as they will not be able to read it again. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** email is the generated email address of the service account. Cannot be set by clients. */
   email?: string | undefined;
   /** If set, grants the service account access to all Cortex XCOR APIs (including resource configuration and metric data) within the access controls defined by the service account's team membership. Exactly one of unrestricted or metrics_restriction must be set. */

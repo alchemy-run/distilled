@@ -943,7 +943,7 @@ export interface GenerateRegistryCredentialsResponse {
   /** A unique identifier for the user's account. */
   accountId: string;
   /** The password to use when authenticating to the image registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The domain of the image registry these credentials target. */
   registryHost: string;
   /** The username to use when authenticating to the image registry. */

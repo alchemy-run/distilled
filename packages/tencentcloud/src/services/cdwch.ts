@@ -432,7 +432,7 @@ export interface InstanceInfo {
   UpgradeVersions?: string | undefined;
   EsIndexId?: string | undefined;
   EsIndexUsername?: string | undefined;
-  EsIndexPassword?: string | Redacted.Redacted<string> | undefined;
+  EsIndexPassword?: Redacted.Redacted<string> | undefined;
   HasEsIndex?: boolean | undefined;
   IsSecondaryZone?: boolean | undefined;
   SecondaryZoneInfo?: string | undefined;

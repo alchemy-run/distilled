@@ -907,7 +907,7 @@ export interface CreateAssetUploadRequest {
 }
 export interface CreateAssetUploadResponse {
   /** A "completion" JWT which can be redeemed when creating a Worker version. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ManifestValue {
   /** The hash of the file. */
@@ -933,7 +933,7 @@ export interface CreateAssetUploadSessionResponse {
   /** The requests to make to upload assets. */
   buckets?: CreateAssetUploadSessionResponseBuckets | null | undefined;
   /** A JWT to use as authentication for uploading assets. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Metadata attached to the deployment. */
 export interface CreateDeploymentRequestAnnotations {
@@ -3304,7 +3304,7 @@ export interface CreateVersionResponseAssets {
   /** Configuration for assets within a Worker. */
   config?: CreateVersionResponseAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Resource limits enforced at runtime. */
 export interface CreateVersionResponseLimits {
@@ -4455,7 +4455,7 @@ export interface EditVersionLatestResponseAssets {
   /** Configuration for assets within a Worker. */
   config?: EditVersionLatestResponseAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Resource limits enforced at runtime. */
 export type EditVersionLatestResponseLimits = CreateVersionResponseLimits;
@@ -5218,7 +5218,7 @@ export interface GetVersionResponseAssets {
   /** Configuration for assets within a Worker. */
   config?: GetVersionResponseAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Resource limits enforced at runtime. */
 export type GetVersionResponseLimits = CreateVersionResponseLimits;
@@ -5331,7 +5331,7 @@ export interface GetVersionLatestResponseAssets {
   /** Configuration for assets within a Worker. */
   config?: GetVersionLatestResponseAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Resource limits enforced at runtime. */
 export type GetVersionLatestResponseLimits = CreateVersionResponseLimits;
@@ -5946,7 +5946,7 @@ export interface WorkersVersionOutputAssets {
   /** Configuration for assets within a Worker. */
   config?: WorkersVersionOutputAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** Resource limits enforced at runtime. */
 export type WorkersVersionOutputLimits = CreateVersionResponseLimits;

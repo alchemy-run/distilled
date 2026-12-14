@@ -86,7 +86,7 @@ export interface PaymentMethodTypeSessionCardPresentReader {
   /** The platform the session was created for. */
   platform: PaymentMethodTypeSessionCardPresentReaderPlatform;
   /** The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection. Treat the value as opaque. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type CreateCardPresentPaymentMethodTypeSessionResponseType = "card_present";
 export interface CreateCardPresentPaymentMethodTypeSessionResponse {

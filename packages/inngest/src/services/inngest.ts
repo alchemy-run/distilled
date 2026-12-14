@@ -174,7 +174,7 @@ export interface CreateV2PartnerAccountRequest {
   name?: string | undefined;
 }
 export interface V2CreateAccountData {
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   createdAt?: string | undefined;
   email?: string | undefined;
   id?: string | undefined;

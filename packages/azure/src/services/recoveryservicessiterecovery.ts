@@ -2925,7 +2925,7 @@ export interface ExportJobDetails {
   /** BlobUri of the exported jobs. */
   blobUri?: string | undefined;
   /** The sas token to access blob. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
 }
 /** Gets the type of job details (see JobDetailsTypes enum for possible values). */
 export type FailoverJobDetailsInstanceType = "FailoverJobDetails";

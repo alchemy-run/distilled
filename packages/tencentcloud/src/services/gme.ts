@@ -112,7 +112,7 @@ export interface CreateAppResp {
   BizId?: number | undefined;
   AppName?: string | undefined;
   ProjectId?: number | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   CreateTime?: number | undefined;
   RealtimeSpeechConf?: RealtimeSpeechConf | undefined;
   VoiceMessageConf?: VoiceMessageConf | undefined;

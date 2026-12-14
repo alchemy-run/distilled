@@ -46,7 +46,7 @@ export interface AddDeviceRequest {
 export interface Device {
   ProductId?: string | undefined;
   DeviceName?: string | undefined;
-  DeviceSecret?: string | Redacted.Redacted<string> | undefined;
+  DeviceSecret?: Redacted.Redacted<string> | undefined;
   UpdateTime?: string | undefined;
   CreateTime?: string | undefined;
   DeviceInfo?: string | undefined;
@@ -117,7 +117,7 @@ export interface Product {
   DataTemplate?: DataTemplateList | undefined;
   DataProtocol?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CommProtocol?: string | undefined;
   Qps?: number | undefined;
   Region?: string | undefined;
@@ -305,7 +305,7 @@ export interface AppGetTokenRequest {
   region?: string | undefined;
 }
 export interface AppGetTokenResponse {
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AppGetUserRequest {
@@ -533,7 +533,7 @@ export interface GetDevicesRequest {
 export interface DeviceEntry {
   ProductId?: string | undefined;
   DeviceName?: string | undefined;
-  DeviceSecret?: string | Redacted.Redacted<string> | undefined;
+  DeviceSecret?: Redacted.Redacted<string> | undefined;
   CreateTime?: string | undefined;
 }
 export type DeviceEntryList = Array<DeviceEntry>;

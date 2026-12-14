@@ -2359,7 +2359,7 @@ export interface GenerateChatTokenResponse {
   /** The time at which the chat token expires. */
   expireTime?: string | undefined;
   /** The session scoped token for chat widget to authenticate with Session APIs. */
-  chatToken?: string | Redacted.Redacted<string> | undefined;
+  chatToken?: Redacted.Redacted<string> | undefined;
 }
 /** Request message for SessionService.GenerateOnboardingSuggestions. */
 export interface GenerateOnboardingSuggestionsRequest {

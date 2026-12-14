@@ -1538,7 +1538,7 @@ export interface CredentialApplication {
   /** Client ID key, to be used for obtaining OAuth tokens. */
   client_id: string;
   /** Client secret key, to be used for obtaining OAuth tokens. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire. */
   client_secret_expires_at?: number | undefined;
 }
@@ -2690,7 +2690,7 @@ export interface ObtainTokenRequest {
 }
 export interface Token {
   /** An OAuth token to be used for authorization. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The OAuth token type. Mastodon uses `Bearer` tokens. */
   token_type: string;
   /** The OAuth scopes granted by this token, space-separated. */

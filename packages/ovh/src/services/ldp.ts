@@ -743,7 +743,7 @@ export interface DbaasLogsEncryptionKey {
   /** Encryption Key algorithm */
   algorithm?: DbaasLogsEncryptionKeyAlgorithmEnum | undefined;
   /** Encryption Key content */
-  content: string | Redacted.Redacted<string>;
+  content: Redacted.Redacted<string>;
   /** Encryption Key creation date */
   createdAt?: string | undefined;
   /** Encryption Key ID */
@@ -922,7 +922,7 @@ export interface DbaasLogsServiceMetric {
   /** Metrics server url */
   host?: string | undefined;
   /** Metrics credentials */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetDbaasLogOperationRequest {
   /** Service name */
@@ -1399,7 +1399,7 @@ export interface DbaasLogsToken {
   /** Token last update */
   updatedAt?: string | null | undefined;
   /** Token value */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ListDbaasLogClusterRequest {
   /** Service name */

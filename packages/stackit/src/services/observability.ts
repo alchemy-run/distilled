@@ -148,7 +148,7 @@ export interface CreateAlertConfigReceiverRequest {
 }
 export interface EmailConfig {
   authIdentity?: string | undefined;
-  authPassword?: string | Redacted.Redacted<string> | undefined;
+  authPassword?: Redacted.Redacted<string> | undefined;
   authUsername?: string | undefined;
   from?: string | undefined;
   sendResolved?: boolean | undefined;
@@ -157,7 +157,7 @@ export interface EmailConfig {
 }
 export type ReceiversEmailConfigsList = Array<EmailConfig>;
 export interface OpsgenieConfig {
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   apiUrl?: string | undefined;
   priority?: string | undefined;
   sendResolved?: boolean | undefined;
@@ -439,7 +439,7 @@ export interface CreateCredentialsRequest {
 }
 export interface Credentials {
   description?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface CreateCredentialsResponse {
@@ -458,7 +458,7 @@ export interface CreateElasticsearchCheckRequest {
 }
 export interface ElasticsearchCheckChildResponse {
   id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   server: string;
   username?: string | undefined;
 }
@@ -611,7 +611,7 @@ export interface CreateRabbitmqCheckRequest {
 }
 export interface RabbitMQCheckChildResponse {
   id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   url: string;
   username?: string | undefined;
 }
@@ -787,7 +787,7 @@ export interface CreateScrapeConfigRequest {
   tlsConfig?: CreateScrapeConfigRequestHttpSdConfigsItemOauth2TlsConfig | undefined;
 }
 export interface BasicAuth {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export type OAuth2ScopesList = Array<string>;
@@ -796,7 +796,7 @@ export interface TLSConfig {
 }
 export interface OAuth2 {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   scopes?: OAuth2ScopesList | undefined;
   tlsConfig?: TLSConfig | undefined;
   tokenUrl: string;
@@ -840,7 +840,7 @@ export interface StaticConfigs {
 export type JobStaticConfigsList = Array<StaticConfigs>;
 export interface Job {
   basicAuth?: BasicAuth | undefined;
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   honorLabels?: boolean | undefined;
   honorTimeStamps?: boolean | undefined;
   httpSdConfigs?: JobHttpSdConfigsList | undefined;
@@ -1023,11 +1023,11 @@ export interface GetAlertConfigsRequest {
   instanceId: string;
 }
 export interface Global {
-  opsgenieApiKey?: string | Redacted.Redacted<string> | undefined;
+  opsgenieApiKey?: Redacted.Redacted<string> | undefined;
   opsgenieApiUrl?: string | undefined;
   resolveTimeout?: string | undefined;
   smtpAuthIdentity?: string | undefined;
-  smtpAuthPassword?: string | Redacted.Redacted<string> | undefined;
+  smtpAuthPassword?: Redacted.Redacted<string> | undefined;
   smtpAuthUsername?: string | undefined;
   smtpFrom?: string | undefined;
   smtpSmarthost?: string | undefined;
@@ -1122,7 +1122,7 @@ export interface GrafanaOauth {
   enabled: boolean;
   name?: string | undefined;
   oauthClientId: string;
-  oauthClientSecret: string | Redacted.Redacted<string>;
+  oauthClientSecret: Redacted.Redacted<string>;
   roleAttributePath: string;
   roleAttributeStrict?: boolean | undefined;
   scopes?: string | undefined;
@@ -1164,7 +1164,7 @@ export interface InstanceSensitiveData {
   alertingUrl: string;
   cluster: string;
   grafanaAdminEnabled: boolean;
-  grafanaAdminPassword?: string | Redacted.Redacted<string> | undefined;
+  grafanaAdminPassword?: Redacted.Redacted<string> | undefined;
   grafanaAdminUser?: string | undefined;
   grafanaPublicReadAccess: boolean;
   grafanaUrl: string;

@@ -879,7 +879,7 @@ export interface ManagedClusterProperties {
   /** VM admin user name. */
   adminUserName: string;
   /** VM admin user password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Load balancing rules that are applied to the public load balancer of the cluster. */
   loadBalancingRules?: ManagedClusterPropertiesLoadBalancingRulesList | undefined;
   /** Setting this to true enables RDP access to the VM. The default NSG rule opens RDP port to Internet which can be overridden with custom Network Security Rules. The default value for this setting is false. */

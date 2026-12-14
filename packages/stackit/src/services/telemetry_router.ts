@@ -110,7 +110,7 @@ export interface CreateAccessTokenResponse {
   id: string;
   status: CreateAccessTokenResponseStatus;
   /** The generated access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export type CreateDestinationRequestRegionId = "eu01" | "eu02";
 /** Type of the destination. */

@@ -186,7 +186,7 @@ export interface Archive {
   lastBackupCreatedAt?: string | undefined;
   lastSeenAt?: string | undefined;
   /** If this field is true, it means that any of encryption algorithm has been chosen. */
-  protectedByPassword: string | Redacted.Redacted<string>;
+  protectedByPassword: Redacted.Redacted<boolean>;
   encryptionAlgorithm: ArchiveEncryptionAlgorithm;
   actions: ArchiveActionList;
   /** Backup plan ID. */

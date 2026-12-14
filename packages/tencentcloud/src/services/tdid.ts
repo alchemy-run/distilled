@@ -39,7 +39,7 @@ export interface CreateDisclosedCredentialRequest {
   region?: string | undefined;
 }
 export interface CreateDisclosedCredentialResponse {
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export type StringList = Array<string>;
@@ -199,7 +199,7 @@ export interface IssueCredentialRequest {
   region?: string | undefined;
 }
 export interface IssueCredentialResponse {
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface QueryAuthorityInfoRequest {

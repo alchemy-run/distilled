@@ -190,7 +190,7 @@ export interface SslGatewaySslGatewayWithIAM {
   /** The IPv6 you need to put in the AAAA field of your domain name */
   ipv6?: string | null | undefined;
   /** The metrics token associated with your SSL Gateway */
-  metricsToken?: string | Redacted.Redacted<string> | null | undefined;
+  metricsToken?: Redacted.Redacted<string> | null | undefined;
   /** Current offer for your SSL Gateway */
   offer?: SslGatewayOfferEnum | undefined;
   /** Custom reverse for your SSL Gateway */

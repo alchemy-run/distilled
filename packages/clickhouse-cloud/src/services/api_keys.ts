@@ -117,7 +117,7 @@ export interface ApiKeyPostResponse {
   /** Generated key ID. Provided only if there was no 'hashData' in the request. */
   keyId?: string | undefined;
   /** Generated key secret. Provided only if there was no 'hashData' in the request. */
-  keySecret?: string | Redacted.Redacted<string> | undefined;
+  keySecret?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteApiKeyRequest {
   /** ID of the organization that owns the key. */

@@ -569,7 +569,7 @@ export interface Account {
   ReadonlyPolicy?: StringList | undefined;
   Status?: number | undefined;
   CreateTime?: string | undefined;
-  PasswordLastModifiedTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordLastModifiedTime?: Redacted.Redacted<string> | undefined;
 }
 export type AccountList = Array<Account>;
 export interface DescribeInstanceAccountResponse {

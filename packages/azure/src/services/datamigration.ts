@@ -865,7 +865,7 @@ export interface AzureBlob {
   /** Resource Id of the storage account where backups are stored. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** Blob container name where backups are stored. */
   blobContainerName?: string | undefined;
 }
@@ -1537,7 +1537,7 @@ export interface ProjectPropertiesSourceConnectionInfo {
   /** User name */
   userName?: string | undefined;
   /** Password credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Defines the connection properties of a server */
 export type ProjectPropertiesTargetConnectionInfo = ProjectPropertiesSourceConnectionInfo;
@@ -2164,9 +2164,9 @@ export interface ListSqlMigrationServiceAuthKeysRequest {
 /** An authentication key. */
 export interface AuthenticationKeys {
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSqlMigrationServiceByResourceGroupRequest {
   /** Subscription ID that identifies an Azure subscription. */
@@ -2376,9 +2376,16 @@ export type ProjectsCreateOrUpdateRequestTagsMap = { [key: string]: string | und
 export type ProjectPropertiesInputAzureAuthenticationInfo =
   ProjectPropertiesAzureAuthenticationInfo;
 /** Defines the connection properties of a server */
-export type ProjectPropertiesInputSourceConnectionInfo = ProjectPropertiesSourceConnectionInfo;
+export interface ProjectPropertiesInputSourceConnectionInfo {
+  /** Type of connection info */
+  type: string;
+  /** User name */
+  userName?: string | undefined;
+  /** Password credential. */
+  password?: string | Redacted.Redacted<string> | undefined;
+}
 /** Defines the connection properties of a server */
-export type ProjectPropertiesInputTargetConnectionInfo = ProjectPropertiesSourceConnectionInfo;
+export type ProjectPropertiesInputTargetConnectionInfo = ProjectPropertiesInputSourceConnectionInfo;
 /** List of DatabaseInfo */
 export type ProjectPropertiesInputDatabasesInfoList = Array<DatabaseInfo>;
 /** Project-specific properties */
@@ -2390,9 +2397,9 @@ export interface ProjectPropertiesInput {
   /** Target platform for the project */
   targetPlatform: ProjectTargetPlatform | (string & {});
   /** Defines the connection properties of a server */
-  sourceConnectionInfo?: ProjectPropertiesSourceConnectionInfo | undefined;
+  sourceConnectionInfo?: ProjectPropertiesInputSourceConnectionInfo | undefined;
   /** Defines the connection properties of a server */
-  targetConnectionInfo?: ProjectPropertiesSourceConnectionInfo | undefined;
+  targetConnectionInfo?: ProjectPropertiesInputSourceConnectionInfo | undefined;
   /** List of DatabaseInfo */
   databasesInfo?: ProjectPropertiesInputDatabasesInfoList | undefined;
 }
@@ -2489,9 +2496,9 @@ export interface RegenAuthKeys {
   /** The name of authentication key to generate. */
   keyName?: string | undefined;
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 export interface RetryDatabaseMigrationsSqlDbRequest {
   /** Subscription ID that identifies an Azure subscription. */

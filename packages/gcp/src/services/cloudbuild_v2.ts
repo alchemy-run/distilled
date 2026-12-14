@@ -131,7 +131,7 @@ export interface FetchReadTokenResponse {
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Message for fetching SCM read/write token. */
 export type FetchReadWriteTokenRequest = FetchReadTokenRequest;
@@ -146,7 +146,7 @@ export interface AccessReadWriteTokenProjectsLocationsConnectionsRepositoriesReq
 /** Message for responding to get read/write token. */
 export interface FetchReadWriteTokenResponse {
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
 }

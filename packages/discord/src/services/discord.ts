@@ -308,11 +308,11 @@ export interface BotPartnerSdkTokenRequest {
 export type ProvisionalTokenResponseScopesList = Array<string>;
 export interface ProvisionalTokenResponse {
   token_type: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope: string;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  id_token: Redacted.Redacted<string>;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   scopes?: ProvisionalTokenResponseScopesList | null | undefined;
   expires_at_s?: number | null | undefined;
 }
@@ -4066,7 +4066,7 @@ export interface GuildIncomingWebhookResponse {
   name: string;
   type: WebhookTypes;
   user?: UserResponse | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
 }
 export interface CrosspostMessageRequest {

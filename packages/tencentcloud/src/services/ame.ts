@@ -63,7 +63,7 @@ export interface ChorusClip {
 export type ChorusClipList = Array<ChorusClip>;
 export interface KTVMusicDetailInfo {
   KTVMusicBaseInfo?: KTVMusicBaseInfo | undefined;
-  PlayToken?: string | Redacted.Redacted<string> | undefined;
+  PlayToken?: Redacted.Redacted<string> | undefined;
   LyricsUrl?: string | undefined;
   DefinitionInfoSet?: KTVMusicDefinitionInfoList | undefined;
   MidiJsonUrl?: string | undefined;
@@ -274,7 +274,7 @@ export interface DescribeKTVMusicDetailRequest {
 }
 export interface DescribeKTVMusicDetailResponse {
   KTVMusicBaseInfo?: KTVMusicBaseInfo | undefined;
-  PlayToken?: string | Redacted.Redacted<string> | undefined;
+  PlayToken?: Redacted.Redacted<string> | undefined;
   LyricsUrl?: string | undefined;
   DefinitionInfoSet?: KTVMusicDefinitionInfoList | undefined;
   MidiJsonUrl?: string | undefined;

@@ -236,7 +236,7 @@ export interface GetReplicationTokenRequest {
 }
 export interface GetReplicationTokenResponse {
   /** Replication token value. */
-  replicationToken: string | Redacted.Redacted<string>;
+  replicationToken: Redacted.Redacted<string>;
 }
 export interface GetSynchronizationSettingsRequest {
   /** ID of the subject container. */
@@ -259,7 +259,7 @@ export interface LdapSettings {
   /** Value of `account_disabled_attribute` meaning the account is enabled. */
   accountEnabledValue: string;
   /** Name of the LDAP attribute the agent writes the new password to during password writeback. */
-  passwordAttribute: string | Redacted.Redacted<string>;
+  passwordAttribute: Redacted.Redacted<string>;
   /** Delta synchronization mode. */
   deltaSyncMode: LdapDeltaSyncMode;
   /** Enables the AD-extension matching rule 1.2.840.113556.1.4.1941 for the group-DN membership filter. */
@@ -287,7 +287,7 @@ export interface GetSynchronizationSettingsResponse {
   /** Domain replacement configuration. */
   replacementDomain: string;
   /** Enables password writeback feature. */
-  enablePasswordWriteback: string | Redacted.Redacted<string>;
+  enablePasswordWriteback: Redacted.Redacted<boolean>;
   /** Settings for generic LDAP synchronization source. Empty for Active Directory source. Required and fully populated for generic LDAP source. */
   ldapSettings?: LdapSettings | undefined;
 }

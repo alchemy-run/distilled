@@ -9509,7 +9509,7 @@ export interface SecurityCloneApiKeyRequest {
 }
 export interface SecurityCloneApiKeyResponse {
   /** The generated API key value for the cloned key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** The unique ID of the cloned API key. */
@@ -9517,7 +9517,7 @@ export interface SecurityCloneApiKeyResponse {
   /** The name of the cloned API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 export interface SecurityCloneApiKey1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
@@ -9533,7 +9533,7 @@ export interface SecurityCloneApiKey1Request {
 }
 export interface SecurityCloneApiKey1Response {
   /** The generated API key value for the cloned key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** The unique ID of the cloned API key. */

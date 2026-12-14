@@ -168,7 +168,7 @@ export interface Endpoint {
   Ip?: string | undefined;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   CvmInstanceId?: string | undefined;
   UniqDcgId?: string | undefined;

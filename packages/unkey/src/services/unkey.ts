@@ -300,7 +300,7 @@ export interface KeyResponseData {
   credits?: KeyCreditsData | undefined;
   identity?: Identity | undefined;
   /** Decrypted key value (only when decrypt=true). */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   ratelimits?: KeyResponseDataRatelimitsList | undefined;
 }
 /** Array of API keys with complete configuration and metadata. */
@@ -334,9 +334,9 @@ export interface CliExchangeTokenRequest {
 /** Session credentials returned by a successful token exchange. */
 export interface V2CliExchangeTokenResponseData {
   /** Short-lived access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Rotating refresh token. Store it. It is returned only once. */
-  refreshToken: string | Redacted.Redacted<string>;
+  refreshToken: Redacted.Redacted<string>;
   /** Seconds until the access token expires. Access tokens last 15 minutes. */
   expiresIn: number;
   /** Workspace the session belongs to. */
@@ -2764,7 +2764,7 @@ export interface PortalExchangeCodeRequest {
 }
 export interface V2PortalExchangeCodeResponseData {
   /** The portal access token. Store this as an httpOnly cookie for subsequent portal requests. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Unix timestamp in milliseconds when the access token expires (24 hours from creation). */
   expiresAt: number;
 }

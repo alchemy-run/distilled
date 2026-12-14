@@ -327,7 +327,7 @@ export interface ExchangeDnsTokenRequest {
 }
 export interface TokenResponse {
   expires_at: number;
-  registry_token: string | Redacted.Redacted<string>;
+  registry_token: Redacted.Redacted<string>;
 }
 export interface ExchangeDnsTokenV0Request {
   /** Domain name */

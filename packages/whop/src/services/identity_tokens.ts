@@ -98,7 +98,7 @@ export interface CreateIdentityTokenResponse {
   /** When the identity token expires, as an ISO 8601 timestamp. */
   expires_at: string;
   /** The identity token, a signed JWT. Send it to the service named in `audience`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */

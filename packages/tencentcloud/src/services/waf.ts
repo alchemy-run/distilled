@@ -1554,7 +1554,7 @@ export interface ApiSecAttackSource {
   AttackCount?: number | undefined;
   MissUserName?: string | undefined;
   AttackDetail?: StringList | undefined;
-  MissPassword?: string | Redacted.Redacted<string> | undefined;
+  MissPassword?: Redacted.Redacted<string> | undefined;
   EventDescription?: string | undefined;
   EventDescriptionEng?: string | undefined;
   Sample?: ApiEventSample | undefined;
@@ -2073,7 +2073,7 @@ export interface BotSceneActionRule {
 export type BotSceneActionRuleList = Array<BotSceneActionRule>;
 export interface SecretInfo {
   SecretSource?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   FileName?: string | undefined;
 }
 export interface TokenRuleEntryValue {
@@ -2552,7 +2552,7 @@ export interface DomainsPartInfo {
   IsWebsocket?: number | undefined;
   LoadBalance?: number | undefined;
   Mode?: number | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   SSLId?: string | undefined;
   UpstreamDomain?: string | undefined;
   UpstreamType?: number | undefined;
@@ -2583,9 +2583,9 @@ export interface DomainsPartInfo {
   GmType?: number | undefined;
   GmCertType?: number | undefined;
   GmCert?: string | undefined;
-  GmPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmPrivateKey?: Redacted.Redacted<string> | undefined;
   GmEncCert?: string | undefined;
-  GmEncPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  GmEncPrivateKey?: Redacted.Redacted<string> | undefined;
   GmSSLId?: string | undefined;
   Labels?: StringList | undefined;
   ProbeStatus?: number | undefined;
@@ -3501,7 +3501,7 @@ export interface PostCKafkaFlowInfo {
   Compression?: string | undefined;
   SASLEnable?: number | undefined;
   SASLUser?: string | undefined;
-  SASLPassword?: string | Redacted.Redacted<string> | undefined;
+  SASLPassword?: Redacted.Redacted<string> | undefined;
   Content?: string | undefined;
   VipType?: number | undefined;
   WriteConfig?: FieldWriteConfig | undefined;
@@ -3800,7 +3800,7 @@ export interface DescribeSpartaProtectionInfoResponse {
   SrcList?: StringList | undefined;
   CertType?: string | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   Sslid?: string | undefined;
   IsCdn?: string | undefined;
   GrayAreas?: StringList | undefined;

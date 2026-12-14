@@ -791,7 +791,7 @@ export interface ResetAdminPasswordProjectsLocationsGlobalDomainsRequest {
 /** Response message for ResetAdminPassword */
 export interface ResetAdminPasswordResponse {
   /** A random password. See admin for more information. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** RestoreDomainRequest is the request received by RestoreDomain rpc */
 export interface RestoreDomainRequest {

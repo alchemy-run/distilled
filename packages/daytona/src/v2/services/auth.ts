@@ -221,7 +221,7 @@ export interface ExchangeTokenRequest {
 /** A platform access token. */
 export interface TokenExchange {
   /** Project- or organization-scoped access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Token lifetime in seconds (default 300). */
   expires_in: number;
   /** Always `urn:ietf:params:oauth:token-type:access_token`. */

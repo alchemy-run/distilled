@@ -1519,7 +1519,7 @@ export interface DomainConfigurationsCustomFields {
   /** Domain name audience */
   audience?: string | null | undefined;
   /** Auth Info */
-  authInfo?: string | Redacted.Redacted<string> | null | undefined;
+  authInfo?: Redacted.Redacted<string> | null | undefined;
   /** Purposes of the domain */
   isFor?: DomainConfigurationsCustomFieldsIsForList | null | undefined;
   /** Domain name other purpose */

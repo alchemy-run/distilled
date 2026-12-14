@@ -562,7 +562,7 @@ export interface DescribeBusinessResourceData {
   URLPath?: string | undefined;
   ReachableType?: number | undefined;
   APISecretName?: string | undefined;
-  APISecretKey?: string | Redacted.Redacted<string> | undefined;
+  APISecretKey?: Redacted.Redacted<string> | undefined;
   EnableSensitiveRes?: number | undefined;
   EnableIPPolicy?: number | undefined;
   IPPolicyAttr?: number | undefined;

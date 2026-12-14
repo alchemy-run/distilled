@@ -2801,7 +2801,7 @@ export interface CreateSecurityGuestTokenRequest {
   user?: User2 | undefined;
 }
 export interface CreateSecurityGuestTokenResponse {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSecurityPasswordRecoveryRequest {
   email: string;
@@ -7993,8 +7993,8 @@ export interface LoginSecurityRequest {
   username?: string | undefined;
 }
 export interface LoginSecurityResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Filter operator being mirrored. Only operators the preview can construct are accepted: TEMPORAL_RANGE is mirrored by the query path as two bounds decomposed from a since/until pair, which this request has no way to express. */
 export type PreviewDatasetPartitionMappingRequestOperator = "<" | "<=" | "==" | ">" | ">=" | "IN";
@@ -10447,7 +10447,7 @@ export interface PutWidgetResponse {
 export interface RefreshSecurityRequest {}
 export interface RefreshSecurityResponse {
   /** A new refreshed access token */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetSecurityPasswordRecoveryRequest {
   password: string | Redacted.Redacted<string>;

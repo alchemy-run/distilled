@@ -1710,8 +1710,8 @@ export interface DescribeAggregatedMetricsFilesCredentialRequest {
 }
 export interface EvaluationCOSCredential {
   TempSecretId?: string | undefined;
-  TempSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TempSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   StartTime?: number | undefined;
   Expiration?: string | undefined;
@@ -3324,7 +3324,7 @@ export interface ServiceCallInfo {
   OuterHttpAddr?: string | null | undefined;
   OuterHttpsAddr?: string | null | undefined;
   AppKey?: string | null | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | null | undefined;
+  AppSecret?: Redacted.Redacted<string> | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
 }
 export interface InferGatewayCallInfo {
@@ -3339,7 +3339,7 @@ export interface DefaultNginxGatewayCallInfo {
 }
 export interface TJCallInfo {
   HttpAddr?: string | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   CallExample?: string | null | undefined;
 }
 export interface IngressPrivateLinkInfo {
@@ -3401,7 +3401,7 @@ export interface ServiceCallInfoV2 {
   ServiceGroupId?: string | null | undefined;
   InternetEndpoint?: string | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | null | undefined;
+  AuthToken?: Redacted.Redacted<string> | null | undefined;
   AuthTokens?: AuthTokenList | undefined;
   EnableLimit?: boolean | undefined;
   GrpcHost?: string | undefined;

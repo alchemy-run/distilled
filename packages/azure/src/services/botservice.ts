@@ -240,7 +240,7 @@ export interface BotProperties {
   /** The Application Insights key */
   developerAppInsightKey?: string | undefined;
   /** The Application Insights Api Key */
-  developerAppInsightsApiKey?: string | Redacted.Redacted<string> | undefined;
+  developerAppInsightsApiKey?: Redacted.Redacted<string> | undefined;
   /** The Application Insights App Id */
   developerAppInsightsApplicationId?: string | undefined;
   /** Collection of LUIS App Ids */
@@ -262,7 +262,7 @@ export interface BotProperties {
   /** Whether the bot is developerAppInsightsApiKey set */
   isDeveloperAppInsightsApiKeySet?: boolean | undefined;
   /** Token used to migrate non Azure bot to azure subscription */
-  migrationToken?: string | Redacted.Redacted<string> | undefined;
+  migrationToken?: Redacted.Redacted<string> | undefined;
   /** Opt-out of local authentication and ensure only MSI and AAD can be used exclusively for authentication. */
   disableLocalAuth?: boolean | undefined;
   /** The channel schema transformation version for the bot */
@@ -274,11 +274,11 @@ export interface BotProperties {
   /** The hint to browser (e.g. protocol handler) on how to open the bot for authoring */
   openWithHint?: string | undefined;
   /** The hint (e.g. keyVault secret resourceId) on how to fetch the app secret */
-  appPasswordHint?: string | Redacted.Redacted<string> | undefined;
+  appPasswordHint?: Redacted.Redacted<string> | undefined;
   /** Provisioning state of the resource */
   provisioningState?: string | undefined;
   /** Publishing credentials of the resource */
-  publishingCredentials?: string | Redacted.Redacted<string> | undefined;
+  publishingCredentials?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateBotResponse {
   /** Specifies the resource ID. */
@@ -373,7 +373,7 @@ export interface ConnectionSettingProperties {
   /** Setting Id set by the service for the Connection Setting. */
   settingId?: string | undefined;
   /** Client Secret associated with the Connection Setting */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Scopes associated with the Connection Setting */
   scopes?: string | undefined;
   /** Service Provider Id associated with the Connection Setting */
@@ -1024,13 +1024,13 @@ export type FacebookChannelPropertiesPagesList = Array<FacebookPage>;
 /** The parameters to provide for the Facebook channel. */
 export interface FacebookChannelProperties {
   /** Verify token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  verifyToken?: string | Redacted.Redacted<string> | undefined;
+  verifyToken?: Redacted.Redacted<string> | undefined;
   /** The list of Facebook pages */
   pages?: FacebookChannelPropertiesPagesList | undefined;
   /** Facebook application id */
   appId: string;
   /** Facebook application secret. Value only returned through POST to the action Channel List API, otherwise empty. */
-  appSecret?: string | Redacted.Redacted<string> | undefined;
+  appSecret?: Redacted.Redacted<string> | undefined;
   /** Callback Url */
   callbackUrl?: string | undefined;
   /** Whether this channel is enabled for the bot */
@@ -1254,9 +1254,9 @@ export interface SlackChannelProperties {
   /** The Slack client id */
   clientId?: string | undefined;
   /** The Slack client secret. Value only returned through POST to the action Channel List API, otherwise empty. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The Slack verification token. Value only returned through POST to the action Channel List API, otherwise empty. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** The Slack permission scopes. */
   scopes?: string | undefined;
   /** The Slack landing page Url */
@@ -1270,7 +1270,7 @@ export interface SlackChannelProperties {
   /** Whether this channel is validated for the bot */
   IsValidated?: boolean | undefined;
   /** The Slack signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Whether this channel is enabled for the bot */
   isEnabled: boolean;
 }
@@ -1294,9 +1294,9 @@ export interface LineRegistration {
   /** Id generated for the line channel registration */
   generatedId?: string | undefined;
   /** Secret for the line channel registration */
-  channelSecret?: string | Redacted.Redacted<string> | undefined;
+  channelSecret?: Redacted.Redacted<string> | undefined;
   /** Access token for the line channel registration */
-  channelAccessToken?: string | Redacted.Redacted<string> | undefined;
+  channelAccessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The list of line channel registrations */
 export type LineChannelPropertiesLineRegistrationsList = Array<LineRegistration>;

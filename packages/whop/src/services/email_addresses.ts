@@ -125,7 +125,7 @@ export interface EmailAddress {
   /** Email address ID, prefixed `emaddr_`. */
   id: string;
   /** The password mail apps sign in to the mailbox with over IMAP and SMTP, using the address as the username. `null` unless you can use the mailbox: you own it, or nobody owns it and you have `email:read` and `email:send`. */
-  password: string | Redacted.Redacted<string> | null;
+  password: Redacted.Redacted<string> | null;
   /** When the address was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** ID of the team member who owns the mailbox, prefixed `user_`. Only they can read it or send from it. `null` when the whole account shares it. */

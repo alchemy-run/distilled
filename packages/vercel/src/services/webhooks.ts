@@ -353,7 +353,7 @@ export interface CreateWebhookResponse {
   /** The ID of the projects the webhook is associated with */
   projectIds?: CreateWebhookResponseProjectIdsList | undefined;
   /** The webhook secret used to sign the payload */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A number containing the date when the webhook was updated in in milliseconds */
   updatedAt: number;
   /** A string with the URL of the webhook */

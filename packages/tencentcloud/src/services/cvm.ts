@@ -225,7 +225,7 @@ export interface KeyPair {
   ProjectId?: number | undefined;
   Description?: string | undefined;
   PublicKey?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   AssociatedInstanceIds?: StringList | undefined;
   CreatedTime?: string | undefined;
   Tags?: TagList | undefined;

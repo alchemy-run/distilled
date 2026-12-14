@@ -148,9 +148,9 @@ export interface GetClusterRequest {
 export interface ClusterCredentials {
   status?: string | undefined;
   user?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   dbname?: string | undefined;
-  pgbouncer_uri?: string | Redacted.Redacted<string> | undefined;
+  pgbouncer_uri?: Redacted.Redacted<string> | undefined;
 }
 export interface GetClusterResponse {
   data?: ManagedCluster | undefined;
@@ -166,7 +166,7 @@ export interface GetUserCredentialsRequest {
 export interface GetUserCredentialsResponseData {
   username?: string | undefined;
   user?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetUserCredentialsResponse {
   data?: GetUserCredentialsResponseData | undefined;

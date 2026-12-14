@@ -5270,7 +5270,7 @@ export interface OwnershipVoucherValidationDetails {
 /** Details for ownership voucher. */
 export interface OwnershipVoucherDetails {
   /** Ownership voucher in base64 encoded format */
-  ownershipVoucher: string | Redacted.Redacted<string>;
+  ownershipVoucher: Redacted.Redacted<string>;
   /** Owner key type */
   ownerKeyType: OwnerKeyType;
   /** Ownership Voucher Validation Details */
@@ -5980,7 +5980,7 @@ export interface GalleryImageProperties {
   /** Storage ContainerID of the storage container to be used for gallery image */
   containerId?: string | undefined;
   /** location of the image the gallery image should be created from */
-  imagePath?: string | Redacted.Redacted<string> | undefined;
+  imagePath?: Redacted.Redacted<string> | undefined;
   /** Operating system type that the gallery image uses [Windows, Linux] */
   osType: GalleryImagePropertiesOsType;
   /** Datasource for the gallery image when provisioning with cloud-init [NoCloud, Azure] */
@@ -6028,7 +6028,7 @@ export interface GenerateArcSettingsPasswordRequest {
   arcSettingName: string;
 }
 export interface PasswordCredential {
-  secretText?: string | Redacted.Redacted<string> | undefined;
+  secretText?: Redacted.Redacted<string> | undefined;
   keyId?: string | undefined;
   startDateTime?: string | undefined;
   endDateTime?: string | undefined;
@@ -7889,7 +7889,7 @@ export interface VirtualMachineInstancePropertiesOsProfileWindowsConfiguration {
 /** OsProfile - describes the configuration of the operating system and sets login data */
 export interface VirtualMachineInstancePropertiesOsProfile {
   /** AdminPassword - admin password */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** AdminUsername - admin username */
   adminUsername?: string | undefined;
   /** ComputerName - name of the compute */
@@ -11039,8 +11039,18 @@ export type VirtualMachineInstancePropertiesInputOsProfileLinuxConfiguration =
 export type VirtualMachineInstancePropertiesInputOsProfileWindowsConfiguration =
   VirtualMachineInstancePropertiesOsProfileWindowsConfiguration;
 /** OsProfile - describes the configuration of the operating system and sets login data */
-export type VirtualMachineInstancePropertiesInputOsProfile =
-  VirtualMachineInstancePropertiesOsProfile;
+export interface VirtualMachineInstancePropertiesInputOsProfile {
+  /** AdminPassword - admin password */
+  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  /** AdminUsername - admin username */
+  adminUsername?: string | undefined;
+  /** ComputerName - name of the compute */
+  computerName?: string | undefined;
+  /** LinuxConfiguration - linux specific configuration values for the virtual machine instance */
+  linuxConfiguration?: VirtualMachineInstancePropertiesOsProfileLinuxConfiguration | undefined;
+  /** Windows Configuration for the virtual machine instance */
+  windowsConfiguration?: VirtualMachineInstancePropertiesOsProfileWindowsConfiguration | undefined;
+}
 export type VirtualMachineInstancePropertiesInputSecurityProfileUefiSettings =
   VirtualMachineInstancePropertiesSecurityProfileUefiSettings;
 /** Specifies the SecurityType of the virtual machine. EnableTPM and SecureBootEnabled must be set to true for SecurityType to function. */
@@ -11097,7 +11107,7 @@ export interface VirtualMachineInstancePropertiesInput {
   /** NetworkProfile - describes the network configuration the virtual machine instance */
   networkProfile?: VirtualMachineInstancePropertiesInputNetworkProfile | undefined;
   /** OsProfile - describes the configuration of the operating system and sets login data */
-  osProfile?: VirtualMachineInstancePropertiesOsProfile | undefined;
+  osProfile?: VirtualMachineInstancePropertiesInputOsProfile | undefined;
   /** SecurityProfile - Specifies the security settings for the virtual machine instance. */
   securityProfile?: VirtualMachineInstancePropertiesInputSecurityProfile | undefined;
   /** StorageProfile - contains information about the disks and storage information for the virtual machine instance */

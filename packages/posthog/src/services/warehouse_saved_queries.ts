@@ -788,7 +788,7 @@ export interface SavedQueryRenamePlan {
   /** The saved joins that name this model as their source or joining table. The rename changes that name to the new one. */
   joins: SavedQueryRenamePlanJoinsList;
   /** Send this back to the `rename` action to apply this plan. */
-  plan_token: string | Redacted.Redacted<string>;
+  plan_token: Redacted.Redacted<string>;
 }
 export interface WarehouseSavedQueriesResumeCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

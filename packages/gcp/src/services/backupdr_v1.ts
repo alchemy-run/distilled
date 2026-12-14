@@ -1121,7 +1121,7 @@ export interface FetchAccessTokenResponse {
   /** The location in bucket that can be used for writing. */
   writeLocation?: string | undefined;
   /** Input only. The downscoped token that was created. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface FetchFoldersLocationsResourceBackupConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */

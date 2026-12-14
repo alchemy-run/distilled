@@ -290,9 +290,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export type PortalBrand =
@@ -704,9 +704,9 @@ export type IMerchantUserPasskeysList = Array<IMerchantUserPasskey>;
 export type SsoProvider = "google";
 export interface IMerchantUser {
   email: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   scope: MerchantScope;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   passkeys?: IMerchantUserPasskeysList | undefined;
   resetNonce?: string | undefined;
   resetNonceUsed?: boolean | undefined;
@@ -722,9 +722,9 @@ export interface UboEntry {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: UboEntryRejectionReasonsList | undefined;
   ownershipPct?: number | undefined;
   isControllingPerson?: boolean | undefined;
@@ -950,7 +950,7 @@ export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAccepto
   amexEnabled?: boolean | undefined;
 }
 export interface PayarcMerchantArgs {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   merchantId?: string | undefined;
 }
 export type Country =
@@ -1429,7 +1429,7 @@ export interface ACHSettings {
 export type CitconSettingsFundPurpose = "goods" | "services" | "prizes" | "rebates" | "others";
 export interface CitconSettings {
   fundPurpose: CitconSettingsFundPurpose;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   apiKeyPreview?: string | undefined;
 }
 export interface AptpayCanadaMerchantSettings {
@@ -2179,7 +2179,7 @@ export interface VendorSettingsKoard {
   enabled?: boolean | undefined;
   apiKeyPreview?: string | undefined;
   apiKeyId?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   accountId: string;
 }
 export interface VendorSettingsTurnkey {
@@ -2217,7 +2217,7 @@ export interface VendorSettings {
   verisoul?: VerisoulVendorSettings | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -2263,7 +2263,7 @@ export interface InterchangeFees {
 }
 export interface IMerchantStringCheckbookSettings {
   merchantName: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   key: string;
   walletId: string;
   id: string;
@@ -2328,7 +2328,7 @@ export interface LinkedBankAccount {
   accountNumber: string;
   accountType: LinkedBankAccountAccountType;
   institutionName?: string | undefined;
-  plaidAccessToken: string | Redacted.Redacted<string>;
+  plaidAccessToken: Redacted.Redacted<string>;
   plaidAccountId: string;
 }
 export interface IMerchantStringProcessing {
@@ -2351,10 +2351,10 @@ export interface IMerchantString {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantStringApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -3260,7 +3260,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -3620,7 +3620,7 @@ export interface PaymentListResponseBankTransferInfo {
   reasonCode?: string | undefined;
   achAuthorizationId?: string | undefined;
   reason?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   batchedAt?: string | undefined;
   refundTransferId?: string | undefined;
   refundReview: boolean;
@@ -3670,7 +3670,7 @@ export interface PaymentListResponseIbanInfo {
   tokenSubtotal?: PaymentListResponseIbanInfoTokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: IbanPaymentStatus;
 }
 export type PaymentListResponseWireInfoTokenSubtotalAmount = string | number;
@@ -3694,7 +3694,7 @@ export interface PaymentListResponseWireInfo {
   tokenSubtotal?: PaymentListResponseWireInfoTokenSubtotal | undefined;
   transaction?: string | undefined;
   memo: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: WirePaymentStatus;
 }
 export type CashAppPaymentStatus =
@@ -3750,7 +3750,7 @@ export interface PaymentListResponsePaypalInfo {
   authorizationId?: string | undefined;
   transaction?: string | undefined;
   authOnly?: boolean | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: PayPalPaymentStatus;
 }
 export type PaymentListResponseVenmoInfoSandboxSimulations =
@@ -3786,7 +3786,7 @@ export interface PaymentListResponseVenmoInfo {
   authorizationId?: string | undefined;
   transaction?: string | undefined;
   authOnly?: boolean | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: VenmoPaymentStatus;
 }
 export type ApaCredentialType = "PHONE" | "EMAIL" | "PAN";
@@ -3803,7 +3803,7 @@ export interface PaymentListResponseApaInfo {
   rail?: string | undefined;
   transactionHash?: string | undefined;
   transaction?: string | undefined;
-  credentialValue: string | Redacted.Redacted<string>;
+  credentialValue: Redacted.Redacted<string>;
   credentialType: ApaCredentialType;
   apaTransactionId: string;
   status: ApaPaymentStatus;
@@ -4224,7 +4224,7 @@ export interface PaymentListResponseCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   authCode: string;
   status: CardPaymentStatus;
@@ -4670,7 +4670,7 @@ export interface IPaymentCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -4689,7 +4689,7 @@ export interface IPaymentBankTransferInfo {
   /** The founding `AchAuthorization.paymentId` this debit belongs to, if this is a subsequent charge. */
   achAuthorizationId?: string | undefined;
   reason?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   batchedAt?: string | undefined;
   refundTransferId?: string | undefined;
   refundReview: boolean;
@@ -4722,14 +4722,14 @@ export interface IPaymentIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
 export interface IWirePaymentInfo {
   status: WirePaymentStatus;
   processor: WireProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   memo: string;
   transaction?: string | undefined;
   tokenSubtotal?: TokenSubtotal | undefined;
@@ -4761,7 +4761,7 @@ export interface IPayPalPaymentInfo {
   merchantId: string;
   status: PayPalPaymentStatus;
   processor: PayPalProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -4792,7 +4792,7 @@ export interface IVenmoPaymentInfo {
   merchantId: string;
   status: VenmoPaymentStatus;
   processor: VenmoProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -4813,7 +4813,7 @@ export interface IApaPaymentInfo {
   processor: ApaProcessor;
   apaTransactionId: string;
   credentialType: ApaCredentialType;
-  credentialValue: string | Redacted.Redacted<string>;
+  credentialValue: Redacted.Redacted<string>;
   transaction?: string | undefined;
   transactionHash?: string | undefined;
   rail?: string | undefined;
@@ -5099,7 +5099,7 @@ export interface IPayment {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
@@ -5199,7 +5199,7 @@ export interface IPaymentStringCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -5221,7 +5221,7 @@ export interface IPaymentStringIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
@@ -5291,7 +5291,7 @@ export interface IPaymentString {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentStringDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
@@ -5557,11 +5557,11 @@ export interface PaymentWebhookData {
   invoicedNetworkFees?: Cents | undefined;
   rebate?: Cents | undefined;
   invoicedRebate?: Cents | undefined;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   last4?: string | undefined;
   bin?: string | undefined;
   networkTransactionId?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   /** PayPal/Venmo payer id captured from the approval webhook, when present. */
   payerId?: string | undefined;
   /** PayPal/Venmo payer full name captured from the approval webhook, when present. */
@@ -5584,7 +5584,7 @@ export interface PaymentWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
   subtotal: Cents;
@@ -5615,7 +5615,7 @@ export interface PaymentWebhookData3 {
   /** PayPal/Venmo payer last name captured from the approval webhook, when present. */
   payerLastName?: string | undefined;
   paymentMethod?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
@@ -5654,11 +5654,11 @@ export interface PaymentDeclinedWebhookData {
   invoicedNetworkFees?: Cents | undefined;
   rebate?: Cents | undefined;
   invoicedRebate?: Cents | undefined;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   last4?: string | undefined;
   bin?: string | undefined;
   networkTransactionId?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   /** PayPal/Venmo payer id captured from the approval webhook, when present. */
   payerId?: string | undefined;
   /** PayPal/Venmo payer full name captured from the approval webhook, when present. */
@@ -5687,7 +5687,7 @@ export interface PaymentDeclinedWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
   subtotal: Cents;
@@ -5720,7 +5720,7 @@ export interface PaymentDeclinedWebhookData3 {
   /** PayPal/Venmo payer last name captured from the approval webhook, when present. */
   payerLastName?: string | undefined;
   paymentMethod?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
@@ -5757,11 +5757,11 @@ export interface SettledWebhookData {
   invoicedNetworkFees?: Cents | undefined;
   rebate?: Cents | undefined;
   invoicedRebate?: Cents | undefined;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   last4?: string | undefined;
   bin?: string | undefined;
   networkTransactionId?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   /** PayPal/Venmo payer id captured from the approval webhook, when present. */
   payerId?: string | undefined;
   /** PayPal/Venmo payer full name captured from the approval webhook, when present. */
@@ -5790,7 +5790,7 @@ export interface SettledWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
   subtotal: Cents;
@@ -5825,7 +5825,7 @@ export interface SettledWebhookData3 {
   /** PayPal/Venmo payer last name captured from the approval webhook, when present. */
   payerLastName?: string | undefined;
   paymentMethod?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
@@ -5886,11 +5886,11 @@ export interface PaymentChargebackWebhookData {
   invoicedNetworkFees?: Cents | undefined;
   rebate?: Cents | undefined;
   invoicedRebate?: Cents | undefined;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   last4?: string | undefined;
   bin?: string | undefined;
   networkTransactionId?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   /** PayPal/Venmo payer id captured from the approval webhook, when present. */
   payerId?: string | undefined;
   /** PayPal/Venmo payer full name captured from the approval webhook, when present. */
@@ -5916,7 +5916,7 @@ export interface PaymentChargebackWebhookData3 {
   gasFees: Cents;
   fxFees: Cents;
   id: string;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   webhookInfo: AnyObject;
   subscription?: IPopulatedSubscriptionString | undefined;
   subtotal: Cents;
@@ -5950,7 +5950,7 @@ export interface PaymentChargebackWebhookData3 {
   chargebackId: string;
   respondByDate: string;
   paymentMethod?: string | undefined;
-  paymentMethodToken?: string | Redacted.Redacted<string> | undefined;
+  paymentMethodToken?: Redacted.Redacted<string> | undefined;
   reasonMessage?: string | undefined;
   presentmentTotals: WebhookTotalsBreakdown;
   settlementTotals: WebhookTotalsBreakdown;
@@ -6016,7 +6016,7 @@ export interface RefundWebhookData {
   paymentId: string;
   status: RefundStatus;
   webhookInfo?: AnyObject | null | undefined;
-  cardToken?: string | Redacted.Redacted<string> | undefined;
+  cardToken?: Redacted.Redacted<string> | undefined;
   last4?: string | undefined;
   bin?: string | undefined;
 }
@@ -6134,7 +6134,7 @@ export type PayoutAccountLinkedWebhookDataPaymentMethod = PaymentMethodPayPal | 
 /** Fired when a new PayPal/Venmo payout destination is created for a withdrawer. Only `token`, `userId`, `merchantId` and `paymentMethod` are guaranteed: `payerId` exists only for PayPal accounts linked through Log in with PayPal, and `email`/`phoneNumber` reflect whichever identifier the account was linked with. */
 export interface PayoutAccountLinkedWebhookData {
   /** Coinflow token for the payout destination, as returned by the link APIs. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The id of the withdrawer (user or business) the payout destination belongs to. If you use the `x-coinflow-user-id` header, this is that value. */
   userId: string;
   merchantId: string;
@@ -6172,7 +6172,7 @@ export type PlaidAccountStatus =
 export interface BankAccountStatusUpdatedWebhookData {
   /** The customer id, or the withdrawer's wallet, the bank account belongs to. */
   customerId: string;
-  bankAccountToken: string | Redacted.Redacted<string>;
+  bankAccountToken: Redacted.Redacted<string>;
   status: PlaidAccountStatus;
   errorCode?: string | undefined;
   errorMessage?: string | undefined;
@@ -6368,7 +6368,7 @@ export type PickIInteracExcludeKeyofIInteracVendorDataType = "interac";
 export interface PickIInteracExcludeKeyofIInteracVendorData {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: PickIInteracExcludeKeyofIInteracVendorDataType;
 }
 export type PickIPayPalExcludeKeyofIPayPalVendorDataType = "paypal";
@@ -6376,7 +6376,7 @@ export type PickIPayPalExcludeKeyofIPayPalVendorDataType = "paypal";
 export interface PickIPayPalExcludeKeyofIPayPalVendorData {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: PickIPayPalExcludeKeyofIPayPalVendorDataType;
   linkedAt?: string | undefined;
   deletedAt?: string | undefined;
@@ -6386,7 +6386,7 @@ export type PickIVenmoExcludeKeyofIVenmoVendorDataType = "venmo";
 export interface PickIVenmoExcludeKeyofIVenmoVendorData {
   isDeleted?: boolean | undefined;
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: PickIVenmoExcludeKeyofIVenmoVendorDataType;
   linkedAt?: string | undefined;
   deletedAt?: string | undefined;
@@ -6406,7 +6406,7 @@ export interface ISwiftAccountIntermediaryBank {
 }
 export interface ISwiftAccount {
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   reference: string;
   last4: string;
   accountHash: string;
@@ -6419,7 +6419,7 @@ export type ICleanPurseStringSwiftsList = Array<ISwiftAccount>;
 export interface IPixAccount {
   key: string;
   accountHash: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ICleanPurseStringPixesList = Array<IPixAccount>;
 export type PickIIbanAccountExcludeKeyofIIbanAccountVendorDataAccountOwnerNamesList = Array<string>;
@@ -6445,7 +6445,7 @@ export interface PickIIbanAccountExcludeKeyofIIbanAccountVendorData {
   statementFileKey?: string | undefined;
   statementUploadedAt?: string | undefined;
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   reference: string;
   sortCode: string;
   bic?: string | undefined;
@@ -6455,7 +6455,7 @@ export type DisbursementStatus = "Immediate" | "Business Day" | "Ineligible" | "
 export type MobileGenus = "applepay";
 export type ICleanPurseStringCardsItemsRetiredTokensList = Array<string>;
 export interface IPopulatedCard {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   funding?: Funding | undefined;
   expMonth: string;
   expYear: string;
@@ -6471,7 +6471,7 @@ export interface IPopulatedCard {
 export interface ICleanPurseStringCardsItems {
   last4: string;
   isDeleted?: boolean | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: CardType;
   disbursementStatus: DisbursementStatus;
   currency?: Currency | undefined;
@@ -6494,7 +6494,7 @@ export interface ICleanPurseStringAccountsItems {
   statementFileKey?: string | undefined;
   statementUploadedAt?: string | undefined;
   alias: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   reference: string;
   routingNumber: string;
   rtpOverride?: boolean | undefined;
@@ -6807,7 +6807,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo 
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   authCode: string;
   status: CardPaymentStatus;
@@ -6905,7 +6905,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantIbanInfo 
     | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: IbanPaymentStatus;
 }
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantWireInfoTokenSubtotalAmount =
@@ -6926,7 +6926,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantWireInfo 
     | undefined;
   transaction?: string | undefined;
   memo: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: WirePaymentStatus;
 }
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCashAppInfo =
@@ -7525,7 +7525,7 @@ export interface AdditionalVerification {
   link: string;
   reference: string;
   vendor: VerificationVendor;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
 }
 export type PendingVerificationUboLinksList = Array<AdditionalVerification>;
 export interface PendingVerification {
@@ -7625,7 +7625,7 @@ export interface PaymentWithEnhancedResponseCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   authCode: string;
   status: CardPaymentStatus;
@@ -7692,7 +7692,7 @@ export interface PaymentWithEnhancedResponseIbanInfo {
   tokenSubtotal?: PaymentWithEnhancedResponseIbanInfoTokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: IbanPaymentStatus;
 }
 export type PaymentWithEnhancedResponseWireInfoTokenSubtotalAmount = string | number;
@@ -7709,7 +7709,7 @@ export interface PaymentWithEnhancedResponseWireInfo {
   tokenSubtotal?: PaymentWithEnhancedResponseWireInfoTokenSubtotal | undefined;
   transaction?: string | undefined;
   memo: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   status: WirePaymentStatus;
 }
 export type PaymentWithEnhancedResponseCashAppInfo = PaymentListResponseCashAppInfo;

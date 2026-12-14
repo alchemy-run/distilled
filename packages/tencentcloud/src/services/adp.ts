@@ -987,7 +987,7 @@ export interface CreateSSETokenRequest {
   region?: string | undefined;
 }
 export interface CreateSSETokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface Variable {
@@ -1027,7 +1027,7 @@ export interface CreateWebSocketTokenRequest {
 }
 export interface CreateWebSocketTokenResponse {
   AppId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   UserId?: string | undefined;
   RequestId?: string | undefined;
 }

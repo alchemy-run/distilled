@@ -302,13 +302,13 @@ export interface EmailLinkSigninResponse {
   /** Expiration time of STS id token in seconds. */
   expiresIn?: string | undefined;
   /** The refresh token for the signed in user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** Whether the user is new. */
   isNewUser?: boolean | undefined;
   /** The user's email. */
   email?: string | undefined;
   /** The STS id token to login the newly signed in user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
 }
 /** Request to get the account information. */
 export interface IdentitytoolkitRelyingpartyGetAccountInfoRequest {
@@ -423,7 +423,7 @@ export type IdpConfigList = Array<IdpConfig>;
 export interface IdentitytoolkitRelyingpartyGetProjectConfigResponse {
   dynamicLinksDomain?: string | undefined;
   /** Browser API key, needed when making http request to Apiary. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Legacy reset password email template. */
   legacyResetPasswordTemplate?: EmailTemplate | undefined;
   /** Reset password email template. */
@@ -590,13 +590,13 @@ export interface SetAccountInfoResponse {
   /** The new email the user attempts to change to. */
   newEmail?: string | undefined;
   /** The user's hashed password. */
-  passwordHash?: string | Redacted.Redacted<string> | undefined;
+  passwordHash?: Redacted.Redacted<string> | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The user's profiles at the associated IdPs. */
   providerUserInfo?: SetAccountInfoResponseProviderUserInfoItemList | undefined;
   /** The Gitkit id token to login the newly sign up user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#SetAccountInfoResponse". */
   kind?: string | undefined;
   /** The name of the user. */
@@ -694,11 +694,11 @@ export interface SignupNewUserResponse {
   /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
   expiresIn?: string | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#SignupNewUserResponse". */
   kind?: string | undefined;
   /** The Gitkit id token to login the newly sign up user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The name of the user. */
   displayName?: string | undefined;
   /** The RP local ID of the user. */
@@ -794,7 +794,7 @@ export interface VerifyAssertionResponse {
   /** The last name of the user. */
   lastName?: string | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** It's the identifier param in the createAuthUri request if the identifier is an email. It can be used to check whether the user input email is different from the asserted email. */
   inputEmail?: string | undefined;
   /** When action is 'map', contains the idps which can be used for confirmation. */
@@ -812,7 +812,7 @@ export interface VerifyAssertionResponse {
   /** The original email stored in the mapping storage. It's returned when the federated ID is associated to a different email. */
   originalEmail?: string | undefined;
   /** The OAuth1 access token secret. */
-  oauthTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  oauthTokenSecret?: Redacted.Redacted<string> | undefined;
   /** URL for OTA app installation. */
   appInstallationUrl?: string | undefined;
   /** The opaque value used by the client to maintain context info between the authentication request and the IDP callback. */
@@ -822,9 +822,9 @@ export interface VerifyAssertionResponse {
   /** If idToken is STS id token, then this field will be expiration time of STS id token in seconds. */
   expiresIn?: string | undefined;
   /** The OIDC id token. */
-  oauthIdToken?: string | Redacted.Redacted<string> | undefined;
+  oauthIdToken?: Redacted.Redacted<string> | undefined;
   /** The OAuth2 access token. */
-  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
+  oauthAccessToken?: Redacted.Redacted<string> | undefined;
   /** The OAuth2 authorization code. */
   oauthAuthorizationCode?: string | undefined;
   /** The RP local ID if it's already been mapped to the IdP account identified by the federated ID. */
@@ -836,7 +836,7 @@ export interface VerifyAssertionResponse {
   /** The unique ID identifies the IdP account. */
   federatedId?: string | undefined;
   /** The ID token. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** It's true if the email is recycled. */
   emailRecycled?: boolean | undefined;
   /** The full name of the user. */
@@ -888,9 +888,9 @@ export interface VerifyCustomTokenResponse {
   /** True if it's a new user sign-in, false if it's a returning user. */
   isNewUser?: boolean | undefined;
   /** The GITKit token for authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The fixed string "identitytoolkit#VerifyCustomTokenResponse". */
   kind?: string | undefined;
 }
@@ -932,13 +932,13 @@ export interface VerifyPasswordResponse {
   /** The fixed string "identitytoolkit#VerifyPasswordResponse". */
   kind?: string | undefined;
   /** The GITKit token for authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** If idToken is STS id token, then this field will be refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The OAuth2 authorization code. */
   oauthAuthorizationCode?: string | undefined;
   /** The OAuth2 access token. */
-  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
+  oauthAccessToken?: Redacted.Redacted<string> | undefined;
   /** The name of the user. */
   displayName?: string | undefined;
   /** The URI of the user's photo at IdP */
@@ -967,11 +967,11 @@ export interface VerifyPhoneNumberRelyingpartyRequest extends IdentitytoolkitRel
 }
 /** Response for Identitytoolkit-VerifyPhoneNumber */
 export interface IdentitytoolkitRelyingpartyVerifyPhoneNumberResponse {
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   isNewUser?: boolean | undefined;
   temporaryProofExpiresIn?: string | undefined;
   expiresIn?: string | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   phoneNumber?: string | undefined;
   temporaryProof?: string | undefined;
   verificationProof?: string | undefined;

@@ -154,7 +154,7 @@ export interface AddonSrmProperties {
   /** The state of the addon provisioning */
   provisioningState?: AddonProvisioningState | undefined;
   /** The Site Recovery Manager (SRM) license */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
 }
 /** Addon type */
 export type AddonVrPropertiesAddonType = "VR";
@@ -1730,7 +1730,7 @@ export interface VmwareFirewallLicenseProperties {
   /** The state of the license provisioning */
   provisioningState?: LicenseProvisioningState | undefined;
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license, measured per hour */
   cores: number;
   /** UTC datetime when the license expires */
@@ -2377,7 +2377,7 @@ export interface Vcf5License {
   /** The state of the license provisioning */
   provisioningState?: LicenseProvisioningState | undefined;
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license */
   cores: number;
   /** UTC datetime when the license expires */
@@ -2418,9 +2418,9 @@ export interface PrivateCloudProperties {
   /** Used for live migration of virtual machines */
   vmotionNetwork?: string | undefined;
   /** Optionally, set the vCenter admin password when the private cloud is created */
-  vcenterPassword?: string | Redacted.Redacted<string> | undefined;
+  vcenterPassword?: Redacted.Redacted<string> | undefined;
   /** Optionally, set the NSX-T Manager password when the private cloud is created */
-  nsxtPassword?: string | Redacted.Redacted<string> | undefined;
+  nsxtPassword?: Redacted.Redacted<string> | undefined;
   /** Thumbprint of the vCenter Server SSL certificate */
   vcenterCertificateThumbprint?: string | undefined;
   /** Thumbprint of the NSX-T Manager SSL certificate */
@@ -3744,11 +3744,11 @@ export interface AdminCredentials {
   /** NSX-T Manager username */
   nsxtUsername?: string | undefined;
   /** NSX-T Manager password */
-  nsxtPassword?: string | Redacted.Redacted<string> | undefined;
+  nsxtPassword?: Redacted.Redacted<string> | undefined;
   /** vCenter admin username */
   vcenterUsername?: string | undefined;
   /** vCenter admin password */
-  vcenterPassword?: string | Redacted.Redacted<string> | undefined;
+  vcenterPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ListPrivateCloudInSubscriptionRequest {
   /** The ID of the target subscription. The value must be an UUID. */

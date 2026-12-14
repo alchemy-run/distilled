@@ -8176,7 +8176,7 @@ export interface Application {
   iphone_app_store_id?: string | undefined;
   latest_sdk_version?: ApplicationLatestSdkVersionMap | undefined;
   link?: string | undefined;
-  logging_token?: string | Redacted.Redacted<string> | undefined;
+  logging_token?: Redacted.Redacted<string> | undefined;
   logo_url?: string | undefined;
   migrations?: ApplicationMigrationsMap | undefined;
   mobile_profile_section_url?: string | undefined;
@@ -15549,7 +15549,7 @@ export interface LeadGenLegalContent {
 export type LeadGenConditionalQuestionsGroupChoicesNextQuestionChoicesList =
   Array<LeadGenConditionalQuestionsGroupChoices>;
 export interface LeadGenConditionalQuestionsGroupChoices {
-  customized_token?: string | Redacted.Redacted<string> | undefined;
+  customized_token?: Redacted.Redacted<string> | undefined;
   next_question_choices?:
     | LeadGenConditionalQuestionsGroupChoicesNextQuestionChoicesList
     | undefined;
@@ -23625,7 +23625,7 @@ export interface AppEventConfig {
   deprecated_events_config?: AppEventConfigDeprecatedEventsConfigList | undefined;
   events_config?: AppEventConfigEventsConfigList | undefined;
   id?: string | undefined;
-  ios_purchase_validation_secret?: string | Redacted.Redacted<string> | undefined;
+  ios_purchase_validation_secret?: Redacted.Redacted<string> | undefined;
   is_any_role_able_to_see_restricted_insights?: boolean | undefined;
   is_implicit_purchase_logging_on_android_supported?: boolean | undefined;
   is_implicit_purchase_logging_on_ios_supported?: boolean | undefined;
@@ -25147,7 +25147,7 @@ export interface GetIGAccessTokenForIGOnlyAPIRequest {
   fields?: GetIGAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
 export interface GetIGAccessTokenForIGOnlyAPIResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -25204,7 +25204,7 @@ export interface GetIGRefreshAccessTokenForIGOnlyAPIRequest {
   fields?: GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
 export interface GetIGRefreshAccessTokenForIGOnlyAPIResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
   permissions?: string | undefined;
@@ -25782,7 +25782,7 @@ export interface GetOauthAccessTokenRequest {
   fb_exchange_token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetOauthAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -27278,7 +27278,7 @@ export interface UserPageOneTimeOptInTokenSettings {
   notification_messages_frequency?: string | undefined;
   notification_messages_reoptin?: string | undefined;
   notification_messages_timezone?: string | undefined;
-  notification_messages_token?: string | Redacted.Redacted<string> | undefined;
+  notification_messages_token?: Redacted.Redacted<string> | undefined;
   recipient_id?: string | undefined;
   token_expiry_timestamp?: number | undefined;
   topic_title?: string | undefined;

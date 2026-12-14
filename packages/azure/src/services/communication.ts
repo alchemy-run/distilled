@@ -886,9 +886,9 @@ export interface CommunicationServiceKeys {
   /** The secondary access key. */
   secondaryKey?: string | undefined;
   /** CommunicationService connection string constructed via the primaryKey */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** CommunicationService connection string constructed via the secondaryKey */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface ListDomainByEmailServiceResourceRequest {
   /** The ID of the target subscription. The value must be an UUID. */

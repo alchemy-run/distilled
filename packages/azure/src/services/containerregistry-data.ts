@@ -208,7 +208,7 @@ export interface AuthenticationExchangeAadAccessTokenForAcrRefreshTokenRequest {
 /** The ACR refresh token response containing the refresh token for authentication. */
 export interface AcrRefreshToken {
   /** The refresh token to be used for generating access tokens */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthenticationExchangeAcrRefreshTokenForAcrAccessTokenRequest {
   endpoint: string;
@@ -216,7 +216,7 @@ export interface AuthenticationExchangeAcrRefreshTokenForAcrAccessTokenRequest {
 /** The ACR access token response containing the access token for authentication. */
 export interface AcrAccessToken {
   /** The access token for performing authenticated requests */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckContainerRegistryBlobBlobExistsRequest {
   endpoint: string;

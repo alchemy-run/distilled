@@ -237,7 +237,7 @@ export interface GetUserResponse {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -300,7 +300,7 @@ export interface User {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */

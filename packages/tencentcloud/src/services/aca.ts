@@ -90,7 +90,7 @@ export interface LoginHisToolRequest {
   region?: string | undefined;
 }
 export interface LoginDataResp {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiresIn?: number | undefined;
   Timestamp?: number | undefined;
 }

@@ -554,7 +554,7 @@ export type TopLogprobsBytesList = Array<number>;
 /** A most likely token and its log probability at a given position. */
 export interface TopLogprobs {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token. */
   logprob: number;
   /** A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token. */
@@ -565,7 +565,7 @@ export type ChatCompletionTokenLogprobTopLogprobsList = Array<TopLogprobs>;
 /** Log probability information for an output token. */
 export interface ChatCompletionTokenLogprob {
   /** The token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to signify that the token is very unlikely. */
   logprob: number;
   /** A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be `null` if there is no bytes representation for the token. */

@@ -915,7 +915,7 @@ export interface RefreshMonitorSetPasswordLinkRequest {
   monitorName: string;
 }
 export interface DatadogSetPasswordLink {
-  setPasswordLink?: string | Redacted.Redacted<string> | undefined;
+  setPasswordLink?: Redacted.Redacted<string> | undefined;
 }
 export interface SetMonitorDefaultKeyRequest {
   /** The ID of the target subscription. */

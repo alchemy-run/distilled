@@ -426,9 +426,9 @@ export interface AiGatewayApiKeyProperties {
   /** Optional expiration time. */
   expirationDate?: string | undefined;
   /** Primary key value. Omitted from ordinary read responses. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary key value. Omitted from ordinary read responses. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Provisioning state of the resource. */
   provisioningState?: AiGatewayProvisioningState | undefined;
 }
@@ -1212,7 +1212,7 @@ export interface AiGatewayToolServerOauth2Authentication {
   /** OAuth client identifier. */
   clientId?: string | undefined;
   /** OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes to request. */
   scopes?: AiGatewayToolServerOauth2AuthenticationScopesList | undefined;
   /** OAuth grant type. */
@@ -5757,7 +5757,7 @@ export interface GenerateGatewayTokenRequest {
 }
 export interface GenerateGatewayTokenResponse {
   /** Shared Access Authentication token value for the Gateway. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateUserSsoUrlRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -6041,7 +6041,7 @@ export interface GetAiGatewayToolServerResourceOauth2LoginLinksRequest {
 /** Links for completing OAuth consent for a tool-server endpoint. */
 export interface AiGatewayToolServerOauth2LoginLinks {
   /** Gateway URL to open to begin consent; includes an expiring signed capability. */
-  loginLink?: string | Redacted.Redacted<string> | undefined;
+  loginLink?: Redacted.Redacted<string> | undefined;
   /** Gateway callback URI to register with the identity provider. */
   redirectUri?: string | undefined;
   /** UTC expiry of the signed start capability. */
@@ -7105,13 +7105,13 @@ export interface IdentityProviderContractProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: string | Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
   clientId: string;
   /** Client secret of the Application in external Identity Provider, used to authenticate login request. For example, it is App Secret for Facebook login, API Key for Google login, Public Key for Microsoft. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface GetIdentityProviderResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -7881,9 +7881,9 @@ export interface SubscriptionContractProperties {
   /** Upcoming subscription expiration notification date. The date conforms to the following format: `yyyy-MM-ddTHH:mm:ssZ` as specified by the ISO 8601 standard. */
   notificationDate?: string | undefined;
   /** Subscription primary key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Subscription secondary key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Optional subscription comment added by an administrator when the state is changed to the 'rejected'. */
   stateComment?: string | undefined;
   /** Determines whether tracing is enabled */
@@ -8169,7 +8169,7 @@ export interface GetUserSharedAccessTokenRequest {
 }
 export interface GetUserSharedAccessTokenResponse {
   /** Shared Access Authorization token for the User. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface GetUserSubscriptionRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -9146,9 +9146,9 @@ export interface ListAiGatewayApiKeyResourceSecretsRequest {
 /** Primary and secondary API key values. */
 export interface AiGatewayApiKeyValues {
   /** Primary API key value. */
-  primaryKey: string | Redacted.Redacted<string>;
+  primaryKey: Redacted.Redacted<string>;
   /** Secondary API key value. */
-  secondaryKey: string | Redacted.Redacted<string>;
+  secondaryKey: Redacted.Redacted<string>;
 }
 export interface ListAiGatewayModelProviderResourceByWorkspaceRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -9204,14 +9204,14 @@ export interface AiGatewayModelProviderSecretGitHubAppAuthentication {
   /** GitHub App installation identifier. */
   installationId?: string | undefined;
   /** GitHub App private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** A secret HTTP header returned by a secret-retrieval action. */
 export interface AiGatewaySecretHeaderValue {
   /** HTTP header name. */
   name: string;
   /** Secret HTTP header value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Secret HTTP headers injected when calling the model provider. */
 export type AiGatewayModelProviderSecretAuthenticationHeadersList =
@@ -9506,7 +9506,7 @@ export interface AiGatewayToolServerSecretOauth2Authentication {
   /** UTC timestamp of the last OAuth connection-status transition. */
   statusUpdatedUtc?: string | undefined;
   /** OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** Endpoint authentication returned by the secret retrieval action. */
 export interface AiGatewayToolServerSecretAuthentication {
@@ -9524,7 +9524,7 @@ export interface AiGatewayToolServerSecretOpenApiSpecSource {
   /** URL of the OpenAPI document. Required when type is url. */
   url?: string | undefined;
   /** Base64-encoded OpenAPI document. Required when type is inline. */
-  contentBase64?: string | Redacted.Redacted<string> | undefined;
+  contentBase64?: Redacted.Redacted<string> | undefined;
 }
 /** OpenAPI settings returned by the secret retrieval action. */
 export interface AiGatewayToolServerSecretOpenApiConfiguration {
@@ -11002,11 +11002,11 @@ export interface ListAuthorizationServerSecretsRequest {
 }
 export interface ListAuthorizationServerSecretsResponse {
   /** oAuth Authorization Server Secrets. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner username. */
   resourceOwnerUsername?: string | undefined;
   /** Can be optionally specified when resource owner password grant type is supported by this authorization server. Default resource owner password. */
-  resourceOwnerPassword?: string | Redacted.Redacted<string> | undefined;
+  resourceOwnerPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ListBackendByServiceRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -11431,7 +11431,7 @@ export interface ListGatewayDebugCredentialsRequest {
 }
 export interface ListGatewayDebugCredentialsResponse {
   /** Gateway debug token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ListGatewayHostnameConfigurationByServiceRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -11728,7 +11728,7 @@ export interface ListIdentityProviderSecretsRequest {
 }
 export interface ListIdentityProviderSecretsResponse {
   /** Client or app secret used in IdentityProviders, Aad, OpenID or OAuth. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface ListIssueByServiceRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -12083,7 +12083,7 @@ export interface ListOpenIdConnectProviderSecretsRequest {
 }
 export interface ListOpenIdConnectProviderSecretsResponse {
   /** Client or app secret used in IdentityProviders, Aad, OpenID or OAuth. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface ListOperationByTagsRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -13487,9 +13487,9 @@ export interface ListTenantAccessSecretsResponse {
   /** Principal (User) Identifier. */
   principalId?: string | undefined;
   /** Primary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary access key. This property will not be filled on 'GET' operations! Use '/listSecrets' POST request to get the value. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Determines whether direct access is enabled. */
   enabled?: boolean | undefined;
 }

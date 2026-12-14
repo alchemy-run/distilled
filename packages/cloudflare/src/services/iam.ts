@@ -323,7 +323,7 @@ export interface CreateOauthClientResponse {
   /** Visibility of the OAuth client. */
   visibility: CreateOauthClientResponseVisibility;
   /** The client secret. This is the only time the secret is returned in a response. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** A scope object represents any resource that can have actions applied against invite. */
 export interface CreateResourceGroupScopeObject {
@@ -986,7 +986,7 @@ export interface RotateOauthClientSecretRequest {
 }
 export interface RotateOauthClientSecretResponse {
   /** The new client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Array of allowed CORS origins. */
 export type UpdateOauthClientRequestAllowedCorsOrigins = Array<string>;

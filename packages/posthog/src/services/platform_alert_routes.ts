@@ -152,7 +152,7 @@ export interface AlertReceiver {
   /** ID of the incident.io HTTP alert source the events go to. */
   incident_io_alert_source_config_id?: string | undefined;
   /** incident.io alert source secret reduced to its last four characters. */
-  incident_io_secret?: string | Redacted.Redacted<string> | undefined;
+  incident_io_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AlertRouteMatch {
   /** A route these labels match. */

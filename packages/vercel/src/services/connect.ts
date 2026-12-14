@@ -1574,7 +1574,7 @@ export interface GetConnectorTokenResponse {
   metadata?: GetConnectorTokenResponseMetadataMap | undefined;
   name?: string | undefined;
   tenantId?: string | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Stable id that groups all tokens with the same parameters across refreshes. */
   tokenGroupId?: string | undefined;
   tokenId: string;

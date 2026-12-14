@@ -613,7 +613,7 @@ export interface ClaimApikeyRequest {
 }
 export interface ClaimApikeyResponse {
   status?: string | undefined;
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** Returned once. */
   secretapikey?: string | undefined;
   domain?: string | undefined;
@@ -771,7 +771,7 @@ export interface CreateAccountInviteRequest {
 export interface CreateAccountInviteResponse {
   status: string;
   /** Opaque token -- pass to `/account/inviteStatus` to track completion */
-  inviteToken: string | Redacted.Redacted<string>;
+  inviteToken: Redacted.Redacted<string>;
   /** URL to send to the prospective user. Opens Porkbun's standard registration page. */
   inviteUrl: string;
   /** UTC datetime when the invite token expires (48 hours from creation) */
@@ -1146,7 +1146,7 @@ export interface WebhookEndpoint {
   /** Destination HTTPS URL. */
   url?: string | undefined;
   /** Signing secret used to verify the X-Porkbun-Signature header (HMAC-SHA256 key). Returned on create and rotateSecret, and on list/get only to keys with full access or the account scope (omitted for read-only keys, since it can sign events to your endpoint). */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Subscribed event types, or ["*"] for all. */
   events?: WebhookEndpointEventsList | undefined;
   /** ACTIVE or DISABLED. */
@@ -1947,7 +1947,7 @@ export interface EmailCreateMailboxResponse {
   domain?: string | undefined;
   mailbox?: EmailCreateMailboxResponseMailbox | undefined;
   /** Only when the password was generated (no `password` in the request). Shown once; give it to the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
@@ -2083,7 +2083,7 @@ export interface EmailSetupMailboxResponse {
   domain?: string | undefined;
   mailbox?: EmailSetupMailboxResponseMailbox | undefined;
   /** Only when the password was generated (no `password` in the request). Shown once; give it to the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
@@ -2128,7 +2128,7 @@ export type GetApikeyResponseDomainsList = Array<string>;
 export interface GetApikeyResponse {
   status?: GetApikeyResponseStatus | undefined;
   /** The approved public API key. Present only when status is SUCCESS. */
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** The secret API key. Returned ONLY for a PKCE request, exactly once, on the retrieve that presents a valid codeVerifier. Never returned for legacy requests, and never again after the first successful claim (later calls return apikey only, with code SECRET_ALREADY_CLAIMED). Store it immediately. */
   secretapikey?: string | undefined;
   message?: string | undefined;
@@ -2864,7 +2864,7 @@ export interface GetSslResponse {
   /** The full PEM-encoded certificate chain (certificate + intermediates) */
   certificatechain?: string | undefined;
   /** The PEM-encoded private key */
-  privatekey?: string | Redacted.Redacted<string> | undefined;
+  privatekey?: Redacted.Redacted<string> | undefined;
   /** The PEM-encoded public key */
   publickey?: string | undefined;
 }
@@ -2876,7 +2876,7 @@ export interface GetSslRetrieveResponse {
   /** The full PEM-encoded certificate chain (certificate + intermediates) */
   certificatechain?: string | undefined;
   /** The PEM-encoded private key */
-  privatekey?: string | Redacted.Redacted<string> | undefined;
+  privatekey?: Redacted.Redacted<string> | undefined;
   /** The PEM-encoded public key */
   publickey?: string | undefined;
 }
@@ -2966,7 +2966,7 @@ export interface WordPressStagingPasswordProtection {
   /** Visitors must enter the password. */
   enabled?: boolean | undefined;
   /** The staging password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface WordPressStagingOutbound {
   guardInstalled?: boolean | undefined;
@@ -3015,7 +3015,7 @@ export interface HostingCreateWpCredentialsRequest {
 }
 export interface HostingCreateWpCredentialsResponseCredentials {
   username?: string | undefined;
-  applicationPassword?: string | Redacted.Redacted<string> | undefined;
+  applicationPassword?: Redacted.Redacted<string> | undefined;
   role?: string | undefined;
   name?: string | undefined;
   restUrl?: string | undefined;
@@ -3363,7 +3363,7 @@ export interface HostingSetStagingGateRequest {
 }
 export interface HostingSetStagingGateResponsePasswordProtection {
   enabled?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingSetStagingGateResponse {
   status?: string | undefined;
@@ -4123,7 +4123,7 @@ export interface RevokeApikeyRequest {
 export interface RevokeApikeyResponseRevoked {
   title?: string | undefined;
   /** The public key, shortened. */
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** The key belongs to an app connected over OAuth (revoking it disconnects the app). */
   connectedApp?: boolean | undefined;
 }

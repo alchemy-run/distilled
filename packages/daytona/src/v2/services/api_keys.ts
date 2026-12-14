@@ -218,7 +218,7 @@ export interface CreateOrgApiKeyResponse {
   /** When the API key was revoked, or null while active. */
   revoked_at?: string | null | undefined;
   /** The secret token, returned only when the key is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The project permissions the key holds. Required, with at least one entry: a key never gets a default or implied permission set. */
 export type CreateProjectApiKeyRequestProjectPermissionsList = Array<string>;
@@ -270,7 +270,7 @@ export interface CreateProjectApiKeyResponse {
   /** Whether the v0 <-> v2 key sync copies this key to Daytona v0 (for an organization that is kept in sync with Daytona v0). `true` for a live key a person minted in the organization's `default` project unless it was opted out by updating the API key, and always for a live key imported from Daytona v0. `false` for every key the sync never copies: keys in other projects, service-account keys, the dashboard's own key named `default`, and revoked or expired keys. A Daytona v0 copy can read every sandbox, snapshot and registry of the organization on Daytona v0, which has no read permissions. */
   sync_to_v0: boolean;
   /** The secret token, returned only when the key is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetCurrentApiKeyRequest {}
 /** The project permissions granted to the API key. */

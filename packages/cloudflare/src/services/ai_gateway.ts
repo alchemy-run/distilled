@@ -372,7 +372,7 @@ export interface CreateBillingTopupResponse {
   /** Card brand (visa, mastercard, etc.). */
   brand?: string | null | undefined;
   /** Client secret used to complete payment authentication. */
-  clientSecret: string | Redacted.Redacted<string> | null;
+  clientSecret: Redacted.Redacted<string> | null;
   /** Last 4 digits of card. */
   last4?: string | null | undefined;
   /** Whether the user was already onboarded. */
@@ -422,7 +422,7 @@ export interface SetTopupConfigResultRequiresAction {
   /** Auto top-up amount in cents from the request. */
   amount: number;
   /** Client secret used to complete card authentication. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Card setup identifier to send back as `setup_intent_id` once authenticated. */
   setupIntentId: string;
   /** The card must be authenticated with `client_secret` before auto top-up is saved. Then send the request again with `setup_intent_id`. */
@@ -575,7 +575,7 @@ export interface CreateCustomProviderResponse {
   description?: string | null | undefined;
   enable?: boolean | null | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | null | undefined;
+  headers?: Redacted.Redacted<string> | null | undefined;
   id: string;
   jsExample?: string | null | undefined;
   link?: string | null | undefined;
@@ -1283,7 +1283,7 @@ export interface DeleteCustomProviderResponse {
   description?: string | null | undefined;
   enable?: boolean | null | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | null | undefined;
+  headers?: Redacted.Redacted<string> | null | undefined;
   id: string;
   jsExample?: string | null | undefined;
   link?: string | null | undefined;
@@ -2046,7 +2046,7 @@ export interface GetCustomProviderResponse {
   description?: string | null | undefined;
   enable?: boolean | null | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | null | undefined;
+  headers?: Redacted.Redacted<string> | null | undefined;
   id: string;
   jsExample?: string | null | undefined;
   link?: string | null | undefined;
@@ -2551,7 +2551,7 @@ export interface ListCustomProvidersResponseResultItem {
   description?: string | null | undefined;
   enable?: boolean | null | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | null | undefined;
+  headers?: Redacted.Redacted<string> | null | undefined;
   id: string;
   jsExample?: string | null | undefined;
   link?: string | null | undefined;
@@ -3205,7 +3205,7 @@ export interface UpdateCustomProviderResponse {
   description?: string | null | undefined;
   enable?: boolean | null | undefined;
   /** JSON object of extra HTTP headers that AI Gateway sends to the provider. Values can contain credentials. */
-  headers?: string | Redacted.Redacted<string> | null | undefined;
+  headers?: Redacted.Redacted<string> | null | undefined;
   id: string;
   jsExample?: string | null | undefined;
   link?: string | null | undefined;

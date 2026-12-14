@@ -519,7 +519,7 @@ export interface SxSandboxCreateConnectTokenRequest {
 export interface SxSandboxCreateConnectTokenResponse {
   /** Stays the same across the SX Sandbox's sessions for a given port and user metadata. */
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface TerminateSxSandboxRequest {
   sxId?: string | undefined;

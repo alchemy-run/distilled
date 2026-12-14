@@ -927,7 +927,7 @@ export interface LifecyclePolicy {
 /** The result of an accepted sandbox create. */
 export interface SandboxCreateOperation {
   /** Secret access value returned once, or null on a replay. */
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   /** When the access value expires, or null when it has no expiry or this is a replay. */
   access_token_expires_at?: string | null | undefined;
   /** Create deadline, or null after the sandbox reaches its target status. */
@@ -1309,7 +1309,7 @@ export type NetworkPolicyRulesAllowDomainsList = Array<string>;
 /** The forward proxy a network policy sends egress through. */
 export interface OutboundProxy {
   /** Name of the project secret that holds the proxy credentials, or omitted when the proxy is used without credentials. */
-  credentials_secret?: string | Redacted.Redacted<string> | undefined;
+  credentials_secret?: Redacted.Redacted<string> | undefined;
   /** The proxy URL in normalized form: `<scheme>://<host>:<port>`, with the host lowercased, an IPv6 address in brackets, and the scheme's default port filled in. */
   url: string;
 }
@@ -1510,7 +1510,7 @@ export type SandboxAccessTokenPortsList = Array<number>;
 /** `POST .../access-token` response. */
 export interface SandboxAccessToken {
   /** The sandbox access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Absolute expiry (RFC 3339). The token cannot be refreshed -- mint a fresh one through this route instead. */
   expires_at: string;
   /** The granted operations, canonical order -- echoes what the token's `scope` claim carries. */
@@ -1530,7 +1530,7 @@ export interface SandboxEventTicket {
   /** Protocol negotiated for the event stream. */
   subprotocol: string;
   /** One-time value presented when opening the event stream. */
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
 }
 export interface PauseSandboxRequest {
   /** The sandbox ID */
@@ -1714,9 +1714,9 @@ export interface SignedFileUrl {
   /** The sandbox file path, as signed. */
   path: string;
   /** The link's signature. Pass it back unchanged. */
-  signature: string | Redacted.Redacted<string>;
+  signature: Redacted.Redacted<string>;
   /** The full pre-signed file URL. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface StartSandboxRequest {
   /** The sandbox ID */

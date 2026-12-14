@@ -1142,13 +1142,13 @@ export interface CheckoutBankTransferAction {
 export type CheckoutDelegatedAuthenticationActionType = "delegatedAuthentication";
 export interface CheckoutDelegatedAuthenticationAction {
   /** A token needed to authorise a payment. */
-  authorisationToken?: string | Redacted.Redacted<string> | undefined;
+  authorisationToken?: Redacted.Redacted<string> | undefined;
   /** Encoded payment data. */
   paymentData?: string | undefined;
   /** Specifies the payment method. */
   paymentMethodType?: string | undefined;
   /** A token to pass to the delegatedAuthentication component. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** **delegatedAuthentication** */
   type: CheckoutDelegatedAuthenticationActionType;
   /** Specifies the URL to redirect to. */
@@ -1224,7 +1224,7 @@ export interface CheckoutSDKAction {
 export type CheckoutThreeDS2ActionType = "threeDS2";
 export interface CheckoutThreeDS2Action {
   /** A token needed to authorise a payment. */
-  authorisationToken?: string | Redacted.Redacted<string> | undefined;
+  authorisationToken?: Redacted.Redacted<string> | undefined;
   /** Encoded payment data. */
   paymentData?: string | undefined;
   /** Specifies the payment method. */
@@ -1232,7 +1232,7 @@ export interface CheckoutThreeDS2Action {
   /** A subtype of the token. */
   subtype?: string | undefined;
   /** A token to pass to the 3DS2 Component to get the fingerprint. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** **threeDS2** */
   type: CheckoutThreeDS2ActionType;
   /** Specifies the URL to redirect to. */
@@ -1317,7 +1317,7 @@ export interface OpiResponse {
   /** The OPI issuer id. */
   issuerId?: string | undefined;
   /** The OPI transaction token. */
-  transToken?: string | Redacted.Redacted<string> | undefined;
+  transToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckoutOrderResponse {
   /** The initial amount of the order. */
@@ -1460,7 +1460,7 @@ export interface PaymentResponse {
   /** Authorised amount in the transaction. */
   amount?: TaxAmount | undefined;
   /** Donation Token containing payment details for Adyen Giving. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** The fraud result properties of the payment. */
   fraudResult?: FraudResult | undefined;
   /** The reference to uniquely identify a payment. This reference is used in all communication with you about the payment status. We recommend using a unique value per payment; however, it is not a requirement. If you need to provide multiple references for a transaction, separate them with hyphens ("-"). Maximum length: 80 characters. */
@@ -4556,7 +4556,7 @@ export interface StoredPaymentMethod {
   /** The last two digits of the year the card expires. For example, **22** for the year 2022. */
   expiryYear?: string | undefined;
   /** The token issued by an external tokenization service representing the shopper's payment method */
-  externalToken?: string | Redacted.Redacted<string> | undefined;
+  externalToken?: Redacted.Redacted<string> | undefined;
   /** The name of the payment method holder. */
   holderName?: string | undefined;
   /** The IBAN of the bank account. */
@@ -5063,7 +5063,7 @@ export interface PaymentDetailsResponse {
   /** Authorised amount in the transaction. */
   amount?: TaxAmount | undefined;
   /** Donation Token containing payment details for Adyen Giving. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** The fraud result properties of the payment. */
   fraudResult?: FraudResult | undefined;
   /** The reference used during the /payments request. */
@@ -5752,7 +5752,7 @@ export interface VerifyShopperTaxIdentificationResponse {
   /** The masked representation of the verified tax identification. Returned only when `result` is **valid**. */
   verifiedShopperTaxIdentification?: VerifiedShopperTaxIdentification | undefined;
   /** The encrypted and signed token representing a successful verification. Returned only when `result` is **valid**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/verifyShopperTaxIdentification` again to obtain a new token. */
-  verifiedShopperTaxIdentificationToken?: string | Redacted.Redacted<string> | undefined;
+  verifiedShopperTaxIdentificationToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteStoredPaymentMethodRequest {
   /** The unique identifier of the token. */

@@ -455,11 +455,11 @@ export interface AuthorizedUser {
   nickname?: string | undefined;
   tokenSuffix?: string | undefined;
   /** The generated disk token (used by clients when mounting the disk). Only present in the response when the server generates the token (i.e. principal was not provided). This value is shown exactly once and cannot be retrieved again. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The S3 access key ID. Only present for s3 users. */
   s3AccessKeyId?: string | undefined;
   /** The generated S3 secret access key. Only present in the creation response for s3 users. This value is shown exactly once and cannot be retrieved again. */
-  s3SecretKey?: string | Redacted.Redacted<string> | undefined;
+  s3SecretKey?: Redacted.Redacted<string> | undefined;
   /** Stable identifier for this user, returned in creation and list responses. Use this value with DELETE /api/disks/{id}/users/{type}?identifier={identifier} to remove the user. For awssts users, this is the IAM ARN; for s3 users, the access key ID. */
   identifier?: string | undefined;
   createdAt?: string | undefined;
@@ -494,7 +494,7 @@ export interface ApiResponseTokenCreatedData {
   createdAt?: string | undefined;
   lastUsedAt?: string | undefined;
   /** Full token value (only shown at creation) */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ApiResponseTokenCreated {
   success: boolean;
@@ -814,7 +814,7 @@ export interface CreateSandboxConnectionRequest {
   sid: string;
 }
 export interface SandboxConnection {
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   expires_at: string;
 }
 export interface ApiResponseSandboxConnection {
@@ -838,7 +838,7 @@ export interface CreatedSandboxPortToken {
   /** Stable sandbox port hostname, shared with public access. */
   hostname: string;
   /** Raw token returned only when the token is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ApiResponseCreatedSandboxPortToken {
   success: boolean;
@@ -854,7 +854,7 @@ export interface CreateShareUrlRequest {
 }
 export interface ApiResponseShareUrlData {
   /** The signed, public download URL. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** URL lifetime in seconds. */
   expiresIn: number;
 }

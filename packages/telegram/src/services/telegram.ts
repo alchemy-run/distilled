@@ -4267,11 +4267,11 @@ export type PassportDataDataList = Array<EncryptedPassportElement>;
 /** Describes data required for decrypting and authenticating [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement). See the [Telegram Passport Documentation](https://core.telegram.org/passport#receiving-information) for a complete description of the data decryption and authentication processes. */
 export interface EncryptedCredentials {
   /** Base64-encoded encrypted JSON-serialized data with unique user's payload, data hashes and secrets required for [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) decryption and authentication */
-  data: string | Redacted.Redacted<string>;
+  data: Redacted.Redacted<string>;
   /** Base64-encoded data hash for data authentication */
   hash: string;
   /** Base64-encoded secret, encrypted with the bot's public RSA key, required for data decryption */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Describes Telegram Passport data shared with the bot by the user. */
 export interface PassportData {
@@ -6039,7 +6039,7 @@ export interface GetManagedBotTokenRequest {
   /** User identifier of the managed bot whose token will be returned */
   user_id: number;
 }
-export type GetManagedBotTokenResponse = string | Redacted.Redacted<string>;
+export type GetManagedBotTokenResponse = Redacted.Redacted<string>;
 export interface GetMeRequest {}
 /** *Optional*. If non-empty, the list of all [active usernames](https://telegram.org/blog/topics-in-groups-collectible-usernames#collectible-usernames) of the bot */
 export type BotFullInfoActiveUsernamesList = Array<string>;
@@ -7026,7 +7026,7 @@ export interface ReplaceManagedBotTokenRequest {
   /** User identifier of the managed bot whose token will be replaced */
   user_id: number;
 }
-export type ReplaceManagedBotTokenResponse = string | Redacted.Redacted<string>;
+export type ReplaceManagedBotTokenResponse = Redacted.Redacted<string>;
 export interface ReplaceStickerInSetRequest {
   /** User identifier of the sticker set owner */
   user_id: number;

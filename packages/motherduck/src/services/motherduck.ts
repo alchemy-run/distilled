@@ -192,7 +192,7 @@ export interface CreateShortLivedTokenRequest {
 }
 export interface CreateShortLivedTokenResponse {
   /** Read scaling short-lived token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Time the token expires */
   expire_at: string;
 }
@@ -210,7 +210,7 @@ export interface CreateTokenRequest {
 export type CreateTokenResponseTokenType = "read_write" | "read_scaling";
 export interface CreateTokenResponse {
   /** access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   id: string;
   name?: string | undefined;
   /** free-form notes on the token's purpose */

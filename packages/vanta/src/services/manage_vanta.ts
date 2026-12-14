@@ -4397,7 +4397,7 @@ export type AwsAccountRolesList = Array<string>;
 export type AwsAccountGroupsList = Array<string>;
 export interface AccessKeyInfo {
   /** The access key ID */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** The status of the access key */
   status: string;
 }

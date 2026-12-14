@@ -305,7 +305,7 @@ export type UserEmailAddressesList = Array<EmailAddress>;
 export type PhoneNumberObject = "phone_number";
 export type PhoneNumberVerification = VerificationOtp | VerificationAdmin;
 export type PhoneNumberLinkedToList = Array<IdentificationLink>;
-export type PhoneNumberBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type PhoneNumberBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface PhoneNumber {
   id?: string | undefined;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -692,7 +692,7 @@ export interface PlatformApplicationTransferResponse {
   /** The unique identifier for the application transfer. */
   id: string;
   /** A unique code for the transfer that can be shared with the recipient to claim the application through the clerk dashboard: https://dashboard.clerk.com/apps/transfer?code=<CODE> */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the application being transferred. */
   application_id: string;
   /** The current status of the transfer. */
@@ -758,8 +758,8 @@ export interface PlatformApplicationInstance {
   /** The environment type of the instance. Determines whether this instance is used for development/testing or production workloads. */
   environment_type: PlatformApplicationInstanceEnvironmentType;
   /** The secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted from `POST /platform/applications` responses when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   /** The publishable key for this instance. Safe to include in client-side code and used to initialize Clerk SDKs in the browser. */
   publishable_key?: string | undefined;
 }
@@ -932,8 +932,8 @@ export interface CreateInstanceResponse {
   environment_type: CreateInstanceResponseEnvironmentType;
   active_domain: PlatformDomainResponse;
   /** The secret key for this instance. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   publishable_key: string;
   /** Unix timestamp in milliseconds. */
   created_at: number;
@@ -2246,8 +2246,8 @@ export interface PlatformRotateSecretKeysInstance {
   /** The environment type of the instance. */
   environment_type: PlatformRotateSecretKeysInstanceEnvironmentType;
   /** The new secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
 }
 /** List of instances with their newly rotated secret keys. */
 export type PlatformRotateSecretKeysResponseInstancesList = Array<PlatformRotateSecretKeysInstance>;

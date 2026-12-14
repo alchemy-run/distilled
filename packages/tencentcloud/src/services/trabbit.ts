@@ -565,7 +565,7 @@ export interface DescribeRabbitMQServerlessUserRequest {
 export interface RabbitMQUser {
   InstanceId?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   CreateTime?: string | undefined;

@@ -658,7 +658,7 @@ export interface Secret {
   /** Unique identifier of the secret. */
   id: string;
   /** The name the secret value is stored under. */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** Time at which the secret was created, in UTC, using RFC 3339 format, e.g. 2026-01-19T00:00:00.000Z. */
   createdAt?: string | undefined;
   /** Time at which the secret's value was last set, in UTC, using RFC 3339 format, e.g. 2026-01-20T00:00:00.000Z. */
@@ -807,7 +807,7 @@ export interface CreateSessionResponse {
   /** HTTP URL to connect to the Session. */
   seleniumRemoteUrl: string;
   /** Signing key to use when connecting to the Session via HTTP. */
-  signingKey: string | Redacted.Redacted<string>;
+  signingKey: Redacted.Redacted<string>;
 }
 export interface CreateSessionRecordingDownloadsRequest {
   /** Session ID */
@@ -856,7 +856,7 @@ export interface CreateWebhookResponse {
   createdAt: string;
   updatedAt: string;
   /** HMAC-SHA256 signing secret, prefixed `whsec_`. Shown once here; store it now. Use it to verify the signature on every delivery. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteAgentRequest {
   /** The agent ID. */
@@ -1239,7 +1239,7 @@ export interface GetSessionResponse {
   /** HTTP URL to connect to the Session. */
   seleniumRemoteUrl?: string | undefined;
   /** Signing key to use when connecting to the Session via HTTP. */
-  signingKey?: string | Redacted.Redacted<string> | undefined;
+  signingKey?: Redacted.Redacted<string> | undefined;
 }
 export interface GetSessionDebugRequest {
   id: string;
@@ -1869,7 +1869,7 @@ export interface RotateWebhookSecretRequest {
 }
 export interface RotateWebhookSecretResponse {
   /** The new signing secret, prefixed `whsec_`. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Only return results from these domains. Entries can be a hostname (example.com), a hostname with a path prefix (example.com/docs), or a wildcard subdomain (*.example.com). The `parallel` provider allows one list, not both, with at most 200 domains and no scheme, port, query string, or fragment. */
 export type SearchWebRequestIncludeDomainsList = Array<string>;

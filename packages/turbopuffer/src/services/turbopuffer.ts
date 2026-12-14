@@ -59,7 +59,7 @@ export interface CreateNamespaceAsyncRequest {
 }
 export interface CreateNamespaceAsyncResponse {
   /** The token identifying the copy operation. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateNamespaceDebugRecallRequest {
   /** The name of the namespace. */

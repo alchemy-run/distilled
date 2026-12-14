@@ -228,7 +228,7 @@ export interface LivenessSession {
   /** The unique ID to reference this session. */
   sessionId: string;
   /** Bearer token to provide authentication for the Vision SDK running on a client application. This Bearer token has limited permissions to perform only the required action and expires after the TTL time. It is also auditable. */
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
   /** The current status of the session. */
   status: AzureCoreFoundationsOperationState;
   /** The model version used for liveness classification. This is an optional parameter, and if this is not specified, then the latest supported model version will be chosen */
@@ -1524,7 +1524,7 @@ export interface LivenessWithVerifySession {
   /** The unique ID to reference this session. */
   sessionId: string;
   /** Bearer token to provide authentication for the Vision SDK running on a client application. This Bearer token has limited permissions to perform only the required action and expires after the TTL time. It is also auditable. */
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
   /** The current status of the session. */
   status: AzureCoreFoundationsOperationState;
   /** The model version used for liveness classification. This is an optional parameter, and if this is not specified, then the latest supported model version will be chosen */

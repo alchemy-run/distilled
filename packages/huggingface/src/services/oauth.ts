@@ -264,7 +264,7 @@ export type RegisterOAuthAppResponseTokenEndpointAuthMethod =
   | "client_secret_post";
 export interface RegisterOAuthAppResponse {
   client_id: string;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   client_id_issued_at: number;
   client_secret_expires_at: number;
   redirect_uris: RegisterOAuthAppResponseRedirectUrisList;

@@ -388,7 +388,7 @@ export interface CreateApiKeyRequest {
   region?: string | undefined;
 }
 export interface CreateApiKeyResponse {
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CustomKmsInfo {
@@ -2235,7 +2235,7 @@ export interface DescribeApiKeyResponse {
   ApplicationId?: string | undefined;
   ApiKeyName?: string | undefined;
   Status?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   SubUin?: number | undefined;
   Region?: string | undefined;
   LastUsedTime?: number | undefined;
@@ -2255,7 +2255,7 @@ export interface ApiKeyListItem {
   ApplicationId?: string | undefined;
   ApiKeyName?: string | undefined;
   Status?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   SubUin?: number | undefined;
   Region?: string | undefined;
   LastUsedTime?: number | undefined;
@@ -3202,7 +3202,7 @@ export interface NetworkApplicationDetail {
   Region?: string | undefined;
   TopicId?: string | undefined;
   LogsetId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Uin?: number | undefined;
   SubUin?: number | undefined;
   CreateTime?: number | undefined;
@@ -3636,7 +3636,7 @@ export interface S3RechargeInfo {
   Name?: string | undefined;
   Bucket?: string | undefined;
   S3Region?: string | undefined;
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
   Endpoint?: string | undefined;
   LogType?: string | undefined;
   Prefix?: string | undefined;

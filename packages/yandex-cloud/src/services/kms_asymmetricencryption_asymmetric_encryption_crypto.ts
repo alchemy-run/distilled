@@ -39,7 +39,7 @@ export interface DecryptAsymmetricEncryptionCryptoResponse {
   /** ID of the asymmetric KMS key that was used for decryption. */
   keyId: string;
   /** Decrypted plaintext. */
-  plaintext: string | Redacted.Redacted<string>;
+  plaintext: Redacted.Redacted<string>;
 }
 export interface GetPublicKeyRequest {
   /** ID of the asymmetric KMS key to be used for public key retrieval. */

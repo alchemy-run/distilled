@@ -2686,7 +2686,7 @@ export interface VerifyUserAccountRequest {
   region?: string | undefined;
 }
 export interface VerifyUserAccountResponse {
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export type AddUserContactError = TencentCloudOpError;

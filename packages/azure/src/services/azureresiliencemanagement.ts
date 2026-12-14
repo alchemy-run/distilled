@@ -875,7 +875,7 @@ export interface ListReportDownloadUrlResponse {
   /** Format of the report the download URL refers to. */
   format?: DrillReportFormat | undefined;
   /** Short-lived, read-only URL to download the report. */
-  downloadUrl?: string | Redacted.Redacted<string> | undefined;
+  downloadUrl?: Redacted.Redacted<string> | undefined;
   /** Timestamp at which the download URL expires. */
   expiryTimestamp?: string | undefined;
   /** A link to the status monitor */

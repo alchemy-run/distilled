@@ -43,7 +43,7 @@ export interface DecryptSymmetricCryptoResponse {
   /** ID of the key version that was used for decryption. */
   versionId: string;
   /** Decrypted plaintext. */
-  plaintext: string | Redacted.Redacted<string>;
+  plaintext: Redacted.Redacted<string>;
 }
 export interface EncryptReRequest {
   /** ID of the new key to be used for encryption. */

@@ -4378,7 +4378,7 @@ export interface UserEventPayloadCase93 {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   ipAddress?: string | undefined;
   projectNames?: UserEventPayloadCase93ProjectNamesList | undefined;
 }
@@ -4463,7 +4463,7 @@ export interface UserEventPayloadCase95NewEnvVar {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The custom environment IDs that this Shared Env Var is scoped to. */
 export type UserEventPayloadCase95OldEnvVarCustomEnvironmentIdsList = Array<string>;
@@ -4535,7 +4535,7 @@ export interface UserEventPayloadCase95OldEnvVar {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type UserEventPayloadCase95UpdateDiffCustomEnvironmentSlugsByIdMap = {
   [key: string]: string | undefined;

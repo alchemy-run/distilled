@@ -190,7 +190,7 @@ export interface CreateUserResponse {
   default_database: string;
   host: string;
   id: number;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port: number;
   roles: CreateUserResponseRolesList;
   status: string;
@@ -723,7 +723,7 @@ export interface ResetUserRequest {
   userId: number;
 }
 export interface ResetUserResponse {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   status: string;
   uri: string;
   username: string;

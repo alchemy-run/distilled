@@ -1096,7 +1096,7 @@ export interface DescribeUserListRequest {
 }
 export interface MQTTUserItem {
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   CreatedTime?: number | undefined;
   ModifiedTime?: number | undefined;

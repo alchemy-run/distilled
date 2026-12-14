@@ -462,7 +462,7 @@ export interface CreateSCIMCredentialResponse {
   CreateTime?: string | undefined;
   ExpireTime?: string | undefined;
   CredentialStatus?: string | undefined;
-  CredentialSecret?: string | Redacted.Redacted<string> | undefined;
+  CredentialSecret?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateUserRequest {
@@ -492,7 +492,7 @@ export interface UserInfo {
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
   IsSelected?: boolean | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NeedResetPassword?: boolean | undefined;
 }
 export interface CreateUserResponse {

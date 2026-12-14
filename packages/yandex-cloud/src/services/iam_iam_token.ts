@@ -33,7 +33,7 @@ export interface CreateForServiceAccountRequest {
 }
 export interface CreateForServiceAccountResponse {
   /** IAM token for the specified identity. You should pass the token in the `Authorization` header for any further API requests. For example, `Authorization: Bearer [iam_token]`. */
-  iamToken: string | Redacted.Redacted<string>;
+  iamToken: Redacted.Redacted<string>;
   /** IAM token expiration time. */
   expiresAt?: string | undefined;
 }
@@ -45,7 +45,7 @@ export interface CreateIamTokenRequest {
 }
 export interface CreateIamTokenResponse {
   /** IAM token for the specified identity. You should pass the token in the `Authorization` header for any further API requests. For example, `Authorization: Bearer [iam_token]`. */
-  iamToken: string | Redacted.Redacted<string>;
+  iamToken: Redacted.Redacted<string>;
   /** IAM token expiration time. */
   expiresAt?: string | undefined;
 }

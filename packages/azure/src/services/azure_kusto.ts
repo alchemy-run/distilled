@@ -932,7 +932,7 @@ export interface ClusterProperties {
   /** Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6) */
   publicIPType?: ClusterPropertiesPublicIPType | undefined;
   /** Virtual Cluster graduation properties */
-  virtualClusterGraduationProperties?: string | Redacted.Redacted<string> | undefined;
+  virtualClusterGraduationProperties?: Redacted.Redacted<string> | undefined;
   /** A list of private endpoint connections. */
   privateEndpointConnections?: ClusterPropertiesPrivateEndpointConnectionsList | undefined;
   /** Properties of the peer cluster involved in a migration to/from this cluster. */

@@ -393,7 +393,7 @@ export interface GetNodesByNodeQemuByVmidConfigResult {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: GetNodesByNodeQemuByVmidConfigResultCitype | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -2092,7 +2092,7 @@ export interface PostNodesByNodeQemuByVmidMtunnelRequest {
 }
 export interface PostNodesByNodeQemuByVmidMtunnelResult {
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
 }
 export type PostNodesByNodeQemuByVmidMtunnelResponse = PostNodesByNodeQemuByVmidMtunnelResult;
@@ -2132,7 +2132,7 @@ export interface PostNodesByNodeQemuByVmidSpiceproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidSpiceproxyResult {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   proxy: string;
   "tls-port": number;
   type: string;
@@ -2284,7 +2284,7 @@ export interface PostNodesByNodeQemuByVmidTermproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidTermproxyResult {
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }
@@ -2297,9 +2297,9 @@ export interface PostNodesByNodeQemuByVmidVncproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidVncproxyResult {
   cert: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }

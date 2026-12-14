@@ -136,7 +136,7 @@ export interface CreateServiceAccountTokenResponseTokenInfo {
 }
 export interface CreateServiceAccountTokenResponse {
   /** The access token - store this securely, it cannot be retrieved later */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   tokenInfo: CreateServiceAccountTokenResponseTokenInfo;
 }
 export interface CreateServiceAccountTrustedPublisherRequestClaimsValueCase0 {
@@ -499,7 +499,7 @@ export interface RotateServiceAccountTokenResponseTokenInfo {
 }
 export interface RotateServiceAccountTokenResponse {
   /** The new access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   tokenInfo: RotateServiceAccountTokenResponseTokenInfo;
 }
 export type UpdateServiceAccountTokenRequestPermissionsItem =

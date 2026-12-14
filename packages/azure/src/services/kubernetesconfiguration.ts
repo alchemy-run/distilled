@@ -736,7 +736,7 @@ export type FluxConfigurationPropertiesKustomizationsMap = {
 };
 /** Key-value pairs of protected configuration settings for the configuration */
 export type FluxConfigurationPropertiesConfigurationProtectedSettingsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Compliance state of the applied object showing whether the applied object has come into a ready state on the cluster. */
 export type ObjectStatusDefinitionComplianceState =

@@ -177,7 +177,7 @@ export interface CreateSubmerchantResponse {
 }
 export interface GetOnboardingTokenRequest {}
 export interface SubMerchantGetOnboardingTokenResponse200 {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSubmerchantRequest {
   submerchantId: string;
@@ -1330,7 +1330,7 @@ export interface ExternalMerchantResponseVendorSettings {
   koard?: ExternalMerchantResponseVendorSettingsKoard | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }

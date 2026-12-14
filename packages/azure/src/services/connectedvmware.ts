@@ -1695,7 +1695,7 @@ export interface OsProfileForVMInstance {
   /** Gets or sets administrator username. */
   adminUsername?: string | undefined;
   /** Sets administrator password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the guestId. */
   guestId?: string | undefined;
   /** Gets or sets the type of the os. */

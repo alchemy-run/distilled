@@ -2205,10 +2205,10 @@ export interface DescribeUploadBackupInfoResponse {
   Region?: string | undefined;
   Path?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
   StartTime?: string | undefined;
   ExpiredTime?: string | undefined;
-  CosSecurityToken?: string | Redacted.Redacted<string> | undefined;
+  CosSecurityToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeUploadIncrementalInfoRequest {
@@ -2223,10 +2223,10 @@ export interface DescribeUploadIncrementalInfoResponse {
   Region?: string | undefined;
   Path?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
   StartTime?: string | undefined;
   ExpiredTime?: string | undefined;
-  CosSecurityToken?: string | Redacted.Redacted<string> | undefined;
+  CosSecurityToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeXEventsRequest {

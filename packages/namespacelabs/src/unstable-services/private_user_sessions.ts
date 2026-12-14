@@ -150,7 +150,7 @@ export interface IssueTenantTokenFromSessionRequest {
   tokenDuration?: string | undefined;
 }
 export interface IssueTenantTokenFromSessionResponse {
-  tenantToken: string | Redacted.Redacted<string>;
+  tenantToken: Redacted.Redacted<string>;
 }
 export interface ListSessionsRequest {}
 export type RequestMetadataUaDeviceKind =

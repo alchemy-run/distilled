@@ -1389,7 +1389,7 @@ export interface CreateBillingSetupIntentRequest {
 }
 export interface CreateBillingSetupIntentResponse {
   /** The Stripe client secret for frontend payment confirmation. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Array of roles associated with this member. */
 export type CreateMemberRequestRoles = Array<string>;
@@ -1571,7 +1571,7 @@ export interface CreatePayBadDebtRequest {
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePayBadDebtResponse {
   /** The Stripe client secret for frontend payment confirmation. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
 export type SubscriptionV2InputApp = AppendSubscriptionRequestApp;
@@ -1860,7 +1860,7 @@ export interface CreateTokenResponse {
   /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
   /** The token value. */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteAccountRequest {
   /** The account ID of the account to be deleted */
@@ -3235,7 +3235,7 @@ export interface PayBillingInvoiceRequest {
 }
 export interface PayBillingInvoiceResponse {
   /** The Stripe client secret for frontend payment confirmation. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RollTokenRequest {
   /** Account identifier tag. */
@@ -3243,7 +3243,7 @@ export interface RollTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
-export type RollTokenResponse = string | Redacted.Redacted<string>;
+export type RollTokenResponse = Redacted.Redacted<string>;
 export interface SetBillingPaymentMethodDefaultRequest {
   /** Identifier */
   accountId: string;

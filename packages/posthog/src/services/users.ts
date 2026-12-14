@@ -759,7 +759,7 @@ export interface TeamBasic {
   uuid?: string | undefined;
   organization?: string | undefined;
   project_id?: number | undefined;
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   completed_snippet_onboarding?: boolean | undefined;
   has_completed_onboarding_for?: unknown | undefined;
@@ -778,7 +778,7 @@ export interface OrganizationTeamBasic {
   uuid: string;
   organization: string;
   project_id: number;
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   name: string;
   completed_snippet_onboarding: boolean;
   has_completed_onboarding_for: unknown;

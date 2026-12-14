@@ -994,7 +994,7 @@ export interface DescribeUserAccessTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeUserAccessTokenResponse {
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   TokenType?: string | undefined;
   ExpiresIn?: number | undefined;
   RequestId?: string | undefined;

@@ -1214,7 +1214,7 @@ export interface DatabaseSecurityAlertPoliciesCreateOrUpdateResponseProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -4478,7 +4478,7 @@ export interface GetDatabaseSecurityAlertPolicyResponseProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -6437,7 +6437,7 @@ export interface ManagedDatabaseProperties {
   /** Conditional. If createMode is RestoreExternalBackup, this value is used. Specifies the identity used for storage container authentication. Can be 'SharedAccessSignature' or 'ManagedIdentity'; if not specified 'SharedAccessSignature' is assumed. */
   storageContainerIdentity?: string | undefined;
   /** Conditional. If createMode is RestoreExternalBackup and storageContainerIdentity is not ManagedIdentity, this value is required. Specifies the storage container sas token. */
-  storageContainerSasToken?: string | Redacted.Redacted<string> | undefined;
+  storageContainerSasToken?: Redacted.Redacted<string> | undefined;
   /** Instance Failover Group resource identifier that this managed database belongs to. */
   failoverGroupId?: string | undefined;
   /** The resource identifier of the recoverable database associated with create operation of this database. */
@@ -6785,7 +6785,7 @@ export interface SecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -7154,7 +7154,7 @@ export interface ManagedInstanceProperties {
   /** Administrator username for the managed instance. Can only be specified when the managed instance is being created (and is required for creation). */
   administratorLogin?: string | undefined;
   /** The administrator login password (required for managed instance creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Subnet resource ID for the managed instance. */
   subnetId?: string | undefined;
   /** The state of the managed instance. */
@@ -7880,7 +7880,7 @@ export interface GetManagedServerSecurityAlertPolicyResponseProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -8469,7 +8469,7 @@ export interface ServerProperties {
   /** Administrator username for the server. Once created it cannot be changed. */
   administratorLogin?: string | undefined;
   /** The administrator login password (required for server creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** The version of the server. */
   version?: string | undefined;
   /** The state of the server. */
@@ -8982,7 +8982,7 @@ export interface GetServerSecurityAlertPolicyResponseProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -9502,7 +9502,7 @@ export interface SyncGroupProperties {
   /** User name for the sync group hub database credential. */
   hubDatabaseUserName?: string | undefined;
   /** Password for the sync group hub database credential. */
-  hubDatabasePassword?: string | Redacted.Redacted<string> | undefined;
+  hubDatabasePassword?: Redacted.Redacted<string> | undefined;
   /** Sync state of the sync group. */
   syncState?: SyncGroupPropertiesSyncState | undefined;
   /** Sync schema of the sync group. */
@@ -9594,7 +9594,7 @@ export interface SyncMemberProperties {
   /** User name of the member database in the sync member. */
   userName?: string | undefined;
   /** Password of the member database in the sync member. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Sync direction of the sync member. */
   syncDirection?: SyncMemberPropertiesSyncDirection | undefined;
   /** Sync state of the sync member. */
@@ -11611,7 +11611,7 @@ export interface DatabaseSecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -14911,7 +14911,7 @@ export interface ManagedServerSecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -15864,7 +15864,7 @@ export interface ServerSecurityAlertPolicyProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -18296,7 +18296,7 @@ export interface ManagedServerSecurityAlertPoliciesCreateOrUpdateResponsePropert
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */
@@ -19509,7 +19509,7 @@ export interface ServerSecurityAlertPoliciesCreateOrUpdateResponseProperties {
   /** Specifies the blob storage endpoint (e.g. https://MyAccount.blob.core.windows.net). This blob storage will hold all Threat Detection audit logs. */
   storageEndpoint?: string | undefined;
   /** Specifies the identifier key of the Threat Detection audit storage account. */
-  storageAccountAccessKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountAccessKey?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of days to keep in the Threat Detection audit logs. */
   retentionDays?: number | undefined;
   /** Specifies the UTC creation time of the policy. */

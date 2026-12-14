@@ -80,7 +80,7 @@ export interface BackupSecretRequest {
 /** The backup secret result, containing the backup blob. */
 export interface BackupSecretResult {
   /** The backup blob containing the backed up secret. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteSecretRequest {
   vaultBaseUrl: string;
@@ -118,7 +118,7 @@ export type DeletedSecretBundleTagsMap = { [key: string]: string | undefined };
 /** A Deleted Secret consisting of its previous id, attributes and its tags, as well as information on when it will be purged. */
 export interface DeletedSecretBundle {
   /** The secret value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The secret id. */
   id?: string | undefined;
   /** The content type of the secret. */
@@ -197,7 +197,7 @@ export type SecretBundleTagsMap = { [key: string]: string | undefined };
 /** A secret consisting of a value, id and its attributes. */
 export interface SecretBundle {
   /** The secret value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The secret id. */
   id?: string | undefined;
   /** The content type of the secret. */

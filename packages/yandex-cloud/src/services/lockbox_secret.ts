@@ -249,7 +249,7 @@ export type VersionStatus =
   | "DESTROYED";
 export type StringList = Array<string>;
 export interface Version {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: Redacted.Redacted<PasswordPayloadSpecification> | undefined;
   /** ID of the version. */
   id: string;
   /** ID of the secret that the version belongs to. */
@@ -266,7 +266,7 @@ export interface Version {
   payloadEntryKeys: StringList;
 }
 export interface GetSecretResponse {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: Redacted.Redacted<PasswordPayloadSpecification> | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */
@@ -364,7 +364,7 @@ export interface ListSecretsRequest {
 }
 /** A secret that may contain several versions of the payload. */
 export interface Secret {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: Redacted.Redacted<PasswordPayloadSpecification> | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */

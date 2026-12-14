@@ -1435,7 +1435,7 @@ export type AuthPropertyMap = { [key: string]: AuthProperty | undefined };
 /** AuthObject defines a JSON schema of an authentication type. */
 export interface AuthObject {
   /** Auth key of the object. */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** Whether the object is the default one. */
   isDefault?: boolean | undefined;
   /** Whether the object has additional properties. */
@@ -1485,7 +1485,7 @@ export interface AuthSchema {
   /** List of AuthFields. */
   authFields?: AuthFieldList | undefined;
   /** Auth key of the schema. */
-  authKey?: string | Redacted.Redacted<string> | undefined;
+  authKey?: Redacted.Redacted<string> | undefined;
   /** Display name of the schema. */
   displayName?: string | undefined;
   /** Auth type of the schema. */

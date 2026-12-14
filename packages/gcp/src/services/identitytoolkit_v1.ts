@@ -182,14 +182,14 @@ export interface AccountsProjectsRequest extends Omit<
 /** Response message for SignUp. */
 export interface GoogleCloudIdentitytoolkitV1SignUpResponse {
   /** An Identity Platform refresh token for the created user. This field is only set for non-admin requests. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   kind?: string | undefined;
   /** The ID of the created user. Always present in the response. */
   localId?: string | undefined;
   /** The created user's display name. */
   displayName?: string | undefined;
   /** An Identity Platform ID token for the created user. This field is only set for non-admin requests. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The created user's email. */
   email?: string | undefined;
   /** The number of seconds until the ID token expires. */
@@ -679,7 +679,7 @@ export interface GoogleCloudIdentitytoolkitV1IdpConfig {
   /** Percent of users who will be prompted/redirected federated login for this IdP */
   experimentPercent?: number | undefined;
   /** OAuth2 client secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whitelisted client IDs for audience check. */
   whitelistedAudiences?: StringList | undefined;
 }
@@ -704,7 +704,7 @@ export interface GoogleCloudIdentitytoolkitV1GetProjectConfigResponse {
   /** Reset password email template for legacy Firebase V1 app. This field is only returned for authenticated calls from a developer. */
   legacyResetPasswordTemplate?: GoogleCloudIdentitytoolkitV1EmailTemplate | undefined;
   /** Google Cloud API key. This field is only returned for authenticated calls from a developer. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Email template for reverting second factor additions. This field is only returned for authenticated calls from a developer. */
   revertSecondFactorAdditionTemplate?: GoogleCloudIdentitytoolkitV1EmailTemplate | undefined;
   /** Whether to allow password account sign up. This field is only returned for authenticated calls from a developer. */
@@ -1128,11 +1128,11 @@ export interface SignInWithCustomTokenAccountsRequest extends GoogleCloudIdentit
 /** Response message for SignInWithCustomToken. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithCustomTokenResponse {
   /** An Identity Platform refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** Whether the authenticated user was created by this request. */
   isNewUser?: boolean | undefined;
   /** An Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   kind?: string | undefined;
   /** The number of seconds until the ID token expires. */
   expiresIn?: string | undefined;
@@ -1155,14 +1155,14 @@ export interface SignInWithEmailLinkAccountsRequest extends GoogleCloudIdentityt
 /** Response message for SignInWithEmailLink. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithEmailLinkResponse {
   /** Refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** An opaque string that functions as proof that the user has successfully passed the first factor check. */
-  mfaPendingCredential?: string | Redacted.Redacted<string> | undefined;
+  mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** The email the user signed in with. Always present in the response. */
   email?: string | undefined;
   kind?: string | undefined;
   /** An Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Whether the authenticated user was created by this request. */
   isNewUser?: boolean | undefined;
   /** The ID of the authenticated user. Always present in the response. */
@@ -1208,13 +1208,13 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithGameCenterResponse {
   /** Display name of the authenticated user. */
   displayName?: string | undefined;
   /** An Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The user's Game Center player ID. Pass `playerID` along with `gamePlayerID` and `teamPlayerID` to initiate the migration of a user's Game Center player ID to `gamePlayerID`. */
   playerId?: string | undefined;
   /** The number of seconds until the ID token expires. */
   expiresIn?: string | undefined;
   /** An Identity Platform refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The user's Game Center game player ID. A unique identifier for a player of the game. https://developer.apple.com/documentation/gamekit/gkplayer/3113960-gameplayerid */
   gamePlayerId?: string | undefined;
   /** The ID of the authenticated user. Always present in the response. */
@@ -1261,9 +1261,9 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
   /** Info on which multi-factor authentication providers are enabled for the account. Present if the user needs to complete the sign-in using multi-factor authentication. */
   mfaInfo?: GoogleCloudIdentitytoolkitV1MfaEnrollmentList | undefined;
   /** An Identity Platform refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The OpenID Connect ID token from the IdP, if available. */
-  oauthIdToken?: string | Redacted.Redacted<string> | undefined;
+  oauthIdToken?: Redacted.Redacted<string> | undefined;
   /** The email address of the user's account at the IdP. */
   email?: string | undefined;
   /** The opaque string set in CreateAuthUri that is used to maintain contextual information between the authentication request and the callback from the IdP. */
@@ -1271,14 +1271,14 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
   /** The nickname for the user's account at the IdP. */
   nickName?: string | undefined;
   /** The OAuth 2.0 refresh token from the IdP, if available and `return_refresh_token` is set to `true`. */
-  oauthRefreshToken?: string | Redacted.Redacted<string> | undefined;
+  oauthRefreshToken?: Redacted.Redacted<string> | undefined;
   /** Whether or not there is an existing Identity Platform user account with the same email address as the current account signed in at the IdP, and the account's email address is not verified at the IdP. The user will need to sign in to the existing Identity Platform account and then link the current credential from the IdP to it. Only present if the "One account per email address" setting is enabled. */
   needConfirmation?: boolean | undefined;
   /** The OAuth access token from the IdP, if available. */
-  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
+  oauthAccessToken?: Redacted.Redacted<string> | undefined;
   inputEmail?: string | undefined;
   /** An Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The provider ID of the IdP that the user is signing in to. Always present in the response. */
   providerId?: string | undefined;
   /** The language preference for the user's account at the IdP. */
@@ -1294,7 +1294,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
   /** The OAuth 2.0 authorization code, if available. Only present for the Google provider. */
   oauthAuthorizationCode?: string | undefined;
   /** An opaque string that functions as proof that the user has successfully passed the first factor authentication. */
-  mfaPendingCredential?: string | Redacted.Redacted<string> | undefined;
+  mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** The ID of the authenticated Identity Platform user. Always present in the response. */
   localId?: string | undefined;
   /** Whether or not there is an existing Identity Platform user account with the same email address but linked to a different account at the same IdP. Only present if the "One account per email address" setting is enabled and the email address at the IdP is verified. */
@@ -1314,10 +1314,10 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
   /** The main (top-level) email address of the user's Identity Platform account, if different from the email address at the IdP. Only present if the "One account per email address" setting is enabled. */
   originalEmail?: string | undefined;
   /** The OAuth 1.0 token secret from the IdP, if available. Only present for the Twitter provider. */
-  oauthTokenSecret?: string | Redacted.Redacted<string> | undefined;
+  oauthTokenSecret?: Redacted.Redacted<string> | undefined;
   needEmail?: boolean | undefined;
   /** An opaque string that can be used as a credential from the IdP the user is signing into. The pending token obtained here can be set in a future SignInWithIdp request to sign the same user in with the IdP again. */
-  pendingToken?: string | Redacted.Redacted<string> | undefined;
+  pendingToken?: Redacted.Redacted<string> | undefined;
   /** The value of the `tenant_id` field in the request. */
   tenantId?: string | undefined;
   /** The stringified JSON response containing all the data corresponding to the user's account at the IdP. */
@@ -1392,7 +1392,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordResponse {
   /** The email of the authenticated user. Always present in the response. */
   email?: string | undefined;
   /** An opaque string that functions as proof that the user has successfully passed the first factor authentication. */
-  mfaPendingCredential?: string | Redacted.Redacted<string> | undefined;
+  mfaPendingCredential?: Redacted.Redacted<string> | undefined;
   /** The ID of the authenticated user. Always present in the response. */
   localId?: string | undefined;
   /** Info on which multi-factor authentication providers are enabled for the account. Present if the user needs to complete the sign-in using multi-factor authentication. */
@@ -1400,13 +1400,13 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPasswordResponse {
   /** The access token expiration time in seconds. */
   oauthExpireIn?: number | undefined;
   /** The OAuth2 access token. */
-  oauthAccessToken?: string | Redacted.Redacted<string> | undefined;
+  oauthAccessToken?: Redacted.Redacted<string> | undefined;
   /** The user's display name stored in the account's attributes. */
   displayName?: string | undefined;
   /** An Identity Platform refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** An Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The number of seconds until the Identity Platform ID token expires. */
   expiresIn?: string | undefined;
   /** Whether the email is for an existing account. Always true. */
@@ -1448,7 +1448,7 @@ export interface SignInWithPhoneNumberAccountsRequest extends GoogleCloudIdentit
 /** Response message for SignInWithPhoneNumber. */
 export interface GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse {
   /** Refresh token for the authenticated user. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** A proof of the phone number verification, provided if a phone authentication is successful but the user operation fails. This happens when the request tries to link a phone number to a user with an ID token or reauthenticate with an ID token but the phone number is linked to a different user. */
   temporaryProof?: string | undefined;
   /** The number of seconds until the temporary proof expires. */
@@ -1464,7 +1464,7 @@ export interface GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse {
   /** Phone number of the authenticated user. Always present in the response. */
   phoneNumber?: string | undefined;
   /** Identity Platform ID token for the authenticated user. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** Whether the authenticated user was created by this request. */
   isNewUser?: boolean | undefined;
 }
@@ -1551,17 +1551,17 @@ export interface UpdateAccountsRequest extends GoogleCloudIdentitytoolkitV1SetAc
 /** Response message for SetAccountInfo */
 export interface GoogleCloudIdentitytoolkitV1SetAccountInfoResponse {
   /** Deprecated. No actual password hash is currently returned. */
-  passwordHash?: string | Redacted.Redacted<string> | undefined;
+  passwordHash?: Redacted.Redacted<string> | undefined;
   /** The linked Identity Providers on the account. */
   providerUserInfo?: GoogleCloudIdentitytoolkitV1ProviderUserInfoList | undefined;
   /** The new email that has been set on the user's account attributes. */
   newEmail?: string | undefined;
   /** An Identity Platform ID token for the account. This is used for legacy user sign up. */
-  idToken?: string | Redacted.Redacted<string> | undefined;
+  idToken?: Redacted.Redacted<string> | undefined;
   /** The user's photo URL for the account's profile photo. */
   photoUrl?: string | undefined;
   /** A refresh token for the account. This is used for legacy user sign up. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   kind?: string | undefined;
   /** The ID of the authenticated user. */
   localId?: string | undefined;

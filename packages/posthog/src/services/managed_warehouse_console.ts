@@ -194,7 +194,7 @@ export interface WarehouseLoginCredential {
   /** The login. */
   login: WarehouseLogin;
   /** The new password. It is shown once and PostHog does not keep it, so copy it now. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateManagedWarehouseConsoleLoginsFullAccessRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

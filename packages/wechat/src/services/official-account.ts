@@ -1594,7 +1594,7 @@ export interface GetAccessTokenRequest {
 }
 export interface GetAccessTokenResponse {
   /** The obtained credentials */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Credential validity period, in seconds. Currently, it must be within 7,200 seconds. */
   expires_in?: number | undefined;
 }
@@ -2906,7 +2906,7 @@ export interface GetStableAccessTokenRequest {
 }
 export interface GetStableAccessTokenResponse {
   /** The obtained credentials */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Credential validity period, in seconds. Currently, it is within 7,200 seconds. */
   expires_in?: number | undefined;
 }
@@ -5860,11 +5860,11 @@ export interface SnsAccessTokenRequest {
 }
 export interface SnsAccessTokenResponse {
   /** Web Authorization interface call credential. Note: This access_token is different from the regular access_token in Basic Support. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Timeout period for the access_token interface call credential, in seconds */
   expires_in?: number | undefined;
   /** User refreshes access_token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Unique user identifier. Note: Even if a user has not followed the Official Account, visiting the Official Account's webpage will generate a unique OpenID for the user-Official Account pair. */
   openid?: string | undefined;
   /** Unified user identifier (for applications under a single WeChat Open Platform account, the unionid for the same user is unique). Returned only when the scope is "snsapi_userinfo" */
@@ -5894,11 +5894,11 @@ export interface SnsRefreshTokenRequest {
 }
 export interface SnsRefreshTokenResponse {
   /** The credential for calling the Web authorization API. Note: This access_token is different from the access_token in the basic support. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The expiration time of the access_token credential, in seconds. */
   expires_in?: number | undefined;
   /** User refresh access_token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The unique user identifier. */
   openid?: string | undefined;
   /** The scopes of user authorization, separated by commas (,). */

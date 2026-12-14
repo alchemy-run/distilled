@@ -135,11 +135,11 @@ export interface CreateApiKeyRequest {
 }
 export interface CreateApiKeyResponseApiKey {
   /** Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. Use it in `/api-keys/{id}` paths. It does not change when the key is rotated. */
   publicId?: string | undefined;
   /** The API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Name of the API key */
   name?: string | undefined;
   /** Rate limit in requests per second */
@@ -171,7 +171,7 @@ export interface GetApiKeyRequest {
 }
 export interface GetApiKeyResponseApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -230,7 +230,7 @@ export interface GetApiKeyUsageResponse {
   /** The key's `publicId`, its stable identifier. */
   id?: string | undefined;
   /** The API key's secret, kept for backward compatibility. Despite the field name it is not an identifier; use `id` to identify the key. */
-  api_key_id?: string | Redacted.Redacted<string> | undefined;
+  api_key_id?: Redacted.Redacted<string> | undefined;
   /** The name of the API key */
   api_key_name?: string | null | undefined;
   /** ID of the team the API key belongs to. */
@@ -271,7 +271,7 @@ export interface ListApiKeysRequest {
 }
 export interface ListApiKeysResponseBodyCase0ApiKeysItem {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -295,7 +295,7 @@ export interface ListApiKeysResponseBodyCase0 {
 }
 export interface ListApiKeysResponseBodyCase1ApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -339,11 +339,11 @@ export interface RotateApiKeyRequest {
 }
 export interface RotateApiKeyResponseApiKey {
   /** Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key, unchanged by rotation. */
   publicId?: string | undefined;
   /** The new API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   /** Rate limit in requests per second */
   rateLimit?: number | null | undefined;
@@ -372,7 +372,7 @@ export interface UpdateApiKeyRequest {
 }
 export interface UpdateApiKeyResponseApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;

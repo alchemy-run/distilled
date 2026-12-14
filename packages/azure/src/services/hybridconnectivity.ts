@@ -450,7 +450,7 @@ export interface RelayNamespaceAccessProperties {
   /** The expiration of access key in unix time. */
   expiresOn?: number | undefined;
   /** The token to access the enabled service. */
-  serviceConfigurationToken?: string | Redacted.Redacted<string> | undefined;
+  serviceConfigurationToken?: Redacted.Redacted<string> | undefined;
 }
 /** The endpoint access for the target resource. */
 export interface EndpointAccessResource {

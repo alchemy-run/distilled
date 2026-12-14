@@ -61,7 +61,7 @@ export type TokenScopeList = Array<TokenScope>;
 export interface Token {
   id?: string | undefined;
   /** The token value. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   scopes?: TokenScopeList | undefined;
   name?: string | undefined;
   description?: string | undefined;

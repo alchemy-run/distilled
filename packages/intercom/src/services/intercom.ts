@@ -2789,7 +2789,7 @@ export interface ConversationStreamTokenStream {
   /** The channel to subscribe to. */
   channel?: string | undefined;
   /** The token to connect with. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** The request that issues a new token for the contact. */
 export interface ConversationStreamTokenLinksSelf {

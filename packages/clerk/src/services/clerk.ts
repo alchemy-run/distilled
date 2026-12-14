@@ -1380,7 +1380,7 @@ export interface ActorToken {
   status: ActorTokenStatus;
   user_id: string;
   actor: unknown;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -1410,7 +1410,7 @@ export interface CreateAdminPortalLinkTokenResponse {
   /** Caller-provided scopes for this token. */
   scopes: CreateAdminPortalLinkTokenResponseScopesList | null;
   /** The single-use admin portal link token. Returned only on creation. URL-borne; treat as a secret. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1509,7 +1509,7 @@ export interface CreateApiKeyResponse {
   description?: string | null | undefined;
   claims: unknown | null;
   scopes: CreateApiKeyResponseScopesList;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1998,7 +1998,7 @@ export interface Directory {
   /** Custom attributes to map from the IdP to the user's profile via directory sync. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: DirectoryCustomAttributesList | undefined;
   /** The API key for authenticating provisioning requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -2379,7 +2379,7 @@ export interface CreateM2MTokenResponse {
   subject: string;
   claims?: unknown | null | undefined;
   scopes?: CreateM2MTokenResponseScopesList | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -2438,7 +2438,7 @@ export interface CreateMachineResponse {
   /** Array of machines this machine has access to. */
   scoped_machines: CreateMachineResponseScopedMachinesList;
   /** The secret key for the machine, only returned upon creation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface CreateMachineScopeRequest {
   /** The ID of the machine that will have access to another machine */
@@ -2545,7 +2545,7 @@ export interface CreateOAuthApplicationResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Metadata saved on the organization, accessible only from the Backend API */
 export type CreateOrganizationRequestPrivateMetadataMap = { [key: string]: unknown | undefined };
@@ -2902,7 +2902,7 @@ export interface SCIMDirectory {
   /** Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: SCIMDirectoryCustomAttributesList | undefined;
   /** The API key for authenticating SCIM requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -3048,7 +3048,7 @@ export interface SignInToken {
   id: string;
   status: SignInTokenStatus;
   user_id: string;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | null | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -3091,7 +3091,7 @@ export type TestingTokenObject = "testing_token";
 export interface TestingToken {
   object: TestingTokenObject;
   /** The actual token. This value is meant to be passed in the `__clerk_testing_token` query parameter with requests to the Frontend API. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the token's expiration time. */
   expires_at: number;
 }
@@ -3484,7 +3484,7 @@ export interface GetApiKeySecretRequest {
   apiKeyID: string;
 }
 export interface GetApiKeySecretResponse {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetBillingPriceListRequest {
   /** Whether to paginate the results. If true, the results will be paginated. If false, the results will not be paginated. */
@@ -4227,7 +4227,7 @@ export interface GetMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: GetMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetOAuthAccessTokenRequest {
   /** The ID of the user for which to retrieve the OAuth access token */
@@ -4252,7 +4252,7 @@ export interface OAuthAccessTokenItem {
   /** The unique ID of the user in the external provider's system */
   provider_user_id: string;
   /** The access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the access token expiration. */
   expires_at: number | null;
   /** The ID of the provider */
@@ -4262,9 +4262,9 @@ export interface OAuthAccessTokenItem {
   /** The list of scopes that the token is valid for. Only present for OAuth 2.0 tokens. */
   scopes?: OAuthAccessTokenItemScopesList | undefined;
   /** The ID token retrieved from the OIDC provider. Only present for OIDC-compliant OAuth 2.0 providers when available. */
-  id_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
   /** The token secret. Only present for OAuth 1.0 tokens. */
-  token_secret?: string | Redacted.Redacted<string> | undefined;
+  token_secret?: Redacted.Redacted<string> | undefined;
 }
 export type OAuthAccessToken = Array<OAuthAccessTokenItem>;
 export type GetOAuthAccessTokenResponse = OAuthAccessToken;
@@ -4914,8 +4914,8 @@ export interface EnterpriseConnectionTestRunSaml {
 }
 /** OAuth-specific metadata, present for OIDC connections */
 export interface EnterpriseConnectionTestRunOauth {
-  id_token?: string | Redacted.Redacted<string> | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   user_info?: string | undefined;
 }
 export interface EnterpriseConnectionTestRun {
@@ -6014,7 +6014,7 @@ export interface RotateMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: RotateMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateOAuthApplicationSecretRequest {
   /** The ID of the OAuth application for which to rotate the client secret */
@@ -6058,7 +6058,7 @@ export interface RotateOAuthApplicationSecretResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface RotateSCIMDirectoryAPIKeyRequest {
   /** The ID of the directory whose API key to rotate */

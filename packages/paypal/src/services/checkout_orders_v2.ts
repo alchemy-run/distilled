@@ -1670,7 +1670,7 @@ export interface ApplePay {
   /** ApplePay transaction identifier, this will be the unique identifier for this transaction provided by Apple. The pattern is defined by an external party and supports Unicode. */
   id?: string | undefined;
   /** Encrypted ApplePay token, containing card information. This token would be base64encoded. The pattern is defined by an external party and supports Unicode. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   name?: unknown | undefined;
   email_address?: unknown | undefined;
   phone_number?:

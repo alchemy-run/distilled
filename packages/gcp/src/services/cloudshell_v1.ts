@@ -197,7 +197,7 @@ export interface GenerateAccessTokenUsersEnvironmentsRequest {
 /** Response message for GenerateAccessToken. */
 export interface GenerateAccessTokenResponse {
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */

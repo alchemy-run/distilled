@@ -60,7 +60,7 @@ export type UploadCredentialsExpiresIn = 3600;
 export interface UploadCredentials {
   expiresIn: UploadCredentialsExpiresIn;
   remote: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateRepositoryResultUpload {
   repository: CreatedRepository;
@@ -79,7 +79,7 @@ export type CreateVulnerabilityDiscoveryRepositoryTokenResponseExpiresIn = 3600;
 export interface CreateVulnerabilityDiscoveryRepositoryTokenResponse {
   expiresIn: CreateVulnerabilityDiscoveryRepositoryTokenResponseExpiresIn;
   remote: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Explicit hostname scopes. Every hostname must be authorized for this repository before review admission; rejected scopes return 422 and do not persist a scan request. */
 export type CreateVulnerabilityDiscoveryScanRequestRepoHosts = Array<string>;

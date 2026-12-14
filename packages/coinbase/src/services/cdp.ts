@@ -2360,7 +2360,7 @@ export type WebhookSubscriptionResponseEventTypesList = Array<EventType>;
 /** Additional metadata for the subscription. */
 export interface WebhookSubscriptionResponseMetadata {
   /** Use the root-level `secret` field instead. Maintained for backward compatibility only. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** Effective filters stored on the webhook subscription. The response includes client-supplied labels plus labels defaulted or injected by the server. * `onchain.activity.detected`, `wallet.activity.detected`, and `wallet.activity.multi` include `network`. It defaults to `base-mainnet` when omitted from the request. * `wallet.activity.multi` includes the requested comma-separated `wallet_addresses`. * `health.*` includes the requested `service`. * Project-scoped events include the authenticated `project`. * Entity-scoped events include the authenticated `entity`. * User-scoped events include the authenticated `user_uuid` and a `sandbox` value. */
@@ -2379,7 +2379,7 @@ export interface WebhookSubscriptionResponse {
   /** Additional metadata for the subscription. */
   metadata?: WebhookSubscriptionResponseMetadata | undefined;
   /** Secret for webhook signature validation. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for the subscription. */
   subscriptionId: string;
   target: WebhookTarget;
@@ -2450,7 +2450,7 @@ export interface ExportEvmAccountRequest {
 }
 export interface ExportEvmAccountResponse {
   /** The base64-encoded, encrypted private key of the EVM account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportEvmAccountByNameRequest {
   /** The name of the EVM account. */
@@ -2460,7 +2460,7 @@ export interface ExportEvmAccountByNameRequest {
 }
 export interface ExportEvmAccountByNameResponse {
   /** The base64-encoded, encrypted private key of the EVM account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountRequest {
   /** The base58 encoded address of the Solana account. */
@@ -2470,7 +2470,7 @@ export interface ExportSolanaAccountRequest {
 }
 export interface ExportSolanaAccountResponse {
   /** The base64-encoded, encrypted private key of the Solana account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountByNameRequest {
   /** The name of the Solana account. */
@@ -2480,7 +2480,7 @@ export interface ExportSolanaAccountByNameRequest {
 }
 export interface ExportSolanaAccountByNameResponse {
   /** The base64-encoded, encrypted private key of the Solana account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface GetAccountPolicyRequest {
   /** The ID of the account whose policy to get. */

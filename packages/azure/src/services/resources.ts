@@ -7950,7 +7950,7 @@ export interface PolicyTokenResponse {
   /** The change reference associated with the operation for which the token is acquired. */
   changeReference?: string | undefined;
   /** The issued policy token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The unique Id assigned to the policy token. */
   tokenId?: string | undefined;
   /** The expiration of the policy token. */

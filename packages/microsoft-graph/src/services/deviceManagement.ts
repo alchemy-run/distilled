@@ -182,7 +182,7 @@ export type AppLogDecryptionAlgorithm = "aes256" | "unknownFutureValue";
 export interface AppLogCollectionDownloadDetails {
   appLogDecryptionAlgorithm?: AppLogDecryptionAlgorithm | undefined;
   /** Decryption key that used to decrypt the log. */
-  decryptionKey?: string | Redacted.Redacted<string> | null | undefined;
+  decryptionKey?: Redacted.Redacted<string> | null | undefined;
   /** Download SAS (Shared Access Signature) Url for completed app log request. */
   downloadUrl?: string | null | undefined;
   odataType?: string | undefined;
@@ -2680,7 +2680,7 @@ export interface CreateOnPremisesConnectionsResponse {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */
@@ -5801,7 +5801,7 @@ export interface PasswordProfile {
   /** If true, at next sign-in, the user must perform a multifactor authentication (MFA) before being forced to change their password. The behavior is identical to forceChangePasswordNextSignIn except that the user is required to first perform a multifactor authentication before password change. After a password change, this property will be automatically reset to false. If not set, default is false. */
   forceChangePasswordNextSignInWithMfa?: boolean | null | undefined;
   /** The password for the user. This property is required when a user is created. It can be updated, but the user will be required to change the password on the next sign-in. The password must satisfy minimum requirements as specified by the user's passwordPolicies property. By default, a strong password is required. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 /** A list for the user to enumerate their past projects. Requires $select to retrieve. */
@@ -8903,7 +8903,7 @@ export interface GetOnPremisesConnectionsResponse {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */
@@ -13523,7 +13523,7 @@ export interface CloudPcOnPremisesConnection {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */
@@ -18176,7 +18176,7 @@ export interface UpdateOnPremisesConnectionsResponse {
   /** The fully qualified domain name (FQDN) of the Active Directory domain you want to join. Maximum length is 255. Optional. */
   adDomainName?: string | null | undefined;
   /** The password associated with the username of an Active Directory account (adDomainUsername). */
-  adDomainPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adDomainPassword?: Redacted.Redacted<string> | null | undefined;
   /** The username of an Active Directory account (user or service account) that has permission to create computer objects in Active Directory. Required format: admin@contoso.com. Optional. */
   adDomainUsername?: string | null | undefined;
   /** The interface URL of the partner service's resource that links to this Azure network connection. Requires $select to retrieve. */

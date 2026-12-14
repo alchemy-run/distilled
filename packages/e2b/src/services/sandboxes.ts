@@ -48,9 +48,9 @@ export interface Sandbox {
   clientID: string;
   envdVersion: string;
   /** Access token used for envd communication */
-  envdAccessToken?: string | Redacted.Redacted<string> | undefined;
+  envdAccessToken?: Redacted.Redacted<string> | undefined;
   /** Token required for accessing sandbox via proxy. */
-  trafficAccessToken?: string | Redacted.Redacted<string> | null | undefined;
+  trafficAccessToken?: Redacted.Redacted<string> | null | undefined;
   /** Base domain where the sandbox traffic is accessible */
   domain?: string | null | undefined;
   /** Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions. */
@@ -244,7 +244,7 @@ export interface SandboxDetail {
   envdVersion: string;
   envdUnresponsiveAtPause?: boolean | undefined;
   /** Access token used for envd communication */
-  envdAccessToken?: string | Redacted.Redacted<string> | undefined;
+  envdAccessToken?: Redacted.Redacted<string> | undefined;
   /** Whether internet access was explicitly enabled or disabled for the sandbox. Null means it was not explicitly set. */
   allowInternetAccess?: boolean | null | undefined;
   /** Base domain where the sandbox traffic is accessible */

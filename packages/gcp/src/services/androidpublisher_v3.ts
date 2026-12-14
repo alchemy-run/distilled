@@ -1499,7 +1499,7 @@ export interface Order {
   /** The time of the last event that occurred on the order. */
   lastEventTime?: string | undefined;
   /** The token provided to the user's device when the subscription or item was purchased. */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  purchaseToken?: Redacted.Redacted<string> | undefined;
   /** The individual line items making up this order. */
   lineItems?: LineItemList | undefined;
   /** Detailed information about the order at creation time. */
@@ -3337,7 +3337,7 @@ export interface CatalogAppView {
   /** Developer-provided contact information for the app. */
   appContactInformation?: AppContactInformation | undefined;
   /** The token used for delivery of the app with the Google Play Inline Install API. The token is unique per Play app and per third-party app store combination and has a limited validity period of 7 days. */
-  deliveryToken?: string | Redacted.Redacted<string> | undefined;
+  deliveryToken?: Redacted.Redacted<string> | undefined;
   /** The IARC certificate ID for the app. */
   iarcCertificateId?: string | undefined;
   /** The timestamp when the app was last published. */
@@ -3589,7 +3589,7 @@ export interface ProductOfferDetails {
   /** Output only. The consumption state of the purchase. */
   consumptionState?: ProductOfferDetailsConsumptionStateEnum | undefined;
   /** The per-transaction offer token used to make this purchase line item. */
-  offerToken?: string | Redacted.Redacted<string> | undefined;
+  offerToken?: Redacted.Redacted<string> | undefined;
   /** Offer details about rent offers. This will only be set for rental line items. */
   rentOfferDetails?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The offer ID. Only present for offers. */
@@ -3685,7 +3685,7 @@ export interface ProductPurchase {
   /** The acknowledgement state of the inapp product. Possible values are: 0. Yet to be acknowledged 1. Acknowledged */
   acknowledgementState?: number | undefined;
   /** The purchase token generated to identify this purchase. May not be present. */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  purchaseToken?: Redacted.Redacted<string> | undefined;
   /** The quantity associated with the purchase of the inapp product. If not present, the quantity is 1. */
   quantity?: number | undefined;
 }
@@ -3725,7 +3725,7 @@ export interface OutOfAppPurchaseContext {
   /** User account identifier from the last expired subscription for this SKU. */
   expiredExternalAccountIdentifiers?: ExternalAccountIdentifiers | undefined;
   /** The purchase token of the last expired subscription. This purchase token must only be used to help identify the user if the link between the purchaseToken and user is stored in your database. This cannot be used to call the Google Developer API if it has been more than 60 days since expiry. */
-  expiredPurchaseToken?: string | Redacted.Redacted<string> | undefined;
+  expiredPurchaseToken?: Redacted.Redacted<string> | undefined;
 }
 /** Whether this subscription purchase is a test purchase. */
 export type TestPurchase = OneTimeProductOfferNoPriceOverrideOptions;
@@ -4023,7 +4023,7 @@ export interface SubscriptionPurchaseV2 {
   /** Only present if this subscription purchase is a test purchase. */
   testPurchase?: OneTimeProductOfferNoPriceOverrideOptions | undefined;
   /** The purchase token of the old subscription if this subscription is one of the following: * Re-signup of a canceled but non-lapsed subscription * Upgrade/downgrade from a previous subscription. * Convert from prepaid to auto renewing subscription. * Convert from an auto renewing subscription to prepaid. * Topup a prepaid subscription. */
-  linkedPurchaseToken?: string | Redacted.Redacted<string> | undefined;
+  linkedPurchaseToken?: Redacted.Redacted<string> | undefined;
   /** The current state of the subscription. */
   subscriptionState?: SubscriptionPurchaseV2SubscriptionStateEnum | undefined;
   /** User profile associated with purchases made with 'Subscribe with Google'. */
@@ -4871,7 +4871,7 @@ export interface VoidedPurchase {
   /** The initiator of voided purchase, possible values are: 0. User 1. Developer 2. Google */
   voidedSource?: number | undefined;
   /** The token which uniquely identifies a one-time purchase or subscription. To uniquely identify subscription renewals use order_id (available starting from version 3 of the API). */
-  purchaseToken?: string | Redacted.Redacted<string> | undefined;
+  purchaseToken?: Redacted.Redacted<string> | undefined;
   /** The reason why the purchase was voided, possible values are: 0. Other 1. Remorse 2. Not_received 3. Defective 4. Accidental_purchase 5. Fraud 6. Friendly_fraud 7. Chargeback 8. Unacknowledged_purchase */
   voidedReason?: number | undefined;
 }

@@ -808,7 +808,7 @@ export interface BlastRadius {
   /** The dedupe key that was actually applied to 'affected'. 'email' means it counts unique email addresses; null means it counts persons. * `email` - email */
   dedupe_key?: DedupeKeyEnum | null | undefined;
   /** Proof this audience was previewed: pass it to the batch dispatch (confirm_token) after echoing 'affected' to the user. Signs these exact filters; expires in 15 minutes. */
-  confirm_token?: string | Redacted.Redacted<string> | undefined;
+  confirm_token?: Redacted.Redacted<string> | undefined;
   /** Set when the audience is one realtime cohort. 'affected' is then the cohort's last calculated size, and a batch run waits until the cohort is ready. */
   realtime_cohort?: RealtimeCohortStatus | null | undefined;
   /** Set when a realtime cohort shares the audience with other conditions. Saving that audience fails: a realtime cohort has to be the only condition. */
@@ -1700,7 +1700,7 @@ export interface HogFlowPublishResponseOutput {
   /** The staged draft's timestamp, for reference; publishing is confirmed via confirm_token. */
   draft_updated_at: string | null;
   /** Echo this back with confirm=true to publish the previewed draft. Only set on previews. */
-  confirm_token: string | Redacted.Redacted<string> | null;
+  confirm_token: Redacted.Redacted<string> | null;
   /** What publishing does to people in-flight. Only set on previews; counts are approximate. */
   impact: HogFlowPublishImpact | null;
   /** Whether publishing moves email steps of the enabled workflow onto the PostHog test sender, which reaches only verified members of the organization. Only set on previews. */

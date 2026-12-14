@@ -459,7 +459,7 @@ export interface SecretScanningAlertWithMetadata {
   /** The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider with the `providers` or `exclude_providers` parameters. */
   provider_slug?: string | null | undefined;
   /** The secret that was detected. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether push protection was bypassed for the detected secret. */
   push_protection_bypassed?: boolean | null | undefined;
   push_protection_bypassed_by?: NullableSimpleUser | null | undefined;
@@ -766,7 +766,7 @@ export interface OrganizationSecretScanningAlert {
   /** The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider with the `providers` or `exclude_providers` parameters. */
   provider_slug?: string | null | undefined;
   /** The secret that was detected. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   repository?: SimpleRepository | undefined;
   /** Whether push protection was bypassed for the detected secret. */
   push_protection_bypassed?: boolean | null | undefined;
@@ -877,7 +877,7 @@ export interface SecretScanningAlert {
   /** The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider with the `providers` or `exclude_providers` parameters. */
   provider_slug?: string | null | undefined;
   /** The secret that was detected. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether push protection was bypassed for the detected secret. */
   push_protection_bypassed?: boolean | null | undefined;
   push_protection_bypassed_by?: NullableSimpleUser | null | undefined;

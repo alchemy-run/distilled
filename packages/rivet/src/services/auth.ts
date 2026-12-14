@@ -142,7 +142,7 @@ export interface CreateAuthTokenRequest {
 }
 export interface AuthTokenCreateResponse {
   /** The signed JWT. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** When the token was issued, in Unix milliseconds. */
   issued_ts: number;
   /** When the token expires, in Unix milliseconds. */

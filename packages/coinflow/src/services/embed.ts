@@ -49,7 +49,7 @@ export interface CreateEmbedSessionRequest {
   returnUrl?: string | undefined;
 }
 export interface EmbedSessionToken {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix seconds at which `token` expires. */
   expiresAt: number;
 }
@@ -81,7 +81,7 @@ export interface EmbedSessionInfo {
   /** Unix seconds at which the presented token expires. */
   expiresAt: number;
   /** Short-lived token for `GET /embed/session/csp`. */
-  originCheckToken: string | Redacted.Redacted<string>;
+  originCheckToken: Redacted.Redacted<string>;
   branding?: EmbedBranding | undefined;
 }
 export interface RefreshEmbedSessionRequest {

@@ -232,7 +232,7 @@ export interface CreateApplicationTokenRequest {
   region?: string | undefined;
 }
 export interface ApplicationTokenInfo {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateApplicationTokenResponse {
   Result?: ApplicationTokenInfo | undefined;
@@ -1389,7 +1389,7 @@ export interface SsoUser {
   DepartmentId?: string | undefined;
   DepartmentName?: string | undefined;
   DepartmentUserId?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export type SsoUserList = Array<SsoUser>;
 export interface SsoUserResult {
@@ -1436,7 +1436,7 @@ export interface DescribeVideoLiveStreamRequest {
 export interface RawInfo {
   SM4Vector?: string | undefined;
   NATIP?: string | undefined;
-  StreamToken?: string | Redacted.Redacted<string> | undefined;
+  StreamToken?: Redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   StreamEnKey?: string | undefined;
   IP?: string | undefined;

@@ -427,7 +427,7 @@ export interface RegistryPassword {
 export type RegistryPasswordList = Array<RegistryPassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified registry. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: Redacted.Redacted<RegistryPasswordList>;
 }
 export interface ListRegistriesRequest {
   /** ID of the folder to list registries in. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */

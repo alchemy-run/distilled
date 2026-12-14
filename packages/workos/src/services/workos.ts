@@ -288,9 +288,9 @@ export interface AcceptUserlandUserInvitesControllerResponse {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The token used to accept the invitation. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url: string | Redacted.Redacted<string>;
+  accept_invitation_url: Redacted.Redacted<string>;
 }
 export interface AddAuthorizationOrganizationRolePermissionsControllerPermissionRequest {
   /** The ID of the organization. */
@@ -445,7 +445,7 @@ export interface ClaimViewResponse {
   /** Current status of the agent registration. */
   status: ClaimViewResponseStatus;
   /** The user code the agent needs to complete the claim. Null while the user must first consent at claim/approve. */
-  user_code: string | Redacted.Redacted<string> | null;
+  user_code: Redacted.Redacted<string> | null;
   /** Organizations the user belongs to, offered as placement choices. */
   organizations: ClaimViewResponseOrganizationsList;
   /** The agent client asking for access. Present when consent is required. */
@@ -504,13 +504,13 @@ export interface AgentBlueprintsTokenControllerMintTokenRequest {
 export type AgentTokenPermissionsList = Array<string>;
 export interface AgentToken {
   /** The agent access token (a JWT) carrying the effective permissions. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Always `Bearer`. */
   token_type: string;
   /** Number of seconds until the access token expires. */
   expires_in: number;
   /** Single-use refresh token for rotating the access token within the session lifetime. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The agent instance the session belongs to. */
   agent_instance_id: string;
   /** Whether this mint created the agent instance: `true` only for the mint that inserted the row, `false` when an existing instance was reused (including when a concurrent mint inserted it first). */
@@ -842,7 +842,7 @@ export interface AuthenticationChallenge {
   /** The timestamp when the challenge will expire. Does not apply to TOTP factors. */
   expires_at?: string | undefined;
   /** The one-time code for the challenge. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The unique ID of the authentication factor the challenge belongs to. */
   authentication_factor_id?: string | undefined;
   /** An ISO 8601 timestamp. */
@@ -1033,7 +1033,7 @@ export interface ClientApiTokenControllerIssueClientApiTokenRequest {
 }
 export interface ClientApiTokenResponse {
   /** The Widgets API token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A set of key-value pairs to attach to the user. */
 export type UserObjectMetadataMap = { [key: string]: string | undefined };
@@ -1420,7 +1420,7 @@ export interface NewConnectApplicationSecret {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The plaintext secret value. Only returned at creation time and cannot be retrieved later. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** The OAuth scopes granted to the application. */
 export type CreateOAuthApplicationDtoScopesList = Array<string>;
@@ -1620,11 +1620,11 @@ export interface AuthenticationFactorEnrolledTotp {
   /** The user's account name displayed in their authenticator app. Defaults to the user's email. */
   user: string;
   /** TOTP secret that can be manually entered into some authenticator apps in place of scanning a QR code. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Base64 encoded image containing scannable QR code. */
-  qr_code: string | Redacted.Redacted<string>;
+  qr_code: Redacted.Redacted<string>;
   /** The `otpauth` URI that is encoded by the provided `qr_code`. */
-  uri: string | Redacted.Redacted<string>;
+  uri: Redacted.Redacted<string>;
 }
 export interface AuthenticationFactorEnrolled {
   /** Distinguishes the authentication factor object. */
@@ -2207,7 +2207,7 @@ export interface DataIntegrationCredentials {
   /** The OAuth client ID configured for the provider app. Null for `organization` credentials. */
   client_id: string | null;
   /** The last four characters of the OAuth client secret. The full secret is never returned. Null for `organization` credentials. */
-  redacted_client_secret: string | Redacted.Redacted<string> | null;
+  redacted_client_secret: Redacted.Redacted<string> | null;
 }
 /** Whether this is the compatibility connection visible to undeclared clients or a standard connection for plural-aware clients. */
 export type DataIntegrationInstallationConnectionRole = "compatibility" | "standard";
@@ -2552,7 +2552,7 @@ export interface OrganizationApiKeyWithValue {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The full API Key value. Only returned once at creation time. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateOrganizationDomainsControllerRequest {
   /** The domain to add to the organization. */
@@ -2583,7 +2583,7 @@ export interface CreateOrganizationDomainsControllerResponse {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?:
     | CreateOrganizationDomainsControllerResponseVerificationStrategy
@@ -2644,7 +2644,7 @@ export interface OrganizationDomainsItem {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: OrganizationDomainsItemVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -2705,7 +2705,7 @@ export interface CreatePortalSessionsControllerRequest {
 }
 export interface PortalLinkResponse {
   /** An ephemeral link to initiate the Admin Portal. */
-  link?: string | Redacted.Redacted<string> | undefined;
+  link?: Redacted.Redacted<string> | undefined;
 }
 /** The kind of resource being protected: an MCP server or an API. */
 export type CreateProtectedResourcesControllerRequestKind = "mcp" | "api";
@@ -2884,7 +2884,7 @@ export interface UserApiKeyWithValue {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The full API Key value. Only returned once at creation time. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** The locale to use when rendering the invitation email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization). */
 export type CreateUserlandUserInvitesControllerRequestLocale =
@@ -3022,9 +3022,9 @@ export interface UserlandUserInvite {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The token used to accept the invitation. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url?: string | Redacted.Redacted<string> | undefined;
+  accept_invitation_url?: Redacted.Redacted<string> | undefined;
 }
 /** An array of role identifiers. Limited to one role when Multiple Roles is disabled. Mutually exclusive with `role_slug`. */
 export type CreateUserlandUserOrganizationMembershipsControllerRequestRoleSlugsList = Array<string>;
@@ -3297,7 +3297,7 @@ export interface WebhookEndpointJson {
   /** The URL to which webhooks are sent. */
   endpoint_url?: string | undefined;
   /** The secret used to sign webhook payloads. A scoped API key receives it only in the response that creates the endpoint. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether the Webhook Endpoint is enabled or disabled. */
   status?: WebhookEndpointJsonStatus | undefined;
   /** The events that the Webhook Endpoint is subscribed to. */
@@ -3406,7 +3406,7 @@ export interface DataIntegrationVendedCredentialCase0 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The vended secret. An OAuth access token when `auth_method` is `oauth`, the API key when `api_key`, or the client-credentials access token when `client_credentials`. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the credential expires, or `null` if it does not expire. Present for `oauth` and `client_credentials` credentials; absent for `api_key`. */
   expires_at: string | null;
   /** The scopes granted to the access token. Present for `oauth` and `client_credentials` credentials; absent for `api_key`. */
@@ -3426,7 +3426,7 @@ export interface DataIntegrationVendedCredentialCase1 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The API key secret. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Provider-declared, non-secret config from the installation snapshot, with current defaults for unset fields. Includes both integration- and installation-scope fields; omits undeclared fields and fields marked secret. Use these values to address a per-tenant host, such as Snowflake's `account` or Zendesk's `subdomain`. Empty when no values are disclosable. Changes to integration or organization pins require reconnecting or explicitly rebinding the connection. Defaults are live and can differ from a cached token's audience until refresh or re-mint. */
   config: DataIntegrationVendedCredentialCase1ConfigMap;
 }
@@ -3446,7 +3446,7 @@ export interface DataIntegrationVendedCredentialCase2 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The client-credentials access token. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the credential expires. */
   expires_at: string | null;
   /** The scopes granted to the access token. */
@@ -4314,7 +4314,7 @@ export interface DataIntegrationAccessTokenResponseCase0AccessToken {
   /** Distinguishes the access token object. */
   object: string;
   /** The OAuth access token for the connected integration. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the access token expires. */
   expires_at: string | null;
   /** The scopes granted to the access token. */
@@ -4655,7 +4655,7 @@ export interface OrganizationDomainStandAlone {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: OrganizationDomainStandAloneVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -4733,7 +4733,7 @@ export interface RadarChallenge {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The code used to verify the Radar Challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface GetRedirectUrisControllerRequest {
   /** The ID of the redirect URI. */
@@ -4861,7 +4861,7 @@ export interface MagicAuth {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the Magic Auth code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface GetUserlandUserIdentitiesControllerRequest {
   /** The unique ID of the user. */
@@ -4972,7 +4972,7 @@ export interface EmailVerification {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the email. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface GetWebhookEndpointsControllerRequest {
   /** Unique identifier of the Webhook Endpoint. */
@@ -5047,7 +5047,7 @@ export interface Object {
   /** Unique name of the object. */
   name: string;
   /** Decrypted plaintext value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface JumpWireWebDataVaultControllerShowByNameRequest {
   /** Unique name of the object. */
@@ -6314,7 +6314,7 @@ export interface EventSchemaDataDomainsItem {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataDomainsItemVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -6386,7 +6386,7 @@ export interface EventSchemaDataOrganizationDomain {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataOrganizationDomainVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -6680,7 +6680,7 @@ export interface EventSchemaData {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataVerificationStrategy | undefined;
   /** The organization domain that failed verification. */
@@ -8512,9 +8512,9 @@ export interface RevokeUserlandUserInvitesControllerResponse {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The token used to accept the invitation. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url: string | Redacted.Redacted<string>;
+  accept_invitation_url: Redacted.Redacted<string>;
 }
 export interface SendPublicRadarChallengesControllerRadarSmsChallengeRequest {
   /** The ID of the user to send the SMS challenge to. */
@@ -8865,9 +8865,9 @@ export interface SsoControllerLogoutAuthorizeRequest {
 }
 export interface SsoLogoutAuthorizeResponse {
   /** The URL to redirect the user to in order to log out ([Logout Redirect](/reference/sso/logout) endpoint ready to use). */
-  logout_url?: string | Redacted.Redacted<string> | undefined;
+  logout_url?: Redacted.Redacted<string> | undefined;
   /** The logout token to be used in the [Logout Redirect](/reference/sso/logout) endpoint. */
-  logout_token?: string | Redacted.Redacted<string> | undefined;
+  logout_token?: Redacted.Redacted<string> | undefined;
 }
 export type SsoControllerTokenRequestGrantType =
   | "authorization_code"
@@ -8897,9 +8897,9 @@ export interface SsoTokenResponseOauthTokens {
   /** The OAuth provider used for authentication. */
   provider: string;
   /** The refresh token from the OAuth provider. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The access token from the OAuth provider. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The timestamp at which the access token expires. */
   expires_at: number;
   /** A list of OAuth scopes for which the access token is authorized. */
@@ -8909,7 +8909,7 @@ export interface SsoTokenResponse {
   /** The type of token issued. */
   token_type?: string | undefined;
   /** An access token that can be exchanged for a user profile. Access tokens are short-lived -- see the `expires_in` field for the exact lifetime. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The lifetime of the access token in seconds. */
   expires_in?: number | undefined;
   /** The user profile returned by the identity provider. */
@@ -9908,7 +9908,7 @@ export interface UserlandMagicAuthControllerSendMagicAuthCodeAndReturnResponse {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the Magic Auth code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The ID of the Radar authentication attempt created for this request when Radar is enabled. Pass this value to the authenticate endpoint to associate the subsequent authentication with this Radar attempt. */
   radar_auth_attempt_id?: string | undefined;
 }
@@ -10166,9 +10166,9 @@ export interface UserlandAuthenticateResponseOauthTokens {
   /** The OAuth provider used for authentication. */
   provider: string;
   /** The refresh token from the OAuth provider. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The access token from the OAuth provider. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The timestamp at which the access token expires. */
   expires_at: number;
   /** A list of OAuth scopes for which the access token is authorized. */
@@ -10180,11 +10180,11 @@ export interface UserlandAuthenticateResponse {
   /** The ID of the organization the user selected to sign in to. */
   organization_id?: string | undefined;
   /** An authorization code that can be exchanged for tokens by a different application. */
-  authkit_authorization_code?: string | Redacted.Redacted<string> | undefined;
+  authkit_authorization_code?: Redacted.Redacted<string> | undefined;
   /** A JWT containing information about the current session. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** [Exchange this token](/reference/authkit/authentication/refresh-token) for a new access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The authentication method used to initiate the session. */
   authentication_method?: UserlandAuthenticateResponseAuthenticationMethod | undefined;
   /** Information about the impersonator if this session was created via impersonation. */
@@ -10198,9 +10198,9 @@ export interface UserlandSsoControllerDeviceAuthorizationRequest {
 }
 export interface DeviceAuthorizationResponse {
   /** The device verification code. */
-  device_code?: string | Redacted.Redacted<string> | undefined;
+  device_code?: Redacted.Redacted<string> | undefined;
   /** The end-user verification code. */
-  user_code?: string | Redacted.Redacted<string> | undefined;
+  user_code?: Redacted.Redacted<string> | undefined;
   /** The end-user verification URI. */
   verification_uri?: string | undefined;
   /** Verification URI that includes the user code. */
@@ -10456,9 +10456,9 @@ export interface PasswordReset {
   /** The timestamp when the password reset token was created. */
   created_at?: string | undefined;
   /** The token used to reset the password. */
-  password_reset_token?: string | Redacted.Redacted<string> | undefined;
+  password_reset_token?: Redacted.Redacted<string> | undefined;
   /** The URL where the user can reset their password. */
-  password_reset_url?: string | Redacted.Redacted<string> | undefined;
+  password_reset_url?: Redacted.Redacted<string> | undefined;
 }
 export interface UserlandUsersControllerDelete0Request {
   /** The unique ID of the user. */
@@ -10701,7 +10701,7 @@ export interface WidgetsPublicControllerIssueWidgetSessionTokenRequest {
 }
 export interface WidgetSessionTokenResponse {
   /** The widget session token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ErrorBodyWithCode {
   /** The error code identifying the type of error. */
@@ -11096,7 +11096,7 @@ export interface Error400BodyCase34 {
   /** The email address of the user that must authenticate via SSO. */
   email: string;
   /** A token that links the subsequent SSO authentication back to the pending authentication so the authorization session can be completed. */
-  pending_authentication_token?: string | Redacted.Redacted<string> | undefined;
+  pending_authentication_token?: Redacted.Redacted<string> | undefined;
 }
 export type Error400Body7 =
   | ErrorBodyWithCode
@@ -11248,7 +11248,7 @@ export interface EmailCompletionRequiredErrorBodyWithEmailCompletionToken {
   /** A human-readable description of the error. */
   message: string;
   /** Pass this to the `email-completion` grant, with the address the user supplies, to finish authenticating. */
-  email_completion_token: string | Redacted.Redacted<string>;
+  email_completion_token: Redacted.Redacted<string>;
 }
 export type EmailVerificationRequiredErrorBody = ErrorBodyWithCode;
 export type EmailPasswordAuthDisabledErrorBody = ErrorBodyWithCode;

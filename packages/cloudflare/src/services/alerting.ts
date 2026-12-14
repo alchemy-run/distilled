@@ -322,7 +322,7 @@ export interface CreateDestinationPagerdutyRequest {
 }
 export interface CreateDestinationPagerdutyResponse {
   /** token in form of UUID */
-  id?: string | Redacted.Redacted<string> | null | undefined;
+  id?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDestinationWebhookRequest {
   /** The account id */
@@ -866,7 +866,7 @@ export interface GetPolicyEmailDetailsResponse {
   id?: string | null | undefined;
   /** Name of the policy. */
   name?: string | null | undefined;
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface GetSilenceRequest {
   /** The account id */

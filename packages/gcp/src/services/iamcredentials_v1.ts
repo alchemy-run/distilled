@@ -133,7 +133,7 @@ export interface GenerateAccessTokenProjectsServiceAccountsRequest extends Gener
 }
 export interface GenerateAccessTokenResponse {
   /** The OAuth 2.0 access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Token expiration time. The expiration time is always set. */
   expireTime?: string | undefined;
 }
@@ -155,7 +155,7 @@ export interface GenerateIdTokenProjectsServiceAccountsRequest extends GenerateI
 }
 export interface GenerateIdTokenResponse {
   /** The OpenId Connect ID token. The token is a JSON Web Token (JWT) that contains a payload with claims. See the [JSON Web Token spec](https://tools.ietf.org/html/rfc7519) for more information. Here is an example of a decoded JWT payload: ``` { "iss": "https://accounts.google.com", "iat": 1496953245, "exp": 1496953245, "aud": "https://www.example.com", "sub": "107517467455664443765", "azp": "107517467455664443765", "email": "my-iam-account@my-project.iam.gserviceaccount.com", "email_verified": true, "google": { "organization_number": 123456 } } ``` */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAllowedLocationsLocationsWorkforcePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */

@@ -2602,7 +2602,7 @@ export interface SessionResponse {
   /** Configuration for the debug URL and session viewer. Controls interaction capabilities and cursor visibility. */
   debugConfig?: SessionResponseDebugConfig | undefined;
   /** URL for debugging the session */
-  debugUrl: string | Redacted.Redacted<string>;
+  debugUrl: Redacted.Redacted<string>;
   /** Device configuration for the session */
   deviceConfig?: SessionResponseDeviceConfig | undefined;
   /** Viewport and browser window dimensions for the session */
@@ -2656,7 +2656,7 @@ export interface SessionResponse {
   /** User agent string used in the session */
   userAgent?: string | undefined;
   /** URL for the session's WebSocket connection */
-  websocketUrl: string | Redacted.Redacted<string>;
+  websocketUrl: Redacted.Redacted<string>;
 }
 export interface CreateSessionLiveStreamRequest {
   id: string;
@@ -2668,7 +2668,7 @@ export interface SessionLiveStreamResponse {
   /** Session ID */
   sessionId: string;
   /** View-only token for the WHEP endpoint. It can't send input or fetch Steel's ICE servers. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** WHEP endpoint for the session's live video. POST an SDP offer here with the token as a Bearer token to receive the stream. */
   whepUrl: string;
 }
@@ -3191,7 +3191,7 @@ export interface SessionsResponseSessionsItem {
   /** Configuration for the debug URL and session viewer. Controls interaction capabilities and cursor visibility. */
   debugConfig?: SessionResponseDebugConfig | undefined;
   /** URL for debugging the session */
-  debugUrl: string | Redacted.Redacted<string>;
+  debugUrl: Redacted.Redacted<string>;
   /** Device configuration for the session */
   deviceConfig?: SessionsResponseSessionsItemDeviceConfig | undefined;
   /** Viewport and browser window dimensions for the session */
@@ -3245,7 +3245,7 @@ export interface SessionsResponseSessionsItem {
   /** User agent string used in the session */
   userAgent?: string | undefined;
   /** URL for the session's WebSocket connection */
-  websocketUrl: string | Redacted.Redacted<string>;
+  websocketUrl: Redacted.Redacted<string>;
 }
 /** List of browser sessions */
 export type SessionsResponseSessionsList = Array<SessionsResponseSessionsItem>;
