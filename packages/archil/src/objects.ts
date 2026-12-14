@@ -36,10 +36,12 @@
  */
 
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
-import type * as S3Credentials from "@distilled.cloud/s3/Credentials";
-import type * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
-import type * as S3Signer from "@distilled.cloud/s3/Signer";
+import { putObject } from "@distilled.cloud/s3";
+import * as S3Credentials from "@distilled.cloud/s3/Credentials";
+import * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
+import * as S3Retry from "@distilled.cloud/s3/Retry";
+import * as S3Signer from "@distilled.cloud/s3/Signer";
+import { sign } from "@distilled.cloud/s3/SigV4";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -49,14 +51,6 @@ import { controlPlaneUrl, Credentials, type Region, s3BaseUrl } from "./credenti
 // Archil's data plane accepts any SigV4 region; sign with the AWS default.
 const SIGNING_REGION = "us-east-1";
 
-const loadS3 = /*@__PURE__*/ loadModule(() =>
-  Promise.all([
-    import("@distilled.cloud/s3/Credentials"),
-    import("@distilled.cloud/s3/Endpoint"),
-    import("@distilled.cloud/s3/Signer"),
-  ]),
-);
-
 /**
  * `@distilled.cloud/s3`'s `Credentials`, `Endpoint` and `Signer` for the
  * disks of the account the Archil `Credentials` act on. Every S3 request
@@ -65,19 +59,16 @@ const loadS3 = /*@__PURE__*/ loadModule(() =>
  */
 export const layerS3 = (): Layer.Layer<
   S3Credentials.Credentials | S3Endpoint.Endpoint | S3Signer.Signer,
-  SdkError,
+  never,
   Credentials
 > =>
-  // The S3 runtime loads when the layer is built, so importing this module
-  // does not cost it.
   Layer.unwrap(
     Effect.gen(function* () {
-      const [, { Endpoint }, { Signer, unsignedCredentials }] = yield* loadS3;
       const { apiKey, apiBaseUrl } = yield* yield* Credentials;
       return Layer.mergeAll(
-        unsignedCredentials(Effect.succeed(SIGNING_REGION)),
-        Layer.succeed(Endpoint, Effect.succeed(s3BaseUrl(apiBaseUrl))),
-        Layer.succeed(Signer, {
+        S3Signer.unsignedCredentials(Effect.succeed(SIGNING_REGION)),
+        Layer.succeed(S3Endpoint.Endpoint, Effect.succeed(s3BaseUrl(apiBaseUrl))),
+        Layer.succeed(S3Signer.Signer, {
           sign: (request) => {
             if (request.signQuery) {
               return Effect.fail(
@@ -108,17 +99,16 @@ export const layerS3Keys = (input: {
   readonly region: Region;
   readonly accessKeyId: string;
   readonly secretAccessKey: Redacted.Redacted<string>;
-}): Layer.Layer<S3Credentials.Credentials | S3Endpoint.Endpoint, ConfigError | SdkError> =>
+}): Layer.Layer<S3Credentials.Credentials | S3Endpoint.Endpoint, ConfigError> =>
   Layer.unwrap(
     Effect.gen(function* () {
       const control = controlPlaneUrl(input.region);
       if (control === undefined) {
         return yield* new ConfigError({ message: `Unknown Archil region: ${input.region}` });
       }
-      const [{ Credentials: S3Keys }, { Endpoint }] = yield* loadS3;
       return Layer.mergeAll(
         Layer.succeed(
-          S3Keys,
+          S3Credentials.Credentials,
           Effect.succeed({
             accessKeyId: Redacted.make(input.accessKeyId),
             secretAccessKey: input.secretAccessKey,
@@ -126,7 +116,7 @@ export const layerS3Keys = (input: {
             region: SIGNING_REGION,
           }),
         ),
-        Layer.succeed(Endpoint, Effect.succeed(s3BaseUrl(control))),
+        Layer.succeed(S3Endpoint.Endpoint, Effect.succeed(s3BaseUrl(control))),
       );
     }),
   );
@@ -138,16 +128,10 @@ export const layerS3Keys = (input: {
  */
 const beforeSigning =
   (change: (request: S3Signer.SignRequest) => S3Signer.SignRequest) =>
-  <A, E, R>(
-    effect: Effect.Effect<A, E, R>,
-  ): Effect.Effect<A, E | SdkError, R | S3Credentials.Credentials> =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>): Effect.Effect<A, E, R | S3Credentials.Credentials> =>
     Effect.gen(function* () {
-      const [[{ Credentials: S3Keys }, , { Signer }], { sign }] = yield* Effect.all([
-        loadS3,
-        loadModule(() => import("@distilled.cloud/s3/SigV4")),
-      ]);
-      const outer = yield* Effect.serviceOption(Signer);
-      const keys = yield* S3Keys;
+      const outer = yield* Effect.serviceOption(S3Signer.Signer);
+      const keys = yield* S3Credentials.Credentials;
       const signWith = Option.isSome(outer)
         ? outer.value.sign
         : (request: S3Signer.SignRequest) =>
@@ -159,7 +143,7 @@ const beforeSigning =
                 sessionToken: resolved.sessionToken,
               }),
             );
-      return yield* Effect.provideService(effect, Signer, {
+      return yield* Effect.provideService(effect, S3Signer.Signer, {
         sign: (request) => signWith(change(request)),
       });
     });
@@ -202,17 +186,11 @@ export interface AppendObjectRequest {
  * lost answer would append the bytes twice.
  */
 export const appendObject = (input: AppendObjectRequest) =>
-  Effect.flatMap(
-    loadModule(() =>
-      Promise.all([import("./s3-put-object.ts"), import("@distilled.cloud/s3/Retry")]),
-    ),
-    ([{ putObject }, Retry]) =>
-      putObject(input).pipe(
-        // `putObject`'s own query (`x-id=PutObject`) names the S3 operation.
-        beforeSigning((request) => ({
-          ...request,
-          url: `${request.url.split("?", 1)[0]}?append=true`,
-        })),
-        Retry.none,
-      ),
+  putObject(input).pipe(
+    // `putObject`'s own query (`x-id=PutObject`) names the S3 operation.
+    beforeSigning((request) => ({
+      ...request,
+      url: `${request.url.split("?", 1)[0]}?append=true`,
+    })),
+    S3Retry.none,
   );
