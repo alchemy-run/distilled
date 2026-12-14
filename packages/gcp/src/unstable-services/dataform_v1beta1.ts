@@ -141,10 +141,10 @@ export interface CancelProjectsLocationsRepositoriesWorkflowInvocationsRequest {
 export interface CancelWorkflowInvocationResponse {}
 /** `CheckoutWorkspaceBranch` request message. */
 export interface CheckoutWorkspaceBranchRequest {
-  /** Optional. The name of the branch in the Git repository from which the new branch should be created. If left unset, the workspace's current branch name will be used. Accepts only branch names from FetchWorkspaceBranches response, and can only be set if `create_if_not_exists` is true. Oherwise, an error will be thrown. */
-  sourceBranch?: string | undefined;
   /** Optional. If set to true and the branch does not exist, it will be created. Otherwise, an error will be thrown. */
   createIfNotExists?: boolean | undefined;
+  /** Optional. The name of the branch in the Git repository from which the new branch should be created. If left unset, the workspace's current branch name will be used. Accepts only branch names from FetchWorkspaceBranches response, and can only be set if `create_if_not_exists` is true. Oherwise, an error will be thrown. */
+  sourceBranch?: string | undefined;
   /** Required. The name of the branch in the Git repository to which the workspace should be checked out. */
   branch?: string | undefined;
 }
@@ -163,10 +163,10 @@ export interface CommitAuthor {
 }
 /** Represents a Dataform Git commit. */
 export interface CommitMetadata {
-  /** Required. The commit's author. */
-  author?: CommitAuthor | undefined;
   /** Optional. The commit's message. */
   commitMessage?: string | undefined;
+  /** Required. The commit's author. */
+  author?: CommitAuthor | undefined;
 }
 /** Represents the delete file operation. */
 export type DeleteFile = CancelOperationRequest;
@@ -187,10 +187,10 @@ export type FileOperationMap = { [key: string]: FileOperation | undefined };
 export interface CommitRepositoryChangesRequest {
   /** Required. The changes to commit to the repository. */
   commitMetadata?: CommitMetadata | undefined;
-  /** Optional. A map to the path of the file to the operation. The path is the full file path including filename, from repository root. */
-  fileOperations?: FileOperationMap | undefined;
   /** Optional. The commit SHA which must be the repository's current HEAD before applying this commit; otherwise this request will fail. If unset, no validation on the current HEAD commit SHA is performed. */
   requiredHeadCommitSha?: string | undefined;
+  /** Optional. A map to the path of the file to the operation. The path is the full file path including filename, from repository root. */
+  fileOperations?: FileOperationMap | undefined;
 }
 export interface CommitProjectsLocationsRepositoriesRequest extends CommitRepositoryChangesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -206,10 +206,10 @@ export interface CommitRepositoryChangesResponse {
 export type StringList = Array<string>;
 /** `CommitWorkspaceChanges` request message. */
 export interface CommitWorkspaceChangesRequest {
-  /** Required. The commit's author. */
-  author?: CommitAuthor | undefined;
   /** Optional. The commit's message. */
   commitMessage?: string | undefined;
+  /** Required. The commit's author. */
+  author?: CommitAuthor | undefined;
   /** Optional. Full file paths to commit including filename, rooted at workspace root. If left empty, all files will be committed. */
   paths?: StringList | undefined;
 }
@@ -238,19 +238,19 @@ export interface ComputeRepositoryAccessTokenStatusResponse {
   /** Indicates the status of the Git access token. */
   tokenStatus?: ComputeRepositoryAccessTokenStatusResponseTokenStatusEnum | undefined;
 }
-/** Metadata about a repository snapshot stored in Google Cloud Storage. */
-export interface GcsRepositorySnapshotMetadata {
-  /** Output only. The crc32c checksum of the repository snapshot, big-endian base64 encoded. */
-  crc32cChecksum?: string | undefined;
-  /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
-  generation?: string | undefined;
-  /** Output only. The Google Cloud Storage URI of the repository snapshot. */
+/** Configures the destination for a repository snapshot. */
+export interface GcsRepositorySnapshotDestination {
+  /** Optional. The Google Cloud Storage destination to upload the repository snapshot to. Format: `gs://bucket-name/path/`. */
   repositorySnapshotUri?: string | undefined;
 }
-/** Describes encryption state of a resource. */
-export interface DataEncryptionState {
-  /** Required. The KMS key version name with which data of a resource is encrypted. */
-  kmsKeyVersionName?: string | undefined;
+/** Configures various aspects of Dataform notebook runtime. */
+export interface NotebookRuntimeOptions {
+  /** Optional. The Google Cloud Storage location to upload the result to. Format: `gs://bucket-name`. */
+  gcsOutputBucket?: string | undefined;
+  /** Optional. The resource name of the [Colab runtime template] (https://cloud.google.com/colab/docs/runtimes), from which a runtime is created for notebook executions. If not specified, a runtime is created with Colab's default specifications. */
+  aiPlatformNotebookRuntimeTemplate?: string | undefined;
+  /** Optional. The Google Cloud Storage destination to upload the snapshot to. For empty URI it defaults to the provided gcs_output_bucket. Format: `gs://bucket-name/path/`. */
+  gcsRepositorySnapshotDestination?: GcsRepositorySnapshotDestination | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 export type PipelineConfigPipelineTypeEnum =
@@ -265,99 +265,99 @@ export interface PipelineConfig {
   /** Required. The type of the pipeline. */
   pipelineType?: PipelineConfigPipelineTypeEnum | (string & {}) | undefined;
 }
-/** Configures the destination for a repository snapshot. */
-export interface GcsRepositorySnapshotDestination {
-  /** Optional. The Google Cloud Storage destination to upload the repository snapshot to. Format: `gs://bucket-name/path/`. */
-  repositorySnapshotUri?: string | undefined;
-}
-/** Configures various aspects of Dataform notebook runtime. */
-export interface NotebookRuntimeOptions {
-  /** Optional. The resource name of the [Colab runtime template] (https://cloud.google.com/colab/docs/runtimes), from which a runtime is created for notebook executions. If not specified, a runtime is created with Colab's default specifications. */
-  aiPlatformNotebookRuntimeTemplate?: string | undefined;
-  /** Optional. The Google Cloud Storage location to upload the result to. Format: `gs://bucket-name`. */
-  gcsOutputBucket?: string | undefined;
-  /** Optional. The Google Cloud Storage destination to upload the snapshot to. For empty URI it defaults to the provided gcs_output_bucket. Format: `gs://bucket-name/path/`. */
-  gcsRepositorySnapshotDestination?: GcsRepositorySnapshotDestination | undefined;
-}
 /** Configures various aspects of Dataform code compilation. */
 export interface CodeCompilationConfig {
-  /** Optional. User-defined variables that are made available to project code during compilation. */
-  vars?: StringMap | undefined;
-  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
-  schemaSuffix?: string | undefined;
-  /** Optional. The pipeline options which defines the pipeline type and path within the Git repository. */
-  pipelineConfig?: PipelineConfig | undefined;
   /** Optional. The prefix that should be prepended to all table names. */
   tablePrefix?: string | undefined;
   /** Optional. The default BigQuery location to use. Defaults to "US". See the BigQuery docs for a full list of locations: https://cloud.google.com/bigquery/docs/locations. */
   defaultLocation?: string | undefined;
-  /** Optional. The default schema (BigQuery dataset ID) for assertions. */
-  assertionSchema?: string | undefined;
-  /** Optional. The suffix that should be appended to all database (Google Cloud project ID) names. */
-  databaseSuffix?: string | undefined;
-  /** Optional. The default database (Google Cloud project ID). */
-  defaultDatabase?: string | undefined;
-  /** Optional. The prefix to prepend to built-in assertion names. */
-  builtinAssertionNamePrefix?: string | undefined;
   /** Optional. The default notebook runtime options. */
   defaultNotebookRuntimeOptions?: NotebookRuntimeOptions | undefined;
+  /** Optional. User-defined variables that are made available to project code during compilation. */
+  vars?: StringMap | undefined;
+  /** Optional. The pipeline options which defines the pipeline type and path within the Git repository. */
+  pipelineConfig?: PipelineConfig | undefined;
+  /** Optional. The prefix to prepend to built-in assertion names. */
+  builtinAssertionNamePrefix?: string | undefined;
+  /** Optional. The suffix that should be appended to all database (Google Cloud project ID) names. */
+  databaseSuffix?: string | undefined;
+  /** Optional. The default schema (BigQuery dataset ID) for assertions. */
+  assertionSchema?: string | undefined;
   /** Optional. The default schema (BigQuery dataset ID). */
   defaultSchema?: string | undefined;
+  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
+  schemaSuffix?: string | undefined;
+  /** Optional. The default database (Google Cloud project ID). */
+  defaultDatabase?: string | undefined;
+}
+/** Metadata about a repository snapshot stored in Google Cloud Storage. */
+export interface GcsRepositorySnapshotMetadata {
+  /** Output only. The generation number of the Cloud Storage object. See https://cloud.google.com/storage/docs/metadata#generation-number. */
+  generation?: string | undefined;
+  /** Output only. The Google Cloud Storage URI of the repository snapshot. */
+  repositorySnapshotUri?: string | undefined;
+  /** Output only. The crc32c checksum of the repository snapshot, big-endian base64 encoded. */
+  crc32cChecksum?: string | undefined;
+}
+/** Represents an action identifier. If the action writes output, the output will be written to the referenced database object. */
+export interface Target {
+  /** Optional. The action's schema (BigQuery dataset ID), within `database`. */
+  schema?: string | undefined;
+  /** Optional. The action's database (Google Cloud project ID) . */
+  database?: string | undefined;
+  /** Optional. The action's name, within `database` and `schema`. */
+  name?: string | undefined;
+}
+/** An error encountered when attempting to compile a Dataform project. */
+export interface CompilationError {
+  /** Output only. The path of the file where this error occurred, if available, relative to the project root. */
+  path?: string | undefined;
+  /** Output only. The identifier of the action where this error occurred, if available. */
+  actionTarget?: Target | undefined;
+  /** Output only. The error's full stack trace. */
+  stack?: string | undefined;
+  /** Output only. The error's top level message. */
+  message?: string | undefined;
+}
+export type CompilationErrorList = Array<CompilationError>;
+/** Describes encryption state of a resource. */
+export interface DataEncryptionState {
+  /** Required. The KMS key version name with which data of a resource is encrypted. */
+  kmsKeyVersionName?: string | undefined;
 }
 /** Metadata used to identify if a resource is user scoped. */
 export interface PrivateResourceMetadata {
   /** Output only. If true, this resource is user-scoped, meaning it is either a workspace or sourced from a workspace. */
   userScoped?: boolean | undefined;
 }
-/** Represents an action identifier. If the action writes output, the output will be written to the referenced database object. */
-export interface Target {
-  /** Optional. The action's database (Google Cloud project ID) . */
-  database?: string | undefined;
-  /** Optional. The action's name, within `database` and `schema`. */
-  name?: string | undefined;
-  /** Optional. The action's schema (BigQuery dataset ID), within `database`. */
-  schema?: string | undefined;
-}
-/** An error encountered when attempting to compile a Dataform project. */
-export interface CompilationError {
-  /** Output only. The error's full stack trace. */
-  stack?: string | undefined;
-  /** Output only. The path of the file where this error occurred, if available, relative to the project root. */
-  path?: string | undefined;
-  /** Output only. The error's top level message. */
-  message?: string | undefined;
-  /** Output only. The identifier of the action where this error occurred, if available. */
-  actionTarget?: Target | undefined;
-}
-export type CompilationErrorList = Array<CompilationError>;
 /** Represents the result of compiling a Dataform project. */
 export interface CompilationResult {
-  /** Immutable. The name of the release config to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
-  releaseConfig?: string | undefined;
-  /** Output only. Metadata about the repository snapshot used by scheduled notebooks. */
-  gcsRepositorySnapshotMetadata?: GcsRepositorySnapshotMetadata | undefined;
-  /** Immutable. The name of the workspace to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/workspaces/*`. */
-  workspace?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Output only. Only set if the repository has a KMS Key. */
-  dataEncryptionState?: DataEncryptionState | undefined;
-  /** Output only. The compilation result's name. */
-  name?: string | undefined;
-  /** Immutable. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
-  gitCommitish?: string | undefined;
+  /** Immutable. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
+  codeCompilationConfig?: CodeCompilationConfig | undefined;
   /** Output only. The timestamp of when the compilation result was created. */
   createTime?: string | undefined;
   /** Output only. The version of `@dataform/core` that was used for compilation. */
   dataformCoreVersion?: string | undefined;
-  /** Immutable. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
-  codeCompilationConfig?: CodeCompilationConfig | undefined;
-  /** Output only. Metadata indicating whether this resource is user-scoped. `CompilationResult` resource is `user_scoped` only if it is sourced from a workspace. */
-  privateResourceMetadata?: PrivateResourceMetadata | undefined;
-  /** Output only. Errors encountered during project compilation. */
-  compilationErrors?: CompilationErrorList | undefined;
   /** Output only. The fully resolved Git commit SHA of the code that was compiled. Not set for compilation results whose source is a workspace. */
   resolvedGitCommitSha?: string | undefined;
+  /** Immutable. The name of the workspace to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/workspaces/*`. */
+  workspace?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. Metadata about the repository snapshot used by scheduled notebooks. */
+  gcsRepositorySnapshotMetadata?: GcsRepositorySnapshotMetadata | undefined;
+  /** Immutable. The name of the release config to compile. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
+  releaseConfig?: string | undefined;
+  /** Output only. Errors encountered during project compilation. */
+  compilationErrors?: CompilationErrorList | undefined;
+  /** Immutable. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
+  gitCommitish?: string | undefined;
+  /** Output only. Only set if the repository has a KMS Key. */
+  dataEncryptionState?: DataEncryptionState | undefined;
+  /** Output only. The compilation result's name. */
+  name?: string | undefined;
+  /** Output only. Metadata indicating whether this resource is user-scoped. `CompilationResult` resource is `user_scoped` only if it is sourced from a workspace. */
+  privateResourceMetadata?: PrivateResourceMetadata | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
   /** Selector specifying which fields to include in a partial response. */
@@ -369,83 +369,123 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 /** Represents a Dataform Git workspace. */
 export interface Workspace {
-  /** Identifier. The workspace's name. */
-  name?: string | undefined;
-  /** Output only. Metadata indicating whether this resource is user-scoped. For `Workspace` resources, the `user_scoped` field is always `true`. */
-  privateResourceMetadata?: PrivateResourceMetadata | undefined;
-  /** Optional. Input only. Immutable. The maximum depth of the Git repository to checkout for this workspace. If defined and greater than 0, the Git repository will be created as a shallow clone with the given depth, otherwise a full clone will be performed. This field is available only for GitHub, GitLab and 1p repositories with enabled branch management. */
-  depth?: number | undefined;
-  /** Immutable. Controls the enablement of branch checkout for the workspace. When set to True, the workspace will be allowed to checkout branches. */
-  enableBranchManagement?: boolean | undefined;
+  /** Optional. Input only. Immutable. The name of the default upstream branch for all pull/push operations in the remote repository for this workspace. If empty, the HEAD branch from repository will be used. */
+  originalBranch?: string | undefined;
   /** Output only. The timestamp of when the workspace was created. */
   createTime?: string | undefined;
+  /** Output only. A data encryption state of a Git repository if this Workspace is protected by a KMS key. */
+  dataEncryptionState?: DataEncryptionState | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
   /** Output only. If set to true, the workspace was created as a shallow clone. Will be set to true if the depth field is set to a value greater than 0, otherwise it will be set to false. */
   shallow?: boolean | undefined;
-  /** Optional. Input only. Immutable. The name of the default upstream branch for all pull/push operations in the remote repository for this workspace. If empty, the HEAD branch from repository will be used. */
-  originalBranch?: string | undefined;
-  /** Output only. A data encryption state of a Git repository if this Workspace is protected by a KMS key. */
-  dataEncryptionState?: DataEncryptionState | undefined;
   /** Optional. If set to true, workspaces will not be moved if its linked Repository is moved. Instead, it will be deleted. */
   disableMoves?: boolean | undefined;
+  /** Output only. Metadata indicating whether this resource is user-scoped. For `Workspace` resources, the `user_scoped` field is always `true`. */
+  privateResourceMetadata?: PrivateResourceMetadata | undefined;
+  /** Identifier. The workspace's name. */
+  name?: string | undefined;
+  /** Optional. Input only. Immutable. The maximum depth of the Git repository to checkout for this workspace. If defined and greater than 0, the Git repository will be created as a shallow clone with the given depth, otherwise a full clone will be performed. This field is available only for GitHub, GitLab and 1p repositories with enabled branch management. */
+  depth?: number | undefined;
+  /** Immutable. Controls the enablement of branch checkout for the workspace. When set to True, the workspace will be allowed to checkout branches. */
+  enableBranchManagement?: boolean | undefined;
 }
 export interface CreateLongRunningProjectsLocationsRepositoriesWorkspacesRequest extends Workspace {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the workspace, which will become the final component of the workspace's resource name. */
-  workspaceId?: string | undefined;
   /** Required. The repository in which to create the workspace. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Required. The ID to use for the workspace, which will become the final component of the workspace's resource name. */
+  workspaceId?: string | undefined;
 }
 /** Represents a Dataform Folder. This is a resource that is used to organize Files and other Folders and provide hierarchical access controls. */
 export interface Folder {
-  /** Identifier. The Folder's name. */
-  name?: string | undefined;
-  /** Optional. The containing Folder resource name. This should take the format: projects/{project}/locations/{location}/folders/{folder}, projects/{project}/locations/{location}/teamFolders/{teamFolder}, or just "" if this is a root Folder. This field can only be updated through MoveFolder. */
-  containingFolder?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
   /** Output only. The timestamp of when the Folder was created. */
   createTime?: string | undefined;
-  /** Required. The Folder's user-friendly name. */
-  displayName?: string | undefined;
-  /** Output only. The IAM principal identifier of the creator of the Folder. */
-  creatorIamPrincipal?: string | undefined;
-  /** Output only. The timestamp of when the Folder was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The resource name of the TeamFolder that this Folder is associated with. This should take the format: projects/{project}/locations/{location}/teamFolders/{teamFolder}. If this is not set, the Folder is not associated with a TeamFolder and is a UserFolder. */
   teamFolderName?: string | undefined;
+  /** Optional. The containing Folder resource name. This should take the format: projects/{project}/locations/{location}/folders/{folder}, projects/{project}/locations/{location}/teamFolders/{teamFolder}, or just "" if this is a root Folder. This field can only be updated through MoveFolder. */
+  containingFolder?: string | undefined;
+  /** Identifier. The Folder's name. */
+  name?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. The timestamp of when the Folder was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The IAM principal identifier of the creator of the Folder. */
+  creatorIamPrincipal?: string | undefined;
+  /** Required. The Folder's user-friendly name. */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsFoldersRequest extends Folder {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the Folder, which will become the final component of the Folder's resource name. */
-  folderId?: string | undefined;
   /** Required. The location in which to create the Folder. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Deprecated: This field is not used. The resource name is generated automatically. The ID to use for the Folder, which will become the final component of the Folder's resource name. */
+  folderId?: string | undefined;
+}
+export type GitRemoteSettingsTokenStatusEnum =
+  | "TOKEN_STATUS_UNSPECIFIED"
+  | "NOT_FOUND"
+  | "INVALID"
+  | "VALID";
+/** Configures fields for performing SSH authentication. */
+export interface SshAuthenticationConfig {
+  /** Required. The name of the Secret Manager secret version to use as a ssh private key for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
+  userPrivateKeySecretVersion?: string | undefined;
+  /** Required. Content of a public SSH key to verify an identity of a remote Git host. */
+  hostPublicKey?: string | undefined;
+}
+/** Controls Git remote configuration for a repository. */
+export interface GitRemoteSettings {
+  /** Optional. The name of the Secret Manager secret version to use as an authentication token for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
+  authenticationTokenSecretVersion?: string | undefined;
+  /** Output only. Deprecated: The field does not contain any token status information. Instead use https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories/computeAccessTokenStatus */
+  tokenStatus?: GitRemoteSettingsTokenStatusEnum | (string & {}) | undefined;
+  /** Optional. Authentication fields for remote uris using SSH protocol. */
+  sshAuthenticationConfig?: SshAuthenticationConfig | undefined;
+  /** Optional. Resource name for the `GitRepositoryLink` used for machine credentials. Must be in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*` */
+  gitRepositoryLink?: string | undefined;
+  /** Optional. The Git remote's default branch name. If not set, `main` will be used. */
+  defaultBranch?: string | undefined;
+  /** Output only. The Git remote's effective default branch name. This is the default branch name of the Git remote if it is set, otherwise it is `main`. */
+  effectiveDefaultBranch?: string | undefined;
+  /** Optional. Resource name for the Account Connector used for personal authentication. Must be in the format `projects/*\/locations/*\/accountConnectors/*` */
+  accountConnector?: string | undefined;
+  /** Required. The Git remote's URL. */
+  url?: string | undefined;
+}
+/** Configures workspace compilation overrides for a repository. Primarily used by the UI (`console.cloud.google.com`). `schema_suffix` and `table_prefix` can have a special expression - `${workspaceName}`, which refers to the workspace name from which the compilation results will be created. API callers are expected to resolve the expression in these overrides and provide them explicitly in `code_compilation_config` (https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories.compilationResults#codecompilationconfig) when creating workspace-scoped compilation results. */
+export interface WorkspaceCompilationOverrides {
+  /** Optional. The prefix that should be prepended to all table names. */
+  tablePrefix?: string | undefined;
+  /** Optional. The default database (Google Cloud project ID). */
+  defaultDatabase?: string | undefined;
+  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
+  schemaSuffix?: string | undefined;
 }
 /** OAuth configuration for end user authentication. */
 export interface OAuthConfig {
@@ -457,86 +497,46 @@ export interface EndUserAuthConfig {
   /** Optional. OAuth configuration for repository end user authentication. */
   oauthConfig?: OAuthConfig | undefined;
 }
-/** Configures workspace compilation overrides for a repository. Primarily used by the UI (`console.cloud.google.com`). `schema_suffix` and `table_prefix` can have a special expression - `${workspaceName}`, which refers to the workspace name from which the compilation results will be created. API callers are expected to resolve the expression in these overrides and provide them explicitly in `code_compilation_config` (https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories.compilationResults#codecompilationconfig) when creating workspace-scoped compilation results. */
-export interface WorkspaceCompilationOverrides {
-  /** Optional. The default database (Google Cloud project ID). */
-  defaultDatabase?: string | undefined;
-  /** Optional. The suffix that should be appended to all schema (BigQuery dataset ID) names. */
-  schemaSuffix?: string | undefined;
-  /** Optional. The prefix that should be prepended to all table names. */
-  tablePrefix?: string | undefined;
-}
-/** Configures fields for performing SSH authentication. */
-export interface SshAuthenticationConfig {
-  /** Required. The name of the Secret Manager secret version to use as a ssh private key for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
-  userPrivateKeySecretVersion?: string | undefined;
-  /** Required. Content of a public SSH key to verify an identity of a remote Git host. */
-  hostPublicKey?: string | undefined;
-}
-export type GitRemoteSettingsTokenStatusEnum =
-  | "TOKEN_STATUS_UNSPECIFIED"
-  | "NOT_FOUND"
-  | "INVALID"
-  | "VALID";
-/** Controls Git remote configuration for a repository. */
-export interface GitRemoteSettings {
-  /** Optional. Resource name for the Account Connector used for personal authentication. Must be in the format `projects/*\/locations/*\/accountConnectors/*` */
-  accountConnector?: string | undefined;
-  /** Optional. Authentication fields for remote uris using SSH protocol. */
-  sshAuthenticationConfig?: SshAuthenticationConfig | undefined;
-  /** Output only. Deprecated: The field does not contain any token status information. Instead use https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories/computeAccessTokenStatus */
-  tokenStatus?: GitRemoteSettingsTokenStatusEnum | (string & {}) | undefined;
-  /** Optional. The Git remote's default branch name. If not set, `main` will be used. */
-  defaultBranch?: string | undefined;
-  /** Optional. Resource name for the `GitRepositoryLink` used for machine credentials. Must be in the format `projects/*\/locations/*\/connections/*\/gitRepositoryLinks/*` */
-  gitRepositoryLink?: string | undefined;
-  /** Required. The Git remote's URL. */
-  url?: string | undefined;
-  /** Optional. The name of the Secret Manager secret version to use as an authentication token for Git operations. Must be in the format `projects/*\/secrets/*\/versions/*`. */
-  authenticationTokenSecretVersion?: string | undefined;
-  /** Output only. The Git remote's effective default branch name. This is the default branch name of the Git remote if it is set, otherwise it is `main`. */
-  effectiveDefaultBranch?: string | undefined;
-}
 /** Represents a Dataform Git repository. */
 export interface Repository {
-  /** Optional. Repository user labels. */
-  labels?: StringMap | undefined;
-  /** Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources. It is not possible to add or update the encryption key after the repository is created. Example: `projects/{kms_project}/locations/{location}/keyRings/{key_location}/cryptoKeys/{key}` */
-  kmsKeyName?: string | undefined;
-  /** Output only. The resource name of the TeamFolder that this Repository is associated with. This should take the format: projects/{project}/locations/{location}/teamFolders/{teamFolder}. If this is not set, the Repository is not associated with a TeamFolder. */
-  teamFolderName?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Optional. Includes configuration options for end user authentication. */
-  endUserAuthConfig?: EndUserAuthConfig | undefined;
-  /** Identifier. The repository's name. */
-  name?: string | undefined;
-  /** Optional. The service account to run workflow invocations under. */
-  serviceAccount?: string | undefined;
-  /** Optional. If set, fields of `workspace_compilation_overrides` override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results. See documentation for `WorkspaceCompilationOverrides` for more information. */
-  workspaceCompilationOverrides?: WorkspaceCompilationOverrides | undefined;
-  /** Optional. The repository's user-friendly name. */
-  displayName?: string | undefined;
   /** Optional. Input only. If set to true, the authenticated user will be granted the roles/dataform.admin role on the created repository. To modify access to the created repository later apply setIamPolicy from https://cloud.google.com/dataform/reference/rest#rest-resource:-v1beta1.projects.locations.repositories */
   setAuthenticatedUserAdmin?: boolean | undefined;
-  /** Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format `projects/*\/secrets/*\/versions/*`. The file itself must be in a JSON format. */
-  npmrcEnvironmentVariablesSecretVersion?: string | undefined;
-  /** Optional. If set, configures this repository to be linked to a Git remote. */
-  gitRemoteSettings?: GitRemoteSettings | undefined;
+  /** Optional. The service account to run workflow invocations under. */
+  serviceAccount?: string | undefined;
+  /** Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources. It is not possible to add or update the encryption key after the repository is created. Example: `projects/{kms_project}/locations/{location}/keyRings/{key_location}/cryptoKeys/{key}` */
+  kmsKeyName?: string | undefined;
+  /** Identifier. The repository's name. */
+  name?: string | undefined;
   /** Optional. The name of the containing folder of the repository. The field is immutable and it can be modified via a MoveRepository operation. Format: `projects/*\/locations/*\/folders/*`. or `projects/*\/locations/*\/teamFolders/*`. */
   containingFolder?: string | undefined;
-  /** Output only. A data encryption state of a Git repository if this Repository is protected by a KMS key. */
-  dataEncryptionState?: DataEncryptionState | undefined;
+  /** Optional. The repository's user-friendly name. */
+  displayName?: string | undefined;
+  /** Output only. The resource name of the TeamFolder that this Repository is associated with. This should take the format: projects/{project}/locations/{location}/teamFolders/{teamFolder}. If this is not set, the Repository is not associated with a TeamFolder. */
+  teamFolderName?: string | undefined;
+  /** Optional. If set, configures this repository to be linked to a Git remote. */
+  gitRemoteSettings?: GitRemoteSettings | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format `projects/*\/secrets/*\/versions/*`. The file itself must be in a JSON format. */
+  npmrcEnvironmentVariablesSecretVersion?: string | undefined;
+  /** Optional. If set, fields of `workspace_compilation_overrides` override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results. See documentation for `WorkspaceCompilationOverrides` for more information. */
+  workspaceCompilationOverrides?: WorkspaceCompilationOverrides | undefined;
   /** Output only. The timestamp of when the repository was created. */
   createTime?: string | undefined;
+  /** Output only. A data encryption state of a Git repository if this Repository is protected by a KMS key. */
+  dataEncryptionState?: DataEncryptionState | undefined;
+  /** Optional. Includes configuration options for end user authentication. */
+  endUserAuthConfig?: EndUserAuthConfig | undefined;
+  /** Optional. Repository user labels. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. */
-  repositoryId?: string | undefined;
   /** Required. The location in which to create the repository. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. */
+  repositoryId?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesCompilationResultsRequest extends CompilationResult {
   /** Selector specifying which fields to include in a partial response. */
@@ -546,53 +546,117 @@ export interface CreateProjectsLocationsRepositoriesCompilationResultsRequest ex
 }
 /** A record of an attempt to create a compilation result for this release config. */
 export interface ScheduledReleaseRecord {
+  /** The name of the created compilation result, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
+  compilationResult?: string | undefined;
   /** The error status encountered upon this attempt to create the compilation result, if the attempt was unsuccessful. */
   errorStatus?: Status | undefined;
   /** Output only. The timestamp of this release attempt. */
   releaseTime?: string | undefined;
-  /** The name of the created compilation result, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
-  compilationResult?: string | undefined;
 }
 export type ScheduledReleaseRecordList = Array<ScheduledReleaseRecord>;
 /** Represents a Dataform release configuration. */
 export interface ReleaseConfig {
-  /** Required. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
-  gitCommitish?: string | undefined;
-  /** Optional. The name of the currently released compilation result for this release config. This value is updated when a compilation result is automatically created from this release config (using cron_schedule), or when this resource is updated by API call (perhaps to roll back to an earlier release). The compilation result must have been created using this release config. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
-  releaseCompilationResult?: string | undefined;
-  /** Optional. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
-  codeCompilationConfig?: CodeCompilationConfig | undefined;
-  /** Optional. Disables automatic creation of compilation results. */
-  disabled?: boolean | undefined;
-  /** Optional. Optional schedule (in cron format) for automatic creation of compilation results. */
-  cronSchedule?: string | undefined;
-  /** Identifier. The release config's name. */
-  name?: string | undefined;
-  /** Output only. Records of the 10 most recent scheduled release attempts, ordered in descending order of `release_time`. Updated whenever automatic creation of a compilation result is triggered by cron_schedule. */
-  recentScheduledReleaseRecords?: ScheduledReleaseRecordList | undefined;
-  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
-  timeZone?: string | undefined;
   /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
   internalMetadata?: string | undefined;
+  /** Optional. Optional schedule (in cron format) for automatic creation of compilation results. */
+  cronSchedule?: string | undefined;
+  /** Output only. Records of the 10 most recent scheduled release attempts, ordered in descending order of `release_time`. Updated whenever automatic creation of a compilation result is triggered by cron_schedule. */
+  recentScheduledReleaseRecords?: ScheduledReleaseRecordList | undefined;
+  /** Required. Git commit/tag/branch name at which the repository should be compiled. Must exist in the remote repository. Examples: - a commit SHA: `12ade345` - a tag: `tag1` - a branch name: `branch1` */
+  gitCommitish?: string | undefined;
+  /** Identifier. The release config's name. */
+  name?: string | undefined;
+  /** Optional. If set, fields of `code_compilation_config` override the default compilation settings that are specified in dataform.json. */
+  codeCompilationConfig?: CodeCompilationConfig | undefined;
+  /** Optional. The name of the currently released compilation result for this release config. This value is updated when a compilation result is automatically created from this release config (using cron_schedule), or when this resource is updated by API call (perhaps to roll back to an earlier release). The compilation result must have been created using this release config. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
+  releaseCompilationResult?: string | undefined;
+  /** Optional. Disables automatic creation of compilation results. */
+  disabled?: boolean | undefined;
+  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
+  timeZone?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesReleaseConfigsRequest extends ReleaseConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the release config, which will become the final component of the release config's resource name. */
-  releaseConfigId?: string | undefined;
   /** Required. The repository in which to create the release config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Required. The ID to use for the release config, which will become the final component of the release config's resource name. */
+  releaseConfigId?: string | undefined;
 }
 /** A record of an attempt to create a workflow invocation for this workflow config. */
 export interface ScheduledExecutionRecord {
-  /** The name of the created workflow invocation, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowInvocations/*`. */
-  workflowInvocation?: string | undefined;
-  /** Output only. The timestamp of this execution attempt. */
-  executionTime?: string | undefined;
   /** The error status encountered upon this attempt to create the workflow invocation, if the attempt was unsuccessful. */
   errorStatus?: Status | undefined;
+  /** Output only. The timestamp of this execution attempt. */
+  executionTime?: string | undefined;
+  /** The name of the created workflow invocation, if one was successfully created. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowInvocations/*`. */
+  workflowInvocation?: string | undefined;
 }
 export type ScheduledExecutionRecordList = Array<ScheduledExecutionRecord>;
+export type InvocationConfigQueryPriorityEnum =
+  | "QUERY_PRIORITY_UNSPECIFIED"
+  | "INTERACTIVE"
+  | "BATCH";
+/** Includes configuration options for end user authentication. */
+export interface EndUserAuthenticationConfig {
+  /** Optional. OAuth configuration for end user authentication. */
+  oauthConfig?: OAuthConfig | undefined;
+  /** Output only. Email address of the user to run workflow invocations under. */
+  userEmail?: string | undefined;
+}
+export type InvocationConfigExecutionModeEnum =
+  | "EXECUTION_MODE_UNSPECIFIED"
+  | "DEFAULT"
+  | "ALL_EXCEPT_UNIT_TESTS"
+  | "UNIT_TESTS_ONLY";
+export type InvocationConfigLineageEmissionModeEnum =
+  | "LINEAGE_EMISSION_MODE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+export type TargetList = Array<Target>;
+export type InvocationConfigEffectiveLineageEmissionModeEnum =
+  | "LINEAGE_EMISSION_MODE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+/** Includes various configuration options for a workflow invocation. If both `included_targets` and `included_tags` are unset, all actions will be included. */
+export interface InvocationConfig {
+  /** Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries. */
+  queryPriority?: InvocationConfigQueryPriorityEnum | (string & {}) | undefined;
+  /** Optional. Configuration for end user authentication. Do not set if `service_account` is used. */
+  endUserAuthConfig?: EndUserAuthenticationConfig | undefined;
+  /** Optional. When set to true, transitive dependencies of included actions will be executed. */
+  transitiveDependenciesIncluded?: boolean | undefined;
+  /** Optional. Specifies the execution mode for the workflow invocation. */
+  executionMode?: InvocationConfigExecutionModeEnum | (string & {}) | undefined;
+  /** Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig). */
+  lineageEmissionMode?: InvocationConfigLineageEmissionModeEnum | (string & {}) | undefined;
+  /** Optional. The set of action identifiers to include. */
+  includedTargets?: TargetList | undefined;
+  /** Optional. Maximum number of actions that can be executed concurrently. */
+  concurrentActionsLimit?: number | undefined;
+  /** Optional. When set to true, transitive dependents of included actions will be executed. */
+  transitiveDependentsIncluded?: boolean | undefined;
+  /** Optional. When set to true, any incremental tables will be fully refreshed. */
+  fullyRefreshIncrementalTablesEnabled?: boolean | undefined;
+  /** Optional. The set of tags to include. */
+  includedTags?: StringList | undefined;
+  /** Optional. The service account to run workflow invocations under. */
+  serviceAccount?: string | undefined;
+  /** Output only. Indicates whether OpenLineage events are emitted for actions in this workflow invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and `lineage_emission_mode`). */
+  effectiveLineageEmissionMode?:
+    | InvocationConfigEffectiveLineageEmissionModeEnum
+    | (string & {})
+    | undefined;
+}
+export type WorkflowTriggerConfigConditionEnum = "CONDITION_UNSPECIFIED" | "ALL" | "ANY";
+/** A record of an attempt to evaluate trigger conditions. */
+export interface TriggerEvaluationRecord {
+  /** Output only. The timestamp of this trigger evaluation attempt. */
+  evaluationTime?: string | undefined;
+  /** Output only. The status of the trigger evaluation. Success is indicated by a code of 0 (OK). Message will only be present if the status code is non-zero. */
+  status?: Status | undefined;
+}
+export type TriggerEvaluationRecordList = Array<TriggerEvaluationRecord>;
 /** Represents a table update trigger configuration. */
 export interface TableUpdateTrigger {
   /** Output only. The modification time of this table that resulted in an invocation of the workflow. This would be updated by the triggering service after a successful workflow invocation. */
@@ -606,117 +670,53 @@ export interface WorkflowTrigger {
   tableUpdateTrigger?: TableUpdateTrigger | undefined;
 }
 export type WorkflowTriggerList = Array<WorkflowTrigger>;
-/** A record of an attempt to evaluate trigger conditions. */
-export interface TriggerEvaluationRecord {
-  /** Output only. The status of the trigger evaluation. Success is indicated by a code of 0 (OK). Message will only be present if the status code is non-zero. */
-  status?: Status | undefined;
-  /** Output only. The timestamp of this trigger evaluation attempt. */
-  evaluationTime?: string | undefined;
-}
-export type TriggerEvaluationRecordList = Array<TriggerEvaluationRecord>;
-export type WorkflowTriggerConfigConditionEnum = "CONDITION_UNSPECIFIED" | "ALL" | "ANY";
 /** Represents a trigger configuration for a workflow. */
 export interface WorkflowTriggerConfig {
-  /** Required. The trigger definitions to invoke a workflow. */
-  workflowTriggers?: WorkflowTriggerList | undefined;
   /** Optional. The effective maximum wait time duration for the trigger condition to be met. If not specified, the workflow won't be triggered until conditions are met. */
   maxWaitDuration?: string | undefined;
-  /** Optional. Minimum duration between two consecutive executions. If not specified, the workflow will be executed every time trigger conditions are met and there is no ongoing workflow execution. */
-  minExecutionDuration?: string | undefined;
-  /** Output only. Records of the 10 most recent trigger evaluations, ordered in descending order of `evaluation_time`. Updated whenever the service evaluates the trigger conditions (via polling or upon receiving a push event). */
-  recentTriggerEvaluationRecords?: TriggerEvaluationRecordList | undefined;
   /** Optional. The condition to use when triggering the workflow. */
   condition?: WorkflowTriggerConfigConditionEnum | (string & {}) | undefined;
+  /** Output only. Records of the 10 most recent trigger evaluations, ordered in descending order of `evaluation_time`. Updated whenever the service evaluates the trigger conditions (via polling or upon receiving a push event). */
+  recentTriggerEvaluationRecords?: TriggerEvaluationRecordList | undefined;
   /** Output only. The timestamp of the last successful trigger evaluation. */
   lastSuccessfulEvaluationTime?: string | undefined;
-}
-export type InvocationConfigLineageEmissionModeEnum =
-  | "LINEAGE_EMISSION_MODE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-export type InvocationConfigExecutionModeEnum =
-  | "EXECUTION_MODE_UNSPECIFIED"
-  | "DEFAULT"
-  | "ALL_EXCEPT_UNIT_TESTS"
-  | "UNIT_TESTS_ONLY";
-export type InvocationConfigEffectiveLineageEmissionModeEnum =
-  | "LINEAGE_EMISSION_MODE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-/** Includes configuration options for end user authentication. */
-export interface EndUserAuthenticationConfig {
-  /** Optional. OAuth configuration for end user authentication. */
-  oauthConfig?: OAuthConfig | undefined;
-  /** Output only. Email address of the user to run workflow invocations under. */
-  userEmail?: string | undefined;
-}
-export type TargetList = Array<Target>;
-export type InvocationConfigQueryPriorityEnum =
-  | "QUERY_PRIORITY_UNSPECIFIED"
-  | "INTERACTIVE"
-  | "BATCH";
-/** Includes various configuration options for a workflow invocation. If both `included_targets` and `included_tags` are unset, all actions will be included. */
-export interface InvocationConfig {
-  /** Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig). */
-  lineageEmissionMode?: InvocationConfigLineageEmissionModeEnum | (string & {}) | undefined;
-  /** Optional. Specifies the execution mode for the workflow invocation. */
-  executionMode?: InvocationConfigExecutionModeEnum | (string & {}) | undefined;
-  /** Optional. When set to true, any incremental tables will be fully refreshed. */
-  fullyRefreshIncrementalTablesEnabled?: boolean | undefined;
-  /** Output only. Indicates whether OpenLineage events are emitted for actions in this workflow invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and `lineage_emission_mode`). */
-  effectiveLineageEmissionMode?:
-    | InvocationConfigEffectiveLineageEmissionModeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The service account to run workflow invocations under. */
-  serviceAccount?: string | undefined;
-  /** Optional. When set to true, transitive dependents of included actions will be executed. */
-  transitiveDependentsIncluded?: boolean | undefined;
-  /** Optional. When set to true, transitive dependencies of included actions will be executed. */
-  transitiveDependenciesIncluded?: boolean | undefined;
-  /** Optional. The set of tags to include. */
-  includedTags?: StringList | undefined;
-  /** Optional. Configuration for end user authentication. Do not set if `service_account` is used. */
-  endUserAuthConfig?: EndUserAuthenticationConfig | undefined;
-  /** Optional. Maximum number of actions that can be executed concurrently. */
-  concurrentActionsLimit?: number | undefined;
-  /** Optional. The set of action identifiers to include. */
-  includedTargets?: TargetList | undefined;
-  /** Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries. */
-  queryPriority?: InvocationConfigQueryPriorityEnum | (string & {}) | undefined;
+  /** Optional. Minimum duration between two consecutive executions. If not specified, the workflow will be executed every time trigger conditions are met and there is no ongoing workflow execution. */
+  minExecutionDuration?: string | undefined;
+  /** Required. The trigger definitions to invoke a workflow. */
+  workflowTriggers?: WorkflowTriggerList | undefined;
 }
 /** Represents a Dataform workflow configuration. */
 export interface WorkflowConfig {
-  /** Output only. The timestamp of when the WorkflowConfig was created. */
-  createTime?: string | undefined;
   /** Output only. Records of the 10 most recent scheduled execution attempts, ordered in descending order of `execution_time`. Updated whenever automatic creation of a workflow invocation is triggered by cron_schedule. */
   recentScheduledExecutionRecords?: ScheduledExecutionRecordList | undefined;
-  /** Output only. The timestamp of when the WorkflowConfig was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Optional schedule (in cron format) for automatic execution of this workflow config. */
-  cronSchedule?: string | undefined;
-  /** Optional. Disables automatic creation of workflow invocations. */
-  disabled?: boolean | undefined;
   /** Required. The name of the release config whose release_compilation_result should be executed. Must be in the format `projects/*\/locations/*\/repositories/*\/releaseConfigs/*`. */
   releaseConfig?: string | undefined;
-  /** Optional. Trigger configuration for this workflow. If present, the workflow will be triggered based on the specified triggers. */
-  workflowTriggerConfig?: WorkflowTriggerConfig | undefined;
-  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
-  timeZone?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Optional. If left unset, a default InvocationConfig will be used. */
-  invocationConfig?: InvocationConfig | undefined;
   /** Identifier. The workflow config's name. */
   name?: string | undefined;
+  /** Optional. If left unset, a default InvocationConfig will be used. */
+  invocationConfig?: InvocationConfig | undefined;
+  /** Output only. The timestamp of when the WorkflowConfig was created. */
+  createTime?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Optional. Optional schedule (in cron format) for automatic execution of this workflow config. */
+  cronSchedule?: string | undefined;
+  /** Output only. The timestamp of when the WorkflowConfig was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Disables automatic creation of workflow invocations. */
+  disabled?: boolean | undefined;
+  /** Optional. Specifies the time zone to be used when interpreting cron_schedule. Must be a time zone name from the [time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If left unspecified, the default is `UTC`. */
+  timeZone?: string | undefined;
+  /** Optional. Trigger configuration for this workflow. If present, the workflow will be triggered based on the specified triggers. */
+  workflowTriggerConfig?: WorkflowTriggerConfig | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowConfigsRequest extends WorkflowConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ID to use for the workflow config, which will become the final component of the workflow config's resource name. */
-  workflowConfigId?: string | undefined;
   /** Required. The repository in which to create the workflow config. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Required. The ID to use for the workflow config, which will become the final component of the workflow config's resource name. */
+  workflowConfigId?: string | undefined;
 }
 export type WorkflowInvocationStateEnum =
   | "STATE_UNSPECIFIED"
@@ -734,28 +734,28 @@ export interface Interval {
 }
 /** Represents a single invocation of a compilation result. */
 export interface WorkflowInvocation {
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Immutable. If left unset, a default InvocationConfig will be used. */
-  invocationConfig?: InvocationConfig | undefined;
+  /** Output only. This workflow invocation's current state. */
+  state?: WorkflowInvocationStateEnum | (string & {}) | undefined;
   /** Output only. Metadata indicating whether this resource is user-scoped. `WorkflowInvocation` resource is `user_scoped` only if it is sourced from a compilation result and the compilation result is user-scoped. */
   privateResourceMetadata?: PrivateResourceMetadata | undefined;
   /** Output only. The pipeline options which defines the pipeline type and path within the Git repository. */
   pipelineConfig?: PipelineConfig | undefined;
-  /** Immutable. The name of the workflow config to invoke. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowConfigs/*`. */
-  workflowConfig?: string | undefined;
-  /** Immutable. The name of the compilation result to use for this invocation. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
-  compilationResult?: string | undefined;
   /** Output only. Only set if the repository has a KMS Key. */
   dataEncryptionState?: DataEncryptionState | undefined;
+  /** Immutable. The name of the workflow config to invoke. Must be in the format `projects/*\/locations/*\/repositories/*\/workflowConfigs/*`. */
+  workflowConfig?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
   /** Output only. The resolved compilation result that was used to create this invocation. Will be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
   resolvedCompilationResult?: string | undefined;
-  /** Output only. This workflow invocation's current state. */
-  state?: WorkflowInvocationStateEnum | (string & {}) | undefined;
-  /** Output only. The workflow invocation's name. */
-  name?: string | undefined;
+  /** Immutable. If left unset, a default InvocationConfig will be used. */
+  invocationConfig?: InvocationConfig | undefined;
   /** Output only. This workflow invocation's timing details. */
   invocationTiming?: Interval | undefined;
+  /** Immutable. The name of the compilation result to use for this invocation. Must be in the format `projects/*\/locations/*\/repositories/*\/compilationResults/*`. */
+  compilationResult?: string | undefined;
+  /** Output only. The workflow invocation's name. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesWorkflowInvocationsRequest extends WorkflowInvocation {
   /** Selector specifying which fields to include in a partial response. */
@@ -773,18 +773,18 @@ export interface CreateProjectsLocationsRepositoriesWorkspacesRequest extends Wo
 }
 /** Represents a Dataform TeamFolder. This is a resource that sits at the project level and is used to organize Repositories and Folders with hierarchical access controls. They provide a team context and stricter access controls. */
 export interface TeamFolder {
-  /** Required. The TeamFolder's user-friendly name. */
-  displayName?: string | undefined;
-  /** Output only. The IAM principal identifier of the creator of the TeamFolder. */
-  creatorIamPrincipal?: string | undefined;
-  /** Identifier. The TeamFolder's name. */
-  name?: string | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
   /** Output only. The timestamp of when the TeamFolder was created. */
   createTime?: string | undefined;
+  /** Required. The TeamFolder's user-friendly name. */
+  displayName?: string | undefined;
   /** Output only. The timestamp of when the TeamFolder was last updated. */
   updateTime?: string | undefined;
+  /** Identifier. The TeamFolder's name. */
+  name?: string | undefined;
+  /** Output only. The IAM principal identifier of the creator of the TeamFolder. */
+  creatorIamPrincipal?: string | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
 }
 export interface CreateProjectsLocationsTeamFoldersRequest extends TeamFolder {
   /** Selector specifying which fields to include in a partial response. */
@@ -897,6 +897,8 @@ export type FetchBranchesProjectsLocationsRepositoriesWorkspacesFilterEnum =
 export interface FetchBranchesProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Maximum number of branches to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The workspace resource name. Format: projects/{project}/locations/{location}/repositories/{repository}/workspaces/{workspace} */
   name: string;
   /** Optional. Filter for the returned list. */
@@ -906,15 +908,13 @@ export interface FetchBranchesProjectsLocationsRepositoriesWorkspacesRequest {
     | undefined;
   /** Optional. Page token received from a previous `FetchWorkspaceBranches` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceBranches`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of branches to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
 }
 /** Represents a single commit log. */
 export interface CommitLogEntry {
-  /** The commit message for this commit log entry. */
-  commitMessage?: string | undefined;
   /** The commit author for this commit log entry. */
   author?: CommitAuthor | undefined;
+  /** The commit message for this commit log entry. */
+  commitMessage?: string | undefined;
   /** The commit SHA for this commit log entry. */
   commitSha?: string | undefined;
   /** Commit timestamp. */
@@ -930,10 +930,10 @@ export interface BranchMetadata {
 export type BranchMetadataList = Array<BranchMetadata>;
 /** Response message for `FetchWorkspaceBranches` method. */
 export interface FetchWorkspaceBranchesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The branches in the workspace. */
   branches?: BranchMetadataList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface FetchCurrentBranchProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -973,10 +973,10 @@ export type UncommittedFileChangeStateEnum =
   | "HAS_CONFLICTS";
 /** Represents the Git state of a file with uncommitted changes. */
 export interface UncommittedFileChange {
-  /** The file's full path including filename, relative to the workspace root. */
-  path?: string | undefined;
   /** Output only. Indicates the status of the file. */
   state?: UncommittedFileChangeStateEnum | undefined;
+  /** The file's full path including filename, relative to the workspace root. */
+  path?: string | undefined;
 }
 export type UncommittedFileChangeList = Array<UncommittedFileChange>;
 /** `FetchFileGitStatuses` response message. */
@@ -994,10 +994,10 @@ export interface FetchGitAheadBehindProjectsLocationsRepositoriesWorkspacesReque
 }
 /** `FetchGitAheadBehind` response message. */
 export interface FetchGitAheadBehindResponse {
-  /** The number of commits in the remote branch that are not in the workspace. */
-  commitsAhead?: number | undefined;
   /** The number of commits in the workspace that are not in the remote branch. */
   commitsBehind?: number | undefined;
+  /** The number of commits in the remote branch that are not in the workspace. */
+  commitsAhead?: number | undefined;
 }
 export interface FetchHistoryProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1020,12 +1020,12 @@ export interface FetchRepositoryHistoryResponse {
 export interface FetchHistoryProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The workspace's name. */
+  name: string;
   /** Optional. Maximum number of commits to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
   /** Optional. Page token received from a previous `FetchWorkspaceHistory` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `FetchWorkspaceHistory`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The workspace's name. */
-  name: string;
 }
 /** `FetchWorkspaceHistory` response message. */
 export interface FetchWorkspaceHistoryResponse {
@@ -1076,29 +1076,29 @@ export interface Expr {
   description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1111,10 +1111,10 @@ export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
 export interface GetIamPolicyProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsTeamFoldersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1132,12 +1132,12 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
@@ -1215,134 +1215,134 @@ export interface ListProjectsLocationsRequest {
   fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Maximum number of repositories to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
-  orderBy?: string | undefined;
-  /** Optional. Filter for the returned list. */
-  filter?: string | undefined;
-  /** Required. The location in which to list repositories. Must be in the format `projects/*\/locations/*`. */
-  parent: string;
   /** Optional. Page token received from a previous `ListRepositories` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRepositories`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The location in which to list repositories. Must be in the format `projects/*\/locations/*`. */
+  parent: string;
+  /** Optional. Filter for the returned list. */
+  filter?: string | undefined;
+  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
+  orderBy?: string | undefined;
+  /** Optional. Maximum number of repositories to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type RepositoryList = Array<Repository>;
 /** `ListRepositories` response message. */
 export interface ListRepositoriesResponse {
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
-  /** List of repositories. */
-  repositories?: RepositoryList | undefined;
   /** A token which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of repositories. */
+  repositories?: RepositoryList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesCompilationResultsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The repository in which to list compilation results. Must be in the format `projects/*\/locations/*\/repositories/*`. */
-  parent: string;
-  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. This field only supports ordering by `name` and `create_time`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
   orderBy?: string | undefined;
-  /** Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Required. The repository in which to list compilation results. Must be in the format `projects/*\/locations/*\/repositories/*`. */
+  parent: string;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
+  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `ListCompilationResults` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCompilationResults`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type CompilationResultList = Array<CompilationResult>;
 /** `ListCompilationResults` response message. */
 export interface ListCompilationResultsResponse {
+  /** Locations which could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** List of compilation results. */
   compilationResults?: CompilationResultList | undefined;
-  /** Locations which could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesReleaseConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The repository in which to list release configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
-  parent: string;
   /** Optional. Page token received from a previous `ListReleaseConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReleaseConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The repository in which to list release configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
+  parent: string;
   /** Optional. Maximum number of release configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
 export type ReleaseConfigList = Array<ReleaseConfig>;
 /** `ListReleaseConfigs` response message. */
 export interface ListReleaseConfigsResponse {
-  /** List of release configs. */
-  releaseConfigs?: ReleaseConfigList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** List of release configs. */
+  releaseConfigs?: ReleaseConfigList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Maximum number of workflow configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `ListWorkflowConfigs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkflowConfigs`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The repository in which to list workflow configs. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
-  /** Optional. Maximum number of workflow configs to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 export type WorkflowConfigList = Array<WorkflowConfig>;
 /** `ListWorkflowConfigs` response message. */
 export interface ListWorkflowConfigsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
   /** List of workflow configs. */
   workflowConfigs?: WorkflowConfigList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkflowInvocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1353,42 +1353,42 @@ export interface ListProjectsLocationsRepositoriesWorkflowInvocationsRequest {
   parent: string;
   /** Optional. Filter for the returned list. */
   filter?: string | undefined;
-  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
-  orderBy?: string | undefined;
   /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
+  orderBy?: string | undefined;
 }
 export type WorkflowInvocationList = Array<WorkflowInvocation>;
 /** `ListWorkflowInvocations` response message. */
 export interface ListWorkflowInvocationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of workflow invocations. */
   workflowInvocations?: WorkflowInvocationList | undefined;
   /** Locations which could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Maximum number of workspaces to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `ListWorkspaces` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListWorkspaces`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Filter for the returned list. */
-  filter?: string | undefined;
   /** Optional. This field only supports ordering by `name`. If unspecified, the server will choose the ordering. If specified, the default order is ascending for the `name` field. */
   orderBy?: string | undefined;
+  /** Optional. Maximum number of workspaces to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The repository in which to list workspaces. Must be in the format `projects/*\/locations/*\/repositories/*`. */
   parent: string;
+  /** Optional. Filter for the returned list. */
+  filter?: string | undefined;
 }
 export type WorkspaceList = Array<Workspace>;
 /** `ListWorkspaces` response message. */
 export interface ListWorkspacesResponse {
-  /** Locations which could not be reached. */
-  unreachable?: StringList | undefined;
   /** List of workspaces. */
   workspaces?: WorkspaceList | undefined;
+  /** Locations which could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
@@ -1407,10 +1407,10 @@ export interface MakeDirectoryProjectsLocationsRepositoriesWorkspacesRequest ext
 export interface MakeDirectoryResponse {}
 /** `MoveDirectory` request message. */
 export interface MoveDirectoryRequest {
-  /** Required. The new path for the directory including directory name, rooted at workspace root. */
-  newPath?: string | undefined;
   /** Required. The directory's full path including directory name, relative to the workspace root. */
   path?: string | undefined;
+  /** Required. The new path for the directory including directory name, rooted at workspace root. */
+  newPath?: string | undefined;
 }
 export interface MoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest extends MoveDirectoryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1422,10 +1422,10 @@ export interface MoveDirectoryProjectsLocationsRepositoriesWorkspacesRequest ext
 export interface MoveDirectoryResponse {}
 /** `MoveFile` request message. */
 export interface MoveFileRequest {
-  /** Required. The file's full path including filename, relative to the workspace root. */
-  path?: string | undefined;
   /** Required. The file's new path including filename, relative to the workspace root. */
   newPath?: string | undefined;
+  /** Required. The file's full path including filename, relative to the workspace root. */
+  path?: string | undefined;
 }
 export interface MoveFileProjectsLocationsRepositoriesWorkspacesRequest extends MoveFileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1460,18 +1460,18 @@ export interface MoveProjectsLocationsRepositoriesRequest extends MoveRepository
 export interface PatchProjectsLocationsFoldersRequest extends Omit<Folder, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields that can be updated, will be updated. A few fields cannot be updated and will be ignored if specified in the update_mask (e.g. parent_name, team_folder_name). */
-  updateMask?: string | undefined;
   /** Identifier. The Folder's name. */
   name: string;
+  /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields that can be updated, will be updated. A few fields cannot be updated and will be ignored if specified in the update_mask (e.g. parent_name, team_folder_name). */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesRequest extends Omit<Repository, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the fields to be updated in the repository. If left unset, all fields will be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The repository's name. */
   name: string;
+  /** Optional. Specifies the fields to be updated in the repository. If left unset, all fields will be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesReleaseConfigsRequest extends Omit<
   ReleaseConfig,
@@ -1498,10 +1498,10 @@ export interface PatchProjectsLocationsRepositoriesWorkflowConfigsRequest extend
 export interface PatchProjectsLocationsTeamFoldersRequest extends Omit<TeamFolder, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The TeamFolder's name. */
-  name: string;
   /** Optional. Specifies the fields to be updated in the Folder. If left unset, all fields will be updated. */
   updateMask?: string | undefined;
+  /** Identifier. The TeamFolder's name. */
+  name: string;
 }
 /** `PullGitCommits` request message. */
 export interface PullGitCommitsRequest {
@@ -1536,21 +1536,21 @@ export interface QueryContentsProjectsLocationsTeamFoldersRequest {
   fields?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
-  filter?: string | undefined;
-  /** Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: `display_name` (default), `create_time`, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
-  orderBy?: string | undefined;
   /** Required. Resource name of the TeamFolder to list contents for. Format: `projects/*\/locations/*\/teamFolders/*`. */
   teamFolder: string;
+  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
+  filter?: string | undefined;
+  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: `display_name` (default), `create_time`, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
+  orderBy?: string | undefined;
+  /** Optional. Page token received from a previous `QueryTeamFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryTeamFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Represents a single content entry. */
 export interface TeamFolderContentsEntry {
-  /** A subfolder. */
-  folder?: Folder | undefined;
   /** A repository. */
   repository?: Repository | undefined;
+  /** A subfolder. */
+  folder?: Folder | undefined;
 }
 export type TeamFolderContentsEntryList = Array<TeamFolderContentsEntry>;
 /** `QueryTeamFolderContents` response message. */
@@ -1565,21 +1565,21 @@ export interface QueryDirectoryContentsProjectsLocationsRepositoriesRequest {
   fields?: string | undefined;
   /** Required. The repository's name. */
   name: string;
-  /** Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. The directory's full path including directory name, relative to root. If left unset, the root is used. */
-  path?: string | undefined;
   /** Optional. The Commit SHA for the commit to query from. If unset, the directory will be queried from HEAD. */
   commitSha?: string | undefined;
+  /** Optional. The directory's full path including directory name, relative to root. If left unset, the root is used. */
+  path?: string | undefined;
+  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Page token received from a previous `QueryRepositoryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryRepositoryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Represents metadata for a single entry in a filesystem. */
 export interface FilesystemEntryMetadata {
-  /** Output only. Represents the time of the last modification of the entry. */
-  updateTime?: string | undefined;
   /** Output only. Provides the size of the entry in bytes. For directories, this will be 0. */
   sizeBytes?: string | undefined;
+  /** Output only. Represents the time of the last modification of the entry. */
+  updateTime?: string | undefined;
 }
 /** Represents a single entry in a directory. */
 export interface DirectoryEntry {
@@ -1593,10 +1593,10 @@ export interface DirectoryEntry {
 export type DirectoryEntryList = Array<DirectoryEntry>;
 /** `QueryRepositoryDirectoryContents` response message. */
 export interface QueryRepositoryDirectoryContentsResponse {
-  /** List of entries in the directory. */
-  directoryEntries?: DirectoryEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of entries in the directory. */
+  directoryEntries?: DirectoryEntryList | undefined;
 }
 export type QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnum =
   | "DIRECTORY_CONTENTS_VIEW_UNSPECIFIED"
@@ -1605,19 +1605,19 @@ export type QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnu
 export interface QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The directory's full path including directory name, relative to the workspace root. If left unset, the workspace root is used. */
+  path?: string | undefined;
+  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Required. The workspace's name. */
   workspace: string;
   /** Optional. Page token received from a previous `QueryDirectoryContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryDirectoryContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The directory's full path including directory name, relative to the workspace root. If left unset, the workspace root is used. */
-  path?: string | undefined;
   /** Optional. Specifies the metadata to return for each directory entry. If unspecified, the default is `DIRECTORY_CONTENTS_VIEW_BASIC`. Currently the `DIRECTORY_CONTENTS_VIEW_METADATA` view is not supported by CMEK-protected workspaces. */
   view?:
     | QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesViewEnum
     | (string & {})
     | undefined;
-  /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
 }
 /** `QueryDirectoryContents` response message. */
 export interface QueryDirectoryContentsResponse {
@@ -1631,163 +1631,167 @@ export interface QueryFolderContentsProjectsLocationsFoldersRequest {
   fields?: string | undefined;
   /** Required. Resource name of the Folder to list contents for. Format: projects/*\/locations/*\/folders/* */
   folder: string;
-  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
-  filter?: string | undefined;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
+  filter?: string | undefined;
   /** Optional. Page token received from a previous `QueryFolderContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), create_time, last_modified_time. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
   orderBy?: string | undefined;
 }
 /** Represents a single content entry. */
-export interface FolderContentsEntry {
-  /** A repository. */
-  repository?: Repository | undefined;
-  /** A subfolder. */
-  folder?: Folder | undefined;
-}
-export type FolderContentsEntryList = Array<FolderContentsEntry>;
+export type FolderContentsEntry = TeamFolderContentsEntry;
+export type FolderContentsEntryList = Array<TeamFolderContentsEntry>;
 /** `QueryFolderContents` response message. */
 export interface QueryFolderContentsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of entries in the folder. */
   entries?: FolderContentsEntryList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface QueryProjectsLocationsRepositoriesCompilationResultsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Optional filter for the returned list. Filtering is only currently supported on the `file_path` field. */
   filter?: string | undefined;
   /** Required. The compilation result's name. */
   name: string;
+  /** Optional. Maximum number of compilation results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `QueryCompilationResultActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryCompilationResultActions`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
-/** Represents a BigQuery unit test. */
-export interface BigQueryUnitTest {
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Test query to execute. */
-  testQuery?: string | undefined;
-  /** Expected output query to compare against the test query. */
-  expectedOutputQuery?: string | undefined;
-  /** The name of the unit test. */
-  displayName?: string | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-}
 /** Describes a column. */
 export interface ColumnDescriptor {
+  /** The identifier for the column. Each entry in `path` represents one level of nesting. */
+  path?: StringList | undefined;
   /** A list of BigQuery policy tags that will be applied to the column. */
   bigqueryPolicyTags?: StringList | undefined;
   /** A textual description of the column. */
   description?: string | undefined;
-  /** The identifier for the column. Each entry in `path` represents one level of nesting. */
-  path?: StringList | undefined;
 }
 export type ColumnDescriptorList = Array<ColumnDescriptor>;
 /** Describes a relation and its columns. */
 export interface RelationDescriptor {
-  /** A set of BigQuery labels that should be applied to the relation. */
-  bigqueryLabels?: StringMap | undefined;
   /** A list of descriptions of columns within the relation. */
   columns?: ColumnDescriptorList | undefined;
   /** A text description of the relation. */
   description?: string | undefined;
+  /** A set of BigQuery labels that should be applied to the relation. */
+  bigqueryLabels?: StringMap | undefined;
+}
+/** Represents an assertion upon a SQL query which is required return zero rows. */
+export interface Assertion {
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** The SELECT query which must return zero rows in order for this assertion to succeed. */
+  selectQuery?: string | undefined;
+  /** Descriptor for the assertion's automatically-generated view and its columns. */
+  relationDescriptor?: RelationDescriptor | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+  /** The parent action of this assertion. Only set if this assertion was automatically generated. */
+  parentAction?: Target | undefined;
+}
+/** A field exposed by a label. */
+export interface GraphField {
+  /** Human-readable description of the field. */
+  description?: string | undefined;
+  /** Field name. */
+  fieldName?: string | undefined;
+  /** Alternative names for the field. */
+  synonyms?: StringList | undefined;
+  /** Optional SQL expression. If empty, maps to a source column. */
+  expression?: string | undefined;
+}
+export type GraphFieldList = Array<GraphField>;
+/** A label attached to a node table or edge table. */
+export interface GraphLabel {
+  /** If true, expose all source columns as fields. */
+  allColumns?: boolean | undefined;
+  /** Label name. */
+  labelName?: string | undefined;
+  /** Columns to exclude when all_columns is true. */
+  excludedColumns?: StringList | undefined;
+  /** Human-readable description of the label. */
+  description?: string | undefined;
+  /** Fields exposed by this label. */
+  fields?: GraphFieldList | undefined;
+  /** Alternative names for the label. */
+  synonyms?: StringList | undefined;
+  /** Whether this is the default label for its container. */
+  isDefault?: boolean | undefined;
+}
+export type GraphLabelList = Array<GraphLabel>;
+/** A node table entry in the property graph schema. */
+export interface GraphNodeTable {
+  /** Attached labels. */
+  labels?: GraphLabelList | undefined;
+  /** Backing table. */
+  dataSource?: Target | undefined;
+  /** Key columns. */
+  keys?: StringList | undefined;
+  /** Node table name. */
+  nodeName?: string | undefined;
+}
+export type GraphNodeTableList = Array<GraphNodeTable>;
+/** Join specification linking an edge table to a node table. */
+export interface GraphEndpoint {
+  /** Join columns on the node table. */
+  nodeColumns?: StringList | undefined;
+  /** Join columns on the edge table. */
+  edgeColumns?: StringList | undefined;
+  /** Referenced node table name. */
+  node?: string | undefined;
+}
+/** An edge table entry in the property graph schema. */
+export interface GraphEdgeTable {
+  /** Backing table. */
+  dataSource?: Target | undefined;
+  /** Destination endpoint. */
+  destination?: GraphEndpoint | undefined;
+  /** Edge table name. */
+  edgeName?: string | undefined;
+  /** Key columns. */
+  keys?: StringList | undefined;
+  /** Attached labels. */
+  labels?: GraphLabelList | undefined;
+  /** Source endpoint. */
+  source?: GraphEndpoint | undefined;
+}
+export type GraphEdgeTableList = Array<GraphEdgeTable>;
+/** Represents a BigQuery property graph action. Defines a graph schema over one or more source tables (node tables) joined by relationship tables (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement. */
+export interface PropertyGraph {
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** Human-readable description of the property graph. */
+  description?: string | undefined;
+  /** Node tables in the property graph. */
+  nodes?: GraphNodeTableList | undefined;
+  /** Edge tables in the property graph. */
+  edges?: GraphEdgeTableList | undefined;
+  /** Rendered CREATE PROPERTY GRAPH DDL body. */
+  graphBody?: string | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
 }
 /** Represents a list of arbitrary database operations. */
 export interface Operations {
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** A list of arbitrary SQL statements that will be executed without alteration. */
-  queries?: StringList | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** Whether these operations produce an output relation. */
-  hasOutput?: boolean | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
   /** Descriptor for any output relation and its columns. Only set if `has_output` is true. */
   relationDescriptor?: RelationDescriptor | undefined;
-}
-/** Contains settings for relations of type `INCREMENTAL_TABLE`. */
-export interface IncrementalTableConfig {
-  /** A set of columns or SQL expressions used to define row uniqueness. If any duplicates are discovered (as defined by `unique_key_parts`), only the newly selected rows (as defined by `incremental_select_query`) will be included in the relation. */
-  uniqueKeyParts?: StringList | undefined;
-  /** SQL statements to be executed after inserting new rows into the relation. */
-  incrementalPostOperations?: StringList | undefined;
-  /** The SELECT query which returns rows which should be inserted into the relation if it already exists and is not being refreshed. */
-  incrementalSelectQuery?: string | undefined;
-  /** A SQL expression conditional used to limit the set of existing rows considered for a merge operation (see `unique_key_parts` for more information). */
-  updatePartitionFilter?: string | undefined;
-  /** SQL statements to be executed before inserting new rows into the relation. */
-  incrementalPreOperations?: StringList | undefined;
-  /** Whether this table should be protected from being refreshed. */
-  refreshDisabled?: boolean | undefined;
-}
-export type RelationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
-export type RelationRelationTypeEnum =
-  | "RELATION_TYPE_UNSPECIFIED"
-  | "TABLE"
-  | "VIEW"
-  | "INCREMENTAL_TABLE"
-  | "MATERIALIZED_VIEW";
-export type RelationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
-/** Represents a database relation. */
-export interface Relation {
-  /** Configures `INCREMENTAL_TABLE` settings for this relation. Only set if `relation_type` is `INCREMENTAL_TABLE`. */
-  incrementalTableConfig?: IncrementalTableConfig | undefined;
-  /** SQL statements to be executed before creating the relation. */
-  preOperations?: StringList | undefined;
-  /** Specifies whether queries on this table must include a predicate filter that filters on the partitioning column. */
-  requirePartitionFilter?: boolean | undefined;
-  /** The SQL expression used to partition the relation. */
-  partitionExpression?: string | undefined;
-  /** Optional. The table format for the BigQuery table. */
-  tableFormat?: RelationTableFormatEnum | undefined;
-  /** SQL statements to be executed after creating the relation. */
-  postOperations?: StringList | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** Sets the partition expiration in days. */
-  partitionExpirationDays?: number | undefined;
-  /** Additional options that will be provided as key/value pairs into the options clause of a create table/view statement. See https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language for more information on which options are supported. */
-  additionalOptions?: StringMap | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
-  /** Descriptor for the relation and its columns. */
-  relationDescriptor?: RelationDescriptor | undefined;
-  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The URI should be in the format `gs://bucket/path_to_table/`. */
-  storageUri?: string | undefined;
   /** A list of actions that this action depends on. */
   dependencyTargets?: TargetList | undefined;
-  /** A list of columns or SQL expressions used to cluster the table. */
-  clusterExpressions?: StringList | undefined;
-  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}`, or be set to DEFAULT. */
-  connection?: string | undefined;
-  /** The type of this relation. */
-  relationType?: RelationRelationTypeEnum | undefined;
-  /** The SELECT query which returns rows which this relation should contain. */
-  selectQuery?: string | undefined;
-  /** Optional. The file format for the BigQuery table. */
-  fileFormat?: RelationFileFormatEnum | undefined;
-}
-/** Represents a notebook. */
-export interface Notebook {
   /** Whether this action is disabled (i.e. should not be run). */
   disabled?: boolean | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** The contents of the notebook. */
-  contents?: string | undefined;
   /** Arbitrary, user-defined tags on this action. */
   tags?: StringList | undefined;
+  /** A list of arbitrary SQL statements that will be executed without alteration. */
+  queries?: StringList | undefined;
+  /** Whether these operations produce an output relation. */
+  hasOutput?: boolean | undefined;
 }
 /** Simple load definition */
 export type SimpleLoadMode = CancelOperationRequest;
@@ -1809,10 +1813,10 @@ export interface LoadConfig {
 }
 /** Error table information, used to write error data into a BigQuery table. */
 export interface ErrorTable {
-  /** Error Table target. */
-  target?: Target | undefined;
   /** Error table partition expiration in days. Only positive values are allowed. */
   retentionDays?: number | undefined;
+  /** Error Table target. */
+  target?: Target | undefined;
 }
 /** Definition of a SQL Data Preparation */
 export interface SqlDefinition {
@@ -1825,145 +1829,136 @@ export interface SqlDefinition {
 }
 /** Defines a compiled Data Preparation entity */
 export interface DataPreparation {
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Arbitrary, user-defined tags on this action. */
-  tags?: StringList | undefined;
   /** The data preparation definition, stored as a YAML string. */
   contentsYaml?: string | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
   /** Whether this action is disabled (i.e. should not be run). */
   disabled?: boolean | undefined;
   /** SQL definition for a Data Preparation. Contains a SQL query and additional context information. */
   contentsSql?: SqlDefinition | undefined;
+}
+export type RelationRelationTypeEnum =
+  | "RELATION_TYPE_UNSPECIFIED"
+  | "TABLE"
+  | "VIEW"
+  | "INCREMENTAL_TABLE"
+  | "MATERIALIZED_VIEW";
+/** Contains settings for relations of type `INCREMENTAL_TABLE`. */
+export interface IncrementalTableConfig {
+  /** SQL statements to be executed before inserting new rows into the relation. */
+  incrementalPreOperations?: StringList | undefined;
+  /** SQL statements to be executed after inserting new rows into the relation. */
+  incrementalPostOperations?: StringList | undefined;
+  /** Whether this table should be protected from being refreshed. */
+  refreshDisabled?: boolean | undefined;
+  /** A set of columns or SQL expressions used to define row uniqueness. If any duplicates are discovered (as defined by `unique_key_parts`), only the newly selected rows (as defined by `incremental_select_query`) will be included in the relation. */
+  uniqueKeyParts?: StringList | undefined;
+  /** The SELECT query which returns rows which should be inserted into the relation if it already exists and is not being refreshed. */
+  incrementalSelectQuery?: string | undefined;
+  /** A SQL expression conditional used to limit the set of existing rows considered for a merge operation (see `unique_key_parts` for more information). */
+  updatePartitionFilter?: string | undefined;
+}
+export type RelationFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
+export type RelationTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
+/** Represents a database relation. */
+export interface Relation {
+  /** Optional. The fully qualified location prefix of the external folder where table data is stored. The URI should be in the format `gs://bucket/path_to_table/`. */
+  storageUri?: string | undefined;
+  /** A list of columns or SQL expressions used to cluster the table. */
+  clusterExpressions?: StringList | undefined;
+  /** Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection can have the form `{project}.{location}.{connection_id}` or `projects/{project}/locations/{location}/connections/{connection_id}`, or be set to DEFAULT. */
+  connection?: string | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** The SELECT query which returns rows which this relation should contain. */
+  selectQuery?: string | undefined;
+  /** The SQL expression used to partition the relation. */
+  partitionExpression?: string | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** Additional options that will be provided as key/value pairs into the options clause of a create table/view statement. See https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language for more information on which options are supported. */
+  additionalOptions?: StringMap | undefined;
+  /** Sets the partition expiration in days. */
+  partitionExpirationDays?: number | undefined;
+  /** SQL statements to be executed after creating the relation. */
+  postOperations?: StringList | undefined;
+  /** The type of this relation. */
+  relationType?: RelationRelationTypeEnum | undefined;
+  /** Configures `INCREMENTAL_TABLE` settings for this relation. Only set if `relation_type` is `INCREMENTAL_TABLE`. */
+  incrementalTableConfig?: IncrementalTableConfig | undefined;
+  /** Optional. The file format for the BigQuery table. */
+  fileFormat?: RelationFileFormatEnum | undefined;
+  /** SQL statements to be executed before creating the relation. */
+  preOperations?: StringList | undefined;
+  /** Specifies whether queries on this table must include a predicate filter that filters on the partitioning column. */
+  requirePartitionFilter?: boolean | undefined;
+  /** Optional. The table format for the BigQuery table. */
+  tableFormat?: RelationTableFormatEnum | undefined;
+  /** Descriptor for the relation and its columns. */
+  relationDescriptor?: RelationDescriptor | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+}
+/** Represents a BigQuery unit test. */
+export interface BigQueryUnitTest {
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** The name of the unit test. */
+  displayName?: string | undefined;
+  /** Arbitrary, user-defined tags on this action. */
+  tags?: StringList | undefined;
+  /** Whether this action is disabled (i.e. should not be run). */
+  disabled?: boolean | undefined;
+  /** Test query to execute. */
+  testQuery?: string | undefined;
+  /** Expected output query to compare against the test query. */
+  expectedOutputQuery?: string | undefined;
 }
 /** Represents a relation which is not managed by Dataform but which may be referenced by Dataform actions. */
 export interface Declaration {
   /** Descriptor for the relation and its columns. Used as documentation only, i.e. values here will result in no changes to the relation's metadata. */
   relationDescriptor?: RelationDescriptor | undefined;
 }
-/** A field exposed by a label. */
-export interface GraphField {
-  /** Field name. */
-  fieldName?: string | undefined;
-  /** Alternative names for the field. */
-  synonyms?: StringList | undefined;
-  /** Optional SQL expression. If empty, maps to a source column. */
-  expression?: string | undefined;
-  /** Human-readable description of the field. */
-  description?: string | undefined;
-}
-export type GraphFieldList = Array<GraphField>;
-/** A label attached to a node table or edge table. */
-export interface GraphLabel {
-  /** Alternative names for the label. */
-  synonyms?: StringList | undefined;
-  /** Whether this is the default label for its container. */
-  isDefault?: boolean | undefined;
-  /** Label name. */
-  labelName?: string | undefined;
-  /** If true, expose all source columns as fields. */
-  allColumns?: boolean | undefined;
-  /** Fields exposed by this label. */
-  fields?: GraphFieldList | undefined;
-  /** Human-readable description of the label. */
-  description?: string | undefined;
-  /** Columns to exclude when all_columns is true. */
-  excludedColumns?: StringList | undefined;
-}
-export type GraphLabelList = Array<GraphLabel>;
-/** A node table entry in the property graph schema. */
-export interface GraphNodeTable {
-  /** Key columns. */
-  keys?: StringList | undefined;
-  /** Attached labels. */
-  labels?: GraphLabelList | undefined;
-  /** Backing table. */
-  dataSource?: Target | undefined;
-  /** Node table name. */
-  nodeName?: string | undefined;
-}
-export type GraphNodeTableList = Array<GraphNodeTable>;
-/** Join specification linking an edge table to a node table. */
-export interface GraphEndpoint {
-  /** Join columns on the edge table. */
-  edgeColumns?: StringList | undefined;
-  /** Join columns on the node table. */
-  nodeColumns?: StringList | undefined;
-  /** Referenced node table name. */
-  node?: string | undefined;
-}
-/** An edge table entry in the property graph schema. */
-export interface GraphEdgeTable {
-  /** Edge table name. */
-  edgeName?: string | undefined;
-  /** Key columns. */
-  keys?: StringList | undefined;
-  /** Source endpoint. */
-  source?: GraphEndpoint | undefined;
-  /** Attached labels. */
-  labels?: GraphLabelList | undefined;
-  /** Backing table. */
-  dataSource?: Target | undefined;
-  /** Destination endpoint. */
-  destination?: GraphEndpoint | undefined;
-}
-export type GraphEdgeTableList = Array<GraphEdgeTable>;
-/** Represents a BigQuery property graph action. Defines a graph schema over one or more source tables (node tables) joined by relationship tables (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement. */
-export interface PropertyGraph {
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
-  /** Whether this action is disabled (i.e. should not be run). */
-  disabled?: boolean | undefined;
-  /** Node tables in the property graph. */
-  nodes?: GraphNodeTableList | undefined;
-  /** Edge tables in the property graph. */
-  edges?: GraphEdgeTableList | undefined;
-  /** Human-readable description of the property graph. */
-  description?: string | undefined;
-  /** Rendered CREATE PROPERTY GRAPH DDL body. */
-  graphBody?: string | undefined;
-}
-/** Represents an assertion upon a SQL query which is required return zero rows. */
-export interface Assertion {
-  /** Descriptor for the assertion's automatically-generated view and its columns. */
-  relationDescriptor?: RelationDescriptor | undefined;
-  /** A list of actions that this action depends on. */
-  dependencyTargets?: TargetList | undefined;
+/** Represents a notebook. */
+export interface Notebook {
   /** Arbitrary, user-defined tags on this action. */
   tags?: StringList | undefined;
+  /** A list of actions that this action depends on. */
+  dependencyTargets?: TargetList | undefined;
+  /** The contents of the notebook. */
+  contents?: string | undefined;
   /** Whether this action is disabled (i.e. should not be run). */
   disabled?: boolean | undefined;
-  /** The parent action of this assertion. Only set if this assertion was automatically generated. */
-  parentAction?: Target | undefined;
-  /** The SELECT query which must return zero rows in order for this assertion to succeed. */
-  selectQuery?: string | undefined;
 }
 /** Represents a single Dataform action in a compilation result. */
 export interface CompilationResultAction {
-  /** The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
-  canonicalTarget?: Target | undefined;
-  /** The unit test executed by this action. */
-  bigqueryUnitTest?: BigQueryUnitTest | undefined;
-  /** The database operations executed by this action. */
-  operations?: Operations | undefined;
-  /** The database relation created/updated by this action. */
-  relation?: Relation | undefined;
-  /** The notebook executed by this action. */
-  notebook?: Notebook | undefined;
-  /** This action's identifier. Unique within the compilation result. */
-  target?: Target | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** The full path including filename in which this action is located, relative to the workspace root. */
-  filePath?: string | undefined;
-  /** The data preparation executed by this action. */
-  dataPreparation?: DataPreparation | undefined;
-  /** The declaration declared by this action. */
-  declaration?: Declaration | undefined;
-  /** The property graph created by this action. */
-  propertyGraph?: PropertyGraph | undefined;
   /** The assertion executed by this action. */
   assertion?: Assertion | undefined;
+  /** The property graph created by this action. */
+  propertyGraph?: PropertyGraph | undefined;
+  /** The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
+  canonicalTarget?: Target | undefined;
+  /** The database operations executed by this action. */
+  operations?: Operations | undefined;
+  /** The data preparation executed by this action. */
+  dataPreparation?: DataPreparation | undefined;
+  /** This action's identifier. Unique within the compilation result. */
+  target?: Target | undefined;
+  /** The database relation created/updated by this action. */
+  relation?: Relation | undefined;
+  /** The unit test executed by this action. */
+  bigqueryUnitTest?: BigQueryUnitTest | undefined;
+  /** The full path including filename in which this action is located, relative to the workspace root. */
+  filePath?: string | undefined;
+  /** The declaration declared by this action. */
+  declaration?: Declaration | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** The notebook executed by this action. */
+  notebook?: Notebook | undefined;
 }
 export type CompilationResultActionList = Array<CompilationResultAction>;
 /** `QueryCompilationResultActions` response message. */
@@ -1978,50 +1973,10 @@ export interface QueryProjectsLocationsRepositoriesWorkflowInvocationsRequest {
   fields?: string | undefined;
   /** Required. The workflow invocation's name. */
   name: string;
-  /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `QueryWorkflowInvocationActions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryWorkflowInvocationActions`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-}
-/** Represents a workflow action that will run against a Notebook runtime. */
-export interface NotebookAction {
-  /** Output only. The path to the notebook file in the repository. */
-  filePath?: string | undefined;
-  /** Output only. The ID of the Gemini Enterprise Agent Platform job that executed the notebook in contents and also the ID used for the outputs created in Google Cloud Storage buckets. Only set once the job has started to run. */
-  jobId?: string | undefined;
-  /** Output only. The code contents of a Notebook to be run. */
-  contents?: string | undefined;
-}
-export type WorkflowInvocationActionStateEnum =
-  | "PENDING"
-  | "RUNNING"
-  | "SKIPPED"
-  | "DISABLED"
-  | "SUCCEEDED"
-  | "CANCELLED"
-  | "FAILED"
-  | "QUEUED";
-/** Represents a workflow action that will run against BigQuery. */
-export interface BigQueryAction {
-  /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
-  jobId?: string | undefined;
-  /** Output only. The generated BigQuery SQL script that will be executed. */
-  sqlScript?: string | undefined;
-}
-/** Represents a workflow action that will run a BigQuery unit test. */
-export interface BigQueryUnitTestAction {
-  /** Output only. Job ID for the expected results. */
-  expectedResultsJobId?: string | undefined;
-  /** Output only. SQL script for the expected results. */
-  expectedResultsSqlScript?: string | undefined;
-  /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
-  totalProcessedBytes?: string | undefined;
-  /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
-  totalBilledBytes?: string | undefined;
-  /** Output only. Job ID for the actual results. */
-  actualResultsJobId?: string | undefined;
-  /** Output only. SQL script for the actual results. */
-  actualResultsSqlScript?: string | undefined;
+  /** Optional. Maximum number of workflow invocations to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Error table information, used to write error data into a BigQuery table. */
 export type ActionErrorTable = ErrorTable;
@@ -2042,10 +1997,10 @@ export interface ActionLoadConfig {
 }
 /** Definition of a SQL Data Preparation */
 export interface ActionSqlDefinition {
-  /** The SQL query representing the data preparation steps. Formatted as a Pipe SQL query statement. */
-  query?: string | undefined;
   /** Error table configuration, */
   errorTable?: ErrorTable | undefined;
+  /** The SQL query representing the data preparation steps. Formatted as a Pipe SQL query statement. */
+  query?: string | undefined;
   /** Load configuration. */
   loadConfig?: ActionLoadConfig | undefined;
 }
@@ -2053,77 +2008,122 @@ export interface ActionSqlDefinition {
 export interface DataPreparationAction {
   /** SQL definition for a Data Preparation. Contains a SQL query and additional context information. */
   contentsSql?: ActionSqlDefinition | undefined;
-  /** Output only. The generated BigQuery SQL script that will be executed. For reference only. */
-  generatedSql?: string | undefined;
   /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
   jobId?: string | undefined;
   /** Output only. YAML representing the contents of the data preparation. Can be used to show the customer what the input was to their workflow. */
   contentsYaml?: string | undefined;
+  /** Output only. The generated BigQuery SQL script that will be executed. For reference only. */
+  generatedSql?: string | undefined;
 }
+/** Represents a workflow action that will run a BigQuery unit test. */
+export interface BigQueryUnitTestAction {
+  /** Output only. SQL script for the expected results. */
+  expectedResultsSqlScript?: string | undefined;
+  /** Output only. SQL script for the actual results. */
+  actualResultsSqlScript?: string | undefined;
+  /** Output only. Total bytes billed for this action. Combined total for actual and expected jobs. */
+  totalBilledBytes?: string | undefined;
+  /** Output only. Total bytes processed for this action. Combined total for actual and expected jobs. */
+  totalProcessedBytes?: string | undefined;
+  /** Output only. Job ID for the expected results. */
+  expectedResultsJobId?: string | undefined;
+  /** Output only. Job ID for the actual results. */
+  actualResultsJobId?: string | undefined;
+}
+/** Represents a workflow action that will run against a Notebook runtime. */
+export interface NotebookAction {
+  /** Output only. The code contents of a Notebook to be run. */
+  contents?: string | undefined;
+  /** Output only. The path to the notebook file in the repository. */
+  filePath?: string | undefined;
+  /** Output only. The ID of the Gemini Enterprise Agent Platform job that executed the notebook in contents and also the ID used for the outputs created in Google Cloud Storage buckets. Only set once the job has started to run. */
+  jobId?: string | undefined;
+}
+/** Represents a workflow action that will run against BigQuery. */
+export interface BigQueryAction {
+  /** Output only. The generated BigQuery SQL script that will be executed. */
+  sqlScript?: string | undefined;
+  /** Output only. The ID of the BigQuery job that executed the SQL in sql_script. Only set once the job has started to run. */
+  jobId?: string | undefined;
+}
+export type WorkflowInvocationActionStateEnum =
+  | "PENDING"
+  | "RUNNING"
+  | "SKIPPED"
+  | "DISABLED"
+  | "SUCCEEDED"
+  | "CANCELLED"
+  | "FAILED"
+  | "QUEUED";
 /** Represents a single action in a workflow invocation. */
 export interface WorkflowInvocationAction {
-  /** Output only. The workflow action's notebook action details. */
-  notebookAction?: NotebookAction | undefined;
-  /** Output only. This action's identifier. Unique within the workflow invocation. */
-  target?: Target | undefined;
-  /** Output only. This action's current state. */
-  state?: WorkflowInvocationActionStateEnum | undefined;
-  /** Output only. If and only if action's state is FAILED a failure reason is set. */
-  failureReason?: string | undefined;
-  /** Output only. The workflow action's bigquery action details. */
-  bigqueryAction?: BigQueryAction | undefined;
-  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
-  internalMetadata?: string | undefined;
-  /** Output only. The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
-  canonicalTarget?: Target | undefined;
-  /** Output only. The workflow action's unit test details. */
-  bigqueryUnitTestAction?: BigQueryUnitTestAction | undefined;
   /** Output only. The workflow action's data preparation action details. */
   dataPreparationAction?: DataPreparationAction | undefined;
+  /** Output only. The workflow action's unit test details. */
+  bigqueryUnitTestAction?: BigQueryUnitTestAction | undefined;
+  /** Output only. The action's identifier if the project had been compiled without any overrides configured. Unique within the compilation result. */
+  canonicalTarget?: Target | undefined;
+  /** Output only. All the metadata information that is used internally to serve the resource. For example: timestamps, flags, status fields, etc. The format of this field is a JSON string. */
+  internalMetadata?: string | undefined;
+  /** Output only. The workflow action's notebook action details. */
+  notebookAction?: NotebookAction | undefined;
+  /** Output only. The workflow action's bigquery action details. */
+  bigqueryAction?: BigQueryAction | undefined;
+  /** Output only. If and only if action's state is FAILED a failure reason is set. */
+  failureReason?: string | undefined;
   /** Output only. This action's timing details. `start_time` will be set if the action is in [RUNNING, SUCCEEDED, CANCELLED, FAILED] state. `end_time` will be set if the action is in [SUCCEEDED, CANCELLED, FAILED] state. */
   invocationTiming?: Interval | undefined;
+  /** Output only. This action's current state. */
+  state?: WorkflowInvocationActionStateEnum | undefined;
+  /** Output only. This action's identifier. Unique within the workflow invocation. */
+  target?: Target | undefined;
 }
 export type WorkflowInvocationActionList = Array<WorkflowInvocationAction>;
 /** `QueryWorkflowInvocationActions` response message. */
 export interface QueryWorkflowInvocationActionsResponse {
-  /** List of workflow invocation actions. */
-  workflowInvocationActions?: WorkflowInvocationActionList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of workflow invocation actions. */
+  workflowInvocationActions?: WorkflowInvocationActionList | undefined;
 }
 export interface QueryUserRootContentsProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Location of the user root folder to list contents for. Format: projects/*\/locations/* */
-  location: string;
   /** Optional. Maximum number of paths to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. Location of the user root folder to list contents for. Format: projects/*\/locations/* */
+  location: string;
   /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
   filter?: string | undefined;
-  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), created_at, last_modified_at. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
-  orderBy?: string | undefined;
   /** Optional. Page token received from a previous `QueryUserRootContents` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `QueryUserRootFolderContents`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Field to additionally sort results by. Will order Folders before Repositories, and then by `order_by` in ascending order. Supported keywords: display_name (default), created_at, last_modified_at. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
+  orderBy?: string | undefined;
 }
 /** Represents a single content entry. */
-export type RootContentsEntry = TeamFolderContentsEntry;
-export type RootContentsEntryList = Array<TeamFolderContentsEntry>;
+export interface RootContentsEntry {
+  /** A subfolder. */
+  folder?: Folder | undefined;
+  /** A repository. */
+  repository?: Repository | undefined;
+}
+export type RootContentsEntryList = Array<RootContentsEntry>;
 /** `QueryUserRootContents` response message. */
 export interface QueryUserRootContentsResponse {
-  /** List of entries in the folder. */
-  entries?: RootContentsEntryList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of entries in the folder. */
+  entries?: RootContentsEntryList | undefined;
 }
 export interface ReadFileProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Full file path to read including filename, from repository root. */
+  path?: string | undefined;
   /** Optional. The commit SHA for the commit to read from. If unset, the file will be read from HEAD. */
   commitSha?: string | undefined;
   /** Required. The repository's name. */
   name: string;
-  /** Required. Full file path to read including filename, from repository root. */
-  path?: string | undefined;
 }
 /** `ReadRepositoryFile` response message. */
 export interface ReadRepositoryFileResponse {
@@ -2186,10 +2186,10 @@ export interface ResetWorkspaceChangesResponse {}
 export interface SearchFilesProjectsLocationsRepositoriesWorkspacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Maximum number of search results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `SearchFilesRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchFilesRequest`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of search results to return. The server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Optional filter for the returned list in filtering format. Filtering is only currently supported on the `path` field. See https://google.aip.dev/160 for details. */
   filter?: string | undefined;
   /** Required. The workspace's name. */
@@ -2215,24 +2215,24 @@ export interface SearchResult {
 export type SearchResultList = Array<SearchResult>;
 /** Client-facing representation of a file search response. */
 export interface SearchFilesResponse {
-  /** List of matched results. */
-  searchResults?: SearchResultList | undefined;
   /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of matched results. */
+  searchResults?: SearchResultList | undefined;
 }
 export interface SearchProjectsLocationsTeamFoldersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Location in which to query TeamFolders. Format: `projects/*\/locations/*`. */
   location: string;
-  /** Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. */
-  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `SearchTeamFolders` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchTeamFolders`, with the exception of `page_size`, must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
-  filter?: string | undefined;
   /** Optional. Field to additionally sort results by. Supported keywords: `display_name` (default), `create_time`, `last_modified_time`. Examples: * `orderBy="display_name"` * `orderBy="display_name desc"` */
   orderBy?: string | undefined;
+  /** Optional. Optional filtering for the returned list. Filtering is currently only supported on the `display_name` field. Example: * `filter="display_name="MyFolder""` */
+  filter?: string | undefined;
+  /** Optional. Maximum number of `TeamFolders` to return. The server may return fewer items than requested. If unspecified, the server will pick a default of `page_size` = 50. */
+  pageSize?: number | undefined;
 }
 /** Represents a single content entry. */
 export interface TeamFolderSearchResult {
@@ -2278,10 +2278,10 @@ export interface SetIamPolicyProjectsLocationsTeamFoldersRequest extends SetIamP
 }
 /** `SyncWorkspaceRefs` request message. */
 export interface SyncWorkspaceRefsRequest {
-  /** Optional. Can be used to deepen the commit history of shallow clones. Git documentation: https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---deependepth */
-  deepen?: number | undefined;
   /** Optional. The name of the branch in the Git remote to which the refs should be fetched for. If left unset, all remote branches will be fetched. */
   remoteBranchName?: string | undefined;
+  /** Optional. Can be used to deepen the commit history of shallow clones. Git documentation: https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---deependepth */
+  deepen?: number | undefined;
 }
 export interface SyncWorkspaceRefsProjectsLocationsRepositoriesWorkspacesRequest extends SyncWorkspaceRefsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2328,17 +2328,17 @@ export interface TestIamPermissionsProjectsLocationsTeamFoldersRequest extends T
 export interface UpdateConfigProjectsLocationsRequest extends Omit<Config, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the fields to be updated in the config. */
-  updateMask?: string | undefined;
   /** Identifier. The config name. */
   name: string;
+  /** Optional. Specifies the fields to be updated in the config. */
+  updateMask?: string | undefined;
 }
 /** `WriteFile` request message. */
 export interface WriteFileRequest {
-  /** Required. The file. */
-  path?: string | undefined;
   /** Required. The file's contents. */
   contents?: string | undefined;
+  /** Required. The file. */
+  path?: string | undefined;
 }
 export interface WriteFileProjectsLocationsRepositoriesWorkspacesRequest extends WriteFileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4115,7 +4115,7 @@ export const queryDirectoryContentsProjectsLocationsRepositories: API.PaginatedO
     __c105,
     0,
   ) as any as S.Schema<QueryDirectoryContentsProjectsLocationsRepositoriesRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<QueryRepositoryDirectoryContentsResponse>,
+  output: __S(3395, __c106, 3) as any as S.Schema<QueryRepositoryDirectoryContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4142,7 +4142,7 @@ export const queryDirectoryContentsProjectsLocationsRepositoriesWorkspaces: API.
     __c107,
     0,
   ) as any as S.Schema<QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<QueryDirectoryContentsResponse>,
+  output: __S(3395, __c106, 3) as any as S.Schema<QueryDirectoryContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4166,7 +4166,7 @@ export const queryFolderContentsProjectsLocationsFolders: API.PaginatedOperation
     __c108,
     0,
   ) as any as S.Schema<QueryFolderContentsProjectsLocationsFoldersRequest>,
-  output: __S(3459, __c108, 3) as any as S.Schema<QueryFolderContentsResponse>,
+  output: __S(3330, __c104, 2) as any as S.Schema<QueryFolderContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4240,7 +4240,7 @@ export const queryUserRootContentsProjectsLocations: API.PaginatedOperationMetho
   QueryUserRootContentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<QueryUserRootContentsProjectsLocationsRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<QueryUserRootContentsResponse>,
+  output: __S(3651, __c114, 3) as any as S.Schema<QueryUserRootContentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4754,9 +4754,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(128, __c4, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(128, __c4, 0)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -4766,11 +4766,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(96, __c3, 0)),
-          metadata: S.optional(__S(96, __c3, 0)),
-          error: S.optional(__S(129, __c4, 1)),
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
+          metadata: S.optional(__S(96, __c3, 0)),
+          done: S.optional(S.Boolean),
+          response: S.optional(__S(96, __c3, 0)),
+          error: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4803,25 +4803,25 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          aiPlatformNotebookRuntimeTemplate: S.optional(S.String),
           gcsOutputBucket: S.optional(S.String),
+          aiPlatformNotebookRuntimeTemplate: S.optional(S.String),
           gcsRepositorySnapshotDestination: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "NotebookRuntimeOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vars: S.optional(__S(192, __c6, 0)),
-          schemaSuffix: S.optional(S.String),
-          pipelineConfig: S.optional(__S(224, __c7, 0)),
           tablePrefix: S.optional(S.String),
           defaultLocation: S.optional(S.String),
-          assertionSchema: S.optional(S.String),
-          databaseSuffix: S.optional(S.String),
-          defaultDatabase: S.optional(S.String),
-          builtinAssertionNamePrefix: S.optional(S.String),
           defaultNotebookRuntimeOptions: S.optional(__S(257, __c8, 1)),
+          vars: S.optional(__S(192, __c6, 0)),
+          pipelineConfig: S.optional(__S(224, __c7, 0)),
+          builtinAssertionNamePrefix: S.optional(S.String),
+          databaseSuffix: S.optional(S.String),
+          assertionSchema: S.optional(S.String),
           defaultSchema: S.optional(S.String),
+          schemaSuffix: S.optional(S.String),
+          defaultDatabase: S.optional(S.String),
         }),
       ).annotate({ identifier: "CodeCompilationConfig" });
   }
@@ -4831,9 +4831,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          schema: S.optional(S.String),
           database: S.optional(S.String),
           name: S.optional(S.String),
-          schema: S.optional(S.String),
         }),
       ).annotate({ identifier: "Target" });
   }
@@ -4843,18 +4843,18 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          crc32cChecksum: S.optional(S.String),
           generation: S.optional(S.String),
           repositorySnapshotUri: S.optional(S.String),
+          crc32cChecksum: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcsRepositorySnapshotMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stack: S.optional(S.String),
           path: S.optional(S.String),
-          message: S.optional(S.String),
           actionTarget: S.optional(__S(288, __c9, 0)),
+          stack: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompilationError" });
     case 2:
@@ -4862,19 +4862,19 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          releaseConfig: S.optional(S.String),
-          gcsRepositorySnapshotMetadata: S.optional(__S(320, __c10, 0)),
-          workspace: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
-          dataEncryptionState: S.optional(__S(32, __c1, 0)),
-          name: S.optional(S.String),
-          gitCommitish: S.optional(S.String),
+          codeCompilationConfig: S.optional(__S(258, __c8, 2)),
           createTime: S.optional(S.String),
           dataformCoreVersion: S.optional(S.String),
-          codeCompilationConfig: S.optional(__S(258, __c8, 2)),
-          privateResourceMetadata: S.optional(__S(64, __c2, 0)),
-          compilationErrors: S.optional(__S(322, __c10, 2)),
           resolvedGitCommitSha: S.optional(S.String),
+          workspace: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
+          gcsRepositorySnapshotMetadata: S.optional(__S(320, __c10, 0)),
+          releaseConfig: S.optional(S.String),
+          compilationErrors: S.optional(__S(322, __c10, 2)),
+          gitCommitish: S.optional(S.String),
+          dataEncryptionState: S.optional(__S(32, __c1, 0)),
+          name: S.optional(S.String),
+          privateResourceMetadata: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "CompilationResult" });
   }
@@ -4884,8 +4884,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           contents: S.optional(S.String),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "WriteFileRequest" });
     case 1:
@@ -4914,8 +4914,8 @@ function __c12(j: number): any {
           __S(416, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            workspaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            workspaceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4932,16 +4932,16 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          privateResourceMetadata: S.optional(__S(64, __c2, 0)),
-          depth: S.optional(S.Number),
-          enableBranchManagement: S.optional(S.Boolean),
+          originalBranch: S.optional(S.String),
           createTime: S.optional(S.String),
+          dataEncryptionState: S.optional(__S(32, __c1, 0)),
           internalMetadata: S.optional(S.String),
           shallow: S.optional(S.Boolean),
-          originalBranch: S.optional(S.String),
-          dataEncryptionState: S.optional(__S(32, __c1, 0)),
           disableMoves: S.optional(S.Boolean),
+          privateResourceMetadata: S.optional(__S(64, __c2, 0)),
+          name: S.optional(S.String),
+          depth: S.optional(S.Number),
+          enableBranchManagement: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Workspace" });
   }
@@ -4954,8 +4954,8 @@ function __c14(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            folderId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            folderId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4972,14 +4972,14 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          containingFolder: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          creatorIamPrincipal: S.optional(S.String),
-          updateTime: S.optional(S.String),
           teamFolderName: S.optional(S.String),
+          containingFolder: S.optional(S.String),
+          name: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          creatorIamPrincipal: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Folder" });
   }
@@ -4992,8 +4992,8 @@ function __c16(j: number): any {
           __S(580, __c18, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            repositoryId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            repositoryId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5020,55 +5020,55 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          oauthConfig: S.optional(__S(544, __c17, 0)),
-        }),
-      ).annotate({ identifier: "EndUserAuthConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          defaultDatabase: S.optional(S.String),
-          schemaSuffix: S.optional(S.String),
-          tablePrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkspaceCompilationOverrides" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           userPrivateKeySecretVersion: S.optional(S.String),
           hostPublicKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "SshAuthenticationConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          authenticationTokenSecretVersion: S.optional(S.String),
+          tokenStatus: S.optional(S.String),
+          sshAuthenticationConfig: S.optional(__S(576, __c18, 0)),
+          gitRepositoryLink: S.optional(S.String),
+          defaultBranch: S.optional(S.String),
+          effectiveDefaultBranch: S.optional(S.String),
+          accountConnector: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GitRemoteSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          tablePrefix: S.optional(S.String),
+          defaultDatabase: S.optional(S.String),
+          schemaSuffix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkspaceCompilationOverrides" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accountConnector: S.optional(S.String),
-          sshAuthenticationConfig: S.optional(__S(578, __c18, 2)),
-          tokenStatus: S.optional(S.String),
-          defaultBranch: S.optional(S.String),
-          gitRepositoryLink: S.optional(S.String),
-          url: S.optional(S.String),
-          authenticationTokenSecretVersion: S.optional(S.String),
-          effectiveDefaultBranch: S.optional(S.String),
+          oauthConfig: S.optional(__S(544, __c17, 0)),
         }),
-      ).annotate({ identifier: "GitRemoteSettings" });
+      ).annotate({ identifier: "EndUserAuthConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(192, __c6, 0)),
-          kmsKeyName: S.optional(S.String),
-          teamFolderName: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
-          endUserAuthConfig: S.optional(__S(576, __c18, 0)),
-          name: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          workspaceCompilationOverrides: S.optional(__S(577, __c18, 1)),
-          displayName: S.optional(S.String),
           setAuthenticatedUserAdmin: S.optional(S.Boolean),
-          npmrcEnvironmentVariablesSecretVersion: S.optional(S.String),
-          gitRemoteSettings: S.optional(__S(579, __c18, 3)),
+          serviceAccount: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
+          name: S.optional(S.String),
           containingFolder: S.optional(S.String),
-          dataEncryptionState: S.optional(__S(32, __c1, 0)),
+          displayName: S.optional(S.String),
+          teamFolderName: S.optional(S.String),
+          gitRemoteSettings: S.optional(__S(577, __c18, 1)),
+          internalMetadata: S.optional(S.String),
+          npmrcEnvironmentVariablesSecretVersion: S.optional(S.String),
+          workspaceCompilationOverrides: S.optional(__S(578, __c18, 2)),
           createTime: S.optional(S.String),
+          dataEncryptionState: S.optional(__S(32, __c1, 0)),
+          endUserAuthConfig: S.optional(__S(579, __c18, 3)),
+          labels: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "Repository" });
   }
@@ -5101,8 +5101,8 @@ function __c20(j: number): any {
           __S(674, __c21, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            releaseConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            releaseConfigId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5119,9 +5119,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          compilationResult: S.optional(S.String),
           errorStatus: S.optional(__S(129, __c4, 1)),
           releaseTime: S.optional(S.String),
-          compilationResult: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledReleaseRecord" });
     case 1:
@@ -5129,15 +5129,15 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gitCommitish: S.optional(S.String),
-          releaseCompilationResult: S.optional(S.String),
-          codeCompilationConfig: S.optional(__S(258, __c8, 2)),
-          disabled: S.optional(S.Boolean),
-          cronSchedule: S.optional(S.String),
-          name: S.optional(S.String),
-          recentScheduledReleaseRecords: S.optional(__S(673, __c21, 1)),
-          timeZone: S.optional(S.String),
           internalMetadata: S.optional(S.String),
+          cronSchedule: S.optional(S.String),
+          recentScheduledReleaseRecords: S.optional(__S(673, __c21, 1)),
+          gitCommitish: S.optional(S.String),
+          name: S.optional(S.String),
+          codeCompilationConfig: S.optional(__S(258, __c8, 2)),
+          releaseCompilationResult: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReleaseConfig" });
   }
@@ -5150,8 +5150,8 @@ function __c22(j: number): any {
           __S(808, __c25, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            workflowConfigId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            workflowConfigId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5175,18 +5175,18 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lineageEmissionMode: S.optional(S.String),
-          executionMode: S.optional(S.String),
-          fullyRefreshIncrementalTablesEnabled: S.optional(S.Boolean),
-          effectiveLineageEmissionMode: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          transitiveDependentsIncluded: S.optional(S.Boolean),
-          transitiveDependenciesIncluded: S.optional(S.Boolean),
-          includedTags: S.optional(__S(3520, __c110, 0)),
-          endUserAuthConfig: S.optional(__S(736, __c23, 0)),
-          concurrentActionsLimit: S.optional(S.Number),
-          includedTargets: S.optional(__S(768, __c24, 0)),
           queryPriority: S.optional(S.String),
+          endUserAuthConfig: S.optional(__S(736, __c23, 0)),
+          transitiveDependenciesIncluded: S.optional(S.Boolean),
+          executionMode: S.optional(S.String),
+          lineageEmissionMode: S.optional(S.String),
+          includedTargets: S.optional(__S(768, __c24, 0)),
+          concurrentActionsLimit: S.optional(S.Number),
+          transitiveDependentsIncluded: S.optional(S.Boolean),
+          fullyRefreshIncrementalTablesEnabled: S.optional(S.Boolean),
+          includedTags: S.optional(__S(3520, __c110, 0)),
+          serviceAccount: S.optional(S.String),
+          effectiveLineageEmissionMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "InvocationConfig" });
   }
@@ -5202,9 +5202,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workflowInvocation: S.optional(S.String),
-          executionTime: S.optional(S.String),
           errorStatus: S.optional(__S(129, __c4, 1)),
+          executionTime: S.optional(S.String),
+          workflowInvocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledExecutionRecord" });
     case 1:
@@ -5212,52 +5212,52 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          evaluationTime: S.optional(S.String),
+          status: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "TriggerEvaluationRecord" });
+    case 3:
+      return S.Array(__S(802, __c25, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           triggerUpdateTime: S.optional(S.String),
           table: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "TableUpdateTrigger" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          tableUpdateTrigger: S.optional(__S(802, __c25, 2)),
-        }),
-      ).annotate({ identifier: "WorkflowTrigger" });
-    case 4:
-      return S.Array(__S(803, __c25, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(129, __c4, 1)),
-          evaluationTime: S.optional(S.String),
+          tableUpdateTrigger: S.optional(__S(804, __c25, 4)),
         }),
-      ).annotate({ identifier: "TriggerEvaluationRecord" });
+      ).annotate({ identifier: "WorkflowTrigger" });
     case 6:
       return S.Array(__S(805, __c25, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          workflowTriggers: S.optional(__S(804, __c25, 4)),
           maxWaitDuration: S.optional(S.String),
-          minExecutionDuration: S.optional(S.String),
-          recentTriggerEvaluationRecords: S.optional(__S(806, __c25, 6)),
           condition: S.optional(S.String),
+          recentTriggerEvaluationRecords: S.optional(__S(803, __c25, 3)),
           lastSuccessfulEvaluationTime: S.optional(S.String),
+          minExecutionDuration: S.optional(S.String),
+          workflowTriggers: S.optional(__S(806, __c25, 6)),
         }),
       ).annotate({ identifier: "WorkflowTriggerConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
           recentScheduledExecutionRecords: S.optional(__S(801, __c25, 1)),
-          updateTime: S.optional(S.String),
-          cronSchedule: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
           releaseConfig: S.optional(S.String),
-          workflowTriggerConfig: S.optional(__S(807, __c25, 7)),
-          timeZone: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
-          invocationConfig: S.optional(__S(737, __c23, 1)),
           name: S.optional(S.String),
+          invocationConfig: S.optional(__S(737, __c23, 1)),
+          createTime: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
+          cronSchedule: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
+          workflowTriggerConfig: S.optional(__S(807, __c25, 7)),
         }),
       ).annotate({ identifier: "WorkflowConfig" });
   }
@@ -5287,17 +5287,17 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          internalMetadata: S.optional(S.String),
-          invocationConfig: S.optional(__S(737, __c23, 1)),
+          state: S.optional(S.String),
           privateResourceMetadata: S.optional(__S(64, __c2, 0)),
           pipelineConfig: S.optional(__S(224, __c7, 0)),
-          workflowConfig: S.optional(S.String),
-          compilationResult: S.optional(S.String),
           dataEncryptionState: S.optional(__S(32, __c1, 0)),
+          workflowConfig: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
           resolvedCompilationResult: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
+          invocationConfig: S.optional(__S(737, __c23, 1)),
           invocationTiming: S.optional(__S(896, __c28, 0)),
+          compilationResult: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowInvocation" });
   }
@@ -5360,12 +5360,12 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          creatorIamPrincipal: S.optional(S.String),
-          name: S.optional(S.String),
-          internalMetadata: S.optional(S.String),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          creatorIamPrincipal: S.optional(S.String),
+          internalMetadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamFolder" });
   }
@@ -5610,10 +5610,10 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5634,8 +5634,8 @@ function __c45(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           branches: S.optional(__S(1442, __c45, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchWorkspaceBranchesResponse" });
   }
@@ -5645,8 +5645,8 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          commitMessage: S.optional(S.String),
           author: S.optional(__S(3040, __c95, 0)),
+          commitMessage: S.optional(S.String),
           commitSha: S.optional(S.String),
           commitTime: S.optional(S.String),
         }),
@@ -5722,8 +5722,8 @@ function __c49(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           state: S.optional(S.String),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "UncommittedFileChange" });
     case 2:
@@ -5757,8 +5757,8 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitsAhead: S.optional(S.Number),
           commitsBehind: S.optional(S.Number),
+          commitsAhead: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FetchGitAheadBehindResponse" });
   }
@@ -5801,9 +5801,9 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5923,16 +5923,16 @@ function __c60(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           expression: S.optional(S.String),
-          location: S.optional(S.String),
           title: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(1920, __c60, 0)),
-          role: S.optional(S.String),
           members: S.optional(__S(3520, __c110, 0)),
+          role: S.optional(S.String),
+          condition: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -5940,9 +5940,9 @@ function __c60(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          bindings: S.optional(__S(1922, __c60, 2)),
           version: S.optional(S.Number),
+          bindings: S.optional(__S(1922, __c60, 2)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -5971,8 +5971,8 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6023,9 +6023,9 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(96, __c3, 0)),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          metadata: S.optional(__S(96, __c3, 0)),
           name: S.optional(S.String),
           labels: S.optional(__S(192, __c6, 0)),
         }),
@@ -6238,10 +6238,10 @@ function __c77(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(3520, __c110, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(3520, __c110, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6255,8 +6255,8 @@ function __c77(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(2465, __c77, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(2465, __c77, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -6267,11 +6267,11 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6285,9 +6285,9 @@ function __c78(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(3520, __c110, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(2497, __c78, 1)),
-          unreachable: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -6298,11 +6298,11 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6317,8 +6317,8 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(3520, __c110, 0)),
-          repositories: S.optional(__S(2529, __c79, 1)),
           nextPageToken: S.optional(S.String),
+          repositories: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
   }
@@ -6329,11 +6329,11 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6347,9 +6347,9 @@ function __c80(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(3520, __c110, 0)),
           nextPageToken: S.optional(S.String),
           compilationResults: S.optional(__S(2561, __c80, 1)),
-          unreachable: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "ListCompilationResultsResponse" });
   }
@@ -6359,8 +6359,8 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceBranch: S.optional(S.String),
           createIfNotExists: S.optional(S.Boolean),
+          sourceBranch: S.optional(S.String),
           branch: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckoutWorkspaceBranchRequest" });
@@ -6388,8 +6388,8 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6404,9 +6404,9 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          releaseConfigs: S.optional(__S(2625, __c82, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3520, __c110, 0)),
+          nextPageToken: S.optional(S.String),
+          releaseConfigs: S.optional(__S(2625, __c82, 1)),
         }),
       ).annotate({ identifier: "ListReleaseConfigsResponse" });
   }
@@ -6417,9 +6417,9 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6433,9 +6433,9 @@ function __c83(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3520, __c110, 0)),
           workflowConfigs: S.optional(__S(2657, __c83, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowConfigsResponse" });
   }
@@ -6449,8 +6449,8 @@ function __c84(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6464,9 +6464,9 @@ function __c84(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           workflowInvocations: S.optional(__S(2689, __c84, 1)),
           unreachable: S.optional(__S(3520, __c110, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkflowInvocationsResponse" });
   }
@@ -6477,11 +6477,11 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6495,8 +6495,8 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3520, __c110, 0)),
           workspaces: S.optional(__S(2721, __c85, 1)),
+          unreachable: S.optional(__S(3520, __c110, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
@@ -6537,8 +6537,8 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newPath: S.optional(S.String),
           path: S.optional(S.String),
+          newPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "MoveDirectoryRequest" });
     case 1:
@@ -6564,8 +6564,8 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
           newPath: S.optional(S.String),
+          path: S.optional(S.String),
         }),
       ).annotate({ identifier: "MoveFileRequest" });
     case 1:
@@ -6644,8 +6644,8 @@ function __c93(j: number): any {
           __S(480, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6662,8 +6662,8 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(3040, __c95, 0)),
           commitMessage: S.optional(S.String),
+          author: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "CommitMetadata" });
     case 1:
@@ -6679,8 +6679,8 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           commitMetadata: S.optional(__S(3008, __c94, 0)),
-          fileOperations: S.optional(__S(3010, __c94, 2)),
           requiredHeadCommitSha: S.optional(S.String),
+          fileOperations: S.optional(__S(3010, __c94, 2)),
         }),
       ).annotate({ identifier: "CommitRepositoryChangesRequest" });
     case 4:
@@ -6736,8 +6736,8 @@ function __c97(j: number): any {
           __S(580, __c18, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6799,8 +6799,8 @@ function __c100(j: number): any {
           __S(992, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6872,10 +6872,10 @@ function __c103(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           teamFolder: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6891,8 +6891,8 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folder: S.optional(__S(480, __c15, 0)),
           repository: S.optional(__S(580, __c18, 4)),
+          folder: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "TeamFolderContentsEntry" });
     case 1:
@@ -6913,10 +6913,10 @@ function __c105(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
           commitSha: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6925,13 +6925,6 @@ function __c105(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryDirectoryContentsProjectsLocationsRepositoriesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          directoryEntries: S.optional(__S(3394, __c106, 2)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "QueryRepositoryDirectoryContentsResponse" });
   }
 }
 function __c106(j: number): any {
@@ -6939,8 +6932,8 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
           sizeBytes: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "FilesystemEntryMetadata" });
     case 1:
@@ -6953,6 +6946,13 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DirectoryEntry" });
     case 2:
       return S.Array(__S(3393, __c106, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          directoryEntries: S.optional(__S(3394, __c106, 2)),
+        }),
+      ).annotate({ identifier: "QueryRepositoryDirectoryContentsResponse" });
   }
 }
 function __c107(j: number): any {
@@ -6961,11 +6961,11 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          path: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6976,13 +6976,6 @@ function __c107(j: number): any {
       ).annotate({
         identifier: "QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesRequest",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          directoryEntries: S.optional(__S(3394, __c106, 2)),
-        }),
-      ).annotate({ identifier: "QueryDirectoryContentsResponse" });
   }
 }
 function __c108(j: number): any {
@@ -6992,8 +6985,8 @@ function __c108(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           folder: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7004,22 +6997,6 @@ function __c108(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryFolderContentsProjectsLocationsFoldersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.optional(__S(580, __c18, 4)),
-          folder: S.optional(__S(480, __c15, 0)),
-        }),
-      ).annotate({ identifier: "FolderContentsEntry" });
-    case 2:
-      return S.Array(__S(3457, __c108, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          entries: S.optional(__S(3458, __c108, 2)),
-        }),
-      ).annotate({ identifier: "QueryFolderContentsResponse" });
   }
 }
 function __c109(j: number): any {
@@ -7027,8 +7004,8 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(3040, __c95, 0)),
           commitMessage: S.optional(S.String),
+          author: S.optional(__S(3040, __c95, 0)),
           paths: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "CommitWorkspaceChangesRequest" });
@@ -7062,9 +7039,9 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7077,87 +7054,112 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
-          testQuery: S.optional(S.String),
-          expectedOutputQuery: S.optional(S.String),
-          displayName: S.optional(S.String),
-          tags: S.optional(__S(3520, __c110, 0)),
-        }),
-      ).annotate({ identifier: "BigQueryUnitTest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          path: S.optional(__S(3520, __c110, 0)),
           bigqueryPolicyTags: S.optional(__S(3520, __c110, 0)),
           description: S.optional(S.String),
-          path: S.optional(__S(3520, __c110, 0)),
         }),
       ).annotate({ identifier: "ColumnDescriptor" });
+    case 2:
+      return S.Array(__S(3553, __c111, 1));
     case 3:
-      return S.Array(__S(3554, __c111, 2));
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(3554, __c111, 2)),
+          description: S.optional(S.String),
+          bigqueryLabels: S.optional(__S(192, __c6, 0)),
+        }),
+      ).annotate({ identifier: "RelationDescriptor" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bigqueryLabels: S.optional(__S(192, __c6, 0)),
-          columns: S.optional(__S(3555, __c111, 3)),
-          description: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
+          selectQuery: S.optional(S.String),
+          relationDescriptor: S.optional(__S(3555, __c111, 3)),
+          tags: S.optional(__S(3520, __c110, 0)),
+          parentAction: S.optional(__S(288, __c9, 0)),
         }),
-      ).annotate({ identifier: "RelationDescriptor" });
+      ).annotate({ identifier: "Assertion" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          queries: S.optional(__S(3520, __c110, 0)),
-          tags: S.optional(__S(3520, __c110, 0)),
-          hasOutput: S.optional(S.Boolean),
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
-          relationDescriptor: S.optional(__S(3556, __c111, 4)),
+          description: S.optional(S.String),
+          fieldName: S.optional(S.String),
+          synonyms: S.optional(__S(3520, __c110, 0)),
+          expression: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Operations" });
+      ).annotate({ identifier: "GraphField" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          uniqueKeyParts: S.optional(__S(3520, __c110, 0)),
-          incrementalPostOperations: S.optional(__S(3520, __c110, 0)),
-          incrementalSelectQuery: S.optional(S.String),
-          updatePartitionFilter: S.optional(S.String),
-          incrementalPreOperations: S.optional(__S(3520, __c110, 0)),
-          refreshDisabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "IncrementalTableConfig" });
+      return S.Array(__S(3557, __c111, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          incrementalTableConfig: S.optional(__S(3558, __c111, 6)),
-          preOperations: S.optional(__S(3520, __c110, 0)),
-          requirePartitionFilter: S.optional(S.Boolean),
-          partitionExpression: S.optional(S.String),
-          tableFormat: S.optional(S.String),
-          postOperations: S.optional(__S(3520, __c110, 0)),
-          disabled: S.optional(S.Boolean),
-          partitionExpirationDays: S.optional(S.Number),
-          additionalOptions: S.optional(__S(192, __c6, 0)),
-          tags: S.optional(__S(3520, __c110, 0)),
-          relationDescriptor: S.optional(__S(3556, __c111, 4)),
-          storageUri: S.optional(S.String),
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
-          clusterExpressions: S.optional(__S(3520, __c110, 0)),
-          connection: S.optional(S.String),
-          relationType: S.optional(S.String),
-          selectQuery: S.optional(S.String),
-          fileFormat: S.optional(S.String),
+          allColumns: S.optional(S.Boolean),
+          labelName: S.optional(S.String),
+          excludedColumns: S.optional(__S(3520, __c110, 0)),
+          description: S.optional(S.String),
+          fields: S.optional(__S(3558, __c111, 6)),
+          synonyms: S.optional(__S(3520, __c110, 0)),
+          isDefault: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Relation" });
+      ).annotate({ identifier: "GraphLabel" });
     case 8:
+      return S.Array(__S(3559, __c111, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          labels: S.optional(__S(3560, __c111, 8)),
+          dataSource: S.optional(__S(288, __c9, 0)),
+          keys: S.optional(__S(3520, __c110, 0)),
+          nodeName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GraphNodeTable" });
+    case 10:
+      return S.Array(__S(3561, __c111, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          nodeColumns: S.optional(__S(3520, __c110, 0)),
+          edgeColumns: S.optional(__S(3520, __c110, 0)),
+          node: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GraphEndpoint" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          dataSource: S.optional(__S(288, __c9, 0)),
+          destination: S.optional(__S(3563, __c111, 11)),
+          edgeName: S.optional(S.String),
+          keys: S.optional(__S(3520, __c110, 0)),
+          labels: S.optional(__S(3560, __c111, 8)),
+          source: S.optional(__S(3563, __c111, 11)),
+        }),
+      ).annotate({ identifier: "GraphEdgeTable" });
+    case 13:
+      return S.Array(__S(3564, __c111, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           disabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          nodes: S.optional(__S(3562, __c111, 10)),
+          edges: S.optional(__S(3565, __c111, 13)),
+          graphBody: S.optional(S.String),
           dependencyTargets: S.optional(__S(768, __c24, 0)),
-          contents: S.optional(S.String),
-          tags: S.optional(__S(3520, __c110, 0)),
         }),
-      ).annotate({ identifier: "Notebook" });
-    case 9:
+      ).annotate({ identifier: "PropertyGraph" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          relationDescriptor: S.optional(__S(3555, __c111, 3)),
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
+          disabled: S.optional(S.Boolean),
+          tags: S.optional(__S(3520, __c110, 0)),
+          queries: S.optional(__S(3520, __c110, 0)),
+          hasOutput: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Operations" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           replace: S.optional(__S(1792, __c56, 0)),
@@ -7166,124 +7168,99 @@ function __c111(j: number): any {
           unique: S.optional(__S(3584, __c112, 0)),
         }),
       ).annotate({ identifier: "LoadConfig" });
-    case 10:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          load: S.optional(__S(3561, __c111, 9)),
+          load: S.optional(__S(3568, __c111, 16)),
           query: S.optional(S.String),
           errorTable: S.optional(__S(3585, __c112, 1)),
         }),
       ).annotate({ identifier: "SqlDefinition" });
-    case 11:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
-          tags: S.optional(__S(3520, __c110, 0)),
           contentsYaml: S.optional(S.String),
+          tags: S.optional(__S(3520, __c110, 0)),
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
           disabled: S.optional(S.Boolean),
-          contentsSql: S.optional(__S(3562, __c111, 10)),
+          contentsSql: S.optional(__S(3569, __c111, 17)),
         }),
       ).annotate({ identifier: "DataPreparation" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          relationDescriptor: S.optional(__S(3556, __c111, 4)),
-        }),
-      ).annotate({ identifier: "Declaration" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          fieldName: S.optional(S.String),
-          synonyms: S.optional(__S(3520, __c110, 0)),
-          expression: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GraphField" });
-    case 14:
-      return S.Array(__S(3565, __c111, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          synonyms: S.optional(__S(3520, __c110, 0)),
-          isDefault: S.optional(S.Boolean),
-          labelName: S.optional(S.String),
-          allColumns: S.optional(S.Boolean),
-          fields: S.optional(__S(3566, __c111, 14)),
-          description: S.optional(S.String),
-          excludedColumns: S.optional(__S(3520, __c110, 0)),
-        }),
-      ).annotate({ identifier: "GraphLabel" });
-    case 16:
-      return S.Array(__S(3567, __c111, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          keys: S.optional(__S(3520, __c110, 0)),
-          labels: S.optional(__S(3568, __c111, 16)),
-          dataSource: S.optional(__S(288, __c9, 0)),
-          nodeName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GraphNodeTable" });
-    case 18:
-      return S.Array(__S(3569, __c111, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          edgeColumns: S.optional(__S(3520, __c110, 0)),
-          nodeColumns: S.optional(__S(3520, __c110, 0)),
-          node: S.optional(S.String),
+          incrementalPreOperations: S.optional(__S(3520, __c110, 0)),
+          incrementalPostOperations: S.optional(__S(3520, __c110, 0)),
+          refreshDisabled: S.optional(S.Boolean),
+          uniqueKeyParts: S.optional(__S(3520, __c110, 0)),
+          incrementalSelectQuery: S.optional(S.String),
+          updatePartitionFilter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GraphEndpoint" });
+      ).annotate({ identifier: "IncrementalTableConfig" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          edgeName: S.optional(S.String),
-          keys: S.optional(__S(3520, __c110, 0)),
-          source: S.optional(__S(3571, __c111, 19)),
-          labels: S.optional(__S(3568, __c111, 16)),
-          dataSource: S.optional(__S(288, __c9, 0)),
-          destination: S.optional(__S(3571, __c111, 19)),
+          storageUri: S.optional(S.String),
+          clusterExpressions: S.optional(__S(3520, __c110, 0)),
+          connection: S.optional(S.String),
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
+          selectQuery: S.optional(S.String),
+          partitionExpression: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          additionalOptions: S.optional(__S(192, __c6, 0)),
+          partitionExpirationDays: S.optional(S.Number),
+          postOperations: S.optional(__S(3520, __c110, 0)),
+          relationType: S.optional(S.String),
+          incrementalTableConfig: S.optional(__S(3571, __c111, 19)),
+          fileFormat: S.optional(S.String),
+          preOperations: S.optional(__S(3520, __c110, 0)),
+          requirePartitionFilter: S.optional(S.Boolean),
+          tableFormat: S.optional(S.String),
+          relationDescriptor: S.optional(__S(3555, __c111, 3)),
+          tags: S.optional(__S(3520, __c110, 0)),
         }),
-      ).annotate({ identifier: "GraphEdgeTable" });
+      ).annotate({ identifier: "Relation" });
     case 21:
-      return S.Array(__S(3572, __c111, 20));
+      return S.suspend(() =>
+        S.Struct({
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
+          displayName: S.optional(S.String),
+          tags: S.optional(__S(3520, __c110, 0)),
+          disabled: S.optional(S.Boolean),
+          testQuery: S.optional(S.String),
+          expectedOutputQuery: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryUnitTest" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
-          disabled: S.optional(S.Boolean),
-          nodes: S.optional(__S(3570, __c111, 18)),
-          edges: S.optional(__S(3573, __c111, 21)),
-          description: S.optional(S.String),
-          graphBody: S.optional(S.String),
+          relationDescriptor: S.optional(__S(3555, __c111, 3)),
         }),
-      ).annotate({ identifier: "PropertyGraph" });
+      ).annotate({ identifier: "Declaration" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          relationDescriptor: S.optional(__S(3556, __c111, 4)),
-          dependencyTargets: S.optional(__S(768, __c24, 0)),
           tags: S.optional(__S(3520, __c110, 0)),
+          dependencyTargets: S.optional(__S(768, __c24, 0)),
+          contents: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          parentAction: S.optional(__S(288, __c9, 0)),
-          selectQuery: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Assertion" });
+      ).annotate({ identifier: "Notebook" });
     case 24:
       return S.suspend(() =>
         S.Struct({
+          assertion: S.optional(__S(3556, __c111, 4)),
+          propertyGraph: S.optional(__S(3566, __c111, 14)),
           canonicalTarget: S.optional(__S(288, __c9, 0)),
-          bigqueryUnitTest: S.optional(__S(3553, __c111, 1)),
-          operations: S.optional(__S(3557, __c111, 5)),
-          relation: S.optional(__S(3559, __c111, 7)),
-          notebook: S.optional(__S(3560, __c111, 8)),
+          operations: S.optional(__S(3567, __c111, 15)),
+          dataPreparation: S.optional(__S(3570, __c111, 18)),
           target: S.optional(__S(288, __c9, 0)),
-          internalMetadata: S.optional(S.String),
+          relation: S.optional(__S(3572, __c111, 20)),
+          bigqueryUnitTest: S.optional(__S(3573, __c111, 21)),
           filePath: S.optional(S.String),
-          dataPreparation: S.optional(__S(3563, __c111, 11)),
-          declaration: S.optional(__S(3564, __c111, 12)),
-          propertyGraph: S.optional(__S(3574, __c111, 22)),
-          assertion: S.optional(__S(3575, __c111, 23)),
+          declaration: S.optional(__S(3574, __c111, 22)),
+          internalMetadata: S.optional(S.String),
+          notebook: S.optional(__S(3575, __c111, 23)),
         }),
       ).annotate({ identifier: "CompilationResultAction" });
     case 25:
@@ -7308,8 +7285,8 @@ function __c112(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          target: S.optional(__S(288, __c9, 0)),
           retentionDays: S.optional(S.Number),
+          target: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "ErrorTable" });
   }
@@ -7321,8 +7298,8 @@ function __c113(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7334,68 +7311,68 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filePath: S.optional(S.String),
-          jobId: S.optional(S.String),
-          contents: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NotebookAction" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          jobId: S.optional(S.String),
-          sqlScript: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryAction" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          expectedResultsJobId: S.optional(S.String),
-          expectedResultsSqlScript: S.optional(S.String),
-          totalProcessedBytes: S.optional(S.String),
-          totalBilledBytes: S.optional(S.String),
-          actualResultsJobId: S.optional(S.String),
-          actualResultsSqlScript: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryUnitTestAction" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           append: S.optional(__S(1792, __c56, 0)),
           unique: S.optional(__S(3584, __c112, 0)),
           replace: S.optional(__S(1792, __c56, 0)),
           maximum: S.optional(__S(3584, __c112, 0)),
         }),
       ).annotate({ identifier: "ActionLoadConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errorTable: S.optional(__S(3585, __c112, 1)),
+          query: S.optional(S.String),
+          loadConfig: S.optional(__S(3617, __c113, 1)),
+        }),
+      ).annotate({ identifier: "ActionSqlDefinition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          contentsSql: S.optional(__S(3618, __c113, 2)),
+          jobId: S.optional(S.String),
+          contentsYaml: S.optional(S.String),
+          generatedSql: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataPreparationAction" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expectedResultsSqlScript: S.optional(S.String),
+          actualResultsSqlScript: S.optional(S.String),
+          totalBilledBytes: S.optional(S.String),
+          totalProcessedBytes: S.optional(S.String),
+          expectedResultsJobId: S.optional(S.String),
+          actualResultsJobId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryUnitTestAction" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          errorTable: S.optional(__S(3585, __c112, 1)),
-          loadConfig: S.optional(__S(3620, __c113, 4)),
+          contents: S.optional(S.String),
+          filePath: S.optional(S.String),
+          jobId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ActionSqlDefinition" });
+      ).annotate({ identifier: "NotebookAction" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          contentsSql: S.optional(__S(3621, __c113, 5)),
-          generatedSql: S.optional(S.String),
+          sqlScript: S.optional(S.String),
           jobId: S.optional(S.String),
-          contentsYaml: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataPreparationAction" });
+      ).annotate({ identifier: "BigQueryAction" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          notebookAction: S.optional(__S(3617, __c113, 1)),
-          target: S.optional(__S(288, __c9, 0)),
-          state: S.optional(S.String),
-          failureReason: S.optional(S.String),
-          bigqueryAction: S.optional(__S(3618, __c113, 2)),
-          internalMetadata: S.optional(S.String),
+          dataPreparationAction: S.optional(__S(3619, __c113, 3)),
+          bigqueryUnitTestAction: S.optional(__S(3620, __c113, 4)),
           canonicalTarget: S.optional(__S(288, __c9, 0)),
-          bigqueryUnitTestAction: S.optional(__S(3619, __c113, 3)),
-          dataPreparationAction: S.optional(__S(3622, __c113, 6)),
+          internalMetadata: S.optional(S.String),
+          notebookAction: S.optional(__S(3621, __c113, 5)),
+          bigqueryAction: S.optional(__S(3622, __c113, 6)),
+          failureReason: S.optional(S.String),
           invocationTiming: S.optional(__S(896, __c28, 0)),
+          state: S.optional(S.String),
+          target: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "WorkflowInvocationAction" });
     case 8:
@@ -7403,8 +7380,8 @@ function __c113(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          workflowInvocationActions: S.optional(__S(3624, __c113, 8)),
           nextPageToken: S.optional(S.String),
+          workflowInvocationActions: S.optional(__S(3624, __c113, 8)),
         }),
       ).annotate({ identifier: "QueryWorkflowInvocationActionsResponse" });
   }
@@ -7415,11 +7392,11 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          location: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          location: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7428,6 +7405,22 @@ function __c114(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryUserRootContentsProjectsLocationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          folder: S.optional(__S(480, __c15, 0)),
+          repository: S.optional(__S(580, __c18, 4)),
+        }),
+      ).annotate({ identifier: "RootContentsEntry" });
+    case 2:
+      return S.Array(__S(3649, __c114, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          entries: S.optional(__S(3650, __c114, 2)),
+        }),
+      ).annotate({ identifier: "QueryUserRootContentsResponse" });
   }
 }
 function __c115(j: number): any {
@@ -7436,9 +7429,9 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
           commitSha: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          path: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7547,8 +7540,8 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           workspace: S.String.pipe(T.Label()),
         }).pipe(
@@ -7571,8 +7564,8 @@ function __c120(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          searchResults: S.optional(__S(3842, __c120, 2)),
           nextPageToken: S.optional(S.String),
+          searchResults: S.optional(__S(3842, __c120, 2)),
         }),
       ).annotate({ identifier: "SearchFilesResponse" });
   }
@@ -7584,10 +7577,10 @@ function __c121(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7731,8 +7724,8 @@ function __c128(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deepen: S.optional(S.Number),
           remoteBranchName: S.optional(S.String),
+          deepen: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyncWorkspaceRefsRequest" });
     case 1:
@@ -7853,8 +7846,8 @@ function __c134(j: number): any {
           __S(1856, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
