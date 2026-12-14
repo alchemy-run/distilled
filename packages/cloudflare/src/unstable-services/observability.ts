@@ -285,11 +285,9 @@ export interface CreateIssueAutomationRequest {
   policyId: string;
   service?: string | undefined;
 }
-export type CreateIssueAutomationResponseAutomationScope = "account" | "service";
-export type CreateIssueAutomationResponseAutomationTriggerType =
-  | "occurrence_threshold"
-  | "recurrence_after_inactivity";
-export interface CreateIssueAutomationResponseAutomation {
+export type IssueAutomationScope = "account" | "service";
+export type IssueAutomationTriggerType = "occurrence_threshold" | "recurrence_after_inactivity";
+export interface IssueAutomation {
   ansPolicyId: string;
   created: number;
   createdByUserId: string | null;
@@ -298,45 +296,24 @@ export interface CreateIssueAutomationResponseAutomation {
   inactivitySeconds: number | null;
   name: string;
   revision: number;
-  scope: CreateIssueAutomationResponseAutomationScope;
+  scope: IssueAutomationScope;
   service: string | null;
   serviceType: string | null;
   threshold: number | null;
-  triggerType: CreateIssueAutomationResponseAutomationTriggerType;
+  triggerType: IssueAutomationTriggerType;
   updated: number;
   updatedByUserId: string | null;
 }
 export interface CreateIssueAutomationResponse {
-  automation: CreateIssueAutomationResponseAutomation;
+  automation: IssueAutomation;
 }
 export interface DeleteIssueAutomationRequest {
   /** Your Cloudflare account ID. */
   accountId: string;
   automationId: string;
 }
-export type DeleteIssueAutomationResponseAutomationScope = "account" | "service";
-export type DeleteIssueAutomationResponseAutomationTriggerType =
-  | "occurrence_threshold"
-  | "recurrence_after_inactivity";
-export interface DeleteIssueAutomationResponseAutomation {
-  ansPolicyId: string;
-  created: number;
-  createdByUserId: string | null;
-  enabled: boolean;
-  id: string;
-  inactivitySeconds: number | null;
-  name: string;
-  revision: number;
-  scope: DeleteIssueAutomationResponseAutomationScope;
-  service: string | null;
-  serviceType: string | null;
-  threshold: number | null;
-  triggerType: DeleteIssueAutomationResponseAutomationTriggerType;
-  updated: number;
-  updatedByUserId: string | null;
-}
 export interface DeleteIssueAutomationResponse {
-  automation: DeleteIssueAutomationResponseAutomation;
+  automation: IssueAutomation;
 }
 export interface DeleteTracingRuleRequest {
   /** Specify the zone ID. */
@@ -731,29 +708,8 @@ export interface GetIssueAutomationRequest {
   accountId: string;
   automationId: string;
 }
-export type GetIssueAutomationResponseAutomationScope = "account" | "service";
-export type GetIssueAutomationResponseAutomationTriggerType =
-  | "occurrence_threshold"
-  | "recurrence_after_inactivity";
-export interface GetIssueAutomationResponseAutomation {
-  ansPolicyId: string;
-  created: number;
-  createdByUserId: string | null;
-  enabled: boolean;
-  id: string;
-  inactivitySeconds: number | null;
-  name: string;
-  revision: number;
-  scope: GetIssueAutomationResponseAutomationScope;
-  service: string | null;
-  serviceType: string | null;
-  threshold: number | null;
-  triggerType: GetIssueAutomationResponseAutomationTriggerType;
-  updated: number;
-  updatedByUserId: string | null;
-}
 export interface GetIssueAutomationResponse {
-  automation: GetIssueAutomationResponseAutomation;
+  automation: IssueAutomation;
 }
 export interface GetIssueOccurrencesRequest {
   /** Your Cloudflare account ID. */
@@ -1053,28 +1009,7 @@ export interface ListIssueAutomationsRequest {
   accountId: string;
   service?: string | undefined;
 }
-export type ListIssueAutomationsResponseAutomationScope = "account" | "service";
-export type ListIssueAutomationsResponseAutomationTriggerType =
-  | "occurrence_threshold"
-  | "recurrence_after_inactivity";
-export interface ListIssueAutomationsResponseAutomation {
-  ansPolicyId: string;
-  created: number;
-  createdByUserId: string | null;
-  enabled: boolean;
-  id: string;
-  inactivitySeconds: number | null;
-  name: string;
-  revision: number;
-  scope: ListIssueAutomationsResponseAutomationScope;
-  service: string | null;
-  serviceType: string | null;
-  threshold: number | null;
-  triggerType: ListIssueAutomationsResponseAutomationTriggerType;
-  updated: number;
-  updatedByUserId: string | null;
-}
-export type ListIssueAutomationsResponseAutomations = Array<ListIssueAutomationsResponseAutomation>;
+export type ListIssueAutomationsResponseAutomations = Array<IssueAutomation>;
 export interface ListIssueAutomationsResponse {
   automations: ListIssueAutomationsResponseAutomations;
 }
@@ -1258,29 +1193,8 @@ export interface UpdateIssueAutomationRequest {
   policyId: string;
   service?: string | undefined;
 }
-export type UpdateIssueAutomationResponseAutomationScope = "account" | "service";
-export type UpdateIssueAutomationResponseAutomationTriggerType =
-  | "occurrence_threshold"
-  | "recurrence_after_inactivity";
-export interface UpdateIssueAutomationResponseAutomation {
-  ansPolicyId: string;
-  created: number;
-  createdByUserId: string | null;
-  enabled: boolean;
-  id: string;
-  inactivitySeconds: number | null;
-  name: string;
-  revision: number;
-  scope: UpdateIssueAutomationResponseAutomationScope;
-  service: string | null;
-  serviceType: string | null;
-  threshold: number | null;
-  triggerType: UpdateIssueAutomationResponseAutomationTriggerType;
-  updated: number;
-  updatedByUserId: string | null;
-}
 export interface UpdateIssueAutomationResponse {
-  automation: UpdateIssueAutomationResponseAutomation;
+  automation: IssueAutomation;
 }
 export type UpdateTracingRuleRequestRuleAction = "set_trace_settings";
 export type UpdateTracingRuleRequestRuleActionParameters =
@@ -2673,7 +2587,7 @@ function __c25(j: number): any {
           updated: S.Number,
           updatedByUserId: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "CreateIssueAutomationResponseAutomation" });
+      ).annotate({ identifier: "IssueAutomation" });
   }
 }
 function __c26(j: number): any {

@@ -2724,8 +2724,8 @@ export interface ListGatewayProvidersRequest {
   perPage?: number | undefined;
 }
 /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
-export type ListGatewayProvidersResponseResultItemAwsRole = CreateGatewayProviderResponseAwsRole;
-export interface ListGatewayProvidersResponseResultItem {
+export type ListGatewayProvidersResponseBodyItemAwsRole = CreateGatewayProviderResponseAwsRole;
+export interface GatewayProvider {
   alias: string;
   /** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
   awsRole?: CreateGatewayProviderResponseAwsRole | null | undefined;
@@ -2745,7 +2745,7 @@ export interface ListGatewayProvidersResponseResultItem {
   secretName?: string | null | undefined;
   secretPreview: string;
 }
-export type ListGatewayProvidersResponseResult = Array<ListGatewayProvidersResponseResultItem>;
+export type ListGatewayProvidersResponseResult = Array<GatewayProvider>;
 export interface ListGatewayProvidersResponse {
   result: ListGatewayProvidersResponseResult;
   /** Pagination info from the envelope's `result_info`. */
@@ -4656,7 +4656,7 @@ export const listGatewayProviders: API.PaginatedOperationMethod<
   ListGatewayProvidersResponse,
   ListGatewayProvidersError,
   CloudflareOpContext,
-  ListGatewayProvidersResponseResultItem
+  GatewayProvider
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2048, __c64, 0) as any as S.Schema<ListGatewayProvidersRequest>,
@@ -6884,7 +6884,7 @@ function __c64(j: number): any {
           secretName: S.optional(S.NullOr(S.String).pipe(T.Body("secret_name"))),
           secretPreview: S.String.pipe(T.Body("secret_preview")),
         }),
-      ).annotate({ identifier: "ListGatewayProvidersResponseResultItem" });
+      ).annotate({ identifier: "GatewayProvider" });
     case 2:
       return S.Array(__S(2049, __c64, 1));
     case 3:

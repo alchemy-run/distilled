@@ -3261,7 +3261,7 @@ export interface GetHostnameSettingsTlsRequest {
   /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
   offset?: number | undefined;
 }
-export interface GetHostnameSettingsTlsResponseResultItem {
+export interface HostnameTlsSetting {
   /** This is the time the tls setting was originally created for this hostname. */
   createdAt?: string | null | undefined;
   /** The hostname for which the tls settings are set. */
@@ -3273,7 +3273,7 @@ export interface GetHostnameSettingsTlsResponseResultItem {
   /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
   value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
-export type GetHostnameSettingsTlsResponseResult = Array<GetHostnameSettingsTlsResponseResultItem>;
+export type GetHostnameSettingsTlsResponseResult = Array<HostnameTlsSetting>;
 export interface GetHostnameSettingsTlsResponse {
   result: GetHostnameSettingsTlsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
@@ -4752,7 +4752,7 @@ export const getHostnameSettingsTls: API.PaginatedOperationMethod<
   GetHostnameSettingsTlsResponse,
   GetHostnameSettingsTlsError,
   CloudflareOpContext,
-  GetHostnameSettingsTlsResponseResultItem
+  HostnameTlsSetting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2048, __c64, 0) as any as S.Schema<GetHostnameSettingsTlsRequest>,
@@ -6864,7 +6864,7 @@ function __c64(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           value: S.optional(S.NullOr(__S(736, __c23, 0))),
         }),
-      ).annotate({ identifier: "GetHostnameSettingsTlsResponseResultItem" });
+      ).annotate({ identifier: "HostnameTlsSetting" });
     case 2:
       return S.Array(__S(2049, __c64, 1));
     case 3:

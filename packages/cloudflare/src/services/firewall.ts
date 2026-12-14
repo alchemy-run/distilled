@@ -748,6 +748,8 @@ export interface EditAccessRuleForZoneRequest {
   mode?: EditAccessRuleForZoneRequestMode | (string & {}) | undefined;
   /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | undefined;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
 }
 /** The available actions that a rule can apply to a matched request. */
 export type EditAccessRuleForZoneResponseAllowedModes = Array<SchemasMode>;
@@ -3383,6 +3385,7 @@ function __c35(j: number): any {
           ruleId: S.String.pipe(T.Label("rule_id")),
           mode: S.optional(S.String),
           notes: S.optional(S.String),
+          configuration: __S(112, __c7, 0),
         })
           .pipe(
             T.Http({

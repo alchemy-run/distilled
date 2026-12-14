@@ -2446,34 +2446,34 @@ export interface ListDestinationsRequest {
   order?: ListDestinationsRequestOrder | (string & {}) | undefined;
   orderBy?: ListDestinationsRequestOrderBy | (string & {}) | undefined;
 }
-export type ListDestinationsResponseResultItemConfigurationHeaders = {
+export type ListDestinationsResponseBodyItemConfigurationHeadersMap = {
   [key: string]: string | null | undefined;
 };
-export type ListDestinationsResponseResultItemConfigurationJobStatus =
+export type ListDestinationsResponseBodyItemConfigurationJobStatus =
   CreateDestinationResponseConfigurationJobStatus;
-export type ListDestinationsResponseItemConfigurationLogpushDataset =
+export type ListDestinationsResponseBodyItemConfigurationLogpushDataset =
   | "opentelemetry-traces"
   | "opentelemetry-logs"
   | "opentelemetry-metrics";
-export type ListDestinationsResponseResultItemConfigurationType = "logpush";
-export interface ListDestinationsResponseResultItemConfiguration {
-  headers: ListDestinationsResponseResultItemConfigurationHeaders;
+export type ListDestinationsResponseBodyItemConfigurationType = "logpush";
+export interface ListDestinationsResponseBodyItemConfiguration {
+  headers: ListDestinationsResponseBodyItemConfigurationHeadersMap;
   jobStatus: CreateDestinationResponseConfigurationJobStatus;
-  logpushDataset: ListDestinationsResponseItemConfigurationLogpushDataset;
-  type: ListDestinationsResponseResultItemConfigurationType;
+  logpushDataset: ListDestinationsResponseBodyItemConfigurationLogpushDataset;
+  type: ListDestinationsResponseBodyItemConfigurationType;
   url: string;
   /** The underlying Logpush destination string: the URL with the configured headers encoded as query parameters, so it can carry credentials. Optional: the 2026-10-21 spec omits it. */
   destinationConf?: string | Redacted.Redacted<string> | null | undefined;
 }
-export type ListDestinationsResponseResultItemScripts = Array<string>;
-export interface ListDestinationsResponseResultItem {
-  configuration: ListDestinationsResponseResultItemConfiguration;
+export type ListDestinationsResponseBodyItemScriptsList = Array<string>;
+export interface ObservabilityDestination {
+  configuration: ListDestinationsResponseBodyItemConfiguration;
   enabled: boolean;
   name: string;
-  scripts: ListDestinationsResponseResultItemScripts;
+  scripts: ListDestinationsResponseBodyItemScriptsList;
   slug: string;
 }
-export type ListDestinationsResponseResult = Array<ListDestinationsResponseResultItem>;
+export type ListDestinationsResponseResult = Array<ObservabilityDestination>;
 export interface ListDestinationsResponse {
   result: ListDestinationsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
@@ -3539,7 +3539,7 @@ export const listDestinations: API.PaginatedOperationMethod<
   ListDestinationsResponse,
   ListDestinationsError,
   CloudflareOpContext,
-  ListDestinationsResponseResultItem
+  ObservabilityDestination
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(416, __c13, 0) as any as S.Schema<ListDestinationsRequest>,
@@ -4327,7 +4327,7 @@ function __c13(j: number): any {
           scripts: __S(768, __c24, 0),
           slug: S.String,
         }),
-      ).annotate({ identifier: "ListDestinationsResponseResultItem" });
+      ).annotate({ identifier: "ObservabilityDestination" });
     case 2:
       return S.Array(__S(417, __c13, 1));
     case 3:

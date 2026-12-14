@@ -1364,7 +1364,7 @@ export interface ConnectionRules {
   rdp?: ConnectionRulesRdp | null | undefined;
   ssh?: AccessPolicyConnectionRulesSsh | null | undefined;
 }
-export interface CreateAccessApplicationForAccountRequestPolicyDecision {
+export interface InlineAccessPolicy {
   /** The UUID of the policy */
   id?: string | undefined;
   /** The order of execution for this policy. Must be unique for each policy within an app. */
@@ -1412,14 +1412,13 @@ export interface AccessAppPolicyOverride {
   purposeJustificationRequired?: boolean | undefined;
   sessionDuration?: string | undefined;
 }
-export type CreateAccessApplicationForAccountRequestPolicy =
+export type AccessApplicationPolicy =
   | AppPolicyLink
   | string
-  | CreateAccessApplicationForAccountRequestPolicyDecision
+  | InlineAccessPolicy
   | AccessAppPolicyOverride;
 /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
-export type CreateAccessApplicationForAccountRequestPolicies =
-  Array<CreateAccessApplicationForAccountRequestPolicy>;
+export type CreateAccessApplicationForAccountRequestPolicies = Array<AccessApplicationPolicy>;
 /** Optional identifier indicating the authentication protocol used for the saas app. Required for OIDC. Default if unset is "saml" */
 export type SamlSaasAppAuthType = "saml" | "oidc";
 /** A globally unique name for an identity or service provider. */
@@ -1555,7 +1554,7 @@ export interface OidcSaasApp {
   scopes?: OidcSaasAppScopes | null | undefined;
   updatedAt?: string | null | undefined;
 }
-export type CreateAccessApplicationForAccountRequestSaasApp = SamlSaasApp | OidcSaasApp;
+export type SaasApp = SamlSaasApp | OidcSaasApp;
 export interface FooterLink {
   /** The hypertext in the footer link. */
   name: string;
@@ -1680,7 +1679,7 @@ export interface CreateAccessApplicationForAccountRequest {
   useClientlessIsolationAppLauncherUrl?: boolean | undefined;
   /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
   policies?: CreateAccessApplicationForAccountRequestPolicies | undefined;
-  saasApp?: CreateAccessApplicationForAccountRequestSaasApp | undefined;
+  saasApp?: SaasApp | undefined;
   /** The image URL of the logo shown in the App Launcher header. */
   appLauncherLogoUrl?: string | undefined;
   /** The background color of the App Launcher page. */
@@ -3008,6 +3007,236 @@ export type AccessApps =
   | AccessAppLauncherApplication
   | AccessAppsBookmarkApplication;
 export type CreateAccessApplicationForZoneResponse = AccessApps;
+/** Custom claims */
+export type AzureADConfigClaims = Array<string>;
+/** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. */
+export type AzureADConfigPrompt = "login" | "select_account" | "none";
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AzureADConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AzureADConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Should Cloudflare try to load authentication contexts from your account */
+  conditionalAccessEnabled?: boolean | undefined;
+  /** Your Azure directory uuid */
+  directoryId?: string | undefined;
+  /** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. */
+  prompt?: AzureADConfigPrompt | (string & {}) | undefined;
+  /** Should Cloudflare try to load groups from your account */
+  supportGroups?: boolean | undefined;
+}
+/** Custom claims */
+export type AccessCentrifyConfigClaims = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessCentrifyConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessCentrifyConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Your centrify account url */
+  centrifyAccount?: string | undefined;
+  /** Your centrify app id */
+  centrifyAppId?: string | undefined;
+}
+export interface GenericOauthConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+}
+/** Custom claims */
+export type AccessGoogleConfigClaims = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessGoogleConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessGoogleConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+}
+/** Custom claims */
+export type GoogleAppsConfigClaims = Array<string>;
+/** Configures the prompt behavior for Google authentication. */
+export type GoogleAppsConfigPrompt = "none" | "consent" | "select_account";
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface GoogleAppsConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: GoogleAppsConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Your companies TLD */
+  appsDomain?: string | undefined;
+  /** Configures the prompt behavior for Google authentication. */
+  prompt?: GoogleAppsConfigPrompt | (string & {}) | undefined;
+  /** Whether to use a previously authenticated Access email as a Google login hint when exactly one email matches the Workspace domain. */
+  useLoginHint?: boolean | undefined;
+}
+/** Custom claims */
+export type AccessOidcConfigClaims = Array<string>;
+/** OAuth scopes */
+export type AccessOidcConfigScopes = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessOidcConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessOidcConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** The authorization_endpoint URL of your IdP */
+  authUrl?: string | undefined;
+  /** The jwks_uri endpoint of your IdP to allow the IdP keys to sign the tokens */
+  certsUrl?: string | undefined;
+  /** Enable Proof Key for Code Exchange (PKCE) */
+  pkceEnabled?: boolean | undefined;
+  /** OAuth scopes */
+  scopes?: AccessOidcConfigScopes | undefined;
+  /** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
+  tokenUrl?: string | undefined;
+}
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessDuoConfig {
+  /** The client ID from the Duo Generic OIDC Relying Party metadata. */
+  clientId?: string | undefined;
+  /** The client secret from the Duo Generic OIDC Relying Party metadata. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** The issuer URL from the Duo Generic OIDC Relying Party metadata. */
+  issuerUrl?: string | undefined;
+}
+/** Custom claims */
+export type AccessOktaConfigClaims = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessOktaConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessOktaConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Your okta authorization server id */
+  authorizationServerId?: string | undefined;
+  /** Your okta account url */
+  oktaAccount?: string | undefined;
+}
+/** Custom claims */
+export type AccessOneloginConfigClaims = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessOneloginConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessOneloginConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Your OneLogin account url */
+  oneloginAccount?: string | undefined;
+}
+/** Custom claims */
+export type AccessPingoneConfigClaims = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessPingoneConfig {
+  /** Your OAuth Client ID */
+  clientId?: string | undefined;
+  /** Your OAuth Client Secret */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Custom claims */
+  claims?: AccessPingoneConfigClaims | undefined;
+  /** The claim name for email in the id_token response. */
+  emailClaimName?: string | undefined;
+  /** Your PingOne environment identifier */
+  pingEnvId?: string | undefined;
+}
+/** A list of SAML attribute names that will be added to your signed JWT token and can be used in SAML policy rules. */
+export type AccessSamlConfigAttributes = Array<string>;
+export interface AccessSamlConfigHeaderAttribute {
+  /** attribute name from the IDP */
+  attributeName?: string | undefined;
+  /** header that will be added on the request to the origin */
+  headerName?: string | undefined;
+}
+/** Add a list of attribute names that will be returned in the response header from the Access callback. */
+export type AccessSamlConfigHeaderAttributes = Array<AccessSamlConfigHeaderAttribute>;
+/** X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`. */
+export type AccessSamlConfigIdpPublicCerts = Array<string>;
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessSamlConfig {
+  /** A list of SAML attribute names that will be added to your signed JWT token and can be used in SAML policy rules. */
+  attributes?: AccessSamlConfigAttributes | undefined;
+  /** The attribute name for email in the SAML response. */
+  emailAttributeName?: string | undefined;
+  /** Enable SAML assertion encryption. When enabled, the Identity Provider will encrypt SAML assertions using the certificate from the assigned certificate set. To enable encryption: 1. Create a certificate set via POST to `/identity_providers/{id}/saml_certificate` 2. Set this field to `true` and include `saml_certificate_set_id` in the PUT request 3. Configure the public certificate in your external Identity Provider Note: Requires `saml_certificate_set_id` to be set when `true`. */
+  enableEncryption?: boolean | undefined;
+  /** Asks the IdP to reauthenticate the user for each SAML authentication request. */
+  forceAuthn?: boolean | undefined;
+  /** Add a list of attribute names that will be returned in the response header from the Access callback. */
+  headerAttributes?: AccessSamlConfigHeaderAttributes | undefined;
+  /** X509 certificate to verify the signature in the SAML authentication response. Mutually exclusive with `metadata_url`. */
+  idpPublicCerts?: AccessSamlConfigIdpPublicCerts | undefined;
+  /** IdP Entity ID or Issuer URL */
+  issuerUrl?: string | undefined;
+  /** The maximum URL length the IdP accepts for the SSO redirect URL. When the constructed SSO URL would exceed this length, the RelayState is stored server-side and a short nonce is passed to the IdP instead. Set this if your IdP enforces a URL length limit. */
+  maxSsoUrlLength?: number | undefined;
+  /** HTTPS URL of the IdP's SAML metadata document from which Access reads the signing certificates used to verify SAML authentication responses. Mutually exclusive with `idp_public_certs`. */
+  metadataUrl?: string | undefined;
+  /** Sign the SAML authentication request with Access credentials. To verify the signature, use the public key from the Access certs endpoints. */
+  signRequest?: boolean | undefined;
+  /** URL to send the SAML authentication requests to */
+  ssoTargetUrl?: string | undefined;
+}
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessOnetimepinConfig {
+  redirectUrl?: string | undefined;
+}
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessCloudflareConfig {
+  redirectUrl?: string | undefined;
+  /** When enabled, only users who are members of your Cloudflare account can authenticate through this identity provider. When disabled, any user with a Cloudflare account can authenticate, subject to your Access policies. */
+  restrictToAccountMembers?: boolean | undefined;
+}
+/** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export interface AccessPasskeysConfig {
+  /** When enabled, the Access login page automatically prompts the user to authenticate with a passkey. */
+  loginPageAutoPrompt?: boolean | undefined;
+  redirectUrl?: string | undefined;
+}
+/** The configuration parameters for the identity provider, one form per identity provider type. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
+export type IdentityProviderConfig =
+  | AzureADConfig
+  | AccessCentrifyConfig
+  | GenericOauthConfig
+  | AccessGoogleConfig
+  | GoogleAppsConfig
+  | AccessOidcConfig
+  | AccessDuoConfig
+  | AccessOktaConfig
+  | AccessOneloginConfig
+  | AccessPingoneConfig
+  | AccessSamlConfig
+  | AccessOnetimepinConfig
+  | AccessCloudflareConfig
+  | AccessPasskeysConfig;
 /** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. */
 export type CreateAccessIdentityProviderForZoneIdentityUpdateBehavior =
   | "automatic"
@@ -3049,7 +3278,7 @@ export interface CreateAccessIdentityProviderForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-  config?: unknown | undefined;
+  config?: IdentityProviderConfig | undefined;
   /** UUID. */
   id?: string | undefined;
   /** The name of the identity provider, shown to users on the login page. */
@@ -3058,6 +3287,8 @@ export interface CreateAccessIdentityProviderForZoneRequest {
   scimConfig?: CreateAccessIdentityProviderForZoneRequestScimConfig | undefined;
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type?: CreateAccessIdentityProviderForZoneRequestType | (string & {}) | undefined;
+  /** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to `/identity_providers/{id}/saml_certificate`. */
+  samlCertificateSetId?: string | undefined;
 }
 /** Indicates the type of user interaction that is required. prompt=login forces the user to enter their credentials on that request, negating single-sign on. prompt=none is the opposite. It ensures that the user isn't presented with any interactive prompt. If the request can't be completed silently by using single-sign on, the Microsoft identity platform returns an interaction_required error. prompt=select_account interrupts single sign-on providing account selection experience listing all the accounts either in session or any remembered account or an option to choose to use a different account altogether. */
 export type AzureADOutputConfigPrompt = "login" | "select_account" | "none";
@@ -5269,9 +5500,17 @@ export interface ListAccessApplicationsForAccountResponse {
 export interface ListAccessApplicationsForZoneRequest {
   /** Identifier. */
   zoneId: string;
+  /** Page number of results. */
+  page?: number | undefined;
+  /** Number of results per page. */
+  perPage?: number | undefined;
 }
 export type ListAccessApplicationsForZoneResponseResult = Array<AccessApps>;
-export type ListAccessApplicationsForZoneResponse = ListAccessApplicationsForZoneResponseResult;
+export interface ListAccessApplicationsForZoneResponse {
+  result: ListAccessApplicationsForZoneResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export type ListCasbApplicationAuthMethodsRequestApplicationId =
   | "ANTHROPIC"
   | "AWS"
@@ -6509,17 +6748,8 @@ export type UpdateAccessApplicationForAccountRequestType =
   | "proxy_endpoint";
 /** The single user population associated with this application. */
 export type UpdateAccessApplicationForAccountRequestUserPopulations = Array<string>;
-export type UpdateAccessApplicationForAccountRequestPolicyDecision =
-  CreateAccessApplicationForAccountRequestPolicyDecision;
-export type UpdateAccessApplicationForAccountRequestPolicy =
-  | AppPolicyLink
-  | string
-  | CreateAccessApplicationForAccountRequestPolicyDecision
-  | AccessAppPolicyOverride;
 /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
-export type UpdateAccessApplicationForAccountRequestPolicies =
-  Array<UpdateAccessApplicationForAccountRequestPolicy>;
-export type UpdateAccessApplicationForAccountRequestSaasApp = SamlSaasApp | OidcSaasApp;
+export type UpdateAccessApplicationForAccountRequestPolicies = Array<AccessApplicationPolicy>;
 export type UpdateAccessApplicationForAccountRequestTargetCriteria = Array<TargetCriteriaInfraApp>;
 export interface UpdateAccessApplicationForAccountRequest {
   /** Identifier. */
@@ -6590,7 +6820,7 @@ export interface UpdateAccessApplicationForAccountRequest {
   useClientlessIsolationAppLauncherUrl?: boolean | undefined;
   /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
   policies?: UpdateAccessApplicationForAccountRequestPolicies | undefined;
-  saasApp?: UpdateAccessApplicationForAccountRequestSaasApp | undefined;
+  saasApp?: SaasApp | undefined;
   /** The image URL of the logo shown in the App Launcher header. */
   appLauncherLogoUrl?: string | undefined;
   /** The background color of the App Launcher page. */
@@ -6702,7 +6932,7 @@ export interface UpdateAccessIdentityProviderForZoneRequest {
   /** UUID. */
   identityProviderId: string;
   /** The configuration parameters for the identity provider. To view the required parameters for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
-  config?: unknown | undefined;
+  config?: IdentityProviderConfig | undefined;
   /** UUID. */
   id?: string | undefined;
   /** The name of the identity provider, shown to users on the login page. */
@@ -6711,6 +6941,8 @@ export interface UpdateAccessIdentityProviderForZoneRequest {
   scimConfig?: UpdateAccessIdentityProviderForZoneRequestScimConfig | undefined;
   /** The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/). */
   type?: UpdateAccessIdentityProviderForZoneRequestType | (string & {}) | undefined;
+  /** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to `/identity_providers/{id}/saml_certificate`. */
+  samlCertificateSetId?: string | undefined;
 }
 export type UpdateAccessIdentityProviderForZoneResponse = IdentityProvidersOutput;
 /** Selected top-level GitLab group IDs as string-encoded positive integers. */
@@ -7316,7 +7548,7 @@ export const createAccessIdentityProviderForZone: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<CreateAccessIdentityProviderForZoneRequest>,
-  output: __S(3675, __c114, 27) as any as S.Schema<CreateAccessIdentityProviderForZoneResponse>,
+  output: __S(3692, __c115, 12) as any as S.Schema<CreateAccessIdentityProviderForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7333,8 +7565,8 @@ export const createCasbIntegration: API.OperationMethod<
   CreateCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CreateCasbIntegrationRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<CreateCasbIntegrationResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<CreateCasbIntegrationRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<CreateCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7895,7 +8127,7 @@ export const getCasbIntegration: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<GetCasbIntegrationRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<GetCasbIntegrationResponse>,
+  output: __S(4130, __c129, 2) as any as S.Schema<GetCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8223,21 +8455,32 @@ export const listAccessApplicationsForAccount: API.PaginatedOperationMethod<
 
 export type ListAccessApplicationsForZoneError = AccessReferenceNotFound | CloudflareOpError;
 /** List Access Applications List all Access Applications in a zone. */
-export const listAccessApplicationsForZone: API.OperationMethod<
+export const listAccessApplicationsForZone: API.PaginatedOperationMethod<
   ListAccessApplicationsForZoneRequest,
   ListAccessApplicationsForZoneResponse,
   ListAccessApplicationsForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListAccessApplicationsForZoneRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<ListAccessApplicationsForZoneResponse>,
-  errors: [AccessReferenceNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListAccessApplicationsForZone",
-}));
+  CloudflareOpContext,
+  AccessApps
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2400, __c75, 0) as any as S.Schema<ListAccessApplicationsForZoneRequest>,
+    output: __S(2402, __c75, 2) as any as S.Schema<ListAccessApplicationsForZoneResponse>,
+    errors: [AccessReferenceNotFound],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAccessApplicationsForZone",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListCasbApplicationAuthMethodsError = CloudflareOpError;
 /** Get auth methods Returns available auth methods for the specified vendor, including credential schema, instructions, and example payloads. Use this to understand what credentials are required before calling POST /v2/integrations. */
@@ -8847,8 +9090,8 @@ export const listDeviceDeploymentGroups: API.PaginatedOperationMethod<
   DeploymentGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3680, __c115, 0) as any as S.Schema<ListDeviceDeploymentGroupsRequest>,
-    output: __S(3683, __c115, 3) as any as S.Schema<ListDeviceDeploymentGroupsResponse>,
+    input: __S(3712, __c116, 0) as any as S.Schema<ListDeviceDeploymentGroupsRequest>,
+    output: __S(3715, __c116, 3) as any as S.Schema<ListDeviceDeploymentGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -8874,8 +9117,8 @@ export const listDexNotificationOutcomes: API.OperationMethod<
   ListDexNotificationOutcomesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ListDexNotificationOutcomesRequest>,
-  output: __S(3715, __c116, 3) as any as S.Schema<ListDexNotificationOutcomesResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ListDexNotificationOutcomesRequest>,
+  output: __S(3747, __c117, 3) as any as S.Schema<ListDexNotificationOutcomesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8892,8 +9135,8 @@ export const listDexNotifications: API.OperationMethod<
   ListDexNotificationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListDexNotificationsRequest>,
-  output: __S(3747, __c117, 3) as any as S.Schema<ListDexNotificationsResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListDexNotificationsRequest>,
+  output: __S(3779, __c118, 3) as any as S.Schema<ListDexNotificationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8910,8 +9153,8 @@ export const listIdentityProviderFederationGrants: API.OperationMethod<
   ListIdentityProviderFederationGrantsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListIdentityProviderFederationGrantsRequest>,
-  output: __S(3779, __c118, 3) as any as S.Schema<ListIdentityProviderFederationGrantsResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ListIdentityProviderFederationGrantsRequest>,
+  output: __S(3811, __c119, 3) as any as S.Schema<ListIdentityProviderFederationGrantsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8928,8 +9171,8 @@ export const pauseCasbIntegration: API.OperationMethod<
   PauseCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<PauseCasbIntegrationRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<PauseCasbIntegrationResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<PauseCasbIntegrationRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<PauseCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8946,8 +9189,8 @@ export const resumeCasbIntegration: API.OperationMethod<
   ResumeCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ResumeCasbIntegrationRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<ResumeCasbIntegrationResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ResumeCasbIntegrationRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<ResumeCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -8964,7 +9207,7 @@ export const updateAccessApplicationForAccount: API.OperationMethod<
   UpdateAccessApplicationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdateAccessApplicationForAccountRequest>,
+  input: __S(3904, __c122, 0) as any as S.Schema<UpdateAccessApplicationForAccountRequest>,
   output: __S(2624, __c82, 0) as any as S.Schema<UpdateAccessApplicationForAccountResponse>,
   errors: [AccessReferenceNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -8982,7 +9225,7 @@ export const updateAccessApplicationForZone: API.OperationMethod<
   UpdateAccessApplicationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateAccessApplicationForZoneRequest>,
+  input: __S(3936, __c123, 0) as any as S.Schema<UpdateAccessApplicationForZoneRequest>,
   output: __S(3264, __c102, 0) as any as S.Schema<UpdateAccessApplicationForZoneResponse>,
   errors: [AccessReferenceNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -9002,8 +9245,8 @@ export const updateAccessIdentityProviderForZone: API.OperationMethod<
   UpdateAccessIdentityProviderForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdateAccessIdentityProviderForZoneRequest>,
-  output: __S(3675, __c114, 27) as any as S.Schema<UpdateAccessIdentityProviderForZoneResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<UpdateAccessIdentityProviderForZoneRequest>,
+  output: __S(3692, __c115, 12) as any as S.Schema<UpdateAccessIdentityProviderForZoneResponse>,
   errors: [AccessIdentityProviderNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9020,8 +9263,8 @@ export const updateCasbIntegration: API.OperationMethod<
   UpdateCasbIntegrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3970, __c124, 2) as any as S.Schema<UpdateCasbIntegrationRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<UpdateCasbIntegrationResponse>,
+  input: __S(4002, __c125, 2) as any as S.Schema<UpdateCasbIntegrationRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<UpdateCasbIntegrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9038,7 +9281,7 @@ export const updateCwsDeployment: API.OperationMethod<
   UpdateCwsDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<UpdateCwsDeploymentRequest>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdateCwsDeploymentRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<UpdateCwsDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9056,7 +9299,7 @@ export const updateCwsDomainAcl: API.OperationMethod<
   UpdateCwsDomainAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateCwsDomainAclRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdateCwsDomainAclRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<UpdateCwsDomainAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9074,7 +9317,7 @@ export const updateCwsPolicy: API.OperationMethod<
   UpdateCwsPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<UpdateCwsPolicyRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<UpdateCwsPolicyRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<UpdateCwsPolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9092,7 +9335,7 @@ export const updateCwsPolicySet: API.OperationMethod<
   UpdateCwsPolicySetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<UpdateCwsPolicySetRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateCwsPolicySetRequest>,
   output: __S(448, __c14, 0) as any as S.Schema<UpdateCwsPolicySetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9110,7 +9353,7 @@ export const updateCwsRegoMetadata: API.OperationMethod<
   UpdateCwsRegoMetadataError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateCwsRegoMetadataRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateCwsRegoMetadataRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<UpdateCwsRegoMetadataResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9128,7 +9371,7 @@ export const updateCwsRegoModule: API.OperationMethod<
   UpdateCwsRegoModuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateCwsRegoModuleRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateCwsRegoModuleRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<UpdateCwsRegoModuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9146,7 +9389,7 @@ export const updateCwsTenantStructure: API.OperationMethod<
   UpdateCwsTenantStructureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateCwsTenantStructureRequest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateCwsTenantStructureRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateCwsTenantStructureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9164,7 +9407,7 @@ export const updateCwsTenantStructureNode: API.OperationMethod<
   UpdateCwsTenantStructureNodeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateCwsTenantStructureNodeRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateCwsTenantStructureNodeRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<UpdateCwsTenantStructureNodeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9182,7 +9425,7 @@ export const updateCwsWorkload: API.OperationMethod<
   UpdateCwsWorkloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateCwsWorkloadRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateCwsWorkloadRequest>,
   output: __S(864, __c27, 0) as any as S.Schema<UpdateCwsWorkloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -9200,8 +9443,8 @@ export const updateDevice: API.OperationMethod<
   UpdateDeviceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateDeviceRequest>,
-  output: __S(4420, __c138, 4) as any as S.Schema<UpdateDeviceResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateDeviceRequest>,
+  output: __S(4452, __c139, 4) as any as S.Schema<UpdateDeviceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10746,6 +10989,8 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/access/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -10754,7 +10999,10 @@ function __c75(j: number): any {
       return S.Array(__S(3243, __c101, 11));
     case 2:
       return S.suspend(() =>
-        __S(2401, __c75, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          result: __S(2401, __c75, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessApplicationsForZoneResponse" });
   }
 }
@@ -10791,8 +11039,8 @@ function __c76(j: number): any {
           humanInteractionRequired: S.Boolean.pipe(T.Body("human_interaction_required")),
           id: S.String,
           instructions: __S(2433, __c76, 1),
-          payloadExample: S.NullOr(__S(4032, __c126, 0)).pipe(T.Body("payload_example")),
-          payloadSchema: S.NullOr(__S(4032, __c126, 0)).pipe(T.Body("payload_schema")),
+          payloadExample: S.NullOr(__S(4064, __c127, 0)).pipe(T.Body("payload_example")),
+          payloadSchema: S.NullOr(__S(4064, __c127, 0)).pipe(T.Body("payload_schema")),
           redirectUrl: S.NullOr(S.String).pipe(T.Body("redirect_url")),
         }),
       ).annotate({ identifier: "AuthMethodDetail" });
@@ -12152,7 +12400,7 @@ function __c87(j: number): any {
           ),
           sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
         }),
-      ).annotate({ identifier: "CreateAccessApplicationForAccountRequestPolicyDecision" });
+      ).annotate({ identifier: "InlineAccessPolicy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12368,9 +12616,9 @@ function __c91(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          application: __S(4064, __c127, 0),
+          application: __S(4096, __c128, 0),
           authMethod: S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("auth_method")),
-          config: __S(4068, __c127, 4),
+          config: __S(4100, __c128, 4),
           created: S.String,
           id: S.String,
           isPaused: S.Boolean.pipe(T.Body("is_paused")),
@@ -13297,11 +13545,12 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          config: S.optional(S.Unknown),
+          config: S.optional(__S(3664, __c114, 16)),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          scimConfig: S.optional(__S(3648, __c114, 0).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(3665, __c114, 17).pipe(T.Body("scim_config"))),
           type: S.optional(S.String),
+          samlCertificateSetId: S.optional(S.String.pipe(T.Body("saml_certificate_set_id"))),
         })
           .pipe(
             T.Http({
@@ -13319,13 +13568,184 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          conditionalAccessEnabled: S.optional(
+            S.Boolean.pipe(T.Body("conditional_access_enabled")),
+          ),
+          directoryId: S.optional(S.String.pipe(T.Body("directory_id"))),
+          prompt: S.optional(S.String),
+          supportGroups: S.optional(S.Boolean.pipe(T.Body("support_groups"))),
+        }),
+      ).annotate({ identifier: "AzureADConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          centrifyAccount: S.optional(S.String.pipe(T.Body("centrify_account"))),
+          centrifyAppId: S.optional(S.String.pipe(T.Body("centrify_app_id"))),
+        }),
+      ).annotate({ identifier: "AccessCentrifyConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GenericOauthConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+        }),
+      ).annotate({ identifier: "AccessGoogleConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          appsDomain: S.optional(S.String.pipe(T.Body("apps_domain"))),
+          prompt: S.optional(S.String),
+          useLoginHint: S.optional(S.Boolean.pipe(T.Body("use_login_hint"))),
+        }),
+      ).annotate({ identifier: "GoogleAppsConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          authUrl: S.optional(S.String.pipe(T.Body("auth_url"))),
+          certsUrl: S.optional(S.String.pipe(T.Body("certs_url"))),
+          pkceEnabled: S.optional(S.Boolean.pipe(T.Body("pkce_enabled"))),
+          scopes: S.optional(__S(2688, __c84, 0)),
+          tokenUrl: S.optional(S.String.pipe(T.Body("token_url"))),
+        }),
+      ).annotate({ identifier: "AccessOidcConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
+        }),
+      ).annotate({ identifier: "AccessDuoConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          authorizationServerId: S.optional(S.String.pipe(T.Body("authorization_server_id"))),
+          oktaAccount: S.optional(S.String.pipe(T.Body("okta_account"))),
+        }),
+      ).annotate({ identifier: "AccessOktaConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          oneloginAccount: S.optional(S.String.pipe(T.Body("onelogin_account"))),
+        }),
+      ).annotate({ identifier: "AccessOneloginConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String.pipe(T.Body("client_id"))),
+          clientSecret: S.optional(S.String.pipe(T.Body("client_secret"), T.SensitiveValue({}))),
+          claims: S.optional(__S(2688, __c84, 0)),
+          emailClaimName: S.optional(S.String.pipe(T.Body("email_claim_name"))),
+          pingEnvId: S.optional(S.String.pipe(T.Body("ping_env_id"))),
+        }),
+      ).annotate({ identifier: "AccessPingoneConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          attributeName: S.optional(S.String.pipe(T.Body("attribute_name"))),
+          headerName: S.optional(S.String.pipe(T.Body("header_name"))),
+        }),
+      ).annotate({ identifier: "AccessSamlConfigHeaderAttribute" });
+    case 11:
+      return S.Array(__S(3658, __c114, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: S.optional(__S(2688, __c84, 0)),
+          emailAttributeName: S.optional(S.String.pipe(T.Body("email_attribute_name"))),
+          enableEncryption: S.optional(S.Boolean.pipe(T.Body("enable_encryption"))),
+          forceAuthn: S.optional(S.Boolean.pipe(T.Body("force_authn"))),
+          headerAttributes: S.optional(__S(3659, __c114, 11).pipe(T.Body("header_attributes"))),
+          idpPublicCerts: S.optional(__S(2688, __c84, 0).pipe(T.Body("idp_public_certs"))),
+          issuerUrl: S.optional(S.String.pipe(T.Body("issuer_url"))),
+          maxSsoUrlLength: S.optional(S.Number.pipe(T.Body("max_sso_url_length"))),
+          metadataUrl: S.optional(S.String.pipe(T.Body("metadata_url"))),
+          signRequest: S.optional(S.Boolean.pipe(T.Body("sign_request"))),
+          ssoTargetUrl: S.optional(S.String.pipe(T.Body("sso_target_url"))),
+        }),
+      ).annotate({ identifier: "AccessSamlConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+        }),
+      ).annotate({ identifier: "AccessOnetimepinConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+          restrictToAccountMembers: S.optional(
+            S.Boolean.pipe(T.Body("restrict_to_account_members")),
+          ),
+        }),
+      ).annotate({ identifier: "AccessCloudflareConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          loginPageAutoPrompt: S.optional(S.Boolean.pipe(T.Body("login_page_auto_prompt"))),
+          redirectUrl: S.optional(S.String.pipe(T.Body("redirect_url"))),
+        }),
+      ).annotate({ identifier: "AccessPasskeysConfig" });
+    case 16:
+      return S.Union([
+        __S(3648, __c114, 0),
+        __S(3649, __c114, 1),
+        __S(3650, __c114, 2),
+        __S(3651, __c114, 3),
+        __S(3652, __c114, 4),
+        __S(3653, __c114, 5),
+        __S(3654, __c114, 6),
+        __S(3655, __c114, 7),
+        __S(3656, __c114, 8),
+        __S(3657, __c114, 9),
+        __S(3660, __c114, 12),
+        __S(3661, __c114, 13),
+        __S(3662, __c114, 14),
+        __S(3663, __c114, 15),
+      ]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.optional(S.Boolean),
           identityUpdateBehavior: S.optional(S.String.pipe(T.Body("identity_update_behavior"))),
           seatDeprovision: S.optional(S.Boolean.pipe(T.Body("seat_deprovision"))),
           userDeprovision: S.optional(S.Boolean.pipe(T.Body("user_deprovision"))),
         }),
       ).annotate({ identifier: "CreateAccessIdentityProviderForZoneRequestScimConfig" });
-    case 1:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
@@ -13337,7 +13757,7 @@ function __c114(j: number): any {
           supportGroups: S.optional(S.NullOr(S.Boolean).pipe(T.Body("support_groups"))),
         }),
       ).annotate({ identifier: "AzureADOutputConfig" });
-    case 2:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
@@ -13350,17 +13770,17 @@ function __c114(j: number): any {
           userDeprovision: S.optional(S.NullOr(S.Boolean).pipe(T.Body("user_deprovision"))),
         }),
       ).annotate({ identifier: "AzureADOutputScimConfig" });
-    case 3:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3649, __c114, 1),
+          config: __S(3666, __c114, 18),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AzureADOutput" });
-    case 4:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
@@ -13368,33 +13788,33 @@ function __c114(j: number): any {
           centrifyAppId: S.optional(S.NullOr(S.String).pipe(T.Body("centrify_app_id"))),
         }),
       ).annotate({ identifier: "AccessCentrifyOutputConfig" });
-    case 5:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3652, __c114, 4),
+          config: __S(3669, __c114, 21),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessCentrifyOutput" });
-    case 6:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
         }),
       ).annotate({ identifier: "GenericOauthConfigOutput" });
-    case 7:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3654, __c114, 6),
+          config: __S(3671, __c114, 23),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessFacebookOutput" });
-    case 8:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
@@ -13403,17 +13823,17 @@ function __c114(j: number): any {
           useLoginHint: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_login_hint"))),
         }),
       ).annotate({ identifier: "GoogleAppsOutputConfig" });
-    case 9:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3656, __c114, 8),
+          config: __S(3673, __c114, 25),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "GoogleAppsOutput" });
-    case 10:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
@@ -13424,17 +13844,17 @@ function __c114(j: number): any {
           tokenUrl: S.optional(S.NullOr(S.String).pipe(T.Body("token_url"))),
         }),
       ).annotate({ identifier: "AccessOidcOutputConfig" });
-    case 11:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3658, __c114, 10),
+          config: __S(3675, __c114, 27),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessOidcOutput" });
-    case 12:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
@@ -13444,84 +13864,88 @@ function __c114(j: number): any {
           issuerUrl: S.optional(S.NullOr(S.String).pipe(T.Body("issuer_url"))),
         }),
       ).annotate({ identifier: "AccessDuoConfig2" });
-    case 13:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3660, __c114, 12),
+          config: __S(3677, __c114, 29),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessDuo2" });
-    case 14:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
           oktaAccount: S.optional(S.NullOr(S.String).pipe(T.Body("okta_account"))),
         }),
       ).annotate({ identifier: "AccessOktaOutputConfig" });
-    case 15:
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3662, __c114, 14),
+          config: __S(3679, __c114, 31),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessOktaOutput" });
-    case 16:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
           oneloginAccount: S.optional(S.NullOr(S.String).pipe(T.Body("onelogin_account"))),
         }),
       ).annotate({ identifier: "AccessOneloginOutputConfig" });
-    case 17:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3664, __c114, 16),
+          config: __S(3681, __c115, 1),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessOneloginOutput" });
-    case 18:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String).pipe(T.Body("client_id"))),
           pingEnvId: S.optional(S.NullOr(S.String).pipe(T.Body("ping_env_id"))),
         }),
       ).annotate({ identifier: "AccessPingoneOutputConfig" });
-    case 19:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3666, __c114, 18),
+          config: __S(3683, __c115, 3),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessPingoneOutput" });
-    case 20:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           attributeName: S.optional(S.NullOr(S.String).pipe(T.Body("attribute_name"))),
           headerName: S.optional(S.NullOr(S.String).pipe(T.Body("header_name"))),
         }),
       ).annotate({ identifier: "AccessSamlHeaderAttribute" });
-    case 21:
-      return S.Array(__S(3668, __c114, 20));
-    case 22:
+    case 6:
+      return S.Array(__S(3685, __c115, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(S.NullOr(__S(2688, __c84, 0))),
           emailAttributeName: S.optional(S.NullOr(S.String).pipe(T.Body("email_attribute_name"))),
           forceAuthn: S.optional(S.NullOr(S.Boolean).pipe(T.Body("force_authn"))),
           headerAttributes: S.optional(
-            S.NullOr(__S(3669, __c114, 21)).pipe(T.Body("header_attributes")),
+            S.NullOr(__S(3686, __c115, 6)).pipe(T.Body("header_attributes")),
           ),
           idpPublicCerts: S.optional(
             S.NullOr(__S(2688, __c84, 0)).pipe(T.Body("idp_public_certs")),
@@ -13533,17 +13957,17 @@ function __c114(j: number): any {
           ssoTargetUrl: S.optional(S.NullOr(S.String).pipe(T.Body("sso_target_url"))),
         }),
       ).annotate({ identifier: "AccessSamlConfig2" });
-    case 23:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3670, __c114, 22),
+          config: __S(3687, __c115, 7),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessSaml2" });
-    case 24:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           redirectUrl: S.optional(S.NullOr(S.String).pipe(T.Body("redirect_url"))),
@@ -13552,41 +13976,41 @@ function __c114(j: number): any {
           ),
         }),
       ).annotate({ identifier: "AccessCloudflareConfig2" });
-    case 25:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3672, __c114, 24),
+          config: __S(3689, __c115, 9),
           id: S.optional(S.NullOr(S.String)),
           name: S.String,
-          scimConfig: S.optional(S.NullOr(__S(3650, __c114, 2)).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(S.NullOr(__S(3667, __c114, 19)).pipe(T.Body("scim_config"))),
           type: S.String,
         }),
       ).annotate({ identifier: "AccessCloudflare2" });
-    case 26:
+    case 11:
       return S.Union([
-        __S(3651, __c114, 3),
-        __S(3653, __c114, 5),
-        __S(3655, __c114, 7),
-        __S(3655, __c114, 7),
-        __S(3655, __c114, 7),
-        __S(3657, __c114, 9),
-        __S(3655, __c114, 7),
-        __S(3659, __c114, 11),
-        __S(3661, __c114, 13),
-        __S(3663, __c114, 15),
-        __S(3665, __c114, 17),
-        __S(3667, __c114, 19),
-        __S(3671, __c114, 23),
-        __S(3655, __c114, 7),
-        __S(3673, __c114, 25),
+        __S(3668, __c114, 20),
+        __S(3670, __c114, 22),
+        __S(3672, __c114, 24),
+        __S(3672, __c114, 24),
+        __S(3672, __c114, 24),
+        __S(3674, __c114, 26),
+        __S(3672, __c114, 24),
+        __S(3676, __c114, 28),
+        __S(3678, __c114, 30),
+        __S(3680, __c115, 0),
+        __S(3682, __c115, 2),
+        __S(3684, __c115, 4),
+        __S(3688, __c115, 8),
+        __S(3672, __c114, 24),
+        __S(3690, __c115, 10),
       ]);
-    case 27:
+    case 12:
       return S.suspend(() =>
-        __S(3674, __c114, 26).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(3691, __c115, 11).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAccessIdentityProviderForZoneResponse" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13616,17 +14040,17 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentGroup" });
     case 2:
-      return S.Array(__S(3681, __c115, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(3682, __c115, 2).pipe(T.EnvelopePayload()),
+          result: __S(3714, __c116, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDeviceDeploymentGroupsResponse" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13656,16 +14080,16 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "NotificationOutcome" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          outcomes: __S(3714, __c116, 2),
+          outcomes: __S(3746, __c117, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDexNotificationOutcomesResponse" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13699,16 +14123,16 @@ function __c117(j: number): any {
         }),
       ).annotate({ identifier: "ClientNotification" });
     case 2:
-      return S.Array(__S(3745, __c117, 1));
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notifications: __S(3746, __c117, 2),
+          notifications: __S(3778, __c118, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDexNotificationsResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13733,14 +14157,14 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "IdpFederationGrant" });
     case 2:
-      return S.Array(__S(3777, __c118, 1));
+      return S.Array(__S(3809, __c119, 1));
     case 3:
       return S.suspend(() =>
-        __S(3778, __c118, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(3810, __c119, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIdentityProviderFederationGrantsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13759,7 +14183,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "PauseCasbIntegrationRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13778,7 +14202,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ResumeCasbIntegrationRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13850,7 +14274,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "UpdateAccessApplicationForAccountRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13892,18 +14316,19 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateAccessApplicationForZoneRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           identityProviderId: S.String.pipe(T.Label("identity_provider_id")),
-          config: S.optional(S.Unknown),
+          config: S.optional(__S(3664, __c114, 16)),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          scimConfig: S.optional(__S(3648, __c114, 0).pipe(T.Body("scim_config"))),
+          scimConfig: S.optional(__S(3665, __c114, 17).pipe(T.Body("scim_config"))),
           type: S.optional(S.String),
+          samlCertificateSetId: S.optional(S.String.pipe(T.Body("saml_certificate_set_id"))),
         })
           .pipe(
             T.Http({
@@ -13916,7 +14341,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "UpdateAccessIdentityProviderForZoneRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13928,7 +14353,7 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gitlab: S.optional(__S(3968, __c124, 0)),
+          gitlab: S.optional(__S(4000, __c125, 0)),
         }),
       ).annotate({ identifier: "UpdateIntegrationConfigRequest" });
     case 2:
@@ -13936,8 +14361,8 @@ function __c124(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String.pipe(T.Label()),
-          config: S.optional(__S(3969, __c124, 1)),
-          credentials: S.optional(__S(4032, __c126, 0)),
+          config: S.optional(__S(4001, __c125, 1)),
+          credentials: S.optional(__S(4064, __c127, 0)),
           dlpProfiles: S.optional(__S(2688, __c84, 0).pipe(T.Body("dlp_profiles"))),
           name: S.optional(S.String),
           permissions: S.optional(__S(2688, __c84, 0)),
@@ -13954,7 +14379,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateCasbIntegrationRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13962,7 +14387,7 @@ function __c125(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           application: S.String,
           authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
-          credentials: __S(4032, __c126, 0),
+          credentials: __S(4064, __c127, 0),
           dlpProfiles: S.optional(__S(2688, __c84, 0).pipe(T.Body("dlp_profiles"))),
           name: S.String,
           permissions: S.optional(__S(2688, __c84, 0)),
@@ -13975,13 +14400,13 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreateCasbIntegrationRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -13995,56 +14420,56 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "SelectedGitLabResource" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(4066, __c127, 2),
-          projects: __S(4066, __c127, 2),
+          groups: __S(4098, __c128, 2),
+          projects: __S(4098, __c128, 2),
         }),
       ).annotate({ identifier: "SelectedGitLabIntegrationConfiguration" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          gitlab: S.optional(S.NullOr(__S(4067, __c127, 3))),
+          gitlab: S.optional(S.NullOr(__S(4099, __c128, 3))),
         }),
       ).annotate({ identifier: "IntegrationConfig" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          components: S.NullOr(__S(4032, __c126, 0)),
+          components: S.NullOr(__S(4064, __c127, 0)),
           link: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CreateCasbIntegrationResponseAuthorizationLink" });
     case 1:
-      return S.Array(__S(4032, __c126, 0));
+      return S.Array(__S(4064, __c127, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          application: __S(4064, __c127, 0),
+          application: __S(4096, __c128, 0),
           authMethod: S.NullOr(__S(2720, __c85, 0)).pipe(T.Body("auth_method")),
-          authorizationLink: S.NullOr(__S(4096, __c128, 0)).pipe(T.Body("authorization_link")),
-          config: __S(4068, __c127, 4),
+          authorizationLink: S.NullOr(__S(4128, __c129, 0)).pipe(T.Body("authorization_link")),
+          config: __S(4100, __c128, 4),
           created: S.String,
           credentialsExpiry: S.String.pipe(T.Body("credentials_expiry")),
           dlpProfiles: __S(2688, __c84, 0).pipe(T.Body("dlp_profiles")),
-          healthDetails: __S(4097, __c128, 1).pipe(T.Body("health_details")),
+          healthDetails: __S(4129, __c129, 1).pipe(T.Body("health_details")),
           id: S.String,
           isPaused: S.Boolean.pipe(T.Body("is_paused")),
           lastHydrated: S.String.pipe(T.Body("last_hydrated")),
           name: S.String,
           status: S.String,
           updated: S.String,
-          useCases: __S(4097, __c128, 1).pipe(T.Body("use_cases")),
+          useCases: __S(4129, __c129, 1).pipe(T.Body("use_cases")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCasbIntegrationResponse" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14074,7 +14499,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "UpdateCwsDeploymentRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14096,7 +14521,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "UpdateCwsDomainAclRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14121,7 +14546,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "UpdateCwsPolicyRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14150,7 +14575,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "UpdateCwsPolicySetRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14172,7 +14597,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "UpdateCwsRegoMetadataRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14193,7 +14618,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateCwsRegoModuleRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14215,7 +14640,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "UpdateCwsTenantStructureRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14239,7 +14664,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "UpdateCwsTenantStructureNodeRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14262,7 +14687,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateCwsWorkloadRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14293,7 +14718,7 @@ function __c138(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(S.NullOr(__S(4417, __c138, 1))),
+          policy: S.optional(S.NullOr(__S(4449, __c139, 1))),
         }),
       ).annotate({ identifier: "RegistrationDetails" });
     case 3:
@@ -14316,9 +14741,9 @@ function __c138(j: number): any {
           id: S.String,
           lastSeenAt: S.NullOr(S.String).pipe(T.Body("last_seen_at")),
           lastSeenRegistration: S.optional(
-            S.NullOr(__S(4418, __c138, 2)).pipe(T.Body("last_seen_registration")),
+            S.NullOr(__S(4450, __c139, 2)).pipe(T.Body("last_seen_registration")),
           ),
-          lastSeenUser: S.optional(S.NullOr(__S(4419, __c138, 3)).pipe(T.Body("last_seen_user"))),
+          lastSeenUser: S.optional(S.NullOr(__S(4451, __c139, 3)).pipe(T.Body("last_seen_user"))),
           macAddress: S.optional(S.NullOr(S.String).pipe(T.Body("mac_address"))),
           manufacturer: S.optional(S.NullOr(S.String)),
           model: S.optional(S.NullOr(S.String)),

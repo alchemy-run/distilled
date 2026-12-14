@@ -564,7 +564,7 @@ export interface DeploymentConfigValues {
   wranglerConfigHash?: string | null | undefined;
 }
 /** Configs for deployments in a project. */
-export interface ConnectSourceResponseDeploymentConfigs {
+export interface ProjectDeploymentConfigs {
   /** Configs for preview deploys. */
   preview: DeploymentConfigValues;
   /** Configs for production deploys. */
@@ -651,7 +651,7 @@ export interface ConnectSourceResponse {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: ConnectSourceResponseDomains | null | undefined;
   /** Framework the project is using. */
@@ -1128,8 +1128,6 @@ export interface CreatePageResponseCanonicalDeployment {
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type CreatePageResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
 export type CreatePageResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
@@ -1211,7 +1209,7 @@ export interface CreatePageResponse {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: CreatePageResponseDomains | null | undefined;
   /** Framework the project is using. */
@@ -1353,8 +1351,6 @@ export interface DisconnectSourceResponseCanonicalDeployment {
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type DisconnectSourceResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
 export type DisconnectSourceResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
@@ -1436,7 +1432,7 @@ export interface DisconnectSourceResponse {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: DisconnectSourceResponseDomains | null | undefined;
   /** Framework the project is using. */
@@ -1602,8 +1598,6 @@ export interface EditPageResponseCanonicalDeployment {
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type EditPageResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
 export type EditPageResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
@@ -1682,7 +1676,7 @@ export interface EditPageResponse {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: EditPageResponseDomains | null | undefined;
   /** Framework the project is using. */
@@ -1928,8 +1922,6 @@ export interface GetPageResponseCanonicalDeployment {
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type GetPageResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
 export type GetPageResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
@@ -2008,7 +2000,7 @@ export interface GetPageResponse {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: GetPageResponseDomains | null | undefined;
   /** Framework the project is using. */
@@ -2266,7 +2258,7 @@ export interface PagesProjectCanonicalDeployment {
   usesFunctions?: boolean | null | undefined;
 }
 /** Configs for deployments in a project. */
-export type PagesProjectDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
+export type PagesProjectDeploymentConfigs = ProjectDeploymentConfigs;
 /** A list of associated custom domains for the project. */
 export type PagesProjectDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
@@ -2345,7 +2337,7 @@ export interface PagesProject {
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
   domains?: PagesProjectDomains | null | undefined;
   /** Framework the project is using. */
@@ -4206,7 +4198,7 @@ function __c34(j: number): any {
           preview: __S(1113, __c34, 25),
           production: __S(1113, __c34, 25),
         }),
-      ).annotate({ identifier: "ConnectSourceResponseDeploymentConfigs" });
+      ).annotate({ identifier: "ProjectDeploymentConfigs" });
   }
 }
 function __c35(j: number): any {
