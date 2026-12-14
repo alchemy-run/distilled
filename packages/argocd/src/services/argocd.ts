@@ -2233,10 +2233,13 @@ export interface GetApplicationServiceApplicationSyncWindowsRequest {
   project?: string | undefined;
 }
 export interface ApplicationApplicationSyncWindow {
+  description?: string | undefined;
   duration?: string | undefined;
   kind?: string | undefined;
   manualSync?: boolean | undefined;
   schedule?: string | undefined;
+  syncOverrun?: boolean | undefined;
+  timeZone?: string | undefined;
 }
 export type ApplicationApplicationSyncWindowsResponseActiveWindowsList =
   Array<ApplicationApplicationSyncWindow>;
@@ -7464,10 +7467,13 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
           duration: S.optional(S.String),
           kind: S.optional(S.String),
           manualSync: S.optional(S.Boolean),
           schedule: S.optional(S.String),
+          syncOverrun: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationApplicationSyncWindow" });
     case 2:
