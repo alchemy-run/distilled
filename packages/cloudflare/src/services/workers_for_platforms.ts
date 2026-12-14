@@ -1814,9 +1814,17 @@ export interface ListDispatchNamespaceScriptsRequest {
   /** The `result_info.cursor` of the previous page. */
   cursor?: string | undefined;
 }
-export type ListDispatchNamespaceScriptsResponseScriptList = Array<WorkersScriptResponseOutput>;
+/** Details about a worker uploaded to a Workers for Platforms namespace. */
+export interface WorkersNamespaceScriptResponseOutput {
+  createdOn?: string | null | undefined;
+  dispatchNamespace?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  script?: WorkersScriptResponseOutput | null | undefined;
+}
+export type ListDispatchNamespaceScriptsResponseBodyList =
+  Array<WorkersNamespaceScriptResponseOutput>;
 export interface ListDispatchNamespaceScriptsResponse {
-  result: ListDispatchNamespaceScriptsResponseScriptList;
+  result: ListDispatchNamespaceScriptsResponseBodyList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3294,11 +3302,11 @@ export const listDispatchNamespaceScripts: API.PaginatedOperationMethod<
   ListDispatchNamespaceScriptsResponse,
   ListDispatchNamespaceScriptsError,
   CloudflareOpContext,
-  WorkersScriptResponseOutput
+  WorkersNamespaceScriptResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1088, __c34, 0) as any as S.Schema<ListDispatchNamespaceScriptsRequest>,
-    output: __S(1090, __c34, 2) as any as S.Schema<ListDispatchNamespaceScriptsResponse>,
+    output: __S(1091, __c34, 3) as any as S.Schema<ListDispatchNamespaceScriptsResponse>,
     errors: [DispatchNamespaceNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4835,11 +4843,20 @@ function __c34(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptsRequest" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1089, __c34, 1).pipe(T.EnvelopePayload()),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          script: S.optional(S.NullOr(__S(704, __c22, 0))),
+        }),
+      ).annotate({ identifier: "WorkersNamespaceScriptResponseOutput" });
+    case 2:
+      return S.Array(__S(1089, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1090, __c34, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptsResponse" });

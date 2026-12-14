@@ -402,12 +402,13 @@ export type FirewallConfigurationsItem =
   | FirewallSchemasCidrConfiguration;
 /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
 export type FirewallConfigurations = Array<FirewallConfigurationsItem>;
+export type LockdownConfigurationsList = Array<FirewallConfigurations>;
 /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
 export type FirewallUrls = Array<string>;
 export interface CreateLockdownRequest {
   /** Defines an identifier. */
   zoneId: string;
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   description?: string | undefined;
   paused?: boolean | undefined;
   priority?: number | undefined;
@@ -416,7 +417,7 @@ export interface CreateLockdownRequest {
 /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
 export type FirewallSchemasUrls = Array<string>;
 export interface CreateLockdownResponse {
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   createdOn: string;
   description: string;
   id: string;
@@ -704,7 +705,7 @@ export interface GetLockdownRequest {
   lockDownsId: string;
 }
 export interface GetLockdownResponse {
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   createdOn: string;
   description: string;
   id: string;
@@ -952,7 +953,7 @@ export interface ListLockdownsRequest {
   ipSearch?: string | undefined;
 }
 export interface FirewallZonelockdown {
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   createdOn: string;
   description: string;
   id: string;
@@ -1464,7 +1465,7 @@ export interface UpdateLockdownRequest {
   zoneId: string;
   /** The unique identifier of the Zone Lockdown rule. */
   lockDownsId: string;
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   urls: FirewallUrls;
   /** An informative summary of the rule. This value is sanitized and any tags will be removed. */
   description?: string | undefined;
@@ -1474,7 +1475,7 @@ export interface UpdateLockdownRequest {
   priority?: number | undefined;
 }
 export interface UpdateLockdownResponse {
-  configurations: FirewallConfigurations;
+  configurations: LockdownConfigurationsList;
   createdOn: string;
   description: string;
   id: string;
@@ -2649,7 +2650,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configurations: __S(145, __c9, 1),
+          configurations: __S(146, __c9, 2),
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
           priority: S.optional(S.Number),
@@ -2672,6 +2673,8 @@ function __c9(j: number): any {
       return S.Union([__S(16, __c1, 0), __S(16, __c1, 0)]);
     case 1:
       return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.Array(__S(145, __c9, 1));
   }
 }
 function __c10(j: number): any {
@@ -2679,7 +2682,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          configurations: __S(145, __c9, 1),
+          configurations: __S(146, __c9, 2),
           createdOn: S.String.pipe(T.Body("created_on")),
           description: S.String,
           id: S.String,
@@ -3275,7 +3278,7 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configurations: __S(145, __c9, 1),
+          configurations: __S(146, __c9, 2),
           createdOn: S.String.pipe(T.Body("created_on")),
           description: S.String,
           id: S.String,
@@ -3818,7 +3821,7 @@ function __c59(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           lockDownsId: S.String.pipe(T.Label("lock_downs_id")),
-          configurations: __S(145, __c9, 1),
+          configurations: __S(146, __c9, 2),
           urls: __S(128, __c8, 0),
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),

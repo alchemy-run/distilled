@@ -300,8 +300,6 @@ export interface PatchCustomCertificateResponse {
   zoneId: string;
 }
 export interface PutPrioritizeRequestCertificatesItem {
-  /** Custom certificate identifier tag. */
-  id?: string | undefined;
   priority?: number | undefined;
 }
 /** Array of ordered certificates. */
@@ -661,7 +659,6 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PutPrioritizeRequestCertificatesItem" });

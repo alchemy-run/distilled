@@ -97,8 +97,6 @@ export interface GetOriginPostQuantumEncryptionResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsOriginPostQuantumEncryptionValue;
-  /** Whether the setting is editable. */
-  editable: boolean;
 }
 export interface PutOriginPostQuantumEncryptionRequest {
   /** Identifier. */
@@ -111,8 +109,6 @@ export interface PutOriginPostQuantumEncryptionResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsOriginPostQuantumEncryptionValue;
-  /** Whether the setting is editable. */
-  editable: boolean;
 }
 export type GetOriginPostQuantumEncryptionError =
   | InvalidZoneIdentifier
@@ -184,7 +180,6 @@ function __c1(j: number): any {
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.String,
-          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOriginPostQuantumEncryptionResponse" });
   }

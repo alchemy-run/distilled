@@ -253,6 +253,44 @@ export interface ListMembershipsRequest {
   status?: ListMembershipsRequestStatus | (string & {}) | undefined;
   account?: ListMembershipsRequestAccount | undefined;
 }
+export interface IamMessagesItemSource {
+  pointer?: string | null | undefined;
+}
+export interface IamMessagesItem {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: IamMessagesItemSource | null | undefined;
+}
+export type IamMessages = Array<IamMessagesItem>;
+export interface IamResultInfo {
+  /** Total number of results for the requested service */
+  count?: number | null | undefined;
+  /** Current page within paginated list of results */
+  page?: number | null | undefined;
+  /** Number of results per page of results */
+  perPage?: number | null | undefined;
+  /** Total results available without any search parameters */
+  totalCount?: number | null | undefined;
+}
+export interface IamMembership {
+  account?: IamAccount | null | undefined;
+  apiAccessEnabled?: boolean | null | undefined;
+  id?: string | null | undefined;
+  /** All access permissions for the user at the account. */
+  permissions?: IamPermissions | null | undefined;
+  roles?: IamRoleNames | null | undefined;
+  status?: IamSchemasStatus | null | undefined;
+}
+export type IamCollectionMembershipResponseResultList = Array<IamMembership>;
+export interface IamCollectionMembershipResponse {
+  errors: IamMessages;
+  messages: IamMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: IamResultInfo | null | undefined;
+  result?: IamCollectionMembershipResponseResultList | null | undefined;
+}
 /** Access policy for the membership */
 export type IamMembershipWithPoliciesPoliciesList = Array<IamListMemberPolicy>;
 export interface IamMembershipWithPolicies {
@@ -268,8 +306,19 @@ export interface IamMembershipWithPolicies {
 }
 export type IamCollectionMembershipResponseWithPoliciesResultList =
   Array<IamMembershipWithPolicies>;
+export interface IamCollectionMembershipResponseWithPolicies {
+  errors: IamMessages;
+  messages: IamMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: IamResultInfo | null | undefined;
+  result?: IamCollectionMembershipResponseWithPoliciesResultList | null | undefined;
+}
+export type ListMembershipsResponseBody =
+  | IamCollectionMembershipResponse
+  | IamCollectionMembershipResponseWithPolicies;
 export interface ListMembershipsResponse {
-  result: IamCollectionMembershipResponseWithPoliciesResultList;
+  result: ListMembershipsResponseBody;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -354,12 +403,11 @@ export const listMemberships: API.PaginatedOperationMethod<
   ListMembershipsRequest,
   ListMembershipsResponse,
   ListMembershipsError,
-  CloudflareOpContext,
-  IamMembershipWithPolicies
+  CloudflareOpContext
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(161, __c5, 1) as any as S.Schema<ListMembershipsRequest>,
-    output: __S(164, __c5, 4) as any as S.Schema<ListMembershipsResponse>,
+    output: __S(173, __c5, 13) as any as S.Schema<ListMembershipsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -375,7 +423,7 @@ export const listMemberships: API.PaginatedOperationMethod<
     } as const,
   }),
   cloudflarePaginate,
-) as any;
+);
 
 export type PutMembershipError = CloudflareOpError;
 /** Update Membership Accept or reject this account invitation. */
@@ -624,6 +672,55 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IamMessagesItemSource" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(162, __c5, 2))),
+        }),
+      ).annotate({ identifier: "IamMessagesItem" });
+    case 4:
+      return S.Array(__S(163, __c5, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
+        }),
+      ).annotate({ identifier: "IamResultInfo" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(S.NullOr(__S(68, __c2, 4))),
+          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
+          id: S.optional(S.NullOr(S.String)),
+          permissions: S.optional(S.NullOr(__S(70, __c2, 6))),
+          roles: S.optional(S.NullOr(__S(82, __c2, 18))),
+          status: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IamMembership" });
+    case 7:
+      return S.Array(__S(166, __c5, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(164, __c5, 4),
+          messages: __S(164, __c5, 4),
+          success: S.Boolean,
+          resultInfo: S.optional(S.NullOr(__S(165, __c5, 5)).pipe(T.Body("result_info"))),
+          result: S.optional(S.NullOr(__S(167, __c5, 7))),
+        }),
+      ).annotate({ identifier: "IamCollectionMembershipResponse" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           account: S.optional(S.NullOr(__S(68, __c2, 4))),
           apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
           id: S.optional(S.NullOr(S.String)),
@@ -633,12 +730,24 @@ function __c5(j: number): any {
           status: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "IamMembershipWithPolicies" });
-    case 3:
-      return S.Array(__S(162, __c5, 2));
-    case 4:
+    case 10:
+      return S.Array(__S(169, __c5, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          result: __S(163, __c5, 3).pipe(T.EnvelopePayload()),
+          errors: __S(164, __c5, 4),
+          messages: __S(164, __c5, 4),
+          success: S.Boolean,
+          resultInfo: S.optional(S.NullOr(__S(165, __c5, 5)).pipe(T.Body("result_info"))),
+          result: S.optional(S.NullOr(__S(170, __c5, 10))),
+        }),
+      ).annotate({ identifier: "IamCollectionMembershipResponseWithPolicies" });
+    case 12:
+      return S.Union([__S(168, __c5, 8), __S(171, __c5, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(172, __c5, 12).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMembershipsResponse" });

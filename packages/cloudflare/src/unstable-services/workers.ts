@@ -355,15 +355,6 @@ export interface WorkersObservabilityTraces {
     | null
     | undefined;
 }
-/** Agents observability settings for the Worker. */
-export interface WorkersObservabilityAgents {
-  /** Whether Agents observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate. */
-  headSamplingRate?: number | null | undefined;
-  /** Whether Agents observability data is persisted for the Worker. */
-  persist?: boolean | null | undefined;
-}
 /** Observability settings for the Worker. */
 export interface WorkersObservability {
   /** Whether observability is enabled for the Worker. */
@@ -378,7 +369,6 @@ export interface WorkersObservability {
   redactQueryString?: boolean | null | undefined;
   /** Trace settings for the Worker. */
   traces?: WorkersObservabilityTraces | null | undefined;
-  agents?: WorkersObservabilityAgents | null | undefined;
 }
 /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
 export type WorkersPreviewsBaseConfigPlacementCase0Mode = "smart";
@@ -4033,12 +4023,12 @@ function __c5(j: number): any {
           id: S.String,
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(580, __c18, 4),
+          observability: __S(577, __c18, 1),
           previewsBaseConfig: S.optional(
-            S.NullOr(__S(579, __c18, 3)).pipe(T.Body("previews_base_config")),
+            S.NullOr(__S(578, __c18, 2)).pipe(T.Body("previews_base_config")),
           ),
-          references: __S(589, __c18, 13),
-          subdomain: __S(590, __c18, 14),
+          references: __S(587, __c18, 11),
+          subdomain: __S(588, __c18, 12),
           tags: __S(704, __c22, 0),
           tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),
@@ -4271,7 +4261,7 @@ function __c10(j: number): any {
           logpush: S.Boolean,
           name: S.String,
           observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
+          previewsBaseConfig: S.optional(__S(578, __c18, 2).pipe(T.Body("previews_base_config"))),
           subdomain: __S(642, __c20, 2),
           tags: __S(704, __c22, 0),
           tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
@@ -4322,7 +4312,7 @@ function __c12(j: number): any {
           logpush: S.Boolean,
           name: S.String,
           observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
+          previewsBaseConfig: S.optional(__S(578, __c18, 2).pipe(T.Body("previews_base_config"))),
           subdomain: __S(642, __c20, 2),
           tags: __S(704, __c22, 0),
           tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
@@ -4444,7 +4434,7 @@ function __c16(j: number): any {
           logpush: S.Boolean,
           name: S.String,
           observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
+          previewsBaseConfig: S.optional(__S(578, __c18, 2).pipe(T.Body("previews_base_config"))),
           subdomain: __S(642, __c20, 2),
           tags: __S(704, __c22, 0),
           tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
@@ -4493,45 +4483,25 @@ function __c18(j: number): any {
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservabilityAgents" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           issues: S.optional(S.NullOr(__S(544, __c17, 0))),
           logs: S.optional(S.NullOr(__S(545, __c17, 1))),
           redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
           traces: S.optional(S.NullOr(__S(576, __c18, 0))),
-          agents: S.optional(S.NullOr(__S(577, __c18, 1))),
         }),
       ).annotate({ identifier: "WorkersObservability" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
           env: S.optional(S.NullOr(__S(738, __c23, 2))),
           limits: S.optional(S.NullOr(__S(739, __c23, 3))),
           logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(578, __c18, 2))),
+          observability: S.optional(S.NullOr(__S(577, __c18, 1))),
           placement: S.optional(S.NullOr(__S(750, __c23, 14))),
           tailConsumers: S.optional(S.NullOr(__S(706, __c22, 2)).pipe(T.Body("tail_consumers"))),
         }),
       ).annotate({ identifier: "WorkersPreviewsBaseConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(544, __c17, 0))),
-          logs: S.optional(S.NullOr(__S(545, __c17, 1))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(576, __c18, 0))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseObservability" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           namespaceId: S.String.pipe(T.Body("namespace_id")),
@@ -4542,9 +4512,9 @@ function __c18(j: number): any {
       ).annotate({
         identifier: "CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem",
       });
-    case 6:
-      return S.Array(__S(581, __c18, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(579, __c18, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           certificateId: S.String.pipe(T.Body("certificate_id")),
@@ -4554,9 +4524,9 @@ function __c18(j: number): any {
           zoneName: S.String.pipe(T.Body("zone_name")),
         }),
       ).annotate({ identifier: "CreateBetaWorkerResponseReferencesDomainsItem" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
+    case 6:
+      return S.Array(__S(581, __c18, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           queueConsumerId: S.String.pipe(T.Body("queue_consumer_id")),
@@ -4564,30 +4534,30 @@ function __c18(j: number): any {
           queueName: S.String.pipe(T.Body("queue_name")),
         }),
       ).annotate({ identifier: "CreateBetaWorkerResponseReferencesQueuesItem" });
-    case 10:
-      return S.Array(__S(585, __c18, 9));
-    case 11:
+    case 8:
+      return S.Array(__S(583, __c18, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "CreateBetaWorkerResponseReferencesWorkersItem" });
-    case 12:
-      return S.Array(__S(587, __c18, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(585, __c18, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          dispatchNamespaceOutbounds: __S(582, __c18, 6).pipe(
+          dispatchNamespaceOutbounds: __S(580, __c18, 4).pipe(
             T.Body("dispatch_namespace_outbounds"),
           ),
-          domains: __S(584, __c18, 8),
-          durableObjects: __S(582, __c18, 6).pipe(T.Body("durable_objects")),
-          queues: __S(586, __c18, 10),
-          workers: __S(588, __c18, 12),
+          domains: __S(582, __c18, 6),
+          durableObjects: __S(580, __c18, 4).pipe(T.Body("durable_objects")),
+          queues: __S(584, __c18, 8),
+          workers: __S(586, __c18, 10),
         }),
       ).annotate({ identifier: "CreateBetaWorkerResponseReferences" });
-    case 14:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
@@ -4608,12 +4578,12 @@ function __c19(j: number): any {
           id: S.String,
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(580, __c18, 4),
+          observability: __S(577, __c18, 1),
           previewsBaseConfig: S.optional(
-            S.NullOr(__S(579, __c18, 3)).pipe(T.Body("previews_base_config")),
+            S.NullOr(__S(578, __c18, 2)).pipe(T.Body("previews_base_config")),
           ),
-          references: __S(589, __c18, 13),
-          subdomain: __S(590, __c18, 14),
+          references: __S(587, __c18, 11),
+          subdomain: __S(588, __c18, 12),
           tags: __S(704, __c22, 0),
           tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),

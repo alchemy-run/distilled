@@ -529,6 +529,7 @@ export interface AddressingAddressMapsIp {
 }
 /** The set of IPs on the Address Map. */
 export type AddressingIps = Array<AddressingAddressMapsIp>;
+export type AddressMapsCreateResponseIpsList = Array<AddressingIps>;
 export interface AddressingAddressMapsMembership {
   canDelete?: boolean | null | undefined;
   createdAt?: string | null | undefined;
@@ -546,7 +547,7 @@ export interface CreateAddressMapResponse {
   enabled?: boolean | null | undefined;
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
-  ips?: AddressingIps | null | undefined;
+  ips?: AddressMapsCreateResponseIpsList | null | undefined;
   memberships?: AddressingMemberships | null | undefined;
 }
 export interface CreateLoaDocumentRequest {
@@ -808,6 +809,7 @@ export interface GetAddressMapRequest {
   /** Identifier of an Address Map. */
   addressMapId: string;
 }
+export type AddressMapsGetResponseIpsList = Array<AddressingIps>;
 export interface GetAddressMapResponse {
   canDelete?: boolean | null | undefined;
   canModifyIps?: boolean | null | undefined;
@@ -817,7 +819,7 @@ export interface GetAddressMapResponse {
   enabled?: boolean | null | undefined;
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
-  ips?: AddressingIps | null | undefined;
+  ips?: AddressMapsGetResponseIpsList | null | undefined;
   memberships?: AddressingMemberships | null | undefined;
 }
 export interface GetLoaDocumentRequest {
@@ -1370,7 +1372,7 @@ export const createAddressMap: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(58, __c7, 2) as any as S.Schema<CreateAddressMapRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<CreateAddressMapResponse>,
+  output: __S(69, __c8, 5) as any as S.Schema<CreateAddressMapResponse>,
   errors: [FeatureNotEnabled, InvalidAccountId, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1712,7 +1714,7 @@ export const getAddressMap: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<GetAddressMapRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<GetAddressMapResponse>,
+  output: __S(69, __c8, 5) as any as S.Schema<GetAddressMapResponse>,
   errors: [AddressMapNotFound, InvalidAccountId, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2432,6 +2434,8 @@ function __c8(j: number): any {
     case 1:
       return S.Array(__S(64, __c8, 0));
     case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           canDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_delete"))),
@@ -2440,9 +2444,9 @@ function __c8(j: number): any {
           kind: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AddressingAddressMapsMembership" });
-    case 3:
-      return S.Array(__S(66, __c8, 2));
     case 4:
+      return S.Array(__S(67, __c8, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           canDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_delete"))),
@@ -2453,8 +2457,8 @@ function __c8(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
-          ips: S.optional(S.NullOr(__S(65, __c8, 1))),
-          memberships: S.optional(S.NullOr(__S(67, __c8, 3))),
+          ips: S.optional(S.NullOr(__S(66, __c8, 2))),
+          memberships: S.optional(S.NullOr(__S(68, __c8, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAddressMapResponse" });
   }

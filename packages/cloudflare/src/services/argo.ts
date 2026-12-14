@@ -126,8 +126,6 @@ export interface GetTieredCachingResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsTieredCacheValue;
-  /** Whether the setting is editable. */
-  editable: boolean;
 }
 export interface PatchSmartRoutingRequest {
   /** Specifies the zone associated with the API call. */
@@ -153,8 +151,6 @@ export interface PatchTieredCachingResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsTieredCacheValue;
-  /** Whether the setting is editable. */
-  editable: boolean;
 }
 export interface SmartRoutingCountZonesEnabledForAccountRequest {
   /** Identifier of the account. */
@@ -329,7 +325,6 @@ function __c3(j: number): any {
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.String,
-          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTieredCachingResponse" });
   }
