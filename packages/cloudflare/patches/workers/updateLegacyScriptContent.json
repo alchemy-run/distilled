@@ -1,0 +1,33 @@
+{
+  "description": "Align workers#ScriptsContentUpdate with distilled cloudflare/workers putScriptContent",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#UpdateLegacyScriptContent/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#InvalidWorkerScript"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupError"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptModuleNotFound"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#UpdateLegacyScriptContentRequest/members/cFWORKERBODYPART",
+      "path": "/shapes/com.cloudflare.workers#UpdateLegacyScriptContentRequest/members/cfworkerbodypart"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers#UpdateLegacyScriptContentRequest/members/cFWORKERMAINMODULEPART",
+      "path": "/shapes/com.cloudflare.workers#UpdateLegacyScriptContentRequest/members/cfworkermainmodulepart"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align origin_tls_client_auth#HostnamesGet with distilled cloudflare/origin-tls-client-auth getHostname",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetOriginTlsClientAuthHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#HostnameAssociationNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align cache#CacheReserveEdit with distilled cloudflare/cache patchCacheReserve",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsReserve/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#SettingUnavailableForPlan"
+        },
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

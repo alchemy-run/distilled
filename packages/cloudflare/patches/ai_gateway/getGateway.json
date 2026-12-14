@@ -1,0 +1,14 @@
+{
+  "description": "Align ai_gateway#Get with distilled cloudflare/ai-gateway getAiGateway",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_gateway#GetGateway/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_gateway#GatewayNotFound"
+        }
+      ]
+    }
+  ]
+}

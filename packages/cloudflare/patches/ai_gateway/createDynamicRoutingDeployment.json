@@ -1,0 +1,14 @@
+{
+  "description": "Align ai_gateway#DynamicRoutingCreateDeployment with distilled cloudflare/ai-gateway createDeploymentDynamicRouting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_gateway#CreateDynamicRoutingDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_gateway#RouteNotFound"
+        }
+      ]
+    }
+  ]
+}

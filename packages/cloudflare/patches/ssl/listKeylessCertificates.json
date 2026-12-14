@@ -1,0 +1,22 @@
+{
+  "description": "Align keyless_certificates#List with distilled cloudflare/keyless-certificates listKeylessCertificates",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListKeylessCertificates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListKeylessCertificates/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

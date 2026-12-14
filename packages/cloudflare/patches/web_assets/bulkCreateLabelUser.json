@@ -1,0 +1,25 @@
+{
+  "description": "Align api_gateway#LabelsUserBulkCreate with distilled cloudflare/api-gateway bulkCreateLabelUsers",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#BulkCreateLabelUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#BulkCreateLabelUser/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#LabelAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

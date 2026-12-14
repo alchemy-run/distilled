@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#TunnelsCloudflaredGet with distilled cloudflare/zero-trust getTunnelCloudflared",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tunnels#GetTunnel/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tunnels#TunnelNotFound"
+        }
+      ]
+    }
+  ]
+}

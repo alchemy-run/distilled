@@ -1,0 +1,19 @@
+{
+  "description": "Align r2#BucketsObjectsList with distilled cloudflare/r2 listBucketObjects, and type the missing-bucket rejection",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#ListObjects/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#ListObjectsRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#ListObjectsRequest/members/jurisdiction"
+    }
+  ]
+}

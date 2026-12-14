@@ -1,0 +1,20 @@
+{
+  "description": "Align token_validation#RulesEdit with distilled cloudflare/token-validation patchRule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#EditTokenValidationRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#TokenValidationRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#TokenValidationNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

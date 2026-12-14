@@ -1,0 +1,17 @@
+{
+  "description": "Align realtime_kit#PresetsUpdate with distilled cloudflare/realtime-kit patchPreset",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#EditKitPreset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitPresetNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

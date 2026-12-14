@@ -1,0 +1,17 @@
+{
+  "description": "Align keyless_certificates#Delete with distilled cloudflare/keyless-certificates deleteKeylessCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#DeleteKeylessCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#KeylessCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

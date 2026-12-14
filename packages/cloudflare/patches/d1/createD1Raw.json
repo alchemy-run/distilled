@@ -1,0 +1,13 @@
+{
+  "description": "Align d1#DatabaseRaw with distilled cloudflare/d1 rawDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#CreateD1Raw/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

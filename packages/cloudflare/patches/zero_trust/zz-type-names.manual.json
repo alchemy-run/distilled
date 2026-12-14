@@ -1,0 +1,50 @@
+{
+  "description": "Name the Access application request shapes Alchemy and other callers spell out. openapi.json defines them inline in the account-level create and update bodies, so the SDK named them after one operation and its union arm (CreateAccessApplicationForAccountRequestSaasApp, CreateAccessApplicationForAccountRequestPolicyDecision, ...) and emitted an identical copy for update. Both operations now share SaasApp (SAML or OIDC SaaS settings), InlineAccessPolicy (a policy defined on the application, the name the SDK used before #2807) and AccessApplicationPolicy (one entry of the policies list: a policy id, a policy link, an inline policy or a policy with per-application overrides).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItem/members/Case2/target",
+      "value": "com.cloudflare.zero_trust#InlineAccessPolicy"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesList/member/target",
+      "value": "com.cloudflare.zero_trust#AccessApplicationPolicy"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequest/members/saas_app/target",
+      "value": "com.cloudflare.zero_trust#SaasApp"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesItem/members/Case2/target",
+      "value": "com.cloudflare.zero_trust#InlineAccessPolicy"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesList/member/target",
+      "value": "com.cloudflare.zero_trust#AccessApplicationPolicy"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequest/members/saas_app/target",
+      "value": "com.cloudflare.zero_trust#SaasApp"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestSaasApp",
+      "path": "/shapes/com.cloudflare.zero_trust#SaasApp"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItemCase2",
+      "path": "/shapes/com.cloudflare.zero_trust#InlineAccessPolicy"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItem",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationPolicy"
+    }
+  ]
+}

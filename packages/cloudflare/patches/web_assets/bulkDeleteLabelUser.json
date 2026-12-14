@@ -1,0 +1,13 @@
+{
+  "description": "Align api_gateway#LabelsUserBulkDelete with distilled cloudflare/api-gateway bulkDeleteLabelUsers",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#BulkDeleteLabelUser/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

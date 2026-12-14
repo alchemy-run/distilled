@@ -1,0 +1,20 @@
+{
+  "description": "Align d1#DatabaseDelete with distilled cloudflare/d1 deleteDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#DeleteD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        },
+        {
+          "target": "com.cloudflare.d1#UnknownError"
+        }
+      ]
+    }
+  ]
+}

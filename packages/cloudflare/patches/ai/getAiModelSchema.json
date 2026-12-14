@@ -1,0 +1,20 @@
+{
+  "description": "Align ai#ModelsSchemaGet with distilled cloudflare/ai getModelSchema",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai#GetAiModelSchema/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai#ModelNotSupported"
+        },
+        {
+          "target": "com.cloudflare.ai#ModelSchemaNotFound"
+        },
+        {
+          "target": "com.cloudflare.ai#AccountNotFound"
+        }
+      ]
+    }
+  ]
+}

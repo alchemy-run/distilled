@@ -1,0 +1,20 @@
+{
+  "description": "Align zero_trust#DevicesPostureIntegrationsEdit with distilled cloudflare/zero-trust patchDevicePostureIntegration",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDevicePostureIntegration/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#DevicePostureIntegrationNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#InvalidPostureIntegrationConfig"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

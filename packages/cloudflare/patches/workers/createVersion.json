@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#BetaWorkersVersionsCreate with distilled cloudflare/workers createBetaWorkerVersion",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#CreateVersion/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#UnknownWorkerEntrypoint"
+        }
+      ]
+    }
+  ]
+}

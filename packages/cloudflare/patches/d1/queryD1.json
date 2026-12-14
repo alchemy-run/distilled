@@ -1,0 +1,13 @@
+{
+  "description": "Align d1#DatabaseQuery with distilled cloudflare/d1 queryDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#QueryD1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

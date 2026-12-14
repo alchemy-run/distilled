@@ -1,0 +1,20 @@
+{
+  "description": "Align pages#ProjectsDeploymentsGet with distilled cloudflare/pages getProjectDeployment",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#GetDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#DeploymentNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#ProjectNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

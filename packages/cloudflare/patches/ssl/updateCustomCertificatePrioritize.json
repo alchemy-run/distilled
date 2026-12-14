@@ -1,0 +1,25 @@
+{
+  "description": "Align custom_certificates#PrioritizeUpdate with distilled cloudflare/custom-certificates putPrioritize",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#UpdateCustomCertificatePrioritize/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#UpdateCustomCertificatePrioritize/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#PlanLevelNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

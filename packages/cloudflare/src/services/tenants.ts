@@ -5,7 +5,6 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
 import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
-  CloudflareProtocol,
   CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
@@ -67,246 +66,75 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface GetEntitlementRequest {
-  tenantId: string;
-}
-export type EntitlementsGetResponseAllowAddSubdomainType = "bool";
-export interface EntitlementsGetResponseAllowAddSubdomain {
-  type: EntitlementsGetResponseAllowAddSubdomainType;
-  value: boolean;
-}
-export type EntitlementsGetResponseAllowAutoAcceptInvitesType = "bool";
-export interface EntitlementsGetResponseAllowAutoAcceptInvites {
-  type: EntitlementsGetResponseAllowAutoAcceptInvitesType;
-  value: boolean;
-}
-export type EntitlementsGetResponseCnameSetupAllowedType = "bool";
-export interface EntitlementsGetResponseCnameSetupAllowed {
-  type: EntitlementsGetResponseCnameSetupAllowedType;
-  value: boolean;
-}
-export type EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocationType =
-  "max_count";
-export interface EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocation {
-  type: EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocationType;
-  value: number;
-}
-export type EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIBoolAllocationType =
-  "bool";
-export interface EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIBoolAllocation {
-  type: EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIBoolAllocationType;
-  value: boolean;
-}
-export type EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocationType =
-  "";
-export interface EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocation {
-  type: EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocationType;
-  value?: unknown | null | undefined;
-}
-export type EntitlementsGetResponseCustomEntitlementsItemAllocation =
-  | EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocation
-  | EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIBoolAllocation
-  | EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocation;
-export interface EntitlementsGetResponseCustomEntitlementsItemFeature {
-  key: string;
-}
-export interface EntitlementsGetResponseCustomEntitlementsItem {
-  allocation: EntitlementsGetResponseCustomEntitlementsItemAllocation;
-  feature: EntitlementsGetResponseCustomEntitlementsItemFeature;
-}
-export type EntitlementsGetResponseCustomEntitlementsList =
-  Array<EntitlementsGetResponseCustomEntitlementsItem>;
-export type EntitlementsGetResponseMhsCertificateCountType = "max_count";
-export interface EntitlementsGetResponseMhsCertificateCount {
-  type: EntitlementsGetResponseMhsCertificateCountType;
-  value: number;
-}
-export type EntitlementsGetResponsePartialSetupAllowedType = "bool";
-export interface EntitlementsGetResponsePartialSetupAllowed {
-  type: EntitlementsGetResponsePartialSetupAllowedType;
-  value: boolean;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetEntitlementResponse {
-  allowAddSubdomain: EntitlementsGetResponseAllowAddSubdomain;
-  allowAutoAcceptInvites: EntitlementsGetResponseAllowAutoAcceptInvites;
-  cnameSetupAllowed: EntitlementsGetResponseCnameSetupAllowed;
-  customEntitlements: EntitlementsGetResponseCustomEntitlementsList;
-  mhsCertificateCount: EntitlementsGetResponseMhsCertificateCount;
-  partialSetupAllowed: EntitlementsGetResponsePartialSetupAllowed;
-}
-export interface GetTenantRequest {
-  tenantId: string;
-}
-export interface GetResponseTenantContacts {
-  email?: string | null | undefined;
-  website?: string | null | undefined;
-}
-export type GetResponseTenantLabelsList = Array<string>;
-export interface GetResponseTenantMetadataDnsNsPool {
-  primary?: string | null | undefined;
-  secondary?: string | null | undefined;
-}
-export interface GetResponseTenantMetadataDns {
-  nsPool: GetResponseTenantMetadataDnsNsPool;
-}
-export interface GetResponseTenantMetadata {
-  dns?: GetResponseTenantMetadataDns | null | undefined;
-}
-export type GetResponseTenantUnitsItemUnitMembershipsList = Array<unknown>;
-export interface GetResponseTenantUnitsItem {
-  unitMemberships: GetResponseTenantUnitsItemUnitMembershipsList;
-  unitMetadata: unknown;
-  unitName: string;
-  unitStatus: string;
-  unitTag: string;
-}
-export type GetResponseTenantUnitsList = Array<GetResponseTenantUnitsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetTenantResponse {
-  cdate: string;
-  edate: string;
-  tenantContacts: GetResponseTenantContacts;
-  tenantLabels: GetResponseTenantLabelsList;
-  tenantMetadata: GetResponseTenantMetadata;
-  tenantName: string;
-  tenantNetwork: unknown;
-  tenantStatus: string;
-  tenantTag: string;
-  tenantType: string;
-  tenantUnits: GetResponseTenantUnitsList;
-  customerId?: string | null | undefined;
-}
-export interface AccountsListRequestAccountPubname {
-  /** (case-insensitive) Filter the list of accounts to where the account_pubname contains a particular string. */
-  contains?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the account_pubname ends with a particular string. */
-  endsWith?: string | undefined;
+export type ListAccountsRequestStatus = "active" | "deleted";
+export type ListAccountsRequestOrderBy = "account_name";
+export type ListAccountsRequestDirection = "asc" | "desc";
+export interface ListAccountsRequestAccountPubname {
   /** (case-insensitive) Filter the list of accounts to where the account_pubname starts with a particular string. */
   startsWith?: string | undefined;
-}
-export type AccountsListRequestDirection = "asc" | "desc";
-export interface AccountsListRequestName {
-  /** (case-insensitive) Filter the list of accounts to where the name contains a particular string. */
-  contains?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the name ends with a particular string. */
+  /** (case-insensitive) Filter the list of accounts to where the account_pubname ends with a particular string. */
   endsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the account_pubname contains a particular string. */
+  contains?: string | undefined;
+}
+export interface ListAccountsRequestName {
   /** (case-insensitive) Filter the list of accounts to where the name starts with a particular string. */
   startsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the name ends with a particular string. */
+  endsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the name contains a particular string. */
+  contains?: string | undefined;
 }
-export type AccountsListRequestOrderBy = "account_name";
-export type AccountsListRequestStatus = "active" | "deleted";
 export interface ListAccountsRequest {
+  /** The ID of the tenant whose accounts to list. */
   tenantId: string;
-  accountPubname?: AccountsListRequestAccountPubname | undefined;
+  /** Filter accounts by lifecycle status. Defaults to `active`. */
+  status?: ListAccountsRequestStatus | (string & {}) | undefined;
+  /** Field to order results by. Currently supported values: `account_name`. */
+  orderBy?: ListAccountsRequestOrderBy | (string & {}) | undefined;
   /** Sort direction for the order_by field. Valid values: `asc`, `desc`. Defaults to `asc` when order_by is specified. */
-  direction?: AccountsListRequestDirection | (string & {}) | undefined;
+  direction?: ListAccountsRequestDirection | (string & {}) | undefined;
   /** Whether to calculate and return the exact `result_info.total_size` for cursor pagination. Defaults to true. When false, `total_size` is omitted. */
   includeTotal?: boolean | undefined;
-  name?: AccountsListRequestName | undefined;
-  /** Field to order results by. Currently supported values: `account_name`. */
-  orderBy?: AccountsListRequestOrderBy | (string & {}) | undefined;
+  /** An opaque token returned from the last list response that when provided will retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token. */
+  pageToken?: string | undefined;
   /** The amount of items to return. Defaults to 10. */
   pageSize?: number | undefined;
-  /** An opaque token returned from the last list response that when provided will retrieve the next page. */
-  pageToken?: string | undefined;
-  /** Filter accounts by lifecycle status. Defaults to `active`. */
-  status?: AccountsListRequestStatus | (string & {}) | undefined;
+  accountPubname?: ListAccountsRequestAccountPubname | undefined;
+  name?: ListAccountsRequestName | undefined;
 }
-export type AccountsListResultItemAccountType = "standard" | "enterprise";
-export interface AccountsListResultItemSettings {
-  accessApprovalExpiry: string;
+export type LegacyAccountType = "standard" | "enterprise";
+export interface LegacyAccountSettings {
+  accessApprovalExpiry: string | null;
   apiAccessEnabled: boolean;
   enforceTwoFactor: boolean;
   useAccountCustomNsByDefault: boolean;
 }
-export interface AccountsListResultItem {
-  accountPubname: string;
+export interface LegacyAccount {
+  accountPubname: string | null;
   accountTag: string;
-  accountType: AccountsListResultItemAccountType;
+  accountType: LegacyAccountType;
   createdOn: string;
-  settings: AccountsListResultItemSettings;
+  settings: LegacyAccountSettings;
 }
-export type AccountsListResultList = Array<AccountsListResultItem>;
+export type ListAccountsResponseResult = Array<LegacyAccount>;
 export interface ListAccountsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AccountsListResultList;
+  result: ListAccountsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListAccountTypesRequest {
-  tenantId: string;
-}
-export type AccountTypesListResultList = Array<string>;
-export interface ListAccountTypesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AccountTypesListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListMembershipsRequest {
-  tenantId: string;
-}
-export interface MembershipsListResultItem {
-  userEmail: string;
-  userName: string;
-  userTag: string;
-}
-export type MembershipsListResultList = Array<MembershipsListResultItem>;
-export interface ListMembershipsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: MembershipsListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type GetEntitlementError = CloudflareOpError;
-/** Retrieves the innate and custom entitlement allocations available to this tenant. */
-export const getEntitlement: API.OperationMethod<
-  GetEntitlementRequest,
-  GetEntitlementResponse,
-  GetEntitlementError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetEntitlementRequest>,
-  output: __S(8, __c0, 8) as any as S.Schema<GetEntitlementResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetEntitlement",
-}));
-
-export type GetTenantError = CloudflareOpError;
-/** Retrieves a tenant's identity, status, metadata, contacts, and organizational units. */
-export const getTenant: API.OperationMethod<
-  GetTenantRequest,
-  GetTenantResponse,
-  GetTenantError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetTenantRequest>,
-  output: __S(24, __c1, 8) as any as S.Schema<GetTenantResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetTenant",
-}));
-
 export type ListAccountsError = CloudflareOpError;
-/** Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account response shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts immediately attached to a specific Organization using the modern Account response shape. Use `page_token` and `page_size` for cursor pagination. */
+/** List tenant accounts Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account response shape. Use `GET /organizations/{organization_id}/accounts` to list accounts immediately attached to a specific Organization (or, with `include_descendants=true`, attached anywhere in its subtree) using the modern Account response shape. `include_descendants` does not apply to this endpoint. Use `page_token` and `page_size` for cursor pagination. */
 export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsRequest,
   ListAccountsResponse,
   ListAccountsError,
   CloudflareOpContext,
-  AccountsListResultItem
+  LegacyAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(49, __c3, 1) as any as S.Schema<ListAccountsRequest>,
-    output: __S(53, __c3, 5) as any as S.Schema<ListAccountsResponse>,
+    input: __S(1, __c0, 1) as any as S.Schema<ListAccountsRequest>,
+    output: __S(5, __c0, 5) as any as S.Schema<ListAccountsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -318,219 +146,31 @@ export const listAccounts: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListAccountTypesError = CloudflareOpError;
-/** Lists the account types this tenant is allowed to provision. */
-export const listAccountTypes: API.PaginatedOperationMethod<
-  ListAccountTypesRequest,
-  ListAccountTypesResponse,
-  ListAccountTypesError,
-  CloudflareOpContext,
-  string
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListAccountTypesRequest>,
-    output: __S(65, __c4, 1) as any as S.Schema<ListAccountTypesResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListAccountTypes",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListMembershipsError = CloudflareOpError;
-/** Lists active Cloudflare users with memberships in this tenant. */
-export const listMemberships: API.PaginatedOperationMethod<
-  ListMembershipsRequest,
-  ListMembershipsResponse,
-  ListMembershipsError,
-  CloudflareOpContext,
-  MembershipsListResultItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListMembershipsRequest>,
-    output: __S(83, __c5, 3) as any as S.Schema<ListMembershipsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListMemberships",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.String.pipe(T.Label("tenant_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}/entitlements", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntitlementRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.Boolean,
-        }),
-      ).annotate({ identifier: "EntitlementsGetResponseAllowAddSubdomain" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.Number,
-        }),
-      ).annotate({
-        identifier:
-          "EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocation",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({
-        identifier:
-          "EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocation",
-      });
-    case 4:
-      return S.Union([__S(2, __c0, 2), __S(1, __c0, 1), __S(3, __c0, 3)]);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-        }),
-      ).annotate({ identifier: "EntitlementsGetResponseCustomEntitlementsItemFeature" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          allocation: __S(4, __c0, 4),
-          feature: __S(5, __c0, 5),
-        }),
-      ).annotate({ identifier: "EntitlementsGetResponseCustomEntitlementsItem" });
-    case 7:
-      return S.Array(__S(6, __c0, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          allowAddSubdomain: __S(1, __c0, 1).pipe(T.Body("allow_add_subdomain")),
-          allowAutoAcceptInvites: __S(1, __c0, 1).pipe(T.Body("allow_auto_accept_invites")),
-          cnameSetupAllowed: __S(1, __c0, 1).pipe(T.Body("cname_setup_allowed")),
-          customEntitlements: __S(7, __c0, 7).pipe(T.Body("custom_entitlements")),
-          mhsCertificateCount: __S(2, __c0, 2).pipe(T.Body("mhs_certificate_count")),
-          partialSetupAllowed: __S(1, __c0, 1).pipe(T.Body("partial_setup_allowed")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntitlementResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tenantId: S.String.pipe(T.Label("tenant_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTenantRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.NullOr(S.String)),
-          website: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetResponseTenantContacts" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          primary: S.optional(S.NullOr(S.String)),
-          secondary: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetResponseTenantMetadataDnsNsPool" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          nsPool: __S(18, __c1, 2).pipe(T.Body("ns_pool")),
-        }),
-      ).annotate({ identifier: "GetResponseTenantMetadataDns" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dns: S.optional(S.NullOr(__S(19, __c1, 3))),
-        }),
-      ).annotate({ identifier: "GetResponseTenantMetadata" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          unitMemberships: __S(21, __c1, 5).pipe(T.Body("unit_memberships")),
-          unitMetadata: S.Unknown.pipe(T.Body("unit_metadata")),
-          unitName: S.String.pipe(T.Body("unit_name")),
-          unitStatus: S.String.pipe(T.Body("unit_status")),
-          unitTag: S.String.pipe(T.Body("unit_tag")),
-        }),
-      ).annotate({ identifier: "GetResponseTenantUnitsItem" });
-    case 7:
-      return S.Array(__S(22, __c1, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          cdate: S.String,
-          edate: S.String,
-          tenantContacts: __S(17, __c1, 1).pipe(T.Body("tenant_contacts")),
-          tenantLabels: __S(32, __c2, 0).pipe(T.Body("tenant_labels")),
-          tenantMetadata: __S(20, __c1, 4).pipe(T.Body("tenant_metadata")),
-          tenantName: S.String.pipe(T.Body("tenant_name")),
-          tenantNetwork: S.Unknown.pipe(T.Body("tenant_network")),
-          tenantStatus: S.String.pipe(T.Body("tenant_status")),
-          tenantTag: S.String.pipe(T.Body("tenant_tag")),
-          tenantType: S.String.pipe(T.Body("tenant_type")),
-          tenantUnits: __S(23, __c1, 7).pipe(T.Body("tenant_units")),
-          customerId: S.optional(S.NullOr(S.String).pipe(T.Body("customer_id"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTenantResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          contains: S.optional(S.String),
-          endsWith: S.optional(S.String),
           startsWith: S.optional(S.String),
+          endsWith: S.optional(S.String),
+          contains: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccountsListRequestAccountPubname" });
+      ).annotate({ identifier: "ListAccountsRequestAccountPubname" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           tenantId: S.String.pipe(T.Label("tenant_id")),
-          accountPubname: S.optional(
-            __S(48, __c3, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
-          ),
+          status: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
           direction: S.optional(S.String.pipe(T.Query())),
           includeTotal: S.optional(S.Boolean.pipe(T.Query("include_total"))),
-          name: S.optional(__S(48, __c3, 0).pipe(T.DeepQuery("name"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          status: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          accountPubname: S.optional(
+            __S(0, __c0, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
+          ),
+          name: S.optional(__S(0, __c0, 0).pipe(T.DeepQuery("name"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}/accounts", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -538,79 +178,31 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessApprovalExpiry: S.String.pipe(T.Body("access_approval_expiry")),
+          accessApprovalExpiry: S.NullOr(S.String).pipe(T.Body("access_approval_expiry")),
           apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
           enforceTwoFactor: S.Boolean.pipe(T.Body("enforce_two_factor")),
           useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
         }),
-      ).annotate({ identifier: "AccountsListResultItemSettings" });
+      ).annotate({ identifier: "LegacyAccountSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accountPubname: S.String.pipe(T.Body("account_pubname")),
+          accountPubname: S.NullOr(S.String).pipe(T.Body("account_pubname")),
           accountTag: S.String.pipe(T.Body("account_tag")),
           accountType: S.String.pipe(T.Body("account_type")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          settings: __S(50, __c3, 2),
+          settings: __S(2, __c0, 2),
         }),
-      ).annotate({ identifier: "AccountsListResultItem" });
+      ).annotate({ identifier: "LegacyAccount" });
     case 4:
-      return S.Array(__S(51, __c3, 3));
+      return S.Array(__S(3, __c0, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(52, __c3, 4).pipe(T.EnvelopePayload()),
+          result: __S(4, __c0, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccountsResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tenantId: S.String.pipe(T.Label("tenant_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}/account_types", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAccountTypesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(32, __c2, 0).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAccountTypesResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tenantId: S.String.pipe(T.Label("tenant_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/tenants/{tenant_id}/memberships", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMembershipsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          userEmail: S.String.pipe(T.Body("user_email")),
-          userName: S.String.pipe(T.Body("user_name")),
-          userTag: S.String.pipe(T.Body("user_tag")),
-        }),
-      ).annotate({ identifier: "MembershipsListResultItem" });
-    case 2:
-      return S.Array(__S(81, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(82, __c5, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMembershipsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

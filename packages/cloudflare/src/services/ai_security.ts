@@ -84,7 +84,6 @@ export interface GetAiSecurityRequest {
   /** Defines the zone. */
   zoneId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAiSecurityResponse {
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | null | undefined;
@@ -93,50 +92,48 @@ export interface GetCustomTopicRequest {
   /** Defines the zone. */
   zoneId: string;
 }
-export interface CustomTopicsGetResponseTopicsItem {
+export interface CustomTopic {
   /** Unique label identifier. Must contain only lowercase letters (a-z), digits (0-9), and hyphens. */
   label: string;
   /** Description of the topic category. Must contain 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. */
   topic: string;
 }
-export type CustomTopicsGetResponseTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Custom topic categories for AI Security for Apps content detection. */
+export type GetCustomTopicResponseTopics = Array<CustomTopic>;
 export interface GetCustomTopicResponse {
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsGetResponseTopicsList | null | undefined;
+  topics?: GetCustomTopicResponseTopics | null | undefined;
 }
-export interface PutAiSecurityRequest {
+export interface UpdateAiSecurityRequest {
   /** Defines the zone. */
   zoneId: string;
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PutAiSecurityResponse {
+export interface UpdateAiSecurityResponse {
   /** Whether AI Security for Apps is enabled on the zone. */
   enabled?: boolean | null | undefined;
 }
-export type CustomTopicsUpdateRequestTopicsItem = CustomTopicsGetResponseTopicsItem;
-export type CustomTopicsUpdateRequestTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
-export interface PutCustomTopicRequest {
+/** Custom topic categories for AI Security for Apps content detection. */
+export type UpdateCustomTopicRequestTopics = Array<CustomTopic>;
+export interface UpdateCustomTopicRequest {
   /** Defines the zone. */
   zoneId: string;
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsUpdateRequestTopicsList | undefined;
+  topics?: UpdateCustomTopicRequestTopics | undefined;
 }
-export type CustomTopicsUpdateResponseTopicsItem = CustomTopicsGetResponseTopicsItem;
-export type CustomTopicsUpdateResponseTopicsList = Array<CustomTopicsGetResponseTopicsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PutCustomTopicResponse {
+/** Custom topic categories for AI Security for Apps content detection. */
+export type UpdateCustomTopicResponseTopics = Array<CustomTopic>;
+export interface UpdateCustomTopicResponse {
   /** Custom topic categories for AI Security for Apps content detection. */
-  topics?: CustomTopicsUpdateResponseTopicsList | null | undefined;
+  topics?: UpdateCustomTopicResponseTopics | null | undefined;
 }
 export type GetAiSecurityError =
   | AiSecurityNotEntitled
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Get the current AI Security for Apps status for the zone. While enabled, Cloudflare scans prompts sent to endpoints labeled `cf-llm` for personally identifiable information, unsafe topics, and prompt injection attempts. */
+/** Get the AI Security for Apps status for a zone. Get the current AI Security for Apps status for the zone. While enabled, Cloudflare scans prompts sent to endpoints labeled `cf-llm` for personally identifiable information, unsafe topics, and prompt injection attempts. */
 export const getAiSecurity: API.OperationMethod<
   GetAiSecurityRequest,
   GetAiSecurityResponse,
@@ -158,7 +155,7 @@ export type GetCustomTopicError =
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Get the custom topic categories defined for the zone. While AI Security for Apps is enabled, it scores every incoming prompt against these topics and writes the scores to the `cf.llm.prompt.custom_topic_categories` field, keyed by topic label. Topics can be configured while the detection is disabled, but no prompt is scored until you enable it. */
+/** Get the AI Security for Apps custom topics of a zone. Get the custom topic categories defined for the zone. While AI Security for Apps is enabled, it scores every incoming prompt against these topics and writes the scores to the `cf.llm.prompt.custom_topic_categories` field, keyed by topic label. Topics can be configured while the detection is disabled, but no prompt is scored until you enable it. */
 export const getCustomTopic: API.OperationMethod<
   GetCustomTopicRequest,
   GetCustomTopicResponse,
@@ -175,48 +172,48 @@ export const getCustomTopic: API.OperationMethod<
   span: "GetCustomTopic",
 }));
 
-export type PutAiSecurityError =
+export type UpdateAiSecurityError =
   | AiSecurityNotEntitled
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as `cf.llm.prompt.*` fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate. */
-export const putAiSecurity: API.OperationMethod<
-  PutAiSecurityRequest,
-  PutAiSecurityResponse,
-  PutAiSecurityError,
+/** Update the AI Security for Apps status for a zone. Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as `cf.llm.prompt.*` fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate. */
+export const updateAiSecurity: API.OperationMethod<
+  UpdateAiSecurityRequest,
+  UpdateAiSecurityResponse,
+  UpdateAiSecurityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<PutAiSecurityRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<PutAiSecurityResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<UpdateAiSecurityRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<UpdateAiSecurityResponse>,
   errors: [AiSecurityNotEntitled, ZoneNotAuthorized, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutAiSecurity",
+  span: "UpdateAiSecurity",
 }));
 
-export type PutCustomTopicError =
+export type UpdateCustomTopicError =
   | AiSecurityNotEntitled
   | ZoneNotAuthorized
   | Forbidden
   | CloudflareOpError;
-/** Update the custom topic list of the zone, overwriting it entirely with the topics in the request, so include every topic you want to keep. Changes can take up to a minute to propagate. Each entry has a `label`, used to reference the topic in rule expressions and analytics, and a `topic` description, which the classifier scores prompts against while AI Security for Apps is enabled. The following rules apply: - A zone can hold at most 20 topics. - `label` must be 2-20 characters, using only lowercase letters (a-z), digits (0-9), and hyphens. - `topic` must be 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. - Labels must be unique within the zone, and so must topic descriptions. */
-export const putCustomTopic: API.OperationMethod<
-  PutCustomTopicRequest,
-  PutCustomTopicResponse,
-  PutCustomTopicError,
+/** Update the AI Security for Apps custom topics of a zone. Update the custom topic list of the zone, overwriting it entirely with the topics in the request, so include every topic you want to keep. Changes can take up to a minute to propagate. Each entry has a `label`, used to reference the topic in rule expressions and analytics, and a `topic` description, which the classifier scores prompts against while AI Security for Apps is enabled. The following rules apply: - A zone can hold at most 20 topics. - `label` must be 2-20 characters, using only lowercase letters (a-z), digits (0-9), and hyphens. - `topic` must be 2-50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed. - Labels must be unique within the zone, and so must topic descriptions. */
+export const updateCustomTopic: API.OperationMethod<
+  UpdateCustomTopicRequest,
+  UpdateCustomTopicResponse,
+  UpdateCustomTopicError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutCustomTopicRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<PutCustomTopicResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateCustomTopicRequest>,
+  output: __S(14, __c3, 2) as any as S.Schema<UpdateCustomTopicResponse>,
   errors: [AiSecurityNotEntitled, ZoneNotAuthorized, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutCustomTopic",
+  span: "UpdateCustomTopic",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -260,7 +257,7 @@ function __c3(j: number): any {
           label: S.String,
           topic: S.String,
         }),
-      ).annotate({ identifier: "CustomTopicsGetResponseTopicsItem" });
+      ).annotate({ identifier: "CustomTopic" });
     case 1:
       return S.Array(__S(12, __c3, 0));
     case 2:
@@ -279,7 +276,7 @@ function __c4(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/ai-security/settings", code: 200 })),
-      ).annotate({ identifier: "PutAiSecurityRequest" });
+      ).annotate({ identifier: "UpdateAiSecurityRequest" });
   }
 }
 function __c5(j: number): any {
@@ -292,7 +289,7 @@ function __c5(j: number): any {
         }).pipe(
           T.Http({ method: "PUT", uri: "/zones/{zone_id}/ai-security/custom-topics", code: 200 }),
         ),
-      ).annotate({ identifier: "PutCustomTopicRequest" });
+      ).annotate({ identifier: "UpdateCustomTopicRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

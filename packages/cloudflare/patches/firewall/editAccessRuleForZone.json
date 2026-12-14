@@ -1,0 +1,28 @@
+{
+  "description": "Align firewall#AccessRulesEditForZone with distilled cloudflare/firewall patchAccessRuleForZone. openapi.json gives PATCH /zones/{zone_id}/firewall/access_rules/rules/{rule_id} only `mode` and `notes`; the frozen docs page (`api/resources/firewall/subresources/access_rules/methods/edit/index.md`, one `PATCH /{accounts_or_zones}/{account_or_zone_id}/firewall/access_rules/rules/{rule_id}` route) lists a required `configuration` for both scopes, the account twin has it, and the SDK before #2807 sent it on the zone route.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneUpdateAnIpAccessRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.firewall#AccessRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.firewall#Forbidden"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneUpdateAnIpAccessRuleRequest/members/configuration",
+      "value": {
+        "target": "com.cloudflare.firewall#FirewallConfiguration",
+        "traits": {
+          "smithy.api#documentation": "The rule configuration.",
+          "smithy.api#required": {}
+        }
+      }
+    }
+  ]
+}

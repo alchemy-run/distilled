@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#DevicesList with distilled cloudflare/zero-trust listDevices",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

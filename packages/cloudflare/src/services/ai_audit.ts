@@ -29,99 +29,104 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Array of domain hostnames to fetch robots.txt for. Each domain must end with the zone name. Maximum 25 domains per request. */
+export type BulkGetRobotsRequestBody = Array<string>;
+export interface BulkGetRobotsRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+  body: BulkGetRobotsRequestBody;
+}
+/** List of sitemap URLs found in robots.txt. */
+export type RobotsRulesSitemaps = Array<string>;
+/** List of allowed path patterns. */
+export type UserAgentRulesAllow = Array<string>;
+/** Whether AI input usage is permitted. */
+export type ContentSignalAiInput = "yes" | "no";
+/** Whether AI training is permitted. */
+export type ContentSignalAiTrain = "yes" | "no";
+/** Whether search indexing is permitted. */
+export type ContentSignalSearch = "yes" | "no";
+/** Content signal directives from robots.txt. */
+export interface ContentSignal {
+  /** Whether AI input usage is permitted. */
+  aiInput?: ContentSignalAiInput | null | undefined;
+  /** Whether AI training is permitted. */
+  aiTrain?: ContentSignalAiTrain | null | undefined;
+  /** Whether search indexing is permitted. */
+  search?: ContentSignalSearch | null | undefined;
+}
+/** List of disallowed path patterns. */
+export type UserAgentRulesDisallow = Array<string>;
+/** Parsed rules for a specific user-agent. */
+export interface UserAgentRules {
+  /** List of allowed path patterns. */
+  allow: UserAgentRulesAllow;
+  /** Content signal directives from robots.txt. */
+  contentSignals?: ContentSignal | null | undefined;
+  /** Crawl delay in seconds. */
+  crawlDelay?: number | null | undefined;
+  /** List of disallowed path patterns. */
+  disallow: UserAgentRulesDisallow;
+}
+/** Map of user-agent string to its parsed rules. */
+export type RobotsRulesUserAgents = { [key: string]: UserAgentRules | undefined };
+/** Parsed robots.txt rules for a single domain. */
+export interface RobotsRules {
+  /** List of sitemap URLs found in robots.txt. */
+  sitemaps?: RobotsRulesSitemaps | null | undefined;
+  /** HTTP status code from fetching the robots.txt file. */
+  status?: number | null | undefined;
+  /** Map of user-agent string to its parsed rules. */
+  userAgents: RobotsRulesUserAgents;
+}
+/** Map of hostname to parsed robots.txt rules. */
+export type BulkRobotsRules = { [key: string]: RobotsRules | undefined };
+export type BulkGetRobotsResponse = BulkRobotsRules;
 export interface GetRobotRequest {
+  /** Identifier of the zone. */
   zoneId: string;
   /** Optional subdomain to fetch robots.txt for. If omitted, fetches robots.txt for the zone apex domain. */
   subdomain?: string | undefined;
 }
-export type GetRobotResponseUserAgentsValueAllowList = Array<string>;
-export type GetRobotResponseUserAgentsValueDisallowList = Array<string>;
-export type GetRobotResponseUserAgentsValueContentSignalsAiInput = "yes" | "no";
-export type GetRobotResponseUserAgentsValueContentSignalsAiTrain = "yes" | "no";
-export type GetRobotResponseUserAgentsValueContentSignalsSearch = "yes" | "no";
-export interface GetRobotResponseUserAgentsValueContentSignals {
-  /** Whether AI input usage is permitted. */
-  aiInput?: GetRobotResponseUserAgentsValueContentSignalsAiInput | null | undefined;
-  /** Whether AI training is permitted. */
-  aiTrain?: GetRobotResponseUserAgentsValueContentSignalsAiTrain | null | undefined;
-  /** Whether search indexing is permitted. */
-  search?: GetRobotResponseUserAgentsValueContentSignalsSearch | null | undefined;
-}
-export interface GetRobotResponseUserAgentsValue {
-  /** List of allowed path patterns. */
-  allow: GetRobotResponseUserAgentsValueAllowList;
-  /** List of disallowed path patterns. */
-  disallow: GetRobotResponseUserAgentsValueDisallowList;
-  /** Content signal directives from robots.txt. */
-  contentSignals?: GetRobotResponseUserAgentsValueContentSignals | null | undefined;
-  /** Crawl delay in seconds. */
-  crawlDelay?: number | null | undefined;
-}
-export type GetRobotResponseUserAgentsMap = {
-  [key: string]: GetRobotResponseUserAgentsValue | undefined;
-};
-export type GetRobotResponseSitemapsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** List of sitemap URLs found in robots.txt. */
+export type GetRobotResponseSitemaps = Array<string>;
+/** Map of user-agent string to its parsed rules. */
+export type GetRobotResponseUserAgents = { [key: string]: UserAgentRules | undefined };
 export interface GetRobotResponse {
-  /** Map of user-agent string to its parsed rules. */
-  userAgents: GetRobotResponseUserAgentsMap;
   /** List of sitemap URLs found in robots.txt. */
-  sitemaps?: GetRobotResponseSitemapsList | null | undefined;
+  sitemaps?: GetRobotResponseSitemaps | null | undefined;
   /** HTTP status code from fetching the robots.txt file. */
   status?: number | null | undefined;
-}
-export type RobotsBulkGetRequestBodyList = Array<string>;
-export interface RobotsBulkGetRequest {
-  zoneId: string;
-  /** Array of domain hostnames to fetch robots.txt for. Each domain must end with the zone name. Maximum 25 domains per request. */
-  body: RobotsBulkGetRequestBodyList;
-}
-export type RobotsBulkGetResultValueUserAgentsValueAllowList = Array<string>;
-export type RobotsBulkGetResultValueUserAgentsValueDisallowList = Array<string>;
-export type RobotsBulkGetResultValueUserAgentsValueContentSignalsAiInput = "yes" | "no";
-export type RobotsBulkGetResultValueUserAgentsValueContentSignalsAiTrain = "yes" | "no";
-export type RobotsBulkGetResultValueUserAgentsValueContentSignalsSearch = "yes" | "no";
-export interface RobotsBulkGetResultValueUserAgentsValueContentSignals {
-  /** Whether AI input usage is permitted. */
-  aiInput?: RobotsBulkGetResultValueUserAgentsValueContentSignalsAiInput | null | undefined;
-  /** Whether AI training is permitted. */
-  aiTrain?: RobotsBulkGetResultValueUserAgentsValueContentSignalsAiTrain | null | undefined;
-  /** Whether search indexing is permitted. */
-  search?: RobotsBulkGetResultValueUserAgentsValueContentSignalsSearch | null | undefined;
-}
-export interface RobotsBulkGetResultValueUserAgentsValue {
-  /** List of allowed path patterns. */
-  allow: RobotsBulkGetResultValueUserAgentsValueAllowList;
-  /** List of disallowed path patterns. */
-  disallow: RobotsBulkGetResultValueUserAgentsValueDisallowList;
-  /** Content signal directives from robots.txt. */
-  contentSignals?: RobotsBulkGetResultValueUserAgentsValueContentSignals | null | undefined;
-  /** Crawl delay in seconds. */
-  crawlDelay?: number | null | undefined;
-}
-export type RobotsBulkGetResultValueUserAgentsMap = {
-  [key: string]: RobotsBulkGetResultValueUserAgentsValue | undefined;
-};
-export type RobotsBulkGetResultValueSitemapsList = Array<string>;
-export interface RobotsBulkGetResultValue {
   /** Map of user-agent string to its parsed rules. */
-  userAgents: RobotsBulkGetResultValueUserAgentsMap;
-  /** List of sitemap URLs found in robots.txt. */
-  sitemaps?: RobotsBulkGetResultValueSitemapsList | null | undefined;
-  /** HTTP status code from fetching the robots.txt file. */
-  status?: number | null | undefined;
+  userAgents: GetRobotResponseUserAgents;
 }
-export type RobotsBulkGetResultMap = { [key: string]: RobotsBulkGetResultValue | undefined };
-export type RobotsBulkGetResponse = RobotsBulkGetResultMap;
+export type BulkGetRobotsError = CloudflareOpError;
+/** Bulk get robots.txt rules Fetches and parses robots.txt files for multiple domains within a zone in a single request. Each domain must belong to the specified zone. Results are keyed by hostname. */
+export const bulkGetRobots: API.OperationMethod<
+  BulkGetRobotsRequest,
+  BulkGetRobotsResponse,
+  BulkGetRobotsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<BulkGetRobotsRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<BulkGetRobotsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkGetRobots",
+}));
+
 export type GetRobotError = CloudflareOpError;
-/** Fetches and parses the robots.txt file for a zone or a specific subdomain within the zone. Returns parsed user-agent rules, content signals, and sitemaps. */
+/** Get robots.txt rules Fetches and parses the robots.txt file for a zone or a specific subdomain within the zone. Returns parsed user-agent rules, content signals, and sitemaps. */
 export const getRobot: API.OperationMethod<
   GetRobotRequest,
   GetRobotResponse,
   GetRobotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetRobotRequest>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetRobotRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<GetRobotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -131,24 +136,6 @@ export const getRobot: API.OperationMethod<
   span: "GetRobot",
 }));
 
-export type RobotsBulkGetError = CloudflareOpError;
-/** Fetches and parses robots.txt files for multiple domains within a zone in a single request. Each domain must belong to the specified zone. Results are keyed by hostname. */
-export const robotsBulkGet: API.OperationMethod<
-  RobotsBulkGetRequest,
-  RobotsBulkGetResponse,
-  RobotsBulkGetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<RobotsBulkGetRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RobotsBulkGetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RobotsBulkGet",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -156,9 +143,17 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          subdomain: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/ai-audit/robots", code: 200 })),
-      ).annotate({ identifier: "GetRobotRequest" });
+          body: __S(8, __c1, 0).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/zones/{zone_id}/ai-audit/robots/bulk", code: 200 }),
+        ),
+      ).annotate({ identifier: "BulkGetRobotsRequest" });
+    case 1:
+      return S.Record(S.String, __S(12, __c1, 4));
+    case 2:
+      return S.suspend(() => __S(1, __c0, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "BulkGetRobotsResponse",
+      });
   }
 }
 function __c1(j: number): any {
@@ -172,26 +167,26 @@ function __c1(j: number): any {
           aiTrain: S.optional(S.NullOr(S.String).pipe(T.Body("ai-train"))),
           search: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetRobotResponseUserAgentsValueContentSignals" });
+      ).annotate({ identifier: "ContentSignal" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           allow: __S(8, __c1, 0),
-          disallow: __S(8, __c1, 0),
           contentSignals: S.optional(S.NullOr(__S(9, __c1, 1))),
           crawlDelay: S.optional(S.NullOr(S.Number)),
+          disallow: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "GetRobotResponseUserAgentsValue" });
+      ).annotate({ identifier: "UserAgentRules" });
     case 3:
       return S.Record(S.String, __S(10, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          userAgents: __S(11, __c1, 3),
           sitemaps: S.optional(S.NullOr(__S(8, __c1, 0))),
           status: S.optional(S.NullOr(S.Number)),
+          userAgents: __S(11, __c1, 3),
         }),
-      ).annotate({ identifier: "GetRobotResponse" });
+      ).annotate({ identifier: "RobotsRules" });
   }
 }
 function __c2(j: number): any {
@@ -200,17 +195,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(8, __c1, 0).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/zones/{zone_id}/ai-audit/robots/bulk", code: 200 }),
-        ),
-      ).annotate({ identifier: "RobotsBulkGetRequest" });
-    case 1:
-      return S.Record(S.String, __S(12, __c1, 4));
-    case 2:
-      return S.suspend(() => __S(17, __c2, 1).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "RobotsBulkGetResponse",
-      });
+          subdomain: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/ai-audit/robots", code: 200 })),
+      ).annotate({ identifier: "GetRobotRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1,0 +1,20 @@
+{
+  "description": "Align email_routing#RulesCatchAllsUpdate with distilled cloudflare/email-routing putRuleCatchAll",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.email_routing#UpdateRuleCatchAll/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.email_routing#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.email_routing#DestinationNotVerified"
+        },
+        {
+          "target": "com.cloudflare.email_routing#WorkerScriptNotFound"
+        }
+      ]
+    }
+  ]
+}

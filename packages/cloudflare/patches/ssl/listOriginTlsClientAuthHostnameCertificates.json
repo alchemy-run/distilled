@@ -1,0 +1,22 @@
+{
+  "description": "Align origin_tls_client_auth#HostnameCertificatesList with distilled cloudflare/origin-tls-client-auth listHostnameCertificates",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListOriginTlsClientAuthHostnameCertificates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListOriginTlsClientAuthHostnameCertificates/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

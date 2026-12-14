@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#LabelsUserDelete with distilled cloudflare/api-gateway deleteLabelUser",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#DeleteLabelUser/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#LabelNotFound"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

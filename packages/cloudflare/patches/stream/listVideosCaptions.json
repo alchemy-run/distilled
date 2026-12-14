@@ -1,0 +1,13 @@
+{
+  "description": "Align stream#CaptionsGet with distilled cloudflare/stream getCaption",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#ListVideosCaptions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

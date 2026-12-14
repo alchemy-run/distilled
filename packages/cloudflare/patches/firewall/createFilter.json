@@ -1,0 +1,13 @@
+{
+  "description": "Align filters#Create with distilled cloudflare/filters createFilter",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#CreateFilter/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

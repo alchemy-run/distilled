@@ -102,37 +102,37 @@ export class InvalidHealthcheckEndpoint
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type EndpointHealthchecksCreateRequestCheckType = "icmp";
+/** type of check to perform */
+export type CheckType = "icmp";
 export interface CreateEndpointHealthcheckRequest {
   /** Identifier */
   accountId: string;
   /** type of check to perform */
-  checkType: EndpointHealthchecksCreateRequestCheckType | (string & {});
+  checkType: CheckType | (string & {});
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | undefined;
 }
-export type EndpointHealthchecksCreateResponseCheckType = "icmp";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateEndpointHealthcheckResponse {
   /** type of check to perform */
-  checkType: EndpointHealthchecksCreateResponseCheckType;
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
-  /** UUID. */
-  id?: string | null | undefined;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
+  id: string;
 }
-export type TraceroutesCreateRequestTargetsList = Array<string>;
-export type TraceroutesCreateRequestColosList = Array<string>;
-export type TraceroutesCreateRequestOptionsPacketType = "icmp" | "tcp" | "udp" | "gre" | "gre+icmp";
-export interface TraceroutesCreateRequestOptions {
+/** If no source colo names specified, all colos will be used. China colos are unavailable for traceroutes. */
+export type MagicTransitColos = Array<string>;
+/** Type of packet sent. */
+export type PacketType = "icmp" | "tcp" | "udp" | "gre" | "gre+icmp";
+export interface MagicTransitOptions {
   /** Max TTL. */
   maxTtl?: number | undefined;
   /** Type of packet sent. */
-  packetType?: TraceroutesCreateRequestOptionsPacketType | (string & {}) | undefined;
+  packetType?: PacketType | (string & {}) | undefined;
   /** Number of packets sent at each TTL. */
   packetsPerTtl?: number | undefined;
   /** For UDP and TCP, specifies the destination port. For ICMP, specifies the initial ICMP sequence value. Default value 0 will choose the best value to use for each protocol. */
@@ -140,34 +140,37 @@ export interface TraceroutesCreateRequestOptions {
   /** Set the time (in seconds) to wait for a response to a probe. */
   waitTime?: number | undefined;
 }
+export type MagicTransitTargets = Array<string>;
 export interface CreateTracerouteRequest {
   /** Identifier */
   accountId: string;
-  targets: TraceroutesCreateRequestTargetsList;
   /** If no source colo names specified, all colos will be used. China colos are unavailable for traceroutes. */
-  colos?: TraceroutesCreateRequestColosList | undefined;
-  options?: TraceroutesCreateRequestOptions | undefined;
+  colos?: MagicTransitColos | undefined;
+  options?: MagicTransitOptions | undefined;
+  targets: MagicTransitTargets;
 }
-export interface TraceroutesCreateResultItemColosItemColo {
+export interface MagicTransitColo {
   /** Source colo city. */
   city?: string | null | undefined;
   /** Source colo name. */
   name?: string | null | undefined;
 }
-export type TraceroutesCreateResultItemColosItemError =
+/** Errors resulting from collecting traceroute from colo to target. */
+export type MagicTransitError =
   | ""
   | "Could not gather traceroute data: Code 1"
   | "Could not gather traceroute data: Code 2"
   | "Could not gather traceroute data: Code 3"
   | "Could not gather traceroute data: Code 4";
-export type TraceroutesCreateResultItemColosItemHopsItemNodesItemLabelsList = Array<string>;
-export interface TraceroutesCreateResultItemColosItemHopsItemNodesItem {
+/** Field appears if there is an additional annotation printed when the probe returns. Field also appears when running a GRE+ICMP traceroute to denote which traceroute a node comes from. */
+export type MagicTransitLabels = Array<string>;
+export interface NodeResult {
   /** AS number associated with the node object. */
   asn?: string | null | undefined;
   /** IP address of the node. */
   ip?: string | null | undefined;
   /** Field appears if there is an additional annotation printed when the probe returns. Field also appears when running a GRE+ICMP traceroute to denote which traceroute a node comes from. */
-  labels?: TraceroutesCreateResultItemColosItemHopsItemNodesItemLabelsList | null | undefined;
+  labels?: MagicTransitLabels | null | undefined;
   /** Maximum RTT in ms. */
   maxRttMs?: number | null | undefined;
   /** Mean RTT in ms. */
@@ -181,11 +184,11 @@ export interface TraceroutesCreateResultItemColosItemHopsItemNodesItem {
   /** Standard deviation of the RTTs in ms. */
   stdDevRttMs?: number | null | undefined;
 }
-export type TraceroutesCreateResultItemColosItemHopsItemNodesList =
-  Array<TraceroutesCreateResultItemColosItemHopsItemNodesItem>;
-export interface TraceroutesCreateResultItemColosItemHopsItem {
+/** An array of node objects. */
+export type HopResultNodes = Array<NodeResult>;
+export interface HopResult {
   /** An array of node objects. */
-  nodes?: TraceroutesCreateResultItemColosItemHopsItemNodesList | null | undefined;
+  nodes?: HopResultNodes | null | undefined;
   /** Number of packets where no response was received. */
   packetsLost?: number | null | undefined;
   /** Number of packets sent with specified TTL. */
@@ -193,28 +196,26 @@ export interface TraceroutesCreateResultItemColosItemHopsItem {
   /** The time to live (TTL). */
   packetsTtl?: number | null | undefined;
 }
-export type TraceroutesCreateResultItemColosItemHopsList =
-  Array<TraceroutesCreateResultItemColosItemHopsItem>;
-export interface TraceroutesCreateResultItemColosItem {
-  colo?: TraceroutesCreateResultItemColosItemColo | null | undefined;
+export type ColoResultHops = Array<HopResult>;
+export interface ColoResult {
+  colo?: MagicTransitColo | null | undefined;
   /** Errors resulting from collecting traceroute from colo to target. */
-  error?: TraceroutesCreateResultItemColosItemError | null | undefined;
-  hops?: TraceroutesCreateResultItemColosItemHopsList | null | undefined;
+  error?: MagicTransitError | null | undefined;
+  hops?: ColoResultHops | null | undefined;
   /** Aggregated statistics from all hops about the target. */
   targetSummary?: unknown | null | undefined;
   /** Total time of traceroute in ms. */
   tracerouteTimeMs?: number | null | undefined;
 }
-export type TraceroutesCreateResultItemColosList = Array<TraceroutesCreateResultItemColosItem>;
-export interface TraceroutesCreateResultItem {
-  colos?: TraceroutesCreateResultItemColosList | null | undefined;
+export type TargetResultColos = Array<ColoResult>;
+export interface TargetResult {
+  colos?: TargetResultColos | null | undefined;
   /** The target hostname, IPv6, or IPv6 address. */
   target?: string | null | undefined;
 }
-export type TraceroutesCreateResultList = Array<TraceroutesCreateResultItem>;
+export type CreateTracerouteResponseResult = Array<TargetResult>;
 export interface CreateTracerouteResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TraceroutesCreateResultList;
+  result: CreateTracerouteResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -224,72 +225,81 @@ export interface DeleteEndpointHealthcheckRequest {
   /** UUID. */
   id: string;
 }
-export interface DeleteEndpointHealthcheckResponse {}
+export interface MagicTransitMessageSource {
+  pointer?: string | null | undefined;
+}
+export interface MagicTransitMessage {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: MagicTransitMessageSource | null | undefined;
+}
+export type MagicTransitMessages = Array<MagicTransitMessage>;
+export interface DeleteEndpointHealthcheckResponse {
+  errors: MagicTransitMessages;
+  messages: MagicTransitMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
 export interface GetEndpointHealthcheckRequest {
   /** Identifier */
   accountId: string;
   /** UUID. */
   id: string;
 }
-export type EndpointHealthchecksGetResponseCheckType = "icmp";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetEndpointHealthcheckResponse {
   /** type of check to perform */
-  checkType: EndpointHealthchecksGetResponseCheckType;
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
-  /** UUID. */
-  id?: string | null | undefined;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
+  id: string;
 }
 export interface ListEndpointHealthchecksRequest {
   /** Identifier */
   accountId: string;
 }
-export type EndpointHealthchecksListResultItemCheckType = "icmp";
-export interface EndpointHealthchecksListResultItem {
+export interface EndpointHealthCheckResponse {
   /** type of check to perform */
-  checkType: EndpointHealthchecksListResultItemCheckType;
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
-  /** UUID. */
-  id?: string | null | undefined;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
+  id: string;
 }
-export type EndpointHealthchecksListResultList = Array<EndpointHealthchecksListResultItem>;
-export type ListEndpointHealthchecksResponse = EndpointHealthchecksListResultList;
-export type EndpointHealthchecksUpdateRequestCheckType = "icmp";
+export type ListEndpointHealthchecksResponseResult = Array<EndpointHealthCheckResponse>;
+export type ListEndpointHealthchecksResponse = ListEndpointHealthchecksResponseResult;
 export interface UpdateEndpointHealthcheckRequest {
   /** Identifier */
   accountId: string;
   /** UUID. */
   id: string;
   /** type of check to perform */
-  checkType: EndpointHealthchecksUpdateRequestCheckType | (string & {});
+  checkType: CheckType | (string & {});
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | undefined;
 }
-export type EndpointHealthchecksUpdateResponseCheckType = "icmp";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateEndpointHealthcheckResponse {
   /** type of check to perform */
-  checkType: EndpointHealthchecksUpdateResponseCheckType;
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
-  /** UUID. */
-  id?: string | null | undefined;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
+  id: string;
 }
 export type CreateEndpointHealthcheckError =
   | InvalidHealthcheckEndpoint
   | Forbidden
   | CloudflareOpError;
-/** Create Endpoint Health Check. */
+/** Endpoint Health Check Create Endpoint Health Check. */
 export const createEndpointHealthcheck: API.OperationMethod<
   CreateEndpointHealthcheckRequest,
   CreateEndpointHealthcheckResponse,
@@ -307,13 +317,13 @@ export const createEndpointHealthcheck: API.OperationMethod<
 }));
 
 export type CreateTracerouteError = CloudflareOpError;
-/** Run traceroutes from Cloudflare colos. */
+/** Traceroute Run traceroutes from Cloudflare colos. */
 export const createTraceroute: API.PaginatedOperationMethod<
   CreateTracerouteRequest,
   CreateTracerouteResponse,
   CreateTracerouteError,
   CloudflareOpContext,
-  TraceroutesCreateResultItem
+  TargetResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(34, __c2, 2) as any as S.Schema<CreateTracerouteRequest>,
@@ -333,7 +343,7 @@ export type DeleteEndpointHealthcheckError =
   | EndpointHealthcheckNotFound
   | Forbidden
   | CloudflareOpError;
-/** Delete Endpoint Health Check. */
+/** Delete Endpoint Health Check Delete Endpoint Health Check. */
 export const deleteEndpointHealthcheck: API.OperationMethod<
   DeleteEndpointHealthcheckRequest,
   DeleteEndpointHealthcheckResponse,
@@ -341,7 +351,7 @@ export const deleteEndpointHealthcheck: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<DeleteEndpointHealthcheckRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<DeleteEndpointHealthcheckResponse>,
+  output: __S(52, __c3, 4) as any as S.Schema<DeleteEndpointHealthcheckResponse>,
   errors: [EndpointHealthcheckNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -354,7 +364,7 @@ export type GetEndpointHealthcheckError =
   | EndpointHealthcheckNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get a single Endpoint Health Check. */
+/** Get Endpoint Health Check Get a single Endpoint Health Check. */
 export const getEndpointHealthcheck: API.OperationMethod<
   GetEndpointHealthcheckRequest,
   GetEndpointHealthcheckResponse,
@@ -372,7 +382,7 @@ export const getEndpointHealthcheck: API.OperationMethod<
 }));
 
 export type ListEndpointHealthchecksError = Forbidden | CloudflareOpError;
-/** List Endpoint Health Checks. */
+/** List Endpoint Health Checks List Endpoint Health Checks. */
 export const listEndpointHealthchecks: API.OperationMethod<
   ListEndpointHealthchecksRequest,
   ListEndpointHealthchecksResponse,
@@ -394,7 +404,7 @@ export type UpdateEndpointHealthcheckError =
   | InvalidHealthcheckEndpoint
   | Forbidden
   | CloudflareOpError;
-/** Update an Endpoint Health Check. */
+/** Update Endpoint Health Check Update an Endpoint Health Check. */
 export const updateEndpointHealthcheck: API.OperationMethod<
   UpdateEndpointHealthcheckRequest,
   UpdateEndpointHealthcheckResponse,
@@ -440,8 +450,8 @@ function __c1(j: number): any {
         S.Struct({
           checkType: S.String.pipe(T.Body("check_type")),
           endpoint: S.String,
-          id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
+          id: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateEndpointHealthcheckResponse" });
   }
@@ -459,14 +469,14 @@ function __c2(j: number): any {
           port: S.optional(S.Number),
           waitTime: S.optional(S.Number.pipe(T.Body("wait_time"))),
         }),
-      ).annotate({ identifier: "TraceroutesCreateRequestOptions" });
+      ).annotate({ identifier: "MagicTransitOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          targets: __S(32, __c2, 0),
           colos: S.optional(__S(32, __c2, 0)),
           options: S.optional(__S(33, __c2, 1)),
+          targets: __S(32, __c2, 0),
         })
           .pipe(
             T.Http({
@@ -483,7 +493,7 @@ function __c2(j: number): any {
           city: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TraceroutesCreateResultItemColosItemColo" });
+      ).annotate({ identifier: "MagicTransitColo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -497,7 +507,7 @@ function __c2(j: number): any {
           packetCount: S.optional(S.NullOr(S.Number).pipe(T.Body("packet_count"))),
           stdDevRttMs: S.optional(S.NullOr(S.Number).pipe(T.Body("std_dev_rtt_ms"))),
         }),
-      ).annotate({ identifier: "TraceroutesCreateResultItemColosItemHopsItemNodesItem" });
+      ).annotate({ identifier: "NodeResult" });
     case 5:
       return S.Array(__S(36, __c2, 4));
     case 6:
@@ -508,7 +518,7 @@ function __c2(j: number): any {
           packetsSent: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_sent"))),
           packetsTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_ttl"))),
         }),
-      ).annotate({ identifier: "TraceroutesCreateResultItemColosItemHopsItem" });
+      ).annotate({ identifier: "HopResult" });
     case 7:
       return S.Array(__S(38, __c2, 6));
     case 8:
@@ -520,7 +530,7 @@ function __c2(j: number): any {
           targetSummary: S.optional(S.NullOr(S.Unknown).pipe(T.Body("target_summary"))),
           tracerouteTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("traceroute_time_ms"))),
         }),
-      ).annotate({ identifier: "TraceroutesCreateResultItemColosItem" });
+      ).annotate({ identifier: "ColoResult" });
     case 9:
       return S.Array(__S(40, __c2, 8));
     case 10:
@@ -529,7 +539,7 @@ function __c2(j: number): any {
           colos: S.optional(S.NullOr(__S(41, __c2, 9))),
           target: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TraceroutesCreateResultItem" });
+      ).annotate({ identifier: "TargetResult" });
     case 11:
       return S.Array(__S(42, __c2, 10));
     case 12:
@@ -559,9 +569,30 @@ function __c3(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteEndpointHealthcheckRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteEndpointHealthcheckResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MagicTransitMessageSource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "MagicTransitMessage" });
+    case 3:
+      return S.Array(__S(50, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(51, __c3, 3),
+          messages: __S(51, __c3, 3),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteEndpointHealthcheckResponse" });
   }
 }
 function __c4(j: number): any {
@@ -604,10 +635,10 @@ function __c5(j: number): any {
         S.Struct({
           checkType: S.String.pipe(T.Body("check_type")),
           endpoint: S.String,
-          id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
+          id: S.String,
         }),
-      ).annotate({ identifier: "EndpointHealthchecksListResultItem" });
+      ).annotate({ identifier: "EndpointHealthCheckResponse" });
     case 2:
       return S.Array(__S(81, __c5, 1));
     case 3:

@@ -1,0 +1,15 @@
+{
+  "description": "Align workers_for_platforms#DispatchNamespacesScriptsContentUpdate with distilled cloudflare/workers-for-platforms putDispatchNamespaceScriptContent",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptContentRequest/members/cFWORKERBODYPART",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptContentRequest/members/cfworkerbodypart"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptContentRequest/members/cFWORKERMAINMODULEPART",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptContentRequest/members/cfworkermainmodulepart"
+    }
+  ]
+}

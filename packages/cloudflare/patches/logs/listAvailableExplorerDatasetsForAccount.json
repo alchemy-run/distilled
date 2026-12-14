@@ -1,0 +1,13 @@
+{
+  "description": "Align logs#LogExplorerDatasetsAvailableListForAccount with distilled cloudflare/logs listLogExplorerDatasetAvailablesForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsAvailableList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

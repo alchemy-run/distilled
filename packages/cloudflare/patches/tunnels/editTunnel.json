@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#TunnelsCloudflaredEdit with distilled cloudflare/zero-trust patchTunnelCloudflared",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tunnels#EditTunnel/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tunnels#TunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.tunnels#DuplicateTunnelName"
+        }
+      ]
+    }
+  ]
+}

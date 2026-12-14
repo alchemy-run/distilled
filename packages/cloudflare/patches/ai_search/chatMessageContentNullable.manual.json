@@ -3,30 +3,15 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#InstancesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#InstancesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
-      "value": {}
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchInstanceChatCompletionRequestMessagesItem/members/content/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
-      "value": {}
+      "path": "/shapes/com.cloudflare.ai_search#CreateAiSearchMultiChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesChatCompletionsRequestMessagesItem/members/content/traits/smithy.api#required"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#NamespacesInstancesChatCompletionsRequestMessagesItem/members/content/traits/com.cloudflare.protocols#nullable",
-      "value": {}
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceChatCompletionRequestMessagesItem/members/content/traits/smithy.api#required"
     }
   ]
 }

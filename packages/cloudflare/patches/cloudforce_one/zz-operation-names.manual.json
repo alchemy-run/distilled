@@ -1,0 +1,85 @@
+{
+  "description": "Operation names the spec does not give: 16 share one SDK name with another operation of the module (cloudforce-one.requests.list, cloudforce-one.requests.create, cloudforce-one.requests.quota, cloudforce-one.requests.get, cloudforce-one.requests.update, cloudforce-one.requests.message.get, cloudforce-one.requests.message.create, cloudforce-one.requests.message.update, cloudforce-one.requests.quota.get, cloudforce-one.requests.messages.create, cloudforce-one.requests.messages.get, cloudforce-one.requests.messages.update). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestList",
+      "path": "/shapes/com.cloudflare.cloudforce_one#ListRequests"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestGet",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestUpdate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#UpdateRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestMessageList",
+      "path": "/shapes/com.cloudflare.cloudforce_one#ListRequestMessagesV1"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestMessageUpdate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#UpdateRequestMessage"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestMessageNew",
+      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestMessage"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestNew",
+      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#GetRequestQuota",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetRequestQuotaV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#CloudforceOneRequestQuota",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetRequestQuota"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#GetRequestList",
+      "path": "/shapes/com.cloudflare.cloudforce_one#ListRequestsV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#PostRequestCreate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#GetRequestRead",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetRequestV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#PutRequestUpdate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#UpdateRequestV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#GetMessageRead",
+      "path": "/shapes/com.cloudflare.cloudforce_one#GetRequestMessageV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#PutMessageUpdate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#UpdateRequestMessageV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.cloudforce_one#PostMessageCreate",
+      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestMessageV2"
+    }
+  ]
+}

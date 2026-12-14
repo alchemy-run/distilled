@@ -86,7 +86,9 @@ export class InputTooBig
     /*@__PURE__*/ S.TaggedError<InputTooBig>()("InputTooBig", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "input too big" } }],
@@ -94,7 +96,7 @@ export class InputTooBig
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body2 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -149,60 +151,253 @@ export class ModelSchemaNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Files to convert, supplied as multipart file uploads. */
+export type CreateAiToMarkdownRequestFiles = Array<string | File | Blob>;
+export interface CreateAiToMarkdownRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  /** Files to convert, supplied as multipart file uploads. */
+  files: File | Blob | (File | Blob)[];
+}
+export interface CreateAiToMarkdownResponseResultItem {
+  data: string;
+  format: string;
+  mimeType: string;
+  name: string;
+  tokens: string;
+}
+export type CreateAiToMarkdownResponseResult = Array<CreateAiToMarkdownResponseResultItem>;
+export type CreateAiToMarkdownResponse = CreateAiToMarkdownResponseResult;
+export interface CreateAiWebsearchRequestOptionsGateway {
+  id: string;
+}
+export interface CreateAiWebsearchRequestOptions {
+  gateway: CreateAiWebsearchRequestOptionsGateway;
+}
+export interface CreateAiWebsearchRequest {
+  accountId: string;
+  byokAlias?: string | undefined;
+  limit?: number | undefined;
+  options: CreateAiWebsearchRequestOptions;
+  provider?: string | undefined;
+  query: string;
+}
+export interface CreateAiWebsearchResponseItem {
+  description?: string | null | undefined;
+  faviconUrl?: string | null | undefined;
+  imageUrl?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  title: string;
+  url: string;
+}
+export type CreateAiWebsearchResponseItems = Array<CreateAiWebsearchResponseItem>;
+export interface CreateAiWebsearchResponseMetadata {
+  latencyMs: number;
+  query: string;
+  requestId: string;
+}
+export interface CreateAiWebsearchResponse {
+  items: CreateAiWebsearchResponseItems;
+  metadata: CreateAiWebsearchResponseMetadata;
+}
+export type CreateAnthropicMessageRequestMessages = Array<unknown>;
+export interface CreateAnthropicMessageRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  maxTokens: number;
+  messages: CreateAnthropicMessageRequestMessages;
+  model: string;
+  stream?: boolean | undefined;
+}
+export interface CreateAnthropicMessageResponse {
+  id: string;
+  model: string;
+  role: string;
+  type: string;
+}
 export interface CreateFinetuneRequest {
   accountId: string;
+  description?: string | undefined;
   model: string;
   name: string;
-  description?: string | undefined;
   public?: boolean | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateFinetuneResponse {
-  id: string;
   createdAt: string;
+  description?: string | null | undefined;
+  id: string;
   model: string;
   modifiedAt: string;
   name: string;
   public: boolean;
-  description?: string | null | undefined;
 }
 export interface CreateFinetuneAssetRequest {
   accountId: string;
   finetuneId: string;
   /** File to upload. */
-  file: unknown;
+  file: string | File | Blob;
   /** Name of the file (adapter_config.json or adapter_model.safetensors). */
   fileName: string;
 }
-export interface CreateFinetuneAssetResponse {}
-export interface GetModelSchemaRequest {
+export interface CreateFinetuneAssetResponse {
+  success: boolean;
+}
+export type CreateOpenaiChatCompletionRequestContentListItemTextType = "text";
+export interface CreateOpenaiChatCompletionRequestMessageContentListItemText {
+  text?: string | undefined;
+  type: CreateOpenaiChatCompletionRequestContentListItemTextType;
+}
+export interface CreateOpenaiChatCompletionRequestListItemImageUrlImageUrl {
+  url: string;
+}
+export type CreateOpenaiChatCompletionRequestContentListItemImageUrlType = "image_url";
+export interface CreateOpenaiChatCompletionRequestContentListItemImageUrl {
+  imageUrl: CreateOpenaiChatCompletionRequestListItemImageUrlImageUrl;
+  type: CreateOpenaiChatCompletionRequestContentListItemImageUrlType;
+}
+export type CreateOpenaiChatCompletionRequestContentListItemVideoUrlType = "video_url";
+export type CreateOpenaiChatCompletionRequestListItemVideoUrlVideoUrl =
+  CreateOpenaiChatCompletionRequestListItemImageUrlImageUrl;
+export interface CreateOpenaiChatCompletionRequestContentListItemVideoUrl {
+  type: CreateOpenaiChatCompletionRequestContentListItemVideoUrlType;
+  videoUrl: CreateOpenaiChatCompletionRequestListItemImageUrlImageUrl;
+}
+export type CreateOpenaiChatCompletionRequestMessageContentListItem =
+  | CreateOpenaiChatCompletionRequestMessageContentListItemText
+  | CreateOpenaiChatCompletionRequestContentListItemImageUrl
+  | CreateOpenaiChatCompletionRequestContentListItemVideoUrl;
+export type CreateOpenaiChatCompletionRequestMessageContentList =
+  Array<CreateOpenaiChatCompletionRequestMessageContentListItem>;
+export type CreateOpenaiChatCompletionRequestMessageContent =
+  | string
+  | CreateOpenaiChatCompletionRequestMessageContentList;
+export interface CreateOpenaiChatCompletionRequestMessage {
+  content?: CreateOpenaiChatCompletionRequestMessageContent | null | undefined;
+  role: string;
+}
+export type CreateOpenaiChatCompletionRequestMessages =
+  Array<CreateOpenaiChatCompletionRequestMessage>;
+export interface CreateOpenaiChatCompletionRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  messages: CreateOpenaiChatCompletionRequestMessages;
+  model: string;
+  stream?: boolean | undefined;
+}
+export interface CreateOpenaiChatCompletionResponseChoiceMessage {
+  content: string;
+  role: string;
+}
+export interface CreateOpenaiChatCompletionResponseChoice {
+  finishReason: string;
+  index: number;
+  logprobs?: string | null | undefined;
+  message: CreateOpenaiChatCompletionResponseChoiceMessage;
+}
+export type CreateOpenaiChatCompletionResponseChoices =
+  Array<CreateOpenaiChatCompletionResponseChoice>;
+export interface CreateOpenaiChatCompletionResponse {
+  choices: CreateOpenaiChatCompletionResponseChoices;
+  created: number;
+  id: string;
+  model: string;
+  object: string;
+}
+export type CreateOpenaiEmbeddingRequestInputList = Array<string>;
+export type CreateOpenaiEmbeddingRequestInput = string | CreateOpenaiEmbeddingRequestInputList;
+export interface CreateOpenaiEmbeddingRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  input: CreateOpenaiEmbeddingRequestInput;
+  model: string;
+}
+export type CreateOpenaiEmbeddingResponseDataItemEmbedding = Array<number>;
+export interface CreateOpenaiEmbeddingResponseDataItem {
+  embedding: CreateOpenaiEmbeddingResponseDataItemEmbedding;
+  index: number;
+  object: string;
+}
+export type CreateOpenaiEmbeddingResponseData = Array<CreateOpenaiEmbeddingResponseDataItem>;
+export interface CreateOpenaiEmbeddingResponse {
+  data: CreateOpenaiEmbeddingResponseData;
+  model: string;
+  object: string;
+}
+export type CreateOpenaiResponseRequestInputList = Array<unknown>;
+export type CreateOpenaiResponseRequestInput = string | CreateOpenaiResponseRequestInputList;
+export interface CreateOpenaiResponseRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  input?: CreateOpenaiResponseRequestInput | undefined;
+  model?: string | undefined;
+  previousResponseId?: string | undefined;
+  store?: boolean | undefined;
+  stream?: boolean | undefined;
+}
+export interface CreateOpenaiResponseOutput {
+  created: number;
+  id: string;
+  model: string;
+  object: string;
+}
+export interface DeleteFinetuneRequest {
+  accountId: string;
+  finetuneId: string;
+}
+export interface DeleteFinetuneResponse {
+  id: string;
+  name: string;
+}
+export interface DownloadFinetuneAssetRequest {
+  accountId: string;
+  finetuneId: string;
+  fileName: string;
+}
+export interface DownloadFinetuneAssetResponse {
+  fileName: string;
+  fileUrl: string;
+}
+export interface GetAiModelSchemaRequest {
   /** Cloudflare account ID used for this AI model request. */
   accountId: string;
   /** AI model identifier, including its namespace and model name. */
   model: string;
 }
-export interface ModelsSchemaGetResponseInput {
+export interface GetAiModelSchemaResponseInput {
   additionalProperties: boolean;
   description: string;
   type: string;
 }
-export type ModelsSchemaGetResponseOutput = ModelsSchemaGetResponseInput;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetModelSchemaResponse {
-  input: ModelsSchemaGetResponseInput;
-  output: ModelsSchemaGetResponseInput;
+export type GetAiModelSchemaResponseOutput = GetAiModelSchemaResponseInput;
+export interface GetAiModelSchemaResponse {
+  input: GetAiModelSchemaResponseInput;
+  output: GetAiModelSchemaResponseInput;
+}
+export interface ListAiMarkdownSupportedFormatsRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+}
+export interface ListAiMarkdownSupportedFormatsResponseResultItem {
+  extension: string;
+  mimeType: string;
+}
+export type ListAiMarkdownSupportedFormatsResponseResult =
+  Array<ListAiMarkdownSupportedFormatsResponseResultItem>;
+export interface ListAiMarkdownSupportedFormatsResponse {
+  result: ListAiMarkdownSupportedFormatsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAuthorsRequest {
   accountId: string;
 }
-export type AuthorsListResultList = Array<unknown>;
+export type ListAuthorsResponseResult = Array<unknown>;
 export interface ListAuthorsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AuthorsListResultList;
+  result: ListAuthorsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListFinetunePublicsRequest {
+export interface ListFinetunePublicRequest {
   accountId: string;
   /** Pagination Limit. */
   limit?: number | undefined;
@@ -211,53 +406,52 @@ export interface ListFinetunePublicsRequest {
   /** Order By Column Name. */
   orderBy?: string | undefined;
 }
-export interface FinetunesPublicListResultItem {
-  id: string;
+export interface ListFinetunePublicResponseResultItem {
   createdAt: string;
+  description?: string | null | undefined;
+  id: string;
   model: string;
   modifiedAt: string;
   name: string;
   public: boolean;
-  description?: string | null | undefined;
 }
-export type FinetunesPublicListResultList = Array<FinetunesPublicListResultItem>;
-export interface ListFinetunePublicsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: FinetunesPublicListResultList;
+export type ListFinetunePublicResponseResult = Array<ListFinetunePublicResponseResultItem>;
+export interface ListFinetunePublicResponse {
+  result: ListFinetunePublicResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListFinetunesRequest {
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListFinetunesResponse {
-  id: string;
   createdAt: string;
+  description?: string | null | undefined;
+  id: string;
   model: string;
   modifiedAt: string;
   name: string;
-  description?: string | null | undefined;
 }
-export type ModelsListRequestFormat = "openrouter";
+/** If set, return models in the requested marketplace format instead of the default response. */
+export type ListModelsRequestFormat = "openrouter";
 export interface ListModelsRequest {
   accountId: string;
-  /** Filter by Author. */
-  author?: string | undefined;
-  /** If set, return models in the requested marketplace format instead of the default response. */
-  format?: ModelsListRequestFormat | (string & {}) | undefined;
-  /** Filter to hide experimental models. */
-  hideExperimental?: boolean | undefined;
-  /** If true, include models for up to three months after their deprecation date. Defaults to false. */
-  includeDeprecated?: boolean | undefined;
-  page?: number | undefined;
   perPage?: number | undefined;
-  /** Search. */
-  search?: string | undefined;
-  /** Filter by Source Id. */
-  source?: number | undefined;
+  page?: number | undefined;
   /** Filter by Task Name. */
   task?: string | undefined;
+  /** Filter by Author. */
+  author?: string | undefined;
+  /** Filter by Source Id. */
+  source?: number | undefined;
+  /** Filter to hide experimental models. */
+  hideExperimental?: boolean | undefined;
+  /** Search. */
+  search?: string | undefined;
+  /** If true, include models for up to three months after their deprecation date. Defaults to false. */
+  includeDeprecated?: boolean | undefined;
+  /** If set, return models in the requested marketplace format instead of the default response. */
+  format?: ListModelsRequestFormat | (string & {}) | undefined;
 }
 export type ModelsListResultList = Array<unknown>;
 export interface ListModelsResponse {
@@ -269,172 +463,116 @@ export interface ListModelsResponse {
 export interface ListTasksRequest {
   accountId: string;
 }
-export type TasksListResultList = Array<unknown>;
+export type ListTasksResponseResult = Array<unknown>;
 export interface ListTasksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TasksListResultList;
+  result: ListTasksResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type RunRequestTextTextEmbeddingsCase1List = Array<string>;
-export type RunRequestTextTextEmbeddings = string | RunRequestTextTextEmbeddingsCase1List;
-export type RunRequestTextMultimodalEmbeddingsList = Array<string>;
-export type RunRequestText =
-  | string
-  | RunRequestTextTextEmbeddings
-  | RunRequestTextMultimodalEmbeddingsList;
-export type RunRequestImageTextToImageList = Array<number>;
-export type RunRequestImage = string | RunRequestImageTextToImageList;
-export type RunRequestMaskList = Array<number>;
-export type RunRequestAudioList = Array<number>;
-export type RunRequestResponseFormatType = "json_object" | "json_schema";
-export interface RunRequestResponseFormat {
-  jsonSchema?: unknown | undefined;
-  type?: RunRequestResponseFormatType | (string & {}) | undefined;
+/** Additional headers to pass to the AI provider */
+export type RunAiRequestOptionsExtraHeaders = { [key: string]: string | undefined };
+export interface RunAiRequestOptionsGateway {
+  /** Cache TTL in seconds */
+  cacheTtl?: number | undefined;
+  /** AI Gateway ID for caching and logging */
+  id?: string | undefined;
+  /** Skip cache lookup for this request */
+  skipCache?: boolean | undefined;
 }
-export interface RunRequestMessagesTextGenerationItemContentCase1Item {
-  /** Text content */
-  text?: string | undefined;
-  /** Type of the content (text) */
-  type?: string | undefined;
+export interface RunAiRequestOptions {
+  /** Additional headers to pass to the AI provider */
+  extraHeaders?: RunAiRequestOptionsExtraHeaders | undefined;
+  gateway?: RunAiRequestOptionsGateway | undefined;
 }
-export type RunRequestMessagesTextGenerationItemContentCase1List =
-  Array<RunRequestMessagesTextGenerationItemContentCase1Item>;
-export type RunRequestMessagesTextGenerationItemContent =
-  | string
-  | RunRequestMessagesTextGenerationItemContentCase1List;
-export interface RunRequestMessagesTextGenerationItem {
-  /** The content of the message as a string. */
-  content: RunRequestMessagesTextGenerationItemContent;
-  /** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). */
-  role: string;
-}
-export type RunRequestMessagesTextGenerationList = Array<RunRequestMessagesTextGenerationItem>;
-export interface RunRequestMessagesImageTextToTextItemContentCase1ItemImageUrl {
-  /** Image URI with data (e.g. data:image/jpeg;base64,/9j/...). */
-  url: string;
-}
-export interface RunRequestMessagesImageTextToTextItemContentCase1Item {
-  /** Type of the content part (e.g. 'text', 'image_url'). */
-  type: string;
-  /** Image URL object (when type is 'image_url'). */
-  imageUrl?: RunRequestMessagesImageTextToTextItemContentCase1ItemImageUrl | undefined;
-  /** Text content (when type is 'text'). */
-  text?: string | undefined;
-}
-export type RunRequestMessagesImageTextToTextItemContentCase1List =
-  Array<RunRequestMessagesImageTextToTextItemContentCase1Item>;
-export type RunRequestMessagesImageTextToTextItemContent =
-  | string
-  | RunRequestMessagesImageTextToTextItemContentCase1List;
-export interface RunRequestMessagesImageTextToTextItem {
-  /** The content of the message as a string. */
-  content: RunRequestMessagesImageTextToTextItemContent;
-  /** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). */
-  role: string;
-}
-export type RunRequestMessagesImageTextToTextList = Array<RunRequestMessagesImageTextToTextItem>;
-export type RunRequestMessages =
-  | RunRequestMessagesTextGenerationList
-  | RunRequestMessagesImageTextToTextList;
-export interface RunRequestFunctionsItem {
-  code: string;
-  name: string;
-}
-export type RunRequestFunctionsList = Array<RunRequestFunctionsItem>;
-export interface RunRequestToolsItemCase0ParametersPropertiesValue {
-  /** A description of the expected parameter. */
-  description: string;
-  /** The data type of the parameter. */
-  type: string;
-}
-export type RunRequestToolsItemCase0ParametersPropertiesMap = {
-  [key: string]: RunRequestToolsItemCase0ParametersPropertiesValue | undefined;
-};
-export type RunRequestToolsItemCase0ParametersRequiredList = Array<string>;
-export interface RunRequestToolsItemCase0Parameters {
-  /** Definitions of each parameter. */
-  properties: RunRequestToolsItemCase0ParametersPropertiesMap;
-  /** The type of the parameters object (usually 'object'). */
-  type: string;
-  /** List of required parameter names. */
-  required?: RunRequestToolsItemCase0ParametersRequiredList | undefined;
-}
-export interface RunRequestToolsItemCase0 {
-  /** A brief description of what the tool does. */
-  description: string;
-  /** The name of the tool. More descriptive the better. */
-  name: string;
-  /** Schema defining the parameters accepted by the tool. */
-  parameters: RunRequestToolsItemCase0Parameters;
-}
-export type RunRequestToolsItemFunctionFunctionParametersPropertiesValue =
-  RunRequestToolsItemCase0ParametersPropertiesValue;
-export type RunRequestToolsItemFunctionFunctionParametersPropertiesMap = {
-  [key: string]: RunRequestToolsItemCase0ParametersPropertiesValue | undefined;
-};
-export type RunRequestToolsItemFunctionFunctionParametersRequiredList = Array<string>;
-export interface RunRequestToolsItemFunctionFunctionParameters {
-  /** Definitions of each parameter. */
-  properties: RunRequestToolsItemFunctionFunctionParametersPropertiesMap;
-  /** The type of the parameters object (usually 'object'). */
-  type: string;
-  /** List of required parameter names. */
-  required?: RunRequestToolsItemFunctionFunctionParametersRequiredList | undefined;
-}
-export interface RunRequestToolsItemFunctionFunction {
-  /** A brief description of what the function does. */
-  description: string;
-  /** The name of the function. */
-  name: string;
-  /** Schema defining the parameters accepted by the function. */
-  parameters: RunRequestToolsItemFunctionFunctionParameters;
-}
-export interface RunRequestToolsItemFunction {
-  /** Details of the function tool. */
-  function: RunRequestToolsItemFunctionFunction;
-  /** Specifies the type of tool (e.g., 'function'). */
-  type: string;
-}
-export type RunRequestToolsItem = RunRequestToolsItemCase0 | RunRequestToolsItemFunction;
-export type RunRequestToolsList = Array<RunRequestToolsItem>;
 export interface RunAiRequest {
   /** Cloudflare account ID used for this AI model request. */
   accountId: string;
-  /** Workers AI model identifier, including its namespace and model name. */
-  modelName: string;
+  /** JSON object containing the selected model's input fields, such as prompt or messages. Do not include model or options inside this object. */
+  input: unknown;
+  /** The AI model to execute (e.g., @cf/google/gemma-4-26b-a4b-it, openai/gpt-5.5, anthropic/claude-opus-4.7) */
+  model: string;
+  options?: RunAiRequestOptions | undefined;
+}
+export type RunAiResponse = unknown;
+export interface RunAiModelRequestBodyTextClassification {
   /** The text that you want to classify */
-  text?: RunRequestText | undefined;
-  /** A text description of the image you want to generate */
-  prompt?: string | undefined;
+  text: string;
+}
+/** For use with img2img tasks. An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestTextToImage = Array<number>;
+/** An array representing An array of integers that represent mask image data for inpainting constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestBodyTextToImageMask = Array<number>;
+export interface RunAiModelRequestBodyTextToImage {
   /** Controls how closely the generated image should adhere to the prompt; higher values make the image more aligned with the prompt */
   guidance?: number | undefined;
   /** The height of the generated image in pixels */
   height?: number | undefined;
   /** For use with img2img tasks. An array of integers that represent the image data constrained to 8-bit unsigned integer values */
-  image?: RunRequestImage | undefined;
+  image?: RunAiModelRequestTextToImage | undefined;
   /** For use with img2img tasks. A base64-encoded string of the input image */
   imageB64?: string | undefined;
   /** An array representing An array of integers that represent mask image data for inpainting constrained to 8-bit unsigned integer values */
-  mask?: RunRequestMaskList | undefined;
+  mask?: RunAiModelRequestBodyTextToImageMask | undefined;
   /** Text describing elements to avoid in the generated image */
   negativePrompt?: string | undefined;
   /** The number of diffusion steps; higher values can improve quality but take longer */
   numSteps?: number | undefined;
+  /** A text description of the image you want to generate */
+  prompt: string;
   /** Random seed for reproducibility of the image generation */
   seed?: number | undefined;
   /** A value between 0 and 1 indicating how strongly to apply the transformation during img2img tasks; lower values make the output closer to the input image */
   strength?: number | undefined;
   /** The width of the generated image in pixels */
   width?: number | undefined;
+}
+export interface RunAiModelRequestBodyTextToSpeech {
   /** The speech language (e.g., 'en' for English, 'fr' for French). Defaults to 'en' if not specified */
   lang?: string | undefined;
+  /** A text description of the audio you want to generate */
+  prompt: string;
+}
+/** Batch of text values to embed */
+export type RunAiModelRequestBodyTextEmbeddingsTextList = Array<string>;
+export type RunAiModelRequestBodyTextEmbeddingsText =
+  | string
+  | RunAiModelRequestBodyTextEmbeddingsTextList;
+export interface RunAiModelRequestBodyTextEmbeddings {
+  text: RunAiModelRequestBodyTextEmbeddingsText;
+}
+/** An array of integers that represent the audio data constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestBodyBlobOrAudio = Array<number>;
+export interface RunAiModelRequestBlobOrAudio {
   /** An array of integers that represent the audio data constrained to 8-bit unsigned integer values */
-  audio?: RunRequestAudioList | undefined;
+  audio: RunAiModelRequestBodyBlobOrAudio;
   /** The language of the recorded audio */
   sourceLang?: string | undefined;
   /** The language to translate the transcription into. Currently only English is supported. */
   targetLang?: string | undefined;
+}
+export type RunAiModelBodyBlobOrAudio = string | RunAiModelRequestBlobOrAudio;
+/** An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestBodyBlobOrImage = Array<number>;
+export interface RunAiModelRequestBlobOrImage {
+  /** An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+  image: RunAiModelRequestBodyBlobOrImage;
+}
+export type RunAiModelBodyBlobOrImage = string | RunAiModelRequestBlobOrImage;
+/** An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestImage = Array<number>;
+export interface RunAiModelBlobOrImage {
+  /** An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+  image?: RunAiModelRequestImage | undefined;
+}
+export type RunAiModelRequestBodyBlobOrImage2 = string | RunAiModelBlobOrImage;
+export type RunAiModelRequestPromptOrMessagesPromptResponseFormatType =
+  | "json_object"
+  | "json_schema";
+export interface RunAiModelRequestBodyPromptOrMessagesPromptResponseFormat {
+  jsonSchema?: unknown | undefined;
+  type?: RunAiModelRequestPromptOrMessagesPromptResponseFormatType | (string & {}) | undefined;
+}
+export interface RunAiModelRequestBodyPromptOrMessagesPrompt {
   /** Decreases the likelihood of the model repeating the same lines verbatim. */
   frequencyPenalty?: number | undefined;
   /** Name of the LoRA (Low-Rank Adaptation) model to fine-tune the base model. */
@@ -443,11 +581,15 @@ export interface RunAiRequest {
   maxTokens?: number | undefined;
   /** Increases the likelihood of the model introducing new topics. */
   presencePenalty?: number | undefined;
+  /** The input text prompt for the model to generate a response. */
+  prompt: string;
   /** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. */
   raw?: boolean | undefined;
   /** Penalty for repeated tokens; higher values discourage repetition. */
   repetitionPenalty?: number | undefined;
-  responseFormat?: RunRequestResponseFormat | undefined;
+  responseFormat?: RunAiModelRequestBodyPromptOrMessagesPromptResponseFormat | undefined;
+  /** Random seed for reproducibility of the generation. */
+  seed?: number | undefined;
   /** If true, the response will be streamed back incrementally using SSE, Server Sent Events. */
   stream?: boolean | undefined;
   /** Controls the randomness of the output; higher values produce more random results. */
@@ -456,61 +598,333 @@ export interface RunAiRequest {
   topK?: number | undefined;
   /** Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. */
   topP?: number | undefined;
+}
+export interface RunAiModelRequestBodyPromptOrMessagesFunction {
+  code: string;
+  name: string;
+}
+export type RunAiModelRequestBodyPromptOrMessagesFunctions =
+  Array<RunAiModelRequestBodyPromptOrMessagesFunction>;
+export interface RunAiModelRequestBodyPromptOrMessageContentListItem {
+  /** Text content */
+  text?: string | undefined;
+  /** Type of the content (text) */
+  type?: string | undefined;
+}
+/** Array of text content parts. */
+export type RunAiModelRequestBodyPromptOrMessageContentList =
+  Array<RunAiModelRequestBodyPromptOrMessageContentListItem>;
+export type RunAiModelRequestBodyPromptOrMessageContent =
+  | string
+  | RunAiModelRequestBodyPromptOrMessageContentList;
+export interface RunAiModelRequestBodyPromptOrMessage {
+  content: RunAiModelRequestBodyPromptOrMessageContent;
+  /** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). */
+  role: string;
+}
+/** An array of message objects representing the conversation history. */
+export type RunAiModelRequestPromptOrMessages = Array<RunAiModelRequestBodyPromptOrMessage>;
+export type RunAiModelRequestBodyPromptOrMessagesResponseFormatType = "json_object" | "json_schema";
+export interface RunAiModelRequestBodyPromptOrMessagesResponseFormat {
+  jsonSchema?: unknown | undefined;
+  type?: RunAiModelRequestBodyPromptOrMessagesResponseFormatType | (string & {}) | undefined;
+}
+export interface RunAiModelRequestMessagesToolDescriptionParametersProperty {
+  /** A description of the expected parameter. */
+  description: string;
+  /** The data type of the parameter. */
+  type: string;
+}
+/** Definitions of each parameter. */
+export type RunAiModelRequestMessagesToolDescriptionParametersProperties = {
+  [key: string]: RunAiModelRequestMessagesToolDescriptionParametersProperty | undefined;
+};
+/** List of required parameter names. */
+export type RunAiModelRequestMessagesToolDescriptionParametersRequired = Array<string>;
+/** Schema defining the parameters accepted by the tool. */
+export interface RunAiModelRequestPromptOrMessagesToolDescriptionParameters {
+  /** Definitions of each parameter. */
+  properties: RunAiModelRequestMessagesToolDescriptionParametersProperties;
+  /** List of required parameter names. */
+  required?: RunAiModelRequestMessagesToolDescriptionParametersRequired | undefined;
+  /** The type of the parameters object (usually 'object'). */
+  type: string;
+}
+export interface RunAiModelRequestBodyPromptOrMessagesToolDescription {
+  /** A brief description of what the tool does. */
+  description: string;
+  /** The name of the tool. More descriptive the better. */
+  name: string;
+  /** Schema defining the parameters accepted by the tool. */
+  parameters: RunAiModelRequestPromptOrMessagesToolDescriptionParameters;
+}
+export type RunAiModelRequestMessagesToolFunctionParametersProperty =
+  RunAiModelRequestMessagesToolDescriptionParametersProperty;
+/** Definitions of each parameter. */
+export type RunAiModelRequestMessagesToolFunctionParametersProperties = {
+  [key: string]: RunAiModelRequestMessagesToolDescriptionParametersProperty | undefined;
+};
+/** List of required parameter names. */
+export type RunAiModelRequestMessagesToolFunctionParametersRequired = Array<string>;
+/** Schema defining the parameters accepted by the function. */
+export interface RunAiModelRequestBodyPromptOrMessagesToolFunctionParameters {
+  /** Definitions of each parameter. */
+  properties: RunAiModelRequestMessagesToolFunctionParametersProperties;
+  /** List of required parameter names. */
+  required?: RunAiModelRequestMessagesToolFunctionParametersRequired | undefined;
+  /** The type of the parameters object (usually 'object'). */
+  type: string;
+}
+/** Details of the function tool. */
+export interface RunAiModelRequestBodyPromptOrMessagesToolFunction {
+  /** A brief description of what the function does. */
+  description: string;
+  /** The name of the function. */
+  name: string;
+  /** Schema defining the parameters accepted by the function. */
+  parameters: RunAiModelRequestBodyPromptOrMessagesToolFunctionParameters;
+}
+export interface RunAiModelRequestPromptOrMessagesToolFunction {
+  /** Details of the function tool. */
+  function: RunAiModelRequestBodyPromptOrMessagesToolFunction;
+  /** Specifies the type of tool (e.g., 'function'). */
+  type: string;
+}
+export type RunAiModelRequestBodyPromptOrMessagesTool =
+  | RunAiModelRequestBodyPromptOrMessagesToolDescription
+  | RunAiModelRequestPromptOrMessagesToolFunction;
+/** A list of tools available for the assistant to use. */
+export type RunAiModelRequestBodyPromptOrMessagesTools =
+  Array<RunAiModelRequestBodyPromptOrMessagesTool>;
+export interface RunAiModelRequestBodyPromptOrMessages {
+  /** Decreases the likelihood of the model repeating the same lines verbatim. */
+  frequencyPenalty?: number | undefined;
+  functions?: RunAiModelRequestBodyPromptOrMessagesFunctions | undefined;
+  /** The maximum number of tokens to generate in the response. */
+  maxTokens?: number | undefined;
   /** An array of message objects representing the conversation history. */
-  messages?: RunRequestMessages | undefined;
-  functions?: RunRequestFunctionsList | undefined;
+  messages: RunAiModelRequestPromptOrMessages;
+  /** Increases the likelihood of the model introducing new topics. */
+  presencePenalty?: number | undefined;
+  /** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. */
+  raw?: boolean | undefined;
+  /** Penalty for repeated tokens; higher values discourage repetition. */
+  repetitionPenalty?: number | undefined;
+  responseFormat?: RunAiModelRequestBodyPromptOrMessagesResponseFormat | undefined;
+  /** Random seed for reproducibility of the generation. */
+  seed?: number | undefined;
+  /** If true, the response will be streamed back incrementally using SSE, Server Sent Events. */
+  stream?: boolean | undefined;
+  /** Controls the randomness of the output; higher values produce more random results. */
+  temperature?: number | undefined;
   /** A list of tools available for the assistant to use. */
-  tools?: RunRequestToolsList | undefined;
+  tools?: RunAiModelRequestBodyPromptOrMessagesTools | undefined;
+  /** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. */
+  topK?: number | undefined;
+  /** Adjusts the creativity of the AI's responses by controlling how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. */
+  topP?: number | undefined;
+}
+export type RunAiModelBodyPromptOrMessages =
+  | RunAiModelRequestBodyPromptOrMessagesPrompt
+  | RunAiModelRequestBodyPromptOrMessages;
+export interface RunAiModelRequestBodyTranslation {
+  /** The language code of the source text (e.g., 'en' for English). Defaults to 'en' if not specified */
+  sourceLang?: string | undefined;
+  /** The language code to translate the text into (e.g., 'es' for Spanish) */
+  targetLang: string;
+  /** The text to be translated */
+  text: string;
+}
+export interface RunAiModelRequestBodySummarization {
   /** The text that you want the model to summarize */
-  inputText?: string | undefined;
+  inputText: string;
   /** The maximum length of the generated summary in tokens */
   maxLength?: number | undefined;
+}
+/** An array of integers that represent the image data constrained to 8-bit unsigned integer values */
+export type RunAiModelRequestFrequencyPenaltyImageList = Array<number>;
+export type RunAiModelRequestBlobOrFrequencyPenaltyFrequencyPenaltyImage =
+  | RunAiModelRequestFrequencyPenaltyImageList
+  | string;
+export interface RunAiModelRequestBodyBlobOrFrequencyPenaltyFrequencyPenalty {
+  /** Decreases the likelihood of the model repeating the same lines verbatim. */
+  frequencyPenalty?: number | undefined;
+  image: RunAiModelRequestBlobOrFrequencyPenaltyFrequencyPenaltyImage;
+  /** The maximum number of tokens to generate in the response. */
+  maxTokens?: number | undefined;
+  /** Increases the likelihood of the model introducing new topics. */
+  presencePenalty?: number | undefined;
+  /** The input text prompt for the model to generate a response. */
+  prompt?: string | undefined;
+  /** If true, a chat template is not applied and you must adhere to the specific model's expected formatting. */
+  raw?: boolean | undefined;
+  /** Penalty for repeated tokens; higher values discourage repetition. */
+  repetitionPenalty?: number | undefined;
+  /** Random seed for reproducibility of the generation. */
+  seed?: number | undefined;
+  /** Controls the randomness of the output; higher values produce more random results. */
+  temperature?: number | undefined;
+  /** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. */
+  topK?: number | undefined;
+  /** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. */
+  topP?: number | undefined;
+}
+export type RunAiModelRequestBodyBlobOrFrequencyPenalty =
+  | string
+  | RunAiModelRequestBodyBlobOrFrequencyPenaltyFrequencyPenalty;
+export interface RunAiModelRequestPromptOrMessagesPrompt {
+  /** Decreases the likelihood of the model repeating the same lines verbatim. */
+  frequencyPenalty?: number | undefined;
   /** Whether to ignore the EOS token and continue generating tokens after the EOS token is generated. */
   ignoreEos?: boolean | undefined;
+  /** Image in base64 encoded format. */
+  image: string;
+  /** The maximum number of tokens to generate in the response. */
+  maxTokens?: number | undefined;
+  /** Increases the likelihood of the model introducing new topics. */
+  presencePenalty?: number | undefined;
+  /** The input text prompt for the model to generate a response. */
+  prompt: string;
+  /** Penalty for repeated tokens; higher values discourage repetition. */
+  repetitionPenalty?: number | undefined;
+  /** Random seed for reproducibility of the generation. */
+  seed?: number | undefined;
+  /** Controls the randomness of the output; higher values produce more random results. */
+  temperature?: number | undefined;
+  /** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. */
+  topK?: number | undefined;
+  /** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. */
+  topP?: number | undefined;
 }
-export interface RunResultTextClassificationItem {
+/** Image URL object (when type is 'image_url'). */
+export interface RunAiModelRequestBodyPromptOrMessageContentListItemImageUrl {
+  /** Image URI with data (e.g. data:image/jpeg;base64,/9j/...). */
+  url: string;
+}
+export interface RunAiModelRequestPromptOrMessageContentListItem {
+  /** Image URL object (when type is 'image_url'). */
+  imageUrl?: RunAiModelRequestBodyPromptOrMessageContentListItemImageUrl | undefined;
+  /** Text content (when type is 'text'). */
+  text?: string | undefined;
+  /** Type of the content part (e.g. 'text', 'image_url'). */
+  type: string;
+}
+/** Array of content parts (text, image_url, etc.). */
+export type RunAiModelRequestPromptOrMessageContentList =
+  Array<RunAiModelRequestPromptOrMessageContentListItem>;
+export type RunAiModelRequestPromptOrMessageContent =
+  | string
+  | RunAiModelRequestPromptOrMessageContentList;
+export interface RunAiModelRequestPromptOrMessage {
+  content: RunAiModelRequestPromptOrMessageContent;
+  /** The role of the message sender (e.g., 'user', 'assistant', 'system', 'tool'). */
+  role: string;
+}
+/** An array of message objects representing the conversation history. */
+export type RunAiModelRequestMessages = Array<RunAiModelRequestPromptOrMessage>;
+export interface RunAiModelPromptOrMessages {
+  /** Decreases the likelihood of the model repeating the same lines verbatim. */
+  frequencyPenalty?: number | undefined;
+  /** Whether to ignore the EOS token and continue generating tokens after the EOS token is generated. */
+  ignoreEos?: boolean | undefined;
+  /** Image in base64 encoded format. */
+  image: string;
+  /** The maximum number of tokens to generate in the response. */
+  maxTokens?: number | undefined;
+  /** An array of message objects representing the conversation history. */
+  messages: RunAiModelRequestMessages;
+  /** Increases the likelihood of the model introducing new topics. */
+  presencePenalty?: number | undefined;
+  /** Penalty for repeated tokens; higher values discourage repetition. */
+  repetitionPenalty?: number | undefined;
+  /** Random seed for reproducibility of the generation. */
+  seed?: number | undefined;
+  /** Controls the randomness of the output; higher values produce more random results. */
+  temperature?: number | undefined;
+  /** Limits the AI to choose from the top 'k' most probable words. Lower values make responses more focused; higher values introduce more variety and potential surprises. */
+  topK?: number | undefined;
+  /** Controls the creativity of the AI's responses by adjusting how many possible words it considers. Lower values make outputs more predictable; higher values allow for more varied and creative responses. */
+  topP?: number | undefined;
+}
+export type RunAiModelRequestBodyPromptOrMessages2 =
+  | RunAiModelRequestPromptOrMessagesPrompt
+  | RunAiModelPromptOrMessages;
+export type RunAiModelRequestBodyMultimodalEmbeddingsText = Array<string>;
+export interface RunAiModelRequestBodyMultimodalEmbeddings {
+  /** Image in base64 encoded format. */
+  image?: string | undefined;
+  text?: RunAiModelRequestBodyMultimodalEmbeddingsText | undefined;
+}
+export type RunAiModelRequestBody =
+  | RunAiModelRequestBodyTextClassification
+  | RunAiModelRequestBodyTextToImage
+  | RunAiModelRequestBodyTextToSpeech
+  | RunAiModelRequestBodyTextEmbeddings
+  | RunAiModelBodyBlobOrAudio
+  | RunAiModelBodyBlobOrImage
+  | RunAiModelRequestBodyBlobOrImage2
+  | RunAiModelBodyPromptOrMessages
+  | RunAiModelRequestBodyTranslation
+  | RunAiModelRequestBodySummarization
+  | RunAiModelRequestBodyBlobOrFrequencyPenalty
+  | RunAiModelRequestBodyPromptOrMessages2
+  | RunAiModelRequestBodyMultimodalEmbeddings;
+export interface RunAiModelRequest {
+  /** Cloudflare account ID used for this AI model request. */
+  accountId: string;
+  /** Workers AI model identifier, including its namespace and model name. */
+  modelName: string;
+  body?: RunAiModelRequestBody | undefined;
+}
+export interface RunAiModelResponseResultListItem {
   /** The classification label assigned to the text (e.g., 'POSITIVE' or 'NEGATIVE') */
   label?: string | null | undefined;
   /** Confidence score indicating the likelihood that the text belongs to the specified label */
   score?: number | null | undefined;
 }
-export type RunResultTextClassificationList = Array<RunResultTextClassificationItem>;
-export interface RunResultAudio {
+/** An array of classification results for the input text */
+export type RunAiModelResponseResultList = Array<RunAiModelResponseResultListItem>;
+export interface RunAiModelResponseResultAudioOrBlobAudio {
   /** The generated audio in MP3 format, base64-encoded */
   audio?: string | null | undefined;
 }
-export type RunResultTextEmbeddingsDataItemList = Array<number>;
-export type RunResultTextEmbeddingsDataList = Array<RunResultTextEmbeddingsDataItemList>;
-export type RunResultTextEmbeddingsShapeList = Array<number>;
-export interface RunResultTextEmbeddings {
+export type RunAiModelResponseResultAudioOrBlob = RunAiModelResponseResultAudioOrBlobAudio | string;
+/** Floating point embedding representation shaped by the embedding model */
+export type RunAiModelResponseResultTextEmbeddingsDataItem = Array<number>;
+/** Embeddings of the requested text values */
+export type RunAiModelResponseResultTextEmbeddingsData =
+  Array<RunAiModelResponseResultTextEmbeddingsDataItem>;
+export type RunAiModelResponseResultTextEmbeddingsShape = Array<number>;
+export interface RunAiModelResponseResultTextEmbeddings {
   /** Embeddings of the requested text values */
-  data?: RunResultTextEmbeddingsDataList | null | undefined;
-  shape?: RunResultTextEmbeddingsShapeList | null | undefined;
+  data?: RunAiModelResponseResultTextEmbeddingsData | null | undefined;
+  shape?: RunAiModelResponseResultTextEmbeddingsShape | null | undefined;
 }
-export interface RunResultAutomaticSpeechRecognitionWordsItem {
+export interface RunAiModelResponseResultAutomaticSpeechRecognitionWord {
   /** The ending second when the word completes */
   end?: number | null | undefined;
   /** The second this word begins in the recording */
   start?: number | null | undefined;
   word?: string | null | undefined;
 }
-export type RunResultAutomaticSpeechRecognitionWordsList =
-  Array<RunResultAutomaticSpeechRecognitionWordsItem>;
-export interface RunResultAutomaticSpeechRecognition {
+export type RunAiModelResponseResultAutomaticSpeechRecognitionWords =
+  Array<RunAiModelResponseResultAutomaticSpeechRecognitionWord>;
+export interface RunAiModelResponseResultAutomaticSpeechRecognition {
   /** The transcription */
   text: string;
   vtt?: string | null | undefined;
   wordCount?: number | null | undefined;
-  words?: RunResultAutomaticSpeechRecognitionWordsList | null | undefined;
+  words?: RunAiModelResponseResultAutomaticSpeechRecognitionWords | null | undefined;
 }
-export interface RunResultImageClassificationItem {
+export interface RunAiModelResponseListItem {
   /** The predicted category or class for the input image based on analysis */
   label?: string | null | undefined;
   /** A confidence value, between 0 and 1, indicating how certain the model is about the predicted label */
   score?: number | null | undefined;
 }
-export type RunResultImageClassificationList = Array<RunResultImageClassificationItem>;
-export interface RunResultObjectDetectionItemBox {
+export type RunAiModelResponseList = Array<RunAiModelResponseListItem>;
+/** Coordinates defining the bounding box around the detected object */
+export interface RunAiModelResponseResultListItemBox {
   /** The x-coordinate of the bottom-right corner of the bounding box */
   xmax?: number | null | undefined;
   /** The x-coordinate of the top-left corner of the bounding box */
@@ -520,23 +934,27 @@ export interface RunResultObjectDetectionItemBox {
   /** The y-coordinate of the top-left corner of the bounding box */
   ymin?: number | null | undefined;
 }
-export interface RunResultObjectDetectionItem {
+export interface RunAiModelResponseItem {
   /** Coordinates defining the bounding box around the detected object */
-  box?: RunResultObjectDetectionItemBox | null | undefined;
+  box?: RunAiModelResponseResultListItemBox | null | undefined;
   /** The class label or name of the detected object */
   label?: string | null | undefined;
   /** Confidence score indicating the likelihood that the detection is correct */
   score?: number | null | undefined;
 }
-export type RunResultObjectDetectionList = Array<RunResultObjectDetectionItem>;
-export interface RunResultCase8ToolCallsItem {
+/** An array of detected objects within the input image */
+export type RunAiModelResultList = Array<RunAiModelResponseItem>;
+export interface RunAiModelResponseResultResponseOrBlobResponseToolCall {
   /** The arguments passed to be passed to the tool call request */
   arguments?: unknown | null | undefined;
   /** The name of the tool to be called */
   name?: string | null | undefined;
 }
-export type RunResultCase8ToolCallsList = Array<RunResultCase8ToolCallsItem>;
-export interface RunResultCase8Usage {
+/** An array of tool calls requests made during the response generation */
+export type RunAiModelResponseResultResponseOrBlobResponseToolCalls =
+  Array<RunAiModelResponseResultResponseOrBlobResponseToolCall>;
+/** Usage statistics for the inference request */
+export interface RunAiModelResponseResultResponseOrBlobResponseUsage {
   /** Total number of tokens in output */
   completionTokens?: number | null | undefined;
   /** Total number of tokens in input */
@@ -544,93 +962,126 @@ export interface RunResultCase8Usage {
   /** Total number of input and output tokens */
   totalTokens?: number | null | undefined;
 }
-export interface RunResultCase8 {
+export interface RunAiModelResponseResultResponseOrBlobResponse {
   /** The generated text response from the model */
   response: string;
   /** An array of tool calls requests made during the response generation */
-  toolCalls?: RunResultCase8ToolCallsList | null | undefined;
+  toolCalls?: RunAiModelResponseResultResponseOrBlobResponseToolCalls | null | undefined;
   /** Usage statistics for the inference request */
-  usage?: RunResultCase8Usage | null | undefined;
+  usage?: RunAiModelResponseResultResponseOrBlobResponseUsage | null | undefined;
 }
-export interface RunResultTranslation {
+export type RunAiModelResponseResultResponseOrBlob =
+  | RunAiModelResponseResultResponseOrBlobResponse
+  | string;
+export interface RunAiModelResponseResultTranslation {
   /** The translated text in the target language */
   translatedText?: string | null | undefined;
 }
-export interface RunResultSummarization {
+export interface RunAiModelResponseResultSummarization {
   /** The summarized version of the input text */
   summary?: string | null | undefined;
 }
-export interface RunResultImageToText {
+export interface RunAiModelResponseResultImageToText {
   description?: string | null | undefined;
 }
-export type RunResultImageTextToText = RunResultImageToText;
-export type RunResultMultimodalEmbeddingsDataItemList = Array<number>;
-export type RunResultMultimodalEmbeddingsDataList =
-  Array<RunResultMultimodalEmbeddingsDataItemList>;
-export type RunResultMultimodalEmbeddingsShapeList = Array<number>;
-export interface RunResultMultimodalEmbeddings {
-  data?: RunResultMultimodalEmbeddingsDataList | null | undefined;
-  shape?: RunResultMultimodalEmbeddingsShapeList | null | undefined;
+export type RunAiModelResponseResultImageTextToText = RunAiModelResponseResultImageToText;
+export type RunAiModelResponseResultMultimodalEmbeddingsDataItem = Array<number>;
+export type RunAiModelResponseResultMultimodalEmbeddingsData =
+  Array<RunAiModelResponseResultMultimodalEmbeddingsDataItem>;
+export type RunAiModelResponseResultMultimodalEmbeddingsShape = Array<number>;
+export interface RunAiModelResponseResultMultimodalEmbeddings {
+  data?: RunAiModelResponseResultMultimodalEmbeddingsData | null | undefined;
+  shape?: RunAiModelResponseResultMultimodalEmbeddingsShape | null | undefined;
 }
-export type RunResult =
+export type RunAiModelResponseResult =
+  | RunAiModelResponseResultList
   | string
-  | RunResultTextClassificationList
-  | RunResultAudio
-  | RunResultTextEmbeddings
-  | RunResultAutomaticSpeechRecognition
-  | RunResultImageClassificationList
-  | RunResultObjectDetectionList
-  | RunResultCase8
-  | RunResultTranslation
-  | RunResultSummarization
-  | RunResultImageToText
-  | RunResultImageToText
-  | RunResultMultimodalEmbeddings;
-export type RunAiResponse = RunResult;
-export interface SupportedToMarkdownRequest {
-  /** Cloudflare account ID used for this AI model request. */
-  accountId: string;
+  | RunAiModelResponseResultAudioOrBlob
+  | RunAiModelResponseResultTextEmbeddings
+  | RunAiModelResponseResultAutomaticSpeechRecognition
+  | RunAiModelResponseList
+  | RunAiModelResultList
+  | RunAiModelResponseResultResponseOrBlob
+  | RunAiModelResponseResultTranslation
+  | RunAiModelResponseResultSummarization
+  | RunAiModelResponseResultImageToText
+  | RunAiModelResponseResultImageToText
+  | RunAiModelResponseResultMultimodalEmbeddings;
+export type RunAiModelResponse = RunAiModelResponseResult;
+export interface Error400BodyError2 {
+  code?: number | undefined;
+  message: string;
 }
-export interface ToMarkdownSupportedResultItem {
-  extension: string;
-  mimeType: string;
+export type Error400BodyErrors2 = Array<Error400BodyError2>;
+export interface Error400Body2 {
+  errors: Error400BodyErrors2;
+  result: unknown;
+  success: boolean;
 }
-export type ToMarkdownSupportedResultList = Array<ToMarkdownSupportedResultItem>;
-export interface SupportedToMarkdownResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ToMarkdownSupportedResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type ToMarkdownTransformRequestFileFilesList = Array<string>;
-export interface ToMarkdownTransformRequestFile {
-  /** Files to convert, supplied as multipart file uploads. */
-  files: ToMarkdownTransformRequestFileFilesList;
-}
-export interface TransformToMarkdownRequest {
-  /** Cloudflare account ID used for this AI model request. */
-  accountId: string;
-  file: ToMarkdownTransformRequestFile;
-}
-export interface ToMarkdownTransformResultItem {
-  data: string;
-  format: string;
-  mimeType: string;
-  name: string;
-  tokens: string;
-}
-export type ToMarkdownTransformResultList = Array<ToMarkdownTransformResultItem>;
-export type TransformToMarkdownResponse = ToMarkdownTransformResultList;
+export type CreateAiToMarkdownError = CloudflareOpError;
+/** Convert uploaded files to Markdown Converts files uploaded as multipart form data into Markdown using Workers AI. Returns a conversion result for each file. Use the supported-formats endpoint to check accepted file types. */
+export const createAiToMarkdown: API.OperationMethod<
+  CreateAiToMarkdownRequest,
+  CreateAiToMarkdownResponse,
+  CreateAiToMarkdownError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<CreateAiToMarkdownRequest>,
+  output: __S(643, __c20, 3) as any as S.Schema<CreateAiToMarkdownResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAiToMarkdown",
+}));
+
+export type CreateAiWebsearchError = CloudflareOpError;
+/** Search the web through AI Gateway Run a web search through a configured AI Gateway. */
+export const createAiWebsearch: API.OperationMethod<
+  CreateAiWebsearchRequest,
+  CreateAiWebsearchResponse,
+  CreateAiWebsearchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(706, __c22, 2) as any as S.Schema<CreateAiWebsearchRequest>,
+  output: __S(710, __c22, 6) as any as S.Schema<CreateAiWebsearchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAiWebsearch",
+}));
+
+export type CreateAnthropicMessageError = CloudflareOpError;
+/** Execute models using an Anthropic Messages-Compatible API Creates a message using an Anthropic Messages-compatible API backed by Workers AI and AI Gateway models. Supports both JSON and Server-Sent Events streaming responses. */
+export const createAnthropicMessage: API.OperationMethod<
+  CreateAnthropicMessageRequest,
+  CreateAnthropicMessageResponse,
+  CreateAnthropicMessageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<CreateAnthropicMessageRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<CreateAnthropicMessageResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAnthropicMessage",
+}));
+
 export type CreateFinetuneError = ModelNotSupported | AccountNotFound | CloudflareOpError;
-/** Creates a new fine-tuning job for a Workers AI model using custom training data. */
+/** Create a new Finetune Creates a new fine-tuning job for a Workers AI model using custom training data. */
 export const createFinetune: API.OperationMethod<
   CreateFinetuneRequest,
   CreateFinetuneResponse,
   CreateFinetuneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateFinetuneRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<CreateFinetuneResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<CreateFinetuneRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<CreateFinetuneResponse>,
   errors: [ModelNotSupported, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -640,15 +1091,15 @@ export const createFinetune: API.OperationMethod<
 }));
 
 export type CreateFinetuneAssetError = ModelNotSupported | AccountNotFound | CloudflareOpError;
-/** Uploads training data assets for a Workers AI fine-tuning job. */
+/** Upload a Finetune Asset Uploads training data assets for a Workers AI fine-tuning job. */
 export const createFinetuneAsset: API.OperationMethod<
   CreateFinetuneAssetRequest,
   CreateFinetuneAssetResponse,
   CreateFinetuneAssetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateFinetuneAssetRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<CreateFinetuneAssetResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateFinetuneAssetRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<CreateFinetuneAssetResponse>,
   errors: [ModelNotSupported, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -657,30 +1108,143 @@ export const createFinetuneAsset: API.OperationMethod<
   span: "CreateFinetuneAsset",
 }));
 
-export type GetModelSchemaError =
+export type CreateOpenaiChatCompletionError = CloudflareOpError;
+/** Execute Chat Models Using an OpenAI-Compatible API Creates a chat completion using an OpenAI-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses. */
+export const createOpenaiChatCompletion: API.OperationMethod<
+  CreateOpenaiChatCompletionRequest,
+  CreateOpenaiChatCompletionResponse,
+  CreateOpenaiChatCompletionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c1, 8) as any as S.Schema<CreateOpenaiChatCompletionRequest>,
+  output: __S(44, __c1, 12) as any as S.Schema<CreateOpenaiChatCompletionResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOpenaiChatCompletion",
+}));
+
+export type CreateOpenaiEmbeddingError = CloudflareOpError;
+/** Execute Embeddings Models Using an OpenAI-Compatible API Generates vector embeddings for the provided input text using an OpenAI-compatible API backed by Workers AI models. */
+export const createOpenaiEmbedding: API.OperationMethod<
+  CreateOpenaiEmbeddingRequest,
+  CreateOpenaiEmbeddingResponse,
+  CreateOpenaiEmbeddingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<CreateOpenaiEmbeddingRequest>,
+  output: __S(99, __c3, 3) as any as S.Schema<CreateOpenaiEmbeddingResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOpenaiEmbedding",
+}));
+
+export type CreateOpenaiResponseError = CloudflareOpError;
+/** Generate model responses using an OpenAI-Compatible API Creates a model response using an OpenAI Responses-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses. */
+export const createOpenaiResponse: API.OperationMethod<
+  CreateOpenaiResponseRequest,
+  CreateOpenaiResponseOutput,
+  CreateOpenaiResponseError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(161, __c5, 1) as any as S.Schema<CreateOpenaiResponseRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<CreateOpenaiResponseOutput>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOpenaiResponse",
+}));
+
+export type DeleteFinetuneError = CloudflareOpError;
+/** Delete a Finetune Delete a finetune. Any in-flight requests referencing the lora will fail after the files are deleted. */
+export const deleteFinetune: API.OperationMethod<
+  DeleteFinetuneRequest,
+  DeleteFinetuneResponse,
+  DeleteFinetuneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteFinetuneRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<DeleteFinetuneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteFinetune",
+}));
+
+export type DownloadFinetuneAssetError = CloudflareOpError;
+/** Download a Finetune Asset Returns a pre-signed R2 URL for downloading a finetune asset file. */
+export const downloadFinetuneAsset: API.OperationMethod<
+  DownloadFinetuneAssetRequest,
+  DownloadFinetuneAssetResponse,
+  DownloadFinetuneAssetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<DownloadFinetuneAssetRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<DownloadFinetuneAssetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DownloadFinetuneAsset",
+}));
+
+export type GetAiModelSchemaError =
   | ModelNotSupported
   | ModelSchemaNotFound
   | AccountNotFound
   | CloudflareOpError;
-/** Retrieves the input and output JSON Schema definitions for an AI model. Use these definitions to determine the model-specific request fields and response format. */
-export const getModelSchema: API.OperationMethod<
-  GetModelSchemaRequest,
-  GetModelSchemaResponse,
-  GetModelSchemaError,
+/** Get an AI model's input and output schemas Retrieves the input and output JSON Schema definitions for an AI model. Use these definitions to determine the model-specific request fields and response format. */
+export const getAiModelSchema: API.OperationMethod<
+  GetAiModelSchemaRequest,
+  GetAiModelSchemaResponse,
+  GetAiModelSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetModelSchemaRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<GetModelSchemaResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetAiModelSchemaRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<GetAiModelSchemaResponse>,
   errors: [ModelNotSupported, ModelSchemaNotFound, AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetModelSchema",
+  span: "GetAiModelSchema",
 }));
 
+export type ListAiMarkdownSupportedFormatsError = CloudflareOpError;
+/** List supported Markdown conversion formats Lists the file extensions and MIME types accepted by Workers AI's Markdown conversion endpoint. Use this list to check whether a file can be converted before uploading it. */
+export const listAiMarkdownSupportedFormats: API.PaginatedOperationMethod<
+  ListAiMarkdownSupportedFormatsRequest,
+  ListAiMarkdownSupportedFormatsResponse,
+  ListAiMarkdownSupportedFormatsError,
+  CloudflareOpContext,
+  ListAiMarkdownSupportedFormatsResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(288, __c9, 0) as any as S.Schema<ListAiMarkdownSupportedFormatsRequest>,
+    output: __S(291, __c9, 3) as any as S.Schema<ListAiMarkdownSupportedFormatsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAiMarkdownSupportedFormats",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListAuthorsError = CloudflareOpError;
-/** Searches Workers AI models by author or organization name. */
+/** Author Search Searches Workers AI models by author or organization name. */
 export const listAuthors: API.PaginatedOperationMethod<
   ListAuthorsRequest,
   ListAuthorsResponse,
@@ -689,8 +1253,8 @@ export const listAuthors: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListAuthorsRequest>,
-    output: __S(385, __c12, 1) as any as S.Schema<ListAuthorsResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListAuthorsRequest>,
+    output: __S(352, __c11, 0) as any as S.Schema<ListAuthorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -702,39 +1266,39 @@ export const listAuthors: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListFinetunePublicsError = CloudflareOpError;
-/** Lists publicly available fine-tuned models that can be used with Workers AI. */
-export const listFinetunePublics: API.PaginatedOperationMethod<
-  ListFinetunePublicsRequest,
-  ListFinetunePublicsResponse,
-  ListFinetunePublicsError,
+export type ListFinetunePublicError = CloudflareOpError;
+/** List Public Finetunes Lists publicly available fine-tuned models that can be used with Workers AI. */
+export const listFinetunePublic: API.PaginatedOperationMethod<
+  ListFinetunePublicRequest,
+  ListFinetunePublicResponse,
+  ListFinetunePublicError,
   CloudflareOpContext,
-  FinetunesPublicListResultItem
+  ListFinetunePublicResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c13, 0) as any as S.Schema<ListFinetunePublicsRequest>,
-    output: __S(419, __c13, 3) as any as S.Schema<ListFinetunePublicsResponse>,
+    input: __S(384, __c12, 0) as any as S.Schema<ListFinetunePublicRequest>,
+    output: __S(387, __c12, 3) as any as S.Schema<ListFinetunePublicResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListFinetunePublics",
+    span: "ListFinetunePublic",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
 export type ListFinetunesError = AccountNotFound | CloudflareOpError;
-/** Lists all fine-tuning jobs created by the account, including status and metrics. */
+/** List Finetunes Lists all fine-tuning jobs created by the account, including status and metrics. */
 export const listFinetunes: API.OperationMethod<
   ListFinetunesRequest,
   ListFinetunesResponse,
   ListFinetunesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListFinetunesRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<ListFinetunesResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListFinetunesRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<ListFinetunesResponse>,
   errors: [AccountNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -744,7 +1308,7 @@ export const listFinetunes: API.OperationMethod<
 }));
 
 export type ListModelsError = CloudflareOpError;
-/** Searches Workers AI models by name or description. */
+/** Model Search Searches Workers AI models by name or description. */
 export const listModels: API.PaginatedOperationMethod<
   ListModelsRequest,
   ListModelsResponse,
@@ -753,8 +1317,8 @@ export const listModels: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c1, 0) as any as S.Schema<ListModelsRequest>,
-    output: __S(385, __c12, 1) as any as S.Schema<ListModelsResponse>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListModelsRequest>,
+    output: __S(352, __c11, 0) as any as S.Schema<ListModelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -773,7 +1337,7 @@ export const listModels: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTasksError = CloudflareOpError;
-/** Searches Workers AI models by task type (e.g., text-generation, embeddings). */
+/** Task Search Searches Workers AI models by task type (e.g., text-generation, embeddings). */
 export const listTasks: API.PaginatedOperationMethod<
   ListTasksRequest,
   ListTasksResponse,
@@ -782,8 +1346,8 @@ export const listTasks: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c2, 0) as any as S.Schema<ListTasksRequest>,
-    output: __S(385, __c12, 1) as any as S.Schema<ListTasksResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<ListTasksRequest>,
+    output: __S(352, __c11, 0) as any as S.Schema<ListTasksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -795,17 +1359,17 @@ export const listTasks: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type RunAiError = ModelNotFound | InputTooBig | CloudflareOpError;
-/** Runs the Workers AI model specified in the URL path. Send the model's inputs directly in the request body, without a model/input/options wrapper. Accepts model-specific JSON or binary input. The response format depends on the model and the requested output. See the [model catalog](https://developers.cloudflare.com/workers-ai/models/) for supported models and their input formats. */
+export type RunAiError = CloudflareOpError;
+/** Run an AI model with request options Runs an AI model using a JSON body containing model, input, and optional options fields. Unlike the model-specific URL endpoint, this endpoint takes the model identifier in the body and nests the model's inputs under input. Use options.extraHeaders to pass additional provider headers. Accepts Workers AI model identifiers and AI Gateway provider model identifiers. See the [Workers AI model catalog](https://developers.cloudflare.com/workers-ai/models/) for Workers AI model inputs, or the provider's documentation for models accessed through AI Gateway. */
 export const runAi: API.OperationMethod<
   RunAiRequest,
   RunAiResponse,
   RunAiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(122, __c3, 26) as any as S.Schema<RunAiRequest>,
-  output: __S(142, __c4, 14) as any as S.Schema<RunAiResponse>,
-  errors: [ModelNotFound, InputTooBig],
+  input: __S(515, __c16, 3) as any as S.Schema<RunAiRequest>,
+  output: __S(516, __c16, 4) as any as S.Schema<RunAiResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -813,52 +1377,23 @@ export const runAi: API.OperationMethod<
   span: "RunAi",
 }));
 
-export type SupportedToMarkdownError = CloudflareOpError;
-/** Lists the file extensions and MIME types accepted by Workers AI's Markdown conversion endpoint. Use this list to check whether a file can be converted before uploading it. */
-export const supportedToMarkdown: API.PaginatedOperationMethod<
-  SupportedToMarkdownRequest,
-  SupportedToMarkdownResponse,
-  SupportedToMarkdownError,
-  CloudflareOpContext,
-  ToMarkdownSupportedResultItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(192, __c6, 0) as any as S.Schema<SupportedToMarkdownRequest>,
-    output: __S(195, __c6, 3) as any as S.Schema<SupportedToMarkdownResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "SupportedToMarkdown",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type TransformToMarkdownError = CloudflareOpError;
-/** Converts files uploaded as multipart form data into Markdown using Workers AI. Returns a conversion result for each file. Use the supported-formats endpoint to check accepted file types. */
-export const transformToMarkdown: API.OperationMethod<
-  TransformToMarkdownRequest,
-  TransformToMarkdownResponse,
-  TransformToMarkdownError,
+export type RunAiModelError = ModelNotFound | InputTooBig | CloudflareOpError;
+/** Run a Workers AI model Runs the Workers AI model specified in the URL path. Send the model's inputs directly in the request body, without a model/input/options wrapper. Accepts model-specific JSON or binary input. The response format depends on the model and the requested output. See the [model catalog](https://developers.cloudflare.com/workers-ai/models/) for supported models and their input formats. */
+export const runAiModel: API.OperationMethod<
+  RunAiModelRequest,
+  RunAiModelResponse,
+  RunAiModelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c7, 1) as any as S.Schema<TransformToMarkdownRequest>,
-  output: __S(228, __c7, 4) as any as S.Schema<TransformToMarkdownResponse>,
-  errors: [],
+  input: __S(587, __c18, 11) as any as S.Schema<RunAiModelRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<RunAiModelResponse>,
+  errors: [ModelNotFound, InputTooBig],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "TransformToMarkdown",
+  span: "RunAiModel",
 }));
-
-// Alias of transformToMarkdown (same route, alternate export name upstream).
-export const createAiToMarkdown = transformToMarkdown;
-export type CreateAiToMarkdownRequest = TransformToMarkdownRequest;
-export type CreateAiToMarkdownResponse = TransformToMarkdownResponse;
-export type CreateAiToMarkdownError = TransformToMarkdownError;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -866,22 +1401,20 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/finetunes", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListFinetunesRequest" });
+          code: S.optional(S.Number),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Error400BodyError2" });
     case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          model: S.String,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListFinetunesResponse" });
+          errors: __S(1, __c0, 1),
+          result: S.Unknown,
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "Error400Body2" });
   }
 }
 function __c1(j: number): any {
@@ -889,22 +1422,84 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          text: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequestMessageContentListItemText" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          imageUrl: __S(64, __c2, 0).pipe(T.Body("image_url")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequestContentListItemImageUrl" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          videoUrl: __S(64, __c2, 0).pipe(T.Body("video_url")),
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequestContentListItemVideoUrl" });
+    case 3:
+      return S.Union([__S(32, __c1, 0), __S(33, __c1, 1), __S(34, __c1, 2)]);
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.Union([S.String, __S(36, __c1, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.NullOr(__S(37, __c1, 5))),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequestMessage" });
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          author: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          hideExperimental: S.optional(S.Boolean.pipe(T.Query("hide_experimental"))),
-          includeDeprecated: S.optional(S.Boolean.pipe(T.Query("include_deprecated"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          search: S.optional(S.String.pipe(T.Query())),
-          source: S.optional(S.Number.pipe(T.Query())),
-          task: S.optional(S.String.pipe(T.Query())),
+          messages: __S(39, __c1, 7),
+          model: S.String,
+          stream: S.optional(S.Boolean),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/models/search", code: 200 }),
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai/v1/chat/completions",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListModelsRequest" });
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequest" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionResponseChoiceMessage" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          finishReason: S.String.pipe(T.Body("finish_reason")),
+          index: S.Number,
+          logprobs: S.optional(S.NullOr(S.String)),
+          message: __S(41, __c1, 9),
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionResponseChoice" });
+    case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          choices: __S(43, __c1, 11),
+          created: S.Number,
+          id: S.String,
+          model: S.String,
+          object: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionResponse" });
   }
 }
 function __c2(j: number): any {
@@ -912,310 +1507,167 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/tasks/search", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTasksRequest" });
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CreateOpenaiChatCompletionRequestListItemImageUrlImageUrl" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, __S(160, __c5, 0)]);
-    case 1:
-      return S.Union([S.String, __S(96, __c3, 0), __S(160, __c5, 0)]);
-    case 2:
-      return S.Array(S.Number);
-    case 3:
-      return S.Union([S.String, __S(98, __c3, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          jsonSchema: S.optional(S.Unknown.pipe(T.Body("json_schema"))),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunRequestResponseFormat" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunRequestMessagesTextGenerationItemContentCase1Item" });
-    case 6:
-      return S.Array(__S(101, __c3, 5));
-    case 7:
-      return S.Union([S.String, __S(102, __c3, 6)]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(103, __c3, 7),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestMessagesTextGenerationItem" });
-    case 9:
-      return S.Array(__S(104, __c3, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItemContentCase1ItemImageUrl" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          imageUrl: S.optional(__S(106, __c3, 10).pipe(T.Body("image_url"))),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItemContentCase1Item" });
-    case 12:
-      return S.Array(__S(107, __c3, 11));
-    case 13:
-      return S.Union([S.String, __S(108, __c3, 12)]);
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          content: __S(109, __c3, 13),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestMessagesImageTextToTextItem" });
-    case 15:
-      return S.Array(__S(110, __c3, 14));
-    case 16:
-      return S.Union([__S(105, __c3, 9), __S(111, __c3, 15)]);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestFunctionsItem" });
-    case 18:
-      return S.Array(__S(113, __c3, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestToolsItemCase0ParametersPropertiesValue" });
-    case 20:
-      return S.Record(S.String, __S(115, __c3, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          properties: __S(116, __c3, 20),
-          type: S.String,
-          required: S.optional(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "RunRequestToolsItemCase0Parameters" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          name: S.String,
-          parameters: __S(117, __c3, 21),
-        }),
-      ).annotate({ identifier: "RunRequestToolsItemCase0" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          function: __S(118, __c3, 22),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "RunRequestToolsItemFunction" });
-    case 24:
-      return S.Union([__S(118, __c3, 22), __S(119, __c3, 23)]);
-    case 25:
-      return S.Array(__S(120, __c3, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          modelName: S.String.pipe(T.Label("model_name")),
-          text: S.optional(__S(97, __c3, 1)),
-          prompt: S.optional(S.String),
-          guidance: S.optional(S.Number),
-          height: S.optional(S.Number),
-          image: S.optional(__S(99, __c3, 3)),
-          imageB64: S.optional(S.String.pipe(T.Body("image_b64"))),
-          mask: S.optional(__S(98, __c3, 2)),
-          negativePrompt: S.optional(S.String.pipe(T.Body("negative_prompt"))),
-          numSteps: S.optional(S.Number.pipe(T.Body("num_steps"))),
-          seed: S.optional(S.Number),
-          strength: S.optional(S.Number),
-          width: S.optional(S.Number),
-          lang: S.optional(S.String),
-          audio: S.optional(__S(98, __c3, 2)),
-          sourceLang: S.optional(S.String.pipe(T.Body("source_lang"))),
-          targetLang: S.optional(S.String.pipe(T.Body("target_lang"))),
-          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
-          lora: S.optional(S.String),
-          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
-          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
-          raw: S.optional(S.Boolean),
-          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
-          responseFormat: S.optional(__S(100, __c3, 4).pipe(T.Body("response_format"))),
-          stream: S.optional(S.Boolean),
-          temperature: S.optional(S.Number),
-          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
-          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
-          messages: S.optional(__S(112, __c3, 16)),
-          functions: S.optional(__S(114, __c3, 18)),
-          tools: S.optional(__S(121, __c3, 25)),
-          inputText: S.optional(S.String.pipe(T.Body("input_text"))),
-          maxLength: S.optional(S.Number.pipe(T.Body("max_length"))),
-          ignoreEos: S.optional(S.Boolean.pipe(T.Body("ignore_eos"))),
+          input: __S(128, __c4, 0),
+          model: S.String,
         })
           .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/ai/run/{model_name+}",
-              code: 200,
-            }),
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/v1/embeddings", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RunAiRequest" });
-    case 27:
+      ).annotate({ identifier: "CreateOpenaiEmbeddingRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.NullOr(S.String)),
-          score: S.optional(S.NullOr(S.Number)),
+          embedding: __S(129, __c4, 1),
+          index: S.Number,
+          object: S.String,
         }),
-      ).annotate({ identifier: "RunResultTextClassificationItem" });
-    case 28:
-      return S.Array(__S(123, __c3, 27));
-    case 29:
+      ).annotate({ identifier: "CreateOpenaiEmbeddingResponseDataItem" });
+    case 2:
+      return S.Array(__S(97, __c3, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          audio: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RunResultAudio" });
-    case 30:
-      return S.Array(__S(98, __c3, 2));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(126, __c3, 30))),
-          shape: S.optional(S.NullOr(__S(98, __c3, 2))),
-        }),
-      ).annotate({ identifier: "RunResultTextEmbeddings" });
+          data: __S(98, __c3, 2),
+          model: S.String,
+          object: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOpenaiEmbeddingResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          end: S.optional(S.NullOr(S.Number)),
-          start: S.optional(S.NullOr(S.Number)),
-          word: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RunResultAutomaticSpeechRecognitionWordsItem" });
+      return S.Union([S.String, __S(672, __c21, 0)]);
     case 1:
-      return S.Array(__S(128, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.String,
-          vtt: S.optional(S.NullOr(S.String)),
-          wordCount: S.optional(S.NullOr(S.Number).pipe(T.Body("word_count"))),
-          words: S.optional(S.NullOr(__S(129, __c4, 1))),
-        }),
-      ).annotate({ identifier: "RunResultAutomaticSpeechRecognition" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          xmax: S.optional(S.NullOr(S.Number)),
-          xmin: S.optional(S.NullOr(S.Number)),
-          ymax: S.optional(S.NullOr(S.Number)),
-          ymin: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "RunResultObjectDetectionItemBox" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          box: S.optional(S.NullOr(__S(131, __c4, 3))),
-          label: S.optional(S.NullOr(S.String)),
-          score: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "RunResultObjectDetectionItem" });
-    case 5:
-      return S.Array(__S(132, __c4, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          arguments: S.optional(S.NullOr(S.Unknown)),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RunResultCase8ToolCallsItem" });
-    case 7:
-      return S.Array(__S(134, __c4, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          completionTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("completion_tokens"))),
-          promptTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("prompt_tokens"))),
-          totalTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("total_tokens"))),
-        }),
-      ).annotate({ identifier: "RunResultCase8Usage" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          response: S.String,
-          toolCalls: S.optional(S.NullOr(__S(135, __c4, 7)).pipe(T.Body("tool_calls"))),
-          usage: S.optional(S.NullOr(__S(136, __c4, 8))),
-        }),
-      ).annotate({ identifier: "RunResultCase8" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          translatedText: S.optional(S.NullOr(S.String).pipe(T.Body("translated_text"))),
-        }),
-      ).annotate({ identifier: "RunResultTranslation" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          summary: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RunResultSummarization" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RunResultImageToText" });
-    case 13:
-      return S.Union([
-        S.String,
-        __S(124, __c3, 28),
-        __S(125, __c3, 29),
-        __S(127, __c3, 31),
-        __S(130, __c4, 2),
-        __S(124, __c3, 28),
-        __S(133, __c4, 5),
-        __S(137, __c4, 9),
-        __S(138, __c4, 10),
-        __S(139, __c4, 11),
-        __S(140, __c4, 12),
-        __S(140, __c4, 12),
-        __S(127, __c3, 31),
-      ]);
-    case 14:
-      return S.suspend(() =>
-        __S(141, __c4, 13).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RunAiResponse" });
+      return S.Array(S.Number);
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Union([S.String, __S(768, __c24, 0)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          input: S.optional(__S(160, __c5, 0)),
+          model: S.optional(S.String),
+          previousResponseId: S.optional(S.String.pipe(T.Body("previous_response_id"))),
+          store: S.optional(S.Boolean),
+          stream: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/v1/responses", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOpenaiResponseRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.Number,
+          id: S.String,
+          model: S.String,
+          object: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOpenaiResponseOutput" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          finetuneId: S.String.pipe(T.Label("finetune_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/ai/finetunes/{finetune_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFinetuneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFinetuneResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          finetuneId: S.String.pipe(T.Label("finetune_id")),
+          fileName: S.String.pipe(T.Label("file_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets/{file_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DownloadFinetuneAssetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fileName: S.String.pipe(T.Body("file_name")),
+          fileUrl: S.String.pipe(T.Body("file_url")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DownloadFinetuneAssetResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          model: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/models/schema", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAiModelSchemaRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additionalProperties: S.Boolean,
+          description: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetAiModelSchemaResponseInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          input: __S(257, __c8, 1),
+          output: __S(257, __c8, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAiModelSchemaResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1230,144 +1682,26 @@ function __c6(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SupportedToMarkdownRequest" });
+      ).annotate({ identifier: "ListAiMarkdownSupportedFormatsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           extension: S.String,
           mimeType: S.String,
         }),
-      ).annotate({ identifier: "ToMarkdownSupportedResultItem" });
+      ).annotate({ identifier: "ListAiMarkdownSupportedFormatsResponseResultItem" });
     case 2:
-      return S.Array(__S(193, __c6, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(194, __c6, 2).pipe(T.EnvelopePayload()),
+          result: __S(290, __c9, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SupportedToMarkdownResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          files: __S(160, __c5, 0),
-        }),
-      ).annotate({ identifier: "ToMarkdownTransformRequestFile" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          file: __S(224, __c7, 0),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/tomarkdown", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TransformToMarkdownRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.String,
-          format: S.String,
-          mimeType: S.String,
-          name: S.String,
-          tokens: S.String,
-        }),
-      ).annotate({ identifier: "ToMarkdownTransformResultItem" });
-    case 3:
-      return S.Array(__S(226, __c7, 2));
-    case 4:
-      return S.suspend(() =>
-        __S(227, __c7, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TransformToMarkdownResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          model: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          public: S.optional(S.Boolean),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/finetunes", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateFinetuneRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          model: S.String,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          public: S.Boolean,
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateFinetuneResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          finetuneId: S.String.pipe(T.Label("finetune_id")),
-          file: S.Unknown,
-          fileName: S.String.pipe(T.Body("file_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateFinetuneAssetRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "CreateFinetuneAssetResponse",
-      });
+      ).annotate({ identifier: "ListAiMarkdownSupportedFormatsResponse" });
   }
 }
 function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          model: S.String.pipe(T.Query()),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/models/schema", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetModelSchemaRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          additionalProperties: S.Boolean,
-          description: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ModelsSchemaGetResponseInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          input: __S(321, __c10, 1),
-          output: __S(321, __c10, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetModelSchemaResponse" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1381,20 +1715,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListAuthorsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(384, __c12, 0).pipe(T.EnvelopePayload()),
+          result: __S(768, __c24, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuthorsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1408,28 +1740,750 @@ function __c13(j: number): any {
             T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/finetunes/public", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListFinetunePublicsRequest" });
+      ).annotate({ identifier: "ListFinetunePublicRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
           model: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           public: S.Boolean,
-          description: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "FinetunesPublicListResultItem" });
+      ).annotate({ identifier: "ListFinetunePublicResponseResultItem" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(418, __c13, 2).pipe(T.EnvelopePayload()),
+          result: __S(386, __c12, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListFinetunePublicsResponse" });
+      ).annotate({ identifier: "ListFinetunePublicResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/finetunes", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListFinetunesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          model: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListFinetunesResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          task: S.optional(S.String.pipe(T.Query())),
+          author: S.optional(S.String.pipe(T.Query())),
+          source: S.optional(S.Number.pipe(T.Query())),
+          hideExperimental: S.optional(S.Boolean.pipe(T.Query("hide_experimental"))),
+          search: S.optional(S.String.pipe(T.Query())),
+          includeDeprecated: S.optional(S.Boolean.pipe(T.Query("include_deprecated"))),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/models/search", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListModelsRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/ai/tasks/search", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListTasksRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cacheTtl: S.optional(S.Number),
+          id: S.optional(S.String),
+          skipCache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RunAiRequestOptionsGateway" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          extraHeaders: S.optional(__S(512, __c16, 0)),
+          gateway: S.optional(__S(513, __c16, 1)),
+        }),
+      ).annotate({ identifier: "RunAiRequestOptions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          input: S.Unknown,
+          model: S.String,
+          options: S.optional(__S(514, __c16, 2)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/run", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RunAiRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RunAiResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyTextClassification" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          guidance: S.optional(S.Number),
+          height: S.optional(S.Number),
+          image: S.optional(__S(129, __c4, 1)),
+          imageB64: S.optional(S.String.pipe(T.Body("image_b64"))),
+          mask: S.optional(__S(129, __c4, 1)),
+          negativePrompt: S.optional(S.String.pipe(T.Body("negative_prompt"))),
+          numSteps: S.optional(S.Number.pipe(T.Body("num_steps"))),
+          prompt: S.String,
+          seed: S.optional(S.Number),
+          strength: S.optional(S.Number),
+          width: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyTextToImage" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lang: S.optional(S.String),
+          prompt: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyTextToSpeech" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          text: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyTextEmbeddings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          audio: __S(129, __c4, 1),
+          sourceLang: S.optional(S.String.pipe(T.Body("source_lang"))),
+          targetLang: S.optional(S.String.pipe(T.Body("target_lang"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBlobOrAudio" });
+    case 5:
+      return S.Union([S.String, __S(548, __c17, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          image: __S(129, __c4, 1),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBlobOrImage" });
+    case 7:
+      return S.Union([S.String, __S(550, __c17, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(__S(129, __c4, 1)),
+        }),
+      ).annotate({ identifier: "RunAiModelBlobOrImage" });
+    case 9:
+      return S.Union([S.String, __S(552, __c17, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          jsonSchema: S.optional(S.Unknown.pipe(T.Body("json_schema"))),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessagesPromptResponseFormat" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
+          lora: S.optional(S.String),
+          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
+          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
+          prompt: S.String,
+          raw: S.optional(S.Boolean),
+          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
+          responseFormat: S.optional(__S(554, __c17, 10).pipe(T.Body("response_format"))),
+          seed: S.optional(S.Number),
+          stream: S.optional(S.Boolean),
+          temperature: S.optional(S.Number),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessagesPrompt" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessagesFunction" });
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessageContentListItem" });
+    case 15:
+      return S.Array(__S(558, __c17, 14));
+    case 16:
+      return S.Union([S.String, __S(559, __c17, 15)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(560, __c17, 16),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessage" });
+    case 18:
+      return S.Array(__S(561, __c17, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestMessagesToolDescriptionParametersProperty" });
+    case 20:
+      return S.Record(S.String, __S(563, __c17, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          properties: __S(564, __c17, 20),
+          required: S.optional(__S(672, __c21, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestPromptOrMessagesToolDescriptionParameters" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          name: S.String,
+          parameters: __S(565, __c17, 21),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessagesToolDescription" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          function: __S(566, __c17, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestPromptOrMessagesToolFunction" });
+    case 24:
+      return S.Union([__S(566, __c17, 22), __S(567, __c17, 23)]);
+    case 25:
+      return S.Array(__S(568, __c17, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
+          functions: S.optional(__S(557, __c17, 13)),
+          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
+          messages: __S(562, __c17, 18),
+          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
+          raw: S.optional(S.Boolean),
+          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
+          responseFormat: S.optional(__S(554, __c17, 10).pipe(T.Body("response_format"))),
+          seed: S.optional(S.Number),
+          stream: S.optional(S.Boolean),
+          temperature: S.optional(S.Number),
+          tools: S.optional(__S(569, __c17, 25)),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyPromptOrMessages" });
+    case 27:
+      return S.Union([__S(555, __c17, 11), __S(570, __c17, 26)]);
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          sourceLang: S.optional(S.String.pipe(T.Body("source_lang"))),
+          targetLang: S.String.pipe(T.Body("target_lang")),
+          text: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyTranslation" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          inputText: S.String.pipe(T.Body("input_text")),
+          maxLength: S.optional(S.Number.pipe(T.Body("max_length"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodySummarization" });
+    case 30:
+      return S.Union([__S(129, __c4, 1), S.String]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
+          image: __S(574, __c17, 30),
+          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
+          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
+          prompt: S.optional(S.String),
+          raw: S.optional(S.Boolean),
+          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
+          seed: S.optional(S.Number),
+          temperature: S.optional(S.Number),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyBlobOrFrequencyPenaltyFrequencyPenalty" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(575, __c17, 31)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
+          ignoreEos: S.optional(S.Boolean.pipe(T.Body("ignore_eos"))),
+          image: S.String,
+          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
+          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
+          prompt: S.String,
+          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
+          seed: S.optional(S.Number),
+          temperature: S.optional(S.Number),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestPromptOrMessagesPrompt" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          imageUrl: S.optional(__S(64, __c2, 0).pipe(T.Body("image_url"))),
+          text: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestPromptOrMessageContentListItem" });
+    case 3:
+      return S.Array(__S(578, __c18, 2));
+    case 4:
+      return S.Union([S.String, __S(579, __c18, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(580, __c18, 4),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "RunAiModelRequestPromptOrMessage" });
+    case 6:
+      return S.Array(__S(581, __c18, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          frequencyPenalty: S.optional(S.Number.pipe(T.Body("frequency_penalty"))),
+          ignoreEos: S.optional(S.Boolean.pipe(T.Body("ignore_eos"))),
+          image: S.String,
+          maxTokens: S.optional(S.Number.pipe(T.Body("max_tokens"))),
+          messages: __S(582, __c18, 6),
+          presencePenalty: S.optional(S.Number.pipe(T.Body("presence_penalty"))),
+          repetitionPenalty: S.optional(S.Number.pipe(T.Body("repetition_penalty"))),
+          seed: S.optional(S.Number),
+          temperature: S.optional(S.Number),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+          topP: S.optional(S.Number.pipe(T.Body("top_p"))),
+        }),
+      ).annotate({ identifier: "RunAiModelPromptOrMessages" });
+    case 8:
+      return S.Union([__S(577, __c18, 1), __S(583, __c18, 7)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(S.String),
+          text: S.optional(__S(672, __c21, 0)),
+        }),
+      ).annotate({ identifier: "RunAiModelRequestBodyMultimodalEmbeddings" });
+    case 10:
+      return S.Union([
+        __S(544, __c17, 0),
+        __S(545, __c17, 1),
+        __S(546, __c17, 2),
+        __S(547, __c17, 3),
+        __S(549, __c17, 5),
+        __S(551, __c17, 7),
+        __S(553, __c17, 9),
+        __S(571, __c17, 27),
+        __S(572, __c17, 28),
+        __S(573, __c17, 29),
+        __S(576, __c18, 0),
+        __S(584, __c18, 8),
+        __S(585, __c18, 9),
+      ]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          modelName: S.String.pipe(T.Label("model_name")),
+          body: S.optional(__S(586, __c18, 10).pipe(T.HttpBody())),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai/run/{model_name+}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RunAiModelRequest" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultListItem" });
+    case 13:
+      return S.Array(__S(588, __c18, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          audio: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultAudioOrBlobAudio" });
+    case 15:
+      return S.Union([__S(590, __c18, 14), S.String]);
+    case 16:
+      return S.Array(__S(129, __c4, 1));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(592, __c18, 16))),
+          shape: S.optional(S.NullOr(__S(129, __c4, 1))),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultTextEmbeddings" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.NullOr(S.Number)),
+          start: S.optional(S.NullOr(S.Number)),
+          word: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultAutomaticSpeechRecognitionWord" });
+    case 19:
+      return S.Array(__S(594, __c18, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          vtt: S.optional(S.NullOr(S.String)),
+          wordCount: S.optional(S.NullOr(S.Number).pipe(T.Body("word_count"))),
+          words: S.optional(S.NullOr(__S(595, __c18, 19))),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultAutomaticSpeechRecognition" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          xmax: S.optional(S.NullOr(S.Number)),
+          xmin: S.optional(S.NullOr(S.Number)),
+          ymax: S.optional(S.NullOr(S.Number)),
+          ymin: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultListItemBox" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          box: S.optional(S.NullOr(__S(597, __c18, 21))),
+          label: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseItem" });
+    case 23:
+      return S.Array(__S(598, __c18, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          arguments: S.optional(S.NullOr(S.Unknown)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultResponseOrBlobResponseToolCall" });
+    case 25:
+      return S.Array(__S(600, __c18, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          completionTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("completion_tokens"))),
+          promptTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("prompt_tokens"))),
+          totalTokens: S.optional(S.NullOr(S.Number).pipe(T.Body("total_tokens"))),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultResponseOrBlobResponseUsage" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.String,
+          toolCalls: S.optional(S.NullOr(__S(601, __c18, 25)).pipe(T.Body("tool_calls"))),
+          usage: S.optional(S.NullOr(__S(602, __c18, 26))),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultResponseOrBlobResponse" });
+    case 28:
+      return S.Union([__S(603, __c18, 27), S.String]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          translatedText: S.optional(S.NullOr(S.String).pipe(T.Body("translated_text"))),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultTranslation" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultSummarization" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAiModelResponseResultImageToText" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(589, __c18, 13),
+        S.String,
+        __S(591, __c18, 15),
+        __S(593, __c18, 17),
+        __S(596, __c18, 20),
+        __S(589, __c18, 13),
+        __S(599, __c18, 23),
+        __S(604, __c18, 28),
+        __S(605, __c18, 29),
+        __S(606, __c18, 30),
+        __S(607, __c18, 31),
+        __S(607, __c18, 31),
+        __S(593, __c18, 17),
+      ]);
+    case 1:
+      return S.suspend(() =>
+        __S(608, __c19, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RunAiModelResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          files: __S(672, __c21, 0).pipe(T.FormDataFile()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai/tomarkdown",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAiToMarkdownRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          format: S.String,
+          mimeType: S.String,
+          name: S.String,
+          tokens: S.String,
+        }),
+      ).annotate({ identifier: "CreateAiToMarkdownResponseResultItem" });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(642, __c20, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAiToMarkdownResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CreateAiWebsearchRequestOptionsGateway" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          gateway: __S(704, __c22, 0),
+        }),
+      ).annotate({ identifier: "CreateAiWebsearchRequestOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          byokAlias: S.optional(S.String),
+          limit: S.optional(S.Number),
+          options: __S(705, __c22, 1),
+          provider: S.optional(S.String),
+          query: S.String,
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/websearch", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAiWebsearchRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          faviconUrl: S.optional(S.NullOr(S.String)),
+          imageUrl: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CreateAiWebsearchResponseItem" });
+    case 4:
+      return S.Array(__S(707, __c22, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          latencyMs: S.Number,
+          query: S.String,
+          requestId: S.String,
+        }),
+      ).annotate({ identifier: "CreateAiWebsearchResponseMetadata" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(708, __c22, 4),
+          metadata: __S(709, __c22, 5),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAiWebsearchResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          maxTokens: S.Number.pipe(T.Body("max_tokens")),
+          messages: __S(768, __c24, 0),
+          model: S.String,
+          stream: S.optional(S.Boolean),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/v1/messages", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAnthropicMessageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          model: S.String,
+          role: S.String,
+          type: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAnthropicMessageResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
+          model: S.String,
+          name: S.String,
+          public: S.optional(S.Boolean),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/finetunes", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFinetuneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          model: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          public: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFinetuneResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          finetuneId: S.String.pipe(T.Label("finetune_id")),
+          file: S.String.pipe(T.FormDataFile()),
+          fileName: S.String.pipe(T.Body("file_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFinetuneAssetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFinetuneAssetResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

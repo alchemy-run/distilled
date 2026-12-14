@@ -1,0 +1,17 @@
+{
+  "description": "Align rulesets#PhasesGetForAccount with distilled cloudflare/rulesets getPhasForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#GetAccountEntrypointRuleset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rulesets#RulesetNotFound"
+        },
+        {
+          "target": "com.cloudflare.rulesets#Forbidden"
+        }
+      ]
+    }
+  ]
+}
