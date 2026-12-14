@@ -793,6 +793,11 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-motherduck.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/kalshi/specs/spec-mirror-kalshi"]
+	path = packages/kalshi/specs/spec-mirror-kalshi
+	url = https://github.com/distilled-mirror/spec-mirror-kalshi.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/radar/specs/spec-mirror-radar"]
 	path = packages/radar/specs/spec-mirror-radar
 	url = https://github.com/distilled-mirror/spec-mirror-radar.git
