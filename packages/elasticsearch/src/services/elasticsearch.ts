@@ -22990,8 +22990,6 @@ export interface IndicesUpdateAliasesAddAction {
   routing?: string | undefined;
   /** Value used to route search operations to a specific shard. If specified, this overwrites the `routing` value for search operations. Data stream aliases don't support this parameter. */
   search_routing?: string | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export type IndicesUpdateAliasesRemoveActionAliasesCase1List = Array<string>;
 /** Aliases for the action. Index alias names support date math. */
@@ -23007,7 +23005,7 @@ export interface IndicesUpdateAliasesRemoveAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
+  /** If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied. */
   must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesRemoveIndexAction {
@@ -23015,8 +23013,6 @@ export interface IndicesUpdateAliasesRemoveIndexAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesAction {
   /** Adds a data stream or index to an alias. If the alias doesn't exist, the `add` action creates it. */
@@ -65790,7 +65786,6 @@ function __c304(j: number): any {
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
           search_routing: S.optional(S.String),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesAddAction" });
     case 1:
@@ -65808,7 +65803,6 @@ function __c304(j: number): any {
         S.Struct({
           index: S.optional(S.String),
           indices: S.optional(S.Unknown),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesRemoveIndexAction" });
     case 3:
