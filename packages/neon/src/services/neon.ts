@@ -1642,7 +1642,7 @@ export interface BillingAccount {
   tax_id_type?: string | undefined;
   /** Details of the subscription plan associated with the billing account. */
   plan_details?: PlanDetails | undefined;
-  /** Monthly spending notification threshold in cents, on Launch and Scale plans. When set, Neon sends email notifications at 80% and 100% of this threshold; computes are not suspended. `null` means no threshold is configured. */
+  /** Monthly spending limit in cents for non-free plans. When set, notifications are sent at 80% and 100% of this limit. `null` means no limit is configured. Service suspension follows the saved spending limit setting. */
   spending_limit_cents?: number | null | undefined;
 }
 /** Identity provider id from keycloak */
