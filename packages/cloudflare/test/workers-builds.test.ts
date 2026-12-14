@@ -1,6 +1,6 @@
 import { matchTypedError } from "@distilled.cloud/core/protocol-http";
 import { describe, expect, test } from "vitest";
-import { RepositoryConfigNotFound } from "../src/services/workers_builds.ts";
+import { RepositoryConfigNotFound } from "../src/services/builds.ts";
 
 const errors = [{ code: 12000, message: "Not found" }];
 

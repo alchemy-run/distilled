@@ -360,7 +360,27 @@ export class TableNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreateRequestDestinationBatch {
+export interface CreatePipelineRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the name of the Pipeline. */
+  name: string;
+  /** Specifies SQL for the Pipeline processing flow. */
+  sql: string;
+}
+export interface CreatePipelineResponse {
+  createdAt: string;
+  /** Indicates a unique identifier for this pipeline. */
+  id: string;
+  modifiedAt: string;
+  /** Indicates the name of the Pipeline. */
+  name: string;
+  /** Specifies SQL for the Pipeline processing flow. */
+  sql: string;
+  /** Indicates the current status of the Pipeline. */
+  status: string;
+}
+export interface CreatePipelineLegacyRequestDestinationBatch {
   /** Specifies rough maximum size of files. */
   maxBytes?: number | undefined;
   /** Specifies duration to wait to aggregate batches files. */
@@ -368,12 +388,13 @@ export interface CreateRequestDestinationBatch {
   /** Specifies rough maximum number of rows per file. */
   maxRows?: number | undefined;
 }
-export type CreateRequestDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface CreateRequestDestinationCompression {
+/** Specifies the desired compression algorithm and format. */
+export type CreatePipelineLegacyRequestDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface CreatePipelineLegacyRequestDestinationCompression {
   /** Specifies the desired compression algorithm and format. */
-  type?: CreateRequestDestinationCompressionType | (string & {}) | undefined;
+  type?: CreatePipelineLegacyRequestDestinationCompressionType | (string & {}) | undefined;
 }
-export interface CreateRequestDestinationCredentials {
+export interface CreatePipelineLegacyRequestDestinationCredentials {
   /** Specifies the R2 Bucket Access Key Id. */
   accessKeyId: string | Redacted.Redacted<string>;
   /** Specifies the R2 Endpoint. */
@@ -381,8 +402,9 @@ export interface CreateRequestDestinationCredentials {
   /** Specifies the R2 Bucket Secret Access Key. */
   secretAccessKey: string | Redacted.Redacted<string>;
 }
-export type CreateRequestDestinationFormat = "json";
-export interface CreateRequestDestinationPath {
+/** Specifies the format of data to deliver. */
+export type CreatePipelineLegacyRequestDestinationFormat = "json";
+export interface CreatePipelineLegacyRequestDestinationPath {
   /** Specifies the R2 Bucket to store files. */
   bucket: string;
   /** Specifies the name pattern to for individual data files. */
@@ -392,53 +414,56 @@ export interface CreateRequestDestinationPath {
   /** Specifies the base directory within the bucket. */
   prefix?: string | undefined;
 }
-export type CreateRequestDestinationType = "r2";
-export interface CreateRequestDestination {
-  batch: CreateRequestDestinationBatch;
-  compression: CreateRequestDestinationCompression;
-  credentials: CreateRequestDestinationCredentials;
+/** Specifies the type of destination. */
+export type CreatePipelineLegacyRequestDestinationType = "r2";
+export interface CreatePipelineLegacyRequestDestination {
+  batch: CreatePipelineLegacyRequestDestinationBatch;
+  compression: CreatePipelineLegacyRequestDestinationCompression;
+  credentials: CreatePipelineLegacyRequestDestinationCredentials;
   /** Specifies the format of data to deliver. */
-  format: CreateRequestDestinationFormat | (string & {});
-  path: CreateRequestDestinationPath;
+  format: CreatePipelineLegacyRequestDestinationFormat | (string & {});
+  path: CreatePipelineLegacyRequestDestinationPath;
   /** Specifies the type of destination. */
-  type: CreateRequestDestinationType | (string & {});
+  type: CreatePipelineLegacyRequestDestinationType | (string & {});
 }
-export type CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat = "json";
-export type CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
+/** Specifies allowed origins to allow Cross Origin HTTP Requests. */
+export type WorkersPipelinesHttpSourceCorsOrigins = Array<string>;
+export interface WorkersPipelinesHttpSourceCors {
   /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | undefined;
+  origins?: WorkersPipelinesHttpSourceCorsOrigins | null | undefined;
 }
-export interface CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
+/** Specifies the format of source data. */
+export type WorkersPipelinesHttpSourceFormat = "json";
+/** [DEPRECATED] HTTP source configuration. Use the new streams API instead. */
+export interface WorkersPipelinesHttpSource {
   /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | undefined;
-  cors?: CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors | undefined;
-}
-export type CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat = "json";
-export interface CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
+  authentication?: boolean | null | undefined;
+  cors?: WorkersPipelinesHttpSourceCors | null | undefined;
   /** Specifies the format of source data. */
-  format: CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
+  format: WorkersPipelinesHttpSourceFormat;
   type: string;
 }
-export type CreateRequestSourceItem =
-  | CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type CreateRequestSourceList = Array<CreateRequestSourceItem>;
-export interface CreatePipelineRequest {
+/** Specifies the format of source data. */
+export type WorkersPipelinesBindingSourceFormat = "json";
+/** [DEPRECATED] Worker binding source configuration. Use the new streams API instead. */
+export interface WorkersPipelinesBindingSource {
+  /** Specifies the format of source data. */
+  format: WorkersPipelinesBindingSourceFormat;
+  type: string;
+}
+export type CreatePipelineLegacyRequestSourceItem =
+  | WorkersPipelinesHttpSource
+  | WorkersPipelinesBindingSource;
+export type CreatePipelineLegacyRequestSource = Array<CreatePipelineLegacyRequestSourceItem>;
+export interface CreatePipelineLegacyRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  destination: CreateRequestDestination;
+  destination: CreatePipelineLegacyRequestDestination;
   /** Defines the name of the pipeline. */
   name: string;
-  source: CreateRequestSourceList;
+  source: CreatePipelineLegacyRequestSource;
 }
-export interface CreateResponseDestinationBatch {
+export interface CreatePipelineLegacyResponseDestinationBatch {
   /** Specifies rough maximum size of files. */
   maxBytes: number;
   /** Specifies duration to wait to aggregate batches files. */
@@ -446,13 +471,15 @@ export interface CreateResponseDestinationBatch {
   /** Specifies rough maximum number of rows per file. */
   maxRows: number;
 }
-export type CreateResponseDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface CreateResponseDestinationCompression {
+/** Specifies the desired compression algorithm and format. */
+export type CreatePipelineLegacyResponseDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface CreatePipelineLegacyResponseDestinationCompression {
   /** Specifies the desired compression algorithm and format. */
-  type: CreateResponseDestinationCompressionType;
+  type: CreatePipelineLegacyResponseDestinationCompressionType;
 }
-export type CreateResponseDestinationFormat = "json";
-export interface CreateResponseDestinationPath {
+/** Specifies the format of data to deliver. */
+export type CreatePipelineLegacyResponseDestinationFormat = "json";
+export interface CreatePipelineLegacyResponseDestinationPath {
   /** Specifies the R2 Bucket to store files. */
   bucket: string;
   /** Specifies the name pattern to for individual data files. */
@@ -462,307 +489,57 @@ export interface CreateResponseDestinationPath {
   /** Specifies the base directory within the bucket. */
   prefix?: string | null | undefined;
 }
-export type CreateResponseDestinationType = "r2";
-export interface CreateResponseDestination {
-  batch: CreateResponseDestinationBatch;
-  compression: CreateResponseDestinationCompression;
+/** Specifies the type of destination. */
+export type CreatePipelineLegacyResponseDestinationType = "r2";
+export interface CreatePipelineLegacyResponseDestination {
+  batch: CreatePipelineLegacyResponseDestinationBatch;
+  compression: CreatePipelineLegacyResponseDestinationCompression;
   /** Specifies the format of data to deliver. */
-  format: CreateResponseDestinationFormat;
-  path: CreateResponseDestinationPath;
+  format: CreatePipelineLegacyResponseDestinationFormat;
+  path: CreatePipelineLegacyResponseDestinationPath;
   /** Specifies the type of destination. */
-  type: CreateResponseDestinationType;
+  type: CreatePipelineLegacyResponseDestinationType;
 }
-export type CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat = "json";
-export type CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
-  /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | null
-    | undefined;
-}
-export interface CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
-  /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | null | undefined;
-  cors?:
-    | CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors
-    | null
-    | undefined;
-}
-export type CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat = "json";
-export interface CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
-  /** Specifies the format of source data. */
-  format: CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
-  type: string;
-}
-export type CreateResponseSourceItem =
-  | CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type CreateResponseSourceList = Array<CreateResponseSourceItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreatePipelineResponse {
-  /** Specifies the pipeline identifier. */
-  id: string;
-  destination: CreateResponseDestination;
+export type CreatePipelineLegacyResponseSourceItem =
+  | WorkersPipelinesHttpSource
+  | WorkersPipelinesBindingSource;
+export type CreatePipelineLegacyResponseSource = Array<CreatePipelineLegacyResponseSourceItem>;
+export interface CreatePipelineLegacyResponse {
+  destination: CreatePipelineLegacyResponseDestination;
   /** Indicates the endpoint URL to send traffic. */
   endpoint: string;
+  /** Specifies the pipeline identifier. */
+  id: string;
   /** Defines the name of the pipeline. */
   name: string;
-  source: CreateResponseSourceList;
+  source: CreatePipelineLegacyResponseSource;
   /** Indicates the version number of last saved configuration. */
   version: number;
 }
-export type SinksCreateRequestType = "r2" | "r2_data_catalog" | "basin_catalog";
-export interface SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials {
+export interface R2TableCredentials {
   /** Cloudflare Account ID for the bucket */
   accessKeyId: string | Redacted.Redacted<string>;
   /** Cloudflare Account ID for the bucket */
   secretAccessKey: string | Redacted.Redacted<string>;
 }
-export type SinksCreateRequestConfigCloudflarePipelinesR2TableFileNamingStrategy =
-  | "serial"
-  | "uuid"
-  | "uuid_v7"
-  | "ulid";
-export interface SinksCreateRequestConfigCloudflarePipelinesR2TableFileNaming {
-  /** The prefix to use in file name. i.e prefix-.parquet */
-  prefix?: string | undefined;
-  /** Filename generation strategy. */
-  strategy?:
-    | SinksCreateRequestConfigCloudflarePipelinesR2TableFileNamingStrategy
-    | (string & {})
-    | undefined;
-  /** This will overwrite the default file suffix. i.e .parquet, use with caution */
-  suffix?: string | undefined;
-}
-export interface SinksCreateRequestConfigCloudflarePipelinesR2TablePartitioning {
-  /** The pattern of the date string */
-  timePattern?: string | undefined;
-}
-export interface SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy {
-  /** Files will be rolled after reaching this number of bytes */
-  fileSizeBytes?: number | undefined;
-  /** Number of seconds of inactivity to wait before rolling over to a new file */
-  inactivitySeconds?: number | undefined;
-  /** Number of seconds to wait before rolling over to a new file */
-  intervalSeconds?: number | undefined;
-}
-export interface SinksCreateRequestConfigCloudflarePipelinesR2Table {
-  /** Cloudflare Account ID for the bucket */
-  accountId: string;
-  /** R2 Bucket to write to */
-  bucket: string;
-  credentials: SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials;
-  /** Controls filename prefix/suffix and strategy. */
-  fileNaming?: SinksCreateRequestConfigCloudflarePipelinesR2TableFileNaming | undefined;
-  /** Jurisdiction this bucket is hosted in */
-  jurisdiction?: string | undefined;
-  /** Data-layout partitioning for sinks. */
-  partitioning?: SinksCreateRequestConfigCloudflarePipelinesR2TablePartitioning | undefined;
-  /** Subpath within the bucket to write to */
-  path?: string | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?: SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy | undefined;
-}
-export type SinksCreateRequestConfigCloudflarePipelinesR2DataCatalogTableRollingPolicy =
-  SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy;
-export interface SinksCreateRequestConfigCloudflarePipelinesR2DataCatalogTable {
-  /** Authentication token */
-  token: string | Redacted.Redacted<string>;
-  /** Cloudflare Account ID */
-  accountId: string;
-  /** The R2 Bucket that hosts this catalog */
-  bucket: string;
-  /** Table name */
-  tableName: string;
-  /** Table namespace */
-  namespace?: string | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?: SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy | undefined;
-}
-export type SinksCreateRequestConfig =
-  | SinksCreateRequestConfigCloudflarePipelinesR2Table
-  | SinksCreateRequestConfigCloudflarePipelinesR2DataCatalogTable;
-export type SinksCreateRequestFormatJsonType = "json";
-export type SinksCreateRequestFormatJsonCompression = "uncompressed" | "gzip";
-export type SinksCreateRequestFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type SinksCreateRequestFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface SinksCreateRequestFormatJson {
-  type: SinksCreateRequestFormatJsonType;
-  /** Specifies the compression applied to JSON sink output. */
-  compression?: SinksCreateRequestFormatJsonCompression | (string & {}) | undefined;
-  decimalEncoding?: SinksCreateRequestFormatJsonDecimalEncoding | (string & {}) | undefined;
-  timestampFormat?: SinksCreateRequestFormatJsonTimestampFormat | (string & {}) | undefined;
-  unstructured?: boolean | undefined;
-}
-export type SinksCreateRequestFormatParquetType = "parquet";
-export type SinksCreateRequestFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface SinksCreateRequestFormatParquet {
-  type: SinksCreateRequestFormatParquetType;
-  compression?: SinksCreateRequestFormatParquetCompression | (string & {}) | undefined;
-  rowGroupBytes?: number | undefined;
-}
-export type SinksCreateRequestFormat =
-  | SinksCreateRequestFormatJson
-  | SinksCreateRequestFormatParquet;
-export type SinksCreateRequestSchemaFieldsItemInt32Type = "int32";
-export interface SinksCreateRequestSchemaFieldsItemInt32 {
-  type: SinksCreateRequestSchemaFieldsItemInt32Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemInt64Type = "int64";
-export interface SinksCreateRequestSchemaFieldsItemInt64 {
-  type: SinksCreateRequestSchemaFieldsItemInt64Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemFloat32Type = "float32";
-export interface SinksCreateRequestSchemaFieldsItemFloat32 {
-  type: SinksCreateRequestSchemaFieldsItemFloat32Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemFloat64Type = "float64";
-export interface SinksCreateRequestSchemaFieldsItemFloat64 {
-  type: SinksCreateRequestSchemaFieldsItemFloat64Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemBoolType = "bool";
-export interface SinksCreateRequestSchemaFieldsItemBool {
-  type: SinksCreateRequestSchemaFieldsItemBoolType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemStringType = "string";
-export interface SinksCreateRequestSchemaFieldsItemString {
-  type: SinksCreateRequestSchemaFieldsItemStringType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemBinaryType = "binary";
-export interface SinksCreateRequestSchemaFieldsItemBinary {
-  type: SinksCreateRequestSchemaFieldsItemBinaryType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemTimestampType = "timestamp";
-export type SinksCreateRequestSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface SinksCreateRequestSchemaFieldsItemTimestamp {
-  type: SinksCreateRequestSchemaFieldsItemTimestampType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-  unit?: SinksCreateRequestSchemaFieldsItemTimestampUnit | (string & {}) | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemJsonType = "json";
-export interface SinksCreateRequestSchemaFieldsItemJson {
-  type: SinksCreateRequestSchemaFieldsItemJsonType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemStructType = "struct";
-export interface SinksCreateRequestSchemaFieldsItemStruct {
-  type: SinksCreateRequestSchemaFieldsItemStructType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItemListType = "list";
-export interface SinksCreateRequestSchemaFieldsItemList {
-  type: SinksCreateRequestSchemaFieldsItemListType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type SinksCreateRequestSchemaFieldsItem =
-  | SinksCreateRequestSchemaFieldsItemInt32
-  | SinksCreateRequestSchemaFieldsItemInt64
-  | SinksCreateRequestSchemaFieldsItemFloat32
-  | SinksCreateRequestSchemaFieldsItemFloat64
-  | SinksCreateRequestSchemaFieldsItemBool
-  | SinksCreateRequestSchemaFieldsItemString
-  | SinksCreateRequestSchemaFieldsItemBinary
-  | SinksCreateRequestSchemaFieldsItemTimestamp
-  | SinksCreateRequestSchemaFieldsItemJson
-  | SinksCreateRequestSchemaFieldsItemStruct
-  | SinksCreateRequestSchemaFieldsItemList;
-export type SinksCreateRequestSchemaFieldsList = Array<SinksCreateRequestSchemaFieldsItem>;
-export interface SinksCreateRequestSchema {
-  fields?: SinksCreateRequestSchemaFieldsList | undefined;
-  inferred?: boolean | undefined;
-}
-export interface CreateSinkRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
-  /** Defines the name of the Sink. */
-  name: string;
-  /** Specifies the type of sink. */
-  type: SinksCreateRequestType | (string & {});
-  /** Defines the configuration of the R2 Sink. */
-  config?: SinksCreateRequestConfig | undefined;
-  /** Defines the output data format of a sink. */
-  format?: SinksCreateRequestFormat | undefined;
-  /** Defines the schema of the events in the data stream. */
-  schema?: SinksCreateRequestSchema | undefined;
-}
-export type SinksCreateResponseType = "r2" | "r2_data_catalog" | "basin_catalog";
-export type SinksCreateResponseConfigCloudflarePipelinesR2TableCredentials =
-  SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials;
-export type SinksCreateResponseConfigCloudflarePipelinesR2TableFileNamingStrategy =
-  | "serial"
-  | "uuid"
-  | "uuid_v7"
-  | "ulid";
-export interface SinksCreateResponseConfigCloudflarePipelinesR2TableFileNaming {
-  /** The prefix to use in file name. i.e prefix-.parquet */
+/** Filename generation strategy. */
+export type R2TableFileNamingStrategy = "serial" | "uuid" | "uuid_v7" | "ulid";
+/** Controls filename prefix/suffix and strategy. */
+export interface R2TableFileNaming {
+  /** The prefix to use in file name. i.e prefix-<uuid>.parquet */
   prefix?: string | null | undefined;
   /** Filename generation strategy. */
-  strategy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableFileNamingStrategy
-    | null
-    | undefined;
+  strategy?: R2TableFileNamingStrategy | (string & {}) | null | undefined;
   /** This will overwrite the default file suffix. i.e .parquet, use with caution */
   suffix?: string | null | undefined;
 }
-export interface SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning {
+/** Data-layout partitioning for sinks. */
+export interface R2TablePartitioning {
   /** The pattern of the date string */
   timePattern?: string | null | undefined;
 }
-export interface SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy {
+/** Rolling policy for file sinks (when & why to close a file and open a new one). */
+export interface SinkRollingPolicy {
   /** Files will be rolled after reaching this number of bytes */
   fileSizeBytes?: number | null | undefined;
   /** Number of seconds of inactivity to wait before rolling over to a new file */
@@ -770,561 +547,299 @@ export interface SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolic
   /** Number of seconds to wait before rolling over to a new file */
   intervalSeconds?: number | null | undefined;
 }
-export interface SinksCreateResponseConfigCloudflarePipelinesR2Table {
+export interface R2Table {
   /** Cloudflare Account ID for the bucket */
   accountId: string;
   /** R2 Bucket to write to */
   bucket: string;
-  credentials: SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials;
+  credentials: R2TableCredentials;
   /** Controls filename prefix/suffix and strategy. */
-  fileNaming?: SinksCreateResponseConfigCloudflarePipelinesR2TableFileNaming | null | undefined;
+  fileNaming?: R2TableFileNaming | null | undefined;
   /** Jurisdiction this bucket is hosted in */
   jurisdiction?: string | null | undefined;
   /** Data-layout partitioning for sinks. */
-  partitioning?: SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning | null | undefined;
+  partitioning?: R2TablePartitioning | null | undefined;
   /** Subpath within the bucket to write to */
   path?: string | null | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy
-    | null
-    | undefined;
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | null | undefined;
 }
-export type SinksCreateResponseConfigCloudflarePipelinesR2DataCatalogTableRollingPolicy =
-  SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy;
-export interface SinksCreateResponseConfigCloudflarePipelinesR2DataCatalogTable {
-  /** Authentication token */
-  token: string | Redacted.Redacted<string>;
+/** R2 Data Catalog Sink */
+export interface R2DataCatalogTable {
   /** Cloudflare Account ID */
   accountId: string;
   /** The R2 Bucket that hosts this catalog */
   bucket: string;
-  /** Table name */
-  tableName: string;
   /** Table namespace */
   namespace?: string | null | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy
-    | null
-    | undefined;
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | null | undefined;
+  /** Table name */
+  tableName: string;
+  /** Authentication token */
+  token: string | Redacted.Redacted<string>;
 }
-export type SinksCreateResponseConfig =
-  | SinksCreateResponseConfigCloudflarePipelinesR2Table
-  | SinksCreateResponseConfigCloudflarePipelinesR2DataCatalogTable;
-export type SinksCreateResponseFormatJsonType = "json";
-export type SinksCreateResponseFormatJsonCompression = "uncompressed" | "gzip";
-export type SinksCreateResponseFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type SinksCreateResponseFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface SinksCreateResponseFormatJson {
-  type: SinksCreateResponseFormatJsonType;
-  /** Specifies the compression applied to JSON sink output. */
-  compression?: SinksCreateResponseFormatJsonCompression | null | undefined;
-  decimalEncoding?: SinksCreateResponseFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: SinksCreateResponseFormatJsonTimestampFormat | null | undefined;
+/** Defines the configuration of the R2 Sink. */
+export type CreateSinkRequestConfig = R2Table | R2DataCatalogTable;
+export type DecimalEncoding = "number" | "string" | "bytes";
+export type TimestampFormat = "rfc3339" | "unix_millis";
+/** Specifies the compression applied to JSON sink output. */
+export type JsonCompression = "uncompressed" | "gzip";
+export type SinkJsonFormatType = "json";
+export interface SinkJsonFormat {
+  decimalEncoding?: DecimalEncoding | (string & {}) | null | undefined;
+  timestampFormat?: TimestampFormat | (string & {}) | null | undefined;
   unstructured?: boolean | null | undefined;
+  /** Specifies the compression applied to JSON sink output. */
+  compression?: JsonCompression | (string & {}) | null | undefined;
+  type: SinkJsonFormatType;
 }
-export type SinksCreateResponseFormatParquetType = "parquet";
-export type SinksCreateResponseFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface SinksCreateResponseFormatParquet {
-  type: SinksCreateResponseFormatParquetType;
-  compression?: SinksCreateResponseFormatParquetCompression | null | undefined;
+export type ParquetCompression = "uncompressed" | "snappy" | "gzip" | "zstd" | "lz4";
+export type SinkParquetFormatType = "parquet";
+export interface SinkParquetFormat {
+  compression?: ParquetCompression | (string & {}) | null | undefined;
   rowGroupBytes?: number | null | undefined;
+  type: SinkParquetFormatType;
 }
-export type SinksCreateResponseFormat =
-  | SinksCreateResponseFormatJson
-  | SinksCreateResponseFormatParquet;
-export type SinksCreateResponseSchemaFieldsItemInt32Type = "int32";
-export interface SinksCreateResponseSchemaFieldsItemInt32 {
-  type: SinksCreateResponseSchemaFieldsItemInt32Type;
+/** Defines the output data format of a sink. */
+export type SinkFormat = SinkJsonFormat | SinkParquetFormat;
+export type SourceFieldInt32Type = "int32";
+export interface SourceFieldInt32 {
+  type: SourceFieldInt32Type;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemInt64Type = "int64";
-export interface SinksCreateResponseSchemaFieldsItemInt64 {
-  type: SinksCreateResponseSchemaFieldsItemInt64Type;
+export type SourceFieldInt64Type = "int64";
+export interface SourceFieldInt64 {
+  type: SourceFieldInt64Type;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemFloat32Type = "float32";
-export interface SinksCreateResponseSchemaFieldsItemFloat32 {
-  type: SinksCreateResponseSchemaFieldsItemFloat32Type;
+export type SourceFieldFloat32Type = "float32";
+export interface SourceFieldFloat32 {
+  type: SourceFieldFloat32Type;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemFloat64Type = "float64";
-export interface SinksCreateResponseSchemaFieldsItemFloat64 {
-  type: SinksCreateResponseSchemaFieldsItemFloat64Type;
+export type SourceFieldFloat64Type = "float64";
+export interface SourceFieldFloat64 {
+  type: SourceFieldFloat64Type;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemBoolType = "bool";
-export interface SinksCreateResponseSchemaFieldsItemBool {
-  type: SinksCreateResponseSchemaFieldsItemBoolType;
+export type SourceFieldBoolType = "bool";
+export interface SourceFieldBool {
+  type: SourceFieldBoolType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemStringType = "string";
-export interface SinksCreateResponseSchemaFieldsItemString {
-  type: SinksCreateResponseSchemaFieldsItemStringType;
+export type SourceFieldStringType = "string";
+export interface SourceFieldString {
+  type: SourceFieldStringType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemBinaryType = "binary";
-export interface SinksCreateResponseSchemaFieldsItemBinary {
-  type: SinksCreateResponseSchemaFieldsItemBinaryType;
+export type SourceFieldBinaryType = "binary";
+export interface SourceFieldBinary {
+  type: SourceFieldBinaryType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemTimestampType = "timestamp";
-export type SinksCreateResponseSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface SinksCreateResponseSchemaFieldsItemTimestamp {
-  type: SinksCreateResponseSchemaFieldsItemTimestampType;
+export type TimestampUnit = "second" | "millisecond" | "microsecond" | "nanosecond";
+export type SourceFieldTimestampType = "timestamp";
+export interface SourceFieldTimestamp {
+  unit?: TimestampUnit | (string & {}) | null | undefined;
+  type: SourceFieldTimestampType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: SinksCreateResponseSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type SinksCreateResponseSchemaFieldsItemJsonType = "json";
-export interface SinksCreateResponseSchemaFieldsItemJson {
-  type: SinksCreateResponseSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemStructType = "struct";
-export interface SinksCreateResponseSchemaFieldsItemStruct {
-  type: SinksCreateResponseSchemaFieldsItemStructType;
+export type SourceFieldJsonType = "json";
+export interface SourceFieldJson {
+  type: SourceFieldJsonType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
+  name: string;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItemListType = "list";
-export interface SinksCreateResponseSchemaFieldsItemList {
-  type: SinksCreateResponseSchemaFieldsItemListType;
+export type SourceFieldStructFields = Array<SourceField>;
+export type SourceFieldStructType = "struct";
+export interface SourceFieldStruct {
+  fields: SourceFieldStructFields;
+  name: string | null;
+  type: SourceFieldStructType;
   metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
   required?: boolean | null | undefined;
   sqlName?: string | null | undefined;
 }
-export type SinksCreateResponseSchemaFieldsItem =
-  | SinksCreateResponseSchemaFieldsItemInt32
-  | SinksCreateResponseSchemaFieldsItemInt64
-  | SinksCreateResponseSchemaFieldsItemFloat32
-  | SinksCreateResponseSchemaFieldsItemFloat64
-  | SinksCreateResponseSchemaFieldsItemBool
-  | SinksCreateResponseSchemaFieldsItemString
-  | SinksCreateResponseSchemaFieldsItemBinary
-  | SinksCreateResponseSchemaFieldsItemTimestamp
-  | SinksCreateResponseSchemaFieldsItemJson
-  | SinksCreateResponseSchemaFieldsItemStruct
-  | SinksCreateResponseSchemaFieldsItemList;
-export type SinksCreateResponseSchemaFieldsList = Array<SinksCreateResponseSchemaFieldsItem>;
-export interface SinksCreateResponseSchema {
-  fields?: SinksCreateResponseSchemaFieldsList | null | undefined;
+export type SourceFieldListType = "list";
+export interface SourceFieldList {
+  items: SourceField;
+  type: SourceFieldListType;
+  metadataKey?: string | null | undefined;
+  name: string;
+  required?: boolean | null | undefined;
+  sqlName?: string | null | undefined;
+}
+export type SourceField =
+  | SourceFieldInt32
+  | SourceFieldInt64
+  | SourceFieldFloat32
+  | SourceFieldFloat64
+  | SourceFieldBool
+  | SourceFieldString
+  | SourceFieldBinary
+  | SourceFieldTimestamp
+  | SourceFieldJson
+  | SourceFieldStruct
+  | SourceFieldList;
+export type ConnectionSchemaFields = Array<SourceField>;
+/** Defines the schema of the events in the data stream. */
+export interface ConnectionSchema {
+  fields?: ConnectionSchemaFields | null | undefined;
   inferred?: boolean | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Specifies the type of sink. */
+export type CreateSinkRequestType = "r2" | "r2_data_catalog" | "basin_catalog";
+export interface CreateSinkRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Defines the configuration of the R2 Sink. */
+  config?: CreateSinkRequestConfig | undefined;
+  /** Defines the output data format of a sink. */
+  format?: SinkFormat | undefined;
+  /** Defines the name of the Sink. */
+  name: string;
+  /** Defines the schema of the events in the data stream. */
+  schema?: ConnectionSchema | undefined;
+  /** Specifies the type of sink. */
+  type: CreateSinkRequestType | (string & {});
+}
+export type CreateSinkResponseConfig = R2Table | R2DataCatalogTable;
+/** Specifies the type of sink. */
+export type CreateSinkResponseType = "r2" | "r2_data_catalog" | "basin_catalog";
 export interface CreateSinkResponse {
+  config?: CreateSinkResponseConfig | null | undefined;
+  createdAt: string;
+  /** Defines the output data format of a sink. */
+  format?: SinkFormat | null | undefined;
   /** Indicates a unique identifier for this sink. */
   id: string;
-  createdAt: string;
   modifiedAt: string;
   /** Defines the name of the Sink. */
   name: string;
-  /** Specifies the type of sink. */
-  type: SinksCreateResponseType;
-  /** R2 Data Catalog Sink */
-  config?: SinksCreateResponseConfig | null | undefined;
-  /** Defines the output data format of a sink. */
-  format?: SinksCreateResponseFormat | null | undefined;
   /** Defines the schema of the events in the data stream. */
-  schema?: SinksCreateResponseSchema | null | undefined;
+  schema?: ConnectionSchema | null | undefined;
+  /** Specifies the type of sink. */
+  type: CreateSinkResponseType;
 }
-export type StreamsCreateRequestFormatJsonType = "json";
-export type StreamsCreateRequestFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type StreamsCreateRequestFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface StreamsCreateRequestFormatJson {
-  type: StreamsCreateRequestFormatJsonType;
-  decimalEncoding?: StreamsCreateRequestFormatJsonDecimalEncoding | (string & {}) | undefined;
-  timestampFormat?: StreamsCreateRequestFormatJsonTimestampFormat | (string & {}) | undefined;
-  unstructured?: boolean | undefined;
+export type CloudflarePipelinesFormatJsonType = "json";
+export interface CloudflarePipelinesFormatJson {
+  decimalEncoding?: DecimalEncoding | (string & {}) | null | undefined;
+  timestampFormat?: TimestampFormat | (string & {}) | null | undefined;
+  unstructured?: boolean | null | undefined;
+  type: CloudflarePipelinesFormatJsonType;
 }
-export type StreamsCreateRequestFormatParquetType = "parquet";
-export type StreamsCreateRequestFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface StreamsCreateRequestFormatParquet {
-  type: StreamsCreateRequestFormatParquetType;
-  compression?: StreamsCreateRequestFormatParquetCompression | (string & {}) | undefined;
-  rowGroupBytes?: number | undefined;
+export type CloudflarePipelinesFormatParquetType = "parquet";
+export interface CloudflarePipelinesFormatParquet {
+  compression?: ParquetCompression | (string & {}) | null | undefined;
+  rowGroupBytes?: number | null | undefined;
+  type: CloudflarePipelinesFormatParquetType;
 }
-export type StreamsCreateRequestFormat =
-  | StreamsCreateRequestFormatJson
-  | StreamsCreateRequestFormatParquet;
-export type StreamsCreateRequestHttpCorsOriginsList = Array<string>;
-export interface StreamsCreateRequestHttpCors {
-  origins?: StreamsCreateRequestHttpCorsOriginsList | undefined;
+/** Defines the data format of the events. */
+export type CloudflarePipelinesFormat =
+  | CloudflarePipelinesFormatJson
+  | CloudflarePipelinesFormatParquet;
+export type CreateStreamRequestHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface CreateStreamRequestHttpCors {
+  origins?: CreateStreamRequestHttpCorsOrigins | undefined;
 }
-export interface StreamsCreateRequestHttp {
+export interface CreateStreamRequestHttp {
   /** Indicates that authentication is required for the HTTP endpoint. */
   authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: CreateStreamRequestHttpCors | undefined;
   /** Indicates that the HTTP endpoint is enabled. */
   enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsCreateRequestHttpCors | undefined;
 }
-export type StreamsCreateRequestSchemaFieldsItemInt32Type = "int32";
-export interface StreamsCreateRequestSchemaFieldsItemInt32 {
-  type: StreamsCreateRequestSchemaFieldsItemInt32Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemInt64Type = "int64";
-export interface StreamsCreateRequestSchemaFieldsItemInt64 {
-  type: StreamsCreateRequestSchemaFieldsItemInt64Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemFloat32Type = "float32";
-export interface StreamsCreateRequestSchemaFieldsItemFloat32 {
-  type: StreamsCreateRequestSchemaFieldsItemFloat32Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemFloat64Type = "float64";
-export interface StreamsCreateRequestSchemaFieldsItemFloat64 {
-  type: StreamsCreateRequestSchemaFieldsItemFloat64Type;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemBoolType = "bool";
-export interface StreamsCreateRequestSchemaFieldsItemBool {
-  type: StreamsCreateRequestSchemaFieldsItemBoolType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemStringType = "string";
-export interface StreamsCreateRequestSchemaFieldsItemString {
-  type: StreamsCreateRequestSchemaFieldsItemStringType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemBinaryType = "binary";
-export interface StreamsCreateRequestSchemaFieldsItemBinary {
-  type: StreamsCreateRequestSchemaFieldsItemBinaryType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemTimestampType = "timestamp";
-export type StreamsCreateRequestSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface StreamsCreateRequestSchemaFieldsItemTimestamp {
-  type: StreamsCreateRequestSchemaFieldsItemTimestampType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-  unit?: StreamsCreateRequestSchemaFieldsItemTimestampUnit | (string & {}) | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemJsonType = "json";
-export interface StreamsCreateRequestSchemaFieldsItemJson {
-  type: StreamsCreateRequestSchemaFieldsItemJsonType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemStructType = "struct";
-export interface StreamsCreateRequestSchemaFieldsItemStruct {
-  type: StreamsCreateRequestSchemaFieldsItemStructType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItemListType = "list";
-export interface StreamsCreateRequestSchemaFieldsItemList {
-  type: StreamsCreateRequestSchemaFieldsItemListType;
-  metadataKey?: string | undefined;
-  name?: string | undefined;
-  required?: boolean | undefined;
-  sqlName?: string | undefined;
-}
-export type StreamsCreateRequestSchemaFieldsItem =
-  | StreamsCreateRequestSchemaFieldsItemInt32
-  | StreamsCreateRequestSchemaFieldsItemInt64
-  | StreamsCreateRequestSchemaFieldsItemFloat32
-  | StreamsCreateRequestSchemaFieldsItemFloat64
-  | StreamsCreateRequestSchemaFieldsItemBool
-  | StreamsCreateRequestSchemaFieldsItemString
-  | StreamsCreateRequestSchemaFieldsItemBinary
-  | StreamsCreateRequestSchemaFieldsItemTimestamp
-  | StreamsCreateRequestSchemaFieldsItemJson
-  | StreamsCreateRequestSchemaFieldsItemStruct
-  | StreamsCreateRequestSchemaFieldsItemList;
-export type StreamsCreateRequestSchemaFieldsList = Array<StreamsCreateRequestSchemaFieldsItem>;
-export interface StreamsCreateRequestSchema {
-  fields?: StreamsCreateRequestSchemaFieldsList | undefined;
-  inferred?: boolean | undefined;
-}
-export interface StreamsCreateRequestWorkerBinding {
+export interface CreateStreamRequestWorkerBinding {
   /** Indicates that the worker binding is enabled. */
   enabled: boolean;
 }
 export interface CreateStreamRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
+  /** Defines the data format of the events. */
+  format?: CloudflarePipelinesFormat | undefined;
+  http?: CreateStreamRequestHttp | undefined;
   /** Specifies the name of the Stream. */
   name: string;
-  /** Defines the data format of the events. */
-  format?: StreamsCreateRequestFormat | undefined;
-  http?: StreamsCreateRequestHttp | undefined;
   /** Defines the schema of the events in the data stream. */
-  schema?: StreamsCreateRequestSchema | undefined;
-  workerBinding?: StreamsCreateRequestWorkerBinding | undefined;
+  schema?: ConnectionSchema | undefined;
+  workerBinding?: CreateStreamRequestWorkerBinding | undefined;
 }
-export type StreamsCreateResponseHttpCorsOriginsList = Array<string>;
-export interface StreamsCreateResponseHttpCors {
-  origins?: StreamsCreateResponseHttpCorsOriginsList | null | undefined;
+export type CreateStreamResponseHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface CreateStreamResponseHttpCors {
+  origins?: CreateStreamResponseHttpCorsOrigins | null | undefined;
 }
-export interface StreamsCreateResponseHttp {
+export interface CreateStreamResponseHttp {
   /** Indicates that authentication is required for the HTTP endpoint. */
   authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: CreateStreamResponseHttpCors | null | undefined;
   /** Indicates that the HTTP endpoint is enabled. */
   enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsCreateResponseHttpCors | null | undefined;
 }
-export type StreamsCreateResponseWorkerBinding = StreamsCreateRequestWorkerBinding;
-export type StreamsCreateResponseFormatJsonType = "json";
-export type StreamsCreateResponseFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type StreamsCreateResponseFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface StreamsCreateResponseFormatJson {
-  type: StreamsCreateResponseFormatJsonType;
-  decimalEncoding?: StreamsCreateResponseFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: StreamsCreateResponseFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
-}
-export type StreamsCreateResponseFormatParquetType = "parquet";
-export type StreamsCreateResponseFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface StreamsCreateResponseFormatParquet {
-  type: StreamsCreateResponseFormatParquetType;
-  compression?: StreamsCreateResponseFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
-}
-export type StreamsCreateResponseFormat =
-  | StreamsCreateResponseFormatJson
-  | StreamsCreateResponseFormatParquet;
-export type StreamsCreateResponseSchemaFieldsItemInt32Type = "int32";
-export interface StreamsCreateResponseSchemaFieldsItemInt32 {
-  type: StreamsCreateResponseSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemInt64Type = "int64";
-export interface StreamsCreateResponseSchemaFieldsItemInt64 {
-  type: StreamsCreateResponseSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemFloat32Type = "float32";
-export interface StreamsCreateResponseSchemaFieldsItemFloat32 {
-  type: StreamsCreateResponseSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemFloat64Type = "float64";
-export interface StreamsCreateResponseSchemaFieldsItemFloat64 {
-  type: StreamsCreateResponseSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemBoolType = "bool";
-export interface StreamsCreateResponseSchemaFieldsItemBool {
-  type: StreamsCreateResponseSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemStringType = "string";
-export interface StreamsCreateResponseSchemaFieldsItemString {
-  type: StreamsCreateResponseSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemBinaryType = "binary";
-export interface StreamsCreateResponseSchemaFieldsItemBinary {
-  type: StreamsCreateResponseSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemTimestampType = "timestamp";
-export type StreamsCreateResponseSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface StreamsCreateResponseSchemaFieldsItemTimestamp {
-  type: StreamsCreateResponseSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: StreamsCreateResponseSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemJsonType = "json";
-export interface StreamsCreateResponseSchemaFieldsItemJson {
-  type: StreamsCreateResponseSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemStructType = "struct";
-export interface StreamsCreateResponseSchemaFieldsItemStruct {
-  type: StreamsCreateResponseSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItemListType = "list";
-export interface StreamsCreateResponseSchemaFieldsItemList {
-  type: StreamsCreateResponseSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsCreateResponseSchemaFieldsItem =
-  | StreamsCreateResponseSchemaFieldsItemInt32
-  | StreamsCreateResponseSchemaFieldsItemInt64
-  | StreamsCreateResponseSchemaFieldsItemFloat32
-  | StreamsCreateResponseSchemaFieldsItemFloat64
-  | StreamsCreateResponseSchemaFieldsItemBool
-  | StreamsCreateResponseSchemaFieldsItemString
-  | StreamsCreateResponseSchemaFieldsItemBinary
-  | StreamsCreateResponseSchemaFieldsItemTimestamp
-  | StreamsCreateResponseSchemaFieldsItemJson
-  | StreamsCreateResponseSchemaFieldsItemStruct
-  | StreamsCreateResponseSchemaFieldsItemList;
-export type StreamsCreateResponseSchemaFieldsList = Array<StreamsCreateResponseSchemaFieldsItem>;
-export interface StreamsCreateResponseSchema {
-  fields?: StreamsCreateResponseSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type CreateStreamResponseWorkerBinding = CreateStreamRequestWorkerBinding;
 export interface CreateStreamResponse {
-  /** Indicates a unique identifier for this stream. */
-  id: string;
   createdAt: string;
-  http: StreamsCreateResponseHttp;
-  modifiedAt: string;
-  /** Indicates the name of the Stream. */
-  name: string;
-  /** Indicates the current version of this stream. */
-  version: number;
-  workerBinding: StreamsCreateRequestWorkerBinding;
   /** Indicates the endpoint URL of this stream. */
   endpoint?: string | null | undefined;
   /** Defines the data format of the events. */
-  format?: StreamsCreateResponseFormat | null | undefined;
-  /** Defines the schema of the events in the data stream. */
-  schema?: StreamsCreateResponseSchema | null | undefined;
-}
-export interface CreateV1PipelineRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
-  /** Specifies the name of the Pipeline. */
-  name: string;
-  /** Specifies SQL for the Pipeline processing flow. */
-  sql: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateV1PipelineResponse {
-  /** Indicates a unique identifier for this pipeline. */
+  format?: CloudflarePipelinesFormat | null | undefined;
+  http: CreateStreamResponseHttp;
+  /** Indicates a unique identifier for this stream. */
   id: string;
-  createdAt: string;
   modifiedAt: string;
-  /** Indicates the name of the Pipeline. */
+  /** Indicates the name of the Stream. */
   name: string;
-  /** Specifies SQL for the Pipeline processing flow. */
-  sql: string;
-  /** Indicates the current status of the Pipeline. */
-  status: string;
+  /** Defines the schema of the events in the data stream. */
+  schema?: ConnectionSchema | null | undefined;
+  /** Indicates the current version of this stream. */
+  version: number;
+  workerBinding: CreateStreamRequestWorkerBinding;
 }
 export interface DeletePipelineRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the public ID of the pipeline. */
+  pipelineId: string;
+}
+export type DeletePipelineResponse = unknown;
+export interface DeletePipelineLegacyRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
   /** Defines the name of the pipeline. */
   pipelineName: string;
 }
-export interface DeletePipelineResponse {}
+export interface DeletePipelineLegacyResponse {}
 export interface DeleteSinkRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
@@ -1339,494 +854,15 @@ export interface DeleteStreamRequest {
   streamId: string;
 }
 export type DeleteStreamResponse = unknown;
-export interface DeleteV1PipelineRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
-  /** Specifies the public ID of the pipeline. */
-  pipelineId: string;
-}
-export type DeleteV1PipelineResponse = unknown;
 export interface GetPipelineRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Defines the name of the pipeline. */
-  pipelineName: string;
-}
-export type GetResponseDestinationBatch = CreateResponseDestinationBatch;
-export type GetResponseDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface GetResponseDestinationCompression {
-  /** Specifies the desired compression algorithm and format. */
-  type: GetResponseDestinationCompressionType;
-}
-export type GetResponseDestinationFormat = "json";
-export type GetResponseDestinationPath = CreateResponseDestinationPath;
-export type GetResponseDestinationType = "r2";
-export interface GetResponseDestination {
-  batch: CreateResponseDestinationBatch;
-  compression: GetResponseDestinationCompression;
-  /** Specifies the format of data to deliver. */
-  format: GetResponseDestinationFormat;
-  path: CreateResponseDestinationPath;
-  /** Specifies the type of destination. */
-  type: GetResponseDestinationType;
-}
-export type GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat = "json";
-export type GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
-  /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | null
-    | undefined;
-}
-export interface GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
-  /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | null | undefined;
-  cors?: GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors | null | undefined;
-}
-export type GetResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat = "json";
-export interface GetResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
-  /** Specifies the format of source data. */
-  format: GetResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
-  type: string;
-}
-export type GetResponseSourceItem =
-  | GetResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | GetResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type GetResponseSourceList = Array<GetResponseSourceItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetPipelineResponse {
-  /** Specifies the pipeline identifier. */
-  id: string;
-  destination: GetResponseDestination;
-  /** Indicates the endpoint URL to send traffic. */
-  endpoint: string;
-  /** Defines the name of the pipeline. */
-  name: string;
-  source: GetResponseSourceList;
-  /** Indicates the version number of last saved configuration. */
-  version: number;
-}
-export interface GetSinkRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
-  /** Specifies the publid ID of the sink. */
-  sinkId: string;
-}
-export type SinksGetResponseType = "r2" | "r2_data_catalog" | "basin_catalog";
-export type SinksGetResponseConfigCloudflarePipelinesR2TablePublicFileNamingStrategy =
-  | "serial"
-  | "uuid"
-  | "uuid_v7"
-  | "ulid";
-export interface SinksGetResponseConfigCloudflarePipelinesR2TablePublicFileNaming {
-  /** The prefix to use in file name. i.e prefix-.parquet */
-  prefix?: string | null | undefined;
-  /** Filename generation strategy. */
-  strategy?:
-    | SinksGetResponseConfigCloudflarePipelinesR2TablePublicFileNamingStrategy
-    | null
-    | undefined;
-  /** This will overwrite the default file suffix. i.e .parquet, use with caution */
-  suffix?: string | null | undefined;
-}
-export type SinksGetResponseConfigCloudflarePipelinesR2TablePublicPartitioning =
-  SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning;
-export type SinksGetResponseConfigCloudflarePipelinesR2TablePublicRollingPolicy =
-  SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy;
-export interface SinksGetResponseConfigCloudflarePipelinesR2TablePublic {
-  /** Cloudflare Account ID for the bucket */
-  accountId: string;
-  /** R2 Bucket to write to */
-  bucket: string;
-  /** Controls filename prefix/suffix and strategy. */
-  fileNaming?: SinksGetResponseConfigCloudflarePipelinesR2TablePublicFileNaming | null | undefined;
-  /** Jurisdiction this bucket is hosted in */
-  jurisdiction?: string | null | undefined;
-  /** Data-layout partitioning for sinks. */
-  partitioning?: SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning | null | undefined;
-  /** Subpath within the bucket to write to */
-  path?: string | null | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy
-    | null
-    | undefined;
-}
-export type SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublicRollingPolicy =
-  SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy;
-export interface SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic {
-  /** Cloudflare Account ID */
-  accountId: string;
-  /** The R2 Bucket that hosts this catalog */
-  bucket: string;
-  /** Table name */
-  tableName: string;
-  /** Table namespace */
-  namespace?: string | null | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy
-    | null
-    | undefined;
-}
-export type SinksGetResponseConfig =
-  | SinksGetResponseConfigCloudflarePipelinesR2TablePublic
-  | SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic;
-export type SinksGetResponseFormatJsonType = "json";
-export type SinksGetResponseFormatJsonCompression = "uncompressed" | "gzip";
-export type SinksGetResponseFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type SinksGetResponseFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface SinksGetResponseFormatJson {
-  type: SinksGetResponseFormatJsonType;
-  /** Specifies the compression applied to JSON sink output. */
-  compression?: SinksGetResponseFormatJsonCompression | null | undefined;
-  decimalEncoding?: SinksGetResponseFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: SinksGetResponseFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
-}
-export type SinksGetResponseFormatParquetType = "parquet";
-export type SinksGetResponseFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface SinksGetResponseFormatParquet {
-  type: SinksGetResponseFormatParquetType;
-  compression?: SinksGetResponseFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
-}
-export type SinksGetResponseFormat = SinksGetResponseFormatJson | SinksGetResponseFormatParquet;
-export type SinksGetResponseSchemaFieldsItemInt32Type = "int32";
-export interface SinksGetResponseSchemaFieldsItemInt32 {
-  type: SinksGetResponseSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemInt64Type = "int64";
-export interface SinksGetResponseSchemaFieldsItemInt64 {
-  type: SinksGetResponseSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemFloat32Type = "float32";
-export interface SinksGetResponseSchemaFieldsItemFloat32 {
-  type: SinksGetResponseSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemFloat64Type = "float64";
-export interface SinksGetResponseSchemaFieldsItemFloat64 {
-  type: SinksGetResponseSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemBoolType = "bool";
-export interface SinksGetResponseSchemaFieldsItemBool {
-  type: SinksGetResponseSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemStringType = "string";
-export interface SinksGetResponseSchemaFieldsItemString {
-  type: SinksGetResponseSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemBinaryType = "binary";
-export interface SinksGetResponseSchemaFieldsItemBinary {
-  type: SinksGetResponseSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemTimestampType = "timestamp";
-export type SinksGetResponseSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface SinksGetResponseSchemaFieldsItemTimestamp {
-  type: SinksGetResponseSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: SinksGetResponseSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemJsonType = "json";
-export interface SinksGetResponseSchemaFieldsItemJson {
-  type: SinksGetResponseSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemStructType = "struct";
-export interface SinksGetResponseSchemaFieldsItemStruct {
-  type: SinksGetResponseSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItemListType = "list";
-export interface SinksGetResponseSchemaFieldsItemList {
-  type: SinksGetResponseSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksGetResponseSchemaFieldsItem =
-  | SinksGetResponseSchemaFieldsItemInt32
-  | SinksGetResponseSchemaFieldsItemInt64
-  | SinksGetResponseSchemaFieldsItemFloat32
-  | SinksGetResponseSchemaFieldsItemFloat64
-  | SinksGetResponseSchemaFieldsItemBool
-  | SinksGetResponseSchemaFieldsItemString
-  | SinksGetResponseSchemaFieldsItemBinary
-  | SinksGetResponseSchemaFieldsItemTimestamp
-  | SinksGetResponseSchemaFieldsItemJson
-  | SinksGetResponseSchemaFieldsItemStruct
-  | SinksGetResponseSchemaFieldsItemList;
-export type SinksGetResponseSchemaFieldsList = Array<SinksGetResponseSchemaFieldsItem>;
-export interface SinksGetResponseSchema {
-  fields?: SinksGetResponseSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-export type SinksGetResponseUsedByItemType = "pipeline";
-export interface SinksGetResponseUsedByItem {
-  /** Indicates the unique identifier of the pipeline. */
-  id: string;
-  /** Indicates the API URL of the pipeline. */
-  href: string;
-  /** Indicates the type of resource using this sink. */
-  type: SinksGetResponseUsedByItemType;
-}
-export type SinksGetResponseUsedByList = Array<SinksGetResponseUsedByItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetSinkResponse {
-  /** Indicates a unique identifier for this sink. */
-  id: string;
-  createdAt: string;
-  /** Indicates the latest version of this sink. */
-  latest: number;
-  modifiedAt: string;
-  /** Defines the name of the Sink. */
-  name: string;
-  /** Specifies the type of sink. */
-  type: SinksGetResponseType;
-  /** Indicates the version of this sink. */
-  version: number;
-  /** Defines the configuration of the R2 Sink. */
-  config?: SinksGetResponseConfig | null | undefined;
-  /** Defines the output data format of a sink. */
-  format?: SinksGetResponseFormat | null | undefined;
-  /** Defines the schema of the events in the data stream. */
-  schema?: SinksGetResponseSchema | null | undefined;
-  /** Lists the pipelines that use this sink. Omitted when no pipeline uses it. */
-  usedBy?: SinksGetResponseUsedByList | null | undefined;
-}
-export interface GetStreamRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
-  /** Specifies the public ID of the stream. */
-  streamId: string;
-}
-export type StreamsGetResponseHttpCorsOriginsList = Array<string>;
-export interface StreamsGetResponseHttpCors {
-  origins?: StreamsGetResponseHttpCorsOriginsList | null | undefined;
-}
-export interface StreamsGetResponseHttp {
-  /** Indicates that authentication is required for the HTTP endpoint. */
-  authentication: boolean;
-  /** Indicates that the HTTP endpoint is enabled. */
-  enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsGetResponseHttpCors | null | undefined;
-}
-export type StreamsGetResponseWorkerBinding = StreamsCreateRequestWorkerBinding;
-export type StreamsGetResponseFormatJsonType = "json";
-export type StreamsGetResponseFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type StreamsGetResponseFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface StreamsGetResponseFormatJson {
-  type: StreamsGetResponseFormatJsonType;
-  decimalEncoding?: StreamsGetResponseFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: StreamsGetResponseFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
-}
-export type StreamsGetResponseFormatParquetType = "parquet";
-export type StreamsGetResponseFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface StreamsGetResponseFormatParquet {
-  type: StreamsGetResponseFormatParquetType;
-  compression?: StreamsGetResponseFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
-}
-export type StreamsGetResponseFormat =
-  | StreamsGetResponseFormatJson
-  | StreamsGetResponseFormatParquet;
-export type StreamsGetResponseSchemaFieldsItemInt32Type = "int32";
-export interface StreamsGetResponseSchemaFieldsItemInt32 {
-  type: StreamsGetResponseSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemInt64Type = "int64";
-export interface StreamsGetResponseSchemaFieldsItemInt64 {
-  type: StreamsGetResponseSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemFloat32Type = "float32";
-export interface StreamsGetResponseSchemaFieldsItemFloat32 {
-  type: StreamsGetResponseSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemFloat64Type = "float64";
-export interface StreamsGetResponseSchemaFieldsItemFloat64 {
-  type: StreamsGetResponseSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemBoolType = "bool";
-export interface StreamsGetResponseSchemaFieldsItemBool {
-  type: StreamsGetResponseSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemStringType = "string";
-export interface StreamsGetResponseSchemaFieldsItemString {
-  type: StreamsGetResponseSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemBinaryType = "binary";
-export interface StreamsGetResponseSchemaFieldsItemBinary {
-  type: StreamsGetResponseSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemTimestampType = "timestamp";
-export type StreamsGetResponseSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface StreamsGetResponseSchemaFieldsItemTimestamp {
-  type: StreamsGetResponseSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: StreamsGetResponseSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemJsonType = "json";
-export interface StreamsGetResponseSchemaFieldsItemJson {
-  type: StreamsGetResponseSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemStructType = "struct";
-export interface StreamsGetResponseSchemaFieldsItemStruct {
-  type: StreamsGetResponseSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItemListType = "list";
-export interface StreamsGetResponseSchemaFieldsItemList {
-  type: StreamsGetResponseSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsGetResponseSchemaFieldsItem =
-  | StreamsGetResponseSchemaFieldsItemInt32
-  | StreamsGetResponseSchemaFieldsItemInt64
-  | StreamsGetResponseSchemaFieldsItemFloat32
-  | StreamsGetResponseSchemaFieldsItemFloat64
-  | StreamsGetResponseSchemaFieldsItemBool
-  | StreamsGetResponseSchemaFieldsItemString
-  | StreamsGetResponseSchemaFieldsItemBinary
-  | StreamsGetResponseSchemaFieldsItemTimestamp
-  | StreamsGetResponseSchemaFieldsItemJson
-  | StreamsGetResponseSchemaFieldsItemStruct
-  | StreamsGetResponseSchemaFieldsItemList;
-export type StreamsGetResponseSchemaFieldsList = Array<StreamsGetResponseSchemaFieldsItem>;
-export interface StreamsGetResponseSchema {
-  fields?: StreamsGetResponseSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetStreamResponse {
-  /** Indicates a unique identifier for this stream. */
-  id: string;
-  createdAt: string;
-  http: StreamsGetResponseHttp;
-  modifiedAt: string;
-  /** Indicates the name of the Stream. */
-  name: string;
-  /** Indicates the current version of this stream. */
-  version: number;
-  workerBinding: StreamsCreateRequestWorkerBinding;
-  /** Indicates the endpoint URL of this stream. */
-  endpoint?: string | null | undefined;
-  /** Defines the data format of the events. */
-  format?: StreamsGetResponseFormat | null | undefined;
-  /** Defines the schema of the events in the data stream. */
-  schema?: StreamsGetResponseSchema | null | undefined;
-}
-export interface GetV1PipelineRequest {
-  /** Specifies the public ID of the account. */
-  accountId: string;
   /** Specifies the public ID of the pipeline. */
   pipelineId: string;
 }
-export type GetV1ResponseTablesItemType = "stream" | "sink";
-export interface GetV1ResponseTablesItem {
+/** Type of the connection. */
+export type GetPipelineResponseTableType = "stream" | "sink";
+export interface GetPipelineResponseTable {
   /** Unique identifier for the connection (stream or sink). */
   id: string;
   /** Latest available version of the connection. */
@@ -1834,16 +870,18 @@ export interface GetV1ResponseTablesItem {
   /** Name of the connection. */
   name: string;
   /** Type of the connection. */
-  type: GetV1ResponseTablesItemType;
+  type: GetPipelineResponseTableType;
   /** Current version of the connection used by this pipeline. */
   version: number;
 }
-export type GetV1ResponseTablesList = Array<GetV1ResponseTablesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetV1PipelineResponse {
+/** List of streams and sinks used by this pipeline. */
+export type GetPipelineResponseTables = Array<GetPipelineResponseTable>;
+export interface GetPipelineResponse {
+  createdAt: string;
+  /** Indicates the reason for the failure of the Pipeline. */
+  failureReason?: string | null | undefined;
   /** Indicates a unique identifier for this pipeline. */
   id: string;
-  createdAt: string;
   modifiedAt: string;
   /** Indicates the name of the Pipeline. */
   name: string;
@@ -1854,517 +892,189 @@ export interface GetV1PipelineResponse {
   /** Indicates the current status of the Pipeline. */
   status: string;
   /** List of streams and sinks used by this pipeline. */
-  tables: GetV1ResponseTablesList;
-  /** Indicates the reason for the failure of the Pipeline. */
-  failureReason?: string | null | undefined;
+  tables: GetPipelineResponseTables;
 }
-export interface ListPipelinesRequest {
+export interface GetPipelineLegacyRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Specifies which page to retrieve. */
-  page?: string | undefined;
-  /** Specifies the number of pipelines per page. */
-  perPage?: number | undefined;
-  /** Specifies the prefix of pipeline name to search. */
-  search?: string | undefined;
+  /** Defines the name of the pipeline. */
+  pipelineName: string;
 }
-export type ListResponseResultsItemDestinationBatch = CreateResponseDestinationBatch;
-export type ListResponseResultsItemDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface ListResponseResultsItemDestinationCompression {
+export type GetPipelineLegacyResponseDestinationBatch =
+  CreatePipelineLegacyResponseDestinationBatch;
+/** Specifies the desired compression algorithm and format. */
+export type GetPipelineLegacyResponseDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface GetPipelineLegacyResponseDestinationCompression {
   /** Specifies the desired compression algorithm and format. */
-  type: ListResponseResultsItemDestinationCompressionType;
+  type: GetPipelineLegacyResponseDestinationCompressionType;
 }
-export type ListResponseResultsItemDestinationFormat = "json";
-export type ListResponseResultsItemDestinationPath = CreateResponseDestinationPath;
-export type ListResponseResultsItemDestinationType = "r2";
-export interface ListResponseResultsItemDestination {
-  batch: CreateResponseDestinationBatch;
-  compression: ListResponseResultsItemDestinationCompression;
+/** Specifies the format of data to deliver. */
+export type GetPipelineLegacyResponseDestinationFormat = "json";
+export type GetPipelineLegacyResponseDestinationPath = CreatePipelineLegacyResponseDestinationPath;
+/** Specifies the type of destination. */
+export type GetPipelineLegacyResponseDestinationType = "r2";
+export interface GetPipelineLegacyResponseDestination {
+  batch: CreatePipelineLegacyResponseDestinationBatch;
+  compression: GetPipelineLegacyResponseDestinationCompression;
   /** Specifies the format of data to deliver. */
-  format: ListResponseResultsItemDestinationFormat;
-  path: CreateResponseDestinationPath;
+  format: GetPipelineLegacyResponseDestinationFormat;
+  path: CreatePipelineLegacyResponseDestinationPath;
   /** Specifies the type of destination. */
-  type: ListResponseResultsItemDestinationType;
+  type: GetPipelineLegacyResponseDestinationType;
 }
-export type ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat =
-  "json";
-export type ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
-  /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | null
-    | undefined;
-}
-export interface ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
-  /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | null | undefined;
-  cors?:
-    | ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors
-    | null
-    | undefined;
-}
-export type ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat =
-  "json";
-export interface ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
-  /** Specifies the format of source data. */
-  format: ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
-  type: string;
-}
-export type ListResponseResultsItemSourceItem =
-  | ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | ListResponseResultsItemSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type ListResponseResultsItemSourceList = Array<ListResponseResultsItemSourceItem>;
-export interface ListResponseResultsItem {
-  /** Specifies the pipeline identifier. */
-  id: string;
-  destination: ListResponseResultsItemDestination;
+export type GetPipelineLegacyResponseSourceItem =
+  | WorkersPipelinesHttpSource
+  | WorkersPipelinesBindingSource;
+export type GetPipelineLegacyResponseSource = Array<GetPipelineLegacyResponseSourceItem>;
+export interface GetPipelineLegacyResponse {
+  destination: GetPipelineLegacyResponseDestination;
   /** Indicates the endpoint URL to send traffic. */
   endpoint: string;
+  /** Specifies the pipeline identifier. */
+  id: string;
   /** Defines the name of the pipeline. */
   name: string;
-  source: ListResponseResultsItemSourceList;
+  source: GetPipelineLegacyResponseSource;
   /** Indicates the version number of last saved configuration. */
   version: number;
 }
-export type ListResponseResultsList = Array<ListResponseResultsItem>;
-/** Raw response payload (operation does not use the standard v4 result envelope). */
-export interface ListPipelinesResponse {
-  results: ListResponseResultsList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type SinksListRequestDirection = "asc" | "desc";
-export type SinksListRequestOrderBy = "name" | "created_at";
-export interface ListSinksRequest {
+export interface GetSinkRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Sort direction. */
-  direction?: SinksListRequestDirection | (string & {}) | undefined;
-  /** Filters sinks by name (case-insensitive substring). */
-  name?: string | undefined;
-  /** Sorts sinks by this field. Defaults to `created_at`. */
-  orderBy?: SinksListRequestOrderBy | (string & {}) | undefined;
-  page?: number | undefined;
-  perPage?: number | undefined;
-  pipelineId?: string | undefined;
+  /** Specifies the publid ID of the sink. */
+  sinkId: string;
 }
-export type SinksListResultItemType = "r2" | "r2_data_catalog" | "basin_catalog";
-export type SinksListResultItemConfigCloudflarePipelinesR2TablePublicFileNamingStrategy =
-  | "serial"
-  | "uuid"
-  | "uuid_v7"
-  | "ulid";
-export interface SinksListResultItemConfigCloudflarePipelinesR2TablePublicFileNaming {
-  /** The prefix to use in file name. i.e prefix-.parquet */
+/** Filename generation strategy. */
+export type R2TablePublicFileNamingStrategy = "serial" | "uuid" | "uuid_v7" | "ulid";
+/** Controls filename prefix/suffix and strategy. */
+export interface R2TablePublicFileNaming {
+  /** The prefix to use in file name. i.e prefix-<uuid>.parquet */
   prefix?: string | null | undefined;
   /** Filename generation strategy. */
-  strategy?:
-    | SinksListResultItemConfigCloudflarePipelinesR2TablePublicFileNamingStrategy
-    | null
-    | undefined;
+  strategy?: R2TablePublicFileNamingStrategy | null | undefined;
   /** This will overwrite the default file suffix. i.e .parquet, use with caution */
   suffix?: string | null | undefined;
 }
-export type SinksListResultItemConfigCloudflarePipelinesR2TablePublicPartitioning =
-  SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning;
-export type SinksListResultItemConfigCloudflarePipelinesR2TablePublicRollingPolicy =
-  SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy;
-export interface SinksListResultItemConfigCloudflarePipelinesR2TablePublic {
+/** Data-layout partitioning for sinks. */
+export type R2TablePublicPartitioning = R2TablePartitioning;
+/** R2 Sink public configuration. */
+export interface R2TablePublic {
   /** Cloudflare Account ID for the bucket */
   accountId: string;
   /** R2 Bucket to write to */
   bucket: string;
   /** Controls filename prefix/suffix and strategy. */
-  fileNaming?:
-    | SinksListResultItemConfigCloudflarePipelinesR2TablePublicFileNaming
-    | null
-    | undefined;
+  fileNaming?: R2TablePublicFileNaming | null | undefined;
   /** Jurisdiction this bucket is hosted in */
   jurisdiction?: string | null | undefined;
   /** Data-layout partitioning for sinks. */
-  partitioning?: SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning | null | undefined;
+  partitioning?: R2TablePartitioning | null | undefined;
   /** Subpath within the bucket to write to */
   path?: string | null | undefined;
-  /** Rolling policy for file sinks (when &amp; why to close a file and open a new one). */
-  rollingPolicy?:
-    | SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy
-    | null
-    | undefined;
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | null | undefined;
 }
-export type SinksListResultItemConfigCloudflarePipelinesR2DataCatalogTablePublicRollingPolicy =
-  SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy;
-export type SinksListResultItemConfigCloudflarePipelinesR2DataCatalogTablePublic =
-  SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic;
-export type SinksListResultItemConfig =
-  | SinksListResultItemConfigCloudflarePipelinesR2TablePublic
-  | SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic;
-export type SinksListResultItemFormatJsonType = "json";
-export type SinksListResultItemFormatJsonCompression = "uncompressed" | "gzip";
-export type SinksListResultItemFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type SinksListResultItemFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface SinksListResultItemFormatJson {
-  type: SinksListResultItemFormatJsonType;
-  /** Specifies the compression applied to JSON sink output. */
-  compression?: SinksListResultItemFormatJsonCompression | null | undefined;
-  decimalEncoding?: SinksListResultItemFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: SinksListResultItemFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
+/** R2 Data Catalog Sink public configuration. */
+export interface R2DataCatalogTablePublic {
+  /** Cloudflare Account ID */
+  accountId: string;
+  /** The R2 Bucket that hosts this catalog */
+  bucket: string;
+  /** Table namespace */
+  namespace?: string | null | undefined;
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | null | undefined;
+  /** Table name */
+  tableName: string;
 }
-export type SinksListResultItemFormatParquetType = "parquet";
-export type SinksListResultItemFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface SinksListResultItemFormatParquet {
-  type: SinksListResultItemFormatParquetType;
-  compression?: SinksListResultItemFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
+/** Defines the configuration of the R2 Sink. */
+export type GetSinkResponseConfig = R2TablePublic | R2DataCatalogTablePublic;
+/** Specifies the type of sink. */
+export type GetSinkResponseType = "r2" | "r2_data_catalog" | "basin_catalog";
+/** Indicates the type of resource using this sink. */
+export type GetSinkResponseUsedByItemType = "pipeline";
+export interface GetSinkResponseUsedByItem {
+  /** Indicates the API URL of the pipeline. */
+  href: string;
+  /** Indicates the unique identifier of the pipeline. */
+  id: string;
+  /** Indicates the type of resource using this sink. */
+  type: GetSinkResponseUsedByItemType;
 }
-export type SinksListResultItemFormat =
-  | SinksListResultItemFormatJson
-  | SinksListResultItemFormatParquet;
-export type SinksListResultItemSchemaFieldsItemInt32Type = "int32";
-export interface SinksListResultItemSchemaFieldsItemInt32 {
-  type: SinksListResultItemSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemInt64Type = "int64";
-export interface SinksListResultItemSchemaFieldsItemInt64 {
-  type: SinksListResultItemSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemFloat32Type = "float32";
-export interface SinksListResultItemSchemaFieldsItemFloat32 {
-  type: SinksListResultItemSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemFloat64Type = "float64";
-export interface SinksListResultItemSchemaFieldsItemFloat64 {
-  type: SinksListResultItemSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemBoolType = "bool";
-export interface SinksListResultItemSchemaFieldsItemBool {
-  type: SinksListResultItemSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemStringType = "string";
-export interface SinksListResultItemSchemaFieldsItemString {
-  type: SinksListResultItemSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemBinaryType = "binary";
-export interface SinksListResultItemSchemaFieldsItemBinary {
-  type: SinksListResultItemSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemTimestampType = "timestamp";
-export type SinksListResultItemSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface SinksListResultItemSchemaFieldsItemTimestamp {
-  type: SinksListResultItemSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: SinksListResultItemSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemJsonType = "json";
-export interface SinksListResultItemSchemaFieldsItemJson {
-  type: SinksListResultItemSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemStructType = "struct";
-export interface SinksListResultItemSchemaFieldsItemStruct {
-  type: SinksListResultItemSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItemListType = "list";
-export interface SinksListResultItemSchemaFieldsItemList {
-  type: SinksListResultItemSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type SinksListResultItemSchemaFieldsItem =
-  | SinksListResultItemSchemaFieldsItemInt32
-  | SinksListResultItemSchemaFieldsItemInt64
-  | SinksListResultItemSchemaFieldsItemFloat32
-  | SinksListResultItemSchemaFieldsItemFloat64
-  | SinksListResultItemSchemaFieldsItemBool
-  | SinksListResultItemSchemaFieldsItemString
-  | SinksListResultItemSchemaFieldsItemBinary
-  | SinksListResultItemSchemaFieldsItemTimestamp
-  | SinksListResultItemSchemaFieldsItemJson
-  | SinksListResultItemSchemaFieldsItemStruct
-  | SinksListResultItemSchemaFieldsItemList;
-export type SinksListResultItemSchemaFieldsList = Array<SinksListResultItemSchemaFieldsItem>;
-export interface SinksListResultItemSchema {
-  fields?: SinksListResultItemSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-export interface SinksListResultItem {
+/** Lists the pipelines that use this sink. Omitted when no pipeline uses it. */
+export type GetSinkResponseUsedBy = Array<GetSinkResponseUsedByItem>;
+export interface GetSinkResponse {
+  /** Defines the configuration of the R2 Sink. */
+  config?: GetSinkResponseConfig | null | undefined;
+  createdAt: string;
+  /** Defines the output data format of a sink. */
+  format?: SinkFormat | null | undefined;
   /** Indicates a unique identifier for this sink. */
   id: string;
-  createdAt: string;
+  /** Indicates the latest version of this sink. */
+  latest: number;
   modifiedAt: string;
   /** Defines the name of the Sink. */
   name: string;
-  /** Specifies the type of sink. */
-  type: SinksListResultItemType;
-  /** Defines the configuration of the R2 Sink. */
-  config?: SinksListResultItemConfig | null | undefined;
-  /** Defines the output data format of a sink. */
-  format?: SinksListResultItemFormat | null | undefined;
   /** Defines the schema of the events in the data stream. */
-  schema?: SinksListResultItemSchema | null | undefined;
+  schema?: ConnectionSchema | null | undefined;
+  /** Specifies the type of sink. */
+  type: GetSinkResponseType;
+  /** Lists the pipelines that use this sink. Omitted when no pipeline uses it. */
+  usedBy?: GetSinkResponseUsedBy | null | undefined;
+  /** Indicates the version of this sink. */
+  version: number;
 }
-export type SinksListResultList = Array<SinksListResultItem>;
-export interface ListSinksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SinksListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type StreamsListRequestDirection = "asc" | "desc";
-export type StreamsListRequestOrderBy = "name" | "created_at";
-export interface ListStreamsRequest {
+export interface GetStreamRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Sort direction. */
-  direction?: StreamsListRequestDirection | (string & {}) | undefined;
-  /** Filters streams by name (case-insensitive substring). */
-  name?: string | undefined;
-  /** Sorts streams by this field. Defaults to `created_at`. */
-  orderBy?: StreamsListRequestOrderBy | (string & {}) | undefined;
-  page?: number | undefined;
-  perPage?: number | undefined;
-  /** Specifies the public ID of the pipeline. */
-  pipelineId?: string | undefined;
+  /** Specifies the public ID of the stream. */
+  streamId: string;
 }
-export type StreamsListResultItemHttpCorsOriginsList = Array<string>;
-export interface StreamsListResultItemHttpCors {
-  origins?: StreamsListResultItemHttpCorsOriginsList | null | undefined;
+export type GetStreamResponseHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface GetStreamResponseHttpCors {
+  origins?: GetStreamResponseHttpCorsOrigins | null | undefined;
 }
-export interface StreamsListResultItemHttp {
+export interface GetStreamResponseHttp {
   /** Indicates that authentication is required for the HTTP endpoint. */
   authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: GetStreamResponseHttpCors | null | undefined;
   /** Indicates that the HTTP endpoint is enabled. */
   enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsListResultItemHttpCors | null | undefined;
 }
-export type StreamsListResultItemWorkerBinding = StreamsCreateRequestWorkerBinding;
-export type StreamsListResultItemFormatJsonType = "json";
-export type StreamsListResultItemFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type StreamsListResultItemFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface StreamsListResultItemFormatJson {
-  type: StreamsListResultItemFormatJsonType;
-  decimalEncoding?: StreamsListResultItemFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: StreamsListResultItemFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
-}
-export type StreamsListResultItemFormatParquetType = "parquet";
-export type StreamsListResultItemFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface StreamsListResultItemFormatParquet {
-  type: StreamsListResultItemFormatParquetType;
-  compression?: StreamsListResultItemFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
-}
-export type StreamsListResultItemFormat =
-  | StreamsListResultItemFormatJson
-  | StreamsListResultItemFormatParquet;
-export type StreamsListResultItemSchemaFieldsItemInt32Type = "int32";
-export interface StreamsListResultItemSchemaFieldsItemInt32 {
-  type: StreamsListResultItemSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemInt64Type = "int64";
-export interface StreamsListResultItemSchemaFieldsItemInt64 {
-  type: StreamsListResultItemSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemFloat32Type = "float32";
-export interface StreamsListResultItemSchemaFieldsItemFloat32 {
-  type: StreamsListResultItemSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemFloat64Type = "float64";
-export interface StreamsListResultItemSchemaFieldsItemFloat64 {
-  type: StreamsListResultItemSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemBoolType = "bool";
-export interface StreamsListResultItemSchemaFieldsItemBool {
-  type: StreamsListResultItemSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemStringType = "string";
-export interface StreamsListResultItemSchemaFieldsItemString {
-  type: StreamsListResultItemSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemBinaryType = "binary";
-export interface StreamsListResultItemSchemaFieldsItemBinary {
-  type: StreamsListResultItemSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemTimestampType = "timestamp";
-export type StreamsListResultItemSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface StreamsListResultItemSchemaFieldsItemTimestamp {
-  type: StreamsListResultItemSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: StreamsListResultItemSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemJsonType = "json";
-export interface StreamsListResultItemSchemaFieldsItemJson {
-  type: StreamsListResultItemSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemStructType = "struct";
-export interface StreamsListResultItemSchemaFieldsItemStruct {
-  type: StreamsListResultItemSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItemListType = "list";
-export interface StreamsListResultItemSchemaFieldsItemList {
-  type: StreamsListResultItemSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsListResultItemSchemaFieldsItem =
-  | StreamsListResultItemSchemaFieldsItemInt32
-  | StreamsListResultItemSchemaFieldsItemInt64
-  | StreamsListResultItemSchemaFieldsItemFloat32
-  | StreamsListResultItemSchemaFieldsItemFloat64
-  | StreamsListResultItemSchemaFieldsItemBool
-  | StreamsListResultItemSchemaFieldsItemString
-  | StreamsListResultItemSchemaFieldsItemBinary
-  | StreamsListResultItemSchemaFieldsItemTimestamp
-  | StreamsListResultItemSchemaFieldsItemJson
-  | StreamsListResultItemSchemaFieldsItemStruct
-  | StreamsListResultItemSchemaFieldsItemList;
-export type StreamsListResultItemSchemaFieldsList = Array<StreamsListResultItemSchemaFieldsItem>;
-export interface StreamsListResultItemSchema {
-  fields?: StreamsListResultItemSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-export interface StreamsListResultItem {
-  /** Indicates a unique identifier for this stream. */
-  id: string;
+export type GetStreamResponseWorkerBinding = CreateStreamRequestWorkerBinding;
+export interface GetStreamResponse {
   createdAt: string;
-  http: StreamsListResultItemHttp;
-  modifiedAt: string;
-  /** Indicates the name of the Stream. */
-  name: string;
-  /** Indicates the current version of this stream. */
-  version: number;
-  workerBinding: StreamsCreateRequestWorkerBinding;
   /** Indicates the endpoint URL of this stream. */
   endpoint?: string | null | undefined;
   /** Defines the data format of the events. */
-  format?: StreamsListResultItemFormat | null | undefined;
+  format?: CloudflarePipelinesFormat | null | undefined;
+  http: GetStreamResponseHttp;
+  /** Indicates a unique identifier for this stream. */
+  id: string;
+  modifiedAt: string;
+  /** Indicates the name of the Stream. */
+  name: string;
   /** Defines the schema of the events in the data stream. */
-  schema?: StreamsListResultItemSchema | null | undefined;
+  schema?: ConnectionSchema | null | undefined;
+  /** Indicates the current version of this stream. */
+  version: number;
+  workerBinding: CreateStreamRequestWorkerBinding;
 }
-export type StreamsListResultList = Array<StreamsListResultItem>;
-export interface ListStreamsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: StreamsListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListV1PipelineRequest {
+export interface ListPipelinesRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Filters pipelines by name (case-insensitive substring). */
-  name?: string | undefined;
   page?: number | undefined;
   perPage?: number | undefined;
+  /** Filters pipelines by name (case-insensitive substring). */
+  name?: string | undefined;
 }
-export interface ListV1ResultItem {
+export interface ListPipelinesResponseResultItem {
+  createdAt: string;
   /** Indicates a unique identifier for this pipeline. */
   id: string;
-  createdAt: string;
   modifiedAt: string;
   /** Indicates the name of the Pipeline. */
   name: string;
@@ -2373,200 +1083,169 @@ export interface ListV1ResultItem {
   /** Indicates the current status of the Pipeline. */
   status: string;
 }
-export type ListV1ResultList = Array<ListV1ResultItem>;
-export interface ListV1PipelineResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListV1ResultList;
+export type ListPipelinesResponseResult = Array<ListPipelinesResponseResultItem>;
+export interface ListPipelinesResponse {
+  result: ListPipelinesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type StreamsUpdateRequestHttpCorsOriginsList = Array<string>;
-export interface StreamsUpdateRequestHttpCors {
-  origins?: StreamsUpdateRequestHttpCorsOriginsList | undefined;
-}
-export interface StreamsUpdateRequestHttp {
-  /** Indicates that authentication is required for the HTTP endpoint. */
-  authentication: boolean;
-  /** Indicates that the HTTP endpoint is enabled. */
-  enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsUpdateRequestHttpCors | undefined;
-}
-export type StreamsUpdateRequestWorkerBinding = StreamsCreateRequestWorkerBinding;
-export interface PatchStreamRequest {
+export interface ListPipelinesLegacyRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
-  /** Specifies the public ID of the stream. */
-  streamId: string;
-  http?: StreamsUpdateRequestHttp | undefined;
-  workerBinding?: StreamsCreateRequestWorkerBinding | undefined;
+  /** Specifies the prefix of pipeline name to search. */
+  search?: string | undefined;
+  /** Specifies which page to retrieve. */
+  page?: string | undefined;
+  /** Specifies the number of pipelines per page. */
+  perPage?: number | undefined;
 }
-export type StreamsUpdateResponseHttpCorsOriginsList = Array<string>;
-export interface StreamsUpdateResponseHttpCors {
-  origins?: StreamsUpdateResponseHttpCorsOriginsList | null | undefined;
+export interface ListPipelinesLegacyResponseResultInfo {
+  /** Indicates the number of items on current page. */
+  count: number;
+  /** Indicates the current page number. */
+  page: number;
+  /** Indicates the number of items per page. */
+  perPage: number;
+  /** Indicates the total number of items. */
+  totalCount: number;
 }
-export interface StreamsUpdateResponseHttp {
+export type WorkersPipelineDestinationBatch = CreatePipelineLegacyResponseDestinationBatch;
+/** Specifies the desired compression algorithm and format. */
+export type WorkersPipelineDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface WorkersPipelineDestinationCompression {
+  /** Specifies the desired compression algorithm and format. */
+  type: WorkersPipelineDestinationCompressionType;
+}
+/** Specifies the format of data to deliver. */
+export type WorkersPipelineDestinationFormat = "json";
+export type WorkersPipelineDestinationPath = CreatePipelineLegacyResponseDestinationPath;
+/** Specifies the type of destination. */
+export type WorkersPipelineDestinationType = "r2";
+export interface WorkersPipelineDestination {
+  batch: CreatePipelineLegacyResponseDestinationBatch;
+  compression: WorkersPipelineDestinationCompression;
+  /** Specifies the format of data to deliver. */
+  format: WorkersPipelineDestinationFormat;
+  path: CreatePipelineLegacyResponseDestinationPath;
+  /** Specifies the type of destination. */
+  type: WorkersPipelineDestinationType;
+}
+export type WorkersPipelineSourceItem = WorkersPipelinesHttpSource | WorkersPipelinesBindingSource;
+export type WorkersPipelineSource = Array<WorkersPipelineSourceItem>;
+/** [DEPRECATED] Describes the configuration of a pipeline. Use the new streams/sinks/pipelines API instead. */
+export interface WorkersPipeline {
+  destination: WorkersPipelineDestination;
+  /** Indicates the endpoint URL to send traffic. */
+  endpoint: string;
+  /** Specifies the pipeline identifier. */
+  id: string;
+  /** Defines the name of the pipeline. */
+  name: string;
+  source: WorkersPipelineSource;
+  /** Indicates the version number of last saved configuration. */
+  version: number;
+}
+export type ListPipelinesLegacyResponseResults = Array<WorkersPipeline>;
+export interface ListPipelinesLegacyResponse {
+  resultInfo: ListPipelinesLegacyResponseResultInfo;
+  results: ListPipelinesLegacyResponseResults;
+  /** Indicates whether the API call was successful. */
+  success: boolean;
+}
+export type ListSinksRequestOrderBy = "name" | "created_at";
+export type ListSinksRequestDirection = "asc" | "desc";
+export interface ListSinksRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  pipelineId?: string | undefined;
+  /** Filters sinks by name (case-insensitive substring). */
+  name?: string | undefined;
+  /** Sorts sinks by this field. Defaults to `created_at`. */
+  orderBy?: ListSinksRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction. */
+  direction?: ListSinksRequestDirection | (string & {}) | undefined;
+  page?: number | undefined;
+  perPage?: number | undefined;
+}
+/** Defines the configuration of the R2 Sink. */
+export type ListSinksResponseResultItemConfig = R2TablePublic | R2DataCatalogTablePublic;
+/** Specifies the type of sink. */
+export type ListSinksResponseResultItemType = "r2" | "r2_data_catalog" | "basin_catalog";
+export interface ListSinksResponseResultItem {
+  /** Defines the configuration of the R2 Sink. */
+  config?: ListSinksResponseResultItemConfig | null | undefined;
+  createdAt: string;
+  /** Defines the output data format of a sink. */
+  format?: SinkFormat | null | undefined;
+  /** Indicates a unique identifier for this sink. */
+  id: string;
+  modifiedAt: string;
+  /** Defines the name of the Sink. */
+  name: string;
+  /** Defines the schema of the events in the data stream. */
+  schema?: ConnectionSchema | null | undefined;
+  /** Specifies the type of sink. */
+  type: ListSinksResponseResultItemType;
+}
+export type ListSinksResponseResult = Array<ListSinksResponseResultItem>;
+export interface ListSinksResponse {
+  result: ListSinksResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListStreamsRequestOrderBy = "name" | "created_at";
+export type ListStreamsRequestDirection = "asc" | "desc";
+export interface ListStreamsRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the public ID of the pipeline. */
+  pipelineId?: string | undefined;
+  /** Filters streams by name (case-insensitive substring). */
+  name?: string | undefined;
+  /** Sorts streams by this field. Defaults to `created_at`. */
+  orderBy?: ListStreamsRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction. */
+  direction?: ListStreamsRequestDirection | (string & {}) | undefined;
+  page?: number | undefined;
+  perPage?: number | undefined;
+}
+export type ListStreamsResponseResultItemHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface ListStreamsResponseResultItemHttpCors {
+  origins?: ListStreamsResponseResultItemHttpCorsOrigins | null | undefined;
+}
+export interface ListStreamsResponseResultItemHttp {
   /** Indicates that authentication is required for the HTTP endpoint. */
   authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: ListStreamsResponseResultItemHttpCors | null | undefined;
   /** Indicates that the HTTP endpoint is enabled. */
   enabled: boolean;
-  /** Specifies the CORS options for the HTTP endpoint. */
-  cors?: StreamsUpdateResponseHttpCors | null | undefined;
 }
-export type StreamsUpdateResponseWorkerBinding = StreamsCreateRequestWorkerBinding;
-export type StreamsUpdateResponseFormatJsonType = "json";
-export type StreamsUpdateResponseFormatJsonDecimalEncoding = "number" | "string" | "bytes";
-export type StreamsUpdateResponseFormatJsonTimestampFormat = "rfc3339" | "unix_millis";
-export interface StreamsUpdateResponseFormatJson {
-  type: StreamsUpdateResponseFormatJsonType;
-  decimalEncoding?: StreamsUpdateResponseFormatJsonDecimalEncoding | null | undefined;
-  timestampFormat?: StreamsUpdateResponseFormatJsonTimestampFormat | null | undefined;
-  unstructured?: boolean | null | undefined;
-}
-export type StreamsUpdateResponseFormatParquetType = "parquet";
-export type StreamsUpdateResponseFormatParquetCompression =
-  | "uncompressed"
-  | "snappy"
-  | "gzip"
-  | "zstd"
-  | "lz4";
-export interface StreamsUpdateResponseFormatParquet {
-  type: StreamsUpdateResponseFormatParquetType;
-  compression?: StreamsUpdateResponseFormatParquetCompression | null | undefined;
-  rowGroupBytes?: number | null | undefined;
-}
-export type StreamsUpdateResponseFormat =
-  | StreamsUpdateResponseFormatJson
-  | StreamsUpdateResponseFormatParquet;
-export type StreamsUpdateResponseSchemaFieldsItemInt32Type = "int32";
-export interface StreamsUpdateResponseSchemaFieldsItemInt32 {
-  type: StreamsUpdateResponseSchemaFieldsItemInt32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemInt64Type = "int64";
-export interface StreamsUpdateResponseSchemaFieldsItemInt64 {
-  type: StreamsUpdateResponseSchemaFieldsItemInt64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemFloat32Type = "float32";
-export interface StreamsUpdateResponseSchemaFieldsItemFloat32 {
-  type: StreamsUpdateResponseSchemaFieldsItemFloat32Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemFloat64Type = "float64";
-export interface StreamsUpdateResponseSchemaFieldsItemFloat64 {
-  type: StreamsUpdateResponseSchemaFieldsItemFloat64Type;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemBoolType = "bool";
-export interface StreamsUpdateResponseSchemaFieldsItemBool {
-  type: StreamsUpdateResponseSchemaFieldsItemBoolType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemStringType = "string";
-export interface StreamsUpdateResponseSchemaFieldsItemString {
-  type: StreamsUpdateResponseSchemaFieldsItemStringType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemBinaryType = "binary";
-export interface StreamsUpdateResponseSchemaFieldsItemBinary {
-  type: StreamsUpdateResponseSchemaFieldsItemBinaryType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemTimestampType = "timestamp";
-export type StreamsUpdateResponseSchemaFieldsItemTimestampUnit =
-  | "second"
-  | "millisecond"
-  | "microsecond"
-  | "nanosecond";
-export interface StreamsUpdateResponseSchemaFieldsItemTimestamp {
-  type: StreamsUpdateResponseSchemaFieldsItemTimestampType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-  unit?: StreamsUpdateResponseSchemaFieldsItemTimestampUnit | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemJsonType = "json";
-export interface StreamsUpdateResponseSchemaFieldsItemJson {
-  type: StreamsUpdateResponseSchemaFieldsItemJsonType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemStructType = "struct";
-export interface StreamsUpdateResponseSchemaFieldsItemStruct {
-  type: StreamsUpdateResponseSchemaFieldsItemStructType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItemListType = "list";
-export interface StreamsUpdateResponseSchemaFieldsItemList {
-  type: StreamsUpdateResponseSchemaFieldsItemListType;
-  metadataKey?: string | null | undefined;
-  name?: string | null | undefined;
-  required?: boolean | null | undefined;
-  sqlName?: string | null | undefined;
-}
-export type StreamsUpdateResponseSchemaFieldsItem =
-  | StreamsUpdateResponseSchemaFieldsItemInt32
-  | StreamsUpdateResponseSchemaFieldsItemInt64
-  | StreamsUpdateResponseSchemaFieldsItemFloat32
-  | StreamsUpdateResponseSchemaFieldsItemFloat64
-  | StreamsUpdateResponseSchemaFieldsItemBool
-  | StreamsUpdateResponseSchemaFieldsItemString
-  | StreamsUpdateResponseSchemaFieldsItemBinary
-  | StreamsUpdateResponseSchemaFieldsItemTimestamp
-  | StreamsUpdateResponseSchemaFieldsItemJson
-  | StreamsUpdateResponseSchemaFieldsItemStruct
-  | StreamsUpdateResponseSchemaFieldsItemList;
-export type StreamsUpdateResponseSchemaFieldsList = Array<StreamsUpdateResponseSchemaFieldsItem>;
-export interface StreamsUpdateResponseSchema {
-  fields?: StreamsUpdateResponseSchemaFieldsList | null | undefined;
-  inferred?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchStreamResponse {
-  /** Indicates a unique identifier for this stream. */
-  id: string;
+export type ListStreamsResponseResultItemWorkerBinding = CreateStreamRequestWorkerBinding;
+export interface ListStreamsResponseResultItem {
   createdAt: string;
-  http: StreamsUpdateResponseHttp;
-  modifiedAt: string;
-  /** Indicates the name of the Stream. */
-  name: string;
-  /** Indicates the current version of this stream. */
-  version: number;
-  workerBinding: StreamsCreateRequestWorkerBinding;
   /** Indicates the endpoint URL of this stream. */
   endpoint?: string | null | undefined;
   /** Defines the data format of the events. */
-  format?: StreamsUpdateResponseFormat | null | undefined;
+  format?: CloudflarePipelinesFormat | null | undefined;
+  http: ListStreamsResponseResultItemHttp;
+  /** Indicates a unique identifier for this stream. */
+  id: string;
+  modifiedAt: string;
+  /** Indicates the name of the Stream. */
+  name: string;
   /** Defines the schema of the events in the data stream. */
-  schema?: StreamsUpdateResponseSchema | null | undefined;
+  schema?: ConnectionSchema | null | undefined;
+  /** Indicates the current version of this stream. */
+  version: number;
+  workerBinding: CreateStreamRequestWorkerBinding;
+}
+export type ListStreamsResponseResult = Array<ListStreamsResponseResultItem>;
+export interface ListStreamsResponse {
+  result: ListStreamsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export type SendStreamRecordsEventList = Array<unknown>;
 export interface SendStreamRecordsRequest {
@@ -2579,177 +1258,304 @@ export interface SendStreamRecordsResponse {
   /** How many events the stream accepted. */
   committed?: number | null | undefined;
 }
-export type UpdateRequestDestinationBatch = CreateRequestDestinationBatch;
-export type UpdateRequestDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface UpdateRequestDestinationCompression {
+export type UpdatePipelineLegacyRequestDestinationBatch =
+  CreatePipelineLegacyRequestDestinationBatch;
+/** Specifies the desired compression algorithm and format. */
+export type UpdatePipelineLegacyRequestDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface UpdatePipelineLegacyRequestDestinationCompression {
   /** Specifies the desired compression algorithm and format. */
-  type?: UpdateRequestDestinationCompressionType | (string & {}) | undefined;
+  type?: UpdatePipelineLegacyRequestDestinationCompressionType | (string & {}) | undefined;
 }
-export type UpdateRequestDestinationFormat = "json";
-export type UpdateRequestDestinationPath = CreateRequestDestinationPath;
-export type UpdateRequestDestinationType = "r2";
-export type UpdateRequestDestinationCredentials = CreateRequestDestinationCredentials;
-export interface UpdateRequestDestination {
-  batch: CreateRequestDestinationBatch;
-  compression: UpdateRequestDestinationCompression;
+export type UpdatePipelineLegacyRequestDestinationCredentials =
+  CreatePipelineLegacyRequestDestinationCredentials;
+/** Specifies the format of data to deliver. */
+export type UpdatePipelineLegacyRequestDestinationFormat = "json";
+export type UpdatePipelineLegacyRequestDestinationPath = CreatePipelineLegacyRequestDestinationPath;
+/** Specifies the type of destination. */
+export type UpdatePipelineLegacyRequestDestinationType = "r2";
+export interface UpdatePipelineLegacyRequestDestination {
+  batch: CreatePipelineLegacyRequestDestinationBatch;
+  compression: UpdatePipelineLegacyRequestDestinationCompression;
+  credentials?: CreatePipelineLegacyRequestDestinationCredentials | undefined;
   /** Specifies the format of data to deliver. */
-  format: UpdateRequestDestinationFormat | (string & {});
-  path: CreateRequestDestinationPath;
+  format: UpdatePipelineLegacyRequestDestinationFormat | (string & {});
+  path: CreatePipelineLegacyRequestDestinationPath;
   /** Specifies the type of destination. */
-  type: UpdateRequestDestinationType | (string & {});
-  credentials?: CreateRequestDestinationCredentials | undefined;
+  type: UpdatePipelineLegacyRequestDestinationType | (string & {});
 }
-export type UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat = "json";
-export type UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
-  /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | undefined;
-}
-export interface UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
-  /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | undefined;
-  cors?: UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors | undefined;
-}
-export type UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat = "json";
-export interface UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
-  /** Specifies the format of source data. */
-  format: UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
-  type: string;
-}
-export type UpdateRequestSourceItem =
-  | UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | UpdateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type UpdateRequestSourceList = Array<UpdateRequestSourceItem>;
-export interface UpdatePipelineRequest {
+export type UpdatePipelineLegacyRequestSourceItem =
+  | WorkersPipelinesHttpSource
+  | WorkersPipelinesBindingSource;
+export type UpdatePipelineLegacyRequestSource = Array<UpdatePipelineLegacyRequestSourceItem>;
+export interface UpdatePipelineLegacyRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
   /** Defines the name of the pipeline. */
   pipelineName: string;
-  destination: UpdateRequestDestination;
+  destination: UpdatePipelineLegacyRequestDestination;
   /** Defines the name of the pipeline. */
   name: string;
-  source: UpdateRequestSourceList;
+  source: UpdatePipelineLegacyRequestSource;
 }
-export type UpdateResponseDestinationBatch = CreateResponseDestinationBatch;
-export type UpdateResponseDestinationCompressionType = "none" | "gzip" | "deflate";
-export interface UpdateResponseDestinationCompression {
+export type UpdatePipelineLegacyResponseDestinationBatch =
+  CreatePipelineLegacyResponseDestinationBatch;
+/** Specifies the desired compression algorithm and format. */
+export type UpdatePipelineLegacyResponseDestinationCompressionType = "none" | "gzip" | "deflate";
+export interface UpdatePipelineLegacyResponseDestinationCompression {
   /** Specifies the desired compression algorithm and format. */
-  type: UpdateResponseDestinationCompressionType;
+  type: UpdatePipelineLegacyResponseDestinationCompressionType;
 }
-export type UpdateResponseDestinationFormat = "json";
-export type UpdateResponseDestinationPath = CreateResponseDestinationPath;
-export type UpdateResponseDestinationType = "r2";
-export interface UpdateResponseDestination {
-  batch: CreateResponseDestinationBatch;
-  compression: UpdateResponseDestinationCompression;
+/** Specifies the format of data to deliver. */
+export type UpdatePipelineLegacyResponseDestinationFormat = "json";
+export type UpdatePipelineLegacyResponseDestinationPath =
+  CreatePipelineLegacyResponseDestinationPath;
+/** Specifies the type of destination. */
+export type UpdatePipelineLegacyResponseDestinationType = "r2";
+export interface UpdatePipelineLegacyResponseDestination {
+  batch: CreatePipelineLegacyResponseDestinationBatch;
+  compression: UpdatePipelineLegacyResponseDestinationCompression;
   /** Specifies the format of data to deliver. */
-  format: UpdateResponseDestinationFormat;
-  path: CreateResponseDestinationPath;
+  format: UpdatePipelineLegacyResponseDestinationFormat;
+  path: CreatePipelineLegacyResponseDestinationPath;
   /** Specifies the type of destination. */
-  type: UpdateResponseDestinationType;
+  type: UpdatePipelineLegacyResponseDestinationType;
 }
-export type UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat = "json";
-export type UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList =
-  Array<string>;
-export interface UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors {
-  /** Specifies allowed origins to allow Cross Origin HTTP Requests. */
-  origins?:
-    | UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCorsOriginsList
-    | null
-    | undefined;
-}
-export interface UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource {
-  /** Specifies the format of source data. */
-  format: UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceFormat;
-  type: string;
-  /** Specifies whether authentication is required to send to this pipeline via HTTP. */
-  authentication?: boolean | null | undefined;
-  cors?:
-    | UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors
-    | null
-    | undefined;
-}
-export type UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat = "json";
-export interface UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource {
-  /** Specifies the format of source data. */
-  format: UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSourceFormat;
-  type: string;
-}
-export type UpdateResponseSourceItem =
-  | UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource
-  | UpdateResponseSourceItemCloudflarePipelinesWorkersPipelinesBindingSource;
-export type UpdateResponseSourceList = Array<UpdateResponseSourceItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpdatePipelineResponse {
-  /** Specifies the pipeline identifier. */
-  id: string;
-  destination: UpdateResponseDestination;
+export type UpdatePipelineLegacyResponseSourceItem =
+  | WorkersPipelinesHttpSource
+  | WorkersPipelinesBindingSource;
+export type UpdatePipelineLegacyResponseSource = Array<UpdatePipelineLegacyResponseSourceItem>;
+export interface UpdatePipelineLegacyResponse {
+  destination: UpdatePipelineLegacyResponseDestination;
   /** Indicates the endpoint URL to send traffic. */
   endpoint: string;
+  /** Specifies the pipeline identifier. */
+  id: string;
   /** Defines the name of the pipeline. */
   name: string;
-  source: UpdateResponseSourceList;
+  source: UpdatePipelineLegacyResponseSource;
   /** Indicates the version number of last saved configuration. */
   version: number;
 }
-export interface ValidateSqlPipelineRequest {
+export interface UpdatePipelineTablesRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the public ID of the pipeline. */
+  pipelineId: string;
+}
+/** Type of the connection. */
+export type UpdatePipelineTablesResponseTableType = "stream" | "sink";
+export interface UpdatePipelineTablesResponseTable {
+  /** Unique identifier for the connection (stream or sink). */
+  id: string;
+  /** Latest available version of the connection. */
+  latest: number;
+  /** Name of the connection. */
+  name: string;
+  /** Type of the connection. */
+  type: UpdatePipelineTablesResponseTableType;
+  /** Current version of the connection used by this pipeline. */
+  version: number;
+}
+/** List of streams and sinks used by this pipeline. */
+export type UpdatePipelineTablesResponseTables = Array<UpdatePipelineTablesResponseTable>;
+export interface UpdatePipelineTablesResponse {
+  createdAt: string;
+  /** Indicates the reason for the failure of the Pipeline. */
+  failureReason?: string | null | undefined;
+  /** Indicates a unique identifier for this pipeline. */
+  id: string;
+  modifiedAt: string;
+  /** Indicates the name of the Pipeline. */
+  name: string;
+  /** Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions. */
+  outdated: boolean;
+  /** Specifies SQL for the Pipeline processing flow. */
+  sql: string;
+  /** Indicates the current status of the Pipeline. */
+  status: string;
+  /** List of streams and sinks used by this pipeline. */
+  tables: UpdatePipelineTablesResponseTables;
+}
+/** R2 credentials to change. Omitted fields keep their current values. */
+export interface R2TableUpdateCredentials {
+  /** R2 Access Key ID */
+  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  /** R2 Secret Access Key */
+  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+}
+/** Mutable configuration of an R2 Sink. Omitted fields keep their current values. */
+export interface R2TableUpdate {
+  /** R2 credentials to change. Omitted fields keep their current values. */
+  credentials?: R2TableUpdateCredentials | undefined;
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | undefined;
+}
+/** Mutable configuration of a Basin Catalog Sink, including Sinks created with the legacy `r2_data_catalog` type. Omitted fields keep their current values. */
+export interface BasinCatalogTableUpdate {
+  /** Rolling policy for file sinks (when & why to close a file and open a new one). */
+  rollingPolicy?: SinkRollingPolicy | undefined;
+  /** Authentication token */
+  token?: string | Redacted.Redacted<string> | undefined;
+}
+/** Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values. */
+export type UpdateSinkRequestConfig = R2TableUpdate | BasinCatalogTableUpdate;
+export interface UpdateSinkRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the publid ID of the sink. */
+  sinkId: string;
+  /** Defines the Sink configuration fields to change. At least one field is required; omitted fields keep their current values. */
+  config: UpdateSinkRequestConfig;
+}
+/** Defines the configuration of the R2 Sink. */
+export type UpdateSinkResponseConfig = R2TablePublic | R2DataCatalogTablePublic;
+/** Specifies the type of sink. */
+export type UpdateSinkResponseType = "r2" | "r2_data_catalog" | "basin_catalog";
+/** Indicates the type of resource using this sink. */
+export type UpdateSinkResponseUsedByItemType = "pipeline";
+export interface UpdateSinkResponseUsedByItem {
+  /** Indicates the API URL of the pipeline. */
+  href: string;
+  /** Indicates the unique identifier of the pipeline. */
+  id: string;
+  /** Indicates the type of resource using this sink. */
+  type: UpdateSinkResponseUsedByItemType;
+}
+/** Lists the pipelines that use this sink. Omitted when no pipeline uses it. */
+export type UpdateSinkResponseUsedBy = Array<UpdateSinkResponseUsedByItem>;
+export interface UpdateSinkResponse {
+  /** Defines the configuration of the R2 Sink. */
+  config?: UpdateSinkResponseConfig | null | undefined;
+  createdAt: string;
+  /** Defines the output data format of a sink. */
+  format?: SinkFormat | null | undefined;
+  /** Indicates a unique identifier for this sink. */
+  id: string;
+  /** Indicates the latest version of this sink. */
+  latest: number;
+  modifiedAt: string;
+  /** Defines the name of the Sink. */
+  name: string;
+  /** Defines the schema of the events in the data stream. */
+  schema?: ConnectionSchema | null | undefined;
+  /** Specifies the type of sink. */
+  type: UpdateSinkResponseType;
+  /** Lists the pipelines that use this sink. Omitted when no pipeline uses it. */
+  usedBy?: UpdateSinkResponseUsedBy | null | undefined;
+  /** Indicates the version of this sink. */
+  version: number;
+}
+export type UpdateStreamRequestHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface UpdateStreamRequestHttpCors {
+  origins?: UpdateStreamRequestHttpCorsOrigins | undefined;
+}
+export interface UpdateStreamRequestHttp {
+  /** Indicates that authentication is required for the HTTP endpoint. */
+  authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: UpdateStreamRequestHttpCors | undefined;
+  /** Indicates that the HTTP endpoint is enabled. */
+  enabled: boolean;
+}
+export type UpdateStreamRequestWorkerBinding = CreateStreamRequestWorkerBinding;
+export interface UpdateStreamRequest {
+  /** Specifies the public ID of the account. */
+  accountId: string;
+  /** Specifies the public ID of the stream. */
+  streamId: string;
+  http?: UpdateStreamRequestHttp | undefined;
+  workerBinding?: CreateStreamRequestWorkerBinding | undefined;
+}
+export type UpdateStreamResponseHttpCorsOrigins = Array<string>;
+/** Specifies the CORS options for the HTTP endpoint. */
+export interface UpdateStreamResponseHttpCors {
+  origins?: UpdateStreamResponseHttpCorsOrigins | null | undefined;
+}
+export interface UpdateStreamResponseHttp {
+  /** Indicates that authentication is required for the HTTP endpoint. */
+  authentication: boolean;
+  /** Specifies the CORS options for the HTTP endpoint. */
+  cors?: UpdateStreamResponseHttpCors | null | undefined;
+  /** Indicates that the HTTP endpoint is enabled. */
+  enabled: boolean;
+}
+export type UpdateStreamResponseWorkerBinding = CreateStreamRequestWorkerBinding;
+export interface UpdateStreamResponse {
+  createdAt: string;
+  /** Indicates the endpoint URL of this stream. */
+  endpoint?: string | null | undefined;
+  /** Defines the data format of the events. */
+  format?: CloudflarePipelinesFormat | null | undefined;
+  http: UpdateStreamResponseHttp;
+  /** Indicates a unique identifier for this stream. */
+  id: string;
+  modifiedAt: string;
+  /** Indicates the name of the Stream. */
+  name: string;
+  /** Defines the schema of the events in the data stream. */
+  schema?: ConnectionSchema | null | undefined;
+  /** Indicates the current version of this stream. */
+  version: number;
+  workerBinding: CreateStreamRequestWorkerBinding;
+}
+export interface ValidatePipelineSqlRequest {
   /** Specifies the public ID of the account. */
   accountId: string;
   /** Specifies SQL to validate. */
   sql: string;
 }
-export interface ValidateSqlResponseTablesValue {
-  id: string;
-  name: string;
-  type: string;
-  version: number;
-}
-export type ValidateSqlResponseTablesMap = {
-  [key: string]: ValidateSqlResponseTablesValue | undefined;
-};
-export interface ValidateSqlResponseGraphEdgesItem {
+export interface PipelineEdge {
   destId: number;
   edgeType: string;
   keyType: string;
   srcId: number;
   valueType: string;
 }
-export type ValidateSqlResponseGraphEdgesList = Array<ValidateSqlResponseGraphEdgesItem>;
-export interface ValidateSqlResponseGraphNodesItem {
+export type PipelineGraphEdges = Array<PipelineEdge>;
+export interface PipelineNode {
   description: string;
   nodeId: number;
   operator: string;
   parallelism: number;
 }
-export type ValidateSqlResponseGraphNodesList = Array<ValidateSqlResponseGraphNodesItem>;
-export interface ValidateSqlResponseGraph {
-  edges: ValidateSqlResponseGraphEdgesList;
-  nodes: ValidateSqlResponseGraphNodesList;
+export type PipelineGraphNodes = Array<PipelineNode>;
+/** Indicates the processing flow to implement the SQL. */
+export interface PipelineGraph {
+  edges: PipelineGraphEdges;
+  nodes: PipelineGraphNodes;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ValidateSqlPipelineResponse {
-  /** Indicates tables involved in the processing. */
-  tables: ValidateSqlResponseTablesMap;
+export interface ValidatePipelineSqlResponseTable {
+  id: string;
+  name: string;
+  type: string;
+  version: number;
+}
+/** Indicates tables involved in the processing. */
+export type ValidatePipelineSqlResponseTables = {
+  [key: string]: ValidatePipelineSqlResponseTable | undefined;
+};
+export interface ValidatePipelineSqlResponse {
   /** Indicates the processing flow to implement the SQL. */
-  graph?: ValidateSqlResponseGraph | null | undefined;
+  graph?: PipelineGraph | null | undefined;
+  /** Indicates tables involved in the processing. */
+  tables: ValidatePipelineSqlResponseTables;
 }
-export type CreatePipelineError = CloudflareOpError;
-/** [DEPRECATED] Create a new pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+export type CreatePipelineError =
+  | TableNotFound
+  | InvalidSql
+  | PipelineAlreadyExists
+  | CloudflareOpError;
+/** Create Pipeline Create a new Pipeline. */
 export const createPipeline: API.OperationMethod<
   CreatePipelineRequest,
   CreatePipelineResponse,
   CreatePipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<CreatePipelineRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreatePipelineResponse>,
-  errors: [],
+  input: __S(0, __c0, 0) as any as S.Schema<CreatePipelineRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<CreatePipelineResponse>,
+  errors: [TableNotFound, InvalidSql, PipelineAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -2757,20 +1563,38 @@ export const createPipeline: API.OperationMethod<
   span: "CreatePipeline",
 }));
 
+export type CreatePipelineLegacyError = CloudflareOpError;
+/** [DEPRECATED] Create Pipeline [DEPRECATED] Create a new pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+export const createPipelineLegacy: API.OperationMethod<
+  CreatePipelineLegacyRequest,
+  CreatePipelineLegacyResponse,
+  CreatePipelineLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(17, __c1, 1) as any as S.Schema<CreatePipelineLegacyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<CreatePipelineLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePipelineLegacy",
+}));
+
 export type CreateSinkError =
   | SinkAuthFailed
   | InvalidSinkConfig
   | SinkAlreadyExists
   | CloudflareOpError;
-/** Create a new Sink. */
+/** Create Sink Create a new Sink. */
 export const createSink: API.OperationMethod<
   CreateSinkRequest,
   CreateSinkResponse,
   CreateSinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(105, __c6, 9) as any as S.Schema<CreateSinkRequest>,
-  output: __S(109, __c6, 13) as any as S.Schema<CreateSinkResponse>,
+  input: __S(100, __c6, 4) as any as S.Schema<CreateSinkRequest>,
+  output: __S(101, __c6, 5) as any as S.Schema<CreateSinkResponse>,
   errors: [SinkAuthFailed, InvalidSinkConfig, SinkAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2780,15 +1604,15 @@ export const createSink: API.OperationMethod<
 }));
 
 export type CreateStreamError = InvalidStreamName | StreamAlreadyExists | CloudflareOpError;
-/** Create a new Stream. */
+/** Create Stream Create a new Stream. */
 export const createStream: API.OperationMethod<
   CreateStreamRequest,
   CreateStreamResponse,
   CreateStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<CreateStreamRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateStreamResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreateStreamRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateStreamResponse>,
   errors: [InvalidStreamName, StreamAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2797,38 +1621,16 @@ export const createStream: API.OperationMethod<
   span: "CreateStream",
 }));
 
-export type CreateV1PipelineError =
-  | TableNotFound
-  | InvalidSql
-  | PipelineAlreadyExists
-  | CloudflareOpError;
-/** Create a new Pipeline. */
-export const createV1Pipeline: API.OperationMethod<
-  CreateV1PipelineRequest,
-  CreateV1PipelineResponse,
-  CreateV1PipelineError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateV1PipelineRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<CreateV1PipelineResponse>,
-  errors: [TableNotFound, InvalidSql, PipelineAlreadyExists],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateV1Pipeline",
-}));
-
 export type DeletePipelineError = PipelineNotExists | CloudflareOpError;
-/** [DEPRECATED] Delete a pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+/** Delete Pipeline Delete Pipeline in Account. */
 export const deletePipeline: API.OperationMethod<
   DeletePipelineRequest,
   DeletePipelineResponse,
   DeletePipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeletePipelineRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<DeletePipelineResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeletePipelineRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<DeletePipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2837,8 +1639,26 @@ export const deletePipeline: API.OperationMethod<
   span: "DeletePipeline",
 }));
 
+export type DeletePipelineLegacyError = PipelineNotExists | CloudflareOpError;
+/** [DEPRECATED] Delete Pipeline [DEPRECATED] Delete a pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+export const deletePipelineLegacy: API.OperationMethod<
+  DeletePipelineLegacyRequest,
+  DeletePipelineLegacyResponse,
+  DeletePipelineLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<DeletePipelineLegacyRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<DeletePipelineLegacyResponse>,
+  errors: [PipelineNotExists],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePipelineLegacy",
+}));
+
 export type DeleteSinkError = SinkNotFound | InvalidSinkId | SinkInUse | CloudflareOpError;
-/** Delete Sink in Account. */
+/** Delete Sink Delete Sink in Account. */
 export const deleteSink: API.OperationMethod<
   DeleteSinkRequest,
   DeleteSinkResponse,
@@ -2846,7 +1666,7 @@ export const deleteSink: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<DeleteSinkRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteSinkResponse>,
+  output: __S(224, __c14, 0) as any as S.Schema<DeleteSinkResponse>,
   errors: [SinkNotFound, InvalidSinkId, SinkInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2861,15 +1681,15 @@ export type DeleteStreamError =
   | InvalidStreamId
   | StreamInUse
   | CloudflareOpError;
-/** Delete Stream in Account. */
+/** Delete Stream Delete Stream in Account. */
 export const deleteStream: API.OperationMethod<
   DeleteStreamRequest,
   DeleteStreamResponse,
   DeleteStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteStreamRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteStreamResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteStreamRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<DeleteStreamResponse>,
   errors: [PipelineNotExists, StreamNotFound, InvalidStreamId, StreamInUse],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2878,34 +1698,16 @@ export const deleteStream: API.OperationMethod<
   span: "DeleteStream",
 }));
 
-export type DeleteV1PipelineError = PipelineNotExists | CloudflareOpError;
-/** Delete Pipeline in Account. */
-export const deleteV1Pipeline: API.OperationMethod<
-  DeleteV1PipelineRequest,
-  DeleteV1PipelineResponse,
-  DeleteV1PipelineError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteV1PipelineRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteV1PipelineResponse>,
-  errors: [PipelineNotExists],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteV1Pipeline",
-}));
-
 export type GetPipelineError = PipelineNotExists | CloudflareOpError;
-/** [DEPRECATED] Get configuration of a pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+/** Get Pipeline Details Get Pipeline details. */
 export const getPipeline: API.OperationMethod<
   GetPipelineRequest,
   GetPipelineResponse,
   GetPipelineError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetPipelineRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetPipelineResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetPipelineRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<GetPipelineResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2914,8 +1716,26 @@ export const getPipeline: API.OperationMethod<
   span: "GetPipeline",
 }));
 
+export type GetPipelineLegacyError = PipelineNotExists | CloudflareOpError;
+/** [DEPRECATED] Get Pipeline [DEPRECATED] Get configuration of a pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+export const getPipelineLegacy: API.OperationMethod<
+  GetPipelineLegacyRequest,
+  GetPipelineLegacyResponse,
+  GetPipelineLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<GetPipelineLegacyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<GetPipelineLegacyResponse>,
+  errors: [PipelineNotExists],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPipelineLegacy",
+}));
+
 export type GetSinkError = SinkNotFound | InvalidSinkId | CloudflareOpError;
-/** Get Sink Details. */
+/** Get Sink Details Get Sink Details. */
 export const getSink: API.OperationMethod<
   GetSinkRequest,
   GetSinkResponse,
@@ -2923,7 +1743,7 @@ export const getSink: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<GetSinkRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<GetSinkResponse>,
+  output: __S(370, __c23, 2) as any as S.Schema<GetSinkResponse>,
   errors: [SinkNotFound, InvalidSinkId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2933,15 +1753,15 @@ export const getSink: API.OperationMethod<
 }));
 
 export type GetStreamError = StreamNotFound | InvalidStreamId | CloudflareOpError;
-/** Get Stream Details. */
+/** Get Stream Details Get Stream Details. */
 export const getStream: API.OperationMethod<
   GetStreamRequest,
   GetStreamResponse,
   GetStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetStreamRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<GetStreamResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetStreamRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetStreamResponse>,
   errors: [StreamNotFound, InvalidStreamId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2950,32 +1770,14 @@ export const getStream: API.OperationMethod<
   span: "GetStream",
 }));
 
-export type GetV1PipelineError = PipelineNotExists | CloudflareOpError;
-/** Get Pipeline details. */
-export const getV1Pipeline: API.OperationMethod<
-  GetV1PipelineRequest,
-  GetV1PipelineResponse,
-  GetV1PipelineError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetV1PipelineRequest>,
-  output: __S(387, __c24, 3) as any as S.Schema<GetV1PipelineResponse>,
-  errors: [PipelineNotExists],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetV1Pipeline",
-}));
-
 export type ListPipelinesError = CloudflareOpError;
-/** [DEPRECATED] List, filter, and paginate pipelines in an account. Use the new /pipelines/v1/pipelines endpoint instead. */
+/** List Pipelines List/Filter Pipelines in Account. */
 export const listPipelines: API.PaginatedOperationMethod<
   ListPipelinesRequest,
   ListPipelinesResponse,
   ListPipelinesError,
   CloudflareOpContext,
-  ListResponseResultsItem
+  ListPipelinesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(400, __c25, 0) as any as S.Schema<ListPipelinesRequest>,
@@ -2989,6 +1791,35 @@ export const listPipelines: API.PaginatedOperationMethod<
     pagination: {
       mode: "page",
       inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListPipelinesLegacyError = CloudflareOpError;
+/** [DEPRECATED] List Pipelines [DEPRECATED] List, filter, and paginate pipelines in an account. Use the new /pipelines/v1/pipelines endpoint instead. */
+export const listPipelinesLegacy: API.PaginatedOperationMethod<
+  ListPipelinesLegacyRequest,
+  ListPipelinesLegacyResponse,
+  ListPipelinesLegacyError,
+  CloudflareOpContext,
+  WorkersPipeline
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(416, __c26, 0) as any as S.Schema<ListPipelinesLegacyRequest>,
+    output: __S(420, __c26, 4) as any as S.Schema<ListPipelinesLegacyResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPipelinesLegacy",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
       pageSize: "perPage",
       items: "results",
     } as const,
@@ -2997,17 +1828,17 @@ export const listPipelines: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSinksError = CloudflareOpError;
-/** List/Filter Sinks in Account. */
+/** List Sinks List/Filter Sinks in Account. */
 export const listSinks: API.PaginatedOperationMethod<
   ListSinksRequest,
   ListSinksResponse,
   ListSinksError,
   CloudflareOpContext,
-  SinksListResultItem
+  ListSinksResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c26, 0) as any as S.Schema<ListSinksRequest>,
-    output: __S(419, __c26, 3) as any as S.Schema<ListSinksResponse>,
+    input: __S(432, __c27, 0) as any as S.Schema<ListSinksRequest>,
+    output: __S(435, __c27, 3) as any as S.Schema<ListSinksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3026,17 +1857,17 @@ export const listSinks: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListStreamsError = CloudflareOpError;
-/** List/Filter Streams in Account. */
+/** List Streams List/Filter Streams in Account. */
 export const listStreams: API.PaginatedOperationMethod<
   ListStreamsRequest,
   ListStreamsResponse,
   ListStreamsError,
   CloudflareOpContext,
-  StreamsListResultItem
+  ListStreamsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(432, __c27, 0) as any as S.Schema<ListStreamsRequest>,
-    output: __S(435, __c27, 3) as any as S.Schema<ListStreamsResponse>,
+    input: __S(448, __c28, 0) as any as S.Schema<ListStreamsRequest>,
+    output: __S(451, __c28, 3) as any as S.Schema<ListStreamsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3054,53 +1885,6 @@ export const listStreams: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListV1PipelineError = CloudflareOpError;
-/** List/Filter Pipelines in Account. */
-export const listV1Pipeline: API.PaginatedOperationMethod<
-  ListV1PipelineRequest,
-  ListV1PipelineResponse,
-  ListV1PipelineError,
-  CloudflareOpContext,
-  ListV1ResultItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(448, __c28, 0) as any as S.Schema<ListV1PipelineRequest>,
-    output: __S(451, __c28, 3) as any as S.Schema<ListV1PipelineResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListV1Pipeline",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type PatchStreamError = StreamNotFound | CloudflareOpError;
-/** Update a Stream. */
-export const patchStream: API.OperationMethod<
-  PatchStreamRequest,
-  PatchStreamResponse,
-  PatchStreamError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<PatchStreamRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<PatchStreamResponse>,
-  errors: [StreamNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchStream",
-}));
-
 export type SendStreamRecordsError = IngestStreamNotFound | InvalidIngestData | CloudflareOpError;
 /** Send events to a stream's HTTP ingest endpoint. Needs the stream's HTTP input enabled, and a token with Pipelines Send when it requires authentication. */
 export const sendStreamRecords: API.OperationMethod<
@@ -3109,8 +1893,8 @@ export const sendStreamRecords: API.OperationMethod<
   SendStreamRecordsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c30, 1) as any as S.Schema<SendStreamRecordsRequest>,
-  output: __S(482, __c30, 2) as any as S.Schema<SendStreamRecordsResponse>,
+  input: __S(465, __c29, 1) as any as S.Schema<SendStreamRecordsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<SendStreamRecordsResponse>,
   errors: [IngestStreamNotFound, InvalidIngestData],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3119,593 +1903,98 @@ export const sendStreamRecords: API.OperationMethod<
   span: "SendStreamRecords",
 }));
 
-export type UpdatePipelineError = PipelineNotExists | CloudflareOpError;
-/** [DEPRECATED] Update an existing pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
-export const updatePipeline: API.OperationMethod<
-  UpdatePipelineRequest,
-  UpdatePipelineResponse,
-  UpdatePipelineError,
+export type UpdatePipelineLegacyError = PipelineNotExists | CloudflareOpError;
+/** [DEPRECATED] Update Pipeline [DEPRECATED] Update an existing pipeline. Use the new /pipelines/v1/pipelines endpoint instead. */
+export const updatePipelineLegacy: API.OperationMethod<
+  UpdatePipelineLegacyRequest,
+  UpdatePipelineLegacyResponse,
+  UpdatePipelineLegacyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(497, __c31, 1) as any as S.Schema<UpdatePipelineRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdatePipelineResponse>,
+  input: __S(481, __c30, 1) as any as S.Schema<UpdatePipelineLegacyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdatePipelineLegacyResponse>,
   errors: [PipelineNotExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdatePipeline",
+  span: "UpdatePipelineLegacy",
 }));
 
-export type ValidateSqlPipelineError = TableNotFound | InvalidSql | CloudflareOpError;
-/** Validates that the Pipelines SQL is correct. */
-export const validateSqlPipeline: API.OperationMethod<
-  ValidateSqlPipelineRequest,
-  ValidateSqlPipelineResponse,
-  ValidateSqlPipelineError,
+export type UpdatePipelineTablesError = CloudflareOpError;
+/** Update Pipeline Tables Move a Pipeline to the latest version of every stream and sink it uses, such as after updating a Sink. A running Pipeline restarts on the latest versions from a final checkpoint; a paused or stopped Pipeline uses them once it starts. */
+export const updatePipelineTables: API.OperationMethod<
+  UpdatePipelineTablesRequest,
+  UpdatePipelineTablesResponse,
+  UpdatePipelineTablesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ValidateSqlPipelineRequest>,
-  output: __S(520, __c32, 8) as any as S.Schema<ValidateSqlPipelineResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<UpdatePipelineTablesRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<UpdatePipelineTablesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePipelineTables",
+}));
+
+export type UpdateSinkError = CloudflareOpError;
+/** Update Sink Update a Sink's credentials or rolling policy, creating a new version of the Sink. Only `credentials` and `rolling_policy` (R2) or `token` and `rolling_policy` (Basin Catalog, including Sinks created with the legacy `r2_data_catalog` type) can be changed; omitted fields keep their current values. Secrets are never returned in responses. Pipelines that use the Sink keep their current version until they are moved to the latest one with Update Pipeline Tables. */
+export const updateSink: API.OperationMethod<
+  UpdateSinkRequest,
+  UpdateSinkResponse,
+  UpdateSinkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(516, __c32, 4) as any as S.Schema<UpdateSinkRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<UpdateSinkResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSink",
+}));
+
+export type UpdateStreamError = StreamNotFound | CloudflareOpError;
+/** Update Stream Update a Stream. */
+export const updateStream: API.OperationMethod<
+  UpdateStreamRequest,
+  UpdateStreamResponse,
+  UpdateStreamError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(528, __c33, 0) as any as S.Schema<UpdateStreamRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<UpdateStreamResponse>,
+  errors: [StreamNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateStream",
+}));
+
+export type ValidatePipelineSqlError = TableNotFound | InvalidSql | CloudflareOpError;
+/** Validate SQL Validates that the Pipelines SQL is correct. */
+export const validatePipelineSql: API.OperationMethod<
+  ValidatePipelineSqlRequest,
+  ValidatePipelineSqlResponse,
+  ValidatePipelineSqlError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c34, 0) as any as S.Schema<ValidatePipelineSqlRequest>,
+  output: __S(552, __c34, 8) as any as S.Schema<ValidatePipelineSqlResponse>,
   errors: [TableNotFound, InvalidSql],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ValidateSqlPipeline",
+  span: "ValidatePipelineSql",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          batch: __S(80, __c5, 0),
-          compression: __S(81, __c5, 1),
-          credentials: __S(82, __c5, 2),
-          format: S.String,
-          path: __S(83, __c5, 3),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreateRequestDestination" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          destination: __S(0, __c0, 0),
-          name: S.String,
-          source: __S(86, __c5, 6),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePipelineRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          origins: S.optional(S.NullOr(__S(16, __c1, 0))),
-        }),
-      ).annotate({
-        identifier: "CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
-      });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          origins: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({
-        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSourceCors",
-      });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.String,
-          type: S.String,
-        }),
-      ).annotate({
-        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesBindingSource",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          maxBytes: S.Number.pipe(T.Body("max_bytes")),
-          maxDurationS: S.Number.pipe(T.Body("max_duration_s")),
-          maxRows: S.Number.pipe(T.Body("max_rows")),
-        }),
-      ).annotate({ identifier: "CreateResponseDestinationBatch" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreateResponseDestinationCompression" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          filename: S.optional(S.NullOr(S.String)),
-          filepath: S.optional(S.NullOr(S.String)),
-          prefix: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateResponseDestinationPath" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          batch: __S(49, __c3, 1),
-          compression: __S(50, __c3, 2),
-          format: S.String,
-          path: __S(51, __c3, 3),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreateResponseDestination" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.String,
-          type: S.String,
-          authentication: S.optional(S.NullOr(S.Boolean)),
-          cors: S.optional(S.NullOr(__S(17, __c1, 1))),
-        }),
-      ).annotate({
-        identifier: "CreateResponseSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource",
-      });
-    case 6:
-      return S.Union([__S(53, __c3, 5), __S(48, __c3, 0)]);
-    case 7:
-      return S.Array(__S(54, __c3, 6));
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          destination: __S(52, __c3, 4),
-          endpoint: S.String,
-          name: S.String,
-          source: __S(55, __c3, 7),
-          version: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePipelineResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          maxBytes: S.optional(S.Number.pipe(T.Body("max_bytes"))),
-          maxDurationS: S.optional(S.Number.pipe(T.Body("max_duration_s"))),
-          maxRows: S.optional(S.Number.pipe(T.Body("max_rows"))),
-        }),
-      ).annotate({ identifier: "CreateRequestDestinationBatch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestDestinationCompression" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accessKeyId: S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({})),
-          endpoint: S.String,
-          secretAccessKey: S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "CreateRequestDestinationCredentials" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.String,
-          filename: S.optional(S.String),
-          filepath: S.optional(S.String),
-          prefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestDestinationPath" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.String,
-          type: S.String,
-          authentication: S.optional(S.Boolean),
-          cors: S.optional(__S(32, __c2, 0)),
-        }),
-      ).annotate({
-        identifier: "CreateRequestSourceItemCloudflarePipelinesWorkersPipelinesHTTPSource",
-      });
-    case 5:
-      return S.Union([__S(84, __c5, 4), __S(48, __c3, 0)]);
-    case 6:
-      return S.Array(__S(85, __c5, 5));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accessKeyId: S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({})),
-          secretAccessKey: S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableCredentials" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          prefix: S.optional(S.String),
-          strategy: S.optional(S.String),
-          suffix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableFileNaming" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          timePattern: S.optional(S.String.pipe(T.Body("time_pattern"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TablePartitioning" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          fileSizeBytes: S.optional(S.Number.pipe(T.Body("file_size_bytes"))),
-          inactivitySeconds: S.optional(S.Number.pipe(T.Body("inactivity_seconds"))),
-          intervalSeconds: S.optional(S.Number.pipe(T.Body("interval_seconds"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2TableRollingPolicy" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-          bucket: S.String,
-          credentials: __S(96, __c6, 0),
-          fileNaming: S.optional(__S(97, __c6, 1).pipe(T.Body("file_naming"))),
-          jurisdiction: S.optional(S.String),
-          partitioning: S.optional(__S(98, __c6, 2)),
-          path: S.optional(S.String),
-          rollingPolicy: S.optional(__S(99, __c6, 3).pipe(T.Body("rolling_policy"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2Table" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.String.pipe(T.SensitiveValue({})),
-          accountId: S.String.pipe(T.Body("account_id")),
-          bucket: S.String,
-          tableName: S.String.pipe(T.Body("table_name")),
-          namespace: S.optional(S.String),
-          rollingPolicy: S.optional(__S(99, __c6, 3).pipe(T.Body("rolling_policy"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestConfigCloudflarePipelinesR2DataCatalogTable" });
-    case 6:
-      return S.Union([__S(100, __c6, 4), __S(101, __c6, 5)]);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          compression: S.optional(S.String),
-          decimalEncoding: S.optional(S.String.pipe(T.Body("decimal_encoding"))),
-          timestampFormat: S.optional(S.String.pipe(T.Body("timestamp_format"))),
-          unstructured: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestFormatJson" });
-    case 8:
-      return S.Union([__S(103, __c6, 7), __S(112, __c7, 0)]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
-          type: S.String,
-          config: S.optional(__S(102, __c6, 6)),
-          format: S.optional(__S(104, __c6, 8)),
-          schema: S.optional(__S(117, __c7, 5)),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines/v1/sinks", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSinkRequest" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-          bucket: S.String,
-          credentials: __S(96, __c6, 0),
-          fileNaming: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("file_naming"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          partitioning: S.optional(S.NullOr(__S(145, __c9, 1))),
-          path: S.optional(S.NullOr(S.String)),
-          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2Table" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.String.pipe(T.SensitiveValue({})),
-          accountId: S.String.pipe(T.Body("account_id")),
-          bucket: S.String,
-          tableName: S.String.pipe(T.Body("table_name")),
-          namespace: S.optional(S.NullOr(S.String)),
-          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2DataCatalogTable" });
-    case 12:
-      return S.Union([__S(106, __c6, 10), __S(107, __c6, 11)]);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          type: S.String,
-          config: S.optional(S.NullOr(__S(108, __c6, 12))),
-          format: S.optional(S.NullOr(__S(148, __c9, 4))),
-          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSinkResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          compression: S.optional(S.String),
-          rowGroupBytes: S.optional(S.Number.pipe(T.Body("row_group_bytes"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestFormatParquet" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          metadataKey: S.optional(S.String.pipe(T.Body("metadata_key"))),
-          name: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          sqlName: S.optional(S.String.pipe(T.Body("sql_name"))),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestSchemaFieldsItemInt32" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          metadataKey: S.optional(S.String.pipe(T.Body("metadata_key"))),
-          name: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          sqlName: S.optional(S.String.pipe(T.Body("sql_name"))),
-          unit: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestSchemaFieldsItemTimestamp" });
-    case 3:
-      return S.Union([
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(114, __c7, 2),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-        __S(113, __c7, 1),
-      ]);
-    case 4:
-      return S.Array(__S(115, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(116, __c7, 4)),
-          inferred: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SinksCreateRequestSchema" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          compression: S.optional(S.NullOr(S.String)),
-          rowGroupBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("row_group_bytes"))),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseFormatParquet" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
-          name: S.optional(S.NullOr(S.String)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseSchemaFieldsItemInt32" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
-          name: S.optional(S.NullOr(S.String)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
-          unit: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseSchemaFieldsItemTimestamp" });
-    case 3:
-      return S.Union([
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(130, __c8, 2),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-        __S(129, __c8, 1),
-      ]);
-    case 4:
-      return S.Array(__S(131, __c8, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.NullOr(__S(132, __c8, 4))),
-          inferred: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseSchema" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prefix: S.optional(S.NullOr(S.String)),
-          strategy: S.optional(S.NullOr(S.String)),
-          suffix: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TableFileNaming" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          timePattern: S.optional(S.NullOr(S.String).pipe(T.Body("time_pattern"))),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TablePartitioning" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fileSizeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("file_size_bytes"))),
-          inactivitySeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("inactivity_seconds"))),
-          intervalSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("interval_seconds"))),
-        }),
-      ).annotate({
-        identifier: "SinksCreateResponseConfigCloudflarePipelinesR2TableRollingPolicy",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          compression: S.optional(S.NullOr(S.String)),
-          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
-          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
-          unstructured: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "SinksCreateResponseFormatJson" });
-    case 4:
-      return S.Union([__S(147, __c9, 3), __S(128, __c8, 0)]);
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          decimalEncoding: S.optional(S.String.pipe(T.Body("decimal_encoding"))),
-          timestampFormat: S.optional(S.String.pipe(T.Body("timestamp_format"))),
-          unstructured: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "StreamsCreateRequestFormatJson" });
-    case 1:
-      return S.Union([__S(160, __c10, 0), __S(112, __c7, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
-          format: S.optional(__S(161, __c10, 1)),
-          http: S.optional(__S(208, __c13, 0)),
-          schema: S.optional(__S(117, __c7, 5)),
-          workerBinding: S.optional(__S(176, __c11, 0).pipe(T.Body("worker_binding"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pipelines/v1/streams",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateStreamRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "StreamsCreateRequestWorkerBinding" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.Boolean,
-          enabled: S.Boolean,
-          cors: S.optional(S.NullOr(__S(17, __c1, 1))),
-        }),
-      ).annotate({ identifier: "StreamsCreateResponseHttp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
-          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
-          unstructured: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "StreamsCreateResponseFormatJson" });
-    case 3:
-      return S.Union([__S(178, __c11, 2), __S(128, __c8, 0)]);
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(177, __c11, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: S.Number,
-          workerBinding: __S(176, __c11, 0).pipe(T.Body("worker_binding")),
-          endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(179, __c11, 3))),
-          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateStreamResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.Boolean,
-          enabled: S.Boolean,
-          cors: S.optional(__S(32, __c2, 0)),
-        }),
-      ).annotate({ identifier: "StreamsCreateRequestHttp" });
-  }
-}
-function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3722,18 +2011,462 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1PipelineRequest" });
+      ).annotate({ identifier: "CreatePipelineRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
           sql: S.String,
           status: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1PipelineResponse" });
+      ).annotate({ identifier: "CreatePipelineResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          batch: __S(80, __c5, 0),
+          compression: __S(81, __c5, 1),
+          credentials: __S(82, __c5, 2),
+          format: S.String,
+          path: __S(83, __c5, 3),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyRequestDestination" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          destination: __S(16, __c1, 0),
+          name: S.String,
+          source: __S(51, __c3, 3),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePipelineLegacyRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          origins: S.optional(S.NullOr(__S(32, __c2, 0))),
+        }),
+      ).annotate({ identifier: "WorkersPipelinesHttpSourceCors" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.optional(S.NullOr(S.Boolean)),
+          cors: S.optional(S.NullOr(__S(33, __c2, 1))),
+          format: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkersPipelinesHttpSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkersPipelinesBindingSource" });
+    case 2:
+      return S.Union([__S(48, __c3, 0), __S(49, __c3, 1)]);
+    case 3:
+      return S.Array(__S(50, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          maxBytes: S.Number.pipe(T.Body("max_bytes")),
+          maxDurationS: S.Number.pipe(T.Body("max_duration_s")),
+          maxRows: S.Number.pipe(T.Body("max_rows")),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyResponseDestinationBatch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyResponseDestinationCompression" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          filename: S.optional(S.NullOr(S.String)),
+          filepath: S.optional(S.NullOr(S.String)),
+          prefix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyResponseDestinationPath" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          batch: __S(52, __c3, 4),
+          compression: __S(53, __c3, 5),
+          format: S.String,
+          path: __S(54, __c3, 6),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyResponseDestination" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destination: __S(55, __c3, 7),
+          endpoint: S.String,
+          id: S.String,
+          name: S.String,
+          source: __S(51, __c3, 3),
+          version: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePipelineLegacyResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          maxBytes: S.optional(S.Number.pipe(T.Body("max_bytes"))),
+          maxDurationS: S.optional(S.Number.pipe(T.Body("max_duration_s"))),
+          maxRows: S.optional(S.Number.pipe(T.Body("max_rows"))),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyRequestDestinationBatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyRequestDestinationCompression" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({})),
+          endpoint: S.String,
+          secretAccessKey: S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyRequestDestinationCredentials" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.String,
+          filename: S.optional(S.String),
+          filepath: S.optional(S.String),
+          prefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePipelineLegacyRequestDestinationPath" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({})),
+          secretAccessKey: S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "R2TableCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          credentials: __S(96, __c6, 0),
+          fileNaming: S.optional(S.NullOr(__S(128, __c8, 0)).pipe(T.Body("file_naming"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          partitioning: S.optional(S.NullOr(__S(129, __c8, 1))),
+          path: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(130, __c8, 2)).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "R2Table" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          bucket: S.String,
+          namespace: S.optional(S.NullOr(S.String)),
+          rollingPolicy: S.optional(S.NullOr(__S(130, __c8, 2)).pipe(T.Body("rolling_policy"))),
+          tableName: S.String.pipe(T.Body("table_name")),
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "R2DataCatalogTable" });
+    case 3:
+      return S.Union([__S(97, __c6, 1), __S(98, __c6, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          config: S.optional(__S(99, __c6, 3)),
+          format: S.optional(__S(132, __c8, 4)),
+          name: S.String,
+          schema: S.optional(__S(120, __c7, 8)),
+          type: S.String,
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/pipelines/v1/sinks", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSinkRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(99, __c6, 3))),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          format: S.optional(S.NullOr(__S(132, __c8, 4))),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          schema: S.optional(S.NullOr(__S(120, __c7, 8))),
+          type: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSinkResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          compression: S.optional(S.NullOr(S.String)),
+          rowGroupBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("row_group_bytes"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SinkParquetFormat" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          name: S.String,
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SourceFieldInt32" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          name: S.String,
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SourceFieldTimestamp" });
+    case 3:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(118, __c7, 6)));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(115, __c7, 3),
+          name: S.NullOr(S.String),
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SourceFieldStruct" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.suspend(() => __S(118, __c7, 6)),
+          type: S.String,
+          metadataKey: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_key"))),
+          name: S.String,
+          required: S.optional(S.NullOr(S.Boolean)),
+          sqlName: S.optional(S.NullOr(S.String).pipe(T.Body("sql_name"))),
+        }),
+      ).annotate({ identifier: "SourceFieldList" });
+    case 6:
+      return S.Union([
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(113, __c7, 1),
+        __S(114, __c7, 2),
+        __S(113, __c7, 1),
+        __S(116, __c7, 4),
+        __S(117, __c7, 5),
+      ]);
+    case 7:
+      return S.Array(__S(118, __c7, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.NullOr(__S(119, __c7, 7))),
+          inferred: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ConnectionSchema" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prefix: S.optional(S.NullOr(S.String)),
+          strategy: S.optional(S.NullOr(S.String)),
+          suffix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "R2TableFileNaming" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          timePattern: S.optional(S.NullOr(S.String).pipe(T.Body("time_pattern"))),
+        }),
+      ).annotate({ identifier: "R2TablePartitioning" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fileSizeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("file_size_bytes"))),
+          inactivitySeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("inactivity_seconds"))),
+          intervalSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("interval_seconds"))),
+        }),
+      ).annotate({ identifier: "SinkRollingPolicy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.NullOr(S.Boolean)),
+          compression: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SinkJsonFormat" });
+    case 4:
+      return S.Union([__S(131, __c8, 3), __S(112, __c7, 0)]);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          format: S.optional(__S(161, __c10, 1)),
+          http: S.optional(__S(193, __c12, 1)),
+          name: S.String,
+          schema: S.optional(__S(120, __c7, 8)),
+          workerBinding: S.optional(__S(162, __c10, 2).pipe(T.Body("worker_binding"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pipelines/v1/streams",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateStreamRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          decimalEncoding: S.optional(S.NullOr(S.String).pipe(T.Body("decimal_encoding"))),
+          timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
+          unstructured: S.optional(S.NullOr(S.Boolean)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CloudflarePipelinesFormatJson" });
+    case 1:
+      return S.Union([__S(160, __c10, 0), __S(112, __c7, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateStreamRequestWorkerBinding" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.Boolean,
+          cors: S.optional(S.NullOr(__S(33, __c2, 1))),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateStreamResponseHttp" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          endpoint: S.optional(S.NullOr(S.String)),
+          format: S.optional(S.NullOr(__S(161, __c10, 1))),
+          http: __S(163, __c10, 3),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          schema: S.optional(S.NullOr(__S(120, __c7, 8))),
+          version: S.Number,
+          workerBinding: __S(162, __c10, 2).pipe(T.Body("worker_binding")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateStreamResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          origins: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CreateStreamRequestHttpCors" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: S.Boolean,
+          cors: S.optional(__S(192, __c12, 0)),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateStreamRequestHttp" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          pipelineId: S.String.pipe(T.Label("pipeline_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePipelineRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePipelineResponse" });
   }
 }
 function __c15(j: number): any {
@@ -3752,10 +2485,10 @@ function __c15(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePipelineRequest" });
+      ).annotate({ identifier: "DeletePipelineLegacyRequest" });
     case 1:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeletePipelineResponse",
+        identifier: "DeletePipelineLegacyResponse",
       });
   }
 }
@@ -3782,14 +2515,6 @@ function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSinkResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           streamId: S.String.pipe(T.Label("stream_id")),
@@ -3805,7 +2530,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteStreamRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3815,13 +2540,43 @@ function __c19(j: number): any {
         })
           .pipe(
             T.Http({
-              method: "DELETE",
+              method: "GET",
               uri: "/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1PipelineRequest" });
+      ).annotate({ identifier: "GetPipelineRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          latest: S.Number,
+          name: S.String,
+          type: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetPipelineResponseTable" });
+    case 1:
+      return S.Array(__S(304, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          outdated: S.Boolean,
+          sql: S.String,
+          status: S.String,
+          tables: __S(305, __c19, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPipelineResponse" });
   }
 }
 function __c20(j: number): any {
@@ -3840,7 +2595,7 @@ function __c20(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPipelineRequest" });
+      ).annotate({ identifier: "GetPipelineLegacyRequest" });
   }
 }
 function __c21(j: number): any {
@@ -3860,32 +2615,6 @@ function __c21(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSinkRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          href: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "SinksGetResponseUsedByItem" });
-    case 2:
-      return S.Array(__S(337, __c21, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          latest: S.Number,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          type: S.String,
-          version: S.Number,
-          config: S.optional(S.NullOr(__S(354, __c22, 2))),
-          format: S.optional(S.NullOr(__S(148, __c9, 4))),
-          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
-          usedBy: S.optional(S.NullOr(__S(338, __c21, 2)).pipe(T.Body("used_by"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSinkResponse" });
   }
 }
 function __c22(j: number): any {
@@ -3895,30 +2624,58 @@ function __c22(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Body("account_id")),
           bucket: S.String,
-          fileNaming: S.optional(S.NullOr(__S(144, __c9, 0)).pipe(T.Body("file_naming"))),
+          fileNaming: S.optional(S.NullOr(__S(128, __c8, 0)).pipe(T.Body("file_naming"))),
           jurisdiction: S.optional(S.NullOr(S.String)),
-          partitioning: S.optional(S.NullOr(__S(145, __c9, 1))),
+          partitioning: S.optional(S.NullOr(__S(129, __c8, 1))),
           path: S.optional(S.NullOr(S.String)),
-          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
+          rollingPolicy: S.optional(S.NullOr(__S(130, __c8, 2)).pipe(T.Body("rolling_policy"))),
         }),
-      ).annotate({ identifier: "SinksGetResponseConfigCloudflarePipelinesR2TablePublic" });
+      ).annotate({ identifier: "R2TablePublic" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Body("account_id")),
           bucket: S.String,
-          tableName: S.String.pipe(T.Body("table_name")),
           namespace: S.optional(S.NullOr(S.String)),
-          rollingPolicy: S.optional(S.NullOr(__S(146, __c9, 2)).pipe(T.Body("rolling_policy"))),
+          rollingPolicy: S.optional(S.NullOr(__S(130, __c8, 2)).pipe(T.Body("rolling_policy"))),
+          tableName: S.String.pipe(T.Body("table_name")),
         }),
-      ).annotate({
-        identifier: "SinksGetResponseConfigCloudflarePipelinesR2DataCatalogTablePublic",
-      });
+      ).annotate({ identifier: "R2DataCatalogTablePublic" });
     case 2:
       return S.Union([__S(352, __c22, 0), __S(353, __c22, 1)]);
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          href: S.String,
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetSinkResponseUsedByItem" });
+    case 1:
+      return S.Array(__S(368, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(354, __c22, 2))),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          format: S.optional(S.NullOr(__S(132, __c8, 4))),
+          id: S.String,
+          latest: S.Number,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          schema: S.optional(S.NullOr(__S(120, __c7, 8))),
+          type: S.String,
+          usedBy: S.optional(S.NullOr(__S(369, __c23, 1)).pipe(T.Body("used_by"))),
+          version: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSinkResponse" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3937,81 +2694,42 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetStreamRequest" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          pipelineId: S.String.pipe(T.Label("pipeline_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1PipelineRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          latest: S.Number,
-          name: S.String,
-          type: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetV1ResponseTablesItem" });
-    case 2:
-      return S.Array(__S(385, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          outdated: S.Boolean,
-          sql: S.String,
-          status: S.String,
-          tables: __S(386, __c24, 2),
-          failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1PipelineResponse" });
-  }
-}
 function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          search: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pipelines", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pipelines/v1/pipelines",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPipelinesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
           id: S.String,
-          destination: __S(52, __c3, 4),
-          endpoint: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          source: __S(55, __c3, 7),
-          version: S.Number,
+          sql: S.String,
+          status: S.String,
         }),
-      ).annotate({ identifier: "ListResponseResultsItem" });
+      ).annotate({ identifier: "ListPipelinesResponseResultItem" });
     case 2:
       return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(402, __c25, 2),
+          result: __S(402, __c25, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPipelinesResponse" });
@@ -4023,12 +2741,57 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pipelines", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPipelinesLegacyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          page: S.Number,
+          perPage: S.Number.pipe(T.Body("per_page")),
+          totalCount: S.Number.pipe(T.Body("total_count")),
+        }),
+      ).annotate({ identifier: "ListPipelinesLegacyResponseResultInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          destination: __S(55, __c3, 7),
+          endpoint: S.String,
+          id: S.String,
+          name: S.String,
+          source: __S(51, __c3, 3),
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "WorkersPipeline" });
+    case 3:
+      return S.Array(__S(418, __c26, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resultInfo: __S(417, __c26, 1).pipe(T.Body("result_info")),
+          results: __S(419, __c26, 3),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPipelinesLegacyResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          pipelineId: S.optional(S.String.pipe(T.Query("pipeline_id"))),
           name: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          direction: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          pipelineId: S.optional(S.String.pipe(T.Query("pipeline_id"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/pipelines/v1/sinks", code: 200 }),
@@ -4038,39 +2801,39 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          config: S.optional(S.NullOr(__S(354, __c22, 2))),
           createdAt: S.String.pipe(T.Body("created_at")),
+          format: S.optional(S.NullOr(__S(132, __c8, 4))),
+          id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
+          schema: S.optional(S.NullOr(__S(120, __c7, 8))),
           type: S.String,
-          config: S.optional(S.NullOr(__S(354, __c22, 2))),
-          format: S.optional(S.NullOr(__S(148, __c9, 4))),
-          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
         }),
-      ).annotate({ identifier: "SinksListResultItem" });
+      ).annotate({ identifier: "ListSinksResponseResultItem" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(418, __c26, 2).pipe(T.EnvelopePayload()),
+          result: __S(434, __c27, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSinksResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
+          pipelineId: S.optional(S.String.pipe(T.Query("pipeline_id"))),
           name: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          direction: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          pipelineId: S.optional(S.String.pipe(T.Query("pipeline_id"))),
         })
           .pipe(
             T.Http({
@@ -4084,59 +2847,18 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          http: __S(177, __c11, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          version: S.Number,
-          workerBinding: __S(176, __c11, 0).pipe(T.Body("worker_binding")),
           endpoint: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(179, __c11, 3))),
-          schema: S.optional(S.NullOr(__S(133, __c8, 5))),
-        }),
-      ).annotate({ identifier: "StreamsListResultItem" });
-    case 2:
-      return S.Array(__S(433, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(434, __c27, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListStreamsResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          name: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pipelines/v1/pipelines",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1PipelineRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          format: S.optional(S.NullOr(__S(161, __c10, 1))),
+          http: __S(163, __c10, 3),
           id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          sql: S.String,
-          status: S.String,
+          schema: S.optional(S.NullOr(__S(120, __c7, 8))),
+          version: S.Number,
+          workerBinding: __S(162, __c10, 2).pipe(T.Body("worker_binding")),
         }),
-      ).annotate({ identifier: "ListV1ResultItem" });
+      ).annotate({ identifier: "ListStreamsResponseResultItem" });
     case 2:
       return S.Array(__S(449, __c28, 1));
     case 3:
@@ -4145,31 +2867,10 @@ function __c28(j: number): any {
           result: __S(450, __c28, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1PipelineResponse" });
+      ).annotate({ identifier: "ListStreamsResponse" });
   }
 }
 function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          streamId: S.String.pipe(T.Label("stream_id")),
-          http: S.optional(__S(208, __c13, 0)),
-          workerBinding: S.optional(__S(176, __c11, 0).pipe(T.Body("worker_binding"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/pipelines/v1/streams/{stream_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchStreamRequest" });
-  }
-}
-function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -4177,7 +2878,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           streamId: S.String.pipe(T.Label("stream_id")),
-          records: __S(480, __c30, 0).pipe(T.HttpBody()),
+          records: __S(464, __c29, 0).pipe(T.HttpBody()),
         })
           .pipe(T.Http({ method: "POST", uri: "/", code: 200 }))
           .pipe(T.Host("https://{stream_id}.ingest.cloudflare.com")),
@@ -4190,27 +2891,27 @@ function __c30(j: number): any {
       ).annotate({ identifier: "SendStreamRecordsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           batch: __S(80, __c5, 0),
           compression: __S(81, __c5, 1),
+          credentials: S.optional(__S(82, __c5, 2)),
           format: S.String,
           path: __S(83, __c5, 3),
           type: S.String,
-          credentials: S.optional(__S(82, __c5, 2)),
         }),
-      ).annotate({ identifier: "UpdateRequestDestination" });
+      ).annotate({ identifier: "UpdatePipelineLegacyRequestDestination" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           pipelineName: S.String.pipe(T.Label("pipeline_name")),
-          destination: __S(496, __c31, 0),
+          destination: __S(480, __c30, 0),
           name: S.String,
-          source: __S(86, __c5, 6),
+          source: __S(51, __c3, 3),
         })
           .pipe(
             T.Http({
@@ -4220,10 +2921,95 @@ function __c31(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePipelineRequest" });
+      ).annotate({ identifier: "UpdatePipelineLegacyRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          pipelineId: S.String.pipe(T.Label("pipeline_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}/update_tables",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdatePipelineTablesRequest" });
   }
 }
 function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessKeyId: S.optional(S.String.pipe(T.Body("access_key_id"), T.SensitiveValue({}))),
+          secretAccessKey: S.optional(
+            S.String.pipe(T.Body("secret_access_key"), T.SensitiveValue({})),
+          ),
+        }),
+      ).annotate({ identifier: "R2TableUpdateCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: S.optional(__S(512, __c32, 0)),
+          rollingPolicy: S.optional(__S(130, __c8, 2).pipe(T.Body("rolling_policy"))),
+        }),
+      ).annotate({ identifier: "R2TableUpdate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          rollingPolicy: S.optional(__S(130, __c8, 2).pipe(T.Body("rolling_policy"))),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BasinCatalogTableUpdate" });
+    case 3:
+      return S.Union([__S(513, __c32, 1), __S(514, __c32, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sinkId: S.String.pipe(T.Label("sink_id")),
+          config: __S(515, __c32, 3),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/pipelines/v1/sinks/{sink_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSinkRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          streamId: S.String.pipe(T.Label("stream_id")),
+          http: S.optional(__S(193, __c12, 1)),
+          workerBinding: S.optional(__S(162, __c10, 2).pipe(T.Body("worker_binding"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/pipelines/v1/streams/{stream_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateStreamRequest" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4239,19 +3025,8 @@ function __c32(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidateSqlPipelineRequest" });
+      ).annotate({ identifier: "ValidatePipelineSqlRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ValidateSqlResponseTablesValue" });
-    case 2:
-      return S.Record(S.String, __S(513, __c32, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           destId: S.Number.pipe(T.Body("dest_id")),
@@ -4260,10 +3035,10 @@ function __c32(j: number): any {
           srcId: S.Number.pipe(T.Body("src_id")),
           valueType: S.String.pipe(T.Body("value_type")),
         }),
-      ).annotate({ identifier: "ValidateSqlResponseGraphEdgesItem" });
-    case 4:
-      return S.Array(__S(515, __c32, 3));
-    case 5:
+      ).annotate({ identifier: "PipelineEdge" });
+    case 2:
+      return S.Array(__S(545, __c34, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
@@ -4271,23 +3046,34 @@ function __c32(j: number): any {
           operator: S.String,
           parallelism: S.Number,
         }),
-      ).annotate({ identifier: "ValidateSqlResponseGraphNodesItem" });
-    case 6:
-      return S.Array(__S(517, __c32, 5));
-    case 7:
+      ).annotate({ identifier: "PipelineNode" });
+    case 4:
+      return S.Array(__S(547, __c34, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          edges: __S(516, __c32, 4),
-          nodes: __S(518, __c32, 6),
+          edges: __S(546, __c34, 2),
+          nodes: __S(548, __c34, 4),
         }),
-      ).annotate({ identifier: "ValidateSqlResponseGraph" });
+      ).annotate({ identifier: "PipelineGraph" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ValidatePipelineSqlResponseTable" });
+    case 7:
+      return S.Record(S.String, __S(550, __c34, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tables: __S(514, __c32, 2),
-          graph: S.optional(S.NullOr(__S(519, __c32, 7))),
+          graph: S.optional(S.NullOr(__S(549, __c34, 5))),
+          tables: __S(551, __c34, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidateSqlPipelineResponse" });
+      ).annotate({ identifier: "ValidatePipelineSqlResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

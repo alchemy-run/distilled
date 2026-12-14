@@ -1,0 +1,14 @@
+{
+  "description": "Align mtls_certificates#Get with distilled cloudflare/mtls-certificates getMtlsCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetMtlsCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateNotFound"
+        }
+      ]
+    }
+  ]
+}

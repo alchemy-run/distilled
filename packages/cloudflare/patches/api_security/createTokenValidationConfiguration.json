@@ -1,0 +1,17 @@
+{
+  "description": "Align token_validation#ConfigurationCreate with distilled cloudflare/token-validation createConfiguration",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#CreateTokenValidationConfiguration/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#TokenValidationNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

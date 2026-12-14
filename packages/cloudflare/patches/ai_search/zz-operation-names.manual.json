@@ -1,0 +1,135 @@
+{
+  "description": "Operation names the spec does not give: 26 share one SDK name with another operation of the module (ai-search.list, ai-search.create, ai-search.get, ai-search.update, ai-search.delete, ai-search.chat-completions, ai-search.jobs.list, ai-search.jobs.create, ai-search.jobs.get, ai-search.jobs.cancel, ai-search.jobs.logs, ai-search.search, ai-search.stats). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchListInstances",
+      "path": "/shapes/com.cloudflare.ai_search#ListInstances"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchCreateInstance",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchDeleteInstance",
+      "path": "/shapes/com.cloudflare.ai_search#DeleteInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchFetchInstance",
+      "path": "/shapes/com.cloudflare.ai_search#GetInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchUpdateInstance",
+      "path": "/shapes/com.cloudflare.ai_search#UpdateInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceChatCompletion",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceChatCompletions"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceListJobs",
+      "path": "/shapes/com.cloudflare.ai_search#ListInstanceJobs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceCreateJob",
+      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceGetJob",
+      "path": "/shapes/com.cloudflare.ai_search#GetInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceChangeJobStatus",
+      "path": "/shapes/com.cloudflare.ai_search#CancelInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceListJobLogs",
+      "path": "/shapes/com.cloudflare.ai_search#ListInstanceJobLogs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchInstanceSearch",
+      "path": "/shapes/com.cloudflare.ai_search#SearchInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchStats",
+      "path": "/shapes/com.cloudflare.ai_search#GetInstanceStats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceListInstances",
+      "path": "/shapes/com.cloudflare.ai_search#ListNamespaceInstances"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceCreateInstance",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceDeleteInstance",
+      "path": "/shapes/com.cloudflare.ai_search#DeleteNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceFetchInstance",
+      "path": "/shapes/com.cloudflare.ai_search#GetNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceUpdateInstance",
+      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceChatCompletion",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceChatCompletions"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceListJobs",
+      "path": "/shapes/com.cloudflare.ai_search#ListNamespaceInstanceJobs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceCreateJob",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceGetJob",
+      "path": "/shapes/com.cloudflare.ai_search#GetNamespaceInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceChangeJobStatus",
+      "path": "/shapes/com.cloudflare.ai_search#CancelNamespaceInstanceJob"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceListJobLogs",
+      "path": "/shapes/com.cloudflare.ai_search#ListNamespaceInstanceJobLogs"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceInstanceSearch",
+      "path": "/shapes/com.cloudflare.ai_search#SearchNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceStats",
+      "path": "/shapes/com.cloudflare.ai_search#GetNamespaceInstanceStats"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Errors the live API returned for POST /accounts/{account_id}/containers/applications while the SDK used a hand-written containers model (2026-09-30 to 2026-11-02; shapes and codes in _errors.json): 7003 Could not route, 1608 DURABLE_OBJECT_ALREADY_HAS_APPLICATION, 1607 DURABLE_OBJECT_NOT_CONTAINER_ENABLED, 1000 while checking the application Durable Object, HTTP 400 for a just-created Durable Object namespace that is not yet visible, and `can't create application at this time`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.containers#CreateApplication/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.containers#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.containers#DurableObjectAlreadyHasApplication"
+        },
+        {
+          "target": "com.cloudflare.containers#DurableObjectNotContainerEnabled"
+        },
+        {
+          "target": "com.cloudflare.containers#DurableObjectCheckError"
+        },
+        {
+          "target": "com.cloudflare.containers#DurableObjectNamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.containers#ContainerApplicationCreateUnavailable"
+        }
+      ]
+    }
+  ]
+}

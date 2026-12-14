@@ -1,0 +1,14 @@
+{
+  "description": "Align ssl#UniversalSettingsGet with distilled cloudflare/ssl getUniversalSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetUniversalSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

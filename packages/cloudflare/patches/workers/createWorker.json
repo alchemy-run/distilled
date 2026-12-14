@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#BetaWorkersCreate with distilled cloudflare/workers createBetaWorker",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#CreateWorker/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

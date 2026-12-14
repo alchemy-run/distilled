@@ -174,56 +174,79 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type IndexesCreateRequestConfigIndexDimensionConfigurationMetric =
-  | "cosine"
-  | "euclidean"
-  | "dot-product";
-export interface IndexesCreateRequestConfigIndexDimensionConfiguration {
-  /** Specifies the number of dimensions for the index */
-  dimensions: number;
-  /** Specifies the type of metric to use calculating distance. */
-  metric: IndexesCreateRequestConfigIndexDimensionConfigurationMetric | (string & {});
-}
-export type IndexesCreateRequestConfigVectorizeIndexPresetConfigurationPreset =
-  | "@cf/baai/bge-small-en-v1.5"
-  | "@cf/baai/bge-base-en-v1.5"
-  | "@cf/baai/bge-large-en-v1.5"
-  | "openai/text-embedding-ada-002"
-  | "cohere/embed-multilingual-v2.0";
-export interface IndexesCreateRequestConfigVectorizeIndexPresetConfiguration {
-  /** Specifies the preset to use for the index. */
-  preset: IndexesCreateRequestConfigVectorizeIndexPresetConfigurationPreset | (string & {});
-}
-export type IndexesCreateRequestConfig =
-  | IndexesCreateRequestConfigIndexDimensionConfiguration
-  | IndexesCreateRequestConfigVectorizeIndexPresetConfiguration;
-export interface CreateIndexRequest {
+/** A list of vector identifiers to delete from the index indicated by the path. */
+export type BulkDeleteVectorsRequestIds = Array<string>;
+export interface BulkDeleteVectorsRequest {
   /** Identifier */
   accountId: string;
-  /** Specifies the type of configuration to use for the index. */
-  config: IndexesCreateRequestConfig;
-  name: string;
-  /** Specifies the description of the index. */
-  description?: string | undefined;
+  indexName: string;
+  /** A list of vector identifiers to delete from the index indicated by the path. */
+  ids?: BulkDeleteVectorsRequestIds | undefined;
 }
-export type IndexesCreateResponseConfigMetric = "cosine" | "euclidean" | "dot-product";
-export type IndexesCreateResponseConfigPreset =
+export interface BulkDeleteVectorsResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
+  mutationId?: string | null | undefined;
+}
+/** A list of vector identifiers to retrieve from the index indicated by the path. */
+export type BulkGetVectorsRequestIds = Array<string>;
+export interface BulkGetVectorsRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+  /** A list of vector identifiers to retrieve from the index indicated by the path. */
+  ids?: BulkGetVectorsRequestIds | undefined;
+}
+export type IndexGetVectorsByIdResponseItemValues = Array<number>;
+export interface IndexGetVectorsByIdResponseItem {
+  /** Identifier for a Vector */
+  id?: string | null | undefined;
+  metadata?: unknown | null | undefined;
+  namespace?: string | null | undefined;
+  values?: IndexGetVectorsByIdResponseItemValues | null | undefined;
+}
+/** Array of vectors with matching ids. */
+export type IndexGetVectorsByIdResponse = Array<IndexGetVectorsByIdResponseItem>;
+export type BulkGetVectorsResponse = IndexGetVectorsByIdResponse;
+/** Specifies the type of metric to use calculating distance. */
+export type IndexMetric = "cosine" | "euclidean" | "dot-product";
+export interface IndexDimensionConfiguration {
+  /** Specifies the number of dimensions for the index */
+  dimensions: number;
+  /** Specifies the type of metric to use calculating distance. */
+  metric: IndexMetric | (string & {});
+}
+/** Specifies the preset to use for the index. */
+export type IndexPreset =
   | "@cf/baai/bge-small-en-v1.5"
   | "@cf/baai/bge-base-en-v1.5"
   | "@cf/baai/bge-large-en-v1.5"
   | "openai/text-embedding-ada-002"
   | "cohere/embed-multilingual-v2.0";
-export interface IndexesCreateResponseConfig {
+export interface IndexPresetConfiguration {
+  /** Specifies the preset to use for the index. */
+  preset: IndexPreset | (string & {});
+}
+export type CreateDeprecatedIndexRequestConfig =
+  | IndexDimensionConfiguration
+  | IndexPresetConfiguration;
+export interface CreateDeprecatedIndexRequest {
+  /** Identifier */
+  accountId: string;
+  config: CreateDeprecatedIndexRequestConfig;
+  /** Specifies the description of the index. */
+  description?: string | undefined;
+  name: string;
+}
+export interface CreateDeprecatedIndexResponseConfig {
   /** Specifies the number of dimensions for the index */
   dimensions: number;
   /** Specifies the type of metric to use calculating distance. */
-  metric: IndexesCreateResponseConfigMetric;
+  metric: IndexMetric;
   /** Specifies the preset to use for the index. */
-  preset?: IndexesCreateResponseConfigPreset | null | undefined;
+  preset?: IndexPreset | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateIndexResponse {
-  config?: IndexesCreateResponseConfig | null | undefined;
+export interface CreateDeprecatedIndexResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
   /** Specifies the description of the index. */
@@ -232,93 +255,160 @@ export interface CreateIndexResponse {
   modifiedOn?: string | null | undefined;
   name?: string | null | undefined;
 }
-export type IndexesMetadataIndexCreateRequestIndexType = "string" | "number" | "boolean";
-export interface CreateIndexMetadataIndexRequest {
-  /** Identifier */
-  accountId: string;
-  indexName: string;
-  /** Specifies the type of metadata property to index. */
-  indexType: IndexesMetadataIndexCreateRequestIndexType | (string & {});
-  /** Specifies the metadata property to index. */
-  propertyName: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateIndexMetadataIndexResponse {
-  /** The unique identifier for the async mutation operation containing the changeset. */
-  mutationId?: string | null | undefined;
-}
-export type IndexesDeleteByIdsRequestIdsList = Array<string>;
-export interface DeleteByIdsIndexRequest {
+/** A list of vector identifiers to delete from the index indicated by the path. */
+export type CreateDeprecatedIndexDeleteByIdsRequestIds = Array<string>;
+export interface CreateDeprecatedIndexDeleteByIdsRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** A list of vector identifiers to delete from the index indicated by the path. */
-  ids?: IndexesDeleteByIdsRequestIdsList | undefined;
+  ids?: CreateDeprecatedIndexDeleteByIdsRequestIds | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteByIdsIndexResponse {
-  /** The unique identifier for the async mutation operation containing the changeset. */
-  mutationId?: string | null | undefined;
+/** Array of vector identifiers of the vectors that were successfully processed for deletion. */
+export type CreateDeprecatedIndexDeleteByIdsResponseIds = Array<string>;
+export interface CreateDeprecatedIndexDeleteByIdsResponse {
+  /** The count of the vectors successfully deleted. */
+  count?: number | null | undefined;
+  /** Array of vector identifiers of the vectors that were successfully processed for deletion. */
+  ids?: CreateDeprecatedIndexDeleteByIdsResponseIds | null | undefined;
 }
-export interface DeleteIndexRequest {
+/** A list of vector identifiers to retrieve from the index indicated by the path. */
+export type CreateDeprecatedIndexGetByIdsRequestIds = Array<string>;
+export interface CreateDeprecatedIndexGetByIdsRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+  /** A list of vector identifiers to retrieve from the index indicated by the path. */
+  ids?: CreateDeprecatedIndexGetByIdsRequestIds | undefined;
+}
+export type CreateDeprecatedIndexGetByIdsResponse = IndexGetVectorsByIdResponse;
+export interface CreateDeprecatedIndexInsertRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
 }
-export type DeleteIndexResponse = unknown;
-export interface DeleteIndexMetadataIndexRequest {
+/** Array of vector identifiers of the vectors successfully inserted. */
+export type CreateDeprecatedIndexInsertResponseIds = Array<string>;
+export interface CreateDeprecatedIndexInsertResponse {
+  /** Specifies the count of the vectors successfully inserted. */
+  count?: number | null | undefined;
+  /** Array of vector identifiers of the vectors successfully inserted. */
+  ids?: CreateDeprecatedIndexInsertResponseIds | null | undefined;
+}
+/** The search vector that will be used to find the nearest neighbors. */
+export type CreateDeprecatedIndexQueryRequestVector = Array<number>;
+export interface CreateDeprecatedIndexQueryRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+  /** A metadata filter expression used to limit nearest neighbor results. */
+  filter?: unknown | undefined;
+  /** Whether to return the metadata associated with the closest vectors. */
+  returnMetadata?: boolean | undefined;
+  /** Whether to return the values associated with the closest vectors. */
+  returnValues?: boolean | undefined;
+  /** The number of nearest neighbors to find. */
+  topK?: number | undefined;
+  /** The search vector that will be used to find the nearest neighbors. */
+  vector: CreateDeprecatedIndexQueryRequestVector;
+}
+export type CreateDeprecatedIndexQueryResponseMatchValues = Array<number>;
+export interface CreateDeprecatedIndexQueryResponseMatch {
+  /** Identifier for a Vector */
+  id?: string | null | undefined;
+  metadata?: unknown | null | undefined;
+  /** The score of the vector according to the index's distance metric */
+  score?: number | null | undefined;
+  values?: CreateDeprecatedIndexQueryResponseMatchValues | null | undefined;
+}
+/** Array of vectors matched by the search */
+export type CreateDeprecatedIndexQueryResponseMatches =
+  Array<CreateDeprecatedIndexQueryResponseMatch>;
+export interface CreateDeprecatedIndexQueryResponse {
+  /** Specifies the count of vectors returned by the search */
+  count?: number | null | undefined;
+  /** Array of vectors matched by the search */
+  matches?: CreateDeprecatedIndexQueryResponseMatches | null | undefined;
+}
+export interface CreateDeprecatedIndexUpsertRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+}
+/** Array of vector identifiers of the vectors successfully inserted. */
+export type CreateDeprecatedIndexUpsertResponseIds = Array<string>;
+export interface CreateDeprecatedIndexUpsertResponse {
+  /** Specifies the count of the vectors successfully inserted. */
+  count?: number | null | undefined;
+  /** Array of vector identifiers of the vectors successfully inserted. */
+  ids?: CreateDeprecatedIndexUpsertResponseIds | null | undefined;
+}
+/** Specifies the type of metadata property to index. */
+export type CreateMetadataIndexRequestIndexType = "string" | "number" | "boolean";
+export interface CreateMetadataIndexRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+  /** Specifies the type of metadata property to index. */
+  indexType: CreateMetadataIndexRequestIndexType | (string & {});
+  /** Specifies the metadata property to index. */
+  propertyName: string;
+}
+export interface CreateMetadataIndexResponse {
+  /** The unique identifier for the async mutation operation containing the changeset. */
+  mutationId?: string | null | undefined;
+}
+export type CreateVectorizeRequestConfig = IndexDimensionConfiguration | IndexPresetConfiguration;
+export interface CreateVectorizeRequest {
+  /** Identifier */
+  accountId: string;
+  config: CreateVectorizeRequestConfig;
+  /** Specifies the description of the index. */
+  description?: string | undefined;
+  name: string;
+}
+export type CreateVectorizeResponseConfig = CreateDeprecatedIndexResponseConfig;
+export interface CreateVectorizeResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
+  /** Specifies the timestamp the resource was created as an ISO8601 string. */
+  createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
+  description?: string | null | undefined;
+  /** Specifies the timestamp the resource was modified as an ISO8601 string. */
+  modifiedOn?: string | null | undefined;
+  name?: string | null | undefined;
+}
+export interface DeleteDeprecatedIndexRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+}
+export type DeleteDeprecatedIndexResponse = unknown | null;
+export interface DeleteMetadataIndexRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Specifies the metadata property for which the index must be deleted. */
   propertyName: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteIndexMetadataIndexResponse {
+export interface DeleteMetadataIndexResponse {
   /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
-export type IndexesGetByIdsRequestIdsList = Array<string>;
-export interface GetByIdsIndexRequest {
-  /** Identifier */
-  accountId: string;
-  indexName: string;
-  /** A list of vector identifiers to retrieve from the index indicated by the path. */
-  ids?: IndexesGetByIdsRequestIdsList | undefined;
-}
-export type IndexesGetByIdsResultItemValuesList = Array<number>;
-export interface IndexesGetByIdsResultItem {
-  /** Identifier for a Vector */
-  id?: string | null | undefined;
-  metadata?: unknown | null | undefined;
-  namespace?: string | null | undefined;
-  values?: IndexesGetByIdsResultItemValuesList | null | undefined;
-}
-export type IndexesGetByIdsResultList = Array<IndexesGetByIdsResultItem>;
-export type GetByIdsIndexResponse = IndexesGetByIdsResultList;
-export interface GetIndexRequest {
+export interface DeleteVectorizeRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
 }
-export type IndexesGetResponseConfigMetric = "cosine" | "euclidean" | "dot-product";
-export type IndexesGetResponseConfigPreset =
-  | "@cf/baai/bge-small-en-v1.5"
-  | "@cf/baai/bge-base-en-v1.5"
-  | "@cf/baai/bge-large-en-v1.5"
-  | "openai/text-embedding-ada-002"
-  | "cohere/embed-multilingual-v2.0";
-export interface IndexesGetResponseConfig {
-  /** Specifies the number of dimensions for the index */
-  dimensions: number;
-  /** Specifies the type of metric to use calculating distance. */
-  metric: IndexesGetResponseConfigMetric;
-  /** Specifies the preset to use for the index. */
-  preset?: IndexesGetResponseConfigPreset | null | undefined;
+export type DeleteVectorizeResponse = unknown | null;
+export interface GetDeprecatedIndexRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetIndexResponse {
-  config?: IndexesGetResponseConfig | null | undefined;
+export type GetDeprecatedIndexResponseConfig = CreateDeprecatedIndexResponseConfig;
+export interface GetDeprecatedIndexResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
   /** Specifies the description of the index. */
@@ -327,13 +417,28 @@ export interface GetIndexResponse {
   modifiedOn?: string | null | undefined;
   name?: string | null | undefined;
 }
-export interface GetIndexInfoRequest {
+export interface GetVectorizeRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetIndexInfoResponse {
+export type GetVectorizeResponseConfig = CreateDeprecatedIndexResponseConfig;
+export interface GetVectorizeResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
+  /** Specifies the timestamp the resource was created as an ISO8601 string. */
+  createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
+  description?: string | null | undefined;
+  /** Specifies the timestamp the resource was modified as an ISO8601 string. */
+  modifiedOn?: string | null | undefined;
+  name?: string | null | undefined;
+}
+export interface GetVectorizeInfoRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+}
+export interface GetVectorizeInfoResponse {
   /** Specifies the number of dimensions for the index */
   dimensions?: number | null | undefined;
   /** Specifies the timestamp the last mutation batch was processed as an ISO8601 string. */
@@ -343,42 +448,28 @@ export interface GetIndexInfoResponse {
   /** Specifies the number of vectors present in the index */
   vectorCount?: number | null | undefined;
 }
-export type IndexesInsertRequestUnparsableBehavior = "error" | "discard";
-export interface InsertIndexRequest {
+/** Behavior for ndjson parse failures. */
+export type InsertVectorRequestUnparsableBehavior = "error" | "discard";
+export interface InsertVectorRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Behavior for ndjson parse failures. */
-  unparsableBehavior?: IndexesInsertRequestUnparsableBehavior | (string & {}) | undefined;
+  unparsableBehavior?: InsertVectorRequestUnparsableBehavior | (string & {}) | undefined;
   /** Vectors as newline-delimited JSON (application/x-ndjson), one vector object per line. */
   body: RawBody;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface InsertIndexResponse {
+export interface InsertVectorResponse {
   /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
-export interface ListIndexesRequest {
+export interface ListDeprecatedIndexesRequest {
   /** Identifier */
   accountId: string;
 }
-export type IndexesListResultItemConfigMetric = "cosine" | "euclidean" | "dot-product";
-export type IndexesListResultItemConfigPreset =
-  | "@cf/baai/bge-small-en-v1.5"
-  | "@cf/baai/bge-base-en-v1.5"
-  | "@cf/baai/bge-large-en-v1.5"
-  | "openai/text-embedding-ada-002"
-  | "cohere/embed-multilingual-v2.0";
-export interface IndexesListResultItemConfig {
-  /** Specifies the number of dimensions for the index */
-  dimensions: number;
-  /** Specifies the type of metric to use calculating distance. */
-  metric: IndexesListResultItemConfigMetric;
-  /** Specifies the preset to use for the index. */
-  preset?: IndexesListResultItemConfigPreset | null | undefined;
-}
-export interface IndexesListResultItem {
-  config?: IndexesListResultItemConfig | null | undefined;
+export type CreateIndexResponseConfig = CreateDeprecatedIndexResponseConfig;
+export interface CreateIndexResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdOn?: string | null | undefined;
   /** Specifies the description of the index. */
@@ -387,36 +478,39 @@ export interface IndexesListResultItem {
   modifiedOn?: string | null | undefined;
   name?: string | null | undefined;
 }
-export type IndexesListResultList = Array<IndexesListResultItem>;
-export interface ListIndexesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: IndexesListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListIndexMetadataIndexesRequest {
+export type ListDeprecatedIndexesResponseResult = Array<CreateIndexResponse>;
+export type ListDeprecatedIndexesResponse = ListDeprecatedIndexesResponseResult;
+export interface ListMetadataIndexesRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
 }
-export type IndexesMetadataIndexListResponseMetadataIndexesItemIndexType =
-  | "string"
-  | "number"
-  | "boolean";
-export interface IndexesMetadataIndexListResponseMetadataIndexesItem {
+/** Specifies the type of indexed metadata property. */
+export type ListMetadataIndexesResponseMetadataIndexType = "string" | "number" | "boolean";
+export interface ListMetadataIndexesResponseMetadataIndex {
   /** Specifies the type of indexed metadata property. */
-  indexType?: IndexesMetadataIndexListResponseMetadataIndexesItemIndexType | null | undefined;
+  indexType?: ListMetadataIndexesResponseMetadataIndexType | null | undefined;
   /** Specifies the indexed metadata property. */
   propertyName?: string | null | undefined;
 }
-export type IndexesMetadataIndexListResponseMetadataIndexesList =
-  Array<IndexesMetadataIndexListResponseMetadataIndexesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListIndexMetadataIndexesResponse {
+/** Array of indexed metadata properties. */
+export type ListMetadataIndexesResponseMetadataIndexes =
+  Array<ListMetadataIndexesResponseMetadataIndex>;
+export interface ListMetadataIndexesResponse {
   /** Array of indexed metadata properties. */
-  metadataIndexes?: IndexesMetadataIndexListResponseMetadataIndexesList | null | undefined;
+  metadataIndexes?: ListMetadataIndexesResponseMetadataIndexes | null | undefined;
 }
-export interface ListVectorsIndexRequest {
+export interface ListVectorizeRequest {
+  /** Identifier */
+  accountId: string;
+}
+export type ListVectorizeResponseResult = Array<CreateIndexResponse>;
+export interface ListVectorizeResponse {
+  result: ListVectorizeResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListVectorsRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
@@ -425,343 +519,539 @@ export interface ListVectorsIndexRequest {
   /** Cursor for pagination to get the next page of results */
   cursor?: string | undefined;
 }
-export interface IndexesListVectorsResponseVectorsItem {
+export interface VectorListItem {
   /** Identifier for a Vector */
   id: string;
 }
-export type IndexesListVectorsResponseVectorsList = Array<IndexesListVectorsResponseVectorsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListVectorsIndexResponse {
+/** Array of vector items */
+export type ListVectorsResponseVectors = Array<VectorListItem>;
+export interface ListVectorsResponse {
   /** Number of vectors returned in this response */
   count: number;
+  /** When the cursor expires as an ISO8601 string */
+  cursorExpirationTimestamp?: string | null | undefined;
   /** Whether there are more vectors available beyond this response */
   isTruncated: boolean;
+  /** Cursor for the next page of results */
+  nextCursor?: string | null | undefined;
   /** Total number of vectors in the index */
   totalCount: number;
   /** Array of vector items */
-  vectors: IndexesListVectorsResponseVectorsList;
-  /** When the cursor expires as an ISO8601 string */
-  cursorExpirationTimestamp?: string | null | undefined;
-  /** Cursor for the next page of results */
-  nextCursor?: string | null | undefined;
+  vectors: ListVectorsResponseVectors;
 }
-export type IndexesQueryRequestVectorList = Array<number>;
-export type IndexesQueryRequestReturnMetadata = "none" | "indexed" | "all";
-export interface QueryIndexRequest {
+/** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. */
+export type QueryVectorRequestReturnMetadata = "none" | "indexed" | "all";
+/** The search vector that will be used to find the nearest neighbors. */
+export type QueryVectorRequestVector = Array<number>;
+export interface QueryVectorRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
-  /** The search vector that will be used to find the nearest neighbors. */
-  vector: IndexesQueryRequestVectorList;
   /** A metadata filter expression used to limit nearest neighbor results. */
   filter?: unknown | undefined;
   /** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. */
-  returnMetadata?: IndexesQueryRequestReturnMetadata | (string & {}) | undefined;
+  returnMetadata?: QueryVectorRequestReturnMetadata | (string & {}) | undefined;
   /** Whether to return the values associated with the closest vectors. */
   returnValues?: boolean | undefined;
   /** The number of nearest neighbors to find. */
   topK?: number | undefined;
+  /** The search vector that will be used to find the nearest neighbors. */
+  vector: QueryVectorRequestVector;
 }
-export type IndexesQueryResponseMatchesItemValuesList = Array<number>;
-export interface IndexesQueryResponseMatchesItem {
+export type QueryVectorResponseMatchValues = Array<number>;
+export interface QueryVectorResponseMatch {
   /** Identifier for a Vector */
   id?: string | null | undefined;
   metadata?: unknown | null | undefined;
   namespace?: string | null | undefined;
   /** The score of the vector according to the index's distance metric */
   score?: number | null | undefined;
-  values?: IndexesQueryResponseMatchesItemValuesList | null | undefined;
+  values?: QueryVectorResponseMatchValues | null | undefined;
 }
-export type IndexesQueryResponseMatchesList = Array<IndexesQueryResponseMatchesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface QueryIndexResponse {
+/** Array of vectors matched by the search */
+export type QueryVectorResponseMatches = Array<QueryVectorResponseMatch>;
+export interface QueryVectorResponse {
   /** Specifies the count of vectors returned by the search */
   count?: number | null | undefined;
   /** Array of vectors matched by the search */
-  matches?: IndexesQueryResponseMatchesList | null | undefined;
+  matches?: QueryVectorResponseMatches | null | undefined;
 }
-export type IndexesUpsertRequestUnparsableBehavior = "error" | "discard";
-export interface UpsertIndexRequest {
+export interface UpdateDeprecatedIndexRequest {
+  /** Identifier */
+  accountId: string;
+  indexName: string;
+  /** Specifies the description of the index. */
+  description: string;
+}
+export type UpdateDeprecatedIndexResponseConfig = CreateDeprecatedIndexResponseConfig;
+export interface UpdateDeprecatedIndexResponse {
+  config?: CreateDeprecatedIndexResponseConfig | null | undefined;
+  /** Specifies the timestamp the resource was created as an ISO8601 string. */
+  createdOn?: string | null | undefined;
+  /** Specifies the description of the index. */
+  description?: string | null | undefined;
+  /** Specifies the timestamp the resource was modified as an ISO8601 string. */
+  modifiedOn?: string | null | undefined;
+  name?: string | null | undefined;
+}
+/** Behavior for ndjson parse failures. */
+export type UpsertVectorRequestUnparsableBehavior = "error" | "discard";
+export interface UpsertVectorRequest {
   /** Identifier */
   accountId: string;
   indexName: string;
   /** Behavior for ndjson parse failures. */
-  unparsableBehavior?: IndexesUpsertRequestUnparsableBehavior | (string & {}) | undefined;
+  unparsableBehavior?: UpsertVectorRequestUnparsableBehavior | (string & {}) | undefined;
   /** Vectors as newline-delimited JSON (application/x-ndjson), one vector object per line. */
   body: RawBody;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpsertIndexResponse {
+export interface UpsertVectorResponse {
   /** The unique identifier for the async mutation operation containing the changeset. */
   mutationId?: string | null | undefined;
 }
-export type CreateIndexError =
-  | IndexAlreadyExists
-  | IndexInvalidName
-  | IndexInvalidConfig
-  | CloudflareOpError;
-/** Creates and returns a new Vectorize Index. */
-export const createIndex: API.OperationMethod<
-  CreateIndexRequest,
-  CreateIndexResponse,
-  CreateIndexError,
+export type BulkDeleteVectorsError = CloudflareOpError;
+/** Delete Vectors By Identifier Delete a set of vectors from an index by their vector identifiers. */
+export const bulkDeleteVectors: API.OperationMethod<
+  BulkDeleteVectorsRequest,
+  BulkDeleteVectorsResponse,
+  BulkDeleteVectorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(59, __c14, 3) as any as S.Schema<CreateIndexRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<CreateIndexResponse>,
-  errors: [IndexAlreadyExists, IndexInvalidName, IndexInvalidConfig],
+  input: __S(112, __c28, 0) as any as S.Schema<BulkDeleteVectorsRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<BulkDeleteVectorsResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateIndex",
+  span: "BulkDeleteVectors",
 }));
 
-export type CreateIndexMetadataIndexError =
+export type BulkGetVectorsError = CloudflareOpError;
+/** Get Vectors By Identifier Get a set of vectors from an index by their vector identifiers. */
+export const bulkGetVectors: API.OperationMethod<
+  BulkGetVectorsRequest,
+  BulkGetVectorsResponse,
+  BulkGetVectorsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(124, __c31, 0) as any as S.Schema<BulkGetVectorsRequest>,
+  output: __S(130, __c32, 2) as any as S.Schema<BulkGetVectorsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkGetVectors",
+}));
+
+export type CreateDeprecatedIndexError = CloudflareOpError;
+/** Create Vectorize Index (Deprecated) Creates and returns a new Vectorize Index. */
+export const createDeprecatedIndex: API.OperationMethod<
+  CreateDeprecatedIndexRequest,
+  CreateDeprecatedIndexResponse,
+  CreateDeprecatedIndexError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateDeprecatedIndexRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateDeprecatedIndexResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndex",
+}));
+
+export type CreateDeprecatedIndexDeleteByIdsError = CloudflareOpError;
+/** Delete Vectors By Identifier (Deprecated) Delete a set of vectors from an index by their vector identifiers. */
+export const createDeprecatedIndexDeleteByIds: API.OperationMethod<
+  CreateDeprecatedIndexDeleteByIdsRequest,
+  CreateDeprecatedIndexDeleteByIdsResponse,
+  CreateDeprecatedIndexDeleteByIdsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<CreateDeprecatedIndexDeleteByIdsRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<CreateDeprecatedIndexDeleteByIdsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndexDeleteByIds",
+}));
+
+export type CreateDeprecatedIndexGetByIdsError = CloudflareOpError;
+/** Get Vectors By Identifier (Deprecated) Get a set of vectors from an index by their vector identifiers. */
+export const createDeprecatedIndexGetByIds: API.OperationMethod<
+  CreateDeprecatedIndexGetByIdsRequest,
+  CreateDeprecatedIndexGetByIdsResponse,
+  CreateDeprecatedIndexGetByIdsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<CreateDeprecatedIndexGetByIdsRequest>,
+  output: __S(130, __c32, 2) as any as S.Schema<CreateDeprecatedIndexGetByIdsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndexGetByIds",
+}));
+
+export type CreateDeprecatedIndexInsertError = CloudflareOpError;
+/** Insert Vectors (Deprecated) Inserts vectors into the specified index and returns the count of the vectors successfully inserted. */
+export const createDeprecatedIndexInsert: API.OperationMethod<
+  CreateDeprecatedIndexInsertRequest,
+  CreateDeprecatedIndexInsertResponse,
+  CreateDeprecatedIndexInsertError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<CreateDeprecatedIndexInsertRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<CreateDeprecatedIndexInsertResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndexInsert",
+}));
+
+export type CreateDeprecatedIndexQueryError = CloudflareOpError;
+/** Query Vectors (Deprecated) Finds vectors closest to a given vector in an index. */
+export const createDeprecatedIndexQuery: API.OperationMethod<
+  CreateDeprecatedIndexQueryRequest,
+  CreateDeprecatedIndexQueryResponse,
+  CreateDeprecatedIndexQueryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<CreateDeprecatedIndexQueryRequest>,
+  output: __S(35, __c8, 3) as any as S.Schema<CreateDeprecatedIndexQueryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndexQuery",
+}));
+
+export type CreateDeprecatedIndexUpsertError = CloudflareOpError;
+/** Upsert Vectors (Deprecated) Upserts vectors into the specified index, creating them if they do not exist and returns the count of values and ids successfully inserted. */
+export const createDeprecatedIndexUpsert: API.OperationMethod<
+  CreateDeprecatedIndexUpsertRequest,
+  CreateDeprecatedIndexUpsertResponse,
+  CreateDeprecatedIndexUpsertError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<CreateDeprecatedIndexUpsertRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<CreateDeprecatedIndexUpsertResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDeprecatedIndexUpsert",
+}));
+
+export type CreateMetadataIndexError =
   | NotFound
   | MetadataIndexAlreadyExists
   | MetadataIndexInvalidType
   | CloudflareOpError;
-/** Enable metadata filtering based on metadata property. Limited to 10 properties. */
-export const createIndexMetadataIndex: API.OperationMethod<
-  CreateIndexMetadataIndexRequest,
-  CreateIndexMetadataIndexResponse,
-  CreateIndexMetadataIndexError,
+/** Create Metadata Index Enable metadata filtering based on metadata property. Limited to 10 properties. */
+export const createMetadataIndex: API.OperationMethod<
+  CreateMetadataIndexRequest,
+  CreateMetadataIndexResponse,
+  CreateMetadataIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<CreateIndexMetadataIndexRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<CreateIndexMetadataIndexResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<CreateMetadataIndexRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<CreateMetadataIndexResponse>,
   errors: [NotFound, MetadataIndexAlreadyExists, MetadataIndexInvalidType],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateIndexMetadataIndex",
+  span: "CreateMetadataIndex",
 }));
 
-export type DeleteByIdsIndexError = CloudflareOpError;
-/** Delete a set of vectors from an index by their vector identifiers. */
-export const deleteByIdsIndex: API.OperationMethod<
-  DeleteByIdsIndexRequest,
-  DeleteByIdsIndexResponse,
-  DeleteByIdsIndexError,
+export type CreateVectorizeError =
+  | IndexAlreadyExists
+  | IndexInvalidName
+  | IndexInvalidConfig
+  | CloudflareOpError;
+/** Create Vectorize Index Creates and returns a new Vectorize Index. */
+export const createVectorize: API.OperationMethod<
+  CreateVectorizeRequest,
+  CreateVectorizeResponse,
+  CreateVectorizeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteByIdsIndexRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<DeleteByIdsIndexResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<CreateVectorizeRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateVectorizeResponse>,
+  errors: [IndexAlreadyExists, IndexInvalidName, IndexInvalidConfig],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateVectorize",
+}));
+
+export type DeleteDeprecatedIndexError = CloudflareOpError;
+/** Delete Vectorize Index (Deprecated) Deletes the specified Vectorize Index. */
+export const deleteDeprecatedIndex: API.OperationMethod<
+  DeleteDeprecatedIndexRequest,
+  DeleteDeprecatedIndexResponse,
+  DeleteDeprecatedIndexError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteDeprecatedIndexRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteDeprecatedIndexResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteByIdsIndex",
+  span: "DeleteDeprecatedIndex",
 }));
 
-export type DeleteIndexError = NotFound | Gone | CloudflareOpError;
-/** Deletes the specified Vectorize Index. */
-export const deleteIndex: API.OperationMethod<
-  DeleteIndexRequest,
-  DeleteIndexResponse,
-  DeleteIndexError,
+export type DeleteMetadataIndexError = NotFound | Gone | MetadataIndexNotFound | CloudflareOpError;
+/** Delete Metadata Index Allow Vectorize to delete the specified metadata index. */
+export const deleteMetadataIndex: API.OperationMethod<
+  DeleteMetadataIndexRequest,
+  DeleteMetadataIndexResponse,
+  DeleteMetadataIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteIndexRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<DeleteIndexResponse>,
-  errors: [NotFound, Gone],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteIndex",
-}));
-
-export type DeleteIndexMetadataIndexError =
-  | NotFound
-  | Gone
-  | MetadataIndexNotFound
-  | CloudflareOpError;
-/** Allow Vectorize to delete the specified metadata index. */
-export const deleteIndexMetadataIndex: API.OperationMethod<
-  DeleteIndexMetadataIndexRequest,
-  DeleteIndexMetadataIndexResponse,
-  DeleteIndexMetadataIndexError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteIndexMetadataIndexRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<DeleteIndexMetadataIndexResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<DeleteMetadataIndexRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<DeleteMetadataIndexResponse>,
   errors: [NotFound, Gone, MetadataIndexNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteIndexMetadataIndex",
+  span: "DeleteMetadataIndex",
 }));
 
-export type GetByIdsIndexError = CloudflareOpError;
-/** Get a set of vectors from an index by their vector identifiers. */
-export const getByIdsIndex: API.OperationMethod<
-  GetByIdsIndexRequest,
-  GetByIdsIndexResponse,
-  GetByIdsIndexError,
+export type DeleteVectorizeError = NotFound | Gone | CloudflareOpError;
+/** Delete Vectorize Index Deletes the specified Vectorize Index. */
+export const deleteVectorize: API.OperationMethod<
+  DeleteVectorizeRequest,
+  DeleteVectorizeResponse,
+  DeleteVectorizeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetByIdsIndexRequest>,
-  output: __S(19, __c4, 3) as any as S.Schema<GetByIdsIndexResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetByIdsIndex",
-}));
-
-export type GetIndexError = NotFound | Gone | CloudflareOpError;
-/** Returns the specified Vectorize Index. */
-export const getIndex: API.OperationMethod<
-  GetIndexRequest,
-  GetIndexResponse,
-  GetIndexError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetIndexRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<GetIndexResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<DeleteVectorizeRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DeleteVectorizeResponse>,
   errors: [NotFound, Gone],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIndex",
+  span: "DeleteVectorize",
 }));
 
-export type GetIndexInfoError = CloudflareOpError;
-/** Get information about a vectorize index. */
-export const getIndexInfo: API.OperationMethod<
-  GetIndexInfoRequest,
-  GetIndexInfoResponse,
-  GetIndexInfoError,
+export type GetDeprecatedIndexError = CloudflareOpError;
+/** Get Vectorize Index (Deprecated) Returns the specified Vectorize Index. */
+export const getDeprecatedIndex: API.OperationMethod<
+  GetDeprecatedIndexRequest,
+  GetDeprecatedIndexResponse,
+  GetDeprecatedIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetIndexInfoRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetIndexInfoResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<GetDeprecatedIndexRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetDeprecatedIndexResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIndexInfo",
+  span: "GetDeprecatedIndex",
 }));
 
-export type InsertIndexError = CloudflareOpError;
-/** Inserts vectors into the specified index and returns a mutation id corresponding to the vectors enqueued for insertion. */
-export const insertIndex: API.OperationMethod<
-  InsertIndexRequest,
-  InsertIndexResponse,
-  InsertIndexError,
+export type GetVectorizeError = NotFound | Gone | CloudflareOpError;
+/** Get Vectorize Index Returns the specified Vectorize Index. */
+export const getVectorize: API.OperationMethod<
+  GetVectorizeRequest,
+  GetVectorizeResponse,
+  GetVectorizeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<InsertIndexRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<InsertIndexResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetVectorizeRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetVectorizeResponse>,
+  errors: [NotFound, Gone],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVectorize",
+}));
+
+export type GetVectorizeInfoError = CloudflareOpError;
+/** Get Vectorize Index Info Get information about a vectorize index. */
+export const getVectorizeInfo: API.OperationMethod<
+  GetVectorizeInfoRequest,
+  GetVectorizeInfoResponse,
+  GetVectorizeInfoError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c18, 0) as any as S.Schema<GetVectorizeInfoRequest>,
+  output: __S(73, __c18, 1) as any as S.Schema<GetVectorizeInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "InsertIndex",
+  span: "GetVectorizeInfo",
 }));
 
-export type ListIndexesError = NotFound | Gone | CloudflareOpError;
-/** Returns a list of Vectorize Indexes */
-export const listIndexes: API.PaginatedOperationMethod<
-  ListIndexesRequest,
-  ListIndexesResponse,
-  ListIndexesError,
+export type InsertVectorError = CloudflareOpError;
+/** Insert Vectors Inserts vectors into the specified index and returns a mutation id corresponding to the vectors enqueued for insertion. */
+export const insertVector: API.OperationMethod<
+  InsertVectorRequest,
+  InsertVectorResponse,
+  InsertVectorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(76, __c19, 0) as any as S.Schema<InsertVectorRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<InsertVectorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InsertVector",
+}));
+
+export type ListDeprecatedIndexesError = CloudflareOpError;
+/** List Vectorize Indexes (Deprecated) Returns a list of Vectorize Indexes */
+export const listDeprecatedIndexes: API.OperationMethod<
+  ListDeprecatedIndexesRequest,
+  ListDeprecatedIndexesResponse,
+  ListDeprecatedIndexesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c20, 0) as any as S.Schema<ListDeprecatedIndexesRequest>,
+  output: __S(81, __c20, 1) as any as S.Schema<ListDeprecatedIndexesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDeprecatedIndexes",
+}));
+
+export type ListMetadataIndexesError = NotFound | Gone | CloudflareOpError;
+/** List Metadata Indexes List Metadata Indexes for the specified Vectorize Index. */
+export const listMetadataIndexes: API.OperationMethod<
+  ListMetadataIndexesRequest,
+  ListMetadataIndexesResponse,
+  ListMetadataIndexesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c22, 0) as any as S.Schema<ListMetadataIndexesRequest>,
+  output: __S(91, __c22, 3) as any as S.Schema<ListMetadataIndexesResponse>,
+  errors: [NotFound, Gone],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMetadataIndexes",
+}));
+
+export type ListVectorizeError = NotFound | Gone | CloudflareOpError;
+/** List Vectorize Indexes Returns a list of Vectorize Indexes */
+export const listVectorize: API.PaginatedOperationMethod<
+  ListVectorizeRequest,
+  ListVectorizeResponse,
+  ListVectorizeError,
   CloudflareOpContext,
-  IndexesListResultItem
+  CreateIndexResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListIndexesRequest>,
-    output: __S(39, __c9, 3) as any as S.Schema<ListIndexesResponse>,
+    input: __S(92, __c23, 0) as any as S.Schema<ListVectorizeRequest>,
+    output: __S(93, __c23, 1) as any as S.Schema<ListVectorizeResponse>,
     errors: [NotFound, Gone],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListIndexes",
+    span: "ListVectorize",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type ListIndexMetadataIndexesError = NotFound | Gone | CloudflareOpError;
-/** List Metadata Indexes for the specified Vectorize Index. */
-export const listIndexMetadataIndexes: API.OperationMethod<
-  ListIndexMetadataIndexesRequest,
-  ListIndexMetadataIndexesResponse,
-  ListIndexMetadataIndexesError,
+export type ListVectorsError = CloudflareOpError;
+/** List Vectors Returns a paginated list of vector identifiers from the specified index. */
+export const listVectors: API.OperationMethod<
+  ListVectorsRequest,
+  ListVectorsResponse,
+  ListVectorsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListIndexMetadataIndexesRequest>,
-  output: __S(43, __c10, 3) as any as S.Schema<ListIndexMetadataIndexesResponse>,
-  errors: [NotFound, Gone],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListIndexMetadataIndexes",
-}));
-
-export type ListVectorsIndexError = CloudflareOpError;
-/** Returns a paginated list of vector identifiers from the specified index. */
-export const listVectorsIndex: API.OperationMethod<
-  ListVectorsIndexRequest,
-  ListVectorsIndexResponse,
-  ListVectorsIndexError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<ListVectorsIndexRequest>,
-  output: __S(47, __c11, 3) as any as S.Schema<ListVectorsIndexResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<ListVectorsRequest>,
+  output: __S(99, __c24, 3) as any as S.Schema<ListVectorsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListVectorsIndex",
+  span: "ListVectors",
 }));
 
-export type QueryIndexError = CloudflareOpError;
-/** Finds vectors closest to a given vector in an index. */
-export const queryIndex: API.OperationMethod<
-  QueryIndexRequest,
-  QueryIndexResponse,
-  QueryIndexError,
+export type QueryVectorError = CloudflareOpError;
+/** Query Vectors Finds vectors closest to a given vector in an index. */
+export const queryVector: API.OperationMethod<
+  QueryVectorRequest,
+  QueryVectorResponse,
+  QueryVectorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<QueryIndexRequest>,
-  output: __S(51, __c12, 3) as any as S.Schema<QueryIndexResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<QueryVectorRequest>,
+  output: __S(103, __c25, 3) as any as S.Schema<QueryVectorResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "QueryIndex",
+  span: "QueryVector",
 }));
 
-export type UpsertIndexError = CloudflareOpError;
-/** Upserts vectors into the specified index, creating them if they do not exist and returns a mutation id corresponding to the vectors enqueued for upsertion. */
-export const upsertIndex: API.OperationMethod<
-  UpsertIndexRequest,
-  UpsertIndexResponse,
-  UpsertIndexError,
+export type UpdateDeprecatedIndexError = CloudflareOpError;
+/** Update Vectorize Index (Deprecated) Updates and returns the specified Vectorize Index. */
+export const updateDeprecatedIndex: API.OperationMethod<
+  UpdateDeprecatedIndexRequest,
+  UpdateDeprecatedIndexResponse,
+  UpdateDeprecatedIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UpsertIndexRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<UpsertIndexResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<UpdateDeprecatedIndexRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<UpdateDeprecatedIndexResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpsertIndex",
+  span: "UpdateDeprecatedIndex",
+}));
+
+export type UpsertVectorError = CloudflareOpError;
+/** Upsert Vectors Upserts vectors into the specified index, creating them if they do not exist and returns a mutation id corresponding to the vectors enqueued for upsertion. */
+export const upsertVector: API.OperationMethod<
+  UpsertVectorRequest,
+  UpsertVectorResponse,
+  UpsertVectorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(108, __c27, 0) as any as S.Schema<UpsertVectorRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<UpsertVectorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpsertVector",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -771,27 +1061,236 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          indexName: S.String.pipe(T.Label("index_name")),
-          ids: S.optional(__S(4, __c1, 0)),
+          config: __S(6, __c1, 2),
+          description: S.optional(S.String),
+          name: S.String,
         })
           .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/delete_by_ids",
-              code: 200,
-            }),
+            T.Http({ method: "POST", uri: "/accounts/{account_id}/vectorize/indexes", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteByIdsIndexRequest" });
+      ).annotate({ identifier: "CreateDeprecatedIndexRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.Number,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "IndexDimensionConfiguration" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          preset: S.String,
+        }),
+      ).annotate({ identifier: "IndexPresetConfiguration" });
+    case 2:
+      return S.Union([__S(4, __c1, 0), __S(5, __c1, 1)]);
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.Number,
+          metric: S.String,
+          preset: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateDeprecatedIndexResponseConfig" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(8, __c2, 0))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          ids: S.optional(__S(120, __c30, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/delete-by-ids",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexDeleteByIdsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          ids: S.optional(S.NullOr(__S(120, __c30, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexDeleteByIdsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          ids: S.optional(__S(120, __c30, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/get-by-ids",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexGetByIdsRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/insert",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexInsertRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          filter: S.optional(S.Unknown),
+          returnMetadata: S.optional(S.Boolean),
+          returnValues: S.optional(S.Boolean),
+          topK: S.optional(S.Number),
+          vector: __S(132, __c33, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/query",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexQueryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          score: S.optional(S.NullOr(S.Number)),
+          values: S.optional(S.NullOr(__S(132, __c33, 0))),
+        }),
+      ).annotate({ identifier: "CreateDeprecatedIndexQueryResponseMatch" });
+    case 2:
+      return S.Array(__S(33, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          matches: S.optional(S.NullOr(__S(34, __c8, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexQueryResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}/upsert",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeprecatedIndexUpsertRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          indexType: S.String,
+          propertyName: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/create",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateMetadataIndexRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          config: __S(6, __c1, 2),
+          description: S.optional(S.String),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateVectorizeRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -802,19 +1301,23 @@ function __c2(j: number): any {
           .pipe(
             T.Http({
               method: "DELETE",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteIndexRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteIndexResponse" });
+      ).annotate({ identifier: "DeleteDeprecatedIndexRequest" });
   }
 }
-function __c3(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDeprecatedIndexResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -831,51 +1334,48 @@ function __c3(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteIndexMetadataIndexRequest" });
+      ).annotate({ identifier: "DeleteMetadataIndexRequest" });
   }
 }
-function __c4(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
-          ids: S.optional(__S(4, __c1, 0)),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/get_by_ids",
+              method: "DELETE",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetByIdsIndexRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          namespace: S.optional(S.NullOr(S.String)),
-          values: S.optional(S.NullOr(__S(20, __c5, 0))),
-        }),
-      ).annotate({ identifier: "IndexesGetByIdsResultItem" });
-    case 2:
-      return S.Array(__S(17, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(18, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetByIdsIndexResponse" });
+      ).annotate({ identifier: "DeleteVectorizeRequest" });
   }
 }
-function __c5(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDeprecatedIndexRequest" });
   }
 }
-function __c6(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -891,10 +1391,10 @@ function __c6(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndexRequest" });
+      ).annotate({ identifier: "GetVectorizeRequest" });
   }
 }
-function __c7(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -910,7 +1410,7 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndexInfoRequest" });
+      ).annotate({ identifier: "GetVectorizeInfoRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -919,10 +1419,10 @@ function __c7(j: number): any {
           processedUpToMutation: S.optional(S.NullOr(S.String)),
           vectorCount: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndexInfoResponse" });
+      ).annotate({ identifier: "GetVectorizeInfoResponse" });
   }
 }
-function __c8(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -941,10 +1441,10 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsertIndexRequest" });
+      ).annotate({ identifier: "InsertVectorRequest" });
   }
 }
-function __c9(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -952,36 +1452,33 @@ function __c9(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
         })
           .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes",
-              code: 200,
-            }),
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/vectorize/indexes", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIndexesRequest" });
+      ).annotate({ identifier: "ListDeprecatedIndexesRequest" });
     case 1:
       return S.suspend(() =>
+        __S(85, __c21, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDeprecatedIndexesResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
-          config: S.optional(S.NullOr(__S(64, __c16, 0))),
+          config: S.optional(S.NullOr(__S(8, __c2, 0))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IndexesListResultItem" });
-    case 2:
-      return S.Array(__S(37, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(38, __c9, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIndexesResponse" });
+      ).annotate({ identifier: "CreateIndexResponse" });
+    case 1:
+      return S.Array(__S(84, __c21, 0));
   }
 }
-function __c10(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -997,25 +1494,50 @@ function __c10(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIndexMetadataIndexesRequest" });
+      ).annotate({ identifier: "ListMetadataIndexesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           indexType: S.optional(S.NullOr(S.String)),
           propertyName: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IndexesMetadataIndexListResponseMetadataIndexesItem" });
+      ).annotate({ identifier: "ListMetadataIndexesResponseMetadataIndex" });
     case 2:
-      return S.Array(__S(41, __c10, 1));
+      return S.Array(__S(89, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadataIndexes: S.optional(S.NullOr(__S(42, __c10, 2))),
+          metadataIndexes: S.optional(S.NullOr(__S(90, __c22, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIndexMetadataIndexesResponse" });
+      ).annotate({ identifier: "ListMetadataIndexesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVectorizeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(85, __c21, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVectorizeResponse" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1033,40 +1555,40 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListVectorsIndexRequest" });
+      ).annotate({ identifier: "ListVectorsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "IndexesListVectorsResponseVectorsItem" });
+      ).annotate({ identifier: "VectorListItem" });
     case 2:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(97, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          isTruncated: S.Boolean,
-          totalCount: S.Number,
-          vectors: __S(46, __c11, 2),
           cursorExpirationTimestamp: S.optional(S.NullOr(S.String)),
+          isTruncated: S.Boolean,
           nextCursor: S.optional(S.NullOr(S.String)),
+          totalCount: S.Number,
+          vectors: __S(98, __c24, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListVectorsIndexResponse" });
+      ).annotate({ identifier: "ListVectorsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
-          vector: __S(20, __c5, 0),
           filter: S.optional(S.Unknown),
           returnMetadata: S.optional(S.String),
           returnValues: S.optional(S.Boolean),
           topK: S.optional(S.Number),
+          vector: __S(132, __c33, 0),
         })
           .pipe(
             T.Http({
@@ -1076,7 +1598,7 @@ function __c12(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueryIndexRequest" });
+      ).annotate({ identifier: "QueryVectorRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1084,21 +1606,41 @@ function __c12(j: number): any {
           metadata: S.optional(S.NullOr(S.Unknown)),
           namespace: S.optional(S.NullOr(S.String)),
           score: S.optional(S.NullOr(S.Number)),
-          values: S.optional(S.NullOr(__S(20, __c5, 0))),
+          values: S.optional(S.NullOr(__S(132, __c33, 0))),
         }),
-      ).annotate({ identifier: "IndexesQueryResponseMatchesItem" });
+      ).annotate({ identifier: "QueryVectorResponseMatch" });
     case 2:
-      return S.Array(__S(49, __c12, 1));
+      return S.Array(__S(101, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
-          matches: S.optional(S.NullOr(__S(50, __c12, 2))),
+          matches: S.optional(S.NullOr(__S(102, __c25, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueryIndexResponse" });
+      ).annotate({ identifier: "QueryVectorResponse" });
   }
 }
-function __c13(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          description: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/vectorize/indexes/{index_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateDeprecatedIndexRequest" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1117,100 +1659,88 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpsertIndexRequest" });
+      ).annotate({ identifier: "UpsertVectorRequest" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.Number,
-          metric: S.String,
-        }),
-      ).annotate({ identifier: "IndexesCreateRequestConfigIndexDimensionConfiguration" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          preset: S.String,
-        }),
-      ).annotate({ identifier: "IndexesCreateRequestConfigVectorizeIndexPresetConfiguration" });
-    case 2:
-      return S.Union([__S(56, __c14, 0), __S(57, __c14, 1)]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          config: __S(58, __c14, 2),
-          name: S.String,
-          description: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndexRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.NullOr(__S(64, __c16, 0))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndexResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.Number,
-          metric: S.String,
-          preset: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "IndexesCreateResponseConfig" });
-  }
-}
-function __c17(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           indexName: S.String.pipe(T.Label("index_name")),
-          indexType: S.String,
-          propertyName: S.String,
+          ids: S.optional(__S(120, __c30, 0)),
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/create",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/delete_by_ids",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndexMetadataIndexRequest" });
+      ).annotate({ identifier: "BulkDeleteVectorsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mutationId: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndexMetadataIndexResponse" });
+      ).annotate({ identifier: "BulkDeleteVectorsResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          indexName: S.String.pipe(T.Label("index_name")),
+          ids: S.optional(__S(120, __c30, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/get_by_ids",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkGetVectorsRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          namespace: S.optional(S.NullOr(S.String)),
+          values: S.optional(S.NullOr(__S(132, __c33, 0))),
+        }),
+      ).annotate({ identifier: "IndexGetVectorsByIdResponseItem" });
+    case 1:
+      return S.Array(__S(128, __c32, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(129, __c32, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkGetVectorsResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

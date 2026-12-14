@@ -1,0 +1,17 @@
+{
+  "description": "Align hostnames#SettingsTlsUpdate with distilled cloudflare/hostnames putSettingTls",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#UpdateHostnameSettingsTls/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zones#AdvancedCertificateManagerRequired"
+        },
+        {
+          "target": "com.cloudflare.zones#Forbidden"
+        }
+      ]
+    }
+  ]
+}

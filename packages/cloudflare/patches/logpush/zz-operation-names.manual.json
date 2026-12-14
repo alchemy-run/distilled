@@ -1,0 +1,125 @@
+{
+  "description": "Operation names the spec does not give: 24 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushDatasetsDatasetIdFields",
+      "path": "/shapes/com.cloudflare.logpush#ListDatasetFieldsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushDatasetsDatasetIdJobs",
+      "path": "/shapes/com.cloudflare.logpush#ListDatasetJobsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushJobs",
+      "path": "/shapes/com.cloudflare.logpush#ListJobsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostAccountsAccountIdLogpushJobs",
+      "path": "/shapes/com.cloudflare.logpush#CreateJobForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DeleteAccountsAccountIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#DeleteJobForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#GetJobForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PutAccountsAccountIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#UpdateJobForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostAccountsAccountIdLogpushOwnership",
+      "path": "/shapes/com.cloudflare.logpush#CreateOwnershipChallengeForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostAccountsAccountIdLogpushOwnershipValidate",
+      "path": "/shapes/com.cloudflare.logpush#ValidateOwnershipChallengeForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DeleteAccountsAccountIdLogpushValidateDestination",
+      "path": "/shapes/com.cloudflare.logpush#ValidateDestinationForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DeleteAccountsAccountIdLogpushValidateDestinationExists",
+      "path": "/shapes/com.cloudflare.logpush#CheckDestinationExistsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostAccountsAccountIdLogpushValidateOrigin",
+      "path": "/shapes/com.cloudflare.logpush#ValidateOriginForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetZonesZoneIdLogpushDatasetsDatasetIdFields",
+      "path": "/shapes/com.cloudflare.logpush#ListDatasetFieldsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetZonesZoneIdLogpushDatasetsDatasetIdJobs",
+      "path": "/shapes/com.cloudflare.logpush#ListDatasetJobsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetZonesZoneIdLogpushJobs",
+      "path": "/shapes/com.cloudflare.logpush#ListJobsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushJobs",
+      "path": "/shapes/com.cloudflare.logpush#CreateJobForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#DeleteZonesZoneIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#DeleteJobForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#GetZonesZoneIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#GetJobForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PutZonesZoneIdLogpushJobsJobId",
+      "path": "/shapes/com.cloudflare.logpush#UpdateJobForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushOwnership",
+      "path": "/shapes/com.cloudflare.logpush#CreateOwnershipChallengeForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushOwnershipValidate",
+      "path": "/shapes/com.cloudflare.logpush#ValidateOwnershipChallengeForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushValidateDestination",
+      "path": "/shapes/com.cloudflare.logpush#ValidateDestinationForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushValidateDestinationExists",
+      "path": "/shapes/com.cloudflare.logpush#CheckDestinationExistsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logpush#PostZonesZoneIdLogpushValidateOrigin",
+      "path": "/shapes/com.cloudflare.logpush#ValidateOriginForZone"
+    }
+  ]
+}

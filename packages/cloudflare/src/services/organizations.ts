@@ -122,59 +122,83 @@ export class OrganizationNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreateMemberRequestMemberUser {
+export interface CreateSingleMemberUser {
   email: string;
 }
-export interface CreateMemberRequestMember {
-  user: CreateMemberRequestMemberUser;
+export interface CreateSingleMember {
+  user: CreateSingleMemberUser;
 }
-export interface CreateMemberRequest {
+/** Omitted or null members are treated as an empty batch. */
+export type BulkCreateMembersRequestMembers = Array<CreateSingleMember>;
+export interface BulkCreateMembersRequest {
   organizationId: string;
-  member: CreateMemberRequestMember;
+  /** Omitted or null members are treated as an empty batch. */
+  members?: BulkCreateMembersRequestMembers | null | undefined;
 }
-export type CreateMemberResponseMetaMap = { [key: string]: unknown | undefined };
-export type CreateMemberResponseStatus = "active" | "pending" | "rejected" | "canceled";
-export interface CreateMemberResponseUser {
+export type OrganizationsMemberMeta = { [key: string]: unknown | undefined };
+export interface MemberPolicyRole {
   id: string;
+}
+export type MemberPolicyRoles = Array<MemberPolicyRole>;
+/** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. */
+export type MemberPolicyScopeSubsetOf = Array<MemberPolicyScope>;
+export interface MemberPolicyScope {
+  /** An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key. */
+  key: string;
+  /** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. */
+  subsetOf?: MemberPolicyScopeSubsetOf | null | undefined;
+}
+export type MemberPolicyScopes = Array<MemberPolicyScope>;
+export interface MemberPolicy {
+  /** Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID. */
+  id?: string | null | undefined;
+  roles: MemberPolicyRoles;
+  scopes: MemberPolicyScopes;
+}
+/** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+export type OrganizationsMemberPolicies = Array<MemberPolicy>;
+export type OrganizationsMemberStatus = "active" | "pending" | "rejected" | "canceled";
+export interface MemberSubjectUser {
   email: string;
+  id: string;
   name: string;
   twoFactorAuthenticationEnabled: boolean;
 }
-export interface CreateMemberResponsePoliciesItemRolesItem {
-  id: string;
-}
-export type CreateMemberResponsePoliciesItemRolesList =
-  Array<CreateMemberResponsePoliciesItemRolesItem>;
-export type CreateMemberResponsePoliciesItemScopesItemSubsetOfList = Array<unknown>;
-export interface CreateMemberResponsePoliciesItemScopesItem {
-  /** An Organization (`com.cloudflare.api.tenant.unit.&lt;tag&gt;`) or Account (`com.cloudflare.api.account.&lt;tag&gt;`) key. */
-  key: string;
-  /** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. */
-  subsetOf?: CreateMemberResponsePoliciesItemScopesItemSubsetOfList | null | undefined;
-}
-export type CreateMemberResponsePoliciesItemScopesList =
-  Array<CreateMemberResponsePoliciesItemScopesItem>;
-export interface CreateMemberResponsePoliciesItem {
-  roles: CreateMemberResponsePoliciesItemRolesList;
-  scopes: CreateMemberResponsePoliciesItemScopesList;
-  /** Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID. */
-  id?: string | null | undefined;
-}
-export type CreateMemberResponsePoliciesList = Array<CreateMemberResponsePoliciesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateMemberResponse {
+export interface OrganizationsMember {
+  createTime: string;
   /** Organization Member ID */
   id: string;
+  meta: OrganizationsMemberMeta;
+  /** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+  policies?: OrganizationsMemberPolicies | null | undefined;
+  status: OrganizationsMemberStatus;
+  updateTime: string;
+  user: MemberSubjectUser;
+}
+export type BulkCreateMembersResponseResult = Array<OrganizationsMember>;
+export type BulkCreateMembersResponse = BulkCreateMembersResponseResult;
+export interface CreateMemberRequest {
+  organizationId: string;
+  member: CreateSingleMember;
+}
+export type CreateMemberResponseMeta = { [key: string]: unknown | undefined };
+/** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+export type CreateMemberResponsePolicies = Array<MemberPolicy>;
+export type CreateMemberResponseStatus = "active" | "pending" | "rejected" | "canceled";
+export interface CreateMemberResponse {
   createTime: string;
-  meta: CreateMemberResponseMetaMap;
+  /** Organization Member ID */
+  id: string;
+  meta: CreateMemberResponseMeta;
+  /** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+  policies?: CreateMemberResponsePolicies | null | undefined;
   status: CreateMemberResponseStatus;
   updateTime: string;
-  user: CreateMemberResponseUser;
-  /** Direct policies of the membership. Present only for DSR members enrolled in Organization Roles. */
-  policies?: CreateMemberResponsePoliciesList | null | undefined;
+  user: MemberSubjectUser;
 }
-export type CreateRequestParent = CreateMemberResponsePoliciesItemRolesItem;
-export interface CreateRequestProfile {
+export type CreateOrganizationRequestParent = MemberPolicyRole;
+/** Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored. */
+export interface CreateOrganizationProfileRequest {
   businessAddress?: string | undefined;
   businessEmail?: string | undefined;
   businessName?: string | undefined;
@@ -184,12 +208,14 @@ export interface CreateRequestProfile {
 export interface CreateOrganizationRequest {
   /** The Organization name, limited to 65 UTF-8 bytes. */
   name: string;
-  parent?: CreateMemberResponsePoliciesItemRolesItem | undefined;
+  parent?: MemberPolicyRole | undefined;
   /** Optional profile fields, each limited to 1,000 UTF-8 bytes. An empty profile is ignored. */
-  profile?: CreateRequestProfile | undefined;
+  profile?: CreateOrganizationProfileRequest | undefined;
 }
-export type CreateResponseMetaHierarchyTagsList = Array<string>;
-export interface CreateResponseMetaTenantFlags {
+/** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+export type CreateOrganizationResponseMetaHierarchyTags = Array<string>;
+/** Enable features for Organizations. */
+export interface OrganizationFlags {
   accountCreation: string;
   accountCreationAppliesTenantDefaults: string;
   accountDeletion: string;
@@ -200,87 +226,69 @@ export interface CreateResponseMetaTenantFlags {
   memberManagement: string;
   subOrgCreation: string;
 }
-export interface CreateResponseMeta {
+export interface CreateOrganizationResponseMeta {
   areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
   /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-  hierarchyTags?: CreateResponseMetaHierarchyTagsList | null | undefined;
+  hierarchyTags?: CreateOrganizationResponseMetaHierarchyTags | null | undefined;
   managedBy?: string | null | undefined;
   /** Enable features for Organizations. */
-  tenantFlags?: CreateResponseMetaTenantFlags | null | undefined;
+  tenantFlags?: OrganizationFlags | null | undefined;
   tenantType?: string | null | undefined;
+  [key: string]: unknown;
 }
-export interface CreateResponseParent {
+export interface CreateOrganizationResponseParent {
   id: string;
   name: string;
 }
-export interface CreateResponseProfile {
+export interface OrganizationsProfile {
   businessAddress: string;
   businessEmail: string;
   businessName: string;
   businessPhone: string;
   externalMetadata: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateOrganizationResponse {
-  id: string;
   createTime: string;
-  meta: CreateResponseMeta;
+  id: string;
+  meta: CreateOrganizationResponseMeta;
   name: string;
-  parent?: CreateResponseParent | null | undefined;
-  profile?: CreateResponseProfile | null | undefined;
+  parent?: CreateOrganizationResponseParent | null | undefined;
+  profile?: OrganizationsProfile | null | undefined;
 }
 export interface DeleteMemberRequest {
   organizationId: string;
   /** Organization Member ID */
   memberId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteMemberResponse {
   id: string;
 }
 export interface DeleteOrganizationRequest {
+  /** The ID of the organization to delete. */
   organizationId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteOrganizationResponse {
   id: string;
 }
 export interface GetBillingUsageRequest {
-  /** Represents a Cloudflare resource identifier tag. */
+  /** Identifies the Cloudflare organization. */
   organizationId: string;
   /** Start date for the usage query (ISO 8601). Required if `to` is set. When omitted along with `to`, defaults to the start of the current month. Filters by charge period (when consumption happened), not billing period. The maximum date range is 31 days. */
   from?: string | undefined;
   /** End date for the usage query (ISO 8601). Required if `from` is set. When omitted along with `from`, defaults to today. Filters by charge period (when consumption happened), not billing period. The maximum date range is 31 days. */
   to?: string | undefined;
 }
-export type BillingUsageGetResultItemChargeCategory = "Usage";
-export type BillingUsageGetResultItemChargeFrequency = "Usage-Based";
-export type BillingUsageGetResultItemChargeClass = "Correction";
-export type BillingUsageGetResultItemTagsValue = string | boolean;
-export type BillingUsageGetResultItemTagsMap = {
-  [key: string]: BillingUsageGetResultItemTagsValue | undefined;
-};
-export interface BillingUsageGetResultItem {
-  /** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported. */
-  chargeCategory: BillingUsageGetResultItemChargeCategory;
-  /** Self-contained summary of the charge's purpose and price. */
-  chargeDescription: string;
-  /** Indicates how often a charge occurs. Currently only "Usage-Based" is supported. */
-  chargeFrequency: BillingUsageGetResultItemChargeFrequency;
-  /** Exclusive end of the time interval during which the usage was consumed. */
-  chargePeriodEnd: string;
-  /** Inclusive start of the time interval during which the usage was consumed. */
-  chargePeriodStart: string;
-  /** Unit of measure for the consumed quantity (e.g., "GB", "Requests", "vCPU-Hours"). */
-  consumedUnit: string;
-  /** Name of the entity providing the underlying infrastructure or platform. */
-  hostProviderName: string;
-  /** Name of the entity responsible for invoicing for the services consumed. */
-  invoiceIssuerName: string;
-  /** Name of the entity that made the services available for purchase. */
-  serviceProviderName: string;
-  /** The unique identifier for the billable metric in the Cloudflare catalog. For cost billed under a since-archived billable metric this is the metric's catalog public id (a UUID) rather than its usage metric name, so it stays separate from the live metric that replaced it. Cloudflare extension; replaces FOCUS SkuId. */
-  xBillableMetricId: string;
+/** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported. */
+export type CostAndUsageDataChargeCategory = "Usage";
+/** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. */
+export type CostAndUsageDataChargeClass = "Correction";
+/** Indicates how often a charge occurs. Currently only "Usage-Based" is supported. */
+export type CostAndUsageDataChargeFrequency = "Usage-Based";
+export type CostAndUsageDataTag = string | boolean;
+/** Tag values for the requested `GroupBy` keys. Omitted when `GroupBy` is not provided. Missing keys are omitted, and key-only tags are returned as boolean `true`. All other tag values are strings. */
+export type CostAndUsageDataTags = { [key: string]: CostAndUsageDataTag | undefined };
+/** A single cost and usage record for a metered product within a specific charge period, aligned with the FinOps FOCUS v1.3 specification. */
+export interface CostAndUsageData {
   /** A charge serving as the basis for invoicing, inclusive of all reduced rates and discounts while excluding the amortization of upfront charges (one-time or recurring). */
   billedCost?: number | null | undefined;
   /** Public identifier of the Cloudflare account (account tag). Omitted when account is not part of the requested grouping, and always omitted for usage measured at contract level, even when grouping by account: that usage is returned as its own record with no account. */
@@ -293,16 +301,32 @@ export interface BillingUsageGetResultItem {
   billingPeriodEnd?: string | null | undefined;
   /** Inclusive start of the billing cycle that contains this usage record. */
   billingPeriodStart?: string | null | undefined;
+  /** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported. */
+  chargeCategory: CostAndUsageDataChargeCategory;
   /** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. */
-  chargeClass?: BillingUsageGetResultItemChargeClass | null | undefined;
+  chargeClass?: CostAndUsageDataChargeClass | null | undefined;
+  /** Self-contained summary of the charge's purpose and price. */
+  chargeDescription: string;
+  /** Indicates how often a charge occurs. Currently only "Usage-Based" is supported. */
+  chargeFrequency: CostAndUsageDataChargeFrequency;
+  /** Exclusive end of the time interval during which the usage was consumed. */
+  chargePeriodEnd: string;
+  /** Inclusive start of the time interval during which the usage was consumed. */
+  chargePeriodStart: string;
   /** Measured usage amount within the charge period. Reflects raw metered consumption before pricing transformations. */
   consumedQuantity?: number | null | undefined;
+  /** Unit of measure for the consumed quantity (e.g., "GB", "Requests", "vCPU-Hours"). */
+  consumedUnit: string;
   /** Cost calculated by multiplying ContractedUnitPrice and the corresponding PricingQuantity. */
   contractedCost?: number | null | undefined;
   /** The agreed-upon unit price for a single PricingUnit of the associated billable metric, inclusive of negotiated discounts, if present, while excluding any other discounts. */
   contractedUnitPrice?: number | null | undefined;
   /** The amortized cost of the charge after applying all reduced rates, discounts, and the applicable portion of relevant, prepaid purchases (one-time or recurring) that covered the charge. */
   effectiveCost?: number | null | undefined;
+  /** Name of the entity providing the underlying infrastructure or platform. */
+  hostProviderName: string;
+  /** Name of the entity responsible for invoicing for the services consumed. */
+  invoiceIssuerName: string;
   /** Cost calculated by multiplying ListUnitPrice and the corresponding PricingQuantity. */
   listCost?: number | null | undefined;
   /** Suggested provider-published unit price for a single PricingUnit of the associated billable metric, exclusive of any discounts. */
@@ -315,12 +339,16 @@ export interface BillingUsageGetResultItem {
   regionId?: string | null | undefined;
   /** Name of an isolated geographic area where a service is provided. */
   regionName?: string | null | undefined;
+  /** Name of the entity that made the services available for purchase. */
+  serviceProviderName: string;
   /** Unique identifier assigned to a grouping of services. For Cloudflare, this is the subscription or contract ID. */
   subAccountId?: string | null | undefined;
   /** Name assigned to a grouping of services. For Cloudflare, this is the subscription or contract display name. */
   subAccountName?: string | null | undefined;
   /** Tag values for the requested `GroupBy` keys. Omitted when `GroupBy` is not provided. Missing keys are omitted, and key-only tags are returned as boolean `true`. All other tag values are strings. */
-  tags?: BillingUsageGetResultItemTagsMap | null | undefined;
+  tags?: CostAndUsageDataTags | null | undefined;
+  /** The unique identifier for the billable metric in the Cloudflare catalog. For cost billed under a since-archived billable metric this is the metric's catalog public id (a UUID) rather than its usage metric name, so it stays separate from the live metric that replaced it. Cloudflare extension; replaces FOCUS SkuId. */
+  xBillableMetricId: string;
   /** The display name of the billable metric. Cloudflare extension; replaces FOCUS SkuMeter. */
   xBillableMetricName?: string | null | undefined;
   /** The product category the charge belongs to (e.g., "Developer", "Cloudflare One"). Cloudflare extension; replaces FOCUS ServiceCategory. */
@@ -334,325 +362,174 @@ export interface BillingUsageGetResultItem {
   /** The display name of the Cloudflare zone. Omitted when zone is not part of the requested grouping, and for usage measured at contract level. Cloudflare extension. */
   xZoneName?: string | null | undefined;
 }
-export type BillingUsageGetResultList = Array<BillingUsageGetResultItem>;
-export type GetBillingUsageResponse = BillingUsageGetResultList;
-export interface GetMemberRequest {
-  organizationId: string;
-  /** Organization Member ID */
-  memberId: string;
-}
-export type GetMemberResponseMetaMap = { [key: string]: unknown | undefined };
-export type GetMemberResponseStatus = "active" | "pending" | "rejected" | "canceled";
-export type GetMemberResponseUser = CreateMemberResponseUser;
-export type GetMemberResponsePoliciesItemRolesItem = CreateMemberResponsePoliciesItemRolesItem;
-export type GetMemberResponsePoliciesItemRolesList =
-  Array<CreateMemberResponsePoliciesItemRolesItem>;
-export type GetMemberResponsePoliciesItemScopesItemSubsetOfList = Array<unknown>;
-export interface GetMemberResponsePoliciesItemScopesItem {
-  /** An Organization (`com.cloudflare.api.tenant.unit.&lt;tag&gt;`) or Account (`com.cloudflare.api.account.&lt;tag&gt;`) key. */
-  key: string;
-  /** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. */
-  subsetOf?: GetMemberResponsePoliciesItemScopesItemSubsetOfList | null | undefined;
-}
-export type GetMemberResponsePoliciesItemScopesList =
-  Array<GetMemberResponsePoliciesItemScopesItem>;
-export interface GetMemberResponsePoliciesItem {
-  roles: GetMemberResponsePoliciesItemRolesList;
-  scopes: GetMemberResponsePoliciesItemScopesList;
-  /** Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID. */
-  id?: string | null | undefined;
-}
-export type GetMemberResponsePoliciesList = Array<GetMemberResponsePoliciesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetMemberResponse {
-  /** Organization Member ID */
-  id: string;
-  createTime: string;
-  meta: GetMemberResponseMetaMap;
-  status: GetMemberResponseStatus;
-  updateTime: string;
-  user: CreateMemberResponseUser;
-  /** Direct policies of the membership. Present only for DSR members enrolled in Organization Roles. */
-  policies?: GetMemberResponsePoliciesList | null | undefined;
-}
-export interface GetOrganizationRequest {
-  organizationId: string;
-}
-export type GetResponseMetaHierarchyTagsList = Array<string>;
-export type GetResponseMetaTenantFlags = CreateResponseMetaTenantFlags;
-export interface GetResponseMeta {
-  areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
-  /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-  hierarchyTags?: GetResponseMetaHierarchyTagsList | null | undefined;
-  managedBy?: string | null | undefined;
-  /** Enable features for Organizations. */
-  tenantFlags?: CreateResponseMetaTenantFlags | null | undefined;
-  tenantType?: string | null | undefined;
-}
-export type GetResponseParent = CreateResponseParent;
-export type GetResponseProfile = CreateResponseProfile;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetOrganizationResponse {
-  id: string;
-  createTime: string;
-  meta: GetResponseMeta;
-  name: string;
-  parent?: CreateResponseParent | null | undefined;
-  profile?: CreateResponseProfile | null | undefined;
-}
-export interface GetOrganizationAccountRequestAccountPubname {
-  /** (case-insensitive) Filter the list of accounts to where the account_pubname contains a particular string. */
-  contains?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the account_pubname ends with a particular string. */
-  endsWith?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the account_pubname starts with a particular string. */
-  startsWith?: string | undefined;
-}
-export type GetOrganizationAccountRequestDirection = "asc" | "desc";
-export interface GetOrganizationAccountRequestName {
-  /** (case-insensitive) Filter the list of accounts to where the name contains a particular string. */
-  contains?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the name ends with a particular string. */
-  endsWith?: string | undefined;
-  /** (case-insensitive) Filter the list of accounts to where the name starts with a particular string. */
-  startsWith?: string | undefined;
-}
-export type GetOrganizationAccountRequestOrderBy = "account_name";
-export type GetOrganizationAccountRequestStatus = "active" | "deleted";
-export interface GetOrganizationAccountRequest {
-  organizationId: string;
-  accountPubname?: GetOrganizationAccountRequestAccountPubname | undefined;
-  /** Sort direction for the order_by field. Valid values: `asc`, `desc`. Defaults to `asc` when order_by is specified. */
-  direction?: GetOrganizationAccountRequestDirection | (string & {}) | undefined;
-  /** Include Account tags from the resource tag mirror. Omit this parameter to preserve the existing Account response shape. */
-  includeTags?: boolean | undefined;
-  /** Whether to calculate and return the exact result_info.total_size for cursor pagination. Defaults to true. When false, total_size is omitted. page_size and include_total may change between pages; next_page_token remains the authoritative continuation signal. */
-  includeTotal?: boolean | undefined;
-  name?: GetOrganizationAccountRequestName | undefined;
-  /** Field to order results by. Currently supported values: `account_name`. */
-  orderBy?: GetOrganizationAccountRequestOrderBy | (string & {}) | undefined;
-  /** The amount of items to return. Defaults to 10. */
-  pageSize?: number | undefined;
-  /** An opaque token returned from the last list response that when provided will retrieve the next page. */
-  pageToken?: string | undefined;
-  /** Filter accounts by lifecycle status. Defaults to `active`. */
-  status?: GetOrganizationAccountRequestStatus | (string & {}) | undefined;
-  accept?: string | undefined;
-}
-export interface GetOrganizationAccountResultItemTenantAccountSettings {
-  abuseContactEmail: string;
-  accessApprovalExpiry: string;
-  apiAccessEnabled: boolean;
-  /** Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated. */
-  defaultNameservers: string;
-  enforceTwofactor: boolean;
-  /** Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated. */
-  useAccountCustomNsByDefault: boolean;
-}
-export type GetOrganizationAccountResultItemTenantAccountType = "standard" | "enterprise";
-export type GetOrganizationAccountResultItemTenantAccountEnterpriseProvisioningStatus =
-  | "pending"
-  | "completed"
-  | "rejected"
-  | "cancelled";
-export type GetOrganizationAccountResultItemTenantAccountProvisioningMode = "assisted";
-export type GetOrganizationAccountResultItemTenantAccountTagsMap = {
-  [key: string]: string | undefined;
-};
-export interface GetOrganizationAccountResultItemTenantAccount {
-  id: string;
-  createdOn: string;
-  name: string;
-  settings: GetOrganizationAccountResultItemTenantAccountSettings;
-  type: GetOrganizationAccountResultItemTenantAccountType;
-  enterpriseProvisioningStatus?:
-    | GetOrganizationAccountResultItemTenantAccountEnterpriseProvisioningStatus
-    | null
-    | undefined;
-  provisioningMode?:
-    | GetOrganizationAccountResultItemTenantAccountProvisioningMode
-    | null
-    | undefined;
-  /** Account tags, present only when `include_tags=true` is requested. */
-  tags?: GetOrganizationAccountResultItemTenantAccountTagsMap | null | undefined;
-}
-export type GetOrganizationAccountResultItemOrganizationsLegacyAccountAccountType =
-  | "standard"
-  | "enterprise";
-export interface GetOrganizationAccountResultItemOrganizationsLegacyAccountSettings {
-  accessApprovalExpiry: string;
-  apiAccessEnabled: boolean;
-  enforceTwoFactor: boolean;
-  useAccountCustomNsByDefault: boolean;
-}
-export interface GetOrganizationAccountResultItemOrganizationsLegacyAccount {
-  accountPubname: string;
-  accountTag: string;
-  accountType: GetOrganizationAccountResultItemOrganizationsLegacyAccountAccountType;
-  createdOn: string;
-  settings: GetOrganizationAccountResultItemOrganizationsLegacyAccountSettings;
-}
-export type GetOrganizationAccountResultItem =
-  | GetOrganizationAccountResultItemTenantAccount
-  | GetOrganizationAccountResultItemOrganizationsLegacyAccount;
-export type GetOrganizationAccountResultList = Array<GetOrganizationAccountResultItem>;
-export type GetOrganizationAccountResponse = GetOrganizationAccountResultList;
-export interface GetOrganizationProfileRequest {
-  organizationId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetOrganizationProfileResponse {
-  businessAddress: string;
-  businessEmail: string;
-  businessName: string;
-  businessPhone: string;
-  externalMetadata: string;
-}
-export type LogsAuditListRequestIdNotList = Array<string>;
-export interface LogsAuditListRequestId {
-  /** Filters out audit logs by their IDs. */
-  not?: LogsAuditListRequestIdNotList | undefined;
-}
-export type LogsAuditListRequestActionResultNotItem = "success" | "failure";
-export type LogsAuditListRequestActionResultNotList = Array<
-  LogsAuditListRequestActionResultNotItem | (string & {})
+/** Contains the array of cost and usage records. */
+export type GetBillingUsageResponseResult = Array<CostAndUsageData>;
+export type GetBillingUsageResponse = GetBillingUsageResponseResult;
+/** Sets sorting order. */
+export type GetLogAuditRequestDirection = "desc" | "asc";
+export type GetLogAuditRequestActionResultNotItem = "success" | "failure";
+/** Filters out audit logs by whether the action was successful or not. */
+export type GetLogAuditRequestActionResultNot = Array<
+  GetLogAuditRequestActionResultNotItem | (string & {})
 >;
-export interface LogsAuditListRequestActionResult {
+export interface GetLogAuditRequestActionResult {
   /** Filters out audit logs by whether the action was successful or not. */
-  not?: LogsAuditListRequestActionResultNotList | undefined;
+  not?: GetLogAuditRequestActionResultNot | undefined;
 }
-export type LogsAuditListRequestActionTypeNotItem = "create" | "delete" | "view" | "update";
-export type LogsAuditListRequestActionTypeNotList = Array<
-  LogsAuditListRequestActionTypeNotItem | (string & {})
+export type GetLogAuditRequestActionTypeNotItem = "create" | "delete" | "view" | "update";
+/** Filters out audit logs by the action type. */
+export type GetLogAuditRequestActionTypeNot = Array<
+  GetLogAuditRequestActionTypeNotItem | (string & {})
 >;
-export interface LogsAuditListRequestActionType {
+export interface GetLogAuditRequestActionType {
   /** Filters out audit logs by the action type. */
-  not?: LogsAuditListRequestActionTypeNotList | undefined;
+  not?: GetLogAuditRequestActionTypeNot | undefined;
 }
-export type LogsAuditListRequestActorContextNotItem =
+export type GetLogAuditRequestActorContextNotItem =
   | "api"
   | "api_key"
   | "api_token"
   | "dash"
   | "oauth"
   | "origin_ca_key";
-export type LogsAuditListRequestActorContextNotList = Array<
-  LogsAuditListRequestActorContextNotItem | (string & {})
+/** Filters out audit logs by the actor context. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
+export type GetLogAuditRequestActorContextNot = Array<
+  GetLogAuditRequestActorContextNotItem | (string & {})
 >;
-export interface LogsAuditListRequestActorContext {
-  /** Filters out audit logs by the actor context. */
-  not?: LogsAuditListRequestActorContextNotList | undefined;
+export interface GetLogAuditRequestActorContext {
+  /** Filters out audit logs by the actor context. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
+  not?: GetLogAuditRequestActorContextNot | undefined;
 }
-export type LogsAuditListRequestActorEmailNotList = Array<string>;
-export interface LogsAuditListRequestActorEmail {
+/** Filters out audit logs by the actor's email address. */
+export type GetLogAuditRequestActorEmailNot = Array<string>;
+export interface GetLogAuditRequestActorEmail {
   /** Filters out audit logs by the actor's email address. */
-  not?: LogsAuditListRequestActorEmailNotList | undefined;
+  not?: GetLogAuditRequestActorEmailNot | undefined;
 }
-export type LogsAuditListRequestActorIdNotList = Array<string>;
-export interface LogsAuditListRequestActorId {
+/** Filters out audit logs by the actor's user ID. */
+export type GetLogAuditRequestActorIdNot = Array<string>;
+export interface GetLogAuditRequestActorId {
   /** Filters out audit logs by the actor's user ID. */
-  not?: LogsAuditListRequestActorIdNotList | undefined;
+  not?: GetLogAuditRequestActorIdNot | undefined;
 }
-export type LogsAuditListRequestActorIpAddressNotList = Array<string>;
-export interface LogsAuditListRequestActorIpAddress {
+/** Filters out audit logs IP address where the action was initiated. */
+export type GetLogAuditRequestActorIpAddressNot = Array<string>;
+export interface GetLogAuditRequestActorIpAddress {
   /** Filters out audit logs IP address where the action was initiated. */
-  not?: LogsAuditListRequestActorIpAddressNotList | undefined;
+  not?: GetLogAuditRequestActorIpAddressNot | undefined;
 }
-export type LogsAuditListRequestActorTokenIdNotList = Array<string>;
-export interface LogsAuditListRequestActorTokenId {
+/** Filters out audit logs by the API token ID when the actor context is an api_token or oauth. */
+export type GetLogAuditRequestActorTokenIdNot = Array<string>;
+export interface GetLogAuditRequestActorTokenId {
   /** Filters out audit logs by the API token ID when the actor context is an api_token or oauth. */
-  not?: LogsAuditListRequestActorTokenIdNotList | undefined;
+  not?: GetLogAuditRequestActorTokenIdNot | undefined;
 }
-export type LogsAuditListRequestActorTokenNameNotList = Array<string>;
-export interface LogsAuditListRequestActorTokenName {
+/** Filters out audit logs by the API token name when the actor context is an api_token or oauth. */
+export type GetLogAuditRequestActorTokenNameNot = Array<string>;
+export interface GetLogAuditRequestActorTokenName {
   /** Filters out audit logs by the API token name when the actor context is an api_token or oauth. */
-  not?: LogsAuditListRequestActorTokenNameNotList | undefined;
+  not?: GetLogAuditRequestActorTokenNameNot | undefined;
 }
-export type LogsAuditListRequestActorTypeNotItem = "cloudflare_admin" | "system" | "user";
-export type LogsAuditListRequestActorTypeNotList = Array<
-  LogsAuditListRequestActorTypeNotItem | (string & {})
+export type GetLogAuditRequestActorTypeNotItem = "cloudflare_admin" | "system" | "user";
+/** Filters out audit logs by the actor type. */
+export type GetLogAuditRequestActorTypeNot = Array<
+  GetLogAuditRequestActorTypeNotItem | (string & {})
 >;
-export interface LogsAuditListRequestActorType {
+export interface GetLogAuditRequestActorType {
   /** Filters out audit logs by the actor type. */
-  not?: LogsAuditListRequestActorTypeNotList | undefined;
+  not?: GetLogAuditRequestActorTypeNot | undefined;
 }
-export type LogsAuditListRequestDirection = "desc" | "asc";
-export type LogsAuditListRequestRawCfRayIdNotList = Array<string>;
-export interface LogsAuditListRequestRawCfRayId {
+/** Filters out audit logs by their IDs. */
+export type GetLogAuditRequestIdNot = Array<string>;
+export interface GetLogAuditRequestId {
+  /** Filters out audit logs by their IDs. */
+  not?: GetLogAuditRequestIdNot | undefined;
+}
+/** Filters out audit logs by the response CF Ray ID. */
+export type GetLogAuditRequestRawCfRayIdNot = Array<string>;
+export interface GetLogAuditRequestRawCfRayId {
   /** Filters out audit logs by the response CF Ray ID. */
-  not?: LogsAuditListRequestRawCfRayIdNotList | undefined;
+  not?: GetLogAuditRequestRawCfRayIdNot | undefined;
 }
-export type LogsAuditListRequestRawMethodNotList = Array<string>;
-export interface LogsAuditListRequestRawMethod {
+/** Filters out audit logs by the HTTP method for the API call. */
+export type GetLogAuditRequestRawMethodNot = Array<string>;
+export interface GetLogAuditRequestRawMethod {
   /** Filters out audit logs by the HTTP method for the API call. */
-  not?: LogsAuditListRequestRawMethodNotList | undefined;
+  not?: GetLogAuditRequestRawMethodNot | undefined;
 }
-export type LogsAuditListRequestRawStatusCodeNotList = Array<number>;
-export interface LogsAuditListRequestRawStatusCode {
+/** Filters out audit logs by the response status code that was returned. */
+export type GetLogAuditRequestRawStatusCodeNot = Array<number>;
+export interface GetLogAuditRequestRawStatusCode {
   /** Filters out audit logs by the response status code that was returned. */
-  not?: LogsAuditListRequestRawStatusCodeNotList | undefined;
+  not?: GetLogAuditRequestRawStatusCodeNot | undefined;
 }
-export type LogsAuditListRequestRawUriNotList = Array<string>;
-export interface LogsAuditListRequestRawUri {
+/** Filters out audit logs by the request URI. */
+export type GetLogAuditRequestRawUriNot = Array<string>;
+export interface GetLogAuditRequestRawUri {
   /** Filters out audit logs by the request URI. */
-  not?: LogsAuditListRequestRawUriNotList | undefined;
+  not?: GetLogAuditRequestRawUriNot | undefined;
 }
-export type LogsAuditListRequestResourceIdNotList = Array<string>;
-export interface LogsAuditListRequestResourceId {
+/** Filters out audit logs by the resource ID. */
+export type GetLogAuditRequestResourceIdNot = Array<string>;
+export interface GetLogAuditRequestResourceId {
   /** Filters out audit logs by the resource ID. */
-  not?: LogsAuditListRequestResourceIdNotList | undefined;
+  not?: GetLogAuditRequestResourceIdNot | undefined;
 }
-export type LogsAuditListRequestResourceProductNotList = Array<string>;
-export interface LogsAuditListRequestResourceProduct {
+/** Filters out audit logs by the Cloudflare product associated with the changed resource. */
+export type GetLogAuditRequestResourceProductNot = Array<string>;
+export interface GetLogAuditRequestResourceProduct {
   /** Filters out audit logs by the Cloudflare product associated with the changed resource. */
-  not?: LogsAuditListRequestResourceProductNotList | undefined;
+  not?: GetLogAuditRequestResourceProductNot | undefined;
 }
-export type LogsAuditListRequestResourceScopeNotItem = "organizations";
-export type LogsAuditListRequestResourceScopeNotList = Array<
-  LogsAuditListRequestResourceScopeNotItem | (string & {})
->;
-export interface LogsAuditListRequestResourceScope {
-  /** Filters out audit logs by the resource scope, specifying whether the resource is associated with an organization. */
-  not?: LogsAuditListRequestResourceScopeNotList | undefined;
-}
-export type LogsAuditListRequestResourceTypeNotList = Array<string>;
-export interface LogsAuditListRequestResourceType {
+/** Filters out audit logs based on the unique type of resource changed by the action. */
+export type GetLogAuditRequestResourceTypeNot = Array<string>;
+export interface GetLogAuditRequestResourceType {
   /** Filters out audit logs based on the unique type of resource changed by the action. */
-  not?: LogsAuditListRequestResourceTypeNotList | undefined;
+  not?: GetLogAuditRequestResourceTypeNot | undefined;
 }
-export interface ListLogAuditsRequest {
+export type GetLogAuditRequestResourceScopeNotItem = "organizations";
+/** Filters out audit logs by the resource scope, specifying whether the resource is associated with an organization. */
+export type GetLogAuditRequestResourceScopeNot = Array<
+  GetLogAuditRequestResourceScopeNotItem | (string & {})
+>;
+export interface GetLogAuditRequestResourceScope {
+  /** Filters out audit logs by the resource scope, specifying whether the resource is associated with an organization. */
+  not?: GetLogAuditRequestResourceScopeNot | undefined;
+}
+export interface GetLogAuditRequest {
   /** The unique id that identifies the organization. */
   organizationId: string;
-  /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
-  before: string;
   /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
   since: string;
-  id?: LogsAuditListRequestId | undefined;
-  actionResult?: LogsAuditListRequestActionResult | undefined;
-  actionType?: LogsAuditListRequestActionType | undefined;
-  actorContext?: LogsAuditListRequestActorContext | undefined;
-  actorEmail?: LogsAuditListRequestActorEmail | undefined;
-  actorId?: LogsAuditListRequestActorId | undefined;
-  actorIpAddress?: LogsAuditListRequestActorIpAddress | undefined;
-  actorTokenId?: LogsAuditListRequestActorTokenId | undefined;
-  actorTokenName?: LogsAuditListRequestActorTokenName | undefined;
-  actorType?: LogsAuditListRequestActorType | undefined;
-  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
-  cursor?: string | undefined;
+  /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
+  before: string;
   /** Sets sorting order. */
-  direction?: LogsAuditListRequestDirection | (string & {}) | undefined;
+  direction?: GetLogAuditRequestDirection | (string & {}) | undefined;
   /** The number limits the objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
   limit?: number | undefined;
-  rawCfRayId?: LogsAuditListRequestRawCfRayId | undefined;
-  rawMethod?: LogsAuditListRequestRawMethod | undefined;
-  rawStatusCode?: LogsAuditListRequestRawStatusCode | undefined;
-  rawUri?: LogsAuditListRequestRawUri | undefined;
-  resourceId?: LogsAuditListRequestResourceId | undefined;
-  resourceProduct?: LogsAuditListRequestResourceProduct | undefined;
-  resourceScope?: LogsAuditListRequestResourceScope | undefined;
-  resourceType?: LogsAuditListRequestResourceType | undefined;
+  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
+  cursor?: string | undefined;
+  actionResult?: GetLogAuditRequestActionResult | undefined;
+  actionType?: GetLogAuditRequestActionType | undefined;
+  actorContext?: GetLogAuditRequestActorContext | undefined;
+  actorEmail?: GetLogAuditRequestActorEmail | undefined;
+  actorId?: GetLogAuditRequestActorId | undefined;
+  actorIpAddress?: GetLogAuditRequestActorIpAddress | undefined;
+  actorTokenId?: GetLogAuditRequestActorTokenId | undefined;
+  actorTokenName?: GetLogAuditRequestActorTokenName | undefined;
+  actorType?: GetLogAuditRequestActorType | undefined;
+  id?: GetLogAuditRequestId | undefined;
+  rawCfRayId?: GetLogAuditRequestRawCfRayId | undefined;
+  rawMethod?: GetLogAuditRequestRawMethod | undefined;
+  rawStatusCode?: GetLogAuditRequestRawStatusCode | undefined;
+  rawUri?: GetLogAuditRequestRawUri | undefined;
+  resourceId?: GetLogAuditRequestResourceId | undefined;
+  resourceProduct?: GetLogAuditRequestResourceProduct | undefined;
+  resourceType?: GetLogAuditRequestResourceType | undefined;
+  resourceScope?: GetLogAuditRequestResourceScope | undefined;
 }
-export interface LogsAuditListResultItemAction {
+/** Provides information about the action performed. */
+export interface AuditLogAction {
   /** A short description of the action performed. */
   description?: string | null | undefined;
   /** The result of the action, indicating success or failure. */
@@ -662,21 +539,24 @@ export interface LogsAuditListResultItemAction {
   /** A short string that describes the action that was performed. */
   type?: string | null | undefined;
 }
-export type LogsAuditListResultItemActorContext =
+/** The context in which the action was initiated. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
+export type AuditLogsV2OrgActorContext =
   | "api"
   | "api_key"
   | "api_token"
   | "dash"
   | "oauth"
   | "origin_ca_key";
-export type LogsAuditListResultItemActorType = "cloudflare_admin" | "system" | "user";
-export interface LogsAuditListResultItemActor {
-  /** The ID of the actor who performed the action. If a user performed the action, this will be their User ID. */
-  id?: string | null | undefined;
-  /** The context in which the action was initiated. */
-  context?: LogsAuditListResultItemActorContext | null | undefined;
+/** The type of actor. */
+export type AuditLogsV2OrgActorType = "cloudflare_admin" | "system" | "user";
+/** Provides details about the actor who performed the action. */
+export interface AuditLogsV2OrgActor {
+  /** The context in which the action was initiated. - `api`: The action was performed through the API. The specific credential type was not recorded. - `api_key`: The action was authenticated with a Cloudflare Global API Key. - `api_token`: The action was authenticated with an API token. - `dash`: The action was performed through the Cloudflare dashboard. - `oauth`: The action was authenticated with an OAuth token. - `origin_ca_key`: The action was authenticated with an Origin CA key. */
+  context?: AuditLogsV2OrgActorContext | null | undefined;
   /** The email of the actor who performed the action. */
   email?: string | null | undefined;
+  /** The ID of the actor who performed the action. If a user performed the action, this will be their User ID. */
+  id?: string | null | undefined;
   /** The IP address of the request that performed the action. */
   ipAddress?: string | null | undefined;
   /** The API token ID when the actor context is an api_token or oauth. */
@@ -684,13 +564,15 @@ export interface LogsAuditListResultItemActor {
   /** The API token name when the actor context is an api_token or oauth. */
   tokenName?: string | null | undefined;
   /** The type of actor. */
-  type?: LogsAuditListResultItemActorType | null | undefined;
+  type?: AuditLogsV2OrgActorType | null | undefined;
 }
-export interface LogsAuditListResultItemOrganization {
+/** Contains organization related information. */
+export interface AuditLogsV2OrgOrganization {
   /** A unique identifier for the organization. */
   id?: string | null | undefined;
 }
-export interface LogsAuditListResultItemRaw {
+/** Provides raw information about the request and response. */
+export interface AuditLogRaw {
   /** The Cloudflare Ray ID for the request. */
   cfRayId?: string | null | undefined;
   /** The HTTP method of the request. */
@@ -702,7 +584,8 @@ export interface LogsAuditListResultItemRaw {
   /** The client's user agent string sent with the request. */
   userAgent?: string | null | undefined;
 }
-export interface LogsAuditListResultItemResource {
+/** Provides details about the affected resource. */
+export interface AuditLogsV2OrgResource {
   /** The unique identifier for the affected resource. */
   id?: string | null | undefined;
   /** The Cloudflare product associated with the resource. */
@@ -714,260 +597,481 @@ export interface LogsAuditListResultItemResource {
   /** The type of the resource. */
   type?: string | null | undefined;
 }
-export interface LogsAuditListResultItem {
+export interface AuditLogsV2Org {
+  /** Provides information about the action performed. */
+  action?: AuditLogAction | null | undefined;
+  /** Provides details about the actor who performed the action. */
+  actor?: AuditLogsV2OrgActor | null | undefined;
   /** A unique identifier for the audit log entry. */
   id?: string | null | undefined;
-  /** Provides information about the action performed. */
-  action?: LogsAuditListResultItemAction | null | undefined;
-  /** Provides details about the actor who performed the action. */
-  actor?: LogsAuditListResultItemActor | null | undefined;
   /** Contains organization related information. */
-  organization?: LogsAuditListResultItemOrganization | null | undefined;
+  organization?: AuditLogsV2OrgOrganization | null | undefined;
   /** Provides raw information about the request and response. */
-  raw?: LogsAuditListResultItemRaw | null | undefined;
+  raw?: AuditLogRaw | null | undefined;
   /** Provides details about the affected resource. */
-  resource?: LogsAuditListResultItemResource | null | undefined;
+  resource?: AuditLogsV2OrgResource | null | undefined;
 }
-export type LogsAuditListResultList = Array<LogsAuditListResultItem>;
-export interface ListLogAuditsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: LogsAuditListResultList;
+export type GetLogAuditResponseResult = Array<AuditLogsV2Org>;
+export interface GetLogAuditResponse {
+  result: GetLogAuditResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ListMembersRequestStatus = "active" | "pending" | "rejected" | "canceled";
-export type ListMembersRequestStatusList = Array<ListMembersRequestStatus | (string & {})>;
-export interface ListMembersRequestUser {
-  /** Filter the list of memberships for a specific email that ends with a substring. */
-  email?: string | undefined;
-}
-export interface ListMembersRequest {
-  organizationId: string;
-  /** The amount of items to return. Defaults to 10. */
-  pageSize?: number | undefined;
-  /** An opaque token returned from the last list response that when provided will retrieve the next page. */
-  pageToken?: string | undefined;
-  /** Filter the list of memberships by membership status. Defaults to `active`, `pending`, and `rejected`; pass `canceled` explicitly to include canceled memberships. */
-  status?: ListMembersRequestStatusList | undefined;
-  user?: ListMembersRequestUser | undefined;
-}
-export type ListMembersResultItemMetaMap = { [key: string]: unknown | undefined };
-export type ListMembersResultItemStatus = "active" | "pending" | "rejected" | "canceled";
-export type ListMembersResultItemUser = CreateMemberResponseUser;
-export type ListMembersResultItemPoliciesItemRolesItem = CreateMemberResponsePoliciesItemRolesItem;
-export type ListMembersResultItemPoliciesItemRolesList =
-  Array<CreateMemberResponsePoliciesItemRolesItem>;
-export type ListMembersResultItemPoliciesItemScopesItemSubsetOfList = Array<unknown>;
-export interface ListMembersResultItemPoliciesItemScopesItem {
-  /** An Organization (`com.cloudflare.api.tenant.unit.&lt;tag&gt;`) or Account (`com.cloudflare.api.account.&lt;tag&gt;`) key. */
-  key: string;
-  /** The route Organization for Account scopes. Optional in requests and always returned for Account scopes. */
-  subsetOf?: ListMembersResultItemPoliciesItemScopesItemSubsetOfList | null | undefined;
-}
-export type ListMembersResultItemPoliciesItemScopesList =
-  Array<ListMembersResultItemPoliciesItemScopesItem>;
-export interface ListMembersResultItemPoliciesItem {
-  roles: ListMembersResultItemPoliciesItemRolesList;
-  scopes: ListMembersResultItemPoliciesItemScopesList;
-  /** Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID. */
-  id?: string | null | undefined;
-}
-export type ListMembersResultItemPoliciesList = Array<ListMembersResultItemPoliciesItem>;
-export interface ListMembersResultItem {
-  /** Organization Member ID */
-  id: string;
-  createTime: string;
-  meta: ListMembersResultItemMetaMap;
-  status: ListMembersResultItemStatus;
-  updateTime: string;
-  user: CreateMemberResponseUser;
-  /** Direct policies of the membership. Present only for DSR members enrolled in Organization Roles. */
-  policies?: ListMembersResultItemPoliciesList | null | undefined;
-}
-export type ListMembersResultList = Array<ListMembersResultItem>;
-export type ListMembersResponse = ListMembersResultList;
-export type ListRequestIdList = Array<string>;
-export interface ListRequestContaining {
-  /** Filter the list of organizations to the ones that contain this particular account. */
-  account?: string | undefined;
-  /** Filter the list of organizations to the ones that contain this particular organization. */
-  organization?: string | undefined;
-  /** Filter the list of organizations to the ones that contain this particular user. */
-  user?: string | undefined;
-}
-export type ListRequestDirection = "asc" | "desc";
-export interface ListRequestMember {
-  /** Filter organizations to those where the given user, by email, is an active member of that exact organization. This does not include hierarchy-derived access. */
-  email?: string | undefined;
-}
-export interface ListRequestName {
-  /** (case-insensitive) Filter the list of organizations to where the name contains a particular string. */
-  contains?: string | undefined;
-  /** (case-insensitive) Filter the list of organizations to where the name ends with a particular string. */
-  endsWith?: string | undefined;
-  /** (case-insensitive) Filter the list of organizations to where the name starts with a particular string. */
-  startsWith?: string | undefined;
-}
-export type ListRequestOrderBy = "name";
-export interface ListRequestParent {
-  /** Filter the list of organizations to the ones that are a sub-organization of the specified organization. */
-  id?: string | undefined;
-}
-export interface ListOrganizationsRequest {
-  /** Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements by repeating the query value. */
-  id?: ListRequestIdList | undefined;
-  containing?: ListRequestContaining | undefined;
-  /** Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is specified. */
-  direction?: ListRequestDirection | (string & {}) | undefined;
-  member?: ListRequestMember | undefined;
-  name?: ListRequestName | undefined;
-  /** Field to order results by. Currently supported values: `name`. When not specified, results are ordered by hierarchy. */
-  orderBy?: ListRequestOrderBy | (string & {}) | undefined;
-  /** The amount of items to return. Defaults to 10. */
-  pageSize?: number | undefined;
-  /** An opaque token returned from the last list response that when provided will retrieve the next page. */
-  pageToken?: string | undefined;
-  parent?: ListRequestParent | undefined;
-}
-export type ListResultItemMetaHierarchyTagsList = Array<string>;
-export type ListResultItemMetaTenantFlags = CreateResponseMetaTenantFlags;
-export interface ListResultItemMeta {
-  areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
-  /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-  hierarchyTags?: ListResultItemMetaHierarchyTagsList | null | undefined;
-  managedBy?: string | null | undefined;
-  /** Enable features for Organizations. */
-  tenantFlags?: CreateResponseMetaTenantFlags | null | undefined;
-  tenantType?: string | null | undefined;
-}
-export type ListResultItemParent = CreateResponseParent;
-export type ListResultItemProfile = CreateResponseProfile;
-export interface ListResultItem {
-  id: string;
-  createTime: string;
-  meta: ListResultItemMeta;
-  name: string;
-  parent?: CreateResponseParent | null | undefined;
-  profile?: CreateResponseProfile | null | undefined;
-}
-export type ListResultList = Array<ListResultItem>;
-export interface ListOrganizationsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type LogsAuditHistoryRequestDirection = "desc" | "asc";
-export interface LogsAuditHistoryRequest {
+/** Sets sorting order. */
+export type GetLogAuditHistoryRequestDirection = "desc" | "asc";
+export interface GetLogAuditHistoryRequest {
   /** The unique ID that identifies the organization. */
   organizationId: string;
   /** The ID of the audit log to fetch resource history for. */
   id: string;
   /** RFC3339 timestamp of the source audit log entry's action time. Used to narrow the source-entry lookup window. Provide the `action.time` value from the audit log identified by `id`. */
   actionTime: string;
-  /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
-  before: string;
   /** Limits the returned results to logs newer than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
   since: string;
-  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
-  cursor?: string | undefined;
+  /** Limits the returned results to logs older than the specified date. This can be a date string 2019-04-30 (interpreted in UTC) or an absolute timestamp that conforms to RFC3339. */
+  before: string;
   /** Sets sorting order. */
-  direction?: LogsAuditHistoryRequestDirection | (string & {}) | undefined;
+  direction?: GetLogAuditHistoryRequestDirection | (string & {}) | undefined;
   /** The number limits the objects to return. The cursor attribute may be used to iterate over the next batch of objects if there are more than the limit. */
   limit?: number | undefined;
+  /** The cursor is an opaque token used to paginate through large sets of records. It indicates the position from which to continue when requesting the next set of records. A valid cursor value can be obtained from the cursor object in the result_info structure of a previous response. */
+  cursor?: string | undefined;
 }
-export type LogsAuditHistoryResultItemAction = LogsAuditListResultItemAction;
-export type LogsAuditHistoryResultItemActorContext =
-  | "api"
-  | "api_key"
-  | "api_token"
-  | "dash"
-  | "oauth"
-  | "origin_ca_key";
-export type LogsAuditHistoryResultItemActorType = "cloudflare_admin" | "system" | "user";
-export interface LogsAuditHistoryResultItemActor {
-  /** The ID of the actor who performed the action. If a user performed the action, this will be their User ID. */
-  id?: string | null | undefined;
-  /** The context in which the action was initiated. */
-  context?: LogsAuditHistoryResultItemActorContext | null | undefined;
-  /** The email of the actor who performed the action. */
-  email?: string | null | undefined;
-  /** The IP address of the request that performed the action. */
-  ipAddress?: string | null | undefined;
-  /** The API token ID when the actor context is an api_token or oauth. */
-  tokenId?: string | null | undefined;
-  /** The API token name when the actor context is an api_token or oauth. */
-  tokenName?: string | null | undefined;
-  /** The type of actor. */
-  type?: LogsAuditHistoryResultItemActorType | null | undefined;
+export type GetLogAuditHistoryResponseResult = Array<AuditLogsV2Org>;
+export interface GetLogAuditHistoryResponse {
+  result: GetLogAuditHistoryResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
-export type LogsAuditHistoryResultItemOrganization = LogsAuditListResultItemOrganization;
-export type LogsAuditHistoryResultItemRaw = LogsAuditListResultItemRaw;
-export type LogsAuditHistoryResultItemResource = LogsAuditListResultItemResource;
-export interface LogsAuditHistoryResultItem {
-  /** A unique identifier for the audit log entry. */
-  id?: string | null | undefined;
-  /** Provides information about the action performed. */
-  action?: LogsAuditListResultItemAction | null | undefined;
-  /** Provides details about the actor who performed the action. */
-  actor?: LogsAuditHistoryResultItemActor | null | undefined;
-  /** Contains organization related information. */
-  organization?: LogsAuditListResultItemOrganization | null | undefined;
-  /** Provides raw information about the request and response. */
-  raw?: LogsAuditListResultItemRaw | null | undefined;
-  /** Provides details about the affected resource. */
-  resource?: LogsAuditListResultItemResource | null | undefined;
-}
-export type LogsAuditHistoryResultList = Array<LogsAuditHistoryResultItem>;
-export type LogsAuditHistoryResponse = LogsAuditHistoryResultList;
-export interface PutOrganizationProfileRequest {
+export interface GetMemberRequest {
   organizationId: string;
-  businessAddress?: string | undefined;
-  businessEmail?: string | undefined;
-  businessName?: string | undefined;
-  businessPhone?: string | undefined;
-  externalMetadata?: string | undefined;
+  /** Organization Member ID */
+  memberId: string;
 }
-export interface PutOrganizationProfileResponse {}
+export type GetMemberResponseMeta = { [key: string]: unknown | undefined };
+/** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+export type GetMemberResponsePolicies = Array<MemberPolicy>;
+export type GetMemberResponseStatus = "active" | "pending" | "rejected" | "canceled";
+export interface GetMemberResponse {
+  createTime: string;
+  /** Organization Member ID */
+  id: string;
+  meta: GetMemberResponseMeta;
+  /** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
+  policies?: GetMemberResponsePolicies | null | undefined;
+  status: GetMemberResponseStatus;
+  updateTime: string;
+  user: MemberSubjectUser;
+}
+export interface GetOrganizationRequest {
+  /** The ID of the organization to retrieve. */
+  organizationId: string;
+}
+/** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+export type GetOrganizationResponseMetaHierarchyTags = Array<string>;
+export interface GetOrganizationResponseMeta {
+  areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
+  /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+  hierarchyTags?: GetOrganizationResponseMetaHierarchyTags | null | undefined;
+  managedBy?: string | null | undefined;
+  /** Enable features for Organizations. */
+  tenantFlags?: OrganizationFlags | null | undefined;
+  tenantType?: string | null | undefined;
+  [key: string]: unknown;
+}
+export type GetOrganizationResponseParent = CreateOrganizationResponseParent;
+export interface GetOrganizationResponse {
+  createTime: string;
+  id: string;
+  meta: GetOrganizationResponseMeta;
+  name: string;
+  parent?: CreateOrganizationResponseParent | null | undefined;
+  profile?: OrganizationsProfile | null | undefined;
+}
+export interface GetProfileRequest {
+  /** The ID of the organization to retrieve a profile for. */
+  organizationId: string;
+}
+export interface GetProfileResponse {
+  businessAddress: string;
+  businessEmail: string;
+  businessName: string;
+  businessPhone: string;
+  externalMetadata: string;
+}
+export type ListAccountsRequestStatus = "active" | "deleted";
+export type ListAccountsRequestOrderBy = "account_name";
+export type ListAccountsRequestDirection = "asc" | "desc";
+export interface ListAccountsRequestAccountPubname {
+  /** (case-insensitive) Filter the list of accounts to where the account_pubname starts with a particular string. */
+  startsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the account_pubname ends with a particular string. */
+  endsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the account_pubname contains a particular string. */
+  contains?: string | undefined;
+}
+export interface ListAccountsRequestName {
+  /** (case-insensitive) Filter the list of accounts to where the name starts with a particular string. */
+  startsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the name ends with a particular string. */
+  endsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of accounts to where the name contains a particular string. */
+  contains?: string | undefined;
+}
+export interface ListAccountsRequest {
+  /** The ID of the organization to retrieve a list of accounts for. */
+  organizationId: string;
+  /** Filter accounts by lifecycle status. Defaults to `active`. */
+  status?: ListAccountsRequestStatus | (string & {}) | undefined;
+  /** Field to order results by. Currently supported values: `account_name`. */
+  orderBy?: ListAccountsRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction for the order_by field. Valid values: `asc`, `desc`. Defaults to `asc` when order_by is specified. */
+  direction?: ListAccountsRequestDirection | (string & {}) | undefined;
+  /** Include Account tags from the resource tag mirror. Omit this parameter to preserve the existing Account response shape. */
+  includeTags?: boolean | undefined;
+  /** Whether to calculate and return the exact result_info.total_size for cursor pagination. Defaults to true. When false, total_size is omitted. page_size and include_total may change between pages; next_page_token remains the authoritative continuation signal. */
+  includeTotal?: boolean | undefined;
+  /** When true, returns the accounts attached to the organization and to every sub-organization below it, at any depth. Use `parent_organization_id` on each account to see where it is attached. Only active sub-organizations contribute accounts: the accounts attached directly to a deleted sub-organization are omitted, even with `status=deleted`, but active sub-organizations below it are still included. Page tokens from a subtree listing (`true`) cannot be used in a direct listing (`false` or omitted), or the reverse. Does not apply to `GET /tenants/{tenant_id}/accounts`. Defaults to false. */
+  includeDescendants?: boolean | undefined;
+  /** An opaque token returned from the last list response that when provided will retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token. */
+  pageToken?: string | undefined;
+  /** The amount of items to return. Defaults to 10. */
+  pageSize?: number | undefined;
+  accountPubname?: ListAccountsRequestAccountPubname | undefined;
+  name?: ListAccountsRequestName | undefined;
+  /** Request `application/json; legacy=true` for the LegacyAccount representation. */
+  accept?: string | undefined;
+}
+export type OrganizationsAccountEnterpriseProvisioningStatus =
+  | "pending"
+  | "completed"
+  | "rejected"
+  | "cancelled";
+export type OrganizationsAccountProvisioningMode = "assisted";
+export interface OrganizationsAccountSettings {
+  abuseContactEmail: string | null;
+  accessApprovalExpiry: string | null;
+  apiAccessEnabled: boolean | null;
+  /** Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated. */
+  defaultNameservers: string | null;
+  enforceTwofactor: boolean | null;
+  /** Use [DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-an-account-list-dns-settings) instead. Deprecated. */
+  useAccountCustomNsByDefault: boolean | null;
+}
+/** Account tags, present only when `include_tags=true` is requested. */
+export type OrganizationsAccountTags = { [key: string]: string | undefined };
+export type OrganizationsAccountType = "standard" | "enterprise";
+export interface OrganizationsAccount {
+  createdOn: string;
+  enterpriseProvisioningStatus?:
+    | OrganizationsAccountEnterpriseProvisioningStatus
+    | null
+    | undefined;
+  id: string;
+  name: string | null;
+  /** ID of the organization the account is directly attached to. Not included in the LegacyAccount representation. */
+  parentOrganizationId?: string | null | undefined;
+  provisioningMode?: OrganizationsAccountProvisioningMode | null | undefined;
+  settings: OrganizationsAccountSettings;
+  /** Account tags, present only when `include_tags=true` is requested. */
+  tags?: OrganizationsAccountTags | null | undefined;
+  type: OrganizationsAccountType;
+}
+export type LegacyAccountType = "standard" | "enterprise";
+export interface LegacyAccountSettings {
+  accessApprovalExpiry: string | null;
+  apiAccessEnabled: boolean;
+  enforceTwoFactor: boolean;
+  useAccountCustomNsByDefault: boolean;
+}
+export interface LegacyAccount {
+  accountPubname: string | null;
+  accountTag: string;
+  accountType: LegacyAccountType;
+  createdOn: string;
+  settings: LegacyAccountSettings;
+}
+export type ListAccountsResponseResultItem = OrganizationsAccount | LegacyAccount;
+export type ListAccountsResponseResult = Array<ListAccountsResponseResultItem>;
+export type ListAccountsResponse = ListAccountsResponseResult;
+export type ListMembersRequestStatusItem = "active" | "pending" | "rejected" | "canceled";
+export type ListMembersRequestStatus = Array<ListMembersRequestStatusItem | (string & {})>;
+export interface ListMembersRequestUserEmail {
+  /** Filter the list of memberships for a specific email that contains a substring. */
+  contains?: string | undefined;
+  /** Filter the list of memberships for a specific email that starts with a substring. */
+  startsWith?: string | undefined;
+  /** Filter the list of memberships for a specific email that ends with a substring. */
+  endsWith?: string | undefined;
+}
+export interface ListMembersRequestUser {
+  email?: ListMembersRequestUserEmail | undefined;
+}
+export interface ListMembersRequest {
+  organizationId: string;
+  /** Filter the list of memberships by membership status. Defaults to `active`, `pending`, and `rejected`; pass `canceled` explicitly to include canceled memberships. */
+  status?: ListMembersRequestStatus | undefined;
+  /** An opaque token returned from the last list response that when provided will retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token. */
+  pageToken?: string | undefined;
+  /** The amount of items to return. Defaults to 10. */
+  pageSize?: number | undefined;
+  user?: ListMembersRequestUser | undefined;
+}
+export type ListMembersResponseResult = Array<OrganizationsMember>;
+export type ListMembersResponse = ListMembersResponseResult;
+export type ListOrganizationsRequestId = Array<string>;
+export type ListOrganizationsRequestOrderBy = "name";
+export type ListOrganizationsRequestDirection = "asc" | "desc";
+export interface ListOrganizationsRequestName {
+  /** (case-insensitive) Filter the list of organizations to where the name starts with a particular string. */
+  startsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of organizations to where the name ends with a particular string. */
+  endsWith?: string | undefined;
+  /** (case-insensitive) Filter the list of organizations to where the name contains a particular string. */
+  contains?: string | undefined;
+}
+export interface ListOrganizationsRequestContaining {
+  /** Filter the list of organizations to the ones that contain this particular account. */
+  account?: string | undefined;
+  /** Filter the list of organizations to the ones that contain this particular user. IMPORTANT: Just because an organization "contains" a user is not a representation of any authorization or privilege to manage any resources therein. An organization "containing" a user simply means the user is managed by that organization. */
+  user?: string | undefined;
+  /** Filter the list of organizations to the ones that contain this particular organization. */
+  organization?: string | undefined;
+}
+export type ListOrganizationsRequestParentIdNull = "null";
+/** Filter the list of organizations to the ones that are a sub-organization of the specified organization. "null" is a valid value to provide for this parameter. It means "where an organization has no parent (i.e. it is a 'root' organization)." */
+export type ListOrganizationsRequestParentId =
+  | string
+  | ListOrganizationsRequestParentIdNull
+  | (string & {});
+export interface ListOrganizationsRequestParent {
+  /** Filter the list of organizations to the ones that are a sub-organization of the specified organization. "null" is a valid value to provide for this parameter. It means "where an organization has no parent (i.e. it is a 'root' organization)." */
+  id?: ListOrganizationsRequestParentId | undefined;
+}
+export interface ListOrganizationsRequestMember {
+  /** Filter organizations to those where the given user, by email, is an active member of that exact organization. This does not include hierarchy-derived access. */
+  email?: string | undefined;
+}
+export interface ListOrganizationsRequest {
+  /** Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements by repeating the query value. */
+  id?: ListOrganizationsRequestId | undefined;
+  /** Field to order results by. Currently supported values: `name`. When not specified, results are ordered by hierarchy. */
+  orderBy?: ListOrganizationsRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction for the `order_by` field. Defaults to `asc` when `order_by` is specified. */
+  direction?: ListOrganizationsRequestDirection | (string & {}) | undefined;
+  /** An opaque token returned from the last list response that when provided will retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token. */
+  pageToken?: string | undefined;
+  /** The amount of items to return. Defaults to 10. */
+  pageSize?: number | undefined;
+  name?: ListOrganizationsRequestName | undefined;
+  containing?: ListOrganizationsRequestContaining | undefined;
+  parent?: ListOrganizationsRequestParent | undefined;
+  member?: ListOrganizationsRequestMember | undefined;
+}
+/** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+export type OrganizationMetaHierarchyTags = Array<string>;
+export interface OrganizationMeta {
+  areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
+  /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+  hierarchyTags?: OrganizationMetaHierarchyTags | null | undefined;
+  managedBy?: string | null | undefined;
+  /** Enable features for Organizations. */
+  tenantFlags?: OrganizationFlags | null | undefined;
+  tenantType?: string | null | undefined;
+  [key: string]: unknown;
+}
+export type OrganizationParent = CreateOrganizationResponseParent;
+/** References an Organization in the Cloudflare data model. */
+export interface Organization {
+  createTime: string;
+  id: string;
+  meta: OrganizationMeta;
+  name: string;
+  parent?: CreateOrganizationResponseParent | null | undefined;
+  profile?: OrganizationsProfile | null | undefined;
+}
+export type ListOrganizationsResponseResult = Array<Organization>;
+export interface ListOrganizationsResponse {
+  result: ListOrganizationsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ShareStatus = "active" | "deleting" | "deleted";
+export type ListSharesRequestOrder = "name" | "created";
+export type ListSharesRequestDirection = "asc" | "desc";
+export interface ListSharesRequest {
+  /** Organization identifier. */
+  organizationId: string;
+  /** Filter shares by status. */
+  status?: ShareStatus | (string & {}) | undefined;
+  /** Order shares by values in the given field. */
+  order?: ListSharesRequestOrder | (string & {}) | undefined;
+  /** Direction to sort objects. */
+  direction?: ListSharesRequestDirection | (string & {}) | undefined;
+  /** Page number. Defaults to `1` when omitted. */
+  page?: number | undefined;
+  /** Number of objects to return per page. Defaults to `20` when omitted. */
+  perPage?: number | undefined;
+}
+export type ShareKind = "sent" | "received";
+/** Resource Type. */
+export type ResourceType =
+  | "custom-ruleset"
+  | "gateway-policy"
+  | "gateway-destination-ip"
+  | "gateway-block-page-settings"
+  | "gateway-extended-email-matching"
+  | "idp-federation-grant"
+  | "trust-grant";
+/** Resource Status. */
+export type ResourceStatus = "active" | "deleting" | "deleted";
+export interface ShareResourceObject {
+  /** When the object was created. */
+  created: string;
+  /** Share Resource identifier. */
+  id: string;
+  /** Resource Metadata. */
+  meta: unknown;
+  /** When the object was last modified. */
+  modified: string;
+  /** Account identifier. */
+  resourceAccountId: string;
+  /** Identifier assigned by the service that owns the shared resource. */
+  resourceId: string;
+  /** Resource Type. */
+  resourceType: ResourceType;
+  /** Resource Version. */
+  resourceVersion: number;
+  /** Resource Status. */
+  status: ResourceStatus;
+}
+/** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
+export type ShareObjectResources = Array<ShareResourceObject>;
+/** Tags associated with the share. */
+export type ShareTags = { [key: string]: string | undefined };
+export type ShareTargetType = "account" | "organization";
+export interface ShareObject {
+  /** Account identifier. */
+  accountId: string;
+  /** The display name of an account. */
+  accountName: string;
+  /** The number of recipients in the 'associated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
+  associatedRecipientCount?: number | null | undefined;
+  /** The number of recipients in the 'associating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
+  associatingRecipientCount?: number | null | undefined;
+  /** When the object was created. */
+  created: string;
+  /** The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
+  disassociatedRecipientCount?: number | null | undefined;
+  /** The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include_recipient_counts' parameter. */
+  disassociatingRecipientCount?: number | null | undefined;
+  /** Share identifier tag. */
+  id: string;
+  kind?: ShareKind | null | undefined;
+  /** When the object was last modified. */
+  modified: string;
+  /** The name of the share. */
+  name: string;
+  /** Organization identifier. */
+  organizationId: string;
+  /** A list of resources that are part of the share. This field is only included when requested via the 'include_resources' parameter. */
+  resources?: ShareObjectResources | null | undefined;
+  status: ShareStatus;
+  /** Tags associated with the share. Included in create and update responses when tags are supplied, and in read responses when the `include_tags_from` parameter is set. */
+  tags?: ShareTags | null | undefined;
+  targetType: ShareTargetType;
+}
+export type ListSharesResponseResult = Array<ShareObject>;
+export interface ListSharesResponse {
+  result: ListSharesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type UpdateInviteRequestStatus = "accept" | "reject";
+export interface UpdateInviteRequest {
+  /** The ID of the organization associated with the invitation. */
+  organizationId: string;
+  /** The invitation code to accept or reject. */
+  memberCode: string;
+  status: UpdateInviteRequestStatus | (string & {});
+}
+export type UpdateInviteResponseMeta = { [key: string]: unknown | undefined };
+export type UpdateInviteResponseStatus = "active" | "pending" | "rejected" | "canceled";
+export interface UpdateInviteResponse {
+  createTime: string;
+  /** Organization Member ID */
+  id: string;
+  meta: UpdateInviteResponseMeta | null;
+  status: UpdateInviteResponseStatus;
+  updateTime: string;
+  user: MemberSubjectUser;
+}
 export interface UpdateOrganizationRequest {
+  /** The ID of the organization to modify. */
   organizationId: string;
   /** The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or unchanged value is a no-op. */
   name?: string | undefined;
   /** The current parent Organization ID. A different value is rejected; this endpoint cannot move an Organization. */
   parentId?: string | undefined;
 }
-export type UpdateResponseMetaHierarchyTagsList = Array<string>;
-export type UpdateResponseMetaTenantFlags = CreateResponseMetaTenantFlags;
-export interface UpdateResponseMeta {
+/** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
+export type UpdateOrganizationResponseMetaHierarchyTags = Array<string>;
+export interface UpdateOrganizationResponseMeta {
   areChildAccountsAccessibleByOrgMembers?: boolean | null | undefined;
   /** Ordered chain of organization tags from the root organization down to (and including) this organization itself. Root organizations return a single-element array containing their own tag; sub-organizations return `[rootTag, ...intermediateTags, parentTag, selfTag]`. Useful for constructing authorization scopes that need to cover every ancestor in the hierarchy. */
-  hierarchyTags?: UpdateResponseMetaHierarchyTagsList | null | undefined;
+  hierarchyTags?: UpdateOrganizationResponseMetaHierarchyTags | null | undefined;
   managedBy?: string | null | undefined;
   /** Enable features for Organizations. */
-  tenantFlags?: CreateResponseMetaTenantFlags | null | undefined;
+  tenantFlags?: OrganizationFlags | null | undefined;
   tenantType?: string | null | undefined;
+  [key: string]: unknown;
 }
-export type UpdateResponseParent = CreateResponseParent;
-export type UpdateResponseProfile = CreateResponseProfile;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateOrganizationResponseParent = CreateOrganizationResponseParent;
 export interface UpdateOrganizationResponse {
-  id: string;
   createTime: string;
-  meta: UpdateResponseMeta;
+  id: string;
+  meta: UpdateOrganizationResponseMeta;
   name: string;
-  parent?: CreateResponseParent | null | undefined;
-  profile?: CreateResponseProfile | null | undefined;
+  parent?: CreateOrganizationResponseParent | null | undefined;
+  profile?: OrganizationsProfile | null | undefined;
 }
+export interface UpdateProfileRequest {
+  organizationId: string;
+  businessAddress?: string | null | undefined;
+  businessEmail?: string | null | undefined;
+  businessName?: string | null | undefined;
+  businessPhone?: string | null | undefined;
+  externalMetadata?: string | null | undefined;
+}
+export interface UpdateProfileResponse {}
+export type BulkCreateMembersError = CloudflareOpError;
+/** Batch create organization members Create multiple memberships in one organization. On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling: - `EMAIL_REQUIRED`: supply an email. - `EMAIL_INVALID`: correct the email address. - `EMAIL_DUPLICATED_IN_REQUEST`: the same email string appears more than once (case-sensitive); remove the repeated entry. - `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user. - `SELF_INVITE`: remove the inviter's own address. - `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility. When present, `errors[].source.pointer` identifies the affected request field. `/members/1/user/email`, for example, identifies the second submitted email address. Indices are zero-based. Callers must tolerate absent and unfamiliar reasons and use the human-readable `message` for guidance. If any entry fails validation, no invitations are sent. Correct or remove the indicated entries, then resubmit the batch to invite the remaining users. One rejection can report multiple validation errors: ```json { "success": false, "errors": [ { "code": 1425, "message": "Invalid member creation request: Cannot invite self to organizations", "reason": "SELF_INVITE", "source": {"pointer": "/members/0/user/email"} }, { "code": 1425, "message": "Invalid member creation request: No active user with email address of \"nobody@example.com\"", "reason": "NO_ACTIVE_USER_FOR_EMAIL", "source": {"pointer": "/members/1/user/email"} } ], "messages": [], "result": null } ``` */
+export const bulkCreateMembers: API.OperationMethod<
+  BulkCreateMembersRequest,
+  BulkCreateMembersResponse,
+  BulkCreateMembersError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(97, __c12, 1) as any as S.Schema<BulkCreateMembersRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<BulkCreateMembersResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkCreateMembers",
+}));
+
 export type CreateMemberError = CloudflareOpError;
-/** Create a membership that grants access to a specific Organization. */
+/** Create organization member Create a membership that grants access to a specific Organization. On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling: - `EMAIL_REQUIRED`: supply an email. - `EMAIL_INVALID`: correct the email address. - `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user. - `SELF_INVITE`: remove the inviter's own address. - `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility. `EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present, `errors[].source.pointer` identifies the affected request field. For this operation, `/user/email` is relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use the human-readable `message` for guidance. Example response for an invalid email: ```json { "success": false, "errors": [{ "code": 1425, "message": "Invalid member creation request: Email is not valid: not an email address", "reason": "EMAIL_INVALID", "source": {"pointer": "/user/email"} }], "messages": [], "result": null } ``` */
 export const createMember: API.OperationMethod<
   CreateMemberRequest,
   CreateMemberResponse,
   CreateMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<CreateMemberRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateMemberResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateMemberRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CreateMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -977,15 +1081,15 @@ export const createMember: API.OperationMethod<
 }));
 
 export type CreateOrganizationError = Forbidden | CloudflareOpError;
-/** Create a new organization for a user. Sub-organization creation availability depends on the organization's capabilities. The optional `profile` object accepts partial profile details; its individual fields are not required. Organization names are limited to 65 UTF-8 bytes. Each profile field is limited to 1,000 UTF-8 bytes, and a non-empty business email must be valid. At least one of business name, address, phone, or email must be non-empty to persist a profile. */
+/** Create organization Create a new organization for a user. Sub-organization creation availability depends on the organization's capabilities. The optional `profile` object accepts partial profile details; its individual fields are not required. Organization names are limited to 65 UTF-8 bytes. Each profile field is limited to 1,000 UTF-8 bytes, and a non-empty business email must be valid. At least one of business name, address, phone, or email must be non-empty to persist a profile. */
 export const createOrganization: API.OperationMethod<
   CreateOrganizationRequest,
   CreateOrganizationResponse,
   CreateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c14, 1) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(161, __c20, 1) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<CreateOrganizationResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -995,15 +1099,15 @@ export const createOrganization: API.OperationMethod<
 }));
 
 export type DeleteMemberError = CloudflareOpError;
-/** Delete a membership to a particular Organization. */
+/** Delete organization member Delete a membership to a particular Organization. */
 export const deleteMember: API.OperationMethod<
   DeleteMemberRequest,
   DeleteMemberResponse,
   DeleteMemberError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteMemberRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<DeleteMemberResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteMemberRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<DeleteMemberResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1013,15 +1117,15 @@ export const deleteMember: API.OperationMethod<
 }));
 
 export type DeleteOrganizationError = OrganizationNotFound | Forbidden | CloudflareOpError;
-/** Delete an organization. It must not contain active sub-organizations or accounts. A root organization must also have no active managed users. Sub-organization deletion availability depends on the organization's capabilities. **Access Control:** Root deletion is restricted to enterprise organizations. */
+/** Delete organization Delete an organization. It must not contain active sub-organizations or accounts. A root organization must also have no active managed users. Sub-organization deletion availability depends on the organization's capabilities. **Access Control:** Root deletion is restricted to enterprise organizations. */
 export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationRequest,
   DeleteOrganizationResponse,
   DeleteOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1031,15 +1135,15 @@ export const deleteOrganization: API.OperationMethod<
 }));
 
 export type GetBillingUsageError = CloudflareOpError;
-/** Returns cost and usage data for all accounts within an organization, aligned with the [FinOps FOCUS v1.3](https://focus.finops.org/focus-specification/v1-3/) Cost and Usage dataset specification. Each record represents one billable metric for one account on one day. This includes all metered usage, including usage that falls within free-tier allowances and may result in zero cost. The response includes usage for every account belonging to the specified organization. **Note:** This endpoint serves `usage` records only; cost and pricing fields are absent from responses. Rated costs are available per account via `POST /accounts/{account_id}/billable/usage` with `Metric: cost`. When `from` and `to` are omitted, defaults to the start of the current month through today. The maximum date range is 31 days. An organization with no accounts, or an organization ID that does not exist, returns a successful response with an empty result set rather than an error. */
+/** Get Organization Usage (Version 2, Alpha, Restricted) Returns cost and usage data for all accounts within an organization, aligned with the [FinOps FOCUS v1.3](https://focus.finops.org/focus-specification/v1-3/) Cost and Usage dataset specification. Each record represents one billable metric for one account on one day. This includes all metered usage, including usage that falls within free-tier allowances and may result in zero cost. The response includes usage for every account belonging to the specified organization. **Note:** This endpoint serves `usage` records only; cost and pricing fields are absent from responses. Rated costs are available per account via `POST /accounts/{account_id}/billable/usage` with `Metric: cost`. When `from` and `to` are omitted, defaults to the start of the current month through today. The maximum date range is 31 days. An organization with no accounts, or an organization ID that does not exist, returns a successful response with an empty result set rather than an error. */
 export const getBillingUsage: API.OperationMethod<
   GetBillingUsageRequest,
   GetBillingUsageResponse,
   GetBillingUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetBillingUsageRequest>,
-  output: __S(341, __c21, 5) as any as S.Schema<GetBillingUsageResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetBillingUsageRequest>,
+  output: __S(221, __c27, 5) as any as S.Schema<GetBillingUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1048,96 +1152,24 @@ export const getBillingUsage: API.OperationMethod<
   span: "GetBillingUsage",
 }));
 
-export type GetMemberError = CloudflareOpError;
-/** Retrieve a single membership from an Organization. */
-export const getMember: API.OperationMethod<
-  GetMemberRequest,
-  GetMemberResponse,
-  GetMemberError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<GetMemberResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMember",
-}));
-
-export type GetOrganizationError = OrganizationNotFound | Forbidden | CloudflareOpError;
-/** Retrieve the details of a certain organization. */
-export const getOrganization: API.OperationMethod<
-  GetOrganizationRequest,
-  GetOrganizationResponse,
-  GetOrganizationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<GetOrganizationResponse>,
-  errors: [OrganizationNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrganization",
-}));
-
-export type GetOrganizationAccountError = CloudflareOpError;
-/** Retrieve the accounts immediately attached to a specific organization. Accounts attached to sub-organizations are not included. Use `page_token` and `page_size` for cursor pagination. The default response uses Account fields; `Accept: application/json; legacy=true` requests the LegacyAccount representation. */
-export const getOrganizationAccount: API.OperationMethod<
-  GetOrganizationAccountRequest,
-  GetOrganizationAccountResponse,
-  GetOrganizationAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetOrganizationAccountRequest>,
-  output: __S(392, __c24, 8) as any as S.Schema<GetOrganizationAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrganizationAccount",
-}));
-
-export type GetOrganizationProfileError = OrganizationNotFound | Forbidden | CloudflareOpError;
-/** Retrieves the business profile (name, email, phone, address, and external metadata) associated with this organization's customer record. Profiles can be shared across accounts and organizations. Only available to members of the organization. */
-export const getOrganizationProfile: API.OperationMethod<
-  GetOrganizationProfileRequest,
-  GetOrganizationProfileResponse,
-  GetOrganizationProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetOrganizationProfileRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetOrganizationProfileResponse>,
-  errors: [OrganizationNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrganizationProfile",
-}));
-
-export type ListLogAuditsError = CloudflareOpError;
-/** Gets a list of audit logs for an organization. */
-export const listLogAudits: API.PaginatedOperationMethod<
-  ListLogAuditsRequest,
-  ListLogAuditsResponse,
-  ListLogAuditsError,
+export type GetLogAuditError = CloudflareOpError;
+/** Get organization audit logs (Version 2) Gets a list of audit logs for an organization. */
+export const getLogAudit: API.PaginatedOperationMethod<
+  GetLogAuditRequest,
+  GetLogAuditResponse,
+  GetLogAuditError,
   CloudflareOpContext,
-  LogsAuditListResultItem
+  AuditLogsV2Org
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c1, 4) as any as S.Schema<ListLogAuditsRequest>,
-    output: __S(21, __c1, 5) as any as S.Schema<ListLogAuditsResponse>,
+    input: __S(228, __c28, 4) as any as S.Schema<GetLogAuditRequest>,
+    output: __S(247, __c30, 7) as any as S.Schema<GetLogAuditResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListLogAudits",
+    span: "GetLogAudit",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -1148,16 +1180,117 @@ export const listLogAudits: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type GetLogAuditHistoryError = CloudflareOpError;
+/** Get resource change history from an organization audit log entry (Version 2) Returns the chronological change history for the resource identified by the given organization-scoped audit log entry. The endpoint first locates the source audit log entry by `id` (using `action_time` to narrow the lookup window), derives identifying filters from that entry, and then returns matching audit logs within the `since`/`before` window. The `result_info.history_status` field indicates the quality of the resource identification used: - `exact`: Resource was identified by the resource URI. - `approximate`: Resource was identified without the resource URI. - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned. */
+export const getLogAuditHistory: API.PaginatedOperationMethod<
+  GetLogAuditHistoryRequest,
+  GetLogAuditHistoryResponse,
+  GetLogAuditHistoryError,
+  CloudflareOpContext,
+  AuditLogsV2Org
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(248, __c31, 0) as any as S.Schema<GetLogAuditHistoryRequest>,
+    output: __S(247, __c30, 7) as any as S.Schema<GetLogAuditHistoryResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetLogAuditHistory",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "limit",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type GetMemberError = CloudflareOpError;
+/** Get organization member Retrieve a single membership from an Organization. */
+export const getMember: API.OperationMethod<
+  GetMemberRequest,
+  GetMemberResponse,
+  GetMemberError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetMemberResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMember",
+}));
+
+export type GetOrganizationError = OrganizationNotFound | Forbidden | CloudflareOpError;
+/** Get organization Retrieve the details of a certain organization. */
+export const getOrganization: API.OperationMethod<
+  GetOrganizationRequest,
+  GetOrganizationResponse,
+  GetOrganizationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<GetOrganizationResponse>,
+  errors: [OrganizationNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganization",
+}));
+
+export type GetProfileError = OrganizationNotFound | Forbidden | CloudflareOpError;
+/** Get organization profile Retrieves the business profile (name, email, phone, address, and external metadata) associated with this organization's customer record. Profiles can be shared across accounts and organizations. Only available to members of the organization. */
+export const getProfile: API.OperationMethod<
+  GetProfileRequest,
+  GetProfileResponse,
+  GetProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<GetProfileResponse>,
+  errors: [OrganizationNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProfile",
+}));
+
+export type ListAccountsError = CloudflareOpError;
+/** List organization accounts Retrieve the accounts attached to a specific organization. By default only accounts immediately attached to the organization are returned and accounts attached to sub-organizations are not included. Set `include_descendants=true` to also return the accounts attached to every sub-organization below it, at any depth. Each account carries `parent_organization_id`. Use `page_token` and `page_size` for cursor pagination. The default response uses Account fields; `Accept: application/json; legacy=true` requests the LegacyAccount representation. */
+export const listAccounts: API.OperationMethod<
+  ListAccountsRequest,
+  ListAccountsResponse,
+  ListAccountsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(31, __c3, 7) as any as S.Schema<ListAccountsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAccounts",
+}));
+
 export type ListMembersError = CloudflareOpError;
-/** List memberships for an Organization. */
+/** List organization members List memberships for an Organization. */
 export const listMembers: API.OperationMethod<
   ListMembersRequest,
   ListMembersResponse,
   ListMembersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListMembersRequest>,
-  output: __S(67, __c4, 3) as any as S.Schema<ListMembersResponse>,
+  input: __S(50, __c6, 2) as any as S.Schema<ListMembersRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<ListMembersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1167,17 +1300,17 @@ export const listMembers: API.OperationMethod<
 }));
 
 export type ListOrganizationsError = Forbidden | CloudflareOpError;
-/** Retrieve a list of organizations a particular user has access to. At most one of `containing.account`, `containing.user`, or `containing.organization` may be provided. */
+/** List organizations the user has access to Retrieve a list of organizations a particular user has access to. At most one of `containing.account`, `containing.user`, or `containing.organization` may be provided. */
 export const listOrganizations: API.PaginatedOperationMethod<
   ListOrganizationsRequest,
   ListOrganizationsResponse,
   ListOrganizationsError,
   CloudflareOpContext,
-  ListResultItem
+  Organization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(98, __c6, 2) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(101, __c6, 5) as any as S.Schema<ListOrganizationsResponse>,
+    input: __S(60, __c7, 4) as any as S.Schema<ListOrganizationsRequest>,
+    output: __S(63, __c7, 7) as any as S.Schema<ListOrganizationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1189,52 +1322,63 @@ export const listOrganizations: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type LogsAuditHistoryError = CloudflareOpError;
-/** Returns the chronological change history for the resource identified by the given organization-scoped audit log entry. The endpoint first locates the source audit log entry by `id` (using `action_time` to narrow the lookup window), derives identifying filters from that entry, and then returns matching audit logs within the `since`/`before` window. The `result_info.history_status` field indicates the quality of the resource identification used: - `exact`: Resource was identified by the resource URI. - `approximate`: Resource was identified without the resource URI. - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned. */
-export const logsAuditHistory: API.OperationMethod<
-  LogsAuditHistoryRequest,
-  LogsAuditHistoryResponse,
-  LogsAuditHistoryError,
+export type ListSharesError = CloudflareOpError;
+/** List organization shares Lists all organization shares. */
+export const listShares: API.PaginatedOperationMethod<
+  ListSharesRequest,
+  ListSharesResponse,
+  ListSharesError,
+  CloudflareOpContext,
+  ShareObject
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(64, __c8, 0) as any as S.Schema<ListSharesRequest>,
+    output: __S(69, __c8, 5) as any as S.Schema<ListSharesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListShares",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type UpdateInviteError = CloudflareOpError;
+/** Handle organization invite Accept or reject an invitation to a specific organization. The credential must belong to the invited user. No additional API token permission is required. */
+export const updateInvite: API.OperationMethod<
+  UpdateInviteRequest,
+  UpdateInviteResponse,
+  UpdateInviteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<LogsAuditHistoryRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<LogsAuditHistoryResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateInviteRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<UpdateInviteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "LogsAuditHistory",
-}));
-
-export type PutOrganizationProfileError = OrganizationNotFound | Forbidden | CloudflareOpError;
-/** Partially updates the business profile (name, email, phone, address, and external metadata) associated with this organization's customer record, creating the profile if it does not exist. Changes apply to every account and organization sharing that profile. Omitted, empty, or null fields are left unchanged. Each profile field is limited to 1,000 UTF-8 bytes. Only available to members of the organization. */
-export const putOrganizationProfile: API.OperationMethod<
-  PutOrganizationProfileRequest,
-  PutOrganizationProfileResponse,
-  PutOrganizationProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<PutOrganizationProfileRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<PutOrganizationProfileResponse>,
-  errors: [OrganizationNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutOrganizationProfile",
+  span: "UpdateInvite",
 }));
 
 export type UpdateOrganizationError = OrganizationNotFound | Forbidden | CloudflareOpError;
-/** Update an organization's name. Supplying `parent_id` verifies the current parent; this endpoint cannot move an organization. Organization names are limited to 65 UTF-8 bytes. */
+/** Update organization Update an organization's name. Supplying `parent_id` verifies the current parent; this endpoint cannot move an organization. Organization names are limited to 65 UTF-8 bytes. */
 export const updateOrganization: API.OperationMethod<
   UpdateOrganizationRequest,
   UpdateOrganizationResponse,
   UpdateOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<UpdateOrganizationResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<UpdateOrganizationResponse>,
   errors: [OrganizationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1243,8 +1387,57 @@ export const updateOrganization: API.OperationMethod<
   span: "UpdateOrganization",
 }));
 
+export type UpdateProfileError = OrganizationNotFound | Forbidden | CloudflareOpError;
+/** Modify organization profile. Partially updates the business profile (name, email, phone, address, and external metadata) associated with this organization's customer record, creating the profile if it does not exist. Changes apply to every account and organization sharing that profile. Omitted, empty, or null fields are left unchanged. Each profile field is limited to 1,000 UTF-8 bytes. Only available to members of the organization. */
+export const updateProfile: API.OperationMethod<
+  UpdateProfileRequest,
+  UpdateProfileResponse,
+  UpdateProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateProfileRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<UpdateProfileResponse>,
+  errors: [OrganizationNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateProfile",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          memberId: S.String.pipe(T.Label("member_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/organizations/{organization_id}/members/{member_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMemberRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/organizations/{organization_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetOrganizationRequest" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1255,7 +1448,7 @@ function __c0(j: number): any {
             T.Http({ method: "GET", uri: "/organizations/{organization_id}/profile", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationProfileRequest" });
+      ).annotate({ identifier: "GetProfileRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1265,111 +1458,7 @@ function __c0(j: number): any {
           businessPhone: S.String.pipe(T.Body("business_phone")),
           externalMetadata: S.String.pipe(T.Body("external_metadata")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationProfileResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          not: S.optional(__S(240, __c15, 0)),
-        }),
-      ).annotate({ identifier: "LogsAuditListRequestId" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          not: S.optional(__S(32, __c2, 0)),
-        }),
-      ).annotate({ identifier: "LogsAuditListRequestActionResult" });
-    case 2:
-      return S.Array(S.Number);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          not: S.optional(__S(18, __c1, 2)),
-        }),
-      ).annotate({ identifier: "LogsAuditListRequestRawStatusCode" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-          before: S.String.pipe(T.Query()),
-          since: S.String.pipe(T.Query()),
-          id: S.optional(__S(16, __c1, 0).pipe(T.DeepQuery("id"))),
-          actionResult: S.optional(
-            __S(17, __c1, 1).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
-          ),
-          actionType: S.optional(
-            __S(17, __c1, 1).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
-          ),
-          actorContext: S.optional(
-            __S(17, __c1, 1).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
-          ),
-          actorEmail: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
-          ),
-          actorId: S.optional(__S(16, __c1, 0).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
-          actorIpAddress: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
-          ),
-          actorTokenId: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
-          ),
-          actorTokenName: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
-          ),
-          actorType: S.optional(
-            __S(17, __c1, 1).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
-          ),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          rawCfRayId: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
-          ),
-          rawMethod: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
-          ),
-          rawStatusCode: S.optional(
-            __S(19, __c1, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
-          ),
-          rawUri: S.optional(__S(16, __c1, 0).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
-          resourceId: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
-          ),
-          resourceProduct: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
-          ),
-          resourceScope: S.optional(
-            __S(17, __c1, 1).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
-          ),
-          resourceType: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
-          ),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/organizations/{organization_id}/logs/audit",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogAuditsRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(54, __c3, 6).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogAuditsResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
+      ).annotate({ identifier: "GetProfileResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1377,64 +1466,84 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          result: S.optional(S.NullOr(S.String)),
-          time: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "LogsAuditListResultItemAction" });
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          status: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          direction: S.optional(S.String.pipe(T.Query())),
+          includeTags: S.optional(S.Boolean.pipe(T.Query("include_tags"))),
+          includeTotal: S.optional(S.Boolean.pipe(T.Query("include_total"))),
+          includeDescendants: S.optional(S.Boolean.pipe(T.Query("include_descendants"))),
+          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          accountPubname: S.optional(
+            __S(32, __c4, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
+          ),
+          name: S.optional(__S(32, __c4, 0).pipe(T.DeepQuery("name"))),
+          accept: S.optional(S.String.pipe(T.Header("Accept"))),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/organizations/{organization_id}/accounts", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          context: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.NullOr(S.String)),
-          ipAddress: S.optional(S.NullOr(S.String).pipe(T.Body("ip_address"))),
-          tokenId: S.optional(S.NullOr(S.String).pipe(T.Body("token_id"))),
-          tokenName: S.optional(S.NullOr(S.String).pipe(T.Body("token_name"))),
-          type: S.optional(S.NullOr(S.String)),
+          abuseContactEmail: S.NullOr(S.String).pipe(T.Body("abuse_contact_email")),
+          accessApprovalExpiry: S.NullOr(S.String).pipe(T.Body("access_approval_expiry")),
+          apiAccessEnabled: S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled")),
+          defaultNameservers: S.NullOr(S.String).pipe(T.Body("default_nameservers")),
+          enforceTwofactor: S.NullOr(S.Boolean).pipe(T.Body("enforce_twofactor")),
+          useAccountCustomNsByDefault: S.NullOr(S.Boolean).pipe(
+            T.Body("use_account_custom_ns_by_default"),
+          ),
         }),
-      ).annotate({ identifier: "LogsAuditListResultItemActor" });
+      ).annotate({ identifier: "OrganizationsAccountSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          enterpriseProvisioningStatus: S.optional(
+            S.NullOr(S.String).pipe(T.Body("enterprise_provisioning_status")),
+          ),
+          id: S.String,
+          name: S.NullOr(S.String),
+          parentOrganizationId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("parent_organization_id")),
+          ),
+          provisioningMode: S.optional(S.NullOr(S.String).pipe(T.Body("provisioning_mode"))),
+          settings: __S(25, __c3, 1),
+          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
+          type: S.String,
         }),
-      ).annotate({ identifier: "LogsAuditListResultItemOrganization" });
+      ).annotate({ identifier: "OrganizationsAccount" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cfRayId: S.optional(S.NullOr(S.String).pipe(T.Body("cf_ray_id"))),
-          method: S.optional(S.NullOr(S.String)),
-          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
-          uri: S.optional(S.NullOr(S.String)),
-          userAgent: S.optional(S.NullOr(S.String).pipe(T.Body("user_agent"))),
+          accessApprovalExpiry: S.NullOr(S.String).pipe(T.Body("access_approval_expiry")),
+          apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
+          enforceTwoFactor: S.Boolean.pipe(T.Body("enforce_two_factor")),
+          useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
         }),
-      ).annotate({ identifier: "LogsAuditListResultItemRaw" });
+      ).annotate({ identifier: "LegacyAccountSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          product: S.optional(S.NullOr(S.String)),
-          request: S.optional(S.NullOr(S.Unknown)),
-          response: S.optional(S.NullOr(S.Unknown)),
-          scope: S.optional(S.NullOr(S.Unknown)),
-          type: S.optional(S.NullOr(S.String)),
+          accountPubname: S.NullOr(S.String).pipe(T.Body("account_pubname")),
+          accountTag: S.String.pipe(T.Body("account_tag")),
+          accountType: S.String.pipe(T.Body("account_type")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          settings: __S(27, __c3, 3),
         }),
-      ).annotate({ identifier: "LogsAuditListResultItemResource" });
+      ).annotate({ identifier: "LegacyAccount" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(__S(48, __c3, 0))),
-          actor: S.optional(S.NullOr(__S(49, __c3, 1))),
-          organization: S.optional(S.NullOr(__S(50, __c3, 2))),
-          raw: S.optional(S.NullOr(__S(51, __c3, 3))),
-          resource: S.optional(S.NullOr(__S(52, __c3, 4))),
-        }),
-      ).annotate({ identifier: "LogsAuditListResultItem" });
+      return S.Union([__S(26, __c3, 2), __S(28, __c3, 4)]);
     case 6:
-      return S.Array(__S(53, __c3, 5));
+      return S.Array(__S(29, __c3, 5));
+    case 7:
+      return S.suspend(() =>
+        __S(30, __c3, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
 function __c4(j: number): any {
@@ -1442,45 +1551,17 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
-          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          status: S.optional(__S(32, __c2, 0).pipe(T.Query())),
-          user: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("user"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/organizations/{organization_id}/members", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMembersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(208, __c13, 0),
-          status: S.String,
-          updateTime: S.String.pipe(T.Body("update_time")),
-          user: __S(209, __c13, 1),
-          policies: S.optional(S.NullOr(__S(215, __c13, 7))),
+          startsWith: S.optional(S.String),
+          endsWith: S.optional(S.String),
+          contains: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListMembersResultItem" });
-    case 2:
-      return S.Array(__S(65, __c4, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(66, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMembersResponse" });
+      ).annotate({ identifier: "ListAccountsRequestAccountPubname" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListMembersRequestUser" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c6(j: number): any {
@@ -1488,53 +1569,31 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(S.String),
-          organization: S.optional(S.String),
-          user: S.optional(S.String),
+          contains: S.optional(S.String),
+          startsWith: S.optional(S.String),
+          endsWith: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListRequestContaining" });
+      ).annotate({ identifier: "ListMembersRequestUserEmail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          email: S.optional(__S(48, __c6, 0)),
         }),
-      ).annotate({ identifier: "ListRequestParent" });
+      ).annotate({ identifier: "ListMembersRequestUser" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          containing: S.optional(__S(96, __c6, 0).pipe(T.DeepQuery("containing"))),
-          direction: S.optional(S.String.pipe(T.Query())),
-          member: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("member"))),
-          name: S.optional(__S(400, __c25, 0).pipe(T.DeepQuery("name"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          status: S.optional(__S(232, __c29, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          parent: S.optional(__S(97, __c6, 1).pipe(T.DeepQuery("parent"))),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          user: S.optional(__S(49, __c6, 1).pipe(T.DeepQuery("user"))),
         })
-          .pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 }))
+          .pipe(
+            T.Http({ method: "GET", uri: "/organizations/{organization_id}/members", code: 200 }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOrganizationsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(257, __c16, 1),
-          name: S.String,
-          parent: S.optional(S.NullOr(__S(258, __c16, 2))),
-          profile: S.optional(S.NullOr(__S(259, __c16, 3))),
-        }),
-      ).annotate({ identifier: "ListResultItem" });
-    case 4:
-      return S.Array(__S(99, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(100, __c6, 4).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListOrganizationsResponse" });
+      ).annotate({ identifier: "ListMembersRequest" });
   }
 }
 function __c7(j: number): any {
@@ -1542,28 +1601,61 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-          id: S.String.pipe(T.Label()),
-          actionTime: S.String.pipe(T.Query("action_time")),
-          before: S.String.pipe(T.Query()),
-          since: S.String.pipe(T.Query()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/organizations/{organization_id}/logs/audit/{id}/history",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LogsAuditHistoryRequest" });
+          account: S.optional(S.String),
+          user: S.optional(S.String),
+          organization: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListOrganizationsRequestContaining" });
     case 1:
+      return S.Union([S.String, S.String]);
+    case 2:
       return S.suspend(() =>
-        __S(54, __c3, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LogsAuditHistoryResponse" });
+        S.Struct({
+          id: S.optional(__S(57, __c7, 1)),
+        }),
+      ).annotate({ identifier: "ListOrganizationsRequestParent" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListOrganizationsRequestMember" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(__S(184, __c23, 0).pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
+          direction: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
+          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          name: S.optional(__S(32, __c4, 0).pipe(T.DeepQuery("name"))),
+          containing: S.optional(__S(56, __c7, 0).pipe(T.DeepQuery("containing"))),
+          parent: S.optional(__S(58, __c7, 2).pipe(T.DeepQuery("parent"))),
+          member: S.optional(__S(59, __c7, 3).pipe(T.DeepQuery("member"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListOrganizationsRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          createTime: S.String.pipe(T.Body("create_time")),
+          id: S.String,
+          meta: __S(169, __c21, 1),
+          name: S.String,
+          parent: S.optional(S.NullOr(__S(170, __c21, 2))),
+          profile: S.optional(S.NullOr(__S(171, __c21, 3))),
+        }),
+      ).annotate({ identifier: "Organization" });
+    case 6:
+      return S.Array(__S(61, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(62, __c7, 6).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListOrganizationsResponse" });
   }
 }
 function __c8(j: number): any {
@@ -1572,24 +1664,105 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
-          businessAddress: S.optional(S.String.pipe(T.Body("business_address"))),
-          businessEmail: S.optional(S.String.pipe(T.Body("business_email"))),
-          businessName: S.optional(S.String.pipe(T.Body("business_name"))),
-          businessPhone: S.optional(S.String.pipe(T.Body("business_phone"))),
-          externalMetadata: S.optional(S.String.pipe(T.Body("external_metadata"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(
-            T.Http({ method: "PUT", uri: "/organizations/{organization_id}/profile", code: 200 }),
+            T.Http({ method: "GET", uri: "/organizations/{organization_id}/shares", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutOrganizationProfileRequest" });
+      ).annotate({ identifier: "ListSharesRequest" });
     case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "PutOrganizationProfileResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          created: S.String,
+          id: S.String,
+          meta: S.Unknown,
+          modified: S.String,
+          resourceAccountId: S.String.pipe(T.Body("resource_account_id")),
+          resourceId: S.String.pipe(T.Body("resource_id")),
+          resourceType: S.String.pipe(T.Body("resource_type")),
+          resourceVersion: S.Number.pipe(T.Body("resource_version")),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ShareResourceObject" });
+    case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          accountName: S.String.pipe(T.Body("account_name")),
+          associatedRecipientCount: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("associated_recipient_count")),
+          ),
+          associatingRecipientCount: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("associating_recipient_count")),
+          ),
+          created: S.String,
+          disassociatedRecipientCount: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("disassociated_recipient_count")),
+          ),
+          disassociatingRecipientCount: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("disassociating_recipient_count")),
+          ),
+          id: S.String,
+          kind: S.optional(S.NullOr(S.String)),
+          modified: S.String,
+          name: S.String,
+          organizationId: S.String.pipe(T.Body("organization_id")),
+          resources: S.optional(S.NullOr(__S(66, __c8, 2))),
+          status: S.String,
+          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
+          targetType: S.String.pipe(T.Body("target_type")),
+        }),
+      ).annotate({ identifier: "ShareObject" });
+    case 4:
+      return S.Array(__S(67, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(68, __c8, 4).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSharesResponse" });
   }
 }
 function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          memberCode: S.String.pipe(T.Label("member_code")),
+          status: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/organizations/{organization_id}/invites/{member_code}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateInviteRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createTime: S.String.pipe(T.Body("create_time")),
+          id: S.String,
+          meta: S.NullOr(__S(128, __c16, 0)),
+          status: S.String,
+          updateTime: S.String.pipe(T.Body("update_time")),
+          user: __S(129, __c16, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateInviteResponse" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1603,25 +1776,149 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          businessAddress: S.optional(S.NullOr(S.String).pipe(T.Body("business_address"))),
+          businessEmail: S.optional(S.NullOr(S.String).pipe(T.Body("business_email"))),
+          businessName: S.optional(S.NullOr(S.String).pipe(T.Body("business_name"))),
+          businessPhone: S.optional(S.NullOr(S.String).pipe(T.Body("business_phone"))),
+          externalMetadata: S.optional(S.NullOr(S.String).pipe(T.Body("external_metadata"))),
+        })
+          .pipe(
+            T.Http({ method: "PUT", uri: "/organizations/{organization_id}/profile", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateProfileRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "UpdateProfileResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(113, __c14, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          members: S.optional(S.NullOr(__S(96, __c12, 0))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/organizations/{organization_id}/members:batchCreate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateMembersRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createTime: S.String.pipe(T.Body("create_time")),
+          id: S.String,
+          meta: __S(128, __c16, 0),
+          policies: S.optional(S.NullOr(__S(125, __c15, 5))),
+          status: S.String,
+          updateTime: S.String.pipe(T.Body("update_time")),
+          user: __S(129, __c16, 1),
+        }),
+      ).annotate({ identifier: "OrganizationsMember" });
+    case 1:
+      return S.Array(__S(104, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(105, __c13, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateMembersResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
         }),
-      ).annotate({ identifier: "CreateMemberRequestMemberUser" });
+      ).annotate({ identifier: "CreateSingleMemberUser" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: __S(160, __c10, 0),
+          user: __S(112, __c14, 0),
         }),
-      ).annotate({ identifier: "CreateMemberRequestMember" });
+      ).annotate({ identifier: "CreateSingleMember" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(136, __c17, 0));
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(122, __c15, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          subsetOf: S.optional(S.NullOr(__S(121, __c15, 1)).pipe(T.Body("subset_of"))),
+        }),
+      ).annotate({ identifier: "MemberPolicyScope" });
+    case 3:
+      return S.Array(__S(122, __c15, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          roles: __S(120, __c15, 0),
+          scopes: __S(123, __c15, 3),
+        }),
+      ).annotate({ identifier: "MemberPolicy" });
+    case 5:
+      return S.Array(__S(124, __c15, 4));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          id: S.String,
+          name: S.String,
+          twoFactorAuthenticationEnabled: S.Boolean.pipe(
+            T.Body("two_factor_authentication_enabled"),
+          ),
+        }),
+      ).annotate({ identifier: "MemberSubjectUser" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "MemberPolicyRole" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
-          member: __S(161, __c10, 1),
+          member: __S(113, __c14, 1),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/organizations/{organization_id}/members", code: 200 }),
@@ -1630,73 +1927,23 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateMemberRequest" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "CreateMemberResponsePoliciesItemRolesItem" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(208, __c13, 0),
+          id: S.String,
+          meta: __S(128, __c16, 0),
+          policies: S.optional(S.NullOr(__S(125, __c15, 5))),
           status: S.String,
           updateTime: S.String.pipe(T.Body("update_time")),
-          user: __S(209, __c13, 1),
-          policies: S.optional(S.NullOr(__S(215, __c13, 7))),
+          user: __S(129, __c16, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMemberResponse" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          email: S.String,
-          name: S.String,
-          twoFactorAuthenticationEnabled: S.Boolean.pipe(
-            T.Body("two_factor_authentication_enabled"),
-          ),
-        }),
-      ).annotate({ identifier: "CreateMemberResponseUser" });
-    case 2:
-      return S.Array(__S(176, __c11, 0));
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          subsetOf: S.optional(S.NullOr(__S(211, __c13, 3)).pipe(T.Body("subset_of"))),
-        }),
-      ).annotate({ identifier: "CreateMemberResponsePoliciesItemScopesItem" });
-    case 5:
-      return S.Array(__S(212, __c13, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          roles: __S(210, __c13, 2),
-          scopes: __S(213, __c13, 5),
-          id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateMemberResponsePoliciesItem" });
-    case 7:
-      return S.Array(__S(214, __c13, 6));
-  }
-}
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1707,26 +1954,20 @@ function __c14(j: number): any {
           businessPhone: S.optional(S.String.pipe(T.Body("business_phone"))),
           externalMetadata: S.optional(S.String.pipe(T.Body("external_metadata"))),
         }),
-      ).annotate({ identifier: "CreateRequestProfile" });
+      ).annotate({ identifier: "CreateOrganizationProfileRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          parent: S.optional(__S(176, __c11, 0)),
-          profile: S.optional(__S(224, __c14, 0)),
+          parent: S.optional(__S(136, __c17, 0)),
+          profile: S.optional(__S(160, __c20, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/organizations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1743,26 +1984,29 @@ function __c16(j: number): any {
           memberManagement: S.String.pipe(T.Body("member_management")),
           subOrgCreation: S.String.pipe(T.Body("sub_org_creation")),
         }),
-      ).annotate({ identifier: "CreateResponseMetaTenantFlags" });
+      ).annotate({ identifier: "OrganizationFlags" });
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          areChildAccountsAccessibleByOrgMembers: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("are_child_accounts_accessible_by_org_members")),
-          ),
-          hierarchyTags: S.optional(S.NullOr(__S(240, __c15, 0)).pipe(T.Body("hierarchy_tags"))),
-          managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
-          tenantFlags: S.optional(S.NullOr(__S(256, __c16, 0)).pipe(T.Body("tenant_flags"))),
-          tenantType: S.optional(S.NullOr(S.String).pipe(T.Body("tenant_type"))),
-        }),
-      ).annotate({ identifier: "CreateResponseMeta" });
+        S.StructWithRest(
+          S.Struct({
+            areChildAccountsAccessibleByOrgMembers: S.optional(
+              S.NullOr(S.Boolean).pipe(T.Body("are_child_accounts_accessible_by_org_members")),
+            ),
+            hierarchyTags: S.optional(S.NullOr(__S(184, __c23, 0)).pipe(T.Body("hierarchy_tags"))),
+            managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
+            tenantFlags: S.optional(S.NullOr(__S(168, __c21, 0)).pipe(T.Body("tenant_flags"))),
+            tenantType: S.optional(S.NullOr(S.String).pipe(T.Body("tenant_type"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateOrganizationResponseMeta" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "CreateResponseParent" });
+      ).annotate({ identifier: "CreateOrganizationResponseParent" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1772,25 +2016,31 @@ function __c16(j: number): any {
           businessPhone: S.String.pipe(T.Body("business_phone")),
           externalMetadata: S.String.pipe(T.Body("external_metadata")),
         }),
-      ).annotate({ identifier: "CreateResponseProfile" });
+      ).annotate({ identifier: "OrganizationsProfile" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createTime: S.String.pipe(T.Body("create_time")),
-          meta: __S(257, __c16, 1),
+          id: S.String,
+          meta: __S(169, __c21, 1),
           name: S.String,
-          parent: S.optional(S.NullOr(__S(258, __c16, 2))),
-          profile: S.optional(S.NullOr(__S(259, __c16, 3))),
+          parent: S.optional(S.NullOr(__S(170, __c21, 2))),
+          profile: S.optional(S.NullOr(__S(171, __c21, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOrganizationResponse" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1809,7 +2059,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteMemberRequest" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1819,7 +2069,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteMemberResponse" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1831,7 +2081,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1852,40 +2102,40 @@ function __c21(j: number): any {
     case 1:
       return S.Union([S.String, S.Boolean]);
     case 2:
-      return S.Record(S.String, __S(337, __c21, 1));
+      return S.Record(S.String, __S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
-          chargeDescription: S.String.pipe(T.Body("ChargeDescription")),
-          chargeFrequency: S.String.pipe(T.Body("ChargeFrequency")),
-          chargePeriodEnd: S.String.pipe(T.Body("ChargePeriodEnd")),
-          chargePeriodStart: S.String.pipe(T.Body("ChargePeriodStart")),
-          consumedUnit: S.String.pipe(T.Body("ConsumedUnit")),
-          hostProviderName: S.String.pipe(T.Body("HostProviderName")),
-          invoiceIssuerName: S.String.pipe(T.Body("InvoiceIssuerName")),
-          serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
-          xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
           billedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("BilledCost"))),
           billingAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountId"))),
           billingAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("BillingAccountName"))),
           billingCurrency: S.optional(S.NullOr(S.String).pipe(T.Body("BillingCurrency"))),
           billingPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodEnd"))),
           billingPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("BillingPeriodStart"))),
+          chargeCategory: S.String.pipe(T.Body("ChargeCategory")),
           chargeClass: S.optional(S.NullOr(S.String).pipe(T.Body("ChargeClass"))),
+          chargeDescription: S.String.pipe(T.Body("ChargeDescription")),
+          chargeFrequency: S.String.pipe(T.Body("ChargeFrequency")),
+          chargePeriodEnd: S.String.pipe(T.Body("ChargePeriodEnd")),
+          chargePeriodStart: S.String.pipe(T.Body("ChargePeriodStart")),
           consumedQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("ConsumedQuantity"))),
+          consumedUnit: S.String.pipe(T.Body("ConsumedUnit")),
           contractedCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedCost"))),
           contractedUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ContractedUnitPrice"))),
           effectiveCost: S.optional(S.NullOr(S.Number).pipe(T.Body("EffectiveCost"))),
+          hostProviderName: S.String.pipe(T.Body("HostProviderName")),
+          invoiceIssuerName: S.String.pipe(T.Body("InvoiceIssuerName")),
           listCost: S.optional(S.NullOr(S.Number).pipe(T.Body("ListCost"))),
           listUnitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("ListUnitPrice"))),
           pricingQuantity: S.optional(S.NullOr(S.Number).pipe(T.Body("PricingQuantity"))),
           pricingUnit: S.optional(S.NullOr(S.String).pipe(T.Body("PricingUnit"))),
           regionId: S.optional(S.NullOr(S.String).pipe(T.Body("RegionId"))),
           regionName: S.optional(S.NullOr(S.String).pipe(T.Body("RegionName"))),
+          serviceProviderName: S.String.pipe(T.Body("ServiceProviderName")),
           subAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountId"))),
           subAccountName: S.optional(S.NullOr(S.String).pipe(T.Body("SubAccountName"))),
-          tags: S.optional(S.NullOr(__S(338, __c21, 2)).pipe(T.Body("Tags"))),
+          tags: S.optional(S.NullOr(__S(218, __c27, 2)).pipe(T.Body("Tags"))),
+          xBillableMetricId: S.String.pipe(T.Body("x_BillableMetricId")),
           xBillableMetricName: S.optional(S.NullOr(S.String).pipe(T.Body("x_BillableMetricName"))),
           xProductCategoryName: S.optional(
             S.NullOr(S.String).pipe(T.Body("x_ProductCategoryName")),
@@ -1895,139 +2145,207 @@ function __c21(j: number): any {
           xZoneId: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneId"))),
           xZoneName: S.optional(S.NullOr(S.String).pipe(T.Body("x_ZoneName"))),
         }),
-      ).annotate({ identifier: "BillingUsageGetResultItem" });
+      ).annotate({ identifier: "CostAndUsageData" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(219, __c27, 3));
     case 5:
       return S.suspend(() =>
-        __S(340, __c21, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(220, __c27, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBillingUsageResponse" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          not: S.optional(__S(232, __c29, 0)),
+        }),
+      ).annotate({ identifier: "GetLogAuditRequestActionResult" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          not: S.optional(__S(184, __c23, 0)),
+        }),
+      ).annotate({ identifier: "GetLogAuditRequestActorEmail" });
+    case 2:
+      return S.Array(S.Number);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          not: S.optional(__S(226, __c28, 2)),
+        }),
+      ).annotate({ identifier: "GetLogAuditRequestRawStatusCode" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           organizationId: S.String.pipe(T.Label("organization_id")),
-          memberId: S.String.pipe(T.Label("member_id")),
+          since: S.String.pipe(T.Query()),
+          before: S.String.pipe(T.Query()),
+          direction: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          actionResult: S.optional(
+            __S(224, __c28, 0).pipe(T.Body("action_result"), T.DeepQuery("action_result")),
+          ),
+          actionType: S.optional(
+            __S(224, __c28, 0).pipe(T.Body("action_type"), T.DeepQuery("action_type")),
+          ),
+          actorContext: S.optional(
+            __S(224, __c28, 0).pipe(T.Body("actor_context"), T.DeepQuery("actor_context")),
+          ),
+          actorEmail: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("actor_email"), T.DeepQuery("actor_email")),
+          ),
+          actorId: S.optional(__S(225, __c28, 1).pipe(T.Body("actor_id"), T.DeepQuery("actor_id"))),
+          actorIpAddress: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("actor_ip_address"), T.DeepQuery("actor_ip_address")),
+          ),
+          actorTokenId: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("actor_token_id"), T.DeepQuery("actor_token_id")),
+          ),
+          actorTokenName: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("actor_token_name"), T.DeepQuery("actor_token_name")),
+          ),
+          actorType: S.optional(
+            __S(224, __c28, 0).pipe(T.Body("actor_type"), T.DeepQuery("actor_type")),
+          ),
+          id: S.optional(__S(225, __c28, 1).pipe(T.DeepQuery("id"))),
+          rawCfRayId: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("raw_cf_ray_id"), T.DeepQuery("raw_cf_ray_id")),
+          ),
+          rawMethod: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("raw_method"), T.DeepQuery("raw_method")),
+          ),
+          rawStatusCode: S.optional(
+            __S(227, __c28, 3).pipe(T.Body("raw_status_code"), T.DeepQuery("raw_status_code")),
+          ),
+          rawUri: S.optional(__S(225, __c28, 1).pipe(T.Body("raw_uri"), T.DeepQuery("raw_uri"))),
+          resourceId: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("resource_id"), T.DeepQuery("resource_id")),
+          ),
+          resourceProduct: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("resource_product"), T.DeepQuery("resource_product")),
+          ),
+          resourceType: S.optional(
+            __S(225, __c28, 1).pipe(T.Body("resource_type"), T.DeepQuery("resource_type")),
+          ),
+          resourceScope: S.optional(
+            __S(224, __c28, 0).pipe(T.Body("resource_scope"), T.DeepQuery("resource_scope")),
+          ),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/organizations/{organization_id}/members/{member_id}",
+              uri: "/organizations/{organization_id}/logs/audit",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMemberRequest" });
+      ).annotate({ identifier: "GetLogAuditRequest" });
   }
 }
-function __c23(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/organizations/{organization_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-          accountPubname: S.optional(
-            __S(400, __c25, 0).pipe(T.Body("account_pubname"), T.DeepQuery("account_pubname")),
-          ),
-          direction: S.optional(S.String.pipe(T.Query())),
-          includeTags: S.optional(S.Boolean.pipe(T.Query("include_tags"))),
-          includeTotal: S.optional(S.Boolean.pipe(T.Query("include_total"))),
-          name: S.optional(__S(400, __c25, 0).pipe(T.DeepQuery("name"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
-          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
-          status: S.optional(S.String.pipe(T.Query())),
-          accept: S.optional(S.String.pipe(T.Header("Accept"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/organizations/{organization_id}/accounts", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationAccountRequest" });
+          description: S.optional(S.NullOr(S.String)),
+          result: S.optional(S.NullOr(S.String)),
+          time: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuditLogAction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          abuseContactEmail: S.String.pipe(T.Body("abuse_contact_email")),
-          accessApprovalExpiry: S.String.pipe(T.Body("access_approval_expiry")),
-          apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
-          defaultNameservers: S.String.pipe(T.Body("default_nameservers")),
-          enforceTwofactor: S.Boolean.pipe(T.Body("enforce_twofactor")),
-          useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
+          context: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          ipAddress: S.optional(S.NullOr(S.String).pipe(T.Body("ip_address"))),
+          tokenId: S.optional(S.NullOr(S.String).pipe(T.Body("token_id"))),
+          tokenName: S.optional(S.NullOr(S.String).pipe(T.Body("token_name"))),
+          type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetOrganizationAccountResultItemTenantAccountSettings" });
+      ).annotate({ identifier: "AuditLogsV2OrgActor" });
     case 2:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuditLogsV2OrgOrganization" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdOn: S.String.pipe(T.Body("created_on")),
-          name: S.String,
-          settings: __S(385, __c24, 1),
-          type: S.String,
-          enterpriseProvisioningStatus: S.optional(
-            S.NullOr(S.String).pipe(T.Body("enterprise_provisioning_status")),
-          ),
-          provisioningMode: S.optional(S.NullOr(S.String).pipe(T.Body("provisioning_mode"))),
-          tags: S.optional(S.NullOr(__S(386, __c24, 2))),
+          cfRayId: S.optional(S.NullOr(S.String).pipe(T.Body("cf_ray_id"))),
+          method: S.optional(S.NullOr(S.String)),
+          statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
+          uri: S.optional(S.NullOr(S.String)),
+          userAgent: S.optional(S.NullOr(S.String).pipe(T.Body("user_agent"))),
         }),
-      ).annotate({ identifier: "GetOrganizationAccountResultItemTenantAccount" });
+      ).annotate({ identifier: "AuditLogRaw" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          accessApprovalExpiry: S.String.pipe(T.Body("access_approval_expiry")),
-          apiAccessEnabled: S.Boolean.pipe(T.Body("api_access_enabled")),
-          enforceTwoFactor: S.Boolean.pipe(T.Body("enforce_two_factor")),
-          useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
+          id: S.optional(S.NullOr(S.String)),
+          product: S.optional(S.NullOr(S.String)),
+          request: S.optional(S.NullOr(S.Unknown)),
+          response: S.optional(S.NullOr(S.Unknown)),
+          scope: S.optional(S.NullOr(S.Unknown)),
+          type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "GetOrganizationAccountResultItemOrganizationsLegacyAccountSettings",
-      });
+      ).annotate({ identifier: "AuditLogsV2OrgResource" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accountPubname: S.String.pipe(T.Body("account_pubname")),
-          accountTag: S.String.pipe(T.Body("account_tag")),
-          accountType: S.String.pipe(T.Body("account_type")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          settings: __S(388, __c24, 4),
+          action: S.optional(S.NullOr(__S(240, __c30, 0))),
+          actor: S.optional(S.NullOr(__S(241, __c30, 1))),
+          id: S.optional(S.NullOr(S.String)),
+          organization: S.optional(S.NullOr(__S(242, __c30, 2))),
+          raw: S.optional(S.NullOr(__S(243, __c30, 3))),
+          resource: S.optional(S.NullOr(__S(244, __c30, 4))),
         }),
-      ).annotate({ identifier: "GetOrganizationAccountResultItemOrganizationsLegacyAccount" });
+      ).annotate({ identifier: "AuditLogsV2Org" });
     case 6:
-      return S.Union([__S(387, __c24, 3), __S(389, __c24, 5)]);
+      return S.Array(__S(245, __c30, 5));
     case 7:
-      return S.Array(__S(390, __c24, 6));
-    case 8:
       return S.suspend(() =>
-        __S(391, __c24, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationAccountResponse" });
+        S.Struct({
+          result: __S(246, __c30, 6).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLogAuditResponse" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contains: S.optional(S.String),
-          endsWith: S.optional(S.String),
-          startsWith: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetOrganizationAccountRequestAccountPubname" });
+          organizationId: S.String.pipe(T.Label("organization_id")),
+          id: S.String.pipe(T.Label()),
+          actionTime: S.String.pipe(T.Query("action_time")),
+          since: S.String.pipe(T.Query()),
+          before: S.String.pipe(T.Query()),
+          direction: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/organizations/{organization_id}/logs/audit/{id}/history",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLogAuditHistoryRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

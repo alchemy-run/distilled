@@ -33,13 +33,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateRequestSource/members/MqEventSourceArtifacts",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateRequestSourceMqEventSourceArtifacts"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepoType",
       "value": {
         "type": "enum",
@@ -84,13 +77,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateRequestSource/members/MqEventSourceArtifactsRepo",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepo"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceArtifactsType",
       "value": {
         "type": "enum",
@@ -117,13 +103,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateResponseSource/members/MqEventSourceArtifacts",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceArtifacts"
       }
     },
     {
@@ -172,13 +151,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateResponseSource/members/MqEventSourceArtifactsRepo",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepo"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsDeleteResponseSourceMqEventSourceArtifactsType",
       "value": {
         "type": "enum",
@@ -205,13 +177,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsDeleteResponseSource/members/MqEventSourceArtifacts",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsDeleteResponseSourceMqEventSourceArtifacts"
       }
     },
     {
@@ -260,13 +225,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsDeleteResponseSource/members/MqEventSourceArtifactsRepo",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsDeleteResponseSourceMqEventSourceArtifactsRepo"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceArtifactsType",
       "value": {
         "type": "enum",
@@ -293,13 +251,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsGetResponseSource/members/MqEventSourceArtifacts",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceArtifacts"
       }
     },
     {
@@ -348,13 +299,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsGetResponseSource/members/MqEventSourceArtifactsRepo",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceArtifactsRepo"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceArtifactsType",
       "value": {
         "type": "enum",
@@ -381,13 +325,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsListResultItemSource/members/MqEventSourceArtifacts",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceArtifacts"
       }
     },
     {
@@ -436,13 +373,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsListResultItemSource/members/MqEventSourceArtifactsRepo",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceArtifactsRepo"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsUpdateResponseSourceMqEventSourceArtifactsType",
       "value": {
         "type": "enum",
@@ -473,7 +403,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsUpdateResponseSource/members/MqEventSourceArtifacts",
+      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceArtifacts",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsUpdateResponseSourceMqEventSourceArtifacts"
       }
@@ -524,7 +454,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#SubscriptionsUpdateResponseSource/members/MqEventSourceArtifactsRepo",
+      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceArtifactsRepo",
       "value": {
         "target": "com.cloudflare.queues#SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepo"
       }

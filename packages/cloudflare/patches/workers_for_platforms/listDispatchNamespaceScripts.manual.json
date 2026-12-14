@@ -1,109 +1,37 @@
 {
-  "description": "Docs-absent op: GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts lists a namespace's user Workers, filtered by `tags`. The API docs have no method page for it, but the endpoint is live (measured 2026-11-07: 200 with `result` script objects and `result_info: { count, cursor }`). Hand-authored; items reuse the DispatchNamespacesScriptsGetResponseScript shape. Paginated by cursor (measured 2026-11-07): `limit` sets the page size (`per_page` and `page` are ignored), `result_info.cursor` is the last script's name, and passing it back as `cursor` returns the next page; an empty cursor ends the list.",
+  "description": "openapi.json now has GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts with its `tags` filter, but not its pagination. Measured on the live API 2026-11-07 (`result_info: { count, cursor }`): `limit` sets the page size (`per_page` and `page` are ignored), `result_info.cursor` is the last script's name, and passing it back as `cursor` returns the next page; an empty cursor ends the list. Add `limit` and `cursor` and the cursor pagination, and the typed DispatchNamespaceNotFound error the SDK carried before the OpenAPI move. The list items are the script objects themselves (measured 2026-11-07, the op distilled hand-authored before the OpenAPI move: `result` holds script objects, which that op typed with the script shape of the get response), so `result` is retargeted from the `workers_namespace-script-response` wrapper that openapi.json declares to a list of `WorkersScriptResponseOutput`.",
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest/members/limit",
       "value": {
-        "type": "structure",
-        "members": {
-          "account_id": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "Identifier.",
-              "smithy.api#httpLabel": {},
-              "smithy.api#required": {}
-            }
-          },
-          "dispatch_namespace": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "Name of the Workers for Platforms dispatch namespace.",
-              "smithy.api#httpLabel": {},
-              "smithy.api#required": {}
-            }
-          },
-          "tags": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "Comma-separated tag filters, each `<tag>:yes` (has the tag) or `<tag>:no` (doesn't).",
-              "smithy.api#httpQuery": "tags"
-            }
-          },
-          "limit": {
-            "target": "smithy.api#Integer",
-            "traits": {
-              "smithy.api#documentation": "How many scripts to return per page.",
-              "smithy.api#httpQuery": "limit"
-            }
-          },
-          "cursor": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "The `result_info.cursor` of the previous page.",
-              "smithy.api#httpQuery": "cursor"
-            }
-          }
-        },
+        "target": "smithy.api#Integer",
         "traits": {
-          "smithy.api#input": {}
+          "smithy.api#documentation": "How many scripts to return per page.",
+          "smithy.api#httpQuery": "limit"
         }
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseResultList",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest/members/cursor",
       "value": {
-        "type": "list",
-        "member": {
-          "target": "com.cloudflare.workers_for_platforms#DispatchNamespacesScriptsGetResponseScript"
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The `result_info.cursor` of the previous page.",
+          "smithy.api#httpQuery": "cursor"
         }
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponse",
-      "value": {
-        "type": "structure",
-        "members": {
-          "result": {
-            "target": "com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseResultList",
-            "traits": {
-              "com.cloudflare.protocols#envelopePayload": {},
-              "smithy.api#documentation": "The namespace's user Workers that match the filter."
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#output": {}
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScripts/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceNotFound"
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScripts",
-      "value": {
-        "type": "operation",
-        "input": {
-          "target": "com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsRequest"
-        },
-        "output": {
-          "target": "com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponse"
-        },
-        "errors": [
-          {
-            "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceNotFound"
-          }
-        ],
-        "traits": {
-          "smithy.api#http": {
-            "method": "GET",
-            "uri": "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts",
-            "code": 200
-          },
-          "smithy.api#documentation": "List the user Workers in a Workers for Platforms dispatch namespace, optionally filtered by tags (docs-absent endpoint)."
-        }
-      }
+      ]
     },
     {
       "op": "add",
@@ -115,6 +43,21 @@
         "items": "result",
         "pageSize": "limit"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseScriptList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.cloudflare.workers_for_platforms#WorkersScriptResponseOutput"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponse/members/result/target",
+      "value": "com.cloudflare.workers_for_platforms#ListDispatchNamespaceScriptsResponseScriptList"
     }
   ]
 }

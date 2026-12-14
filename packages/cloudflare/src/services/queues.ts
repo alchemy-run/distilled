@@ -301,7 +301,9 @@ export class QueueNotFound
     /*@__PURE__*/ S.TaggedError<QueueNotFound>()("QueueNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [
@@ -313,7 +315,7 @@ export class QueueNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -322,7 +324,9 @@ export class SubscriptionAlreadyExists
     /*@__PURE__*/ S.TaggedError<SubscriptionAlreadyExists>()("SubscriptionAlreadyExists", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 405, message: { includes: "do not support multiple subscriptions" } }],
@@ -330,7 +334,7 @@ export class SubscriptionAlreadyExists
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -339,7 +343,9 @@ export class SubscriptionNotFound
     /*@__PURE__*/ S.TaggedError<SubscriptionNotFound>()("SubscriptionNotFound", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "No subscription with this ID" } }],
@@ -347,7 +353,7 @@ export class SubscriptionNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: unknown;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -385,60 +391,70 @@ export class WorkerNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface MessagesAckRequestAcksItem {
+export interface AckMessageRequestAck {
   /** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. */
   leaseId?: string | undefined;
 }
-export type MessagesAckRequestAcksList = Array<MessagesAckRequestAcksItem>;
-export interface MessagesAckRequestRetriesItem {
+export type AckMessageRequestAcks = Array<AckMessageRequestAck>;
+export interface AckMessageRequestRetry {
   /** The number of seconds to delay before making the message available for another attempt. */
   delaySeconds?: number | undefined;
   /** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. */
   leaseId?: string | undefined;
 }
-export type MessagesAckRequestRetriesList = Array<MessagesAckRequestRetriesItem>;
+export type AckMessageRequestRetries = Array<AckMessageRequestRetry>;
 export interface AckMessageRequest {
   /** A Resource identifier. */
   accountId: string;
   /** A Resource identifier. */
   queueId: string;
-  acks?: MessagesAckRequestAcksList | undefined;
-  retries?: MessagesAckRequestRetriesList | undefined;
+  acks?: AckMessageRequestAcks | undefined;
+  retries?: AckMessageRequestRetries | undefined;
 }
-export type MessagesAckResponseWarningsMap = { [key: string]: string | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Map of lease IDs to warning messages encountered during acknowledgement. */
+export type AckMessageResponseWarnings = { [key: string]: string | undefined };
 export interface AckMessageResponse {
   /** The number of messages that were succesfully acknowledged. */
   ackCount?: number | null | undefined;
   /** The number of messages that were succesfully retried. */
   retryCount?: number | null | undefined;
   /** Map of lease IDs to warning messages encountered during acknowledgement. */
-  warnings?: MessagesAckResponseWarningsMap | null | undefined;
+  warnings?: AckMessageResponseWarnings | null | undefined;
 }
-export type MessagesBulkPushRequestMessagesItemMqQueueMessageTextContentType = "text";
-export interface MessagesBulkPushRequestMessagesItemMqQueueMessageText {
+export type AckMessagePreviewRequestAck = AckMessageRequestAck;
+export type AckMessagePreviewRequestAcks = Array<AckMessageRequestAck>;
+export type AckMessagePreviewRequestRetry = AckMessageRequestRetry;
+export type AckMessagePreviewRequestRetries = Array<AckMessageRequestRetry>;
+export interface AckMessagePreviewRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  acks?: AckMessagePreviewRequestAcks | undefined;
+  retries?: AckMessagePreviewRequestRetries | undefined;
+}
+/** Map of lease IDs to warning messages encountered during acknowledgement. */
+export type AckMessagePreviewResponseWarnings = { [key: string]: string | undefined };
+export interface AckMessagePreviewResponse {
+  /** Map of lease IDs to warning messages encountered during acknowledgement. */
+  warnings?: AckMessagePreviewResponseWarnings | null | undefined;
+}
+export type QueueMessageQueueMessageTextContentType = "text";
+export interface QueueMessageQueueMessageText {
   body?: string | undefined;
-  contentType?:
-    | MessagesBulkPushRequestMessagesItemMqQueueMessageTextContentType
-    | (string & {})
-    | undefined;
+  contentType?: QueueMessageQueueMessageTextContentType | (string & {}) | undefined;
   /** The number of seconds to wait for attempting to deliver this message to consumers */
   delaySeconds?: number | undefined;
 }
-export type MessagesBulkPushRequestMessagesItemMqQueueMessageJsonContentType = "json";
-export interface MessagesBulkPushRequestMessagesItemMqQueueMessageJson {
+export type QueueMessageQueueMessageJsonContentType = "json";
+export interface QueueMessageQueueMessageJson {
   body?: unknown | undefined;
-  contentType?:
-    | MessagesBulkPushRequestMessagesItemMqQueueMessageJsonContentType
-    | (string & {})
-    | undefined;
+  contentType?: QueueMessageQueueMessageJsonContentType | (string & {}) | undefined;
   /** The number of seconds to wait for attempting to deliver this message to consumers */
   delaySeconds?: number | undefined;
 }
-export type MessagesBulkPushRequestMessagesItem =
-  | MessagesBulkPushRequestMessagesItemMqQueueMessageText
-  | MessagesBulkPushRequestMessagesItemMqQueueMessageJson;
-export type MessagesBulkPushRequestMessagesList = Array<MessagesBulkPushRequestMessagesItem>;
+export type QueueMessage = QueueMessageQueueMessageText | QueueMessageQueueMessageJson;
+export type BulkPushMessagesRequestMessages = Array<QueueMessage>;
 export interface BulkPushMessagesRequest {
   /** A Resource identifier. */
   accountId: string;
@@ -446,9 +462,10 @@ export interface BulkPushMessagesRequest {
   queueId: string;
   /** The number of seconds to wait for attempting to deliver this batch to consumers */
   delaySeconds?: number | undefined;
-  messages?: MessagesBulkPushRequestMessagesList | undefined;
+  messages?: BulkPushMessagesRequestMessages | undefined;
 }
-export interface MessagesBulkPushResponseMetadataMetrics {
+/** Best-effort metrics for the queue. Values may be approximate due to the distributed nature of queues. */
+export interface QueueMetrics {
   /** The size in bytes of unacknowledged messages in the queue. */
   backlogBytes: number;
   /** The number of unacknowledged messages in the queue. */
@@ -456,16 +473,14 @@ export interface MessagesBulkPushResponseMetadataMetrics {
   /** Unix timestamp in milliseconds of the oldest unacknowledged message in the queue. Returns 0 if unknown. */
   oldestMessageTimestampMs: number;
 }
-export interface MessagesBulkPushResponseMetadata {
+export interface BulkPushMessagesResponseMetadata {
   /** Best-effort metrics for the queue. Values may be approximate due to the distributed nature of queues. */
-  metrics?: MessagesBulkPushResponseMetadataMetrics | null | undefined;
+  metrics?: QueueMetrics | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BulkPushMessagesResponse {
-  metadata?: MessagesBulkPushResponseMetadata | null | undefined;
+  metadata?: BulkPushMessagesResponseMetadata | null | undefined;
 }
-export type ConsumersCreateRequestType = "worker" | "http_pull";
-export interface ConsumersCreateRequestSettingsWorker {
+export interface CreateConsumerRequestSettings {
   /** The maximum number of messages to include in a batch. */
   batchSize?: number | undefined;
   /** Maximum number of concurrent consumers that may consume from this Queue. Set to `null` to automatically opt in to the platform's maximum (recommended). */
@@ -477,31 +492,19 @@ export interface ConsumersCreateRequestSettingsWorker {
   /** The number of seconds to delay before making the message available for another attempt. */
   retryDelay?: number | undefined;
 }
-export interface ConsumersCreateRequestSettingsHTTPPull {
-  /** The maximum number of messages to include in a batch. */
-  batchSize?: number | undefined;
-  /** The maximum number of retries */
-  maxRetries?: number | undefined;
-  /** The number of seconds to delay before making the message available for another attempt. */
-  retryDelay?: number | undefined;
-  /** The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt. */
-  visibilityTimeoutMs?: number | undefined;
-}
-export type ConsumersCreateRequestSettings =
-  | ConsumersCreateRequestSettingsWorker
-  | ConsumersCreateRequestSettingsHTTPPull;
+export type CreateConsumerRequestType = "worker" | "http_pull";
 export interface CreateConsumerRequest {
   /** A Resource identifier. */
   accountId: string;
   /** A Resource identifier. */
   queueId: string;
+  deadLetterQueue?: string | undefined;
   /** Name of a Worker */
   scriptName?: string | undefined;
-  type: ConsumersCreateRequestType | (string & {});
-  deadLetterQueue?: string | undefined;
-  settings?: ConsumersCreateRequestSettings | undefined;
+  settings?: CreateConsumerRequestSettings | undefined;
+  type?: CreateConsumerRequestType | (string & {}) | undefined;
 }
-export interface ConsumersCreateResultWorkerSettings {
+export interface WorkerConsumerResponseSettings {
   /** The maximum number of messages to include in a batch. */
   batchSize?: number | null | undefined;
   /** Maximum number of concurrent consumers that may consume from this Queue. Set to `null` to automatically opt in to the platform's maximum (recommended). */
@@ -513,8 +516,8 @@ export interface ConsumersCreateResultWorkerSettings {
   /** The number of seconds to delay before making the message available for another attempt. */
   retryDelay?: number | null | undefined;
 }
-export type ConsumersCreateResultWorkerType = "worker";
-export interface ConsumersCreateResultWorker {
+export type WorkerConsumerResponseType = "worker";
+export interface WorkerConsumerResponse {
   /** A Resource identifier. */
   consumerId?: string | null | undefined;
   createdOn?: string | null | undefined;
@@ -523,10 +526,10 @@ export interface ConsumersCreateResultWorker {
   queueName?: string | null | undefined;
   /** Name of a Worker */
   scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: ConsumersCreateResultWorkerType | null | undefined;
+  settings?: WorkerConsumerResponseSettings | null | undefined;
+  type?: WorkerConsumerResponseType | null | undefined;
 }
-export interface ConsumersCreateResultHTTPPullSettings {
+export interface HttpConsumerResponseSettings {
   /** The maximum number of messages to include in a batch. */
   batchSize?: number | null | undefined;
   /** The maximum number of retries */
@@ -536,1167 +539,161 @@ export interface ConsumersCreateResultHTTPPullSettings {
   /** The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt. */
   visibilityTimeoutMs?: number | null | undefined;
 }
-export type ConsumersCreateResultHTTPPullType = "http_pull";
-export interface ConsumersCreateResultHTTPPull {
+export type HttpConsumerResponseType = "http_pull";
+export interface HttpConsumerResponse {
   /** A Resource identifier. */
   consumerId?: string | null | undefined;
   createdOn?: string | null | undefined;
   /** Name of the dead letter queue, or empty string if not configured */
   deadLetterQueue?: string | null | undefined;
   queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: ConsumersCreateResultHTTPPullType | null | undefined;
+  settings?: HttpConsumerResponseSettings | null | undefined;
+  type?: HttpConsumerResponseType | null | undefined;
 }
-export type ConsumersCreateResult = ConsumersCreateResultWorker | ConsumersCreateResultHTTPPull;
-export type CreateConsumerResponse = ConsumersCreateResult;
-export type CreateRequestJurisdiction = "eu" | "us" | "fedramp";
-export interface CreateRequestSettings {
+/** Response body representing a consumer */
+export type ConsumerResponse = WorkerConsumerResponse | HttpConsumerResponse;
+export type CreateConsumerResponse = ConsumerResponse;
+export type MqJurisdiction = "eu" | "us" | "fedramp";
+/** Optional delivery and message retention settings for the new queue. */
+export interface CreateQueueRequestSettings {
   /** Number of seconds to delay delivery of all messages to consumers. */
   deliveryDelay?: number | undefined;
+  /** Indicates if this queue will attempt delivery of messages to any attached consumers. */
+  deliveryPaused?: boolean | undefined;
   /** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
   messageRetentionPeriod?: number | undefined;
 }
 export interface CreateQueueRequest {
   /** A Resource identifier. */
   accountId: string;
+  jurisdiction?: MqJurisdiction | (string & {}) | undefined;
   queueName: string;
-  jurisdiction?: CreateRequestJurisdiction | (string & {}) | undefined;
   /** Optional delivery and message retention settings for the new queue. */
-  settings?: CreateRequestSettings | undefined;
+  settings?: CreateQueueRequestSettings | undefined;
 }
-export type CreateResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type CreateResponseConsumersItemWorkerType = "worker";
-export interface CreateResponseConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: CreateResponseConsumersItemWorkerType | null | undefined;
-}
-export type CreateResponseConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type CreateResponseConsumersItemHTTPPullType = "http_pull";
-export interface CreateResponseConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: CreateResponseConsumersItemHTTPPullType | null | undefined;
-}
-export type CreateResponseConsumersItem =
-  | CreateResponseConsumersItemWorker
-  | CreateResponseConsumersItemHTTPPull;
-export type CreateResponseConsumersList = Array<CreateResponseConsumersItem>;
-export type CreateResponseJurisdiction = "eu" | "us" | "fedramp";
-export type CreateResponseProducersItemMqWorkerProducerType = "worker";
-export interface CreateResponseProducersItemMqWorkerProducer {
-  type?: CreateResponseProducersItemMqWorkerProducerType | null | undefined;
+export type CreateQueueResponseConsumers = Array<ConsumerResponse>;
+export type WorkerProducerType = "worker";
+export interface WorkerProducer {
+  type?: WorkerProducerType | null | undefined;
   scriptName?: string | null | undefined;
 }
-export type CreateResponseProducersItemMqR2ProducerType = "r2_bucket";
-export interface CreateResponseProducersItemMqR2Producer {
+export type R2ProducerType = "r2_bucket";
+export interface R2Producer {
   bucketName?: string | null | undefined;
-  type?: CreateResponseProducersItemMqR2ProducerType | null | undefined;
+  type?: R2ProducerType | null | undefined;
 }
-export type CreateResponseProducersItem =
-  | CreateResponseProducersItemMqWorkerProducer
-  | CreateResponseProducersItemMqR2Producer;
-export type CreateResponseProducersList = Array<CreateResponseProducersItem>;
-export interface CreateResponseSettings {
+export type MqProducer = WorkerProducer | R2Producer;
+export type CreateQueueResponseProducers = Array<MqProducer>;
+export interface QueueSettings {
   /** Number of seconds to delay delivery of all messages to consumers. */
   deliveryDelay?: number | null | undefined;
-  /** Indicates if message delivery to consumers is currently paused. */
+  /** Indicates if this queue will attempt delivery of messages to any attached consumers. */
   deliveryPaused?: boolean | null | undefined;
-  /** Number of seconds after which an unconsumed message will be delayed. */
+  /** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
   messageRetentionPeriod?: number | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateQueueResponse {
-  consumers?: CreateResponseConsumersList | null | undefined;
+  consumers?: CreateQueueResponseConsumers | null | undefined;
   consumersTotalCount?: number | null | undefined;
   createdOn?: string | null | undefined;
-  jurisdiction?: CreateResponseJurisdiction | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
   modifiedOn?: string | null | undefined;
-  producers?: CreateResponseProducersList | null | undefined;
+  producers?: CreateQueueResponseProducers | null | undefined;
   producersTotalCount?: number | null | undefined;
   queueId?: string | null | undefined;
   queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
 }
-export type SubscriptionsCreateRequestDestinationType = "queues.queue";
-export interface SubscriptionsCreateRequestDestination {
+/** Type of destination */
+export type EventDestinationQueueType = "queues.queue";
+export interface EventDestinationQueue {
   /** ID of the target queue */
   queueId: string;
   /** Type of destination */
-  type: SubscriptionsCreateRequestDestinationType | (string & {});
+  type: EventDestinationQueueType | (string & {});
 }
-export type SubscriptionsCreateRequestEventsList = Array<string>;
-export type SubscriptionsCreateRequestSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsCreateRequestSourceMqEventSourceImages {
+/** List of event types this subscription handles */
+export type CreateSubscriptionRequestEvents = Array<string>;
+/** Type of source */
+export type EventSourceImagesType = "images";
+export interface EventSourceImages {
   /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceImagesType | (string & {}) | undefined;
+  type?: EventSourceImagesType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateRequestSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsCreateRequestSourceMqEventSourceKV {
+/** Type of source */
+export type EventSourceKvType = "kv";
+export interface EventSourceKv {
   /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceKVType | (string & {}) | undefined;
+  type?: EventSourceKvType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateRequestSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsCreateRequestSourceMqEventSourceR2 {
+/** Type of source */
+export type EventSourceR2Type = "r2";
+export interface EventSourceR2 {
   /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceR2Type | (string & {}) | undefined;
+  type?: EventSourceR2Type | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateRequestSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsCreateRequestSourceMqEventSourceSuperSlurper {
+/** Type of source */
+export type EventSourceSuperSlurperType = "superSlurper";
+export interface EventSourceSuperSlurper {
   /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceSuperSlurperType | (string & {}) | undefined;
+  type?: EventSourceSuperSlurperType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateRequestSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsCreateRequestSourceMqEventSourceVectorize {
+/** Type of source */
+export type EventSourceVectorizeType = "vectorize";
+export interface EventSourceVectorize {
   /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceVectorizeType | (string & {}) | undefined;
+  type?: EventSourceVectorizeType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModel {
-  /** Name of the Workers AI model */
-  modelName?: string | undefined;
-  /** Type of source */
-  type?:
-    | SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModelType
-    | (string & {})
-    | undefined;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorker {
-  /** Type of source */
-  type?:
-    | SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorkerType
-    | (string & {})
-    | undefined;
-  /** Name of the worker */
-  workerName?: string | undefined;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsCreateRequestSourceMqEventSourceWorkersScript {
-  /** Tag of the Worker script */
-  scriptTag?: string | undefined;
-  /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceWorkersScriptType | (string & {}) | undefined;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflowType =
-  "workflows.workflow";
-export interface SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflow {
-  /** Type of source */
-  type?:
-    | SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflowType
-    | (string & {})
-    | undefined;
-  /** Name of the workflow */
-  workflowName?: string | undefined;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceArtifactsType = "artifacts";
-export interface SubscriptionsCreateRequestSourceMqEventSourceArtifacts {
-  /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceArtifactsType | (string & {}) | undefined;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
-export interface SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepo {
-  /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepoType | (string & {}) | undefined;
-  /** Artifacts namespace of the repository */
-  namespace: string;
-  /** Name of the repository */
-  repoName: string;
-}
-export type SubscriptionsCreateRequestSourceMqEventSourceEmailSendingType = "email.sending";
-export interface SubscriptionsCreateRequestSourceMqEventSourceEmailSending {
-  /** Sending domain: the zone apex or a verified sending subdomain */
-  domain?: string | undefined;
-  /** Type of source */
-  type?: SubscriptionsCreateRequestSourceMqEventSourceEmailSendingType | (string & {}) | undefined;
-  /** Zone ID of the sending domain */
-  zoneId?: string | undefined;
-}
-export type SubscriptionsCreateRequestSource =
-  | SubscriptionsCreateRequestSourceMqEventSourceImages
-  | SubscriptionsCreateRequestSourceMqEventSourceKV
-  | SubscriptionsCreateRequestSourceMqEventSourceR2
-  | SubscriptionsCreateRequestSourceMqEventSourceSuperSlurper
-  | SubscriptionsCreateRequestSourceMqEventSourceVectorize
-  | SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModel
-  | SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsCreateRequestSourceMqEventSourceWorkersScript
-  | SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflow
-  | SubscriptionsCreateRequestSourceMqEventSourceArtifacts
-  | SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepo
-  | SubscriptionsCreateRequestSourceMqEventSourceEmailSending;
-export interface CreateSubscriptionRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** Destination configuration for the subscription */
-  destination?: SubscriptionsCreateRequestDestination | undefined;
-  /** Whether the subscription is active */
-  enabled?: boolean | undefined;
-  /** List of event types this subscription handles */
-  events?: SubscriptionsCreateRequestEventsList | undefined;
-  /** Name of the subscription */
-  name?: string | undefined;
-  /** Source configuration for the subscription */
-  source?: SubscriptionsCreateRequestSource | undefined;
-}
-export type SubscriptionsCreateResponseDestinationType = "queues.queue";
-export interface SubscriptionsCreateResponseDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsCreateResponseDestinationType;
-}
-export type SubscriptionsCreateResponseEventsList = Array<string>;
-export type SubscriptionsCreateResponseSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsCreateResponseSourceMqEventSourceImages {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceImagesType | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsCreateResponseSourceMqEventSourceKV {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceKVType | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsCreateResponseSourceMqEventSourceR2 {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceR2Type | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsCreateResponseSourceMqEventSourceSuperSlurper {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceSuperSlurperType | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsCreateResponseSourceMqEventSourceVectorize {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceVectorizeType | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModel {
+/** Type of source */
+export type EventSourceWorkersAiModelType = "workersAi.model";
+export interface EventSourceWorkersAiModel {
   /** Name of the Workers AI model */
   modelName?: string | null | undefined;
   /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModelType | null | undefined;
+  type?: EventSourceWorkersAiModelType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorker {
+/** Type of source */
+export type EventSourceWorkersBuildsWorkerType = "workersBuilds.worker";
+export interface EventSourceWorkersBuildsWorker {
   /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorkerType | null | undefined;
+  type?: EventSourceWorkersBuildsWorkerType | (string & {}) | null | undefined;
   /** Name of the worker */
   workerName?: string | null | undefined;
 }
-export type SubscriptionsCreateResponseSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsCreateResponseSourceMqEventSourceWorkersScript {
+/** Type of source */
+export type EventSourceWorkersScriptType = "workers.script";
+export interface EventSourceWorkersScript {
   /** Tag of the Worker script */
   scriptTag?: string | null | undefined;
   /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceWorkersScriptType | null | undefined;
+  type?: EventSourceWorkersScriptType | (string & {}) | null | undefined;
 }
-export type SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflowType =
-  "workflows.workflow";
-export interface SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflow {
+/** Type of source */
+export type EventSourceWorkflowType = "workflows.workflow";
+export interface EventSourceWorkflow {
   /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflowType | null | undefined;
-  /** Name of the workflow */
-  workflowName?: string | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceArtifactsType = "artifacts";
-export interface SubscriptionsCreateResponseSourceMqEventSourceArtifacts {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceArtifactsType | null | undefined;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
-export interface SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepo {
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepoType | null | undefined;
-  /** Artifacts namespace of the repository */
-  namespace: string;
-  /** Name of the repository */
-  repoName: string;
-}
-export type SubscriptionsCreateResponseSourceMqEventSourceEmailSendingType = "email.sending";
-export interface SubscriptionsCreateResponseSourceMqEventSourceEmailSending {
-  /** Sending domain: the zone apex or a verified sending subdomain */
-  domain?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsCreateResponseSourceMqEventSourceEmailSendingType | null | undefined;
-  /** Zone ID of the sending domain */
-  zoneId?: string | null | undefined;
-}
-export type SubscriptionsCreateResponseSource =
-  | SubscriptionsCreateResponseSourceMqEventSourceImages
-  | SubscriptionsCreateResponseSourceMqEventSourceKV
-  | SubscriptionsCreateResponseSourceMqEventSourceR2
-  | SubscriptionsCreateResponseSourceMqEventSourceSuperSlurper
-  | SubscriptionsCreateResponseSourceMqEventSourceVectorize
-  | SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModel
-  | SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsCreateResponseSourceMqEventSourceWorkersScript
-  | SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflow
-  | SubscriptionsCreateResponseSourceMqEventSourceArtifacts
-  | SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepo
-  | SubscriptionsCreateResponseSourceMqEventSourceEmailSending;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateSubscriptionResponse {
-  /** Unique identifier for the subscription */
-  id: string;
-  /** When the subscription was created */
-  createdAt: string;
-  /** Destination configuration for the subscription */
-  destination: SubscriptionsCreateResponseDestination;
-  /** Whether the subscription is active */
-  enabled: boolean;
-  /** List of event types this subscription handles */
-  events: SubscriptionsCreateResponseEventsList;
-  /** When the subscription was last modified */
-  modifiedAt: string;
-  /** Name of the subscription */
-  name: string;
-  /** Source configuration for the subscription */
-  source: SubscriptionsCreateResponseSource;
-}
-export interface DeleteConsumerRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-  /** A Resource identifier. */
-  consumerId: string;
-}
-export interface DeleteConsumerResponse {}
-export interface DeleteQueueRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-}
-export interface DeleteQueueResponse {}
-export interface DeleteSubscriptionRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  subscriptionId: string;
-}
-export type SubscriptionsDeleteResponseDestinationType = "queues.queue";
-export interface SubscriptionsDeleteResponseDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsDeleteResponseDestinationType;
-}
-export type SubscriptionsDeleteResponseEventsList = Array<string>;
-export type SubscriptionsDeleteResponseSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceImages {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceImagesType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceKV {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceKVType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceR2 {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceR2Type | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceSuperSlurper {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceSuperSlurperType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceVectorize {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceVectorizeType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceWorkersAIModel {
-  /** Name of the Workers AI model */
-  modelName?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceWorkersAIModelType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceWorkersBuildsWorker {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceWorkersBuildsWorkerType | null | undefined;
-  /** Name of the worker */
-  workerName?: string | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceWorkersScript {
-  /** Tag of the Worker script */
-  scriptTag?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceWorkersScriptType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceWorkflowsWorkflowType =
-  "workflows.workflow";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceWorkflowsWorkflow {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceWorkflowsWorkflowType | null | undefined;
-  /** Name of the workflow */
-  workflowName?: string | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceArtifactsType = "artifacts";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceArtifacts {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceArtifactsType | null | undefined;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceArtifactsRepo {
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceArtifactsRepoType | null | undefined;
-  /** Artifacts namespace of the repository */
-  namespace: string;
-  /** Name of the repository */
-  repoName: string;
-}
-export type SubscriptionsDeleteResponseSourceMqEventSourceEmailSendingType = "email.sending";
-export interface SubscriptionsDeleteResponseSourceMqEventSourceEmailSending {
-  /** Sending domain: the zone apex or a verified sending subdomain */
-  domain?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsDeleteResponseSourceMqEventSourceEmailSendingType | null | undefined;
-  /** Zone ID of the sending domain */
-  zoneId?: string | null | undefined;
-}
-export type SubscriptionsDeleteResponseSource =
-  | SubscriptionsDeleteResponseSourceMqEventSourceImages
-  | SubscriptionsDeleteResponseSourceMqEventSourceKV
-  | SubscriptionsDeleteResponseSourceMqEventSourceR2
-  | SubscriptionsDeleteResponseSourceMqEventSourceSuperSlurper
-  | SubscriptionsDeleteResponseSourceMqEventSourceVectorize
-  | SubscriptionsDeleteResponseSourceMqEventSourceWorkersAIModel
-  | SubscriptionsDeleteResponseSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsDeleteResponseSourceMqEventSourceWorkersScript
-  | SubscriptionsDeleteResponseSourceMqEventSourceWorkflowsWorkflow
-  | SubscriptionsDeleteResponseSourceMqEventSourceArtifacts
-  | SubscriptionsDeleteResponseSourceMqEventSourceArtifactsRepo
-  | SubscriptionsDeleteResponseSourceMqEventSourceEmailSending;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteSubscriptionResponse {
-  /** Unique identifier for the subscription */
-  id: string;
-  /** When the subscription was created */
-  createdAt: string;
-  /** Destination configuration for the subscription */
-  destination: SubscriptionsDeleteResponseDestination;
-  /** Whether the subscription is active */
-  enabled: boolean;
-  /** List of event types this subscription handles */
-  events: SubscriptionsDeleteResponseEventsList;
-  /** When the subscription was last modified */
-  modifiedAt: string;
-  /** Name of the subscription */
-  name: string;
-  /** Source configuration for the subscription */
-  source: SubscriptionsDeleteResponseSource;
-}
-export interface GetConsumerRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-  /** A Resource identifier. */
-  consumerId: string;
-}
-export type ConsumersGetResultWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type ConsumersGetResultWorkerType = "worker";
-export interface ConsumersGetResultWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: ConsumersGetResultWorkerType | null | undefined;
-}
-export type ConsumersGetResultHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type ConsumersGetResultHTTPPullType = "http_pull";
-export interface ConsumersGetResultHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: ConsumersGetResultHTTPPullType | null | undefined;
-}
-export type ConsumersGetResult = ConsumersGetResultWorker | ConsumersGetResultHTTPPull;
-export type GetConsumerResponse = ConsumersGetResult;
-export interface GetMetricsQueueRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetMetricsQueueResponse {
-  /** The size in bytes of unacknowledged messages in the queue. */
-  backlogBytes: number;
-  /** The number of unacknowledged messages in the queue. */
-  backlogCount: number;
-  /** Unix timestamp in milliseconds of the oldest unacknowledged message in the queue. Returns 0 if unknown. */
-  oldestMessageTimestampMs: number;
-}
-export interface GetQueueRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-}
-export type GetResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type GetResponseConsumersItemWorkerType = "worker";
-export interface GetResponseConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: GetResponseConsumersItemWorkerType | null | undefined;
-}
-export type GetResponseConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type GetResponseConsumersItemHTTPPullType = "http_pull";
-export interface GetResponseConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: GetResponseConsumersItemHTTPPullType | null | undefined;
-}
-export type GetResponseConsumersItem =
-  | GetResponseConsumersItemWorker
-  | GetResponseConsumersItemHTTPPull;
-export type GetResponseConsumersList = Array<GetResponseConsumersItem>;
-export type GetResponseJurisdiction = "eu" | "us" | "fedramp";
-export type GetResponseProducersItemMqWorkerProducerType = "worker";
-export interface GetResponseProducersItemMqWorkerProducer {
-  type?: GetResponseProducersItemMqWorkerProducerType | null | undefined;
-  scriptName?: string | null | undefined;
-}
-export type GetResponseProducersItemMqR2ProducerType = "r2_bucket";
-export interface GetResponseProducersItemMqR2Producer {
-  bucketName?: string | null | undefined;
-  type?: GetResponseProducersItemMqR2ProducerType | null | undefined;
-}
-export type GetResponseProducersItem =
-  | GetResponseProducersItemMqWorkerProducer
-  | GetResponseProducersItemMqR2Producer;
-export type GetResponseProducersList = Array<GetResponseProducersItem>;
-export type GetResponseSettings = CreateResponseSettings;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetQueueResponse {
-  consumers?: GetResponseConsumersList | null | undefined;
-  consumersTotalCount?: number | null | undefined;
-  createdOn?: string | null | undefined;
-  jurisdiction?: GetResponseJurisdiction | null | undefined;
-  modifiedOn?: string | null | undefined;
-  producers?: GetResponseProducersList | null | undefined;
-  producersTotalCount?: number | null | undefined;
-  queueId?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
-}
-export interface GetSubscriptionRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  subscriptionId: string;
-}
-export type SubscriptionsGetResponseDestinationType = "queues.queue";
-export interface SubscriptionsGetResponseDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsGetResponseDestinationType;
-}
-export type SubscriptionsGetResponseEventsList = Array<string>;
-export type SubscriptionsGetResponseSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsGetResponseSourceMqEventSourceImages {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceImagesType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsGetResponseSourceMqEventSourceKV {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceKVType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsGetResponseSourceMqEventSourceR2 {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceR2Type | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsGetResponseSourceMqEventSourceSuperSlurper {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceSuperSlurperType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsGetResponseSourceMqEventSourceVectorize {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceVectorizeType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsGetResponseSourceMqEventSourceWorkersAIModel {
-  /** Name of the Workers AI model */
-  modelName?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceWorkersAIModelType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsGetResponseSourceMqEventSourceWorkersBuildsWorker {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceWorkersBuildsWorkerType | null | undefined;
-  /** Name of the worker */
-  workerName?: string | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsGetResponseSourceMqEventSourceWorkersScript {
-  /** Tag of the Worker script */
-  scriptTag?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceWorkersScriptType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceWorkflowsWorkflowType = "workflows.workflow";
-export interface SubscriptionsGetResponseSourceMqEventSourceWorkflowsWorkflow {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceWorkflowsWorkflowType | null | undefined;
-  /** Name of the workflow */
-  workflowName?: string | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceArtifactsType = "artifacts";
-export interface SubscriptionsGetResponseSourceMqEventSourceArtifacts {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceArtifactsType | null | undefined;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
-export interface SubscriptionsGetResponseSourceMqEventSourceArtifactsRepo {
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceArtifactsRepoType | null | undefined;
-  /** Artifacts namespace of the repository */
-  namespace: string;
-  /** Name of the repository */
-  repoName: string;
-}
-export type SubscriptionsGetResponseSourceMqEventSourceEmailSendingType = "email.sending";
-export interface SubscriptionsGetResponseSourceMqEventSourceEmailSending {
-  /** Sending domain: the zone apex or a verified sending subdomain */
-  domain?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsGetResponseSourceMqEventSourceEmailSendingType | null | undefined;
-  /** Zone ID of the sending domain */
-  zoneId?: string | null | undefined;
-}
-export type SubscriptionsGetResponseSource =
-  | SubscriptionsGetResponseSourceMqEventSourceImages
-  | SubscriptionsGetResponseSourceMqEventSourceKV
-  | SubscriptionsGetResponseSourceMqEventSourceR2
-  | SubscriptionsGetResponseSourceMqEventSourceSuperSlurper
-  | SubscriptionsGetResponseSourceMqEventSourceVectorize
-  | SubscriptionsGetResponseSourceMqEventSourceWorkersAIModel
-  | SubscriptionsGetResponseSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsGetResponseSourceMqEventSourceWorkersScript
-  | SubscriptionsGetResponseSourceMqEventSourceWorkflowsWorkflow
-  | SubscriptionsGetResponseSourceMqEventSourceArtifacts
-  | SubscriptionsGetResponseSourceMqEventSourceArtifactsRepo
-  | SubscriptionsGetResponseSourceMqEventSourceEmailSending;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetSubscriptionResponse {
-  /** Unique identifier for the subscription */
-  id: string;
-  /** When the subscription was created */
-  createdAt: string;
-  /** Destination configuration for the subscription */
-  destination: SubscriptionsGetResponseDestination;
-  /** Whether the subscription is active */
-  enabled: boolean;
-  /** List of event types this subscription handles */
-  events: SubscriptionsGetResponseEventsList;
-  /** When the subscription was last modified */
-  modifiedAt: string;
-  /** Name of the subscription */
-  name: string;
-  /** Source configuration for the subscription */
-  source: SubscriptionsGetResponseSource;
-}
-export interface ListConsumersRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-}
-export type ConsumersListResultItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type ConsumersListResultItemWorkerType = "worker";
-export interface ConsumersListResultItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: ConsumersListResultItemWorkerType | null | undefined;
-}
-export type ConsumersListResultItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type ConsumersListResultItemHTTPPullType = "http_pull";
-export interface ConsumersListResultItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: ConsumersListResultItemHTTPPullType | null | undefined;
-}
-export type ConsumersListResultItem =
-  | ConsumersListResultItemWorker
-  | ConsumersListResultItemHTTPPull;
-export type ConsumersListResultList = Array<ConsumersListResultItem>;
-export interface ListConsumersResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ConsumersListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListQueuesRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** Page number. */
-  page?: number | undefined;
-  /** Number of queues to return per page. */
-  perPage?: number | undefined;
-}
-export type ListResultItemConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type ListResultItemConsumersItemWorkerType = "worker";
-export interface ListResultItemConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: ListResultItemConsumersItemWorkerType | null | undefined;
-}
-export type ListResultItemConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type ListResultItemConsumersItemHTTPPullType = "http_pull";
-export interface ListResultItemConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: ListResultItemConsumersItemHTTPPullType | null | undefined;
-}
-export type ListResultItemConsumersItem =
-  | ListResultItemConsumersItemWorker
-  | ListResultItemConsumersItemHTTPPull;
-export type ListResultItemConsumersList = Array<ListResultItemConsumersItem>;
-export type ListResultItemJurisdiction = "eu" | "us" | "fedramp";
-export type ListResultItemProducersItemMqWorkerProducerType = "worker";
-export interface ListResultItemProducersItemMqWorkerProducer {
-  type?: ListResultItemProducersItemMqWorkerProducerType | null | undefined;
-  scriptName?: string | null | undefined;
-}
-export type ListResultItemProducersItemMqR2ProducerType = "r2_bucket";
-export interface ListResultItemProducersItemMqR2Producer {
-  bucketName?: string | null | undefined;
-  type?: ListResultItemProducersItemMqR2ProducerType | null | undefined;
-}
-export type ListResultItemProducersItem =
-  | ListResultItemProducersItemMqWorkerProducer
-  | ListResultItemProducersItemMqR2Producer;
-export type ListResultItemProducersList = Array<ListResultItemProducersItem>;
-export type ListResultItemSettings = CreateResponseSettings;
-export interface ListResultItem {
-  consumers?: ListResultItemConsumersList | null | undefined;
-  consumersTotalCount?: number | null | undefined;
-  createdOn?: string | null | undefined;
-  jurisdiction?: ListResultItemJurisdiction | null | undefined;
-  modifiedOn?: string | null | undefined;
-  producers?: ListResultItemProducersList | null | undefined;
-  producersTotalCount?: number | null | undefined;
-  queueId?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
-}
-export type ListResultList = Array<ListResultItem>;
-export interface ListQueuesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: ListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export type SubscriptionsListRequestDirection = "asc" | "desc";
-export type SubscriptionsListRequestOrder = "created_at" | "name" | "enabled" | "source";
-export interface ListSubscriptionsRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** Sort direction */
-  direction?: SubscriptionsListRequestDirection | (string & {}) | undefined;
-  /** Field to sort by */
-  order?: SubscriptionsListRequestOrder | (string & {}) | undefined;
-  /** Page number for pagination */
-  page?: number | undefined;
-  /** Number of items per page */
-  perPage?: number | undefined;
-  /** Filter event subscriptions by destination queue ID. */
-  queueId?: string | undefined;
-}
-export type SubscriptionsListResultItemDestinationType = "queues.queue";
-export interface SubscriptionsListResultItemDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsListResultItemDestinationType;
-}
-export type SubscriptionsListResultItemEventsList = Array<string>;
-export type SubscriptionsListResultItemSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsListResultItemSourceMqEventSourceImages {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceImagesType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsListResultItemSourceMqEventSourceKV {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceKVType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsListResultItemSourceMqEventSourceR2 {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceR2Type | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsListResultItemSourceMqEventSourceSuperSlurper {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceSuperSlurperType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsListResultItemSourceMqEventSourceVectorize {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceVectorizeType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsListResultItemSourceMqEventSourceWorkersAIModel {
-  /** Name of the Workers AI model */
-  modelName?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceWorkersAIModelType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsListResultItemSourceMqEventSourceWorkersBuildsWorker {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceWorkersBuildsWorkerType | null | undefined;
-  /** Name of the worker */
-  workerName?: string | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsListResultItemSourceMqEventSourceWorkersScript {
-  /** Tag of the Worker script */
-  scriptTag?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceWorkersScriptType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceWorkflowsWorkflowType =
-  "workflows.workflow";
-export interface SubscriptionsListResultItemSourceMqEventSourceWorkflowsWorkflow {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceWorkflowsWorkflowType | null | undefined;
-  /** Name of the workflow */
-  workflowName?: string | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceArtifactsType = "artifacts";
-export interface SubscriptionsListResultItemSourceMqEventSourceArtifacts {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceArtifactsType | null | undefined;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
-export interface SubscriptionsListResultItemSourceMqEventSourceArtifactsRepo {
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceArtifactsRepoType | null | undefined;
-  /** Artifacts namespace of the repository */
-  namespace: string;
-  /** Name of the repository */
-  repoName: string;
-}
-export type SubscriptionsListResultItemSourceMqEventSourceEmailSendingType = "email.sending";
-export interface SubscriptionsListResultItemSourceMqEventSourceEmailSending {
-  /** Sending domain: the zone apex or a verified sending subdomain */
-  domain?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsListResultItemSourceMqEventSourceEmailSendingType | null | undefined;
-  /** Zone ID of the sending domain */
-  zoneId?: string | null | undefined;
-}
-export type SubscriptionsListResultItemSource =
-  | SubscriptionsListResultItemSourceMqEventSourceImages
-  | SubscriptionsListResultItemSourceMqEventSourceKV
-  | SubscriptionsListResultItemSourceMqEventSourceR2
-  | SubscriptionsListResultItemSourceMqEventSourceSuperSlurper
-  | SubscriptionsListResultItemSourceMqEventSourceVectorize
-  | SubscriptionsListResultItemSourceMqEventSourceWorkersAIModel
-  | SubscriptionsListResultItemSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsListResultItemSourceMqEventSourceWorkersScript
-  | SubscriptionsListResultItemSourceMqEventSourceWorkflowsWorkflow
-  | SubscriptionsListResultItemSourceMqEventSourceArtifacts
-  | SubscriptionsListResultItemSourceMqEventSourceArtifactsRepo
-  | SubscriptionsListResultItemSourceMqEventSourceEmailSending;
-export interface SubscriptionsListResultItem {
-  /** Unique identifier for the subscription */
-  id: string;
-  /** When the subscription was created */
-  createdAt: string;
-  /** Destination configuration for the subscription */
-  destination: SubscriptionsListResultItemDestination;
-  /** Whether the subscription is active */
-  enabled: boolean;
-  /** List of event types this subscription handles */
-  events: SubscriptionsListResultItemEventsList;
-  /** When the subscription was last modified */
-  modifiedAt: string;
-  /** Name of the subscription */
-  name: string;
-  /** Source configuration for the subscription */
-  source: SubscriptionsListResultItemSource;
-}
-export type SubscriptionsListResultList = Array<SubscriptionsListResultItem>;
-export interface ListSubscriptionsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SubscriptionsListResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface MessagesPeekRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-  /** The maximum number of messages to include in a batch. */
-  batchSize?: number | undefined;
-}
-export interface MessagesPeekResponseMessagesItem {
-  id?: string | null | undefined;
-  attempts?: number | null | undefined;
-  body?: string | null | undefined;
-  metadata?: unknown | null | undefined;
-  /** An opaque reference to a peeked message. You must hold on to this value and use it to purge the message. */
-  ref?: string | null | undefined;
-  timestampMs?: number | null | undefined;
-}
-export type MessagesPeekResponseMessagesList = Array<MessagesPeekResponseMessagesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface MessagesPeekResponse {
-  messages?: MessagesPeekResponseMessagesList | null | undefined;
-}
-export type EditRequestJurisdiction = "eu" | "us" | "fedramp";
-export interface EditRequestSettings {
-  /** Number of seconds to delay delivery of all messages to consumers. */
-  deliveryDelay?: number | undefined;
-  /** Indicates if message delivery to consumers is currently paused. */
-  deliveryPaused?: boolean | undefined;
-  /** Number of seconds after which an unconsumed message will be delayed. */
-  messageRetentionPeriod?: number | undefined;
-}
-export interface PatchQueueRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-  jurisdiction?: EditRequestJurisdiction | (string & {}) | undefined;
-  queueName?: string | undefined;
-  settings?: EditRequestSettings | undefined;
-}
-export type EditResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type EditResponseConsumersItemWorkerType = "worker";
-export interface EditResponseConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: EditResponseConsumersItemWorkerType | null | undefined;
-}
-export type EditResponseConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type EditResponseConsumersItemHTTPPullType = "http_pull";
-export interface EditResponseConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: EditResponseConsumersItemHTTPPullType | null | undefined;
-}
-export type EditResponseConsumersItem =
-  | EditResponseConsumersItemWorker
-  | EditResponseConsumersItemHTTPPull;
-export type EditResponseConsumersList = Array<EditResponseConsumersItem>;
-export type EditResponseJurisdiction = "eu" | "us" | "fedramp";
-export type EditResponseProducersItemMqWorkerProducerType = "worker";
-export interface EditResponseProducersItemMqWorkerProducer {
-  type?: EditResponseProducersItemMqWorkerProducerType | null | undefined;
-  scriptName?: string | null | undefined;
-}
-export type EditResponseProducersItemMqR2ProducerType = "r2_bucket";
-export interface EditResponseProducersItemMqR2Producer {
-  bucketName?: string | null | undefined;
-  type?: EditResponseProducersItemMqR2ProducerType | null | undefined;
-}
-export type EditResponseProducersItem =
-  | EditResponseProducersItemMqWorkerProducer
-  | EditResponseProducersItemMqR2Producer;
-export type EditResponseProducersList = Array<EditResponseProducersItem>;
-export type EditResponseSettings = CreateResponseSettings;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchQueueResponse {
-  consumers?: EditResponseConsumersList | null | undefined;
-  consumersTotalCount?: number | null | undefined;
-  createdOn?: string | null | undefined;
-  jurisdiction?: EditResponseJurisdiction | null | undefined;
-  modifiedOn?: string | null | undefined;
-  producers?: EditResponseProducersList | null | undefined;
-  producersTotalCount?: number | null | undefined;
-  queueId?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
-}
-export type SubscriptionsUpdateRequestDestinationType = "queues.queue";
-export interface SubscriptionsUpdateRequestDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsUpdateRequestDestinationType | (string & {});
-}
-export type SubscriptionsUpdateRequestEventsList = Array<string>;
-export interface PatchSubscriptionRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  subscriptionId: string;
-  /** Destination configuration for the subscription */
-  destination?: SubscriptionsUpdateRequestDestination | undefined;
-  /** Whether the subscription is active */
-  enabled?: boolean | undefined;
-  /** List of event types this subscription handles */
-  events?: SubscriptionsUpdateRequestEventsList | undefined;
-  /** Name of the subscription */
-  name?: string | undefined;
-}
-export type SubscriptionsUpdateResponseDestinationType = "queues.queue";
-export interface SubscriptionsUpdateResponseDestination {
-  /** ID of the target queue */
-  queueId: string;
-  /** Type of destination */
-  type: SubscriptionsUpdateResponseDestinationType;
-}
-export type SubscriptionsUpdateResponseEventsList = Array<string>;
-export type SubscriptionsUpdateResponseSourceMqEventSourceImagesType = "images";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceImages {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceImagesType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceKVType = "kv";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceKV {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceKVType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceR2Type = "r2";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceR2 {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceR2Type | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceSuperSlurperType = "superSlurper";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceSuperSlurper {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceSuperSlurperType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceVectorizeType = "vectorize";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceVectorize {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceVectorizeType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceWorkersAIModelType = "workersAi.model";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceWorkersAIModel {
-  /** Name of the Workers AI model */
-  modelName?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceWorkersAIModelType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceWorkersBuildsWorkerType =
-  "workersBuilds.worker";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceWorkersBuildsWorker {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceWorkersBuildsWorkerType | null | undefined;
-  /** Name of the worker */
-  workerName?: string | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceWorkersScriptType = "workers.script";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceWorkersScript {
-  /** Tag of the Worker script */
-  scriptTag?: string | null | undefined;
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceWorkersScriptType | null | undefined;
-}
-export type SubscriptionsUpdateResponseSourceMqEventSourceWorkflowsWorkflowType =
-  "workflows.workflow";
-export interface SubscriptionsUpdateResponseSourceMqEventSourceWorkflowsWorkflow {
-  /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceWorkflowsWorkflowType | null | undefined;
+  type?: EventSourceWorkflowType | (string & {}) | null | undefined;
   /** Name of the workflow */
   workflowName?: string | null | undefined;
 }
 export type SubscriptionsUpdateResponseSourceMqEventSourceArtifactsType = "artifacts";
 export interface SubscriptionsUpdateResponseSourceMqEventSourceArtifacts {
   /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceArtifactsType | null | undefined;
+  type?:
+    | SubscriptionsUpdateResponseSourceMqEventSourceArtifactsType
+    | (string & {})
+    | null
+    | undefined;
 }
 export type SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepoType = "artifacts.repo";
 export interface SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepo {
   /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepoType | null | undefined;
+  type?:
+    | SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepoType
+    | (string & {})
+    | null
+    | undefined;
   /** Artifacts namespace of the repository */
   namespace: string;
   /** Name of the repository */
@@ -1707,41 +704,403 @@ export interface SubscriptionsUpdateResponseSourceMqEventSourceEmailSending {
   /** Sending domain: the zone apex or a verified sending subdomain */
   domain?: string | null | undefined;
   /** Type of source */
-  type?: SubscriptionsUpdateResponseSourceMqEventSourceEmailSendingType | null | undefined;
+  type?:
+    | SubscriptionsUpdateResponseSourceMqEventSourceEmailSendingType
+    | (string & {})
+    | null
+    | undefined;
   /** Zone ID of the sending domain */
   zoneId?: string | null | undefined;
 }
-export type SubscriptionsUpdateResponseSource =
-  | SubscriptionsUpdateResponseSourceMqEventSourceImages
-  | SubscriptionsUpdateResponseSourceMqEventSourceKV
-  | SubscriptionsUpdateResponseSourceMqEventSourceR2
-  | SubscriptionsUpdateResponseSourceMqEventSourceSuperSlurper
-  | SubscriptionsUpdateResponseSourceMqEventSourceVectorize
-  | SubscriptionsUpdateResponseSourceMqEventSourceWorkersAIModel
-  | SubscriptionsUpdateResponseSourceMqEventSourceWorkersBuildsWorker
-  | SubscriptionsUpdateResponseSourceMqEventSourceWorkersScript
-  | SubscriptionsUpdateResponseSourceMqEventSourceWorkflowsWorkflow
+/** Source configuration for the subscription */
+export type EventSource =
+  | EventSourceImages
+  | EventSourceKv
+  | EventSourceR2
+  | EventSourceSuperSlurper
+  | EventSourceVectorize
+  | EventSourceWorkersAiModel
+  | EventSourceWorkersBuildsWorker
+  | EventSourceWorkersScript
+  | EventSourceWorkflow
   | SubscriptionsUpdateResponseSourceMqEventSourceArtifacts
   | SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepo
   | SubscriptionsUpdateResponseSourceMqEventSourceEmailSending;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchSubscriptionResponse {
-  /** Unique identifier for the subscription */
-  id: string;
+export interface CreateSubscriptionRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** Destination configuration for the subscription */
+  destination?: EventDestinationQueue | undefined;
+  /** Whether the subscription is active */
+  enabled?: boolean | undefined;
+  /** List of event types this subscription handles */
+  events?: CreateSubscriptionRequestEvents | undefined;
+  /** Name of the subscription */
+  name?: string | undefined;
+  /** Source configuration for the subscription */
+  source?: EventSource | undefined;
+}
+/** List of event types this subscription handles */
+export type CreateSubscriptionResponseEvents = Array<string>;
+export interface CreateSubscriptionResponse {
   /** When the subscription was created */
   createdAt: string;
   /** Destination configuration for the subscription */
-  destination: SubscriptionsUpdateResponseDestination;
+  destination: EventDestinationQueue;
   /** Whether the subscription is active */
   enabled: boolean;
   /** List of event types this subscription handles */
-  events: SubscriptionsUpdateResponseEventsList;
+  events: CreateSubscriptionResponseEvents;
+  /** Unique identifier for the subscription */
+  id: string;
   /** When the subscription was last modified */
   modifiedAt: string;
   /** Name of the subscription */
   name: string;
   /** Source configuration for the subscription */
-  source: SubscriptionsUpdateResponseSource;
+  source: EventSource;
+}
+export interface DeleteConsumerRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  /** A Resource identifier. */
+  consumerId: string;
+}
+export interface ApiV4ErrorItem {
+  code: number;
+  message: string;
+}
+export type ApiV4Error = Array<ApiV4ErrorItem>;
+export type ApiV4Message = Array<string>;
+export interface DeleteQueueResponse {
+  errors?: ApiV4Error | null | undefined;
+  messages?: ApiV4Message | null | undefined;
+  /** Indicates if the API call was successful or not. */
+  success?: boolean | null | undefined;
+}
+export interface DeleteQueueRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+}
+export interface DeleteSubscriptionRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  subscriptionId: string;
+}
+/** List of event types this subscription handles */
+export type DeleteSubscriptionResponseEvents = Array<string>;
+export interface DeleteSubscriptionResponse {
+  /** When the subscription was created */
+  createdAt: string;
+  /** Destination configuration for the subscription */
+  destination: EventDestinationQueue;
+  /** Whether the subscription is active */
+  enabled: boolean;
+  /** List of event types this subscription handles */
+  events: DeleteSubscriptionResponseEvents;
+  /** Unique identifier for the subscription */
+  id: string;
+  /** When the subscription was last modified */
+  modifiedAt: string;
+  /** Name of the subscription */
+  name: string;
+  /** Source configuration for the subscription */
+  source: EventSource;
+}
+export interface EditQueueRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  jurisdiction?: MqJurisdiction | (string & {}) | undefined;
+  queueName?: string | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | undefined;
+}
+export type EditQueueResponseConsumers = Array<ConsumerResponse>;
+export type EditQueueResponseProducers = Array<MqProducer>;
+export interface EditQueueResponse {
+  consumers?: EditQueueResponseConsumers | null | undefined;
+  consumersTotalCount?: number | null | undefined;
+  createdOn?: string | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
+  modifiedOn?: string | null | undefined;
+  producers?: EditQueueResponseProducers | null | undefined;
+  producersTotalCount?: number | null | undefined;
+  queueId?: string | null | undefined;
+  queueName?: string | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
+}
+/** List of event types this subscription handles */
+export type EditSubscriptionRequestEvents = Array<string>;
+export interface EditSubscriptionRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  subscriptionId: string;
+  /** Destination configuration for the subscription */
+  destination?: EventDestinationQueue | undefined;
+  /** Whether the subscription is active */
+  enabled?: boolean | undefined;
+  /** List of event types this subscription handles */
+  events?: EditSubscriptionRequestEvents | undefined;
+  /** Name of the subscription */
+  name?: string | undefined;
+}
+/** List of event types this subscription handles */
+export type EditSubscriptionResponseEvents = Array<string>;
+export interface EditSubscriptionResponse {
+  /** When the subscription was created */
+  createdAt: string;
+  /** Destination configuration for the subscription */
+  destination: EventDestinationQueue;
+  /** Whether the subscription is active */
+  enabled: boolean;
+  /** List of event types this subscription handles */
+  events: EditSubscriptionResponseEvents;
+  /** Unique identifier for the subscription */
+  id: string;
+  /** When the subscription was last modified */
+  modifiedAt: string;
+  /** Name of the subscription */
+  name: string;
+  /** Source configuration for the subscription */
+  source: EventSource;
+}
+export type ExtendMessageLeasesRequestExtendItem = AckMessageRequestAck;
+export type ExtendMessageLeasesRequestExtend = Array<AckMessageRequestAck>;
+export interface ExtendMessageLeasesRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  extend?: ExtendMessageLeasesRequestExtend | undefined;
+  /** The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt. */
+  visibilityTimeoutMs?: number | undefined;
+}
+/** Map of lease IDs to warning messages encountered during extensions. */
+export type ExtendMessageLeasesResponseWarnings = { [key: string]: string | undefined };
+export interface ExtendMessageLeasesResponse {
+  /** The number of message leases that were succesfully extended. */
+  extendCount?: number | null | undefined;
+  /** Map of lease IDs to warning messages encountered during extensions. */
+  warnings?: ExtendMessageLeasesResponseWarnings | null | undefined;
+}
+export interface GetConsumerRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  /** A Resource identifier. */
+  consumerId: string;
+}
+export type GetConsumerResponse = ConsumerResponse;
+export interface GetMetricsRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+}
+export interface GetMetricsResponse {
+  /** The size in bytes of unacknowledged messages in the queue. */
+  backlogBytes: number;
+  /** The number of unacknowledged messages in the queue. */
+  backlogCount: number;
+  /** Unix timestamp in milliseconds of the oldest unacknowledged message in the queue. Returns 0 if unknown. */
+  oldestMessageTimestampMs: number;
+}
+export interface GetPurgeStatusRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+}
+export interface GetPurgeStatusResponse {
+  /** Indicates if the last purge operation completed successfully. */
+  completed?: string | null | undefined;
+  /** Timestamp when the last purge operation started. */
+  startedAt?: string | null | undefined;
+}
+export interface GetQueueRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+}
+export type GetQueueResponseConsumers = Array<ConsumerResponse>;
+export type GetQueueResponseProducers = Array<MqProducer>;
+export interface GetQueueResponse {
+  consumers?: GetQueueResponseConsumers | null | undefined;
+  consumersTotalCount?: number | null | undefined;
+  createdOn?: string | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
+  modifiedOn?: string | null | undefined;
+  producers?: GetQueueResponseProducers | null | undefined;
+  producersTotalCount?: number | null | undefined;
+  queueId?: string | null | undefined;
+  queueName?: string | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
+}
+export interface GetSubscriptionRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  subscriptionId: string;
+}
+/** List of event types this subscription handles */
+export type GetSubscriptionResponseEvents = Array<string>;
+export interface GetSubscriptionResponse {
+  /** When the subscription was created */
+  createdAt: string;
+  /** Destination configuration for the subscription */
+  destination: EventDestinationQueue;
+  /** Whether the subscription is active */
+  enabled: boolean;
+  /** List of event types this subscription handles */
+  events: GetSubscriptionResponseEvents;
+  /** Unique identifier for the subscription */
+  id: string;
+  /** When the subscription was last modified */
+  modifiedAt: string;
+  /** Name of the subscription */
+  name: string;
+  /** Source configuration for the subscription */
+  source: EventSource;
+}
+export interface ListConsumersRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+}
+export type ListConsumersResponseResult = Array<ConsumerResponse>;
+export interface ListConsumersResponse {
+  result: ListConsumersResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListQueuesRequestName = Array<string>;
+export interface ListQueuesRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** Page number. */
+  page?: number | undefined;
+  /** Number of queues to return per page. */
+  perPage?: number | undefined;
+  /** Filter queues by exact name. Repeat this parameter to match any of the supplied names. */
+  name?: ListQueuesRequestName | undefined;
+}
+export type MqQueueConsumers = Array<ConsumerResponse>;
+export type MqQueueProducers = Array<MqProducer>;
+export interface MqQueue {
+  consumers?: MqQueueConsumers | null | undefined;
+  consumersTotalCount?: number | null | undefined;
+  createdOn?: string | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
+  modifiedOn?: string | null | undefined;
+  producers?: MqQueueProducers | null | undefined;
+  producersTotalCount?: number | null | undefined;
+  queueId?: string | null | undefined;
+  queueName?: string | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
+}
+export type ListQueuesResponseResult = Array<MqQueue>;
+export interface ListQueuesResponse {
+  result: ListQueuesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type ListSubscriptionsRequestOrder = "created_at" | "name" | "enabled" | "source";
+export type ListSubscriptionsRequestDirection = "asc" | "desc";
+export interface ListSubscriptionsRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** Filter event subscriptions by destination queue ID. */
+  queueId?: string | undefined;
+  /** Page number for pagination */
+  page?: number | undefined;
+  /** Number of items per page */
+  perPage?: number | undefined;
+  /** Field to sort by */
+  order?: ListSubscriptionsRequestOrder | (string & {}) | undefined;
+  /** Sort direction */
+  direction?: ListSubscriptionsRequestDirection | (string & {}) | undefined;
+}
+/** List of event types this subscription handles */
+export type EventSubscriptionEvents = Array<string>;
+export interface EventSubscription {
+  /** When the subscription was created */
+  createdAt: string;
+  /** Destination configuration for the subscription */
+  destination: EventDestinationQueue;
+  /** Whether the subscription is active */
+  enabled: boolean;
+  /** List of event types this subscription handles */
+  events: EventSubscriptionEvents;
+  /** Unique identifier for the subscription */
+  id: string;
+  /** When the subscription was last modified */
+  modifiedAt: string;
+  /** Name of the subscription */
+  name: string;
+  /** Source configuration for the subscription */
+  source: EventSource;
+}
+export type ListSubscriptionsResponseResult = Array<EventSubscription>;
+export interface ListSubscriptionsResponse {
+  result: ListSubscriptionsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface PeekMessageRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  /** The maximum number of messages to include in a batch. */
+  batchSize?: number | undefined;
+}
+export interface QueuePeekBatchItem {
+  attempts?: number | null | undefined;
+  body?: string | null | undefined;
+  id?: string | null | undefined;
+  metadata?: unknown | null | undefined;
+  /** An opaque reference to a peeked message. You must hold on to this value and use it to purge the message. */
+  ref?: string | null | undefined;
+  timestampMs?: number | null | undefined;
+}
+export type QueuePeekBatch = Array<QueuePeekBatchItem>;
+export interface PeekMessageResponse {
+  messages?: QueuePeekBatch | null | undefined;
+}
+export interface PreviewMessageRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  /** The maximum number of messages to include in a batch. */
+  batchSize?: number | undefined;
+}
+export interface QueuePullBatchItem {
+  attempts?: number | null | undefined;
+  body?: string | null | undefined;
+  id?: string | null | undefined;
+  /** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. */
+  leaseId?: string | null | undefined;
+  metadata?: unknown | null | undefined;
+  timestampMs?: number | null | undefined;
+}
+export type QueuePullBatch = Array<QueuePullBatchItem>;
+export interface PreviewMessageResponse {
+  messages?: QueuePullBatch | null | undefined;
 }
 export interface PullMessageRequest {
   /** A Resource identifier. */
@@ -1753,79 +1112,65 @@ export interface PullMessageRequest {
   /** The number of milliseconds that a message is exclusively leased. After the timeout, the message becomes available for another attempt. */
   visibilityTimeoutMs?: number | undefined;
 }
-export interface MessagesPullResponseMessagesItem {
-  id?: string | null | undefined;
-  attempts?: number | null | undefined;
-  body?: string | null | undefined;
-  /** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. */
-  leaseId?: string | null | undefined;
-  metadata?: unknown | null | undefined;
-  timestampMs?: number | null | undefined;
-}
-export type MessagesPullResponseMessagesList = Array<MessagesPullResponseMessagesItem>;
-export type MessagesPullResponseMetadataMetrics = MessagesBulkPushResponseMetadataMetrics;
-export type MessagesPullResponseMetadata = MessagesBulkPushResponseMetadata;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PullMessageResponseMetadata = BulkPushMessagesResponseMetadata;
 export interface PullMessageResponse {
   /** The number of unacknowledged messages in the queue. */
   messageBacklogCount?: number | null | undefined;
-  messages?: MessagesPullResponseMessagesList | null | undefined;
-  metadata?: MessagesBulkPushResponseMetadata | null | undefined;
+  messages?: QueuePullBatch | null | undefined;
+  metadata?: BulkPushMessagesResponseMetadata | null | undefined;
 }
-export interface PurgeMessageRequestRefsItem {
+export interface PurgeMessageRequestRef {
   /** An opaque reference to a peeked message. You must hold on to this value and use it to purge the message. */
   ref: string;
 }
-export type PurgeMessageRequestRefsList = Array<PurgeMessageRequestRefsItem>;
+export type PurgeMessageRequestRefs = Array<PurgeMessageRequestRef>;
 export interface PurgeMessageRequest {
   /** A Resource identifier. */
   accountId: string;
   /** A Resource identifier. */
   queueId: string;
-  refs: PurgeMessageRequestRefsList;
+  refs: PurgeMessageRequestRefs;
 }
-export interface PurgeMessageResponseErrorsItem {
+export interface PurgeMessageResponseError {
   message?: string | null | undefined;
 }
-export type PurgeMessageResponseErrorsList = Array<PurgeMessageResponseErrorsItem>;
-export type PurgeMessageResponseWarningsMap = { [key: string]: string | undefined };
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** Errors encountered while purging messages. */
+export type PurgeMessageResponseErrors = Array<PurgeMessageResponseError>;
+/** Map of refs to warning messages encountered during purge. */
+export type PurgeMessageResponseWarnings = { [key: string]: string | undefined };
 export interface PurgeMessageResponse {
   /** Errors encountered while purging messages. */
-  errors?: PurgeMessageResponseErrorsList | null | undefined;
+  errors?: PurgeMessageResponseErrors | null | undefined;
   /** Map of refs to warning messages encountered during purge. */
-  warnings?: PurgeMessageResponseWarningsMap | null | undefined;
+  warnings?: PurgeMessageResponseWarnings | null | undefined;
 }
-export interface PurgeStatusRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PurgeStatusResponse {
-  /** Indicates if the last purge operation completed successfully. */
-  completed?: string | null | undefined;
-  /** Timestamp when the last purge operation started. */
-  startedAt?: string | null | undefined;
-}
-export type MessagesPushRequestContentType = "text" | "json";
 export interface PushMessageRequest {
   /** A Resource identifier. */
   accountId: string;
   /** A Resource identifier. */
   queueId: string;
-  body?: unknown | undefined;
-  contentType?: MessagesPushRequestContentType | (string & {}) | undefined;
-  /** The number of seconds to wait for attempting to deliver this message to consumers */
-  delaySeconds?: number | undefined;
+  body?: QueueMessage | undefined;
 }
-export type MessagesPushResponseMetadataMetrics = MessagesBulkPushResponseMetadataMetrics;
-export type MessagesPushResponseMetadata = MessagesBulkPushResponseMetadata;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type PushMessageResponseMetadata = BulkPushMessagesResponseMetadata;
 export interface PushMessageResponse {
-  metadata?: MessagesBulkPushResponseMetadata | null | undefined;
+  metadata?: BulkPushMessagesResponseMetadata | null | undefined;
 }
+export type ReplaceConsumerRequestSettings = CreateConsumerRequestSettings;
+export type ReplaceConsumerRequestType = "worker" | "http_pull";
+export interface ReplaceConsumerRequest {
+  /** A Resource identifier. */
+  accountId: string;
+  /** A Resource identifier. */
+  queueId: string;
+  /** A Resource identifier. */
+  consumerId: string;
+  deadLetterQueue?: string | undefined;
+  /** Name of a Worker */
+  scriptName?: string | undefined;
+  settings?: CreateConsumerRequestSettings | undefined;
+  type?: ReplaceConsumerRequestType | (string & {}) | undefined;
+}
+export type ReplaceConsumerResponse = ConsumerResponse;
 export interface StartPurgeRequest {
   /** A Resource identifier. */
   accountId: string;
@@ -1834,181 +1179,51 @@ export interface StartPurgeRequest {
   /** Confirms that all messages will be permanently deleted. */
   deleteMessagesPermanently?: boolean | undefined;
 }
-export type PurgeStartResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type PurgeStartResponseConsumersItemWorkerType = "worker";
-export interface PurgeStartResponseConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: PurgeStartResponseConsumersItemWorkerType | null | undefined;
-}
-export type PurgeStartResponseConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type PurgeStartResponseConsumersItemHTTPPullType = "http_pull";
-export interface PurgeStartResponseConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: PurgeStartResponseConsumersItemHTTPPullType | null | undefined;
-}
-export type PurgeStartResponseConsumersItem =
-  | PurgeStartResponseConsumersItemWorker
-  | PurgeStartResponseConsumersItemHTTPPull;
-export type PurgeStartResponseConsumersList = Array<PurgeStartResponseConsumersItem>;
-export type PurgeStartResponseJurisdiction = "eu" | "us" | "fedramp";
-export type PurgeStartResponseProducersItemMqWorkerProducerType = "worker";
-export interface PurgeStartResponseProducersItemMqWorkerProducer {
-  type?: PurgeStartResponseProducersItemMqWorkerProducerType | null | undefined;
-  scriptName?: string | null | undefined;
-}
-export type PurgeStartResponseProducersItemMqR2ProducerType = "r2_bucket";
-export interface PurgeStartResponseProducersItemMqR2Producer {
-  bucketName?: string | null | undefined;
-  type?: PurgeStartResponseProducersItemMqR2ProducerType | null | undefined;
-}
-export type PurgeStartResponseProducersItem =
-  | PurgeStartResponseProducersItemMqWorkerProducer
-  | PurgeStartResponseProducersItemMqR2Producer;
-export type PurgeStartResponseProducersList = Array<PurgeStartResponseProducersItem>;
-export type PurgeStartResponseSettings = CreateResponseSettings;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type StartPurgeResponseConsumers = Array<ConsumerResponse>;
+export type StartPurgeResponseProducers = Array<MqProducer>;
 export interface StartPurgeResponse {
-  consumers?: PurgeStartResponseConsumersList | null | undefined;
+  consumers?: StartPurgeResponseConsumers | null | undefined;
   consumersTotalCount?: number | null | undefined;
   createdOn?: string | null | undefined;
-  jurisdiction?: PurgeStartResponseJurisdiction | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
   modifiedOn?: string | null | undefined;
-  producers?: PurgeStartResponseProducersList | null | undefined;
+  producers?: StartPurgeResponseProducers | null | undefined;
   producersTotalCount?: number | null | undefined;
   queueId?: string | null | undefined;
   queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
 }
-export type ConsumersUpdateRequestType = "worker" | "http_pull";
-export type ConsumersUpdateRequestSettingsWorker = ConsumersCreateRequestSettingsWorker;
-export type ConsumersUpdateRequestSettingsHTTPPull = ConsumersCreateRequestSettingsHTTPPull;
-export type ConsumersUpdateRequestSettings =
-  | ConsumersCreateRequestSettingsWorker
-  | ConsumersCreateRequestSettingsHTTPPull;
-export interface UpdateConsumerRequest {
-  /** A Resource identifier. */
-  accountId: string;
-  /** A Resource identifier. */
-  queueId: string;
-  /** A Resource identifier. */
-  consumerId: string;
-  /** Name of a Worker */
-  scriptName?: string | undefined;
-  type: ConsumersUpdateRequestType | (string & {});
-  deadLetterQueue?: string | undefined;
-  settings?: ConsumersUpdateRequestSettings | undefined;
-}
-export type ConsumersUpdateResultWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type ConsumersUpdateResultWorkerType = "worker";
-export interface ConsumersUpdateResultWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: ConsumersUpdateResultWorkerType | null | undefined;
-}
-export type ConsumersUpdateResultHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type ConsumersUpdateResultHTTPPullType = "http_pull";
-export interface ConsumersUpdateResultHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: ConsumersUpdateResultHTTPPullType | null | undefined;
-}
-export type ConsumersUpdateResult = ConsumersUpdateResultWorker | ConsumersUpdateResultHTTPPull;
-export type UpdateConsumerResponse = ConsumersUpdateResult;
-export type UpdateRequestJurisdiction = "eu" | "us" | "fedramp";
-export type UpdateRequestSettings = EditRequestSettings;
 export interface UpdateQueueRequest {
   /** A Resource identifier. */
   accountId: string;
   /** A Resource identifier. */
   queueId: string;
-  jurisdiction?: UpdateRequestJurisdiction | (string & {}) | undefined;
+  jurisdiction?: MqJurisdiction | (string & {}) | undefined;
   queueName?: string | undefined;
-  settings?: EditRequestSettings | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | undefined;
 }
-export type UpdateResponseConsumersItemWorkerSettings = ConsumersCreateResultWorkerSettings;
-export type UpdateResponseConsumersItemWorkerType = "worker";
-export interface UpdateResponseConsumersItemWorker {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  /** Name of a Worker */
-  scriptName?: string | null | undefined;
-  settings?: ConsumersCreateResultWorkerSettings | null | undefined;
-  type?: UpdateResponseConsumersItemWorkerType | null | undefined;
-}
-export type UpdateResponseConsumersItemHTTPPullSettings = ConsumersCreateResultHTTPPullSettings;
-export type UpdateResponseConsumersItemHTTPPullType = "http_pull";
-export interface UpdateResponseConsumersItemHTTPPull {
-  /** A Resource identifier. */
-  consumerId?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  /** Name of the dead letter queue, or empty string if not configured */
-  deadLetterQueue?: string | null | undefined;
-  queueName?: string | null | undefined;
-  settings?: ConsumersCreateResultHTTPPullSettings | null | undefined;
-  type?: UpdateResponseConsumersItemHTTPPullType | null | undefined;
-}
-export type UpdateResponseConsumersItem =
-  | UpdateResponseConsumersItemWorker
-  | UpdateResponseConsumersItemHTTPPull;
-export type UpdateResponseConsumersList = Array<UpdateResponseConsumersItem>;
-export type UpdateResponseJurisdiction = "eu" | "us" | "fedramp";
-export type UpdateResponseProducersItemMqWorkerProducerType = "worker";
-export interface UpdateResponseProducersItemMqWorkerProducer {
-  type?: UpdateResponseProducersItemMqWorkerProducerType | null | undefined;
-  scriptName?: string | null | undefined;
-}
-export type UpdateResponseProducersItemMqR2ProducerType = "r2_bucket";
-export interface UpdateResponseProducersItemMqR2Producer {
-  bucketName?: string | null | undefined;
-  type?: UpdateResponseProducersItemMqR2ProducerType | null | undefined;
-}
-export type UpdateResponseProducersItem =
-  | UpdateResponseProducersItemMqWorkerProducer
-  | UpdateResponseProducersItemMqR2Producer;
-export type UpdateResponseProducersList = Array<UpdateResponseProducersItem>;
-export type UpdateResponseSettings = CreateResponseSettings;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export type UpdateQueueResponseConsumers = Array<ConsumerResponse>;
+export type UpdateQueueResponseProducers = Array<MqProducer>;
 export interface UpdateQueueResponse {
-  consumers?: UpdateResponseConsumersList | null | undefined;
+  consumers?: UpdateQueueResponseConsumers | null | undefined;
   consumersTotalCount?: number | null | undefined;
   createdOn?: string | null | undefined;
-  jurisdiction?: UpdateResponseJurisdiction | null | undefined;
+  jurisdiction?: MqJurisdiction | null | undefined;
   modifiedOn?: string | null | undefined;
-  producers?: UpdateResponseProducersList | null | undefined;
+  producers?: UpdateQueueResponseProducers | null | undefined;
   producersTotalCount?: number | null | undefined;
   queueId?: string | null | undefined;
   queueName?: string | null | undefined;
-  settings?: CreateResponseSettings | null | undefined;
+  /** Delivery and message retention settings for the queue. */
+  settings?: QueueSettings | null | undefined;
+}
+export interface Error400Body {
+  errors?: ApiV4Error | undefined;
+  messages?: ApiV4Message | undefined;
+  /** Indicates if the API call was successful or not. */
+  success?: boolean | undefined;
 }
 export type AckMessageError =
   | InvalidRequestBody
@@ -2016,15 +1231,15 @@ export type AckMessageError =
   | QueueNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Acknowledges successfully processed Queue messages and retries messages that were not processed successfully. */
+/** Acknowledge + Retry Queue Messages Acknowledges successfully processed Queue messages and retries messages that were not processed successfully. */
 export const ackMessage: API.OperationMethod<
   AckMessageRequest,
   AckMessageResponse,
   AckMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c0, 4) as any as S.Schema<AckMessageRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<AckMessageResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<AckMessageRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<AckMessageResponse>,
   errors: [InvalidRequestBody, InvalidQueueId, QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2033,20 +1248,38 @@ export const ackMessage: API.OperationMethod<
   span: "AckMessage",
 }));
 
+export type AckMessagePreviewError = CloudflareOpError;
+/** Delete Previewed Queue Messages Delete messages returned by the legacy preview endpoint. This deprecated route is retained for compatibility; use the peek and purge endpoints for new integrations. Deleting messages this way does not count as delivery and does not affect metrics. */
+export const ackMessagePreview: API.OperationMethod<
+  AckMessagePreviewRequest,
+  AckMessagePreviewResponse,
+  AckMessagePreviewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<AckMessagePreviewRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<AckMessagePreviewResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AckMessagePreview",
+}));
+
 export type BulkPushMessagesError =
   | InvalidMessageBody
   | InvalidQueueId
   | InvalidRoute
   | CloudflareOpError;
-/** Pushes a batch of messages to a Queue. */
+/** Push Message Batch Pushes a batch of messages to a Queue. */
 export const bulkPushMessages: API.OperationMethod<
   BulkPushMessagesRequest,
   BulkPushMessagesResponse,
   BulkPushMessagesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c2, 4) as any as S.Schema<BulkPushMessagesRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<BulkPushMessagesResponse>,
+  input: __S(113, __c7, 1) as any as S.Schema<BulkPushMessagesRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<BulkPushMessagesResponse>,
   errors: [InvalidMessageBody, InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2063,15 +1296,15 @@ export type CreateConsumerError =
   | WorkerNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Creates a consumer for a Queue. */
+/** Create a Queue Consumer Creates a consumer for a Queue. */
 export const createConsumer: API.OperationMethod<
   CreateConsumerRequest,
   CreateConsumerResponse,
   CreateConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateConsumerRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<CreateConsumerResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateConsumerRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<CreateConsumerResponse>,
   errors: [
     InvalidRequestBody,
     QueueNotFound,
@@ -2092,15 +1325,15 @@ export type CreateQueueError =
   | InvalidQueueName
   | InvalidRoute
   | CloudflareOpError;
-/** Creates a Queue in the account. */
+/** Create Queue Creates a Queue in the account. */
 export const createQueue: API.OperationMethod<
   CreateQueueRequest,
   CreateQueueResponse,
   CreateQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<CreateQueueRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<CreateQueueResponse>,
+  input: __S(225, __c14, 1) as any as S.Schema<CreateQueueRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<CreateQueueResponse>,
   errors: [QueueAlreadyExists, InvalidQueueName, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2114,15 +1347,15 @@ export type CreateSubscriptionError =
   | SubscriptionAlreadyExists
   | QueueNotFound
   | CloudflareOpError;
-/** Creates an event subscription for a Queue. */
+/** Create Event Subscription Creates an event subscription for a Queue. */
 export const createSubscription: API.OperationMethod<
   CreateSubscriptionRequest,
   CreateSubscriptionResponse,
   CreateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c12, 8) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionAlreadyExists, QueueNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2137,15 +1370,15 @@ export type DeleteConsumerError =
   | ConsumerNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Deletes a consumer from a Queue. */
+/** Delete Queue Consumer Deletes a consumer from a Queue. */
 export const deleteConsumer: API.OperationMethod<
   DeleteConsumerRequest,
-  DeleteConsumerResponse,
+  DeleteQueueResponse,
   DeleteConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteConsumerRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DeleteConsumerResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteConsumerRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<DeleteQueueResponse>,
   errors: [InvalidRequestBody, QueueNotFound, ConsumerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2160,15 +1393,15 @@ export type DeleteQueueError =
   | InvalidRoute
   | QueueInUseByWorkerBinding
   | CloudflareOpError;
-/** Deletes a Queue. */
+/** Delete Queue Deletes a Queue. */
 export const deleteQueue: API.OperationMethod<
   DeleteQueueRequest,
   DeleteQueueResponse,
   DeleteQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteQueueRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DeleteQueueResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteQueueRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<DeleteQueueResponse>,
   errors: [QueueNotFound, QueueInUseByEventNotification, InvalidRoute, QueueInUseByWorkerBinding],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2181,15 +1414,15 @@ export type DeleteSubscriptionError =
   | UnrecognizedEventType
   | SubscriptionNotFound
   | CloudflareOpError;
-/** Deletes an existing Queue event subscription. */
+/** Delete Event Subscription Deletes an existing Queue event subscription. */
 export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionRequest,
   DeleteSubscriptionResponse,
   DeleteSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2198,21 +1431,79 @@ export const deleteSubscription: API.OperationMethod<
   span: "DeleteSubscription",
 }));
 
+export type EditQueueError = QueueNotFound | InvalidRoute | CloudflareOpError;
+/** Update Queue Updates part of a Queue's configuration. */
+export const editQueue: API.OperationMethod<
+  EditQueueRequest,
+  EditQueueResponse,
+  EditQueueError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c25, 0) as any as S.Schema<EditQueueRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<EditQueueResponse>,
+  errors: [QueueNotFound, InvalidRoute],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditQueue",
+}));
+
+export type EditSubscriptionError =
+  | UnrecognizedEventType
+  | SubscriptionNotFound
+  | QueueNotFound
+  | CloudflareOpError;
+/** Update Event Subscription Updates an existing Queue event subscription. */
+export const editSubscription: API.OperationMethod<
+  EditSubscriptionRequest,
+  EditSubscriptionResponse,
+  EditSubscriptionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c26, 0) as any as S.Schema<EditSubscriptionRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<EditSubscriptionResponse>,
+  errors: [UnrecognizedEventType, SubscriptionNotFound, QueueNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSubscription",
+}));
+
+export type ExtendMessageLeasesError = CloudflareOpError;
+/** Extend Message Leases Extends message leases without incrementing the messages' `attempts` counters. Each message receives a new lease identifier. */
+export const extendMessageLeases: API.OperationMethod<
+  ExtendMessageLeasesRequest,
+  ExtendMessageLeasesResponse,
+  ExtendMessageLeasesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(432, __c27, 0) as any as S.Schema<ExtendMessageLeasesRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<ExtendMessageLeasesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExtendMessageLeases",
+}));
+
 export type GetConsumerError =
   | InvalidRequestBody
   | QueueNotFound
   | ConsumerNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Returns a Queue consumer by identifier. */
+/** Get Queue Consumer Returns a Queue consumer by identifier. */
 export const getConsumer: API.OperationMethod<
   GetConsumerRequest,
   GetConsumerResponse,
   GetConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetConsumerRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<GetConsumerResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetConsumerRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<GetConsumerResponse>,
   errors: [InvalidRequestBody, QueueNotFound, ConsumerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2221,34 +1512,52 @@ export const getConsumer: API.OperationMethod<
   span: "GetConsumer",
 }));
 
-export type GetMetricsQueueError = CloudflareOpError;
-/** Returns best-effort metrics for a Queue. Values may be approximate due to the distributed nature of Queues. */
-export const getMetricsQueue: API.OperationMethod<
-  GetMetricsQueueRequest,
-  GetMetricsQueueResponse,
-  GetMetricsQueueError,
+export type GetMetricsError = CloudflareOpError;
+/** Get Queue Metrics Returns best-effort metrics for a Queue. Values may be approximate due to the distributed nature of Queues. */
+export const getMetrics: API.OperationMethod<
+  GetMetricsRequest,
+  GetMetricsResponse,
+  GetMetricsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetMetricsQueueRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<GetMetricsQueueResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetMetricsRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<GetMetricsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetMetricsQueue",
+  span: "GetMetrics",
+}));
+
+export type GetPurgeStatusError = InvalidQueueId | InvalidRoute | CloudflareOpError;
+/** Get Queue Purge Status Returns the status of a Queue purge operation. */
+export const getPurgeStatus: API.OperationMethod<
+  GetPurgeStatusRequest,
+  GetPurgeStatusResponse,
+  GetPurgeStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<GetPurgeStatusRequest>,
+  output: __S(481, __c30, 1) as any as S.Schema<GetPurgeStatusResponse>,
+  errors: [InvalidQueueId, InvalidRoute],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPurgeStatus",
 }));
 
 export type GetQueueError = QueueNotFound | InvalidRoute | CloudflareOpError;
-/** Returns details about a specific Queue. */
+/** Get Queue Returns details about a specific Queue. */
 export const getQueue: API.OperationMethod<
   GetQueueRequest,
   GetQueueResponse,
   GetQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetQueueRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<GetQueueResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetQueueRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetQueueResponse>,
   errors: [QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2262,15 +1571,15 @@ export type GetSubscriptionError =
   | SubscriptionNotFound
   | Forbidden
   | CloudflareOpError;
-/** Returns an existing Queue event subscription. */
+/** Get Event Subscription Returns an existing Queue event subscription. */
 export const getSubscription: API.OperationMethod<
   GetSubscriptionRequest,
   GetSubscriptionResponse,
   GetSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetSubscriptionResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<GetSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2284,17 +1593,17 @@ export type ListConsumersError =
   | QueueNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Returns the consumers configured for a Queue. */
+/** List Queue Consumers Returns the consumers configured for a Queue. */
 export const listConsumers: API.PaginatedOperationMethod<
   ListConsumersRequest,
   ListConsumersResponse,
   ListConsumersError,
   CloudflareOpContext,
-  ConsumersListResultItem
+  ConsumerResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListConsumersRequest>,
-    output: __S(386, __c24, 2) as any as S.Schema<ListConsumersResponse>,
+    input: __S(528, __c33, 0) as any as S.Schema<ListConsumersRequest>,
+    output: __S(529, __c33, 1) as any as S.Schema<ListConsumersResponse>,
     errors: [InvalidRequestBody, QueueNotFound, InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2307,17 +1616,17 @@ export const listConsumers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListQueuesError = InvalidRoute | CloudflareOpError;
-/** Returns the queues owned by an account. */
+/** List Queues Returns the queues owned by an account. */
 export const listQueues: API.PaginatedOperationMethod<
   ListQueuesRequest,
   ListQueuesResponse,
   ListQueuesError,
   CloudflareOpContext,
-  ListResultItem
+  MqQueue
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(400, __c25, 0) as any as S.Schema<ListQueuesRequest>,
-    output: __S(403, __c25, 3) as any as S.Schema<ListQueuesResponse>,
+    input: __S(544, __c34, 0) as any as S.Schema<ListQueuesRequest>,
+    output: __S(547, __c34, 3) as any as S.Schema<ListQueuesResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2336,17 +1645,17 @@ export const listQueues: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSubscriptionsError = Forbidden | CloudflareOpError;
-/** Returns a paginated list of Queue event subscriptions with optional sorting and filtering. */
+/** List Event Subscriptions Returns a paginated list of Queue event subscriptions with optional sorting and filtering. */
 export const listSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsRequest,
   ListSubscriptionsResponse,
   ListSubscriptionsError,
   CloudflareOpContext,
-  SubscriptionsListResultItem
+  EventSubscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c26, 0) as any as S.Schema<ListSubscriptionsRequest>,
-    output: __S(419, __c26, 3) as any as S.Schema<ListSubscriptionsResponse>,
+    input: __S(560, __c35, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(563, __c35, 3) as any as S.Schema<ListSubscriptionsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2364,62 +1673,40 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type MessagesPeekError = CloudflareOpError;
-/** Peek messages from a Queue without leasing them. Each message includes a ref that can be passed to the purge endpoint, and remains available for subsequent peek or pull operations until it is purged. */
-export const messagesPeek: API.OperationMethod<
-  MessagesPeekRequest,
-  MessagesPeekResponse,
-  MessagesPeekError,
+export type PeekMessageError = CloudflareOpError;
+/** Peek Queue Messages Peek messages from a Queue without leasing them. Each message includes a ref that can be passed to the purge endpoint, and remains available for subsequent peek or pull operations until it is purged. */
+export const peekMessage: API.OperationMethod<
+  PeekMessageRequest,
+  PeekMessageResponse,
+  PeekMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<MessagesPeekRequest>,
-  output: __S(435, __c27, 3) as any as S.Schema<MessagesPeekResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<PeekMessageRequest>,
+  output: __S(579, __c36, 3) as any as S.Schema<PeekMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "MessagesPeek",
+  span: "PeekMessage",
 }));
 
-export type PatchQueueError = QueueNotFound | InvalidRoute | CloudflareOpError;
-/** Updates part of a Queue's configuration. */
-export const patchQueue: API.OperationMethod<
-  PatchQueueRequest,
-  PatchQueueResponse,
-  PatchQueueError,
+export type PreviewMessageError = CloudflareOpError;
+/** Preview Queue Messages Preview messages from a Queue without leasing them. This deprecated route is retained for compatibility; use the peek endpoint for new integrations. */
+export const previewMessage: API.OperationMethod<
+  PreviewMessageRequest,
+  PreviewMessageResponse,
+  PreviewMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<PatchQueueRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<PatchQueueResponse>,
-  errors: [QueueNotFound, InvalidRoute],
+  input: __S(592, __c37, 0) as any as S.Schema<PreviewMessageRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<PreviewMessageResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchQueue",
-}));
-
-export type PatchSubscriptionError =
-  | UnrecognizedEventType
-  | SubscriptionNotFound
-  | QueueNotFound
-  | CloudflareOpError;
-/** Updates an existing Queue event subscription. */
-export const patchSubscription: API.OperationMethod<
-  PatchSubscriptionRequest,
-  PatchSubscriptionResponse,
-  PatchSubscriptionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<PatchSubscriptionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<PatchSubscriptionResponse>,
-  errors: [UnrecognizedEventType, SubscriptionNotFound, QueueNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSubscription",
+  span: "PreviewMessage",
 }));
 
 export type PullMessageError =
@@ -2429,15 +1716,15 @@ export type PullMessageError =
   | InvalidRoute
   | QueueHttpPullNotEnabled
   | CloudflareOpError;
-/** Pulls a batch of messages from a Queue for an HTTP pull consumer. */
+/** Pull Queue Messages Pulls a batch of messages from a Queue for an HTTP pull consumer. */
 export const pullMessage: API.OperationMethod<
   PullMessageRequest,
   PullMessageResponse,
   PullMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<PullMessageRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<PullMessageResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<PullMessageRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<PullMessageResponse>,
   errors: [
     InvalidRequestBody,
     InvalidQueueId,
@@ -2453,15 +1740,15 @@ export const pullMessage: API.OperationMethod<
 }));
 
 export type PurgeMessageError = CloudflareOpError;
-/** Delete messages from a Queue by using refs returned by the peek endpoint. Purging messages does not count as delivery and does not affect metrics. */
+/** Purge Peeked Queue Messages Delete messages from a Queue by using refs returned by the peek endpoint. Purging messages does not count as delivery and does not affect metrics. */
 export const purgeMessage: API.OperationMethod<
   PurgeMessageRequest,
   PurgeMessageResponse,
   PurgeMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(514, __c32, 2) as any as S.Schema<PurgeMessageRequest>,
-  output: __S(517, __c32, 5) as any as S.Schema<PurgeMessageResponse>,
+  input: __S(642, __c40, 2) as any as S.Schema<PurgeMessageRequest>,
+  output: __S(645, __c40, 5) as any as S.Schema<PurgeMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2470,38 +1757,20 @@ export const purgeMessage: API.OperationMethod<
   span: "PurgeMessage",
 }));
 
-export type PurgeStatusError = InvalidQueueId | InvalidRoute | CloudflareOpError;
-/** Returns the status of a Queue purge operation. */
-export const purgeStatus: API.OperationMethod<
-  PurgeStatusRequest,
-  PurgeStatusResponse,
-  PurgeStatusError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<PurgeStatusRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<PurgeStatusResponse>,
-  errors: [InvalidQueueId, InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PurgeStatus",
-}));
-
 export type PushMessageError =
   | InvalidMessageBody
   | InvalidQueueId
   | InvalidRoute
   | CloudflareOpError;
-/** Pushes a message to a Queue. */
+/** Push Message Pushes a message to a Queue. */
 export const pushMessage: API.OperationMethod<
   PushMessageRequest,
   PushMessageResponse,
   PushMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<PushMessageRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<PushMessageResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<PushMessageRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<PushMessageResponse>,
   errors: [InvalidMessageBody, InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2510,25 +1779,7 @@ export const pushMessage: API.OperationMethod<
   span: "PushMessage",
 }));
 
-export type StartPurgeError = InvalidQueueId | InvalidRoute | CloudflareOpError;
-/** Starts a purge that deletes all messages from a Queue. */
-export const startPurge: API.OperationMethod<
-  StartPurgeRequest,
-  StartPurgeResponse,
-  StartPurgeError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<StartPurgeRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<StartPurgeResponse>,
-  errors: [InvalidQueueId, InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "StartPurge",
-}));
-
-export type UpdateConsumerError =
+export type ReplaceConsumerError =
   | InvalidRequestBody
   | QueueNotFound
   | QueueHandlerMissing
@@ -2536,15 +1787,15 @@ export type UpdateConsumerError =
   | WorkerNotFound
   | InvalidRoute
   | CloudflareOpError;
-/** Replaces a Queue consumer, or creates it if it does not exist. */
-export const updateConsumer: API.OperationMethod<
-  UpdateConsumerRequest,
-  UpdateConsumerResponse,
-  UpdateConsumerError,
+/** Update Queue Consumer Replaces a Queue consumer, or creates it if it does not exist. */
+export const replaceConsumer: API.OperationMethod<
+  ReplaceConsumerRequest,
+  ReplaceConsumerResponse,
+  ReplaceConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<UpdateConsumerRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<UpdateConsumerResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ReplaceConsumerRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<ReplaceConsumerResponse>,
   errors: [
     InvalidRequestBody,
     QueueNotFound,
@@ -2557,19 +1808,37 @@ export const updateConsumer: API.OperationMethod<
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateConsumer",
+  span: "ReplaceConsumer",
+}));
+
+export type StartPurgeError = InvalidQueueId | InvalidRoute | CloudflareOpError;
+/** Purge Queue Starts a purge that deletes all messages from a Queue. */
+export const startPurge: API.OperationMethod<
+  StartPurgeRequest,
+  StartPurgeResponse,
+  StartPurgeError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(688, __c43, 0) as any as S.Schema<StartPurgeRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<StartPurgeResponse>,
+  errors: [InvalidQueueId, InvalidRoute],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartPurge",
 }));
 
 export type UpdateQueueError = InvalidQueueName | QueueNotFound | InvalidRoute | CloudflareOpError;
-/** Replaces a Queue's configuration with the supplied configuration. This endpoint does not support partial updates. */
+/** Update Queue Replaces a Queue's configuration with the supplied configuration. This endpoint does not support partial updates. */
 export const updateQueue: API.OperationMethod<
   UpdateQueueRequest,
   UpdateQueueResponse,
   UpdateQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<UpdateQueueRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<UpdateQueueResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<UpdateQueueRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateQueueResponse>,
   errors: [InvalidQueueName, QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2582,29 +1851,39 @@ export const updateQueue: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          leaseId: S.optional(S.String.pipe(T.Body("lease_id"))),
+          code: S.Number,
+          message: S.String,
         }),
-      ).annotate({ identifier: "MessagesAckRequestAcksItem" });
+      ).annotate({ identifier: "ApiV4ErrorItem" });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
-          leaseId: S.optional(S.String.pipe(T.Body("lease_id"))),
+          errors: S.optional(__S(17, __c1, 1)),
+          messages: S.optional(__S(0, __c0, 0)),
+          success: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "MessagesAckRequestRetriesItem" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
+      ).annotate({ identifier: "Error400Body" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          acks: S.optional(__S(1, __c0, 1)),
-          retries: S.optional(__S(3, __c0, 3)),
+          acks: S.optional(__S(65, __c4, 1)),
+          retries: S.optional(__S(49, __c3, 1)),
         })
           .pipe(
             T.Http({
@@ -2615,51 +1894,85 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AckMessageRequest" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ackCount: S.optional(S.NullOr(S.Number)),
           retryCount: S.optional(S.NullOr(S.Number)),
-          warnings: S.optional(S.NullOr(__S(16, __c1, 0))),
+          warnings: S.optional(S.NullOr(__S(80, __c5, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AckMessageResponse" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+          leaseId: S.optional(S.String.pipe(T.Body("lease_id"))),
+        }),
+      ).annotate({ identifier: "AckMessageRequestRetry" });
+    case 1:
+      return S.Array(__S(48, __c3, 0));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          leaseId: S.optional(S.String.pipe(T.Body("lease_id"))),
+        }),
+      ).annotate({ identifier: "AckMessageRequestAck" });
+    case 1:
+      return S.Array(__S(64, __c4, 0));
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.String),
-          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
-          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
-        }),
-      ).annotate({ identifier: "MessagesBulkPushRequestMessagesItemMqQueueMessageText" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          queueId: S.String.pipe(T.Label("queue_id")),
+          acks: S.optional(__S(65, __c4, 1)),
+          retries: S.optional(__S(49, __c3, 1)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/queues/{queue_id}/messages/preview/ack",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AckMessagePreviewRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.Unknown),
-          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
-          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
-        }),
-      ).annotate({ identifier: "MessagesBulkPushRequestMessagesItemMqQueueMessageJson" });
-    case 2:
-      return S.Union([__S(32, __c2, 0), __S(33, __c2, 1)]);
-    case 3:
-      return S.Array(__S(34, __c2, 2));
-    case 4:
+          warnings: S.optional(S.NullOr(__S(80, __c5, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AckMessagePreviewResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(146, __c9, 2));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
           delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
-          messages: S.optional(__S(35, __c2, 3)),
+          messages: S.optional(__S(112, __c7, 0)),
         })
           .pipe(
             T.Http({
@@ -2672,7 +1985,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "BulkPushMessagesRequest" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2681,36 +1994,54 @@ function __c3(j: number): any {
           backlogCount: S.Number.pipe(T.Body("backlog_count")),
           oldestMessageTimestampMs: S.Number.pipe(T.Body("oldest_message_timestamp_ms")),
         }),
-      ).annotate({ identifier: "MessagesBulkPushResponseMetadataMetrics" });
+      ).annotate({ identifier: "QueueMetrics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(S.NullOr(__S(48, __c3, 0))),
+          metrics: S.optional(S.NullOr(__S(128, __c8, 0))),
         }),
-      ).annotate({ identifier: "MessagesBulkPushResponseMetadata" });
+      ).annotate({ identifier: "BulkPushMessagesResponseMetadata" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(S.NullOr(__S(49, __c3, 1))),
+          body: S.optional(S.String),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+        }),
+      ).annotate({ identifier: "QueueMessageQueueMessageText" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.Unknown),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+        }),
+      ).annotate({ identifier: "QueueMessageQueueMessageJson" });
+    case 2:
+      return S.Union([__S(144, __c9, 0), __S(145, __c9, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(S.NullOr(__S(129, __c8, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPushMessagesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
-          type: S.String,
           deadLetterQueue: S.optional(S.String.pipe(T.Body("dead_letter_queue"))),
-          settings: S.optional(__S(130, __c8, 2)),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+          settings: S.optional(__S(208, __c13, 0)),
+          type: S.optional(S.String),
         })
           .pipe(
             T.Http({
@@ -2723,7 +2054,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateConsumerRequest" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2734,32 +2065,8 @@ function __c6(j: number): any {
           maxWaitTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("max_wait_time_ms"))),
           retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
         }),
-      ).annotate({ identifier: "ConsumersCreateResultWorkerSettings" });
+      ).annotate({ identifier: "WorkerConsumerResponseSettings" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          batchSize: S.optional(S.NullOr(S.Number).pipe(T.Body("batch_size"))),
-          maxRetries: S.optional(S.NullOr(S.Number).pipe(T.Body("max_retries"))),
-          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
-          visibilityTimeoutMs: S.optional(S.NullOr(S.Number).pipe(T.Body("visibility_timeout_ms"))),
-        }),
-      ).annotate({ identifier: "ConsumersCreateResultHTTPPullSettings" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(97, __c6, 1))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ConsumersCreateResultHTTPPull" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
@@ -2767,15 +2074,43 @@ function __c7(j: number): any {
           deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
           queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
           scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
-          settings: S.optional(S.NullOr(__S(96, __c6, 0))),
+          settings: S.optional(S.NullOr(__S(176, __c11, 0))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ConsumersCreateResultWorker" });
-    case 1:
-      return S.Union([__S(112, __c7, 0), __S(98, __c6, 2)]);
+      ).annotate({ identifier: "WorkerConsumerResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.NullOr(S.Number).pipe(T.Body("batch_size"))),
+          maxRetries: S.optional(S.NullOr(S.Number).pipe(T.Body("max_retries"))),
+          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
+          visibilityTimeoutMs: S.optional(S.NullOr(S.Number).pipe(T.Body("visibility_timeout_ms"))),
+        }),
+      ).annotate({ identifier: "HttpConsumerResponseSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
+          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
+          settings: S.optional(S.NullOr(__S(178, __c11, 2))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpConsumerResponse" });
+    case 4:
+      return S.Union([__S(177, __c11, 1), __S(179, __c11, 3)]);
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(180, __c11, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateConsumerResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2786,69 +2121,59 @@ function __c8(j: number): any {
           maxWaitTimeMs: S.optional(S.Number.pipe(T.Body("max_wait_time_ms"))),
           retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
         }),
-      ).annotate({ identifier: "ConsumersCreateRequestSettingsWorker" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          batchSize: S.optional(S.Number.pipe(T.Body("batch_size"))),
-          maxRetries: S.optional(S.Number.pipe(T.Body("max_retries"))),
-          retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
-          visibilityTimeoutMs: S.optional(S.Number.pipe(T.Body("visibility_timeout_ms"))),
-        }),
-      ).annotate({ identifier: "ConsumersCreateRequestSettingsHTTPPull" });
-    case 2:
-      return S.Union([__S(128, __c8, 0), __S(129, __c8, 1)]);
-    case 3:
-      return S.suspend(() =>
-        __S(113, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConsumerResponse" });
+      ).annotate({ identifier: "CreateConsumerRequestSettings" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deliveryDelay: S.optional(S.Number.pipe(T.Body("delivery_delay"))),
+          deliveryPaused: S.optional(S.Boolean.pipe(T.Body("delivery_paused"))),
           messageRetentionPeriod: S.optional(S.Number.pipe(T.Body("message_retention_period"))),
         }),
-      ).annotate({ identifier: "CreateRequestSettings" });
+      ).annotate({ identifier: "CreateQueueRequestSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          queueName: S.String.pipe(T.Body("queue_name")),
           jurisdiction: S.optional(S.String),
-          settings: S.optional(__S(144, __c9, 0)),
+          queueName: S.String.pipe(T.Body("queue_name")),
+          settings: S.optional(__S(224, __c14, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/queues", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateQueueRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(113, __c7, 1));
-    case 1:
+      return S.Array(__S(180, __c11, 4));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
         }),
-      ).annotate({ identifier: "CreateResponseProducersItemMqWorkerProducer" });
-    case 2:
+      ).annotate({ identifier: "WorkerProducer" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           bucketName: S.optional(S.NullOr(S.String).pipe(T.Body("bucket_name"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseProducersItemMqR2Producer" });
+      ).annotate({ identifier: "R2Producer" });
+    case 2:
+      return S.Union([__S(256, __c16, 0), __S(257, __c16, 1)]);
     case 3:
-      return S.Union([__S(161, __c10, 1), __S(162, __c10, 2)]);
+      return S.Array(__S(258, __c16, 2));
     case 4:
-      return S.Array(__S(163, __c10, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           deliveryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("delivery_delay"))),
@@ -2857,106 +2182,39 @@ function __c10(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("message_retention_period")),
           ),
         }),
-      ).annotate({ identifier: "CreateResponseSettings" });
+      ).annotate({ identifier: "QueueSettings" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          consumers: S.optional(S.NullOr(__S(160, __c10, 0))),
+          consumers: S.optional(S.NullOr(__S(240, __c15, 0))),
           consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(164, __c10, 4))),
+          producers: S.optional(S.NullOr(__S(259, __c16, 3))),
           producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
           queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
           queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(165, __c10, 5))),
+          settings: S.optional(S.NullOr(__S(260, __c16, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateQueueResponse" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceImages" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          modelName: S.optional(S.String.pipe(T.Body("model_name"))),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModel" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          workerName: S.optional(S.String.pipe(T.Body("worker_name"))),
-        }),
-      ).annotate({
-        identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorker",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          scriptTag: S.optional(S.String.pipe(T.Body("script_tag"))),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersScript" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          workflowName: S.optional(S.String.pipe(T.Body("workflow_name"))),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflow" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          namespace: S.String,
-          repoName: S.String.pipe(T.Body("repo_name")),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepo" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.optional(S.String),
-          type: S.optional(S.String),
-          zoneId: S.optional(S.String.pipe(T.Body("zone_id"))),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceEmailSending" });
-    case 7:
-      return S.Union([
-        __S(192, __c12, 0),
-        __S(192, __c12, 0),
-        __S(192, __c12, 0),
-        __S(192, __c12, 0),
-        __S(192, __c12, 0),
-        __S(193, __c12, 1),
-        __S(194, __c12, 2),
-        __S(195, __c12, 3),
-        __S(196, __c12, 4),
-        __S(192, __c12, 0),
-        __S(197, __c12, 5),
-        __S(198, __c12, 6),
-      ]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          destination: S.optional(__S(208, __c13, 0)),
+          destination: S.optional(__S(320, __c20, 0)),
           enabled: S.optional(S.Boolean),
-          events: S.optional(__S(209, __c13, 1)),
+          events: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
-          source: S.optional(__S(199, __c12, 7)),
+          source: S.optional(__S(328, __c20, 8)),
         })
           .pipe(
             T.Http({
@@ -2969,7 +2227,24 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          destination: __S(320, __c20, 0),
+          enabled: S.Boolean,
+          events: __S(0, __c0, 0),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          source: __S(328, __c20, 8),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionResponse" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2977,96 +2252,75 @@ function __c13(j: number): any {
           queueId: S.String.pipe(T.Body("queue_id")),
           type: S.String,
         }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestDestination" });
+      ).annotate({ identifier: "EventDestinationQueue" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceImages" });
-    case 3:
+      ).annotate({ identifier: "EventSourceImages" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           modelName: S.optional(S.NullOr(S.String).pipe(T.Body("model_name"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModel" });
-    case 4:
+      ).annotate({ identifier: "EventSourceWorkersAiModel" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           workerName: S.optional(S.NullOr(S.String).pipe(T.Body("worker_name"))),
         }),
-      ).annotate({
-        identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorker",
-      });
-    case 5:
+      ).annotate({ identifier: "EventSourceWorkersBuildsWorker" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           scriptTag: S.optional(S.NullOr(S.String).pipe(T.Body("script_tag"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersScript" });
-    case 6:
+      ).annotate({ identifier: "EventSourceWorkersScript" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           workflowName: S.optional(S.NullOr(S.String).pipe(T.Body("workflow_name"))),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflow" });
-    case 7:
+      ).annotate({ identifier: "EventSourceWorkflow" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
           namespace: S.String,
           repoName: S.String.pipe(T.Body("repo_name")),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepo" });
-    case 8:
+      ).annotate({ identifier: "SubscriptionsUpdateResponseSourceMqEventSourceArtifactsRepo" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           domain: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
         }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceEmailSending" });
-    case 9:
+      ).annotate({ identifier: "SubscriptionsUpdateResponseSourceMqEventSourceEmailSending" });
+    case 8:
       return S.Union([
-        __S(210, __c13, 2),
-        __S(210, __c13, 2),
-        __S(210, __c13, 2),
-        __S(210, __c13, 2),
-        __S(210, __c13, 2),
-        __S(211, __c13, 3),
-        __S(212, __c13, 4),
-        __S(213, __c13, 5),
-        __S(214, __c13, 6),
-        __S(210, __c13, 2),
-        __S(215, __c13, 7),
-        __S(216, __c13, 8),
+        __S(321, __c20, 1),
+        __S(321, __c20, 1),
+        __S(321, __c20, 1),
+        __S(321, __c20, 1),
+        __S(321, __c20, 1),
+        __S(322, __c20, 2),
+        __S(323, __c20, 3),
+        __S(324, __c20, 4),
+        __S(325, __c20, 5),
+        __S(321, __c20, 1),
+        __S(326, __c20, 6),
+        __S(327, __c20, 7),
       ]);
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(208, __c13, 0),
-          enabled: S.Boolean,
-          events: __S(209, __c13, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          source: __S(217, __c13, 9),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSubscriptionResponse" });
-  }
-}
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3086,15 +2340,19 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteConsumerRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteConsumerResponse",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(17, __c1, 1))),
+          messages: S.optional(S.NullOr(__S(0, __c0, 0))),
+          success: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteQueueResponse" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3113,7 +2371,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteQueueRequest" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3132,7 +2390,76 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          queueId: S.String.pipe(T.Label("queue_id")),
+          jurisdiction: S.optional(S.String),
+          queueName: S.optional(S.String.pipe(T.Body("queue_name"))),
+          settings: S.optional(__S(260, __c16, 4)),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/accounts/{account_id}/queues/{queue_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditQueueRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          subscriptionId: S.String.pipe(T.Label("subscription_id")),
+          destination: S.optional(__S(320, __c20, 0)),
+          enabled: S.optional(S.Boolean),
+          events: S.optional(__S(0, __c0, 0)),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSubscriptionRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          queueId: S.String.pipe(T.Label("queue_id")),
+          extend: S.optional(__S(65, __c4, 1)),
+          visibilityTimeoutMs: S.optional(S.Number.pipe(T.Body("visibility_timeout_ms"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/queues/{queue_id}/messages/extend",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ExtendMessageLeasesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          extendCount: S.optional(S.NullOr(S.Number)),
+          warnings: S.optional(S.NullOr(__S(80, __c5, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ExtendMessageLeasesResponse" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3150,31 +2477,9 @@ function __c19(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConsumerRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(321, __c20, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConsumerResponse" });
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script"))),
-          settings: S.optional(S.NullOr(__S(96, __c6, 0))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ConsumersGetResultWorker" });
-    case 1:
-      return S.Union([__S(320, __c20, 0), __S(98, __c6, 2)]);
-  }
-}
-function __c21(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3190,7 +2495,7 @@ function __c21(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMetricsQueueRequest" });
+      ).annotate({ identifier: "GetMetricsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3198,10 +2503,36 @@ function __c21(j: number): any {
           backlogCount: S.Number.pipe(T.Body("backlog_count")),
           oldestMessageTimestampMs: S.Number.pipe(T.Body("oldest_message_timestamp_ms")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMetricsQueueResponse" });
+      ).annotate({ identifier: "GetMetricsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          queueId: S.String.pipe(T.Label("queue_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/queues/{queue_id}/purge",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPurgeStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          completed: S.optional(S.NullOr(S.String)),
+          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPurgeStatusResponse" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3216,7 +2547,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetQueueRequest" });
   }
 }
-function __c23(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3235,7 +2566,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSubscriptionRequest" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3253,17 +2584,15 @@ function __c24(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConsumersRequest" });
     case 1:
-      return S.Array(__S(321, __c20, 1));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(385, __c24, 1).pipe(T.EnvelopePayload()),
+          result: __S(240, __c15, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConsumersResponse" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3271,6 +2600,7 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          name: S.optional(__S(0, __c0, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/queues", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3278,40 +2608,40 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          consumers: S.optional(S.NullOr(__S(160, __c10, 0))),
+          consumers: S.optional(S.NullOr(__S(240, __c15, 0))),
           consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(164, __c10, 4))),
+          producers: S.optional(S.NullOr(__S(259, __c16, 3))),
           producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
           queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
           queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(165, __c10, 5))),
+          settings: S.optional(S.NullOr(__S(260, __c16, 4))),
         }),
-      ).annotate({ identifier: "ListResultItem" });
+      ).annotate({ identifier: "MqQueue" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(402, __c25, 2).pipe(T.EnvelopePayload()),
+          result: __S(546, __c34, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListQueuesResponse" });
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
+          queueId: S.optional(S.String.pipe(T.Query("queue_id"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          queueId: S.optional(S.String.pipe(T.Query("queue_id"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -3325,28 +2655,28 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(208, __c13, 0),
+          destination: __S(320, __c20, 0),
           enabled: S.Boolean,
-          events: __S(209, __c13, 1),
+          events: __S(0, __c0, 0),
+          id: S.String,
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          source: __S(217, __c13, 9),
+          source: __S(328, __c20, 8),
         }),
-      ).annotate({ identifier: "SubscriptionsListResultItem" });
+      ).annotate({ identifier: "EventSubscription" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(418, __c26, 2).pipe(T.EnvelopePayload()),
+          result: __S(562, __c35, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSubscriptionsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3363,82 +2693,72 @@ function __c27(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MessagesPeekRequest" });
+      ).annotate({ identifier: "PeekMessageRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           attempts: S.optional(S.NullOr(S.Number)),
           body: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           ref: S.optional(S.NullOr(S.String)),
           timestampMs: S.optional(S.NullOr(S.Number).pipe(T.Body("timestamp_ms"))),
         }),
-      ).annotate({ identifier: "MessagesPeekResponseMessagesItem" });
+      ).annotate({ identifier: "QueuePeekBatchItem" });
     case 2:
-      return S.Array(__S(433, __c27, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(S.NullOr(__S(434, __c27, 2))),
+          messages: S.optional(S.NullOr(__S(578, __c36, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MessagesPeekResponse" });
+      ).annotate({ identifier: "PeekMessageResponse" });
   }
 }
-function __c28(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          jurisdiction: S.optional(S.String),
-          queueName: S.optional(S.String.pipe(T.Body("queue_name"))),
-          settings: S.optional(__S(464, __c29, 0)),
-        })
-          .pipe(
-            T.Http({ method: "PATCH", uri: "/accounts/{account_id}/queues/{queue_id}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchQueueRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deliveryDelay: S.optional(S.Number.pipe(T.Body("delivery_delay"))),
-          deliveryPaused: S.optional(S.Boolean.pipe(T.Body("delivery_paused"))),
-          messageRetentionPeriod: S.optional(S.Number.pipe(T.Body("message_retention_period"))),
-        }),
-      ).annotate({ identifier: "EditRequestSettings" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          subscriptionId: S.String.pipe(T.Label("subscription_id")),
-          destination: S.optional(__S(208, __c13, 0)),
-          enabled: S.optional(S.Boolean),
-          events: S.optional(__S(209, __c13, 1)),
-          name: S.optional(S.String),
+          batchSize: S.optional(S.Number.pipe(T.Body("batch_size"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}",
+              method: "POST",
+              uri: "/accounts/{account_id}/queues/{queue_id}/messages/preview",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSubscriptionRequest" });
+      ).annotate({ identifier: "PreviewMessageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          messages: S.optional(S.NullOr(__S(609, __c38, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewMessageResponse" });
   }
 }
-function __c31(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attempts: S.optional(S.NullOr(S.Number)),
+          body: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          leaseId: S.optional(S.NullOr(S.String).pipe(T.Body("lease_id"))),
+          metadata: S.optional(S.NullOr(S.Unknown)),
+          timestampMs: S.optional(S.NullOr(S.Number).pipe(T.Body("timestamp_ms"))),
+        }),
+      ).annotate({ identifier: "QueuePullBatchItem" });
+    case 1:
+      return S.Array(__S(608, __c38, 0));
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3460,42 +2780,29 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          attempts: S.optional(S.NullOr(S.Number)),
-          body: S.optional(S.NullOr(S.String)),
-          leaseId: S.optional(S.NullOr(S.String).pipe(T.Body("lease_id"))),
-          metadata: S.optional(S.NullOr(S.Unknown)),
-          timestampMs: S.optional(S.NullOr(S.Number).pipe(T.Body("timestamp_ms"))),
-        }),
-      ).annotate({ identifier: "MessagesPullResponseMessagesItem" });
-    case 2:
-      return S.Array(__S(497, __c31, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           messageBacklogCount: S.optional(S.NullOr(S.Number).pipe(T.Body("message_backlog_count"))),
-          messages: S.optional(S.NullOr(__S(498, __c31, 2))),
-          metadata: S.optional(S.NullOr(__S(49, __c3, 1))),
+          messages: S.optional(S.NullOr(__S(609, __c38, 1))),
+          metadata: S.optional(S.NullOr(__S(129, __c8, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PullMessageResponse" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ref: S.String,
         }),
-      ).annotate({ identifier: "PurgeMessageRequestRefsItem" });
+      ).annotate({ identifier: "PurgeMessageRequestRef" });
     case 1:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          refs: __S(513, __c32, 1),
+          refs: __S(641, __c40, 1),
         })
           .pipe(
             T.Http({
@@ -3511,54 +2818,26 @@ function __c32(j: number): any {
         S.Struct({
           message: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PurgeMessageResponseErrorsItem" });
+      ).annotate({ identifier: "PurgeMessageResponseError" });
     case 4:
-      return S.Array(__S(515, __c32, 3));
+      return S.Array(__S(643, __c40, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(516, __c32, 4))),
-          warnings: S.optional(S.NullOr(__S(16, __c1, 0))),
+          errors: S.optional(S.NullOr(__S(644, __c40, 4))),
+          warnings: S.optional(S.NullOr(__S(80, __c5, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PurgeMessageResponse" });
   }
 }
-function __c33(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/queues/{queue_id}/purge",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PurgeStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          completed: S.optional(S.NullOr(S.String)),
-          startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PurgeStatusResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          queueId: S.String.pipe(T.Label("queue_id")),
-          body: S.optional(S.Unknown),
-          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
-          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+          body: S.optional(__S(146, __c9, 2).pipe(T.HttpBody())),
         })
           .pipe(
             T.Http({
@@ -3571,7 +2850,31 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PushMessageRequest" });
   }
 }
-function __c35(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          queueId: S.String.pipe(T.Label("queue_id")),
+          consumerId: S.String.pipe(T.Label("consumer_id")),
+          deadLetterQueue: S.optional(S.String.pipe(T.Body("dead_letter_queue"))),
+          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
+          settings: S.optional(__S(208, __c13, 0)),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReplaceConsumerRequest" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3593,31 +2896,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "StartPurgeRequest" });
   }
 }
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          queueId: S.String.pipe(T.Label("queue_id")),
-          consumerId: S.String.pipe(T.Label("consumer_id")),
-          scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
-          type: S.String,
-          deadLetterQueue: S.optional(S.String.pipe(T.Body("dead_letter_queue"))),
-          settings: S.optional(__S(130, __c8, 2)),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateConsumerRequest" });
-  }
-}
-function __c37(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3626,7 +2905,7 @@ function __c37(j: number): any {
           queueId: S.String.pipe(T.Label("queue_id")),
           jurisdiction: S.optional(S.String),
           queueName: S.optional(S.String.pipe(T.Body("queue_name"))),
-          settings: S.optional(__S(464, __c29, 0)),
+          settings: S.optional(__S(260, __c16, 4)),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/queues/{queue_id}", code: 200 }),

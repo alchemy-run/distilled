@@ -1,0 +1,20 @@
+{
+  "description": "Align cache#RegionalTieredCacheGet with distilled cloudflare/cache getRegionalTieredCache",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsRegionalTieredCache/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#SettingUnavailableForPlan"
+        },
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.cache#Unauthorized"
+        }
+      ]
+    }
+  ]
+}

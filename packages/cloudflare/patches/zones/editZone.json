@@ -1,0 +1,14 @@
+{
+  "description": "Align zones#Edit with distilled cloudflare/zones patchZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#EditZone/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zones#InvalidZoneIdentifier"
+        }
+      ]
+    }
+  ]
+}

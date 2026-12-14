@@ -20,6 +20,21 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
+  abuseContactEmail: "abuse_contact_email",
+  apiAccessEnabled: "api_access_enabled",
+  cachePurge: "cache_purge",
+  createdOn: "created_on",
+  dnsRecords: "dns_records",
+  enforceTwofactor: "enforce_twofactor",
+  managedBy: "managed_by",
+  parentOrgId: "parent_org_id",
+  parentOrgName: "parent_org_name",
+  perPage: "per_page",
+  permissionGroups: "permission_groups",
+  resourceGroups: "resource_groups",
+  resultInfo: "result_info",
+  totalCount: "total_count",
+  zoneSettings: "zone_settings",
   accountCreation: "account_creation",
   accountDeletion: "account_deletion",
   accountMigration: "account_migration",
@@ -33,7 +48,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   cardExpiryYear: "card_expiry_year",
   cardNumber: "card_number",
   createTime: "create_time",
-  createdOn: "created_on",
   currentPeriodEnd: "current_period_end",
   currentPeriodStart: "current_period_start",
   deviceData: "device_data",
@@ -57,7 +71,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   issuedOn: "issued_on",
   lastName: "last_name",
   lastUsedOn: "last_used_on",
-  managedBy: "managed_by",
   modifiedOn: "modified_on",
   nextBillDate: "next_bill_date",
   notBefore: "not_before",
@@ -77,17 +90,13 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   paymentNonce: "payment_nonce",
   paymentState: "payment_state",
   paymentZipcode: "payment_zipcode",
-  perPage: "per_page",
-  permissionGroups: "permission_groups",
   primaryEmail: "primary_email",
   publicName: "public_name",
   ratePlan: "rate_plan",
   requestIp: "request_ip",
-  resultInfo: "result_info",
   subOrgCreation: "sub_org_creation",
   subscriptionId: "subscription_id",
   taxIdType: "tax_id_type",
-  totalCount: "total_count",
   twoFactorAuthenticationEnabled: "two_factor_authentication_enabled",
   twoFactorAuthenticationLocked: "two_factor_authentication_locked",
   useLegacy: "use_legacy",
@@ -227,8 +236,578 @@ export class TokenNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type TokensCreateRequestPoliciesItemEffect = "allow" | "deny";
-export interface TokensCreateRequestPoliciesItemPermissionGroupsItemMeta {
+/** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
+export type PatchPoolsNotificationEmail = "";
+export interface BulkEditLoadBalancerPoolsRequest {
+  /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
+  notificationEmail?: PatchPoolsNotificationEmail | (string & {}) | undefined;
+}
+/** WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, SAS: Southern Asia, SEAS: South East Asia, NEAS: North East Asia, CHINA: China (ENTERPRISE customers only), ALL_REGIONS: all regions (ENTERPRISE customers only). */
+export type CheckRegion =
+  | "WNAM"
+  | "ENAM"
+  | "WEU"
+  | "EEU"
+  | "NSAM"
+  | "SSAM"
+  | "OC"
+  | "ME"
+  | "NAF"
+  | "SAF"
+  | "SAS"
+  | "SEAS"
+  | "NEAS"
+  | "CHINA"
+  | "ALL_REGIONS";
+/** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+export type CheckRegions = Array<CheckRegion | (string & {})>;
+/** The scope a health decision is aggregated over. local: the result from the single data center running the health check; only available when health checks run from every data center (check_regions is ALL_DATACENTERS). regional: a separate decision per region, each aggregated from the data centers within that region, so regions steer independently; requires at least one region configured in check_regions. global: one worldwide decision aggregated across all configured regions, used as the fallback. */
+export type HealthSource = "local" | "regional" | "global";
+/** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+export type HealthSources = Array<HealthSource | (string & {})>;
+/** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
+export type LoadSheddingDefaultPolicy = "random" | "hash";
+/** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta. */
+export type LoadSheddingMode = "dynamic";
+/** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
+export type LoadSheddingSessionPolicy = "hash";
+/** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+export interface LoadShedding {
+  /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
+  defaultPercent?: number | null | undefined;
+  /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
+  defaultPolicy?: LoadSheddingDefaultPolicy | (string & {}) | null | undefined;
+  /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta. */
+  mode?: LoadSheddingMode | (string & {}) | null | undefined;
+  /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
+  scalingFactor?: number | null | undefined;
+  /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
+  sessionPercent?: number | null | undefined;
+  /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
+  sessionPolicy?: LoadSheddingSessionPolicy | (string & {}) | null | undefined;
+  /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
+  targetLoad?: number | null | undefined;
+}
+/** List of networks where Load Balancer or Pool is enabled. */
+export type LoadBalancingNetworks = Array<string>;
+/** Filter options for a particular resource type (pool or origin). Use null to reset. */
+export interface FilterOptions {
+  /** If set true, disable notifications for this type of resource (pool or origin). */
+  disable?: boolean | null | undefined;
+  /** If present, send notifications only for this health status (e.g. false for only DOWN events). Use null to reset (all events). */
+  healthy?: boolean | null | undefined;
+}
+/** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+export interface NotificationFilter {
+  /** Filter options for a particular resource type (pool or origin). Use null to reset. */
+  origin?: FilterOptions | null | undefined;
+  /** Filter options for a particular resource type (pool or origin). Use null to reset. */
+  pool?: FilterOptions | null | undefined;
+}
+/** The type of origin steering policy to use. - `"random"`: Select an origin randomly. - `"hash"`: Select an origin by computing a hash over the CF-Connecting-IP address. - `"least_outstanding_requests"`: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. */
+export type OriginSteeringPolicy =
+  | "random"
+  | "hash"
+  | "least_outstanding_requests"
+  | "least_connections";
+/** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+export interface OriginSteering {
+  /** The type of origin steering policy to use. - `"random"`: Select an origin randomly. - `"hash"`: Select an origin by computing a hash over the CF-Connecting-IP address. - `"least_outstanding_requests"`: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. */
+  policy?: OriginSteeringPolicy | (string & {}) | null | undefined;
+}
+/** The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin. */
+export type LoadBalancingHost = Array<string>;
+/** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
+export interface SchemasHeader {
+  /** The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin. */
+  host?: LoadBalancingHost | null | undefined;
+}
+export interface LoadBalancingOrigin {
+  /** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set. */
+  address?: string | null | undefined;
+  /** This field shows up only if the origin is disabled. This field is set with the time the origin was disabled. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool. */
+  enabled?: boolean | null | undefined;
+  /** Whether to flatten CNAME records for this origin, resolving them to A/AAAA records before returning to the client. When true (the default), the director resolves CNAME addresses to their underlying A/AAAA records. When false, the origin address is returned as a raw CNAME record without resolution. This setting mirrors the DNS API record flatten_cname setting. */
+  flattenCname?: boolean | null | undefined;
+  /** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
+  header?: SchemasHeader | null | undefined;
+  /** A human-identifiable name for the origin. */
+  name?: string | null | undefined;
+  /** The port for upstream connections. A value of 0 means the default port for the protocol will be used. */
+  port?: number | null | undefined;
+  /** The virtual network subnet ID the origin belongs in. Virtual network must also belong to the account. */
+  virtualNetworkId?: string | null | undefined;
+  /** The weight of this origin relative to other origins in the pool. Based on the configured weight the total traffic is distributed among origins within the pool. - `origin_steering.policy="least_outstanding_requests"`: Use weight to scale the origin's outstanding requests. - `origin_steering.policy="least_connections"`: Use weight to scale the origin's open connections. */
+  weight?: number | null | undefined;
+}
+/** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+export type LoadBalancingOrigins = Array<LoadBalancingOrigin>;
+export interface LoadBalancingPool {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
+}
+export type BulkEditLoadBalancerPoolsResponseResult = Array<LoadBalancingPool>;
+export type BulkEditLoadBalancerPoolsResponse = BulkEditLoadBalancerPoolsResponseResult;
+/** The configuration target. You must set the target to `ip` when specifying an IP address in the rule. */
+export type IpConfigurationTarget = "ip";
+export interface IpConfiguration {
+  /** The configuration target. You must set the target to `ip` when specifying an IP address in the rule. */
+  target?: IpConfigurationTarget | (string & {}) | null | undefined;
+  /** The IP address to match. This address will be compared to the IP address of incoming requests. */
+  value?: string | null | undefined;
+}
+/** The configuration target. You must set the target to `ip6` when specifying an IPv6 address in the rule. */
+export type Ipv6ConfigurationTarget = "ip6";
+export interface Ipv6Configuration {
+  /** The configuration target. You must set the target to `ip6` when specifying an IPv6 address in the rule. */
+  target?: Ipv6ConfigurationTarget | (string & {}) | null | undefined;
+  /** The IPv6 address to match. */
+  value?: string | null | undefined;
+}
+/** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the rule. */
+export type CidrConfigurationTarget = "ip_range";
+export interface CidrConfiguration {
+  /** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the rule. */
+  target?: CidrConfigurationTarget | (string & {}) | null | undefined;
+  /** The IP address range to match. You can only use prefix lengths `/16` and `/24` for IPv4 ranges, and prefix lengths `/32`, `/48`, and `/64` for IPv6 ranges. */
+  value?: string | null | undefined;
+}
+/** The configuration target. You must set the target to `asn` when specifying an Autonomous System Number (ASN) in the rule. */
+export type AsnConfigurationTarget = "asn";
+export interface AsnConfiguration {
+  /** The configuration target. You must set the target to `asn` when specifying an Autonomous System Number (ASN) in the rule. */
+  target?: AsnConfigurationTarget | (string & {}) | null | undefined;
+  /** The AS number to match. */
+  value?: string | null | undefined;
+}
+/** The configuration target. You must set the target to `country` when specifying a country code in the rule. */
+export type CountryConfigurationTarget = "country";
+export interface CountryConfiguration {
+  /** The configuration target. You must set the target to `country` when specifying a country code in the rule. */
+  target?: CountryConfigurationTarget | (string & {}) | null | undefined;
+  /** The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to [IP Access rules: Parameters](https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country). */
+  value?: string | null | undefined;
+}
+/** The rule configuration. */
+export type FirewallConfiguration =
+  | IpConfiguration
+  | Ipv6Configuration
+  | CidrConfiguration
+  | AsnConfiguration
+  | CountryConfiguration;
+/** The action to apply to a matched request. */
+export type CreateFirewallAccessRuleRequestMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface CreateFirewallAccessRuleRequest {
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The action to apply to a matched request. */
+  mode: CreateFirewallAccessRuleRequestMode | (string & {});
+  notes?: string | undefined;
+}
+/** The action to apply to a matched request. */
+export type SchemasMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+/** The available actions that a rule can apply to a matched request. */
+export type CreateFirewallAccessRuleResponseAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type CreateFirewallAccessRuleResponseMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface CreateFirewallAccessRuleResponse {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: CreateFirewallAccessRuleResponseAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
+  createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: CreateFirewallAccessRuleResponseMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+}
+export type LoadBalancingHeaderValue = Array<string>;
+/** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+export type LoadBalancingHeader = { [key: string]: LoadBalancingHeaderValue | undefined };
+/** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+export type LoadBalancingType = "http" | "https" | "tcp" | "udp_icmp" | "icmp_ping" | "smtp";
+export interface CreateLoadBalancerMonitorRequest {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
+}
+export interface CreateLoadBalancerMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+}
+export interface CreateLoadBalancerMonitorPreviewRequest {
+  monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
+}
+/** Monitored pool IDs mapped to their respective names. */
+export type CreateLoadBalancerMonitorPreviewResponsePools = { [key: string]: string | undefined };
+export interface CreateLoadBalancerMonitorPreviewResponse {
+  /** Monitored pool IDs mapped to their respective names. */
+  pools?: CreateLoadBalancerMonitorPreviewResponsePools | null | undefined;
+  previewId?: string | null | undefined;
+}
+export interface LoadBalancingOriginInput {
+  /** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set. */
+  address?: string | undefined;
+  /** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool. */
+  enabled?: boolean | undefined;
+  /** Whether to flatten CNAME records for this origin, resolving them to A/AAAA records before returning to the client. When true (the default), the director resolves CNAME addresses to their underlying A/AAAA records. When false, the origin address is returned as a raw CNAME record without resolution. This setting mirrors the DNS API record flatten_cname setting. */
+  flattenCname?: boolean | undefined;
+  /** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
+  header?: SchemasHeader | undefined;
+  /** A human-identifiable name for the origin. */
+  name?: string | undefined;
+  /** The port for upstream connections. A value of 0 means the default port for the protocol will be used. */
+  port?: number | undefined;
+  /** The virtual network subnet ID the origin belongs in. Virtual network must also belong to the account. */
+  virtualNetworkId?: string | undefined;
+  /** The weight of this origin relative to other origins in the pool. Based on the configured weight the total traffic is distributed among origins within the pool. - `origin_steering.policy="least_outstanding_requests"`: Use weight to scale the origin's outstanding requests. - `origin_steering.policy="least_connections"`: Use weight to scale the origin's open connections. */
+  weight?: number | undefined;
+}
+/** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+export type LoadBalancingOriginsInput = Array<LoadBalancingOriginInput>;
+export interface CreateLoadBalancerPoolRequest {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins: LoadBalancingOriginsInput;
+}
+export interface CreateLoadBalancerPoolResponse {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
+}
+export interface CreateLoadBalancerPoolPreviewRequest {
+  poolId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
+}
+/** Monitored pool IDs mapped to their respective names. */
+export type CreateLoadBalancerPoolPreviewResponsePools = { [key: string]: string | undefined };
+export interface CreateLoadBalancerPoolPreviewResponse {
+  /** Monitored pool IDs mapped to their respective names. */
+  pools?: CreateLoadBalancerPoolPreviewResponsePools | null | undefined;
+  previewId?: string | null | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export interface CreateSubscriptionRequestApp {
+  /** app install id. */
+  installId?: string | undefined;
+}
+/** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
+export type ComponentValueKind = "enum" | "sum" | "usage";
+/** A component value for a subscription. */
+export interface ComponentValue {
+  /** The default amount assigned. */
+  default?: number | null | undefined;
+  /** A human-readable version of the component name. */
+  displayName?: string | null | undefined;
+  /** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
+  kind?: ComponentValueKind | (string & {}) | null | undefined;
+  /** The name of the component value. */
+  name?: string | null | undefined;
+  /** The unit price for the component value. */
+  price?: number | null | undefined;
+  /** The amount of the component value assigned. */
+  value?: number | null | undefined;
+}
+/** Configurable component values for the subscription. */
+export type ComponentValues = Array<ComponentValue>;
+/** How often the subscription is renewed automatically. */
+export type BillSubsFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+/** The list of sets this rate plan applies to. Returns array of strings. */
+export type RatePlanSets = Array<string>;
+/** The rate plan applied to the subscription. */
+export interface RatePlan {
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** The ID of the rate plan. */
+  id?: string | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: RatePlanSets | null | undefined;
+}
+/** A simple zone object. May have null properties if not a zone subscription. */
+export interface BillSubsZoneInput {}
+export interface CreateSubscriptionRequest {
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionRequestApp | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZoneInput | undefined;
+}
+export type CreateSubscriptionResponse = unknown;
+/** List of IPv4/IPv6 CIDR addresses. */
+export type CidrList = Array<string>;
+/** Client IP restrictions. */
+export interface RequestIp {
+  /** List of IPv4/IPv6 CIDR addresses. */
+  in?: CidrList | null | undefined;
+  /** List of IPv4/IPv6 CIDR addresses. */
+  notIn?: CidrList | null | undefined;
+}
+export interface IamCondition {
+  /** Client IP restrictions. */
+  requestIp?: RequestIp | null | undefined;
+}
+/** Allow or deny operations against the resources. */
+export type IamEffect = "allow" | "deny";
+/** Attributes associated to the permission group. */
+export interface PermissionGroupInputMeta {
   /** A category used to group permission groups. */
   category?: string | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -246,71 +825,48 @@ export interface TokensCreateRequestPoliciesItemPermissionGroupsItemMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | undefined;
 }
-export interface TokensCreateRequestPoliciesItemPermissionGroupsItem {
+/** A named group of permissions that map to a group of operations against resources. */
+export interface PermissionGroupInput {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: TokensCreateRequestPoliciesItemPermissionGroupsItemMeta | undefined;
-  /** Name of the permission group. */
-  name?: string | undefined;
+  meta?: PermissionGroupInputMeta | undefined;
 }
-export type TokensCreateRequestPoliciesItemPermissionGroupsList =
-  Array<TokensCreateRequestPoliciesItemPermissionGroupsItem>;
-export type TokensCreateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
+/** A set of permission groups that are specified to the policy. */
+export type PermissionGroupsInput = Array<PermissionGroupInput>;
+/** Map of simple string resource permissions */
+export type ResourcesTypeObjectString = { [key: string]: string | undefined };
+/** Nested permission object */
+export type ResourcesTypeObjectNestedValue = { [key: string]: string | undefined };
+/** Map of nested resource permissions */
+export type ResourcesTypeObjectNested = {
+  [key: string]: ResourcesTypeObjectNestedValue | undefined;
 };
-export type TokensCreateRequestPoliciesItemResourcesValue =
-  | string
-  | TokensCreateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensCreateRequestPoliciesItemResourcesMap = {
-  [key: string]: TokensCreateRequestPoliciesItemResourcesValue | undefined;
-};
-export interface TokensCreateRequestPoliciesItem {
+/** A list of resource names that the policy applies to. */
+export type IamResources = ResourcesTypeObjectString | ResourcesTypeObjectNested;
+export interface PolicyWithPermissionGroupsAndResourcesInput {
   /** Allow or deny operations against the resources. */
-  effect: TokensCreateRequestPoliciesItemEffect | (string & {});
+  effect: IamEffect | (string & {});
   /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensCreateRequestPoliciesItemPermissionGroupsList;
+  permissionGroups: PermissionGroupsInput;
   /** A list of resource names that the policy applies to. */
-  resources: TokensCreateRequestPoliciesItemResourcesMap;
+  resources: IamResources;
 }
-export type TokensCreateRequestPoliciesList = Array<TokensCreateRequestPoliciesItem>;
-export type TokensCreateRequestConditionRequestIpInList = Array<string>;
-export type TokensCreateRequestConditionRequestIpNotInList = Array<string>;
-export interface TokensCreateRequestConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensCreateRequestConditionRequestIpInList | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensCreateRequestConditionRequestIpNotInList | undefined;
-}
-export interface TokensCreateRequestCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensCreateRequestConditionRequestIp | undefined;
-}
+/** List of access policies assigned to the token. */
+export type TokenPoliciesInput = Array<PolicyWithPermissionGroupsAndResourcesInput>;
 export interface CreateTokenRequest {
-  /** Token name. */
-  name: string;
-  /** List of access policies assigned to the token. */
-  policies: TokensCreateRequestPoliciesList;
-  condition?: TokensCreateRequestCondition | undefined;
+  condition?: IamCondition | undefined;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | undefined;
+  /** Token name. */
+  name: string;
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | undefined;
+  /** List of access policies assigned to the token. */
+  policies: TokenPoliciesInput;
 }
-export type TokensCreateResponseConditionRequestIpInList = Array<string>;
-export type TokensCreateResponseConditionRequestIpNotInList = Array<string>;
-export interface TokensCreateResponseConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensCreateResponseConditionRequestIpInList | null | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensCreateResponseConditionRequestIpNotInList | null | undefined;
-}
-export interface TokensCreateResponseCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensCreateResponseConditionRequestIp | null | undefined;
-}
-export type TokensCreateResponsePoliciesItemEffect = "allow" | "deny";
-export interface TokensCreateResponsePoliciesItemPermissionGroupsItemMeta {
+/** Attributes associated to the permission group. */
+export interface PermissionGroupMeta {
   /** A category used to group permission groups. */
   category?: string | null | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -328,46 +884,39 @@ export interface TokensCreateResponsePoliciesItemPermissionGroupsItemMeta {
   /** Indicates the permission group's availability or visibility. */
   visibility?: string | null | undefined;
 }
-export interface TokensCreateResponsePoliciesItemPermissionGroupsItem {
+/** A named group of permissions that map to a group of operations against resources. */
+export interface PermissionGroup {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: TokensCreateResponsePoliciesItemPermissionGroupsItemMeta | null | undefined;
+  meta?: PermissionGroupMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
-export type TokensCreateResponsePoliciesItemPermissionGroupsList =
-  Array<TokensCreateResponsePoliciesItemPermissionGroupsItem>;
-export type TokensCreateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
-};
-export type TokensCreateResponsePoliciesItemResourcesValue =
-  | string
-  | TokensCreateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensCreateResponsePoliciesItemResourcesMap = {
-  [key: string]: TokensCreateResponsePoliciesItemResourcesValue | undefined;
-};
-export interface TokensCreateResponsePoliciesItem {
+/** A set of permission groups that are specified to the policy. */
+export type PermissionGroups = Array<PermissionGroup>;
+export interface PolicyWithPermissionGroupsAndResources {
+  /** Allow or deny operations against the resources. */
+  effect: IamEffect;
   /** Policy identifier. */
   id: string;
-  /** Allow or deny operations against the resources. */
-  effect: TokensCreateResponsePoliciesItemEffect;
   /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensCreateResponsePoliciesItemPermissionGroupsList;
+  permissionGroups: PermissionGroups;
   /** A list of resource names that the policy applies to. */
-  resources: TokensCreateResponsePoliciesItemResourcesMap;
+  resources: IamResources;
 }
-export type TokensCreateResponsePoliciesList = Array<TokensCreateResponsePoliciesItem>;
-export type TokensCreateResponseStatus = "active" | "disabled" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** List of access policies assigned to the token. */
+export type TokenPolicies = Array<PolicyWithPermissionGroupsAndResources>;
+/** Status of the token. */
+export type TokenStatus = "active" | "disabled" | "expired";
 export interface CreateTokenResponse {
-  /** Token identifier tag. */
-  id?: string | null | undefined;
-  condition?: TokensCreateResponseCondition | null | undefined;
+  condition?: IamCondition | null | undefined;
   /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
   creatorEmailAtCreation?: string | null | undefined;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
+  id?: string | null | undefined;
   /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
   /** Last time the token was used. */
@@ -379,13 +928,13 @@ export interface CreateTokenResponse {
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
   /** List of access policies assigned to the token. */
-  policies?: TokensCreateResponsePoliciesList | null | undefined;
+  policies?: TokenPolicies | null | undefined;
   /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
   /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
   /** Status of the token. */
-  status?: TokensCreateResponseStatus | null | undefined;
+  status?: TokenStatus | null | undefined;
   /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
   /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
@@ -393,11 +942,38 @@ export interface CreateTokenResponse {
   /** The token value. */
   value?: string | Redacted.Redacted<string> | null | undefined;
 }
+export interface DeleteFirewallAccessRuleRequest {
+  /** Unique identifier for a rule. */
+  ruleId: string;
+}
+export interface DeleteFirewallAccessRuleResponse {
+  /** The unique identifier of the IP Access rule. */
+  id?: string | null | undefined;
+}
+export interface DeleteLoadBalancerMonitorRequest {
+  monitorId: string;
+}
+export interface DeleteLoadBalancerMonitorResponse {
+  id?: string | null | undefined;
+}
+export interface DeleteLoadBalancerPoolRequest {
+  poolId: string;
+}
+export interface DeleteLoadBalancerPoolResponse {
+  id?: string | null | undefined;
+}
+export interface DeleteMembershipRequest {
+  /** Membership identifier tag. */
+  membershipId: string;
+}
+export interface DeleteMembershipResponse {
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+}
 export interface DeleteOrganizationRequest {
   /** Identifier */
   organizationId: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface DeleteOrganizationResponse {
   /** Identifier */
   id?: string | null | undefined;
@@ -406,7 +982,6 @@ export interface DeleteSubscriptionRequest {
   /** Subscription identifier tag. */
   identifier: string;
 }
-/** Raw response payload (operation does not use the standard v4 result envelope). */
 export interface DeleteSubscriptionResponse {
   /** Subscription identifier tag. */
   subscriptionId?: string | null | undefined;
@@ -415,291 +990,236 @@ export interface DeleteTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteTokenResponse {
   /** Identifier */
   id: string;
 }
-export interface GetBillingProfileRequest {}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetBillingProfileResponse {
-  /** Billing item identifier tag. */
-  id?: string | null | undefined;
-  accountType?: string | null | undefined;
-  address?: string | null | undefined;
-  address2?: string | null | undefined;
-  balance?: string | null | undefined;
-  cardExpiryMonth?: number | null | undefined;
-  cardExpiryYear?: number | null | undefined;
-  cardNumber?: string | null | undefined;
-  city?: string | null | undefined;
-  company?: string | null | undefined;
-  country?: string | null | undefined;
+/** The action to apply to a matched request. */
+export type EditFirewallAccessRuleRequestMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface EditFirewallAccessRuleRequest {
+  /** Unique identifier for a rule. */
+  ruleId: string;
+  /** The action to apply to a matched request. */
+  mode?: EditFirewallAccessRuleRequestMode | (string & {}) | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | undefined;
+}
+/** The available actions that a rule can apply to a matched request. */
+export type EditFirewallAccessRuleResponseAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type EditFirewallAccessRuleResponseMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface EditFirewallAccessRuleResponse {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: EditFirewallAccessRuleResponseAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
-  deviceData?: string | null | undefined;
-  editedOn?: string | null | undefined;
-  enterpriseBillingEmail?: string | null | undefined;
-  enterprisePrimaryEmail?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: EditFirewallAccessRuleResponseMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+}
+export interface EditLoadBalancerMonitorRequest {
+  monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
+}
+export interface EditLoadBalancerMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+}
+export interface EditLoadBalancerPoolRequest {
+  poolId: string;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOriginsInput | undefined;
+}
+export interface EditLoadBalancerPoolResponse {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
+}
+export interface EditUserRequest {
+  /** The country in which the user lives. */
+  country?: string | null | undefined;
+  /** User's first name */
   firstName?: string | null | undefined;
-  isPartner?: boolean | null | undefined;
+  /** User's last name */
   lastName?: string | null | undefined;
-  nextBillDate?: string | null | undefined;
-  paymentAddress?: string | null | undefined;
-  paymentAddress2?: string | null | undefined;
-  paymentCity?: string | null | undefined;
-  paymentCountry?: string | null | undefined;
-  paymentEmail?: string | null | undefined;
-  paymentFirstName?: string | null | undefined;
-  paymentGateway?: string | null | undefined;
-  paymentLastName?: string | null | undefined;
-  paymentNonce?: string | null | undefined;
-  paymentState?: string | null | undefined;
-  paymentZipcode?: string | null | undefined;
-  primaryEmail?: string | null | undefined;
-  state?: string | null | undefined;
-  taxIdType?: string | null | undefined;
+  /** User's telephone number */
   telephone?: string | null | undefined;
-  validationCode?: string | null | undefined;
-  vat?: string | null | undefined;
+  /** The zipcode or postal code where the user lives. */
   zipcode?: string | null | undefined;
 }
-export interface GetInviteRequest {
-  /** Invite identifier tag. */
-  inviteId: string;
-}
-export type InvitesGetResponseRolesList = Array<string>;
-export type InvitesGetResponseStatus = "pending" | "accepted" | "rejected" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetInviteResponse {
-  /** ID of the user to add to the organization. */
-  invitedMemberId: string;
-  /** ID of the organization the user will be added to. */
-  organizationId: string;
-  /** Invite identifier tag. */
-  id?: string | null | undefined;
-  /** When the invite is no longer active. */
-  expiresOn?: string | null | undefined;
-  /** The email address of the user who created the invite. */
-  invitedBy?: string | null | undefined;
-  /** Email address of the user to add to the organization. */
-  invitedMemberEmail?: string | null | undefined;
-  /** When the invite was sent. */
-  invitedOn?: string | null | undefined;
-  organizationIsEnforcingTwofactor?: boolean | null | undefined;
-  /** Organization name. */
-  organizationName?: string | null | undefined;
-  /** List of role names the membership has for this account. */
-  roles?: InvitesGetResponseRolesList | null | undefined;
-  /** Current status of the invitation. */
-  status?: InvitesGetResponseStatus | null | undefined;
-}
-export interface GetOrganizationRequest {
-  /** Identifier */
-  organizationId: string;
-}
-export type GetOrganizationResponse = unknown;
-export interface GetSpectrumAnalyticsZonesReportRequest {
-  /** Include CDN traffic in the bandwidth aggregation. */
-  cdnTraffic?: boolean | undefined;
-  /** Start of time interval to query, defaults to `until` - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
-  since?: string | undefined;
-  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
-  until?: string | undefined;
-}
-export interface GetSpectrumAnalyticsZonesReportResultItemTotalsBandwidth {
-  /** Sum of ingress and egress bytes transferred. */
-  all: number;
-  /** Sum of egress bytes transferred. */
-  egress: number;
-  /** Sum of ingress bytes transferred. */
-  ingress: number;
-}
-export interface GetSpectrumAnalyticsZonesReportResultItemTotals {
-  bandwidth: GetSpectrumAnalyticsZonesReportResultItemTotalsBandwidth;
-}
-export interface GetSpectrumAnalyticsZonesReportResultItem {
-  totals: GetSpectrumAnalyticsZonesReportResultItemTotals;
-  /** Identifier. */
-  zoneId: string;
-}
-export type GetSpectrumAnalyticsZonesReportResultList =
-  Array<GetSpectrumAnalyticsZonesReportResultItem>;
-export type GetSpectrumAnalyticsZonesReportResponse = GetSpectrumAnalyticsZonesReportResultList;
-export interface GetSubscriptionRequest {
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Number of items per page. */
-  perPage?: number | undefined;
-}
-export type SubscriptionsGetResultItemFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
-export type SubscriptionsGetResultItemRatePlanIdCase0 =
-  | "free"
-  | "lite"
-  | "pro"
-  | "pro_plus"
-  | "business"
-  | "enterprise"
-  | "partners_free"
-  | "partners_pro"
-  | "partners_business"
-  | "partners_enterprise";
-export type SubscriptionsGetResultItemRatePlanId =
-  | string
-  | SubscriptionsGetResultItemRatePlanIdCase0;
-export type SubscriptionsGetResultItemRatePlanSetsList = Array<string>;
-export interface SubscriptionsGetResultItemRatePlan {
-  /** The ID of the rate plan. */
-  id?: SubscriptionsGetResultItemRatePlanId | null | undefined;
-  /** The currency applied to the rate plan subscription. */
-  currency?: string | null | undefined;
-  /** Whether this rate plan is managed externally from Cloudflare. */
-  externallyManaged?: boolean | null | undefined;
-  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
-  isContract?: boolean | null | undefined;
-  /** The full name of the rate plan. */
-  publicName?: string | null | undefined;
-  /** The scope that this rate plan applies to. */
-  scope?: string | null | undefined;
-  /** The list of sets this rate plan applies to. Returns array of strings. */
-  sets?: SubscriptionsGetResultItemRatePlanSetsList | null | undefined;
-}
-export type SubscriptionsGetResultItemState =
-  | "Trial"
-  | "Provisioned"
-  | "Paid"
-  | "AwaitingPayment"
-  | "Cancelled"
-  | "Failed"
-  | "Expired";
-export interface SubscriptionsGetResultItem {
-  /** Subscription identifier tag. */
-  id?: string | null | undefined;
-  /** The monetary unit in which pricing information is displayed. */
-  currency?: string | null | undefined;
-  /** The end of the current period and also when the next billing is due. */
-  currentPeriodEnd?: string | null | undefined;
-  /** When the current billing period started. May match initial_period_start if this is the first period. */
-  currentPeriodStart?: string | null | undefined;
-  /** How often the subscription is renewed automatically. */
-  frequency?: SubscriptionsGetResultItemFrequency | null | undefined;
-  /** The price of the subscription that will be billed, in US dollars. */
-  price?: number | null | undefined;
-  /** The rate plan applied to the subscription. */
-  ratePlan?: SubscriptionsGetResultItemRatePlan | null | undefined;
-  /** The state that the subscription is in. */
-  state?: SubscriptionsGetResultItemState | null | undefined;
-}
-export type SubscriptionsGetResultList = Array<SubscriptionsGetResultItem>;
-export interface GetSubscriptionResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SubscriptionsGetResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface GetTokenRequest {
-  /** Token identifier tag. */
-  tokenId: string;
-}
-export type TokensGetResponseConditionRequestIpInList = Array<string>;
-export type TokensGetResponseConditionRequestIpNotInList = Array<string>;
-export interface TokensGetResponseConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensGetResponseConditionRequestIpInList | null | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensGetResponseConditionRequestIpNotInList | null | undefined;
-}
-export interface TokensGetResponseCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensGetResponseConditionRequestIp | null | undefined;
-}
-export type TokensGetResponsePoliciesItemEffect = "allow" | "deny";
-export type TokensGetResponsePoliciesItemPermissionGroupsItemMeta =
-  TokensCreateResponsePoliciesItemPermissionGroupsItemMeta;
-export type TokensGetResponsePoliciesItemPermissionGroupsItem =
-  TokensCreateResponsePoliciesItemPermissionGroupsItem;
-export type TokensGetResponsePoliciesItemPermissionGroupsList =
-  Array<TokensCreateResponsePoliciesItemPermissionGroupsItem>;
-export type TokensGetResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
-};
-export type TokensGetResponsePoliciesItemResourcesValue =
-  | string
-  | TokensGetResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensGetResponsePoliciesItemResourcesMap = {
-  [key: string]: TokensGetResponsePoliciesItemResourcesValue | undefined;
-};
-export interface TokensGetResponsePoliciesItem {
-  /** Policy identifier. */
-  id: string;
-  /** Allow or deny operations against the resources. */
-  effect: TokensGetResponsePoliciesItemEffect;
-  /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensGetResponsePoliciesItemPermissionGroupsList;
-  /** A list of resource names that the policy applies to. */
-  resources: TokensGetResponsePoliciesItemResourcesMap;
-}
-export type TokensGetResponsePoliciesList = Array<TokensGetResponsePoliciesItem>;
-export type TokensGetResponseStatus = "active" | "disabled" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetTokenResponse {
-  /** Token identifier tag. */
-  id?: string | null | undefined;
-  condition?: TokensGetResponseCondition | null | undefined;
-  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
-  creatorEmailAtCreation?: string | null | undefined;
-  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
-  expiresOn?: string | null | undefined;
-  /** The time on which the token was created. */
-  issuedOn?: string | null | undefined;
-  /** Last time the token was used. */
-  lastUsedOn?: string | null | undefined;
-  /** Last time the token was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Token name. */
-  name?: string | null | undefined;
-  /** The time before which the token MUST NOT be accepted for processing. */
-  notBefore?: string | null | undefined;
-  /** List of access policies assigned to the token. */
-  policies?: TokensGetResponsePoliciesList | null | undefined;
-  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
-  provisionerId?: string | null | undefined;
-  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
-  provisionerType?: string | null | undefined;
-  /** Status of the token. */
-  status?: TokensGetResponseStatus | null | undefined;
-  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
-  tokenPrefix?: string | null | undefined;
-  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
-  tokenSuffix?: string | null | undefined;
-}
-export interface GetUserRequest {}
-export type GetResponseBetasList = Array<string>;
-export type GetResponseOrganizationsItemPermissionsList = Array<unknown>;
-export type GetResponseOrganizationsItemRolesList = Array<string>;
-export type GetResponseOrganizationsItemStatus = "member" | "invited";
-export interface GetResponseOrganizationsItem {
+/** Lists the betas that the user is participating in. */
+export type EditUserResponseBetas = Array<string>;
+/** Access permissions for this User. */
+export type SchemasPermissions = Array<string>;
+/** List of roles that a user has within an organization. */
+export type IamOrganizationRoles = Array<string>;
+/** Whether the user is a member of the organization or has an invitation pending. */
+export type ComponentsSchemasStatus = "member" | "invited";
+export interface IamOrganization {
   /** Identifier */
   id?: string | null | undefined;
   /** Organization name. */
   name?: string | null | undefined;
   /** Access permissions for this User. */
-  permissions?: GetResponseOrganizationsItemPermissionsList | null | undefined;
+  permissions?: SchemasPermissions | null | undefined;
   /** List of roles that a user has within an organization. */
-  roles?: GetResponseOrganizationsItemRolesList | null | undefined;
+  roles?: IamOrganizationRoles | null | undefined;
   /** Whether the user is a member of the organization or has an invitation pending. */
-  status?: GetResponseOrganizationsItemStatus | null | undefined;
+  status?: ComponentsSchemasStatus | null | undefined;
 }
-export type GetResponseOrganizationsList = Array<GetResponseOrganizationsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetUserResponse {
-  /** Identifier of the user. */
-  id: string;
-  /** Current email address of the user. */
-  email: string;
+export type EditUserResponseOrganizations = Array<IamOrganization>;
+export interface EditUserResponse {
   /** Lists the betas that the user is participating in. */
-  betas?: GetResponseBetasList | null | undefined;
+  betas?: EditUserResponseBetas | null | undefined;
   /** The country in which the user lives. */
   country?: string | null | undefined;
+  /** Current email address of the user. */
+  email: string;
   /** User's first name */
   firstName?: string | null | undefined;
   /** Indicates whether user has any business zones */
@@ -708,9 +1228,11 @@ export interface GetUserResponse {
   hasEnterpriseZones?: boolean | null | undefined;
   /** Indicates whether user has any pro zones */
   hasProZones?: boolean | null | undefined;
+  /** Identifier of the user. */
+  id: string;
   /** User's last name */
   lastName?: string | null | undefined;
-  organizations?: GetResponseOrganizationsList | null | undefined;
+  organizations?: EditUserResponseOrganizations | null | undefined;
   /** Indicates whether user has been suspended */
   suspended?: boolean | null | undefined;
   /** User's telephone number */
@@ -722,74 +1244,637 @@ export interface GetUserResponse {
   /** The zipcode or postal code where the user lives. */
   zipcode?: string | null | undefined;
 }
-export interface AuditLogsListRequestAction {
+/** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year. Ranges that the Cloudflare web application provides will provide the following period length for each point: - Last 60 minutes (from -59 to -1): 1 minute resolution - Last 7 hours (from -419 to -60): 15 minutes resolution - Last 15 hours (from -899 to -420): 30 minutes resolution - Last 72 hours (from -4320 to -900): 1 hour resolution - Older than 3 days (-525600 to -4320): 1 day resolution. */
+export type ZoneAnalyticsApiSince = string | number;
+/** The (exclusive) end of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. If omitted, the time of the request is used. */
+export type ZoneAnalyticsApiUntil = string | number;
+export interface GetAnalyticsDashboardRequest {
+  /** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year. Ranges that the Cloudflare web application provides will provide the following period length for each point: - Last 60 minutes (from -59 to -1): 1 minute resolution - Last 7 hours (from -419 to -60): 15 minutes resolution - Last 15 hours (from -899 to -420): 30 minutes resolution - Last 72 hours (from -4320 to -900): 1 hour resolution - Older than 3 days (-525600 to -4320): 1 day resolution. */
+  since?: ZoneAnalyticsApiSince | undefined;
+  /** The (exclusive) end of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. If omitted, the time of the request is used. */
+  until?: ZoneAnalyticsApiUntil | undefined;
+  /** When set to true, the API will move the requested time window backward, until it finds a region with completely aggregated data. The API response _may not represent the requested time window_. */
+  continuous?: boolean | undefined;
+}
+/** Breakdown of bandwidth totals for a time period, in bytes. */
+export interface UserPeriodBandwidth {
+  /** The total number of bytes served. */
+  all?: number | null | undefined;
+  /** The number of bytes served from cache. */
+  cached?: number | null | undefined;
+  /** The number of bytes served from the origin. */
+  uncached?: number | null | undefined;
+}
+/** Breakdown of request totals for a time period. */
+export interface UserPeriodRequests {
+  /** Total number of requests served. */
+  all?: number | null | undefined;
+}
+/** Analytics data for a single time period bucket. */
+export interface UserPeriod {
+  /** Breakdown of bandwidth totals for a time period, in bytes. */
+  bandwidth?: UserPeriodBandwidth | null | undefined;
+  /** Breakdown of request totals for a time period. */
+  requests?: UserPeriodRequests | null | undefined;
+  /** The (inclusive) beginning of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than one year. Ranges that the Cloudflare web application provides will provide the following period length for each point: - Last 60 minutes (from -59 to -1): 1 minute resolution - Last 7 hours (from -419 to -60): 15 minutes resolution - Last 15 hours (from -899 to -420): 30 minutes resolution - Last 72 hours (from -4320 to -900): 1 hour resolution - Older than 3 days (-525600 to -4320): 1 day resolution. */
+  since?: ZoneAnalyticsApiSince | null | undefined;
+  /** The (exclusive) end of the requested time frame. This value can be a negative integer representing the number of minutes in the past relative to time the request is made, or can be an absolute timestamp that conforms to RFC 3339. If omitted, the time of the request is used. */
+  until?: ZoneAnalyticsApiUntil | null | undefined;
+}
+/** Time deltas containing analytics data for each bucket. The number of buckets (resolution) is determined by the time range between since and until. */
+export type UserZoneTimeseries = Array<UserPeriod>;
+/** Analytics data for a single zone owned by the user. */
+export interface UserZone {
+  /** Time deltas containing analytics data for each bucket. The number of buckets (resolution) is determined by the time range between since and until. */
+  timeseries?: UserZoneTimeseries | null | undefined;
+  /** Analytics data for a single time period bucket. */
+  totals?: UserPeriod | null | undefined;
+  /** The zone identifier. */
+  zoneId?: string | null | undefined;
+}
+/** Per-zone analytics data for all zones accessible to the user. */
+export type GetAnalyticsDashboardResponseResult = Array<UserZone>;
+export type GetAnalyticsDashboardResponse = GetAnalyticsDashboardResponseResult;
+export interface GetBillingProfileRequest {}
+export interface GetBillingProfileResponse {
+  accountType?: string | null | undefined;
+  address?: string | null | undefined;
+  address2?: string | null | undefined;
+  balance?: string | null | undefined;
+  cardExpiryMonth?: number | null | undefined;
+  cardExpiryYear?: number | null | undefined;
+  cardNumber?: string | null | undefined;
+  city?: string | null | undefined;
+  company?: string | null | undefined;
+  country?: string | null | undefined;
+  createdOn?: string | null | undefined;
+  editedOn?: string | null | undefined;
+  enterpriseBillingEmail?: string | null | undefined;
+  enterprisePrimaryEmail?: string | null | undefined;
+  firstName?: string | null | undefined;
+  /** Billing item identifier tag. */
+  id?: string | null | undefined;
+  isPartner?: boolean | null | undefined;
+  lastName?: string | null | undefined;
+  nextBillDate?: string | null | undefined;
+  paymentAddress?: string | null | undefined;
+  paymentAddress2?: string | null | undefined;
+  paymentCity?: string | null | undefined;
+  paymentCountry?: string | null | undefined;
+  paymentEmail?: string | null | undefined;
+  paymentFirstName?: string | null | undefined;
+  paymentLastName?: string | null | undefined;
+  paymentState?: string | null | undefined;
+  paymentZipcode?: string | null | undefined;
+  primaryEmail?: string | null | undefined;
+  state?: string | null | undefined;
+  taxIdType?: string | null | undefined;
+  telephone?: string | null | undefined;
+  validationCode?: string | null | undefined;
+  vat?: string | null | undefined;
+  zipcode?: string | null | undefined;
+}
+export interface GetFirewallAccessRuleRequest {
+  /** Unique identifier for a rule. */
+  ruleId: string;
+}
+/** The available actions that a rule can apply to a matched request. */
+export type GetFirewallAccessRuleResponseAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type GetFirewallAccessRuleResponseMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface GetFirewallAccessRuleResponse {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: GetFirewallAccessRuleResponseAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
+  createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: GetFirewallAccessRuleResponseMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+}
+export interface GetInviteRequest {
+  /** Invite identifier tag. */
+  inviteId: string;
+}
+/** List of role names the membership has for this account. */
+export type RoleNames = Array<string>;
+/** Current status of the invitation. */
+export type GetInviteResponseStatus = "pending" | "accepted" | "rejected" | "expired";
+export interface GetInviteResponse {
+  /** When the invite is no longer active. */
+  expiresOn?: string | null | undefined;
+  /** Invite identifier tag. */
+  id?: string | null | undefined;
+  /** The email address of the user who created the invite. */
+  invitedBy?: string | null | undefined;
+  /** Email address of the user to add to the organization. */
+  invitedMemberEmail?: string | null | undefined;
+  /** ID of the user to add to the organization. */
+  invitedMemberId: string | null;
+  /** When the invite was sent. */
+  invitedOn?: string | null | undefined;
+  /** ID of the organization the user will be added to. */
+  organizationId: string;
+  organizationIsEnforcingTwofactor?: boolean | null | undefined;
+  /** Organization name. */
+  organizationName?: string | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: RoleNames | null | undefined;
+  /** Current status of the invitation. */
+  status?: GetInviteResponseStatus | null | undefined;
+}
+export interface GetLoadBalancerMonitorRequest {
+  monitorId: string;
+}
+export interface GetLoadBalancerMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+}
+export interface GetLoadBalancerPoolRequest {
+  poolId: string;
+}
+export interface GetLoadBalancerPoolResponse {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
+}
+export interface GetLoadBalancerPoolHealthRequest {
+  poolId: string;
+}
+export interface OriginHealthIp {
+  /** Failure reason. */
+  failureReason?: string | null | undefined;
+  /** Origin health status. */
+  healthy?: boolean | null | undefined;
+  /** Response code from origin health check. */
+  responseCode?: number | null | undefined;
+  /** Origin RTT (Round Trip Time) response. */
+  rtt?: string | null | undefined;
+}
+export interface OriginHealth {
+  ip?: OriginHealthIp | null | undefined;
+}
+export type GetLoadBalancerPoolHealthResponsePopHealthOrigins = Array<OriginHealth>;
+/** List of regions and associated health status. */
+export interface GetLoadBalancerPoolHealthResponsePopHealth {
+  /** Whether health check in region is healthy. */
+  healthy?: boolean | null | undefined;
+  origins?: GetLoadBalancerPoolHealthResponsePopHealthOrigins | null | undefined;
+}
+export interface GetLoadBalancerPoolHealthResponse {
+  /** Pool ID. */
+  poolId?: string | null | undefined;
+  /** List of regions and associated health status. */
+  popHealth?: GetLoadBalancerPoolHealthResponsePopHealth | null | undefined;
+}
+export interface GetLoadBalancerPreviewRequest {
+  previewId: string;
+}
+/** The origin ipv4/ipv6 address or domain name mapped to its health data. */
+export interface OriginHealthData {
+  failureReason?: string | null | undefined;
+  healthy?: boolean | null | undefined;
+  responseCode?: number | null | undefined;
+  rtt?: string | null | undefined;
+}
+export type PreviewResultValueOrigin = { [key: string]: OriginHealthData | undefined };
+export type PreviewResultValueOrigins = Array<PreviewResultValueOrigin>;
+export interface PreviewResultValue {
+  healthy?: boolean | null | undefined;
+  origins?: PreviewResultValueOrigins | null | undefined;
+}
+/** Resulting health data from a preview operation. */
+export type PreviewResult = { [key: string]: PreviewResultValue | undefined };
+export type GetLoadBalancerPreviewResponse = PreviewResult;
+export interface GetMembershipRequest {
+  /** Membership identifier tag. */
+  membershipId: string;
+}
+/** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
+export interface IamAccountLegacyFlagsEnterpriseZoneQuota {
+  /** Number of additional Enterprise zones available. Returns 0 if the quota is not allocated or is exhausted. */
+  available?: number | null | undefined;
+  /** Current number of Enterprise zones. */
+  current?: number | null | undefined;
+  /** Maximum number of Enterprise zones allowed. */
+  maximum?: number | null | undefined;
+}
+/** Legacy account flags. */
+export interface IamAccountLegacyFlags {
+  /** Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0. */
+  enterpriseZoneQuota?: IamAccountLegacyFlagsEnterpriseZoneQuota | null | undefined;
+}
+/** Parent container details */
+export interface IamAccountManagedBy {
+  /** ID of the parent Organization, if one exists */
+  parentOrgId?: string | null | undefined;
+  /** Name of the parent Organization, if one exists */
+  parentOrgName?: string | null | undefined;
+  /** ID of the root Organization, if one exists */
+  rootOrgId?: string | null | undefined;
+  /** Indicates whether the parent Organization hierarchy should be displayed */
+  shouldDisplayParentOrgs?: boolean | null | undefined;
+}
+/** Account settings */
+export interface IamAccountSettings {
+  /** Sets an abuse contact email to notify for abuse reports. */
+  abuseContactEmail?: string | null | undefined;
+  /** Indicates whether membership in this account requires that Two-Factor Authentication is enabled */
+  enforceTwofactor?: boolean | null | undefined;
+}
+export type IamAccountType = "standard" | "enterprise";
+export interface IamAccount {
+  /** Timestamp for the creation of the account */
+  createdOn?: string | null | undefined;
+  /** Identifier */
+  id: string;
+  /** Legacy account flags. */
+  legacyFlags?: IamAccountLegacyFlags | null | undefined;
+  /** Parent container details */
+  managedBy?: IamAccountManagedBy | null | undefined;
+  /** Account name. When creating or updating an account, the name is limited to 65 UTF-8 bytes. */
+  name: string;
+  /** Account settings */
+  settings?: IamAccountSettings | null | undefined;
+  type: IamAccountType;
+}
+export interface IamGrants {
+  read?: boolean | null | undefined;
+  write?: boolean | null | undefined;
+}
+export interface IamPermissions {
+  analytics?: IamGrants | null | undefined;
+  billing?: IamGrants | null | undefined;
+  cachePurge?: IamGrants | null | undefined;
+  dns?: IamGrants | null | undefined;
+  dnsRecords?: IamGrants | null | undefined;
+  lb?: IamGrants | null | undefined;
+  logs?: IamGrants | null | undefined;
+  organization?: IamGrants | null | undefined;
+  ssl?: IamGrants | null | undefined;
+  waf?: IamGrants | null | undefined;
+  zoneSettings?: IamGrants | null | undefined;
+  zones?: IamGrants | null | undefined;
+}
+/** Allow or deny operations against the resources. */
+export type IamAccess = "allow" | "deny";
+/** Attributes associated to the resource group. */
+export interface ResourceGroupMeta {
+  key?: string | null | undefined;
+  value?: string | null | undefined;
+}
+/** A scope object represents any resource that can have actions applied against invite. */
+export interface ScopeObject {
+  /** This is a combination of pre-defined resource name and identifier (like Zone ID etc.) */
+  key: string;
+}
+/** A list of scope objects for additional context. */
+export type IamScopeObjects = Array<ScopeObject>;
+/** A scope is a combination of scope objects which provides additional context. */
+export interface IamScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
+  key: string;
+  /** A list of scope objects for additional context. */
+  objects: IamScopeObjects;
+}
+/** A group of scoped resources. */
+export interface ResourceGroup {
+  /** Identifier of the resource group. */
+  id: string;
+  /** Attributes associated to the resource group. */
+  meta?: ResourceGroupMeta | null | undefined;
+  /** Name of the resource group. */
+  name?: string | null | undefined;
+  /** The scope associated to the resource group */
+  scope: IamScope;
+}
+/** A list of resource groups that the policy applies to. */
+export type ResourceGroups = Array<ResourceGroup>;
+export interface ListMemberPolicy {
+  /** Allow or deny operations against the resources. */
+  access?: IamAccess | null | undefined;
+  /** Policy identifier. */
+  id?: string | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: PermissionGroups | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: ResourceGroups | null | undefined;
+}
+/** Access policy for the membership */
+export type GetMembershipResponsePolicies = Array<ListMemberPolicy>;
+/** Status of this membership. */
+export type SchemasStatus = "accepted" | "pending" | "rejected";
+export interface GetMembershipResponse {
+  account?: IamAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** All access permissions for the user at the account. */
+  permissions?: IamPermissions | null | undefined;
+  /** Access policy for the membership */
+  policies?: GetMembershipResponsePolicies | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: RoleNames | null | undefined;
+  /** Status of this membership. */
+  status?: SchemasStatus | null | undefined;
+}
+export interface GetMembershipLegacyRequest {
+  /** Membership identifier tag. */
+  membershipId: string;
+}
+/** Access policy for the membership */
+export type GetMembershipLegacyResponsePolicies = Array<ListMemberPolicy>;
+export interface GetMembershipLegacyResponse {
+  account?: IamAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** All access permissions for the user at the account. */
+  permissions?: IamPermissions | null | undefined;
+  /** Access policy for the membership */
+  policies?: GetMembershipLegacyResponsePolicies | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: RoleNames | null | undefined;
+  /** Status of this membership. */
+  status?: SchemasStatus | null | undefined;
+}
+export interface GetOrganizationRequest {
+  /** Identifier */
+  organizationId: string;
+}
+export type GetOrganizationResponse = unknown;
+export interface GetSubscriptionRequest {
+  /** Subscription identifier tag. */
+  identifier: string;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export interface GetSubscriptionResponseApp {
+  /** app install id. */
+  installId?: string | null | undefined;
+}
+/** The state that the subscription is in. */
+export type BillSubsState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+/** A simple zone object. May have null properties if not a zone subscription. */
+export interface BillSubsZone {
+  /** Identifier */
+  id?: string | null | undefined;
+  /** The domain name */
+  name?: string | null | undefined;
+}
+export interface GetSubscriptionResponse {
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: GetSubscriptionResponseApp | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZone | null | undefined;
+}
+export interface GetTokenRequest {
+  /** Token identifier tag. */
+  tokenId: string;
+}
+export interface GetTokenResponse {
+  condition?: IamCondition | null | undefined;
+  /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
+  creatorEmailAtCreation?: string | null | undefined;
+  /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
+  expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
+  id?: string | null | undefined;
+  /** The time on which the token was created. */
+  issuedOn?: string | null | undefined;
+  /** Last time the token was used. */
+  lastUsedOn?: string | null | undefined;
+  /** Last time the token was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Token name. */
+  name?: string | null | undefined;
+  /** The time before which the token MUST NOT be accepted for processing. */
+  notBefore?: string | null | undefined;
+  /** List of access policies assigned to the token. */
+  policies?: TokenPolicies | null | undefined;
+  /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
+  provisionerId?: string | null | undefined;
+  /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
+  provisionerType?: string | null | undefined;
+  /** Status of the token. */
+  status?: TokenStatus | null | undefined;
+  /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
+  tokenPrefix?: string | null | undefined;
+  /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
+  tokenSuffix?: string | null | undefined;
+}
+export interface GetUserRequest {}
+/** Lists the betas that the user is participating in. */
+export type GetUserResponseBetas = Array<string>;
+export type GetUserResponseOrganizations = Array<IamOrganization>;
+export interface GetUserResponse {
+  /** Lists the betas that the user is participating in. */
+  betas?: GetUserResponseBetas | null | undefined;
+  /** The country in which the user lives. */
+  country?: string | null | undefined;
+  /** Current email address of the user. */
+  email: string;
+  /** User's first name */
+  firstName?: string | null | undefined;
+  /** Indicates whether user has any business zones */
+  hasBusinessZones?: boolean | null | undefined;
+  /** Indicates whether user has any enterprise zones */
+  hasEnterpriseZones?: boolean | null | undefined;
+  /** Indicates whether user has any pro zones */
+  hasProZones?: boolean | null | undefined;
+  /** Identifier of the user. */
+  id: string;
+  /** User's last name */
+  lastName?: string | null | undefined;
+  organizations?: GetUserResponseOrganizations | null | undefined;
+  /** Indicates whether user has been suspended */
+  suspended?: boolean | null | undefined;
+  /** User's telephone number */
+  telephone?: string | null | undefined;
+  /** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. */
+  twoFactorAuthenticationEnabled?: boolean | null | undefined;
+  /** Indicates whether two-factor authentication is required by one of the accounts that the user is a member of. */
+  twoFactorAuthenticationLocked?: boolean | null | undefined;
+  /** The zipcode or postal code where the user lives. */
+  zipcode?: string | null | undefined;
+}
+/** Changes the direction of the chronological sorting. */
+export type ListAuditLogsRequestDirection = "desc" | "asc";
+export interface ListAuditLogsRequestAction {
   /** Filters by the action type. */
   type?: string | undefined;
 }
-export interface AuditLogsListRequestActor {
-  /** Filters by the email address of the actor that made the change. */
-  email?: string | undefined;
+export interface ListAuditLogsRequestActor {
   /** Filters by the IP address of the request that made the change by specific IP address or valid CIDR Range. */
   ip?: string | undefined;
+  /** Filters by the email address of the actor that made the change. */
+  email?: string | undefined;
 }
-export type AuditLogsListRequestDirection = "desc" | "asc";
-export interface AuditLogsListRequestZone {
+export interface ListAuditLogsRequestZone {
   /** Filters by the name of the zone associated to the change. */
   name?: string | undefined;
 }
 export interface ListAuditLogsRequest {
   /** Finds a specific log by its ID. */
   id?: string | undefined;
-  action?: AuditLogsListRequestAction | undefined;
-  actor?: AuditLogsListRequestActor | undefined;
-  /** Limits the returned results to logs older than the specified date. A `full-date` that conforms to RFC3339. */
-  before?: string | undefined;
-  /** Changes the direction of the chronological sorting. */
-  direction?: AuditLogsListRequestDirection | (string & {}) | undefined;
   /** Indicates that this request is an export of logs in CSV format. */
   export?: boolean | undefined;
-  /** Indicates whether or not to hide user level audit logs. */
-  hideUserLogs?: boolean | undefined;
-  /** Defines which page of results to return. */
-  page?: number | undefined;
+  since?: string | undefined;
+  before?: string | undefined;
+  /** Changes the direction of the chronological sorting. */
+  direction?: ListAuditLogsRequestDirection | (string & {}) | undefined;
   /** Sets the number of results to return per page. */
   perPage?: number | undefined;
-  /** Limits the returned results to logs newer than the specified date. A `full-date` that conforms to RFC3339. */
-  since?: string | undefined;
-  zone?: AuditLogsListRequestZone | undefined;
+  /** Defines which page of results to return. */
+  page?: number | undefined;
+  /** Indicates whether or not to hide user level audit logs. */
+  hideUserLogs?: boolean | undefined;
+  action?: ListAuditLogsRequestAction | undefined;
+  actor?: ListAuditLogsRequestActor | undefined;
+  zone?: ListAuditLogsRequestZone | undefined;
 }
-export interface AuditLogsListResultItemAction {
+export interface AaaMessage {
+  code: number;
+  message: string;
+}
+export type AaaMessages = Array<AaaMessage>;
+export interface AuditLogsAction {
   /** A boolean that indicates if the action attempted was successful. */
   result?: boolean | null | undefined;
   /** A short string that describes the action that was performed. */
   type?: string | null | undefined;
 }
-export type AuditLogsListResultItemActorType = "user" | "admin" | "Cloudflare";
-export interface AuditLogsListResultItemActor {
-  /** The ID of the actor that performed the action. If a user performed the action, this will be their User ID. */
-  id?: string | null | undefined;
+/** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
+export type AuditLogsActorType = "user" | "admin" | "Cloudflare";
+export interface AuditLogsActor {
   /** The email of the user that performed the action. */
   email?: string | null | undefined;
+  /** The ID of the actor that performed the action. If a user performed the action, this will be their User ID. */
+  id?: string | null | undefined;
   /** The IP address of the request that performed the action. */
   ip?: string | null | undefined;
   /** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
-  type?: AuditLogsListResultItemActorType | null | undefined;
+  type?: AuditLogsActorType | null | undefined;
 }
-export interface AuditLogsListResultItemOwner {
+export interface AuditLogsOwner {
   /** Identifier */
   id?: string | null | undefined;
 }
-export interface AuditLogsListResultItemResource {
+export interface AuditLogsResource {
   /** An identifier for the resource that was affected by the action. */
   id?: string | null | undefined;
   /** A short string that describes the resource that was affected by the action. */
   type?: string | null | undefined;
 }
-export interface AuditLogsListResultItem {
+export interface AuditLogs {
+  action?: AuditLogsAction | null | undefined;
+  actor?: AuditLogsActor | null | undefined;
   /** A string that uniquely identifies the audit log. */
   id?: string | null | undefined;
-  action?: AuditLogsListResultItemAction | null | undefined;
-  actor?: AuditLogsListResultItemActor | null | undefined;
   /** The source of the event. */
   interface?: string | null | undefined;
   /** An object which can lend more context to the action being logged. This is a flexible value and varies between different actions. */
@@ -798,39 +1883,50 @@ export interface AuditLogsListResultItem {
   newValue?: string | null | undefined;
   /** The value of the resource before it was modified. */
   oldValue?: string | null | undefined;
-  owner?: AuditLogsListResultItemOwner | null | undefined;
-  resource?: AuditLogsListResultItemResource | null | undefined;
+  owner?: AuditLogsOwner | null | undefined;
+  resource?: AuditLogsResource | null | undefined;
   /** A UTC RFC3339 timestamp that specifies when the action being logged occured. */
   when?: string | null | undefined;
 }
-export type AuditLogsListResultList = Array<AuditLogsListResultItem>;
+export type AuditLogsResponseCollectionResult = Array<AuditLogs>;
+export interface AuditLogsResponseCollectionResult2 {
+  errors?: AaaMessages | null | undefined;
+  messages?: AaaMessages | null | undefined;
+  result?: AuditLogsResponseCollectionResult | null | undefined;
+  success?: boolean | null | undefined;
+}
+export interface ApiResponseCommon {
+  errors: AaaMessages;
+  messages: AaaMessages;
+  /** Whether the API call was successful */
+  success: boolean;
+}
+export type AuditLogsResponseCollection = AuditLogsResponseCollectionResult2 | ApiResponseCommon;
 export interface ListAuditLogsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: AuditLogsListResultList;
+  result: AuditLogsResponseCollection;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type BillingHistoryListRequestOrder = "type" | "occurred_at" | "action";
-export interface ListBillingHistoriesRequest {
-  /** The billing item action. */
-  action?: string | undefined;
-  /** When the billing item was created. */
-  occurredAt?: string | undefined;
-  /** Field to order billing history by. */
-  order?: BillingHistoryListRequestOrder | (string & {}) | undefined;
+/** Field to order billing history by. */
+export type ListBillingHistoryRequestOrder = "type" | "occurred_at" | "action";
+export interface ListBillingHistoryRequest {
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of items per page. */
   perPage?: number | undefined;
+  /** Field to order billing history by. */
+  order?: ListBillingHistoryRequestOrder | (string & {}) | undefined;
+  /** When the billing item was created. */
+  occurredAt?: string | undefined;
   /** The billing item type. */
   type?: string | undefined;
+  /** The billing item action. */
+  action?: string | undefined;
 }
-export interface BillingHistoryListResultItemZone {
+export interface SchemasZone {
   name?: string | null | undefined;
 }
-export interface BillingHistoryListResultItem {
-  /** Billing item identifier tag. */
-  id: string;
+export interface BillingHistory {
   /** The billing item action. */
   action: string;
   /** The amount associated with this billing item. */
@@ -839,211 +1935,451 @@ export interface BillingHistoryListResultItem {
   currency: string;
   /** The billing item description. */
   description: string;
+  /** Billing item identifier tag. */
+  id: string;
   /** When the billing item was created. */
   occurredAt: string;
   /** The billing item type. */
   type: string;
-  zone: BillingHistoryListResultItemZone;
+  zone: SchemasZone;
 }
-export type BillingHistoryListResultList = Array<BillingHistoryListResultItem>;
-export interface ListBillingHistoriesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: BillingHistoryListResultList;
+export type ListBillingHistoryResponseResult = Array<BillingHistory>;
+export interface ListBillingHistoryResponse {
+  result: ListBillingHistoryResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
+export type ListFirewallAccessRulesRequestMatch = "any" | "all";
+/** Defines the field used to sort returned rules. */
+export type ListFirewallAccessRulesRequestOrder =
+  | "configuration.target"
+  | "configuration.value"
+  | "mode";
+/** Defines the direction used to sort returned rules. */
+export type ListFirewallAccessRulesRequestDirection = "asc" | "desc";
+/** Defines the target to search in existing rules. */
+export type ListFirewallAccessRulesRequestConfigurationTarget =
+  | "ip"
+  | "ip_range"
+  | "asn"
+  | "country";
+export interface ListFirewallAccessRulesRequestConfiguration {
+  /** Defines the target to search in existing rules. */
+  target?: ListFirewallAccessRulesRequestConfigurationTarget | (string & {}) | undefined;
+  /** Defines the target value to search for in existing rules: an IP address, an IP address range, or a country code, depending on the provided `configuration.target`. Notes: You can search for a single IPv4 address, an IP address range with a subnet of '/16' or '/24', or a two-letter ISO-3166-1 alpha-2 country code. */
+  value?: string | undefined;
+}
+export interface ListFirewallAccessRulesRequest {
+  /** The action to apply to a matched request. */
+  mode?: SchemasMode | (string & {}) | undefined;
+  /** Defines the string to search for in the notes of existing IP Access rules. Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive. */
+  notes?: string | undefined;
+  /** Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
+  match?: ListFirewallAccessRulesRequestMatch | (string & {}) | undefined;
+  /** Defines the requested page within paginated list of results. */
+  page?: number | undefined;
+  /** Defines the maximum number of results requested. */
+  perPage?: number | undefined;
+  /** Defines the field used to sort returned rules. */
+  order?: ListFirewallAccessRulesRequestOrder | (string & {}) | undefined;
+  /** Defines the direction used to sort returned rules. */
+  direction?: ListFirewallAccessRulesRequestDirection | (string & {}) | undefined;
+  configuration?: ListFirewallAccessRulesRequestConfiguration | undefined;
+}
+/** The available actions that a rule can apply to a matched request. */
+export type FirewallRuleAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type FirewallRuleMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface FirewallRule {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: FirewallRuleAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
+  createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: FirewallRuleMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+}
+export type ListFirewallAccessRulesResponseResult = Array<FirewallRule>;
+export interface ListFirewallAccessRulesResponse {
+  result: ListFirewallAccessRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListInvitesRequest {}
-export type InvitesListResultItemRolesList = Array<string>;
-export type InvitesListResultItemStatus = "pending" | "accepted" | "rejected" | "expired";
-export interface InvitesListResultItem {
-  /** ID of the user to add to the organization. */
-  invitedMemberId: string;
-  /** ID of the organization the user will be added to. */
-  organizationId: string;
-  /** Invite identifier tag. */
-  id?: string | null | undefined;
+/** Current status of the invitation. */
+export type UserInviteStatus = "pending" | "accepted" | "rejected" | "expired";
+export interface UserInvite {
   /** When the invite is no longer active. */
   expiresOn?: string | null | undefined;
+  /** Invite identifier tag. */
+  id?: string | null | undefined;
   /** The email address of the user who created the invite. */
   invitedBy?: string | null | undefined;
   /** Email address of the user to add to the organization. */
   invitedMemberEmail?: string | null | undefined;
+  /** ID of the user to add to the organization. */
+  invitedMemberId: string | null;
   /** When the invite was sent. */
   invitedOn?: string | null | undefined;
+  /** ID of the organization the user will be added to. */
+  organizationId: string;
   organizationIsEnforcingTwofactor?: boolean | null | undefined;
   /** Organization name. */
   organizationName?: string | null | undefined;
   /** List of role names the membership has for this account. */
-  roles?: InvitesListResultItemRolesList | null | undefined;
+  roles?: RoleNames | null | undefined;
   /** Current status of the invitation. */
-  status?: InvitesListResultItemStatus | null | undefined;
+  status?: UserInviteStatus | null | undefined;
 }
-export type InvitesListResultList = Array<InvitesListResultItem>;
+export type ListInvitesResponseResult = Array<UserInvite>;
 export interface ListInvitesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: InvitesListResultList;
+  result: ListInvitesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type OrganizationsListRequestDirection = "asc" | "desc";
-export type OrganizationsListRequestMatch = "any" | "all";
-export type OrganizationsListRequestOrder = "id" | "name" | "status";
-export type OrganizationsListRequestStatus = "member" | "invited";
+export interface ListLoadBalancerMonitorReferencesRequest {
+  monitorId: string;
+}
+export type ListLoadBalancerMonitorReferencesResponseItemReferenceType =
+  | "*"
+  | "referral"
+  | "referrer";
+export interface ListLoadBalancerMonitorReferencesResponseResultItem {
+  referenceType?: ListLoadBalancerMonitorReferencesResponseItemReferenceType | null | undefined;
+  resourceId?: string | null | undefined;
+  resourceName?: string | null | undefined;
+  resourceType?: string | null | undefined;
+}
+/** List of resources that reference a given monitor. */
+export type ListLoadBalancerMonitorReferencesResponseResult =
+  Array<ListLoadBalancerMonitorReferencesResponseResultItem>;
+export type ListLoadBalancerMonitorReferencesResponse =
+  ListLoadBalancerMonitorReferencesResponseResult;
+export interface ListLoadBalancerMonitorsRequest {}
+export interface LoadBalancingMonitor {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+}
+export type ListLoadBalancerMonitorsResponseResult = Array<LoadBalancingMonitor>;
+export type ListLoadBalancerMonitorsResponse = ListLoadBalancerMonitorsResponseResult;
+export interface ListLoadBalancerPoolReferencesRequest {
+  poolId: string;
+}
+export type ListLoadBalancerPoolReferencesResponseItemReferenceType = "*" | "referral" | "referrer";
+export interface ListLoadBalancerPoolReferencesResponseResultItem {
+  referenceType?: ListLoadBalancerPoolReferencesResponseItemReferenceType | null | undefined;
+  resourceId?: string | null | undefined;
+  resourceName?: string | null | undefined;
+  resourceType?: string | null | undefined;
+}
+/** List of resources that reference a given pool. */
+export type ListLoadBalancerPoolReferencesResponseResult =
+  Array<ListLoadBalancerPoolReferencesResponseResultItem>;
+export type ListLoadBalancerPoolReferencesResponse = ListLoadBalancerPoolReferencesResponseResult;
+export interface ListLoadBalancerPoolsRequest {
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | undefined;
+}
+export type ListLoadBalancerPoolsResponseResult = Array<LoadBalancingPool>;
+export type ListLoadBalancerPoolsResponse = ListLoadBalancerPoolsResponseResult;
+export interface ListLoadBalancerRegionsRequest {
+  /** Two-letter subdivision code followed in ISO 3166-2. */
+  subdivisionCode?: string | undefined;
+  /** Two-letter alpha-2 country code as defined in ISO 3166-1. */
+  countryCode?: string | undefined;
+}
+export type ListLoadBalancerRegionsResponse = unknown;
+export interface ListLoadBalancingAnalyticsEventsRequest {
+  /** End date and time of requesting data period in the ISO8601 format. */
+  until?: string | undefined;
+  /** The name for the pool to filter. */
+  poolName?: string | undefined;
+  /** If true, filter events where the origin status is healthy. If false, filter events where the origin status is unhealthy. */
+  originHealthy?: boolean | undefined;
+  poolId?: string | undefined;
+  /** Start date and time of requesting data period in the ISO8601 format. */
+  since?: string | undefined;
+  /** The name for the origin to filter. */
+  originName?: string | undefined;
+  /** If true, filter events where the pool status is healthy. If false, filter events where the pool status is unhealthy. */
+  poolHealthy?: boolean | undefined;
+}
+export interface OriginAnalytics {
+  /** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set. */
+  address?: string | null | undefined;
+  /** Whether the origin has changed health status. */
+  changed?: boolean | null | undefined;
+  /** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool. */
+  enabled?: boolean | null | undefined;
+  /** Failure reason for un-healthy origin health check. */
+  failureReason?: string | null | undefined;
+  /** If true, filter events where the origin status is healthy. If false, filter events where the origin status is unhealthy. */
+  healthy?: boolean | null | undefined;
+  /** The IP address (IPv4 or IPv6) of the origin. */
+  ip?: string | null | undefined;
+  /** A human-identifiable name for the origin. */
+  name?: string | null | undefined;
+}
+export type LoadBalancingAnalyticsOrigins = Array<OriginAnalytics>;
+export interface LoadBalancingAnalytics {
+  id?: number | null | undefined;
+  origins?: LoadBalancingAnalyticsOrigins | null | undefined;
+  pool?: unknown | null | undefined;
+  timestamp?: string | null | undefined;
+}
+export type ListLoadBalancingAnalyticsEventsResponseResult = Array<LoadBalancingAnalytics>;
+export type ListLoadBalancingAnalyticsEventsResponse =
+  ListLoadBalancingAnalyticsEventsResponseResult;
+/** Field to order memberships by. */
+export type ListMembershipsRequestOrder = "id" | "account.name" | "status";
+/** Direction to order memberships. */
+export type ListMembershipsRequestDirection = "asc" | "desc";
+/** Status of this membership. */
+export type ListMembershipsRequestStatus = "accepted" | "pending" | "rejected";
+export interface ListMembershipsRequestAccount {
+  /** Account name */
+  name?: string | undefined;
+}
+export interface ListMembershipsRequest {
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of memberships per page. */
+  perPage?: number | undefined;
+  /** Field to order memberships by. */
+  order?: ListMembershipsRequestOrder | (string & {}) | undefined;
+  /** Direction to order memberships. */
+  direction?: ListMembershipsRequestDirection | (string & {}) | undefined;
+  /** Account name */
+  name?: string | undefined;
+  /** Status of this membership. */
+  status?: ListMembershipsRequestStatus | (string & {}) | undefined;
+  account?: ListMembershipsRequestAccount | undefined;
+}
+/** Access policy for the membership */
+export type MembershipWithPolicies2 = Array<ListMemberPolicy>;
+export interface MembershipWithPolicies {
+  account?: IamAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** All access permissions for the user at the account. */
+  permissions?: IamPermissions | null | undefined;
+  /** Access policy for the membership */
+  policies?: MembershipWithPolicies2 | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: RoleNames | null | undefined;
+  /** Status of this membership. */
+  status?: SchemasStatus | null | undefined;
+}
+export type ListMembershipsResponseResult = Array<MembershipWithPolicies>;
+export interface ListMembershipsResponse {
+  result: ListMembershipsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** Field to order organizations by. */
+export type ListOrganizationsRequestOrder = "id" | "name" | "status";
+/** Direction to order organizations. */
+export type ListOrganizationsRequestDirection = "asc" | "desc";
+/** Whether to match all search requirements or at least one (any). */
+export type ListOrganizationsRequestMatch = "any" | "all";
+/** Whether the user is a member of the organization or has an inivitation pending. */
+export type ListOrganizationsRequestStatus = "member" | "invited";
 export interface ListOrganizationsRequest {
-  /** Direction to order organizations. */
-  direction?: OrganizationsListRequestDirection | (string & {}) | undefined;
-  /** Whether to match all search requirements or at least one (any). */
-  match?: OrganizationsListRequestMatch | (string & {}) | undefined;
   /** Organization name. */
   name?: string | undefined;
-  /** Field to order organizations by. */
-  order?: OrganizationsListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of organizations per page. */
   perPage?: number | undefined;
+  /** Field to order organizations by. */
+  order?: ListOrganizationsRequestOrder | (string & {}) | undefined;
+  /** Direction to order organizations. */
+  direction?: ListOrganizationsRequestDirection | (string & {}) | undefined;
+  /** Whether to match all search requirements or at least one (any). */
+  match?: ListOrganizationsRequestMatch | (string & {}) | undefined;
   /** Whether the user is a member of the organization or has an inivitation pending. */
-  status?: OrganizationsListRequestStatus | (string & {}) | undefined;
+  status?: ListOrganizationsRequestStatus | (string & {}) | undefined;
 }
-export type OrganizationsListResultItemPermissionsList = Array<unknown>;
-export type OrganizationsListResultItemRolesList = Array<string>;
-export type OrganizationsListResultItemStatus = "member" | "invited";
-export interface OrganizationsListResultItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Organization name. */
-  name?: string | null | undefined;
-  /** Access permissions for this User. */
-  permissions?: OrganizationsListResultItemPermissionsList | null | undefined;
-  /** List of roles that a user has within an organization. */
-  roles?: OrganizationsListResultItemRolesList | null | undefined;
-  /** Whether the user is a member of the organization or has an invitation pending. */
-  status?: OrganizationsListResultItemStatus | null | undefined;
-}
-export type OrganizationsListResultList = Array<OrganizationsListResultItem>;
+export type ListOrganizationsResponseResult = Array<IamOrganization>;
 export interface ListOrganizationsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: OrganizationsListResultList;
+  result: ListOrganizationsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListSubscriptionsRequest {
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of items per page. */
+  perPage?: number | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export type SubscriptionV2App = GetSubscriptionResponseApp;
+export interface SubscriptionV2 {
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: GetSubscriptionResponseApp | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZone | null | undefined;
+}
+export type ListSubscriptionsResponseResult = Array<SubscriptionV2>;
+export interface ListSubscriptionsResponse {
+  result: ListSubscriptionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListTenantsRequest {}
-export interface TenantsListResultItemTenantContacts {
+export interface LegacyTenantContacts {
   email?: string | null | undefined;
   website?: string | null | undefined;
 }
-export type TenantsListResultItemTenantLabelsList = Array<string>;
-export interface TenantsListResultItemTenantMetadataDnsNsPool {
-  primary: string;
-  secondary: string;
+export type LegacyTenantLabels = Array<string>;
+export interface LegacyTenantMetadataDnsNsPool {
+  primary: string | null;
+  secondary: string | null;
 }
-export interface TenantsListResultItemTenantMetadataDns {
-  nsPool: TenantsListResultItemTenantMetadataDnsNsPool;
+export interface LegacyTenantMetadataDns {
+  nsPool: LegacyTenantMetadataDnsNsPool;
 }
-export type TenantsListResultItemTenantMetadataFlagsMap = { [key: string]: string | undefined };
-export type TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValueCase3Map =
-  { [key: string]: unknown | undefined };
-export type TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValueCase4List =
-  Array<unknown>;
-export type TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValue =
-  | string
-  | number
+export type LegacyTenantMetadataFlags = { [key: string]: string | undefined };
+export type UserTenantAllocationValueMap = { [key: string]: unknown | undefined };
+export type UserTenantAllocationValueList = Array<UserTenantAllocationValue>;
+export type UserTenantAllocationValue =
   | boolean
-  | TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValueCase3Map
-  | TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValueCase4List;
-export interface TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocation {
+  | number
+  | string
+  | UserTenantAllocationValueMap
+  | UserTenantAllocationValueList;
+export interface UserTenantAllocation {
   type: string;
-  value: TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocationValue;
+  value: UserTenantAllocationValue;
 }
-export interface TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemFeature {
+export interface OrganizationsFeature {
   key: string;
 }
-export interface TenantsListResultItemTenantMetadataInnateAccountEntitlementsItem {
-  allocation: TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocation;
-  feature: TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemFeature;
+export interface UserTenantEntitlement {
+  allocation: UserTenantAllocation;
+  feature: OrganizationsFeature;
 }
-export type TenantsListResultItemTenantMetadataInnateAccountEntitlementsList =
-  Array<TenantsListResultItemTenantMetadataInnateAccountEntitlementsItem>;
-export type TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValueCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValueCase4List =
-  Array<unknown>;
-export type TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValue =
-  | string
-  | number
-  | boolean
-  | TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValueCase3Map
-  | TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValueCase4List;
-export interface TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocation {
-  type: string;
-  value: TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocationValue;
-}
-export type TenantsListResultItemTenantMetadataTenantEntitlementsItemFeature =
-  TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemFeature;
-export interface TenantsListResultItemTenantMetadataTenantEntitlementsItem {
-  allocation: TenantsListResultItemTenantMetadataTenantEntitlementsItemAllocation;
-  feature: TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemFeature;
-}
-export type TenantsListResultItemTenantMetadataTenantEntitlementsList =
-  Array<TenantsListResultItemTenantMetadataTenantEntitlementsItem>;
-export interface TenantsListResultItemTenantMetadata {
+export type LegacyTenantMetadataInnateAccountEntitlements = Array<UserTenantEntitlement>;
+export type LegacyTenantMetadataTenantEntitlements = Array<UserTenantEntitlement>;
+export interface LegacyTenantMetadata {
   billingAccountType?: string | null | undefined;
   configurationAccount?: string | null | undefined;
   createdBy?: string | null | undefined;
-  dns?: TenantsListResultItemTenantMetadataDns | null | undefined;
-  flags?: TenantsListResultItemTenantMetadataFlagsMap | null | undefined;
-  innateAccountEntitlements?:
-    | TenantsListResultItemTenantMetadataInnateAccountEntitlementsList
-    | null
-    | undefined;
-  tenantEntitlements?: TenantsListResultItemTenantMetadataTenantEntitlementsList | null | undefined;
+  dns?: LegacyTenantMetadataDns | null | undefined;
+  flags?: LegacyTenantMetadataFlags | null | undefined;
+  innateAccountEntitlements?: LegacyTenantMetadataInnateAccountEntitlements | null | undefined;
+  tenantEntitlements?: LegacyTenantMetadataTenantEntitlements | null | undefined;
 }
-export type TenantsListResultItemTenantNetworkChoicesMap = { [key: string]: unknown | undefined };
-export interface TenantsListResultItemTenantNetwork {
-  choices?: TenantsListResultItemTenantNetworkChoicesMap | null | undefined;
+export type LegacyTenantNetworkChoices = { [key: string]: unknown | undefined };
+export interface LegacyTenantNetwork {
+  choices?: LegacyTenantNetworkChoices | null | undefined;
 }
-export interface TenantsListResultItemTenantUnitsItemUnitMembershipsItem {
+export interface TenantUnitMembership {
   memberMetadata: unknown;
   memberStatus: string;
   memberTag: string;
 }
-export type TenantsListResultItemTenantUnitsItemUnitMembershipsList =
-  Array<TenantsListResultItemTenantUnitsItemUnitMembershipsItem>;
-export interface TenantsListResultItemTenantUnitsItem {
-  unitMemberships: TenantsListResultItemTenantUnitsItemUnitMembershipsList;
+export type TenantUnitMemberships = Array<TenantUnitMembership>;
+export interface TenantUnit {
+  unitMemberships: TenantUnitMemberships | null;
   unitMetadata: unknown;
   unitName: string;
   unitStatus: string;
   unitTag: string;
 }
-export type TenantsListResultItemTenantUnitsList = Array<TenantsListResultItemTenantUnitsItem>;
-export interface TenantsListResultItemUiFlags {
+export type LegacyTenantUnits = Array<TenantUnit>;
+/** Which top-level dashboard experiences to render for this tenant; both may be true. */
+export interface LegacyTenantUiFlags {
   /** Render the Organizations experience for this tenant. */
   showOrgsUi: boolean;
   /** Render the legacy Tenants experience for this tenant. */
   showTenantsUi: boolean;
 }
-export interface TenantsListResultItem {
+export interface LegacyTenant {
   cdate: string;
-  customerId: string;
+  customerId: string | null;
   edate: string;
-  tenantContacts: TenantsListResultItemTenantContacts;
-  tenantLabels: TenantsListResultItemTenantLabelsList;
-  tenantMetadata: TenantsListResultItemTenantMetadata;
+  tenantContacts: LegacyTenantContacts;
+  tenantLabels: LegacyTenantLabels | null;
+  tenantMetadata: LegacyTenantMetadata;
   tenantName: string;
-  tenantNetwork: TenantsListResultItemTenantNetwork;
+  tenantNetwork: LegacyTenantNetwork;
   tenantStatus: string;
   tenantTag: string;
   tenantType: string;
-  tenantUnits: TenantsListResultItemTenantUnitsList;
+  tenantUnits: LegacyTenantUnits | null;
   /** Which top-level dashboard experiences to render for this tenant; both may be true. */
-  uiFlags: TenantsListResultItemUiFlags;
+  uiFlags: LegacyTenantUiFlags;
 }
-export type TenantsListResultList = Array<TenantsListResultItem>;
+export type ListTenantsResponseResult = Array<LegacyTenant>;
 export interface ListTenantsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TenantsListResultList;
+  result: ListTenantsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1053,7 +2389,8 @@ export interface ListTokenPermissionGroupsRequest {
   /** Filter by the scope of the permission group. The value must be URL-encoded. */
   scope?: string | undefined;
 }
-export type TokensPermissionGroupsListResultItemCategory =
+/** Product category that this permission group belongs to. */
+export type ListTokenPermissionGroupsResponseResultItemCategory =
   | "developer_platform"
   | "ai_and_machine_learning"
   | "dns_and_zones"
@@ -1067,91 +2404,53 @@ export type TokensPermissionGroupsListResultItemCategory =
   | "cache_and_performance"
   | "account_and_billing"
   | "other";
-export type TokensPermissionGroupsListResultItemScopesItem =
+export type ListTokenPermissionGroupsResponseResultItemScope =
   | "com.cloudflare.api.account"
   | "com.cloudflare.api.account.zone"
   | "com.cloudflare.api.user"
   | "com.cloudflare.edge.r2.bucket";
-export type TokensPermissionGroupsListResultItemScopesList =
-  Array<TokensPermissionGroupsListResultItemScopesItem>;
-export interface TokensPermissionGroupsListResultItem {
+/** Resources to which the Permission Group is scoped */
+export type ListTokenPermissionGroupsResponseResultItemScopes =
+  Array<ListTokenPermissionGroupsResponseResultItemScope>;
+export interface ListTokenPermissionGroupsResponseResultItem {
+  /** Product category that this permission group belongs to. */
+  category?: ListTokenPermissionGroupsResponseResultItemCategory | null | undefined;
   /** Public ID. */
   id?: string | null | undefined;
-  /** Product category that this permission group belongs to. */
-  category?: TokensPermissionGroupsListResultItemCategory | null | undefined;
   /** Whether the caller can select this permission group when creating a token. */
   isSelectable?: boolean | null | undefined;
   /** Permission Group Name */
   name?: string | null | undefined;
   /** Resources to which the Permission Group is scoped */
-  scopes?: TokensPermissionGroupsListResultItemScopesList | null | undefined;
+  scopes?: ListTokenPermissionGroupsResponseResultItemScopes | null | undefined;
 }
-export type TokensPermissionGroupsListResultList = Array<TokensPermissionGroupsListResultItem>;
+export type ListTokenPermissionGroupsResponseResult =
+  Array<ListTokenPermissionGroupsResponseResultItem>;
 export interface ListTokenPermissionGroupsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TokensPermissionGroupsListResultList;
+  result: ListTokenPermissionGroupsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type TokensListRequestDirection = "asc" | "desc";
+/** Direction to order results. */
+export type ListTokensRequestDirection = "asc" | "desc";
 export interface ListTokensRequest {
-  /** Direction to order results. */
-  direction?: TokensListRequestDirection | (string & {}) | undefined;
-  /** When true, includes recently-expired tokens in the response. */
-  includeExpired?: boolean | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
+  /** Direction to order results. */
+  direction?: ListTokensRequestDirection | (string & {}) | undefined;
+  /** When true, includes recently-expired tokens in the response. */
+  includeExpired?: boolean | undefined;
 }
-export type TokensListResultItemConditionRequestIpInList = Array<string>;
-export type TokensListResultItemConditionRequestIpNotInList = Array<string>;
-export interface TokensListResultItemConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensListResultItemConditionRequestIpInList | null | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensListResultItemConditionRequestIpNotInList | null | undefined;
-}
-export interface TokensListResultItemCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensListResultItemConditionRequestIp | null | undefined;
-}
-export type TokensListResultItemPoliciesItemEffect = "allow" | "deny";
-export type TokensListResultItemPoliciesItemPermissionGroupsItemMeta =
-  TokensCreateResponsePoliciesItemPermissionGroupsItemMeta;
-export type TokensListResultItemPoliciesItemPermissionGroupsItem =
-  TokensCreateResponsePoliciesItemPermissionGroupsItem;
-export type TokensListResultItemPoliciesItemPermissionGroupsList =
-  Array<TokensCreateResponsePoliciesItemPermissionGroupsItem>;
-export type TokensListResultItemPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
-};
-export type TokensListResultItemPoliciesItemResourcesValue =
-  | string
-  | TokensListResultItemPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensListResultItemPoliciesItemResourcesMap = {
-  [key: string]: TokensListResultItemPoliciesItemResourcesValue | undefined;
-};
-export interface TokensListResultItemPoliciesItem {
-  /** Policy identifier. */
-  id: string;
-  /** Allow or deny operations against the resources. */
-  effect: TokensListResultItemPoliciesItemEffect;
-  /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensListResultItemPoliciesItemPermissionGroupsList;
-  /** A list of resource names that the policy applies to. */
-  resources: TokensListResultItemPoliciesItemResourcesMap;
-}
-export type TokensListResultItemPoliciesList = Array<TokensListResultItemPoliciesItem>;
-export type TokensListResultItemStatus = "active" | "disabled" | "expired";
-export interface TokensListResultItem {
-  /** Token identifier tag. */
-  id?: string | null | undefined;
-  condition?: TokensListResultItemCondition | null | undefined;
+export interface TokenBase {
+  condition?: IamCondition | null | undefined;
   /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
   creatorEmailAtCreation?: string | null | undefined;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
+  id?: string | null | undefined;
   /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
   /** Last time the token was used. */
@@ -1163,268 +2462,273 @@ export interface TokensListResultItem {
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
   /** List of access policies assigned to the token. */
-  policies?: TokensListResultItemPoliciesList | null | undefined;
+  policies?: TokenPolicies | null | undefined;
   /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
   /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
   /** Status of the token. */
-  status?: TokensListResultItemStatus | null | undefined;
+  status?: TokenStatus | null | undefined;
   /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
   /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
 }
-export type TokensListResultList = Array<TokensListResultItem>;
+export type ListTokensResponseResult = Array<TokenBase>;
 export interface ListTokensResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: TokensListResultList;
+  result: ListTokensResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type InvitesEditRequestStatus = "accepted" | "rejected";
-export interface PatchInviteRequest {
+/** Status of your response to the invitation (rejected or accepted). */
+export type RespondInviteRequestStatus = "accepted" | "rejected";
+export interface RespondInviteRequest {
   /** Invite identifier tag. */
   inviteId: string;
   /** Status of your response to the invitation (rejected or accepted). */
-  status: InvitesEditRequestStatus | (string & {});
+  status: RespondInviteRequestStatus | (string & {});
 }
-export type InvitesEditResponseRolesList = Array<string>;
-export type InvitesEditResponseStatus = "pending" | "accepted" | "rejected" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchInviteResponse {
-  /** ID of the user to add to the organization. */
-  invitedMemberId: string;
-  /** ID of the organization the user will be added to. */
-  organizationId: string;
-  /** Invite identifier tag. */
-  id?: string | null | undefined;
+/** Current status of the invitation. */
+export type RespondInviteResponseStatus = "pending" | "accepted" | "rejected" | "expired";
+export interface RespondInviteResponse {
   /** When the invite is no longer active. */
   expiresOn?: string | null | undefined;
+  /** Invite identifier tag. */
+  id?: string | null | undefined;
   /** The email address of the user who created the invite. */
   invitedBy?: string | null | undefined;
   /** Email address of the user to add to the organization. */
   invitedMemberEmail?: string | null | undefined;
+  /** ID of the user to add to the organization. */
+  invitedMemberId: string | null;
   /** When the invite was sent. */
   invitedOn?: string | null | undefined;
+  /** ID of the organization the user will be added to. */
+  organizationId: string;
   organizationIsEnforcingTwofactor?: boolean | null | undefined;
   /** Organization name. */
   organizationName?: string | null | undefined;
   /** List of role names the membership has for this account. */
-  roles?: InvitesEditResponseRolesList | null | undefined;
+  roles?: RoleNames | null | undefined;
   /** Current status of the invitation. */
-  status?: InvitesEditResponseStatus | null | undefined;
+  status?: RespondInviteResponseStatus | null | undefined;
 }
-export interface PatchUserRequest {
-  /** The country in which the user lives. */
-  country?: string | undefined;
-  /** User's first name */
-  firstName?: string | undefined;
-  /** User's last name */
-  lastName?: string | undefined;
-  /** User's telephone number */
-  telephone?: string | undefined;
-  /** The zipcode or postal code where the user lives. */
-  zipcode?: string | undefined;
-}
-export type EditResponseBetasList = Array<string>;
-export type EditResponseOrganizationsItemPermissionsList = Array<unknown>;
-export type EditResponseOrganizationsItemRolesList = Array<string>;
-export type EditResponseOrganizationsItemStatus = "member" | "invited";
-export interface EditResponseOrganizationsItem {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** Organization name. */
-  name?: string | null | undefined;
-  /** Access permissions for this User. */
-  permissions?: EditResponseOrganizationsItemPermissionsList | null | undefined;
-  /** List of roles that a user has within an organization. */
-  roles?: EditResponseOrganizationsItemRolesList | null | undefined;
-  /** Whether the user is a member of the organization or has an invitation pending. */
-  status?: EditResponseOrganizationsItemStatus | null | undefined;
-}
-export type EditResponseOrganizationsList = Array<EditResponseOrganizationsItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchUserResponse {
-  /** Identifier of the user. */
-  id: string;
-  /** Current email address of the user. */
-  email: string;
-  /** Lists the betas that the user is participating in. */
-  betas?: EditResponseBetasList | null | undefined;
-  /** The country in which the user lives. */
-  country?: string | null | undefined;
-  /** User's first name */
-  firstName?: string | null | undefined;
-  /** Indicates whether user has any business zones */
-  hasBusinessZones?: boolean | null | undefined;
-  /** Indicates whether user has any enterprise zones */
-  hasEnterpriseZones?: boolean | null | undefined;
-  /** Indicates whether user has any pro zones */
-  hasProZones?: boolean | null | undefined;
-  /** User's last name */
-  lastName?: string | null | undefined;
-  organizations?: EditResponseOrganizationsList | null | undefined;
-  /** Indicates whether user has been suspended */
-  suspended?: boolean | null | undefined;
-  /** User's telephone number */
-  telephone?: string | null | undefined;
-  /** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. */
-  twoFactorAuthenticationEnabled?: boolean | null | undefined;
-  /** Indicates whether two-factor authentication is required by one of the accounts that the user is a member of. */
-  twoFactorAuthenticationLocked?: boolean | null | undefined;
-  /** The zipcode or postal code where the user lives. */
-  zipcode?: string | null | undefined;
-}
-export type SubscriptionsUpdateRequestFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
-export type SubscriptionsUpdateRequestRatePlanIdCase0 =
-  | "free"
-  | "lite"
-  | "pro"
-  | "pro_plus"
-  | "business"
-  | "enterprise"
-  | "partners_free"
-  | "partners_pro"
-  | "partners_business"
-  | "partners_enterprise";
-export type SubscriptionsUpdateRequestRatePlanId =
-  | string
-  | SubscriptionsUpdateRequestRatePlanIdCase0
-  | (string & {});
-export type SubscriptionsUpdateRequestRatePlanSetsList = Array<string>;
-export interface SubscriptionsUpdateRequestRatePlan {
-  /** The ID of the rate plan. */
-  id?: SubscriptionsUpdateRequestRatePlanId | undefined;
-  /** The currency applied to the rate plan subscription. */
-  currency?: string | undefined;
-  /** Whether this rate plan is managed externally from Cloudflare. */
-  externallyManaged?: boolean | undefined;
-  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
-  isContract?: boolean | undefined;
-  /** The full name of the rate plan. */
-  publicName?: string | undefined;
-  /** The scope that this rate plan applies to. */
-  scope?: string | undefined;
-  /** The list of sets this rate plan applies to. Returns array of strings. */
-  sets?: SubscriptionsUpdateRequestRatePlanSetsList | undefined;
-}
-export interface PutSubscriptionRequest {
-  /** Subscription identifier tag. */
-  identifier: string;
-  /** How often the subscription is renewed automatically. */
-  frequency?: SubscriptionsUpdateRequestFrequency | (string & {}) | undefined;
-  /** The rate plan applied to the subscription. */
-  ratePlan?: SubscriptionsUpdateRequestRatePlan | undefined;
-}
-export type PutSubscriptionResponse = unknown;
-export interface PutTokenValueRequest {
+export interface RollTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
 }
-export type PutTokenValueResponse = string | Redacted.Redacted<string>;
-export type TokensUpdateRequestPoliciesItemEffect = "allow" | "deny";
-export type TokensUpdateRequestPoliciesItemPermissionGroupsItemMeta =
-  TokensCreateRequestPoliciesItemPermissionGroupsItemMeta;
-export type TokensUpdateRequestPoliciesItemPermissionGroupsItem =
-  TokensCreateRequestPoliciesItemPermissionGroupsItem;
-export type TokensUpdateRequestPoliciesItemPermissionGroupsList =
-  Array<TokensCreateRequestPoliciesItemPermissionGroupsItem>;
-export type TokensUpdateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
-};
-export type TokensUpdateRequestPoliciesItemResourcesValue =
-  | string
-  | TokensUpdateRequestPoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensUpdateRequestPoliciesItemResourcesMap = {
-  [key: string]: TokensUpdateRequestPoliciesItemResourcesValue | undefined;
-};
-export interface TokensUpdateRequestPoliciesItem {
-  /** Allow or deny operations against the resources. */
-  effect: TokensUpdateRequestPoliciesItemEffect | (string & {});
-  /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensUpdateRequestPoliciesItemPermissionGroupsList;
-  /** A list of resource names that the policy applies to. */
-  resources: TokensUpdateRequestPoliciesItemResourcesMap;
+export type RollTokenResponse = string | Redacted.Redacted<string>;
+export interface UpdateLoadBalancerMonitorRequest {
+  monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
 }
-export type TokensUpdateRequestPoliciesList = Array<TokensUpdateRequestPoliciesItem>;
-export type TokensUpdateRequestConditionRequestIpInList = Array<string>;
-export type TokensUpdateRequestConditionRequestIpNotInList = Array<string>;
-export interface TokensUpdateRequestConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensUpdateRequestConditionRequestIpInList | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensUpdateRequestConditionRequestIpNotInList | undefined;
+export interface UpdateLoadBalancerMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
 }
-export interface TokensUpdateRequestCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensUpdateRequestConditionRequestIp | undefined;
+export interface UpdateLoadBalancerPoolRequest {
+  poolId: string;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins: LoadBalancingOriginsInput;
 }
-export type TokensUpdateRequestStatus = "active" | "disabled" | "expired";
+export interface UpdateLoadBalancerPoolResponse {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
+}
+/** Whether to accept or reject this account invitation. */
+export type UpdateMembershipRequestStatus = "accepted" | "rejected";
+export interface UpdateMembershipRequest {
+  /** Membership identifier tag. */
+  membershipId: string;
+  /** Whether to accept or reject this account invitation. */
+  status: UpdateMembershipRequestStatus | (string & {});
+}
+/** Access policy for the membership */
+export type UpdateMembershipResponsePolicies = Array<ListMemberPolicy>;
+export interface UpdateMembershipResponse {
+  account?: IamAccount | null | undefined;
+  /** Enterprise only. Indicates whether or not API access is enabled specifically for this user on a given account. */
+  apiAccessEnabled?: boolean | null | undefined;
+  /** Membership identifier tag. */
+  id?: string | null | undefined;
+  /** All access permissions for the user at the account. */
+  permissions?: IamPermissions | null | undefined;
+  /** Access policy for the membership */
+  policies?: UpdateMembershipResponsePolicies | null | undefined;
+  /** List of role names the membership has for this account. */
+  roles?: RoleNames | null | undefined;
+  /** Status of this membership. */
+  status?: SchemasStatus | null | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export type UpdateSubscriptionRequestApp = CreateSubscriptionRequestApp;
+export interface UpdateSubscriptionRequest {
+  /** Subscription identifier tag. */
+  identifier: string;
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionRequestApp | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZoneInput | undefined;
+}
+export type UpdateSubscriptionResponse = unknown;
 export interface UpdateTokenRequest {
   /** Token identifier tag. */
   tokenId: string;
-  /** Token name. */
-  name: string;
-  /** List of access policies assigned to the token. */
-  policies: TokensUpdateRequestPoliciesList;
-  condition?: TokensUpdateRequestCondition | undefined;
+  condition?: IamCondition | undefined;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | undefined;
+  /** Token name. */
+  name: string;
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | undefined;
+  /** List of access policies assigned to the token. */
+  policies: TokenPoliciesInput;
   /** Status of the token. */
-  status?: TokensUpdateRequestStatus | (string & {}) | undefined;
+  status?: TokenStatus | (string & {}) | undefined;
 }
-export type TokensUpdateResponseConditionRequestIpInList = Array<string>;
-export type TokensUpdateResponseConditionRequestIpNotInList = Array<string>;
-export interface TokensUpdateResponseConditionRequestIp {
-  /** List of IPv4/IPv6 CIDR addresses. */
-  in?: TokensUpdateResponseConditionRequestIpInList | null | undefined;
-  /** List of IPv4/IPv6 CIDR addresses. */
-  notIn?: TokensUpdateResponseConditionRequestIpNotInList | null | undefined;
-}
-export interface TokensUpdateResponseCondition {
-  /** Client IP restrictions. */
-  requestIp?: TokensUpdateResponseConditionRequestIp | null | undefined;
-}
-export type TokensUpdateResponsePoliciesItemEffect = "allow" | "deny";
-export type TokensUpdateResponsePoliciesItemPermissionGroupsItemMeta =
-  TokensCreateResponsePoliciesItemPermissionGroupsItemMeta;
-export type TokensUpdateResponsePoliciesItemPermissionGroupsItem =
-  TokensCreateResponsePoliciesItemPermissionGroupsItem;
-export type TokensUpdateResponsePoliciesItemPermissionGroupsList =
-  Array<TokensCreateResponsePoliciesItemPermissionGroupsItem>;
-export type TokensUpdateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap = {
-  [key: string]: string | undefined;
-};
-export type TokensUpdateResponsePoliciesItemResourcesValue =
-  | string
-  | TokensUpdateResponsePoliciesItemResourcesIAMResourcesTypeObjectNestedValueMap;
-export type TokensUpdateResponsePoliciesItemResourcesMap = {
-  [key: string]: TokensUpdateResponsePoliciesItemResourcesValue | undefined;
-};
-export interface TokensUpdateResponsePoliciesItem {
-  /** Policy identifier. */
-  id: string;
-  /** Allow or deny operations against the resources. */
-  effect: TokensUpdateResponsePoliciesItemEffect;
-  /** A set of permission groups that are specified to the policy. */
-  permissionGroups: TokensUpdateResponsePoliciesItemPermissionGroupsList;
-  /** A list of resource names that the policy applies to. */
-  resources: TokensUpdateResponsePoliciesItemResourcesMap;
-}
-export type TokensUpdateResponsePoliciesList = Array<TokensUpdateResponsePoliciesItem>;
-export type TokensUpdateResponseStatus = "active" | "disabled" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateTokenResponse {
-  /** Token identifier tag. */
-  id?: string | null | undefined;
-  condition?: TokensUpdateResponseCondition | null | undefined;
+  condition?: IamCondition | null | undefined;
   /** The email address of the user who created the token at the time of creation. Only present for Account Owned API Tokens when a creator email was available. */
   creatorEmailAtCreation?: string | null | undefined;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
+  id?: string | null | undefined;
   /** The time on which the token was created. */
   issuedOn?: string | null | undefined;
   /** Last time the token was used. */
@@ -1436,45 +2740,169 @@ export interface UpdateTokenResponse {
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
   /** List of access policies assigned to the token. */
-  policies?: TokensUpdateResponsePoliciesList | null | undefined;
+  policies?: TokenPolicies | null | undefined;
   /** The identifier of the service that provisioned the token. For an OAuth-provisioned token, this is the OAuth client identifier. Present when `provisioner_type` is present and null when the identifier is unavailable. */
   provisionerId?: string | null | undefined;
   /** The type of service that provisioned the token. Only present for provisioned Account Owned API Tokens. */
   provisionerType?: string | null | undefined;
   /** Status of the token. */
-  status?: TokensUpdateResponseStatus | null | undefined;
+  status?: TokenStatus | null | undefined;
   /** The prefix of the token value, before the first underscore. Use it with `token_suffix` to identify a token. Only present for tokens created or rolled after this field was added. */
   tokenPrefix?: string | null | undefined;
   /** The last 4 characters of the token value. Use it with `token_prefix` to identify a token. It is not unique. Only present for tokens created or rolled after this field was added. */
   tokenSuffix?: string | null | undefined;
 }
 export interface VerifyTokenRequest {}
-export type TokensVerifyResponseStatus = "active" | "disabled" | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface VerifyTokenResponse {
-  /** Token identifier tag. */
-  id: string;
-  /** Status of the token. */
-  status: TokensVerifyResponseStatus;
   /** The expiration time on or after which the JWT MUST NOT be accepted for processing. */
   expiresOn?: string | null | undefined;
+  /** Token identifier tag. */
+  id: string;
   /** The time before which the token MUST NOT be accepted for processing. */
   notBefore?: string | null | undefined;
+  /** Status of the token. */
+  status: TokenStatus;
 }
+export type BulkEditLoadBalancerPoolsError = CloudflareOpError;
+/** Patch Pools Apply changes to a number of existing pools, overwriting the supplied properties. Pools are ordered by ascending `name`. Returns the list of affected pools. Supports the standard pagination query parameters, either `limit`/`offset` or `per_page`/`page`. */
+export const bulkEditLoadBalancerPools: API.OperationMethod<
+  BulkEditLoadBalancerPoolsRequest,
+  BulkEditLoadBalancerPoolsResponse,
+  BulkEditLoadBalancerPoolsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2432, __c76, 0) as any as S.Schema<BulkEditLoadBalancerPoolsRequest>,
+  output: __S(2498, __c78, 2) as any as S.Schema<BulkEditLoadBalancerPoolsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkEditLoadBalancerPools",
+}));
+
+export type CreateFirewallAccessRuleError = CloudflareOpError;
+/** Create an IP Access rule Creates a new IP Access rule for all zones owned by the current user. Note: To create an IP Access rule that applies to a specific zone, refer to the [IP Access rules for a zone](#ip-access-rules-for-a-zone) endpoints. */
+export const createFirewallAccessRule: API.OperationMethod<
+  CreateFirewallAccessRuleRequest,
+  CreateFirewallAccessRuleResponse,
+  CreateFirewallAccessRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2592, __c81, 0) as any as S.Schema<CreateFirewallAccessRuleRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<CreateFirewallAccessRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateFirewallAccessRule",
+}));
+
+export type CreateLoadBalancerMonitorError = CloudflareOpError;
+/** Create Monitor Create a configured monitor. */
+export const createLoadBalancerMonitor: API.OperationMethod<
+  CreateLoadBalancerMonitorRequest,
+  CreateLoadBalancerMonitorResponse,
+  CreateLoadBalancerMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2688, __c84, 0) as any as S.Schema<CreateLoadBalancerMonitorRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<CreateLoadBalancerMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLoadBalancerMonitor",
+}));
+
+export type CreateLoadBalancerMonitorPreviewError = CloudflareOpError;
+/** Preview Monitor Preview pools using the specified monitor with provided monitor details. The returned preview_id can be used in the preview endpoint to retrieve the results. */
+export const createLoadBalancerMonitorPreview: API.OperationMethod<
+  CreateLoadBalancerMonitorPreviewRequest,
+  CreateLoadBalancerMonitorPreviewResponse,
+  CreateLoadBalancerMonitorPreviewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateLoadBalancerMonitorPreviewRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateLoadBalancerMonitorPreviewResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLoadBalancerMonitorPreview",
+}));
+
+export type CreateLoadBalancerPoolError = CloudflareOpError;
+/** Create Pool Create a new pool. */
+export const createLoadBalancerPool: API.OperationMethod<
+  CreateLoadBalancerPoolRequest,
+  CreateLoadBalancerPoolResponse,
+  CreateLoadBalancerPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<CreateLoadBalancerPoolRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<CreateLoadBalancerPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLoadBalancerPool",
+}));
+
+export type CreateLoadBalancerPoolPreviewError = CloudflareOpError;
+/** Preview Pool Preview pool health using provided monitor details. The returned preview_id can be used in the preview endpoint to retrieve the results. */
+export const createLoadBalancerPoolPreview: API.OperationMethod<
+  CreateLoadBalancerPoolPreviewRequest,
+  CreateLoadBalancerPoolPreviewResponse,
+  CreateLoadBalancerPoolPreviewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<CreateLoadBalancerPoolPreviewRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<CreateLoadBalancerPoolPreviewResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLoadBalancerPoolPreview",
+}));
+
+export type CreateSubscriptionError = CloudflareOpError;
+/** Create User Subscription Creates a user subscription. */
+export const createSubscription: API.OperationMethod<
+  CreateSubscriptionRequest,
+  CreateSubscriptionResponse,
+  CreateSubscriptionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateSubscriptionResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSubscription",
+}));
+
 export type CreateTokenError =
   | InvalidRoute
   | InvalidTokenName
   | PermissionGroupNotFound
   | CloudflareOpError;
-/** Create a new access token. */
+/** Create Token Create a new access token. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   CreateTokenResponse,
   CreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<CreateTokenResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<CreateTokenResponse>,
   errors: [InvalidRoute, InvalidTokenName, PermissionGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1483,16 +2911,88 @@ export const createToken: API.OperationMethod<
   span: "CreateToken",
 }));
 
+export type DeleteFirewallAccessRuleError = CloudflareOpError;
+/** Delete an IP Access rule Deletes an IP Access rule at the user level. Note: Deleting a user-level rule will affect all zones owned by the user. */
+export const deleteFirewallAccessRule: API.OperationMethod<
+  DeleteFirewallAccessRuleRequest,
+  DeleteFirewallAccessRuleResponse,
+  DeleteFirewallAccessRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteFirewallAccessRuleRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DeleteFirewallAccessRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteFirewallAccessRule",
+}));
+
+export type DeleteLoadBalancerMonitorError = CloudflareOpError;
+/** Delete Monitor Delete a configured monitor. */
+export const deleteLoadBalancerMonitor: API.OperationMethod<
+  DeleteLoadBalancerMonitorRequest,
+  DeleteLoadBalancerMonitorResponse,
+  DeleteLoadBalancerMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteLoadBalancerMonitorRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DeleteLoadBalancerMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLoadBalancerMonitor",
+}));
+
+export type DeleteLoadBalancerPoolError = CloudflareOpError;
+/** Delete Pool Delete a configured pool. */
+export const deleteLoadBalancerPool: API.OperationMethod<
+  DeleteLoadBalancerPoolRequest,
+  DeleteLoadBalancerPoolResponse,
+  DeleteLoadBalancerPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteLoadBalancerPoolRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DeleteLoadBalancerPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLoadBalancerPool",
+}));
+
+export type DeleteMembershipError = CloudflareOpError;
+/** Delete Membership Remove the associated member from an account. */
+export const deleteMembership: API.OperationMethod<
+  DeleteMembershipRequest,
+  DeleteMembershipResponse,
+  DeleteMembershipError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteMembershipRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DeleteMembershipResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteMembership",
+}));
+
 export type DeleteOrganizationError = CloudflareOpError;
-/** Removes association to an organization. */
+/** Leave Organization Removes association to an organization. */
 export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationRequest,
   DeleteOrganizationResponse,
   DeleteOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1502,15 +3002,15 @@ export const deleteOrganization: API.OperationMethod<
 }));
 
 export type DeleteSubscriptionError = CloudflareOpError;
-/** Deletes a user's subscription. */
+/** Delete User Subscription Deletes a user's subscription. */
 export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionRequest,
   DeleteSubscriptionResponse,
   DeleteSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1520,15 +3020,15 @@ export const deleteSubscription: API.OperationMethod<
 }));
 
 export type DeleteTokenError = InvalidRoute | MethodNotAllowed | TokenNotFound | CloudflareOpError;
-/** Destroy a token. */
+/** Delete Token Destroy a token. */
 export const deleteToken: API.OperationMethod<
   DeleteTokenRequest,
   DeleteTokenResponse,
   DeleteTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<DeleteTokenResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<DeleteTokenResponse>,
   errors: [InvalidRoute, MethodNotAllowed, TokenNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1537,16 +3037,106 @@ export const deleteToken: API.OperationMethod<
   span: "DeleteToken",
 }));
 
+export type EditFirewallAccessRuleError = CloudflareOpError;
+/** Update an IP Access rule Updates an IP Access rule defined at the user level. You can only update the rule action (`mode` parameter) and notes. */
+export const editFirewallAccessRule: API.OperationMethod<
+  EditFirewallAccessRuleRequest,
+  EditFirewallAccessRuleResponse,
+  EditFirewallAccessRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<EditFirewallAccessRuleRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<EditFirewallAccessRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditFirewallAccessRule",
+}));
+
+export type EditLoadBalancerMonitorError = CloudflareOpError;
+/** Patch Monitor Apply changes to an existing monitor, overwriting the supplied properties. */
+export const editLoadBalancerMonitor: API.OperationMethod<
+  EditLoadBalancerMonitorRequest,
+  EditLoadBalancerMonitorResponse,
+  EditLoadBalancerMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<EditLoadBalancerMonitorRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<EditLoadBalancerMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditLoadBalancerMonitor",
+}));
+
+export type EditLoadBalancerPoolError = CloudflareOpError;
+/** Patch Pool Apply changes to an existing pool, overwriting the supplied properties. */
+export const editLoadBalancerPool: API.OperationMethod<
+  EditLoadBalancerPoolRequest,
+  EditLoadBalancerPoolResponse,
+  EditLoadBalancerPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<EditLoadBalancerPoolRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<EditLoadBalancerPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditLoadBalancerPool",
+}));
+
+export type EditUserError = CloudflareOpError;
+/** Edit User Edit part of your user details. */
+export const editUser: API.OperationMethod<
+  EditUserRequest,
+  EditUserResponse,
+  EditUserError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<EditUserRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<EditUserResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditUser",
+}));
+
+export type GetAnalyticsDashboardError = CloudflareOpError;
+/** Get user analytics dashboard The user analytics dashboard provides totals and timeseries data aggregated across all zones owned by the authenticated user for the given time period. Only zones for which the user has the `#analytics:read` permission are included. This endpoint is deprecated. Please use the GraphQL Analytics API instead: https://developers.cloudflare.com/analytics/graphql-api/ */
+export const getAnalyticsDashboard: API.OperationMethod<
+  GetAnalyticsDashboardRequest,
+  GetAnalyticsDashboardResponse,
+  GetAnalyticsDashboardError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(929, __c29, 1) as any as S.Schema<GetAnalyticsDashboardRequest>,
+  output: __S(936, __c29, 8) as any as S.Schema<GetAnalyticsDashboardResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAnalyticsDashboard",
+}));
+
 export type GetBillingProfileError = CloudflareOpError;
-/** Accesses your billing profile object. */
+/** Billing Profile Details Accesses your billing profile object. */
 export const getBillingProfile: API.OperationMethod<
   GetBillingProfileRequest,
   GetBillingProfileResponse,
   GetBillingProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetBillingProfileRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetBillingProfileResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetBillingProfileRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetBillingProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1555,16 +3145,34 @@ export const getBillingProfile: API.OperationMethod<
   span: "GetBillingProfile",
 }));
 
+export type GetFirewallAccessRuleError = CloudflareOpError;
+/** Get an IP Access rule Fetches the details of an IP Access rule defined at the user level. */
+export const getFirewallAccessRule: API.OperationMethod<
+  GetFirewallAccessRuleRequest,
+  GetFirewallAccessRuleResponse,
+  GetFirewallAccessRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<GetFirewallAccessRuleRequest>,
+  output: __S(2624, __c82, 0) as any as S.Schema<GetFirewallAccessRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFirewallAccessRule",
+}));
+
 export type GetInviteError = CloudflareOpError;
-/** Gets the details of an invitation. */
+/** Invitation Details Gets the details of an invitation. */
 export const getInvite: API.OperationMethod<
   GetInviteRequest,
   GetInviteResponse,
   GetInviteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetInviteRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<GetInviteResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetInviteRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<GetInviteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1573,16 +3181,124 @@ export const getInvite: API.OperationMethod<
   span: "GetInvite",
 }));
 
+export type GetLoadBalancerMonitorError = CloudflareOpError;
+/** Monitor Details Fetch a single configured monitor for a user. */
+export const getLoadBalancerMonitor: API.OperationMethod<
+  GetLoadBalancerMonitorRequest,
+  GetLoadBalancerMonitorResponse,
+  GetLoadBalancerMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<GetLoadBalancerMonitorRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<GetLoadBalancerMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLoadBalancerMonitor",
+}));
+
+export type GetLoadBalancerPoolError = CloudflareOpError;
+/** Pool Details Fetch a single configured pool. */
+export const getLoadBalancerPool: API.OperationMethod<
+  GetLoadBalancerPoolRequest,
+  GetLoadBalancerPoolResponse,
+  GetLoadBalancerPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c35, 0) as any as S.Schema<GetLoadBalancerPoolRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<GetLoadBalancerPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLoadBalancerPool",
+}));
+
+export type GetLoadBalancerPoolHealthError = CloudflareOpError;
+/** Pool Health Details Fetch the latest pool health status for a single pool. */
+export const getLoadBalancerPoolHealth: API.OperationMethod<
+  GetLoadBalancerPoolHealthRequest,
+  GetLoadBalancerPoolHealthResponse,
+  GetLoadBalancerPoolHealthError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1152, __c36, 0) as any as S.Schema<GetLoadBalancerPoolHealthRequest>,
+  output: __S(1156, __c36, 4) as any as S.Schema<GetLoadBalancerPoolHealthResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLoadBalancerPoolHealth",
+}));
+
+export type GetLoadBalancerPreviewError = CloudflareOpError;
+/** Preview Result Get the result of a previous preview operation using the provided preview_id. */
+export const getLoadBalancerPreview: API.OperationMethod<
+  GetLoadBalancerPreviewRequest,
+  GetLoadBalancerPreviewResponse,
+  GetLoadBalancerPreviewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1216, __c38, 0) as any as S.Schema<GetLoadBalancerPreviewRequest>,
+  output: __S(1221, __c38, 5) as any as S.Schema<GetLoadBalancerPreviewResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLoadBalancerPreview",
+}));
+
+export type GetMembershipError = CloudflareOpError;
+/** Get User Membership Get a specific membership for the currently authenticated user. */
+export const getMembership: API.OperationMethod<
+  GetMembershipRequest,
+  GetMembershipResponse,
+  GetMembershipError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<GetMembershipRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<GetMembershipResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMembership",
+}));
+
+export type GetMembershipLegacyError = CloudflareOpError;
+/** Membership Details Get a specific membership. */
+export const getMembershipLegacy: API.OperationMethod<
+  GetMembershipLegacyRequest,
+  GetMembershipLegacyResponse,
+  GetMembershipLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c43, 0) as any as S.Schema<GetMembershipLegacyRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<GetMembershipLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMembershipLegacy",
+}));
+
 export type GetOrganizationError = CloudflareOpError;
-/** Gets a specific organization the user is associated with. */
+/** Organization Details Gets a specific organization the user is associated with. */
 export const getOrganization: API.OperationMethod<
   GetOrganizationRequest,
   GetOrganizationResponse,
   GetOrganizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<GetOrganizationResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<GetOrganizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1591,57 +3307,34 @@ export const getOrganization: API.OperationMethod<
   span: "GetOrganization",
 }));
 
-export type GetSpectrumAnalyticsZonesReportError = CloudflareOpError;
-/** Retrieves a list of total bandwidth by zone over a given time period. */
-export const getSpectrumAnalyticsZonesReport: API.OperationMethod<
-  GetSpectrumAnalyticsZonesReportRequest,
-  GetSpectrumAnalyticsZonesReportResponse,
-  GetSpectrumAnalyticsZonesReportError,
+export type GetSubscriptionError = CloudflareOpError;
+/** Get User Subscription Gets a user's subscription by identifier. */
+export const getSubscription: API.OperationMethod<
+  GetSubscriptionRequest,
+  GetSubscriptionResponse,
+  GetSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetSpectrumAnalyticsZonesReportRequest>,
-  output: __S(197, __c6, 5) as any as S.Schema<GetSpectrumAnalyticsZonesReportResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSpectrumAnalyticsZonesReport",
+  span: "GetSubscription",
 }));
 
-export type GetSubscriptionError = CloudflareOpError;
-/** Lists all of a user's subscriptions. */
-export const getSubscription: API.PaginatedOperationMethod<
-  GetSubscriptionRequest,
-  GetSubscriptionResponse,
-  GetSubscriptionError,
-  CloudflareOpContext,
-  SubscriptionsGetResultItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(224, __c7, 0) as any as S.Schema<GetSubscriptionRequest>,
-    output: __S(228, __c7, 4) as any as S.Schema<GetSubscriptionResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetSubscription",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type GetTokenError = InvalidRoute | TokenNotFound | CloudflareOpError;
-/** Get information about a specific token. */
+/** Token Details Get information about a specific token. */
 export const getToken: API.OperationMethod<
   GetTokenRequest,
   GetTokenResponse,
   GetTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetTokenRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<GetTokenResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetTokenRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<GetTokenResponse>,
   errors: [InvalidRoute, TokenNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1651,15 +3344,15 @@ export const getToken: API.OperationMethod<
 }));
 
 export type GetUserError = CloudflareOpError;
-/** Retrieves detailed information about the currently authenticated user, including email, name, and account memberships. */
+/** User Details Retrieves detailed information about the currently authenticated user, including email, name, and account memberships. */
 export const getUser: API.OperationMethod<
   GetUserRequest,
   GetUserResponse,
   GetUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<GetUserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1669,17 +3362,16 @@ export const getUser: API.OperationMethod<
 }));
 
 export type ListAuditLogsError = CloudflareOpError;
-/** Gets a list of audit logs for a user account. Can be filtered by who made the change, on which zone, and the timeframe of the change. */
+/** Get user audit logs Gets a list of audit logs for a user account. Can be filtered by who made the change, on which zone, and the timeframe of the change. */
 export const listAuditLogs: API.PaginatedOperationMethod<
   ListAuditLogsRequest,
   ListAuditLogsResponse,
   ListAuditLogsError,
-  CloudflareOpContext,
-  AuditLogsListResultItem
+  CloudflareOpContext
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(483, __c15, 3) as any as S.Schema<ListAuditLogsRequest>,
-    output: __S(490, __c15, 10) as any as S.Schema<ListAuditLogsResponse>,
+    input: __S(1602, __c50, 2) as any as S.Schema<ListAuditLogsRequest>,
+    output: __S(1614, __c50, 14) as any as S.Schema<ListAuditLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1695,26 +3387,55 @@ export const listAuditLogs: API.PaginatedOperationMethod<
     } as const,
   }),
   cloudflarePaginate,
-) as any;
+);
 
-export type ListBillingHistoriesError = CloudflareOpError;
-/** Accesses your billing history object. */
-export const listBillingHistories: API.PaginatedOperationMethod<
-  ListBillingHistoriesRequest,
-  ListBillingHistoriesResponse,
-  ListBillingHistoriesError,
+export type ListBillingHistoryError = CloudflareOpError;
+/** Billing History Details Accesses your billing history object. */
+export const listBillingHistory: API.PaginatedOperationMethod<
+  ListBillingHistoryRequest,
+  ListBillingHistoryResponse,
+  ListBillingHistoryError,
   CloudflareOpContext,
-  BillingHistoryListResultItem
+  BillingHistory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListBillingHistoriesRequest>,
-    output: __S(516, __c16, 4) as any as S.Schema<ListBillingHistoriesResponse>,
+    input: __S(1664, __c52, 0) as any as S.Schema<ListBillingHistoryRequest>,
+    output: __S(1668, __c52, 4) as any as S.Schema<ListBillingHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListBillingHistories",
+    span: "ListBillingHistory",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListFirewallAccessRulesError = CloudflareOpError;
+/** List IP Access rules Fetches IP Access rules of the user. You can filter the results using several optional parameters. */
+export const listFirewallAccessRules: API.PaginatedOperationMethod<
+  ListFirewallAccessRulesRequest,
+  ListFirewallAccessRulesResponse,
+  ListFirewallAccessRulesError,
+  CloudflareOpContext,
+  FirewallRule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1697, __c53, 1) as any as S.Schema<ListFirewallAccessRulesRequest>,
+    output: __S(1700, __c53, 4) as any as S.Schema<ListFirewallAccessRulesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFirewallAccessRules",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -1727,17 +3448,17 @@ export const listBillingHistories: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListInvitesError = CloudflareOpError;
-/** Lists all invitations associated with my user. */
+/** List Invitations Lists all invitations associated with my user. */
 export const listInvites: API.PaginatedOperationMethod<
   ListInvitesRequest,
   ListInvitesResponse,
   ListInvitesError,
   CloudflareOpContext,
-  InvitesListResultItem
+  UserInvite
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c17, 0) as any as S.Schema<ListInvitesRequest>,
-    output: __S(547, __c17, 3) as any as S.Schema<ListInvitesResponse>,
+    input: __S(1728, __c54, 0) as any as S.Schema<ListInvitesRequest>,
+    output: __S(1731, __c54, 3) as any as S.Schema<ListInvitesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1749,18 +3470,155 @@ export const listInvites: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListLoadBalancerMonitorReferencesError = CloudflareOpError;
+/** List Monitor References Get the list of resources that reference the provided monitor. */
+export const listLoadBalancerMonitorReferences: API.OperationMethod<
+  ListLoadBalancerMonitorReferencesRequest,
+  ListLoadBalancerMonitorReferencesResponse,
+  ListLoadBalancerMonitorReferencesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1760, __c55, 0) as any as S.Schema<ListLoadBalancerMonitorReferencesRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListLoadBalancerMonitorReferencesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancerMonitorReferences",
+}));
+
+export type ListLoadBalancerMonitorsError = CloudflareOpError;
+/** List Monitors List configured monitors for a user. */
+export const listLoadBalancerMonitors: API.OperationMethod<
+  ListLoadBalancerMonitorsRequest,
+  ListLoadBalancerMonitorsResponse,
+  ListLoadBalancerMonitorsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1824, __c57, 0) as any as S.Schema<ListLoadBalancerMonitorsRequest>,
+  output: __S(1827, __c57, 3) as any as S.Schema<ListLoadBalancerMonitorsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancerMonitors",
+}));
+
+export type ListLoadBalancerPoolReferencesError = CloudflareOpError;
+/** List Pool References Get the list of resources that reference the provided pool. */
+export const listLoadBalancerPoolReferences: API.OperationMethod<
+  ListLoadBalancerPoolReferencesRequest,
+  ListLoadBalancerPoolReferencesResponse,
+  ListLoadBalancerPoolReferencesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<ListLoadBalancerPoolReferencesRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListLoadBalancerPoolReferencesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancerPoolReferences",
+}));
+
+export type ListLoadBalancerPoolsError = CloudflareOpError;
+/** List Pools List configured pools. */
+export const listLoadBalancerPools: API.OperationMethod<
+  ListLoadBalancerPoolsRequest,
+  ListLoadBalancerPoolsResponse,
+  ListLoadBalancerPoolsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1888, __c59, 0) as any as S.Schema<ListLoadBalancerPoolsRequest>,
+  output: __S(2498, __c78, 2) as any as S.Schema<ListLoadBalancerPoolsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancerPools",
+}));
+
+export type ListLoadBalancerRegionsError = CloudflareOpError;
+/** List Regions List all region mappings in the user context. */
+export const listLoadBalancerRegions: API.OperationMethod<
+  ListLoadBalancerRegionsRequest,
+  ListLoadBalancerRegionsResponse,
+  ListLoadBalancerRegionsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1920, __c60, 0) as any as S.Schema<ListLoadBalancerRegionsRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<ListLoadBalancerRegionsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancerRegions",
+}));
+
+export type ListLoadBalancingAnalyticsEventsError = CloudflareOpError;
+/** List Healthcheck Events List origin health changes. */
+export const listLoadBalancingAnalyticsEvents: API.OperationMethod<
+  ListLoadBalancingAnalyticsEventsRequest,
+  ListLoadBalancingAnalyticsEventsResponse,
+  ListLoadBalancingAnalyticsEventsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1952, __c61, 0) as any as S.Schema<ListLoadBalancingAnalyticsEventsRequest>,
+  output: __S(1957, __c61, 5) as any as S.Schema<ListLoadBalancingAnalyticsEventsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLoadBalancingAnalyticsEvents",
+}));
+
+export type ListMembershipsError = CloudflareOpError;
+/** List Memberships List memberships of accounts the user can access. */
+export const listMemberships: API.PaginatedOperationMethod<
+  ListMembershipsRequest,
+  ListMembershipsResponse,
+  ListMembershipsError,
+  CloudflareOpContext,
+  MembershipWithPolicies
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1984, __c62, 0) as any as S.Schema<ListMembershipsRequest>,
+    output: __S(1987, __c62, 3) as any as S.Schema<ListMembershipsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListMemberships",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListOrganizationsError = CloudflareOpError;
-/** Lists organizations the user is associated with. */
+/** List Organizations Lists organizations the user is associated with. */
 export const listOrganizations: API.PaginatedOperationMethod<
   ListOrganizationsRequest,
   ListOrganizationsResponse,
   ListOrganizationsError,
   CloudflareOpContext,
-  OrganizationsListResultItem
+  IamOrganization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c18, 0) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(577, __c18, 1) as any as S.Schema<ListOrganizationsResponse>,
+    input: __S(2016, __c63, 0) as any as S.Schema<ListOrganizationsRequest>,
+    output: __S(2017, __c63, 1) as any as S.Schema<ListOrganizationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1778,18 +3636,41 @@ export const listOrganizations: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListSubscriptionsError = CloudflareOpError;
+/** Get User Subscriptions Lists all of a user's subscriptions. */
+export const listSubscriptions: API.PaginatedOperationMethod<
+  ListSubscriptionsRequest,
+  ListSubscriptionsResponse,
+  ListSubscriptionsError,
+  CloudflareOpContext,
+  SubscriptionV2
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2048, __c64, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(2051, __c64, 3) as any as S.Schema<ListSubscriptionsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSubscriptions",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListTenantsError = CloudflareOpError;
-/** Lists the Cloudflare tenants in which the authenticated user has direct membership using the legacy Tenant response shape. Use `GET /organizations` to list Organizations the user can access, including through hierarchy, using the modern Organization response shape. */
+/** List user tenants Lists the Cloudflare tenants in which the authenticated user has direct membership using the legacy Tenant response shape. Use `GET /organizations` to list Organizations the user can access, including through hierarchy, using the modern Organization response shape. */
 export const listTenants: API.PaginatedOperationMethod<
   ListTenantsRequest,
   ListTenantsResponse,
   ListTenantsError,
   CloudflareOpContext,
-  TenantsListResultItem
+  LegacyTenant
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c19, 0) as any as S.Schema<ListTenantsRequest>,
-    output: __S(627, __c19, 19) as any as S.Schema<ListTenantsResponse>,
+    input: __S(2080, __c65, 0) as any as S.Schema<ListTenantsRequest>,
+    output: __S(2099, __c65, 19) as any as S.Schema<ListTenantsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1802,17 +3683,17 @@ export const listTenants: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTokenPermissionGroupsError = CloudflareOpError;
-/** Find all available permission groups for API Tokens. */
+/** List Token Permission Groups Find all available permission groups for API Tokens. */
 export const listTokenPermissionGroups: API.PaginatedOperationMethod<
   ListTokenPermissionGroupsRequest,
   ListTokenPermissionGroupsResponse,
   ListTokenPermissionGroupsError,
   CloudflareOpContext,
-  TokensPermissionGroupsListResultItem
+  ListTokenPermissionGroupsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<ListTokenPermissionGroupsRequest>,
-    output: __S(644, __c20, 4) as any as S.Schema<ListTokenPermissionGroupsResponse>,
+    input: __S(2112, __c66, 0) as any as S.Schema<ListTokenPermissionGroupsRequest>,
+    output: __S(2115, __c66, 3) as any as S.Schema<ListTokenPermissionGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1825,17 +3706,17 @@ export const listTokenPermissionGroups: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTokensError = CloudflareOpError;
-/** List all access tokens you created. Results include active, disabled, and recently-expired tokens when include_expired is set to true. */
+/** List Tokens List all access tokens you created. Results include active, disabled, and recently-expired tokens when include_expired is set to true. */
 export const listTokens: API.PaginatedOperationMethod<
   ListTokensRequest,
   ListTokensResponse,
   ListTokensError,
   CloudflareOpContext,
-  TokensListResultItem
+  TokenBase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(675, __c21, 3) as any as S.Schema<ListTokensResponse>,
+    input: __S(2144, __c67, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(2147, __c67, 3) as any as S.Schema<ListTokensResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1853,76 +3734,112 @@ export const listTokens: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchInviteError = CloudflareOpError;
-/** Responds to an invitation. */
-export const patchInvite: API.OperationMethod<
-  PatchInviteRequest,
-  PatchInviteResponse,
-  PatchInviteError,
+export type RespondInviteError = CloudflareOpError;
+/** Respond to Invitation Responds to an invitation. */
+export const respondInvite: API.OperationMethod<
+  RespondInviteRequest,
+  RespondInviteResponse,
+  RespondInviteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<PatchInviteRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<PatchInviteResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<RespondInviteRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<RespondInviteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchInvite",
+  span: "RespondInvite",
 }));
 
-export type PatchUserError = CloudflareOpError;
-/** Edit part of your user details. */
-export const patchUser: API.OperationMethod<
-  PatchUserRequest,
-  PatchUserResponse,
-  PatchUserError,
+export type RollTokenError = InvalidRoute | TokenNotFound | CloudflareOpError;
+/** Roll Token Roll the token secret. */
+export const rollToken: API.OperationMethod<
+  RollTokenRequest,
+  RollTokenResponse,
+  RollTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<PatchUserRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<PatchUserResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchUser",
-}));
-
-export type PutSubscriptionError = CloudflareOpError;
-/** Updates a user's subscriptions. */
-export const putSubscription: API.OperationMethod<
-  PutSubscriptionRequest,
-  PutSubscriptionResponse,
-  PutSubscriptionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(769, __c24, 1) as any as S.Schema<PutSubscriptionRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<PutSubscriptionResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutSubscription",
-}));
-
-export type PutTokenValueError = InvalidRoute | TokenNotFound | CloudflareOpError;
-/** Roll the token secret. */
-export const putTokenValue: API.OperationMethod<
-  PutTokenValueRequest,
-  PutTokenValueResponse,
-  PutTokenValueError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<PutTokenValueRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<PutTokenValueResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<RollTokenRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<RollTokenResponse>,
   errors: [InvalidRoute, TokenNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutTokenValue",
+  span: "RollToken",
+}));
+
+export type UpdateLoadBalancerMonitorError = CloudflareOpError;
+/** Update Monitor Modify a configured monitor. */
+export const updateLoadBalancerMonitor: API.OperationMethod<
+  UpdateLoadBalancerMonitorRequest,
+  UpdateLoadBalancerMonitorResponse,
+  UpdateLoadBalancerMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<UpdateLoadBalancerMonitorRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<UpdateLoadBalancerMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLoadBalancerMonitor",
+}));
+
+export type UpdateLoadBalancerPoolError = CloudflareOpError;
+/** Update Pool Modify a configured pool. */
+export const updateLoadBalancerPool: API.OperationMethod<
+  UpdateLoadBalancerPoolRequest,
+  UpdateLoadBalancerPoolResponse,
+  UpdateLoadBalancerPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateLoadBalancerPoolRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<UpdateLoadBalancerPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLoadBalancerPool",
+}));
+
+export type UpdateMembershipError = CloudflareOpError;
+/** Update Membership Accept or reject this account invitation. */
+export const updateMembership: API.OperationMethod<
+  UpdateMembershipRequest,
+  UpdateMembershipResponse,
+  UpdateMembershipError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateMembershipRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<UpdateMembershipResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateMembership",
+}));
+
+export type UpdateSubscriptionError = CloudflareOpError;
+/** Update User Subscription Updates a user's subscriptions. */
+export const updateSubscription: API.OperationMethod<
+  UpdateSubscriptionRequest,
+  UpdateSubscriptionResponse,
+  UpdateSubscriptionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<UpdateSubscriptionResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSubscription",
 }));
 
 export type UpdateTokenError =
@@ -1931,15 +3848,15 @@ export type UpdateTokenError =
   | TokenNotFound
   | PermissionGroupNotFound
   | CloudflareOpError;
-/** Update an existing token. */
+/** Update Token Update an existing token. */
 export const updateToken: API.OperationMethod<
   UpdateTokenRequest,
   UpdateTokenResponse,
   UpdateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<UpdateTokenResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<UpdateTokenResponse>,
   errors: [InvalidRoute, MethodNotAllowed, TokenNotFound, PermissionGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1949,15 +3866,15 @@ export const updateToken: API.OperationMethod<
 }));
 
 export type VerifyTokenError = Forbidden | InvalidApiToken | CloudflareOpError;
-/** Test whether a token works. */
+/** Verify Token Test whether a token works. */
 export const verifyToken: API.OperationMethod<
   VerifyTokenRequest,
   VerifyTokenResponse,
   VerifyTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<VerifyTokenRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<VerifyTokenResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<VerifyTokenRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<VerifyTokenResponse>,
   errors: [Forbidden, InvalidApiToken],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1968,6 +3885,473 @@ export const verifyToken: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.String),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(2720, __c85, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/user/load_balancers/monitors/{monitor_id}/preview",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerMonitorPreviewRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pools: S.optional(S.NullOr(__S(64, __c2, 0))),
+          previewId: S.optional(S.NullOr(S.String).pipe(T.Body("preview_id"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerMonitorPreviewResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          checkRegions: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("check_regions"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          healthSources: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("health_sources"))),
+          latitude: S.optional(S.Number),
+          loadShedding: S.optional(S.NullOr(__S(2464, __c77, 0)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.Number),
+          minimumOrigins: S.optional(S.Number.pipe(T.Body("minimum_origins"))),
+          monitor: S.optional(S.String),
+          monitorGroup: S.optional(S.String.pipe(T.Body("monitor_group"))),
+          name: S.String,
+          networks: S.optional(__S(2560, __c80, 0)),
+          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(2466, __c77, 2)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(2467, __c77, 3)).pipe(T.Body("origin_steering"))),
+          origins: __S(161, __c5, 1),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/user/load_balancers/pools", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerPoolRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          checkRegions: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("check_regions"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          disabledAt: S.optional(S.NullOr(S.String).pipe(T.Body("disabled_at"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          healthSources: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("health_sources"))),
+          id: S.optional(S.NullOr(S.String)),
+          latitude: S.optional(S.NullOr(S.Number)),
+          loadShedding: S.optional(S.NullOr(__S(2464, __c77, 0)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.NullOr(S.Number)),
+          minimumOrigins: S.optional(S.NullOr(S.Number).pipe(T.Body("minimum_origins"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          monitor: S.optional(S.NullOr(S.String)),
+          monitorGroup: S.optional(S.NullOr(S.String).pipe(T.Body("monitor_group"))),
+          name: S.optional(S.NullOr(S.String)),
+          networks: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          notificationEmail: S.optional(S.NullOr(S.String).pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(2466, __c77, 2)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(2467, __c77, 3)).pipe(T.Body("origin_steering"))),
+          origins: S.optional(S.NullOr(__S(2470, __c77, 6))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerPoolResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          flattenCname: S.optional(S.Boolean.pipe(T.Body("flatten_cname"))),
+          header: S.optional(__S(2468, __c77, 4)),
+          name: S.optional(S.String),
+          port: S.optional(S.Number),
+          virtualNetworkId: S.optional(S.String.pipe(T.Body("virtual_network_id"))),
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LoadBalancingOriginInput" });
+    case 1:
+      return S.Array(__S(160, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.String),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(2720, __c85, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/user/load_balancers/pools/{pool_id}/preview",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerPoolPreviewRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(__S(320, __c10, 0)),
+          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
+          frequency: S.optional(S.String),
+          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
+          zone: S.optional(__S(321, __c10, 1)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/user/subscriptions", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.NullOr(S.Number)),
+          displayName: S.optional(S.NullOr(S.String).pipe(T.Body("display_name"))),
+          kind: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          price: S.optional(S.NullOr(S.Number)),
+          value: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ComponentValue" });
+    case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
+          id: S.optional(S.NullOr(S.String)),
+          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
+          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
+          scope: S.optional(S.NullOr(S.String)),
+          sets: S.optional(S.NullOr(__S(2560, __c80, 0))),
+        }),
+      ).annotate({ identifier: "RatePlan" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          installId: S.optional(S.String.pipe(T.Body("install_id"))),
+        }),
+      ).annotate({ identifier: "CreateSubscriptionRequestApp" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "BillSubsZoneInput" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(__S(417, __c13, 1)),
+          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
+          name: S.String,
+          notBefore: S.optional(S.String.pipe(T.Body("not_before"))),
+          policies: __S(452, __c14, 4),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/user/tokens", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.NullOr(__S(417, __c13, 1))),
+          creatorEmailAtCreation: S.optional(
+            S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
+          ),
+          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
+          issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
+          lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+          notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
+          policies: S.optional(S.NullOr(__S(421, __c13, 5))),
+          provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
+          provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
+          status: S.optional(S.NullOr(S.String)),
+          tokenPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("token_prefix"))),
+          tokenSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("token_suffix"))),
+          value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTokenResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          deprecated: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.String)),
+          eolAt: S.optional(S.NullOr(S.String).pipe(T.Body("eol_at"))),
+          label: S.optional(S.NullOr(S.String)),
+          scopes: S.optional(S.NullOr(S.String)),
+          visibility: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PermissionGroupMeta" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          meta: S.optional(S.NullOr(__S(384, __c12, 0))),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PermissionGroup" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          in: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          notIn: S.optional(S.NullOr(__S(2560, __c80, 0)).pipe(T.Body("not_in"))),
+        }),
+      ).annotate({ identifier: "RequestIp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requestIp: S.optional(S.NullOr(__S(416, __c13, 0)).pipe(T.Body("request_ip"))),
+        }),
+      ).annotate({ identifier: "IamCondition" });
+    case 2:
+      return S.Record(S.String, __S(64, __c2, 0));
+    case 3:
+      return S.Union([__S(64, __c2, 0), __S(418, __c13, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          effect: S.String,
+          id: S.String,
+          permissionGroups: __S(386, __c12, 2).pipe(T.Body("permission_groups")),
+          resources: __S(419, __c13, 3),
+        }),
+      ).annotate({ identifier: "PolicyWithPermissionGroupsAndResources" });
+    case 5:
+      return S.Array(__S(420, __c13, 4));
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+          deprecated: S.optional(S.String),
+          description: S.optional(S.String),
+          editable: S.optional(S.String),
+          eolAt: S.optional(S.String.pipe(T.Body("eol_at"))),
+          label: S.optional(S.String),
+          scopes: S.optional(S.String),
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PermissionGroupInputMeta" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          meta: S.optional(__S(448, __c14, 0)),
+        }),
+      ).annotate({ identifier: "PermissionGroupInput" });
+    case 2:
+      return S.Array(__S(449, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          effect: S.String,
+          permissionGroups: __S(450, __c14, 2).pipe(T.Body("permission_groups")),
+          resources: __S(419, __c13, 3),
+        }),
+      ).annotate({ identifier: "PolicyWithPermissionGroupsAndResourcesInput" });
+    case 4:
+      return S.Array(__S(451, __c14, 3));
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/user/firewall/access_rules/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFirewallAccessRuleRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFirewallAccessRuleResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/user/load_balancers/monitors/{monitor_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLoadBalancerMonitorRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+        })
+          .pipe(
+            T.Http({ method: "DELETE", uri: "/user/load_balancers/pools/{pool_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLoadBalancerPoolRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          membershipId: S.String.pipe(T.Label("membership_id")),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/memberships/{membership_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteMembershipRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label("organization_id")),
+        })
+          .pipe(
+            T.Http({ method: "DELETE", uri: "/user/organizations/{organization_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteOrganizationRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String.pipe(T.Label()),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/user/subscriptions/{identifier}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSubscriptionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.NullOr(S.String).pipe(T.Body("subscription_id"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSubscriptionResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1985,7 +4369,206 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteTokenResponse" });
   }
 }
-function __c1(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          mode: S.optional(S.String),
+          notes: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/user/firewall/access_rules/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditFirewallAccessRuleRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.String),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(2720, __c85, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/user/load_balancers/monitors/{monitor_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditLoadBalancerMonitorRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+          checkRegions: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("check_regions"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          healthSources: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("health_sources"))),
+          latitude: S.optional(S.Number),
+          loadShedding: S.optional(S.NullOr(__S(2464, __c77, 0)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.Number),
+          minimumOrigins: S.optional(S.Number.pipe(T.Body("minimum_origins"))),
+          monitor: S.optional(S.String),
+          monitorGroup: S.optional(S.String.pipe(T.Body("monitor_group"))),
+          name: S.optional(S.String),
+          networks: S.optional(__S(2560, __c80, 0)),
+          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(2466, __c77, 2)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(2467, __c77, 3)).pipe(T.Body("origin_steering"))),
+          origins: S.optional(__S(161, __c5, 1)),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/user/load_balancers/pools/{pool_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditLoadBalancerPoolRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          country: S.optional(S.NullOr(S.String)),
+          firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
+          lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
+          telephone: S.optional(S.NullOr(S.String)),
+          zipcode: S.optional(S.NullOr(S.String)),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/user", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditUserRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          betas: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          country: S.optional(S.NullOr(S.String)),
+          email: S.String,
+          firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
+          hasBusinessZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_business_zones"))),
+          hasEnterpriseZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_enterprise_zones"))),
+          hasProZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_pro_zones"))),
+          id: S.String,
+          lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
+          organizations: S.optional(S.NullOr(__S(897, __c28, 1))),
+          suspended: S.optional(S.NullOr(S.Boolean)),
+          telephone: S.optional(S.NullOr(S.String)),
+          twoFactorAuthenticationEnabled: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("two_factor_authentication_enabled")),
+          ),
+          twoFactorAuthenticationLocked: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("two_factor_authentication_locked")),
+          ),
+          zipcode: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditUserResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          permissions: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          roles: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          status: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IamOrganization" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          since: S.optional(__S(928, __c29, 0).pipe(T.Query())),
+          until: S.optional(__S(928, __c29, 0).pipe(T.Query())),
+          continuous: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/analytics/dashboard", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAnalyticsDashboardRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.NullOr(S.Number)),
+          cached: S.optional(S.NullOr(S.Number)),
+          uncached: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "UserPeriodBandwidth" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "UserPeriodRequests" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bandwidth: S.optional(S.NullOr(__S(930, __c29, 2))),
+          requests: S.optional(S.NullOr(__S(931, __c29, 3))),
+          since: S.optional(S.NullOr(__S(928, __c29, 0))),
+          until: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({ identifier: "UserPeriod" });
+    case 5:
+      return S.Array(__S(932, __c29, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          timeseries: S.optional(S.NullOr(__S(933, __c29, 5))),
+          totals: S.optional(S.NullOr(__S(932, __c29, 4))),
+          zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
+        }),
+      ).annotate({ identifier: "UserZone" });
+    case 7:
+      return S.Array(__S(934, __c29, 6));
+    case 8:
+      return S.suspend(() =>
+        __S(935, __c29, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAnalyticsDashboardResponse" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1996,7 +4579,6 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           accountType: S.optional(S.NullOr(S.String).pipe(T.Body("account_type"))),
           address: S.optional(S.NullOr(S.String)),
           address2: S.optional(S.NullOr(S.String)),
@@ -2008,7 +4590,6 @@ function __c1(j: number): any {
           company: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          deviceData: S.optional(S.NullOr(S.String).pipe(T.Body("device_data"))),
           editedOn: S.optional(S.NullOr(S.String).pipe(T.Body("edited_on"))),
           enterpriseBillingEmail: S.optional(
             S.NullOr(S.String).pipe(T.Body("enterprise_billing_email")),
@@ -2017,6 +4598,7 @@ function __c1(j: number): any {
             S.NullOr(S.String).pipe(T.Body("enterprise_primary_email")),
           ),
           firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
+          id: S.optional(S.NullOr(S.String)),
           isPartner: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_partner"))),
           lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
           nextBillDate: S.optional(S.NullOr(S.String).pipe(T.Body("next_bill_date"))),
@@ -2026,9 +4608,7 @@ function __c1(j: number): any {
           paymentCountry: S.optional(S.NullOr(S.String).pipe(T.Body("payment_country"))),
           paymentEmail: S.optional(S.NullOr(S.String).pipe(T.Body("payment_email"))),
           paymentFirstName: S.optional(S.NullOr(S.String).pipe(T.Body("payment_first_name"))),
-          paymentGateway: S.optional(S.NullOr(S.String).pipe(T.Body("payment_gateway"))),
           paymentLastName: S.optional(S.NullOr(S.String).pipe(T.Body("payment_last_name"))),
-          paymentNonce: S.optional(S.NullOr(S.String).pipe(T.Body("payment_nonce"))),
           paymentState: S.optional(S.NullOr(S.String).pipe(T.Body("payment_state"))),
           paymentZipcode: S.optional(S.NullOr(S.String).pipe(T.Body("payment_zipcode"))),
           primaryEmail: S.optional(S.NullOr(S.String).pipe(T.Body("primary_email"))),
@@ -2042,7 +4622,25 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetBillingProfileResponse" });
   }
 }
-function __c2(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/user/firewall/access_rules/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetFirewallAccessRuleRequest" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2054,29 +4652,305 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetInviteRequest" });
   }
 }
-function __c3(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invitedMemberId: S.String.pipe(T.Body("invited_member_id")),
-          organizationId: S.String.pipe(T.Body("organization_id")),
-          id: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           invitedBy: S.optional(S.NullOr(S.String).pipe(T.Body("invited_by"))),
           invitedMemberEmail: S.optional(S.NullOr(S.String).pipe(T.Body("invited_member_email"))),
+          invitedMemberId: S.NullOr(S.String).pipe(T.Body("invited_member_id")),
           invitedOn: S.optional(S.NullOr(S.String).pipe(T.Body("invited_on"))),
+          organizationId: S.String.pipe(T.Body("organization_id")),
           organizationIsEnforcingTwofactor: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("organization_is_enforcing_twofactor")),
           ),
           organizationName: S.optional(S.NullOr(S.String).pipe(T.Body("organization_name"))),
-          roles: S.optional(S.NullOr(__S(928, __c29, 0))),
+          roles: S.optional(S.NullOr(__S(2560, __c80, 0))),
           status: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInviteResponse" });
   }
 }
-function __c4(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/user/load_balancers/monitors/{monitor_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerMonitorRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/pools/{pool_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerPoolRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/user/load_balancers/pools/{pool_id}/health",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerPoolHealthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ip: S.optional(S.NullOr(__S(1184, __c37, 0))),
+        }),
+      ).annotate({ identifier: "OriginHealth" });
+    case 2:
+      return S.Array(__S(1153, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          healthy: S.optional(S.NullOr(S.Boolean)),
+          origins: S.optional(S.NullOr(__S(1154, __c36, 2))),
+        }),
+      ).annotate({ identifier: "GetLoadBalancerPoolHealthResponsePopHealth" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.optional(S.NullOr(S.String).pipe(T.Body("pool_id"))),
+          popHealth: S.optional(S.NullOr(__S(1155, __c36, 3)).pipe(T.Body("pop_health"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerPoolHealthResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
+          healthy: S.optional(S.NullOr(S.Boolean)),
+          responseCode: S.optional(S.NullOr(S.Number).pipe(T.Body("response_code"))),
+          rtt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OriginHealthIp" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          previewId: S.String.pipe(T.Label("preview_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/user/load_balancers/preview/{preview_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerPreviewRequest" });
+    case 1:
+      return S.Record(S.String, __S(1184, __c37, 0));
+    case 2:
+      return S.Array(__S(1217, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          healthy: S.optional(S.NullOr(S.Boolean)),
+          origins: S.optional(S.NullOr(__S(1218, __c38, 2))),
+        }),
+      ).annotate({ identifier: "PreviewResultValue" });
+    case 4:
+      return S.Record(S.String, __S(1219, __c38, 3));
+    case 5:
+      return S.suspend(() =>
+        __S(1220, __c38, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerPreviewResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          membershipId: S.String.pipe(T.Label("membership_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/memberships/{membership_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMembershipRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+        }),
+      ).annotate({ identifier: "ScopeObject" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          available: S.optional(S.NullOr(S.Number)),
+          current: S.optional(S.NullOr(S.Number)),
+          maximum: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "IamAccountLegacyFlagsEnterpriseZoneQuota" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enterpriseZoneQuota: S.optional(
+            S.NullOr(__S(1312, __c41, 0)).pipe(T.Body("enterprise_zone_quota")),
+          ),
+        }),
+      ).annotate({ identifier: "IamAccountLegacyFlags" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          parentOrgId: S.optional(S.NullOr(S.String).pipe(T.Body("parent_org_id"))),
+          parentOrgName: S.optional(S.NullOr(S.String).pipe(T.Body("parent_org_name"))),
+          rootOrgId: S.optional(S.NullOr(S.String).pipe(T.Body("root_org_id"))),
+          shouldDisplayParentOrgs: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("should_display_parent_orgs")),
+          ),
+        }),
+      ).annotate({ identifier: "IamAccountManagedBy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          abuseContactEmail: S.optional(S.NullOr(S.String).pipe(T.Body("abuse_contact_email"))),
+          enforceTwofactor: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_twofactor"))),
+        }),
+      ).annotate({ identifier: "IamAccountSettings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.String,
+          legacyFlags: S.optional(S.NullOr(__S(1313, __c41, 1)).pipe(T.Body("legacy_flags"))),
+          managedBy: S.optional(S.NullOr(__S(1314, __c41, 2)).pipe(T.Body("managed_by"))),
+          name: S.String,
+          settings: S.optional(S.NullOr(__S(1315, __c41, 3))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "IamAccount" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          read: S.optional(S.NullOr(S.Boolean)),
+          write: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "IamGrants" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          analytics: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          billing: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          cachePurge: S.optional(S.NullOr(__S(1317, __c41, 5)).pipe(T.Body("cache_purge"))),
+          dns: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          dnsRecords: S.optional(S.NullOr(__S(1317, __c41, 5)).pipe(T.Body("dns_records"))),
+          lb: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          logs: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          organization: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          ssl: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          waf: S.optional(S.NullOr(__S(1317, __c41, 5))),
+          zoneSettings: S.optional(S.NullOr(__S(1317, __c41, 5)).pipe(T.Body("zone_settings"))),
+          zones: S.optional(S.NullOr(__S(1317, __c41, 5))),
+        }),
+      ).annotate({ identifier: "IamPermissions" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceGroupMeta" });
+    case 8:
+      return S.Array(__S(1280, __c40, 0));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          objects: __S(1320, __c41, 8),
+        }),
+      ).annotate({ identifier: "IamScope" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          meta: S.optional(S.NullOr(__S(1319, __c41, 7))),
+          name: S.optional(S.NullOr(S.String)),
+          scope: __S(1321, __c41, 9),
+        }),
+      ).annotate({ identifier: "ResourceGroup" });
+    case 11:
+      return S.Array(__S(1322, __c41, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          permissionGroups: S.optional(
+            S.NullOr(__S(386, __c12, 2)).pipe(T.Body("permission_groups")),
+          ),
+          resourceGroups: S.optional(
+            S.NullOr(__S(1323, __c41, 11)).pipe(T.Body("resource_groups")),
+          ),
+        }),
+      ).annotate({ identifier: "ListMemberPolicy" });
+    case 13:
+      return S.Array(__S(1324, __c41, 12));
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(S.NullOr(__S(1316, __c41, 4))),
+          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
+          id: S.optional(S.NullOr(S.String)),
+          permissions: S.optional(S.NullOr(__S(1318, __c41, 6))),
+          policies: S.optional(S.NullOr(__S(1325, __c41, 13))),
+          roles: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMembershipResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          membershipId: S.String.pipe(T.Label("membership_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/memberships/{membership_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMembershipLegacyRequest" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2088,109 +4962,52 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOrganizationResponse" });
-  }
-}
-function __c6(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cdnTraffic: S.optional(S.Boolean.pipe(T.Query("cdn_traffic"))),
-          since: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
+          identifier: S.String.pipe(T.Label()),
         })
-          .pipe(T.Http({ method: "GET", uri: "/user/spectrum_analytics/zones/report", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSpectrumAnalyticsZonesReportRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          all: S.Number,
-          egress: S.Number,
-          ingress: S.Number,
-        }),
-      ).annotate({ identifier: "GetSpectrumAnalyticsZonesReportResultItemTotalsBandwidth" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bandwidth: __S(193, __c6, 1),
-        }),
-      ).annotate({ identifier: "GetSpectrumAnalyticsZonesReportResultItemTotals" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          totals: __S(194, __c6, 2),
-          zoneId: S.String.pipe(T.Body("zone_id")),
-        }),
-      ).annotate({ identifier: "GetSpectrumAnalyticsZonesReportResultItem" });
-    case 4:
-      return S.Array(__S(195, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        __S(196, __c6, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSpectrumAnalyticsZonesReportResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/user/subscriptions", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/user/subscriptions/{identifier}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(__S(256, __c8, 0))),
-          currency: S.optional(S.NullOr(S.String)),
-          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
-          scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(928, __c29, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionsGetResultItemRatePlan" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
+          app: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          componentValues: S.optional(S.NullOr(__S(289, __c9, 1)).pipe(T.Body("component_values"))),
           currency: S.optional(S.NullOr(S.String)),
           currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
           currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
           frequency: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(225, __c7, 1)).pipe(T.Body("rate_plan"))),
+          ratePlan: S.optional(S.NullOr(__S(290, __c9, 2)).pipe(T.Body("rate_plan"))),
           state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SubscriptionsGetResultItem" });
-    case 3:
-      return S.Array(__S(226, __c7, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(227, __c7, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+          zone: S.optional(S.NullOr(__S(1473, __c46, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionResponse" });
   }
 }
-function __c8(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.String]);
+      return S.suspend(() =>
+        S.Struct({
+          installId: S.optional(S.NullOr(S.String).pipe(T.Body("install_id"))),
+        }),
+      ).annotate({ identifier: "GetSubscriptionResponseApp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BillSubsZone" });
   }
 }
-function __c9(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2202,23 +5019,23 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetTokenRequest" });
   }
 }
-function __c10(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          condition: S.optional(S.NullOr(__S(995, __c31, 3))),
+          condition: S.optional(S.NullOr(__S(417, __c13, 1))),
           creatorEmailAtCreation: S.optional(
             S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(1000, __c31, 8))),
+          policies: S.optional(S.NullOr(__S(421, __c13, 5))),
           provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
           provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
           status: S.optional(S.NullOr(S.String)),
@@ -2228,7 +5045,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetTokenResponse" });
   }
 }
-function __c11(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2238,196 +5055,225 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(384, __c12, 0))),
-          roles: S.optional(S.NullOr(__S(928, __c29, 0))),
-          status: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetResponseOrganizationsItem" });
-    case 1:
-      return S.Array(__S(416, __c13, 0));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          email: S.String,
-          betas: S.optional(S.NullOr(__S(928, __c29, 0))),
-          country: S.optional(S.NullOr(S.String)),
-          firstName: S.optional(S.NullOr(S.String).pipe(T.Body("first_name"))),
-          hasBusinessZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_business_zones"))),
-          hasEnterpriseZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_enterprise_zones"))),
-          hasProZones: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_pro_zones"))),
-          lastName: S.optional(S.NullOr(S.String).pipe(T.Body("last_name"))),
-          organizations: S.optional(S.NullOr(__S(417, __c13, 1))),
-          suspended: S.optional(S.NullOr(S.Boolean)),
-          telephone: S.optional(S.NullOr(S.String)),
-          twoFactorAuthenticationEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("two_factor_authentication_enabled")),
-          ),
-          twoFactorAuthenticationLocked: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("two_factor_authentication_locked")),
-          ),
-          zipcode: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUserResponse" });
-  }
-}
-function __c15(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditLogsListRequestAction" });
+      ).annotate({ identifier: "ListAuditLogsRequestAction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
           ip: S.optional(S.String),
+          email: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditLogsListRequestActor" });
+      ).annotate({ identifier: "ListAuditLogsRequestActor" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditLogsListRequestZone" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String.pipe(T.Query())),
-          action: S.optional(__S(480, __c15, 0).pipe(T.DeepQuery("action"))),
-          actor: S.optional(__S(481, __c15, 1).pipe(T.DeepQuery("actor"))),
+          export: S.optional(S.Boolean.pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          export: S.optional(S.Boolean.pipe(T.Query())),
-          hideUserLogs: S.optional(S.Boolean.pipe(T.Query("hide_user_logs"))),
-          page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          since: S.optional(S.String.pipe(T.Query())),
-          zone: S.optional(__S(482, __c15, 2).pipe(T.DeepQuery("zone"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          hideUserLogs: S.optional(S.Boolean.pipe(T.Query("hide_user_logs"))),
+          action: S.optional(__S(1600, __c50, 0).pipe(T.DeepQuery("action"))),
+          actor: S.optional(__S(1601, __c50, 1).pipe(T.DeepQuery("actor"))),
+          zone: S.optional(__S(1632, __c51, 0).pipe(T.DeepQuery("zone"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/user/audit_logs", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuditLogsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "AaaMessage" });
     case 4:
+      return S.Array(__S(1603, __c50, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           result: S.optional(S.NullOr(S.Boolean)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AuditLogsListResultItemAction" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.NullOr(S.String)),
-          ip: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AuditLogsListResultItemActor" });
+      ).annotate({ identifier: "AuditLogsAction" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          email: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          ip: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AuditLogsListResultItemOwner" });
+      ).annotate({ identifier: "AuditLogsActor" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AuditLogsListResultItemResource" });
+      ).annotate({ identifier: "AuditLogsOwner" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          action: S.optional(S.NullOr(__S(484, __c15, 4))),
-          actor: S.optional(S.NullOr(__S(485, __c15, 5))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuditLogsResource" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(__S(1605, __c50, 5))),
+          actor: S.optional(S.NullOr(__S(1606, __c50, 6))),
+          id: S.optional(S.NullOr(S.String)),
           interface: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(S.Unknown)),
           newValue: S.optional(S.NullOr(S.String)),
           oldValue: S.optional(S.NullOr(S.String)),
-          owner: S.optional(S.NullOr(__S(486, __c15, 6))),
-          resource: S.optional(S.NullOr(__S(487, __c15, 7))),
+          owner: S.optional(S.NullOr(__S(1607, __c50, 7))),
+          resource: S.optional(S.NullOr(__S(1608, __c50, 8))),
           when: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AuditLogsListResultItem" });
-    case 9:
-      return S.Array(__S(488, __c15, 8));
+      ).annotate({ identifier: "AuditLogs" });
     case 10:
+      return S.Array(__S(1609, __c50, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          result: __S(489, __c15, 9).pipe(T.EnvelopePayload()),
+          errors: S.optional(S.NullOr(__S(1604, __c50, 4))),
+          messages: S.optional(S.NullOr(__S(1604, __c50, 4))),
+          result: S.optional(S.NullOr(__S(1610, __c50, 10))),
+          success: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "AuditLogsResponseCollectionResult2" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(1604, __c50, 4),
+          messages: __S(1604, __c50, 4),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "ApiResponseCommon" });
+    case 13:
+      return S.Union([__S(1611, __c50, 11), __S(1612, __c50, 12)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1613, __c50, 13).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAuditLogsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String.pipe(T.Query())),
-          occurredAt: S.optional(S.String.pipe(T.Query("occurred_at"))),
-          order: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListAuditLogsRequestZone" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          occurredAt: S.optional(S.String.pipe(T.Query("occurred_at"))),
           type: S.optional(S.String.pipe(T.Query())),
+          action: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/user/billing/history", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBillingHistoriesRequest" });
+      ).annotate({ identifier: "ListBillingHistoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "BillingHistoryListResultItemZone" });
+      ).annotate({ identifier: "SchemasZone" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           action: S.String,
           amount: S.Number,
           currency: S.String,
           description: S.String,
+          id: S.String,
           occurredAt: S.String.pipe(T.Body("occurred_at")),
           type: S.String,
-          zone: __S(513, __c16, 1),
+          zone: __S(1665, __c52, 1),
         }),
-      ).annotate({ identifier: "BillingHistoryListResultItem" });
+      ).annotate({ identifier: "BillingHistory" });
     case 3:
-      return S.Array(__S(514, __c16, 2));
+      return S.Array(__S(1666, __c52, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(515, __c16, 3).pipe(T.EnvelopePayload()),
+          result: __S(1667, __c52, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBillingHistoriesResponse" });
+      ).annotate({ identifier: "ListBillingHistoryResponse" });
   }
 }
-function __c17(j: number): any {
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFirewallAccessRulesRequestConfiguration" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String.pipe(T.Query())),
+          notes: S.optional(S.String.pipe(T.Query())),
+          match: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          configuration: S.optional(__S(1696, __c53, 0).pipe(T.DeepQuery("configuration"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/firewall/access_rules/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListFirewallAccessRulesRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowedModes: __S(2528, __c79, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(2657, __c83, 1),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          notes: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "FirewallRule" });
+    case 3:
+      return S.Array(__S(1698, __c53, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1699, __c53, 3).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListFirewallAccessRulesResponse" });
+  }
+}
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2438,43 +5284,249 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invitedMemberId: S.String.pipe(T.Body("invited_member_id")),
-          organizationId: S.String.pipe(T.Body("organization_id")),
-          id: S.optional(S.NullOr(S.String)),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           invitedBy: S.optional(S.NullOr(S.String).pipe(T.Body("invited_by"))),
           invitedMemberEmail: S.optional(S.NullOr(S.String).pipe(T.Body("invited_member_email"))),
+          invitedMemberId: S.NullOr(S.String).pipe(T.Body("invited_member_id")),
           invitedOn: S.optional(S.NullOr(S.String).pipe(T.Body("invited_on"))),
+          organizationId: S.String.pipe(T.Body("organization_id")),
           organizationIsEnforcingTwofactor: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("organization_is_enforcing_twofactor")),
           ),
           organizationName: S.optional(S.NullOr(S.String).pipe(T.Body("organization_name"))),
-          roles: S.optional(S.NullOr(__S(928, __c29, 0))),
+          roles: S.optional(S.NullOr(__S(2560, __c80, 0))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InvitesListResultItem" });
+      ).annotate({ identifier: "UserInvite" });
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(546, __c17, 2).pipe(T.EnvelopePayload()),
+          result: __S(1730, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInvitesResponse" });
   }
 }
-function __c18(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.String.pipe(T.Query())),
-          match: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/user/load_balancers/monitors/{monitor_id}/references",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerMonitorReferencesRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceType: S.optional(S.NullOr(S.String).pipe(T.Body("reference_type"))),
+          resourceId: S.optional(S.NullOr(S.String).pipe(T.Body("resource_id"))),
+          resourceName: S.optional(S.NullOr(S.String).pipe(T.Body("resource_name"))),
+          resourceType: S.optional(S.NullOr(S.String).pipe(T.Body("resource_type"))),
+        }),
+      ).annotate({ identifier: "ListLoadBalancerMonitorReferencesResponseResultItem" });
+    case 1:
+      return S.Array(__S(1792, __c56, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(1793, __c56, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerMonitorReferencesResponse" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({})
+          .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/monitors", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerMonitorsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allowInsecure: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.NullOr(S.String)),
+          expectedBody: S.optional(S.NullOr(S.String).pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.NullOr(S.String).pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.NullOr(S.Boolean).pipe(T.Body("follow_redirects"))),
+          header: S.optional(S.NullOr(__S(2720, __c85, 0))),
+          interval: S.optional(S.NullOr(S.Number)),
+          method: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.NullOr(S.String).pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.NullOr(S.Number)),
+          timeout: S.optional(S.NullOr(S.Number)),
+          type: S.optional(S.NullOr(S.String)),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "LoadBalancingMonitor" });
+    case 2:
+      return S.Array(__S(1825, __c57, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(1826, __c57, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerMonitorsResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/user/load_balancers/pools/{pool_id}/references",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerPoolReferencesRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/pools", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerPoolsRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subdivisionCode: S.optional(S.String.pipe(T.Query("subdivision_code"))),
+          countryCode: S.optional(S.String.pipe(T.Query("country_code"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/load_balancers/regions", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancerRegionsRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          until: S.optional(S.String.pipe(T.Query())),
+          poolName: S.optional(S.String.pipe(T.Query("pool_name"))),
+          originHealthy: S.optional(S.Boolean.pipe(T.Query("origin_healthy"))),
+          poolId: S.optional(S.String.pipe(T.Query("pool_id"))),
+          since: S.optional(S.String.pipe(T.Query())),
+          originName: S.optional(S.String.pipe(T.Query("origin_name"))),
+          poolHealthy: S.optional(S.Boolean.pipe(T.Query("pool_healthy"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/load_balancing_analytics/events", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancingAnalyticsEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.NullOr(S.String)),
+          changed: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          failureReason: S.optional(S.NullOr(S.String).pipe(T.Body("failure_reason"))),
+          healthy: S.optional(S.NullOr(S.Boolean)),
+          ip: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OriginAnalytics" });
+    case 2:
+      return S.Array(__S(1953, __c61, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.Number)),
+          origins: S.optional(S.NullOr(__S(1954, __c61, 2))),
+          pool: S.optional(S.NullOr(S.Unknown)),
+          timestamp: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "LoadBalancingAnalytics" });
+    case 4:
+      return S.Array(__S(1955, __c61, 3));
+    case 5:
+      return S.suspend(() =>
+        __S(1956, __c61, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancingAnalyticsEventsResponse" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          account: S.optional(__S(1632, __c51, 0).pipe(T.DeepQuery("account"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/memberships", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMembershipsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(S.NullOr(__S(1316, __c41, 4))),
+          apiAccessEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("api_access_enabled"))),
+          id: S.optional(S.NullOr(S.String)),
+          permissions: S.optional(S.NullOr(__S(1318, __c41, 6))),
+          policies: S.optional(S.NullOr(__S(1325, __c41, 13))),
+          roles: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          status: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MembershipWithPolicies" });
+    case 2:
+      return S.Array(__S(1985, __c62, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1986, __c62, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMembershipsResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          match: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/user/organizations", code: 200 }))
@@ -2483,13 +5535,51 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(417, __c13, 1).pipe(T.EnvelopePayload()),
+          result: __S(897, __c28, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOrganizationsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/user/subscriptions", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSubscriptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          componentValues: S.optional(S.NullOr(__S(289, __c9, 1)).pipe(T.Body("component_values"))),
+          currency: S.optional(S.NullOr(S.String)),
+          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
+          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
+          frequency: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          price: S.optional(S.NullOr(S.Number)),
+          ratePlan: S.optional(S.NullOr(__S(290, __c9, 2)).pipe(T.Body("rate_plan"))),
+          state: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.NullOr(__S(1473, __c46, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionV2" });
+    case 2:
+      return S.Array(__S(2049, __c64, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2050, __c64, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSubscriptionsResponse" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2503,52 +5593,42 @@ function __c19(j: number): any {
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantContacts" });
+      ).annotate({ identifier: "LegacyTenantContacts" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          primary: S.String,
-          secondary: S.String,
+          primary: S.NullOr(S.String),
+          secondary: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantMetadataDnsNsPool" });
+      ).annotate({ identifier: "LegacyTenantMetadataDnsNsPool" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nsPool: __S(610, __c19, 2).pipe(T.Body("ns_pool")),
+          nsPool: __S(2082, __c65, 2).pipe(T.Body("ns_pool")),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantMetadataDns" });
+      ).annotate({ identifier: "LegacyTenantMetadataDns" });
     case 4:
       return S.Record(S.String, S.Unknown);
     case 5:
-      return S.Union([S.String, S.Number, S.Boolean, __S(612, __c19, 4), __S(384, __c12, 0)]);
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2086, __c65, 6)));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: __S(613, __c19, 5),
-        }),
-      ).annotate({
-        identifier: "TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemAllocation",
-      });
+      return S.Union([S.Boolean, S.Number, S.String, __S(2084, __c65, 4), __S(2085, __c65, 5)]);
     case 7:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
+          type: S.String,
+          value: __S(2086, __c65, 6),
         }),
-      ).annotate({
-        identifier: "TenantsListResultItemTenantMetadataInnateAccountEntitlementsItemFeature",
-      });
+      ).annotate({ identifier: "UserTenantAllocation" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          allocation: __S(614, __c19, 6),
-          feature: __S(615, __c19, 7),
+          allocation: __S(2087, __c65, 7),
+          feature: __S(1280, __c40, 0),
         }),
-      ).annotate({
-        identifier: "TenantsListResultItemTenantMetadataInnateAccountEntitlementsItem",
-      });
+      ).annotate({ identifier: "UserTenantEntitlement" });
     case 9:
-      return S.Array(__S(616, __c19, 8));
+      return S.Array(__S(2088, __c65, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -2557,22 +5637,22 @@ function __c19(j: number): any {
             S.NullOr(S.String).pipe(T.Body("configuration_account")),
           ),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
-          dns: S.optional(S.NullOr(__S(611, __c19, 3))),
-          flags: S.optional(S.NullOr(__S(960, __c30, 0))),
+          dns: S.optional(S.NullOr(__S(2083, __c65, 3))),
+          flags: S.optional(S.NullOr(__S(64, __c2, 0))),
           innateAccountEntitlements: S.optional(
-            S.NullOr(__S(617, __c19, 9)).pipe(T.Body("innate_account_entitlements")),
+            S.NullOr(__S(2089, __c65, 9)).pipe(T.Body("innate_account_entitlements")),
           ),
           tenantEntitlements: S.optional(
-            S.NullOr(__S(617, __c19, 9)).pipe(T.Body("tenant_entitlements")),
+            S.NullOr(__S(2089, __c65, 9)).pipe(T.Body("tenant_entitlements")),
           ),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantMetadata" });
+      ).annotate({ identifier: "LegacyTenantMetadata" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          choices: S.optional(S.NullOr(__S(612, __c19, 4))),
+          choices: S.optional(S.NullOr(__S(2084, __c65, 4))),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantNetwork" });
+      ).annotate({ identifier: "LegacyTenantNetwork" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -2580,58 +5660,58 @@ function __c19(j: number): any {
           memberStatus: S.String.pipe(T.Body("member_status")),
           memberTag: S.String.pipe(T.Body("member_tag")),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantUnitsItemUnitMembershipsItem" });
+      ).annotate({ identifier: "TenantUnitMembership" });
     case 13:
-      return S.Array(__S(620, __c19, 12));
+      return S.Array(__S(2092, __c65, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          unitMemberships: __S(621, __c19, 13).pipe(T.Body("unit_memberships")),
+          unitMemberships: S.NullOr(__S(2093, __c65, 13)).pipe(T.Body("unit_memberships")),
           unitMetadata: S.Unknown.pipe(T.Body("unit_metadata")),
           unitName: S.String.pipe(T.Body("unit_name")),
           unitStatus: S.String.pipe(T.Body("unit_status")),
           unitTag: S.String.pipe(T.Body("unit_tag")),
         }),
-      ).annotate({ identifier: "TenantsListResultItemTenantUnitsItem" });
+      ).annotate({ identifier: "TenantUnit" });
     case 15:
-      return S.Array(__S(622, __c19, 14));
+      return S.Array(__S(2094, __c65, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           showOrgsUi: S.Boolean.pipe(T.Body("show_orgs_ui")),
           showTenantsUi: S.Boolean.pipe(T.Body("show_tenants_ui")),
         }),
-      ).annotate({ identifier: "TenantsListResultItemUiFlags" });
+      ).annotate({ identifier: "LegacyTenantUiFlags" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           cdate: S.String,
-          customerId: S.String.pipe(T.Body("customer_id")),
+          customerId: S.NullOr(S.String).pipe(T.Body("customer_id")),
           edate: S.String,
-          tenantContacts: __S(609, __c19, 1).pipe(T.Body("tenant_contacts")),
-          tenantLabels: __S(928, __c29, 0).pipe(T.Body("tenant_labels")),
-          tenantMetadata: __S(618, __c19, 10).pipe(T.Body("tenant_metadata")),
+          tenantContacts: __S(2081, __c65, 1).pipe(T.Body("tenant_contacts")),
+          tenantLabels: S.NullOr(__S(2560, __c80, 0)).pipe(T.Body("tenant_labels")),
+          tenantMetadata: __S(2090, __c65, 10).pipe(T.Body("tenant_metadata")),
           tenantName: S.String.pipe(T.Body("tenant_name")),
-          tenantNetwork: __S(619, __c19, 11).pipe(T.Body("tenant_network")),
+          tenantNetwork: __S(2091, __c65, 11).pipe(T.Body("tenant_network")),
           tenantStatus: S.String.pipe(T.Body("tenant_status")),
           tenantTag: S.String.pipe(T.Body("tenant_tag")),
           tenantType: S.String.pipe(T.Body("tenant_type")),
-          tenantUnits: __S(623, __c19, 15).pipe(T.Body("tenant_units")),
-          uiFlags: __S(624, __c19, 16).pipe(T.Body("ui_flags")),
+          tenantUnits: S.NullOr(__S(2095, __c65, 15)).pipe(T.Body("tenant_units")),
+          uiFlags: __S(2096, __c65, 16).pipe(T.Body("ui_flags")),
         }),
-      ).annotate({ identifier: "TenantsListResultItem" });
+      ).annotate({ identifier: "LegacyTenant" });
     case 18:
-      return S.Array(__S(625, __c19, 17));
+      return S.Array(__S(2097, __c65, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          result: __S(626, __c19, 18).pipe(T.EnvelopePayload()),
+          result: __S(2098, __c65, 18).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTenantsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2643,37 +5723,35 @@ function __c20(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokenPermissionGroupsRequest" });
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           category: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           isSelectable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_selectable"))),
           name: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(__S(641, __c20, 1))),
+          scopes: S.optional(S.NullOr(__S(2528, __c79, 0))),
         }),
-      ).annotate({ identifier: "TokensPermissionGroupsListResultItem" });
+      ).annotate({ identifier: "ListTokenPermissionGroupsResponseResultItem" });
+    case 2:
+      return S.Array(__S(2113, __c66, 1));
     case 3:
-      return S.Array(__S(642, __c20, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(643, __c20, 3).pipe(T.EnvelopePayload()),
+          result: __S(2114, __c66, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokenPermissionGroupsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          direction: S.optional(S.String.pipe(T.Query())),
-          includeExpired: S.optional(S.Boolean.pipe(T.Query("include_expired"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          direction: S.optional(S.String.pipe(T.Query())),
+          includeExpired: S.optional(S.Boolean.pipe(T.Query("include_expired"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/user/tokens", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2681,37 +5759,37 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          condition: S.optional(S.NullOr(__S(995, __c31, 3))),
+          condition: S.optional(S.NullOr(__S(417, __c13, 1))),
           creatorEmailAtCreation: S.optional(
             S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.optional(S.NullOr(S.String)),
           issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
           lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(1000, __c31, 8))),
+          policies: S.optional(S.NullOr(__S(421, __c13, 5))),
           provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
           provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
           status: S.optional(S.NullOr(S.String)),
           tokenPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("token_prefix"))),
           tokenSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("token_suffix"))),
         }),
-      ).annotate({ identifier: "TokensListResultItem" });
+      ).annotate({ identifier: "TokenBase" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(674, __c21, 2).pipe(T.EnvelopePayload()),
+          result: __S(2146, __c67, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListTokensResponse" });
   }
 }
-function __c22(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2721,52 +5799,10 @@ function __c22(j: number): any {
         })
           .pipe(T.Http({ method: "PATCH", uri: "/user/invites/{invite_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchInviteRequest" });
+      ).annotate({ identifier: "RespondInviteRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          country: S.optional(S.String),
-          firstName: S.optional(S.String.pipe(T.Body("first_name"))),
-          lastName: S.optional(S.String.pipe(T.Body("last_name"))),
-          telephone: S.optional(S.String),
-          zipcode: S.optional(S.String),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/user", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchUserRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(__S(256, __c8, 0)),
-          currency: S.optional(S.String),
-          externallyManaged: S.optional(S.Boolean.pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.Boolean.pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.String.pipe(T.Body("public_name"))),
-          scope: S.optional(S.String),
-          sets: S.optional(__S(928, __c29, 0)),
-        }),
-      ).annotate({ identifier: "SubscriptionsUpdateRequestRatePlan" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          identifier: S.String.pipe(T.Label()),
-          frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(768, __c24, 0).pipe(T.Body("rate_plan"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/user/subscriptions/{identifier}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutSubscriptionRequest" });
-  }
-}
-function __c25(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2775,7 +5811,7 @@ function __c25(j: number): any {
         })
           .pipe(T.Http({ method: "PUT", uri: "/user/tokens/{token_id}/value", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutTokenValueRequest" });
+      ).annotate({ identifier: "RollTokenRequest" });
     case 1:
       return S.suspend(() =>
         S.String.pipe(
@@ -2783,20 +5819,110 @@ function __c25(j: number): any {
           T.SensitiveValue({}),
           T.KeyDictionary(KEY_DICTIONARY),
         ),
-      ).annotate({ identifier: "PutTokenValueResponse" });
+      ).annotate({ identifier: "RollTokenResponse" });
   }
 }
-function __c26(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.String),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(2720, __c85, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({ method: "PUT", uri: "/user/load_balancers/monitors/{monitor_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateLoadBalancerMonitorRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          poolId: S.String.pipe(T.Label("pool_id")),
+          checkRegions: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("check_regions"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          healthSources: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("health_sources"))),
+          latitude: S.optional(S.Number),
+          loadShedding: S.optional(S.NullOr(__S(2464, __c77, 0)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.Number),
+          minimumOrigins: S.optional(S.Number.pipe(T.Body("minimum_origins"))),
+          monitor: S.optional(S.String),
+          monitorGroup: S.optional(S.String.pipe(T.Body("monitor_group"))),
+          name: S.String,
+          networks: S.optional(__S(2560, __c80, 0)),
+          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(2466, __c77, 2)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(2467, __c77, 3)).pipe(T.Body("origin_steering"))),
+          origins: __S(161, __c5, 1),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/user/load_balancers/pools/{pool_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateLoadBalancerPoolRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          membershipId: S.String.pipe(T.Label("membership_id")),
+          status: S.String,
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/memberships/{membership_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateMembershipRequest" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String.pipe(T.Label()),
+          app: S.optional(__S(320, __c10, 0)),
+          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
+          frequency: S.optional(S.String),
+          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
+          zone: S.optional(__S(321, __c10, 1)),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/user/subscriptions/{identifier}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSubscriptionRequest" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tokenId: S.String.pipe(T.Label("token_id")),
-          name: S.String,
-          policies: __S(1028, __c32, 4),
-          condition: S.optional(__S(1030, __c32, 6)),
+          condition: S.optional(__S(417, __c13, 1)),
           expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
+          name: S.String,
           notBefore: S.optional(S.String.pipe(T.Body("not_before"))),
+          policies: __S(452, __c14, 4),
           status: S.optional(S.String),
         })
           .pipe(T.Http({ method: "PUT", uri: "/user/tokens/{token_id}", code: 200 }))
@@ -2804,7 +5930,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c27(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2815,206 +5941,241 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          status: S.String,
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
+          id: S.String,
           notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
+          status: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerifyTokenResponse" });
   }
 }
-function __c28(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          policies: __S(1028, __c32, 4),
-          condition: S.optional(__S(1030, __c32, 6)),
-          expiresOn: S.optional(S.String.pipe(T.Body("expires_on"))),
-          notBefore: S.optional(S.String.pipe(T.Body("not_before"))),
+          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
         })
-          .pipe(T.Http({ method: "POST", uri: "/user/tokens", code: 200 }))
+          .pipe(T.Http({ method: "PATCH", uri: "/user/load_balancers/pools", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTokenRequest" });
+      ).annotate({ identifier: "BulkEditLoadBalancerPoolsRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultPercent: S.optional(S.NullOr(S.Number).pipe(T.Body("default_percent"))),
+          defaultPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("default_policy"))),
+          mode: S.optional(S.NullOr(S.String)),
+          scalingFactor: S.optional(S.NullOr(S.Number).pipe(T.Body("scaling_factor"))),
+          sessionPercent: S.optional(S.NullOr(S.Number).pipe(T.Body("session_percent"))),
+          sessionPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("session_policy"))),
+          targetLoad: S.optional(S.NullOr(S.Number).pipe(T.Body("target_load"))),
+        }),
+      ).annotate({ identifier: "LoadShedding" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          condition: S.optional(S.NullOr(__S(995, __c31, 3))),
-          creatorEmailAtCreation: S.optional(
-            S.NullOr(S.String).pipe(T.Body("creator_email_at_creation")),
-          ),
-          expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
-          issuedOn: S.optional(S.NullOr(S.String).pipe(T.Body("issued_on"))),
-          lastUsedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_used_on"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          disable: S.optional(S.NullOr(S.Boolean)),
+          healthy: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "FilterOptions" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.optional(S.NullOr(__S(2465, __c77, 1))),
+          pool: S.optional(S.NullOr(__S(2465, __c77, 1))),
+        }),
+      ).annotate({ identifier: "NotificationFilter" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OriginSteering" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.NullOr(__S(2560, __c80, 0)).pipe(T.Body("Host"))),
+        }),
+      ).annotate({ identifier: "SchemasHeader" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.NullOr(S.String)),
+          disabledAt: S.optional(S.NullOr(S.String).pipe(T.Body("disabled_at"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          flattenCname: S.optional(S.NullOr(S.Boolean).pipe(T.Body("flatten_cname"))),
+          header: S.optional(S.NullOr(__S(2468, __c77, 4))),
           name: S.optional(S.NullOr(S.String)),
-          notBefore: S.optional(S.NullOr(S.String).pipe(T.Body("not_before"))),
-          policies: S.optional(S.NullOr(__S(1000, __c31, 8))),
-          provisionerId: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_id"))),
-          provisionerType: S.optional(S.NullOr(S.String).pipe(T.Body("provisioner_type"))),
-          status: S.optional(S.NullOr(S.String)),
-          tokenPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("token_prefix"))),
-          tokenSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("token_suffix"))),
-          value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTokenResponse" });
+          port: S.optional(S.NullOr(S.Number)),
+          virtualNetworkId: S.optional(S.NullOr(S.String).pipe(T.Body("virtual_network_id"))),
+          weight: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "LoadBalancingOrigin" });
+    case 6:
+      return S.Array(__S(2469, __c77, 5));
   }
 }
-function __c29(j: number): any {
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          checkRegions: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("check_regions"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          disabledAt: S.optional(S.NullOr(S.String).pipe(T.Body("disabled_at"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          healthSources: S.optional(S.NullOr(__S(2528, __c79, 0)).pipe(T.Body("health_sources"))),
+          id: S.optional(S.NullOr(S.String)),
+          latitude: S.optional(S.NullOr(S.Number)),
+          loadShedding: S.optional(S.NullOr(__S(2464, __c77, 0)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.NullOr(S.Number)),
+          minimumOrigins: S.optional(S.NullOr(S.Number).pipe(T.Body("minimum_origins"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          monitor: S.optional(S.NullOr(S.String)),
+          monitorGroup: S.optional(S.NullOr(S.String).pipe(T.Body("monitor_group"))),
+          name: S.optional(S.NullOr(S.String)),
+          networks: S.optional(S.NullOr(__S(2560, __c80, 0))),
+          notificationEmail: S.optional(S.NullOr(S.String).pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(2466, __c77, 2)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(2467, __c77, 3)).pipe(T.Body("origin_steering"))),
+          origins: S.optional(S.NullOr(__S(2470, __c77, 6))),
+        }),
+      ).annotate({ identifier: "LoadBalancingPool" });
+    case 1:
+      return S.Array(__S(2496, __c78, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(2497, __c78, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkEditLoadBalancerPoolsResponse" });
+  }
+}
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c30(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
-function __c31(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, __S(960, __c30, 0)]);
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(2657, __c83, 1),
+          mode: S.String,
+          notes: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/user/firewall/access_rules/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFirewallAccessRuleRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowedModes: __S(2528, __c79, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(2657, __c83, 1),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          notes: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFirewallAccessRuleResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "IpConfiguration" });
     case 1:
-      return S.Record(S.String, __S(992, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          in: S.optional(S.NullOr(__S(928, __c29, 0))),
-          notIn: S.optional(S.NullOr(__S(928, __c29, 0)).pipe(T.Body("not_in"))),
-        }),
-      ).annotate({ identifier: "TokensCreateResponseConditionRequestIp" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          requestIp: S.optional(S.NullOr(__S(994, __c31, 2)).pipe(T.Body("request_ip"))),
-        }),
-      ).annotate({ identifier: "TokensCreateResponseCondition" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.optional(S.NullOr(S.String)),
-          deprecated: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          editable: S.optional(S.NullOr(S.String)),
-          eolAt: S.optional(S.NullOr(S.String).pipe(T.Body("eol_at"))),
-          label: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(S.String)),
-          visibility: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TokensCreateResponsePoliciesItemPermissionGroupsItemMeta" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          meta: S.optional(S.NullOr(__S(996, __c31, 4))),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TokensCreateResponsePoliciesItemPermissionGroupsItem" });
-    case 6:
-      return S.Array(__S(997, __c31, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          effect: S.String,
-          permissionGroups: __S(998, __c31, 6).pipe(T.Body("permission_groups")),
-          resources: __S(993, __c31, 1),
-        }),
-      ).annotate({ identifier: "TokensCreateResponsePoliciesItem" });
-    case 8:
-      return S.Array(__S(999, __c31, 7));
+      return S.Union([
+        __S(2656, __c83, 0),
+        __S(2656, __c83, 0),
+        __S(2656, __c83, 0),
+        __S(2656, __c83, 0),
+        __S(2656, __c83, 0),
+      ]);
   }
 }
-function __c32(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          deprecated: S.optional(S.String),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
           description: S.optional(S.String),
-          editable: S.optional(S.String),
-          eolAt: S.optional(S.String.pipe(T.Body("eol_at"))),
-          label: S.optional(S.String),
-          scopes: S.optional(S.String),
-          visibility: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TokensCreateRequestPoliciesItemPermissionGroupsItemMeta" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          meta: S.optional(__S(1024, __c32, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TokensCreateRequestPoliciesItemPermissionGroupsItem" });
-    case 2:
-      return S.Array(__S(1025, __c32, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          effect: S.String,
-          permissionGroups: __S(1026, __c32, 2).pipe(T.Body("permission_groups")),
-          resources: __S(993, __c31, 1),
-        }),
-      ).annotate({ identifier: "TokensCreateRequestPoliciesItem" });
-    case 4:
-      return S.Array(__S(1027, __c32, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          in: S.optional(__S(928, __c29, 0)),
-          notIn: S.optional(__S(928, __c29, 0).pipe(T.Body("not_in"))),
-        }),
-      ).annotate({ identifier: "TokensCreateRequestConditionRequestIp" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          requestIp: S.optional(__S(1029, __c32, 5).pipe(T.Body("request_ip"))),
-        }),
-      ).annotate({ identifier: "TokensCreateRequestCondition" });
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(2720, __c85, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/user/load_balancers/monitors", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLoadBalancerMonitorRequest" });
   }
 }
-function __c33(j: number): any {
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(2560, __c80, 0));
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationId: S.String.pipe(T.Label("organization_id")),
-        })
-          .pipe(
-            T.Http({ method: "DELETE", uri: "/user/organizations/{organization_id}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteOrganizationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          allowInsecure: S.optional(S.NullOr(S.Boolean).pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.NullOr(S.Number).pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.NullOr(S.String)),
+          expectedBody: S.optional(S.NullOr(S.String).pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.NullOr(S.String).pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.NullOr(S.Boolean).pipe(T.Body("follow_redirects"))),
+          header: S.optional(S.NullOr(__S(2720, __c85, 0))),
+          interval: S.optional(S.NullOr(S.Number)),
+          method: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.NullOr(S.String).pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.NullOr(S.Number)),
+          timeout: S.optional(S.NullOr(S.Number)),
+          type: S.optional(S.NullOr(S.String)),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteOrganizationResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          identifier: S.String.pipe(T.Label()),
-        })
-          .pipe(T.Http({ method: "DELETE", uri: "/user/subscriptions/{identifier}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSubscriptionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.optional(S.NullOr(S.String).pipe(T.Body("subscription_id"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSubscriptionResponse" });
+      ).annotate({ identifier: "CreateLoadBalancerMonitorResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

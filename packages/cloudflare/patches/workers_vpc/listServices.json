@@ -1,0 +1,14 @@
+{
+  "description": "Align connectivity#DirectoryServicesList with distilled cloudflare/connectivity listDirectoryServices",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#ListServices/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_vpc#Forbidden"
+        }
+      ]
+    }
+  ]
+}

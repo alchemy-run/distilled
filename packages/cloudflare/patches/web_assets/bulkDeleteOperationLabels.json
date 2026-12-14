@@ -1,0 +1,13 @@
+{
+  "description": "Align api_gateway#OperationsLabelsBulkDelete with distilled cloudflare/api-gateway bulkDeleteOperationLabels",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#BulkDeleteOperationLabels/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

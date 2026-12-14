@@ -1,0 +1,20 @@
+{
+  "description": "Align workers#ObservabilityDestinationsUpdate with distilled cloudflare/workers patchObservabilityDestination",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#UpdateDestination/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#ObservabilityDestinationNotFound"
+        },
+        {
+          "target": "com.cloudflare.observability#ObservabilityDestinationPreflightFailed"
+        },
+        {
+          "target": "com.cloudflare.observability#Forbidden"
+        }
+      ]
+    }
+  ]
+}

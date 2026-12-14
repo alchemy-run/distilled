@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#TunnelsWarpConnectorConnectionsGet with distilled cloudflare/zero-trust getTunnelWarpConnectorConnection",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#ListNodeConnections/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

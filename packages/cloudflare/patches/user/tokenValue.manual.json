@@ -3,17 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.user#CreateTokenResponse/members/value/traits/smithy.api#sensitive",
-      "value": {}
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#PutTokenValueResponse/members/result/target",
-      "value": "smithy.api#String"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.user#PutTokenValueResponse/members/result/traits/smithy.api#sensitive",
+      "path": "/shapes/com.cloudflare.user#RollTokenResponse/members/result/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

@@ -1,0 +1,20 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpPortalsUpdate with distilled cloudflare/zero-trust updateAccessAiControlMcpPortal",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#UpdatePortal/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpPortalNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#McpPortalHostnameInUse"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

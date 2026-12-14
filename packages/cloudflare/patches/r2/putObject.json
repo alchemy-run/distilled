@@ -1,0 +1,29 @@
+{
+  "description": "Align r2#BucketsObjectsUpload with distilled cloudflare/r2 uploadBucketObject, and type the missing-bucket rejection",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#PutObjectRequest/members/object_key",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/object_name"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.r2#PutObject/traits/smithy.api#http/uri",
+      "value": "/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#PutObject/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#PutObjectRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/jurisdiction"
+    }
+  ]
+}

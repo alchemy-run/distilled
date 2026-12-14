@@ -1,0 +1,59 @@
+{
+  "description": "Align workers_for_platforms#DispatchNamespacesScriptsUpdate with distilled cloudflare/workers-for-platforms putDispatchNamespaceScript",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScript/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#SecretsStoreBindingNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#KVNamespaceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#R2BucketNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#D1DatabaseNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#QueueNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#ServiceBindingNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectClassNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#HyperdriveConfigNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#VectorizeIndexNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#MtlsCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#UnknownWorkerEntrypoint"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectNamespaceNameInUse"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectExportsOrphaned"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#DurableObjectRenamedToOccupied"
+        }
+      ]
+    }
+  ]
+}

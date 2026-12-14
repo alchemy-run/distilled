@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { credentials } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import { createSubscription } from "../src/services/queues.ts";
-import { getScriptEventTriggers, putScriptEventTriggers } from "../src/services/workers.ts";
+import { getTrigger, replaceTrigger } from "../src/services/workflows.ts";
 
 const envelope = (result: unknown) =>
   JSON.stringify({ success: true, errors: [], messages: [], result });
@@ -24,7 +24,7 @@ const bodyOf = (request: { body: { _tag: string; body?: unknown } }) =>
 describe("Worker event triggers", () => {
   test("reads a script's triggers, as the live API answers them", async () => {
     const { strict } = await runValidationModes(
-      getScriptEventTriggers({
+      getTrigger({
         accountId: "account",
         scriptName: "ci-worker",
       }).pipe(Retry.none, Effect.provide(credentials({ apiToken: Redacted.make("test") }))),
@@ -43,7 +43,7 @@ describe("Worker event triggers", () => {
         triggers: [
           {
             type: "cf.artifacts.repo.pushed",
-            filter: { namespace: "ns", repoName: "repo" },
+            filter: { namespace: "ns", repo_name: "repo" },
             targets: [{ workflowName: "ci", scriptName: "ci-worker" }],
           },
         ],
@@ -53,13 +53,13 @@ describe("Worker event triggers", () => {
 
   test("replaces them with the list as the body, in wire names", async () => {
     const { strict } = await runValidationModes(
-      putScriptEventTriggers({
+      replaceTrigger({
         accountId: "account",
         scriptName: "ci-worker",
         body: [
           {
             type: "cf.artifacts.repo.pushed",
-            filter: { namespace: "ns", repoName: "repo" },
+            filter: { namespace: "ns", repo_name: "repo" },
             targets: [{ type: "workflow", workflowName: "ci", scriptName: "ci-worker" }],
           },
         ],
@@ -132,7 +132,7 @@ describe("Worker event trigger failures", () => {
   ] as const) {
     test(`types ${message} as ${name}`, async () => {
       const { strict } = await runValidationModes(
-        putScriptEventTriggers({
+        replaceTrigger({
           accountId: "account",
           scriptName: "ci-worker",
           body: [],

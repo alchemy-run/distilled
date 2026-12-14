@@ -1,0 +1,20 @@
+{
+  "description": "Align magic_transit#SitesLansEdit with distilled cloudflare/magic-transit patchSiteLan",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.magic_transit#EditSiteLan/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.magic_transit#SiteLanNotFound"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#MagicWanUnauthorized"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align custom_hostnames#Edit with distilled cloudflare/custom-hostnames patchCustomHostname",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_hostnames#EditCustomHostname/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.custom_hostnames#CustomHostnameNotFound"
+        },
+        {
+          "target": "com.cloudflare.custom_hostnames#SaasQuotaNotAllocated"
+        }
+      ]
+    }
+  ]
+}

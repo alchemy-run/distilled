@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#BetaWorkersEdit with distilled cloudflare/workers patchBetaWorker",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#EditWorker/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

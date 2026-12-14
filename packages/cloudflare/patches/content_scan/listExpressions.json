@@ -1,0 +1,25 @@
+{
+  "description": "Align content_scanning#PayloadsList with distilled cloudflare/content-scanning listPayloads",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#ListExpressions/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#ListExpressions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.content_scan#ContentScanningNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.content_scan#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Align ai_security#CustomTopicsUpdate with distilled cloudflare/ai-security putCustomTopic",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_security#UpdateCustomTopic/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_security#AiSecurityNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.ai_security#ZoneNotAuthorized"
+        },
+        {
+          "target": "com.cloudflare.ai_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

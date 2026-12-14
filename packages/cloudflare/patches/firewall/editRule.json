@@ -1,0 +1,13 @@
+{
+  "description": "Align firewall#RulesEdit with distilled cloudflare/firewall patchRule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#EditRule/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

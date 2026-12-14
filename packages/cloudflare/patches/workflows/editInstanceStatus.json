@@ -1,0 +1,23 @@
+{
+  "description": "Align workflows#InstancesStatusEdit with distilled cloudflare/workflows patchInstanceStatus",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workflows#EditInstanceStatus/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workflows#WorkflowNotFound"
+        },
+        {
+          "target": "com.cloudflare.workflows#InvalidRoute"
+        },
+        {
+          "target": "com.cloudflare.workflows#InstanceNotFound"
+        },
+        {
+          "target": "com.cloudflare.workflows#InstanceCannotTerminate"
+        }
+      ]
+    }
+  ]
+}

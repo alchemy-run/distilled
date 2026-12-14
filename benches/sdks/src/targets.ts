@@ -277,7 +277,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
   },
   cloudflare: {
     module: "services/workers",
-    op: "listScripts",
+    op: "listLegacyScripts",
     imports: { Credentials: "pkg:credentials" },
     auth: `Credentials.fromApiToken({ apiToken: Redacted.make("bench-token") })`,
     response: json({ success: true, errors: [], messages: [], result: [] }),

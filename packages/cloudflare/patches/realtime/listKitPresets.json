@@ -1,0 +1,14 @@
+{
+  "description": "Align realtime_kit#PresetsGet with distilled cloudflare/realtime-kit getPreset",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListKitPresets/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

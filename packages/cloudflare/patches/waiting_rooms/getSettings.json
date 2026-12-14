@@ -1,0 +1,14 @@
+{
+  "description": "Align waiting_rooms#SettingsGet with distilled cloudflare/waiting-rooms getSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.waiting_rooms#GetSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.waiting_rooms#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#LabelsUserGet with distilled cloudflare/api-gateway getLabelUser",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#GetLabelUser/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.web_assets#LabelNotFound"
+        },
+        {
+          "target": "com.cloudflare.web_assets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

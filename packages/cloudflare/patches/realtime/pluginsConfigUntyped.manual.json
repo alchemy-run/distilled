@@ -1,0 +1,35 @@
+{
+  "description": "preset plugin config is freeform JSON (unknown in alchemy props)",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#CreateKitPresetRequestPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#CreateKitPresetResponseDataPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#DeleteKitPresetResponseDataPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#GetKitPresetResponseDataPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#EditKitPresetRequestPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.realtime#EditKitPresetResponseDataPermissionsPlugins/members/config/target",
+      "value": "smithy.api#Document"
+    }
+  ]
+}

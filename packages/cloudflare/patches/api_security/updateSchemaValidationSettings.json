@@ -1,0 +1,17 @@
+{
+  "description": "Align schema_validation#SettingsUpdate with distilled cloudflare/schema-validation putSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#UpdateSchemaValidationSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#UnentitledMitigationAction"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}
