@@ -789,6 +789,8 @@ export interface AiGatewayModelMetadata {
   reference_pricing?: AiGatewayModelMetadataReferencePricingList | undefined;
   /** Model release date. */
   release_date?: string | undefined;
+  /** Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one. */
+  retirement_date?: string | undefined;
   source: AiGatewayModelMetadataSource;
   status: AiGatewayModelMetadataStatus;
 }
@@ -16020,6 +16022,25 @@ export interface SecurityMonitoringRuleAnomalyDetectionOptions {
   learningPeriodBaseline?: number | undefined;
   [key: string]: unknown;
 }
+/** Compliance framework requirement that a `cloud_configuration` rule maps to. */
+export interface CloudConfigurationComplianceFramework {
+  /** Control of the compliance framework requirement. */
+  control?: string | undefined;
+  /** Identifier of the compliance framework. */
+  framework?: string | undefined;
+  /** Whether the mapping comes from the default rule rather than from a custom framework. */
+  is_default?: boolean | undefined;
+  /** Message describing how the rule maps to the compliance framework requirement. */
+  message?: string | undefined;
+  /** Requirement of the compliance framework. */
+  requirement?: string | undefined;
+  /** Version of the compliance framework. */
+  version?: string | undefined;
+  [key: string]: unknown;
+}
+/** Compliance framework requirements the rule maps to. */
+export type CloudConfigurationComplianceRuleOptionsComplianceFrameworksList =
+  Array<CloudConfigurationComplianceFramework>;
 /** List of resource types that will be evaluated upon. Must have at least one element. */
 export type CloudConfigurationRegoRuleResourceTypesList = Array<string>;
 /** Rule details. */
@@ -16033,6 +16054,10 @@ export interface CloudConfigurationRegoRule {
 export interface CloudConfigurationComplianceRuleOptions {
   /** Whether the rule is a complex one. Must be set to true if `regoRule.resourceTypes` contains more than one item. Defaults to false. */
   complexRule?: boolean | undefined;
+  /** Compliance framework requirements the rule maps to. */
+  complianceFrameworks?:
+    | CloudConfigurationComplianceRuleOptionsComplianceFrameworksList
+    | undefined;
   regoRule?: CloudConfigurationRegoRule | undefined;
   /** Main resource type to be checked by the rule. It should be specified again in `regoRule.resourceTypes`. */
   resourceType?: string | undefined;
@@ -47441,6 +47466,7 @@ function __c128(j: number): any {
           reasoning: S.optional(__S(4102, __c128, 6)),
           reference_pricing: S.optional(__S(4104, __c128, 8)),
           release_date: S.optional(S.String),
+          retirement_date: S.optional(S.String),
           source: __S(4105, __c128, 9),
           status: S.String,
         }),
@@ -53958,12 +53984,12 @@ function __c409(j: number): any {
           isShadowDeployed: S.optional(S.Boolean),
           message: S.String,
           name: S.String,
-          options: S.optional(__S(13140, __c410, 20)),
+          options: S.optional(__S(13142, __c410, 22)),
           projectedPerQuery: S.optional(__S(64, __c2, 0)),
           queries: __S(13090, __c409, 2),
-          referenceTables: S.optional(__S(13142, __c410, 22)),
+          referenceTables: S.optional(__S(13144, __c410, 24)),
           tags: S.optional(__S(64, __c2, 0)),
-          thirdPartyCases: S.optional(__S(13144, __c410, 24)),
+          thirdPartyCases: S.optional(__S(13146, __c410, 26)),
           to: S.Number,
           type: S.optional(S.String),
         }),
@@ -54053,23 +54079,40 @@ function __c410(j: number): any {
       ).annotate({ identifier: "SecurityMonitoringRuleAnomalyDetectionOptions" });
     case 8:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            control: S.optional(S.String),
+            framework: S.optional(S.String),
+            is_default: S.optional(S.Boolean),
+            message: S.optional(S.String),
+            requirement: S.optional(S.String),
+            version: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CloudConfigurationComplianceFramework" });
+    case 9:
+      return S.Array(__S(13128, __c410, 8));
+    case 10:
+      return S.suspend(() =>
         S.Struct({
           policy: S.String,
           resourceTypes: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "CloudConfigurationRegoRule" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             complexRule: S.optional(S.Boolean),
-            regoRule: S.optional(__S(13128, __c410, 8)),
+            complianceFrameworks: S.optional(__S(13129, __c410, 9)),
+            regoRule: S.optional(__S(13130, __c410, 10)),
             resourceType: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CloudConfigurationComplianceRuleOptions" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           baselineUserLocations: S.optional(S.Boolean),
@@ -54077,7 +54120,7 @@ function __c410(j: number): any {
           detectIpTransition: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleImpossibleTravelOptions" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           forgetAfter: S.optional(S.Number),
@@ -54088,7 +54131,7 @@ function __c410(j: number): any {
           learningThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleNewValueOptions" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           child: S.optional(S.String),
@@ -54096,9 +54139,9 @@ function __c410(j: number): any {
           parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleSequenceDetectionStepTransition" });
-    case 13:
-      return S.Array(__S(13132, __c410, 12));
-    case 14:
+    case 15:
+      return S.Array(__S(13134, __c410, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
@@ -54106,51 +54149,51 @@ function __c410(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleSequenceDetectionStep" });
-    case 15:
-      return S.Array(__S(13134, __c410, 14));
-    case 16:
+    case 17:
+      return S.Array(__S(13136, __c410, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          stepTransitions: S.optional(__S(13133, __c410, 13)),
-          steps: S.optional(__S(13135, __c410, 15)),
+          stepTransitions: S.optional(__S(13135, __c410, 15)),
+          steps: S.optional(__S(13137, __c410, 17)),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleSequenceDetectionOptions" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           groupByFields: S.optional(__S(64, __c2, 0)),
           query: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMonitoringThirdPartyRootQuery" });
-    case 18:
-      return S.Array(__S(13137, __c410, 17));
-    case 19:
+    case 20:
+      return S.Array(__S(13139, __c410, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           defaultNotifications: S.optional(__S(64, __c2, 0)),
           defaultStatus: S.optional(S.String),
-          rootQueries: S.optional(__S(13138, __c410, 18)),
+          rootQueries: S.optional(__S(13140, __c410, 20)),
           signalTitleTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMonitoringRuleThirdPartyOptions" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           anomalyDetectionOptions: S.optional(__S(13127, __c410, 7)),
-          complianceRuleOptions: S.optional(__S(13129, __c410, 9)),
+          complianceRuleOptions: S.optional(__S(13131, __c410, 11)),
           decreaseCriticalityBasedOnEnv: S.optional(S.Boolean),
           detectionMethod: S.optional(S.String),
           evaluationWindow: S.optional(S.Number),
           hardcodedEvaluatorType: S.optional(S.String),
-          impossibleTravelOptions: S.optional(__S(13130, __c410, 10)),
+          impossibleTravelOptions: S.optional(__S(13132, __c410, 12)),
           keepAlive: S.optional(S.Number),
           maxSignalDuration: S.optional(S.Number),
-          newValueOptions: S.optional(__S(13131, __c410, 11)),
-          sequenceDetectionOptions: S.optional(__S(13136, __c410, 16)),
-          thirdPartyRuleOptions: S.optional(__S(13139, __c410, 19)),
+          newValueOptions: S.optional(__S(13133, __c410, 13)),
+          sequenceDetectionOptions: S.optional(__S(13138, __c410, 18)),
+          thirdPartyRuleOptions: S.optional(__S(13141, __c410, 21)),
         }),
       ).annotate({ identifier: "HistoricalJobOptions" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           checkPresence: S.optional(S.Boolean),
@@ -54160,9 +54203,9 @@ function __c410(j: number): any {
           tableName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityMonitoringReferenceTable" });
-    case 22:
-      return S.Array(__S(13141, __c410, 21));
-    case 23:
+    case 24:
+      return S.Array(__S(13143, __c410, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           customStatus: S.optional(S.String),
@@ -54172,8 +54215,8 @@ function __c410(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "SecurityMonitoringThirdPartyRuleCaseCreate" });
-    case 24:
-      return S.Array(__S(13143, __c410, 23));
+    case 26:
+      return S.Array(__S(13145, __c410, 25));
   }
 }
 function __c411(j: number): any {
@@ -66151,11 +66194,11 @@ function __c829(j: number): any {
           index: S.String,
           message: S.String,
           name: S.String,
-          options: S.optional(__S(13140, __c410, 20)),
+          options: S.optional(__S(13142, __c410, 22)),
           queries: __S(26530, __c829, 2),
-          referenceTables: S.optional(__S(13142, __c410, 22)),
+          referenceTables: S.optional(__S(13144, __c410, 24)),
           tags: S.optional(__S(64, __c2, 0)),
-          thirdPartyCases: S.optional(__S(13144, __c410, 24)),
+          thirdPartyCases: S.optional(__S(13146, __c410, 26)),
           to: S.Number,
           type: S.optional(S.String),
         }),
