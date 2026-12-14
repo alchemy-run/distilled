@@ -143,9 +143,11 @@ jobs:
           install: false
 
       # Release scripts import changelogithub and effect, but publishing does
-      # not need package lifecycle scripts.
+      # not need package lifecycle scripts. Only the root's dependencies: the
+      # stacks pin alchemy main tarballs that pkg.alchemy.run stops serving
+      # after main moves on, and without a cache a full install would fetch them.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter distilled-v1
 
       - name: Remove token-based npm authentication
         run: sed -i '/always-auth/d' ~/.npmrc 2>/dev/null || true
