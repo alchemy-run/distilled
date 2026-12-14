@@ -20061,7 +20061,7 @@ export const getEmbeddingHubChecklist: API.OperationMethod<
 }));
 
 export type GetEmbeddingSdkReact18HostsError = MetabaseOpError;
-/** GET /api/embedding-sdk/react-18-hosts The host apps that used the React embedding SDK with React 18 in the last 4 days, newest first, at most 50. `host` is null when the host app page URL has no hostname. */
+/** GET /api/embedding-sdk/react-18-hosts The host apps that used the React embedding SDK with React below 19.2 in the last 4 days, newest first, at most 50. `host` is null when the host app page URL has no hostname. */
 export const getEmbeddingSdkReact18Hosts: API.OperationMethod<
   GetEmbeddingSdkReact18HostsRequest,
   GetEmbeddingSdkReact18HostsResponse,
