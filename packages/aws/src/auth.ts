@@ -30,6 +30,7 @@ import {
   SsoPortalError,
   SsoRegion,
   SsoStartUrl,
+  isBlankSecret,
   type ResolvedCredentials,
 } from "./credentials-service.ts";
 import { Endpoint } from "./endpoint.ts";
@@ -524,7 +525,14 @@ export const makeAuthService = () =>
         const secretAccessKey = roleCredentials?.secretAccessKey;
         const sessionToken = roleCredentials?.sessionToken;
         const expiration = roleCredentials?.expiration;
-        if (!accessKeyId || !secretAccessKey || !sessionToken || !expiration) {
+        if (
+          !accessKeyId ||
+          !secretAccessKey ||
+          isBlankSecret(secretAccessKey) ||
+          !sessionToken ||
+          isBlankSecret(sessionToken) ||
+          !expiration
+        ) {
           return yield* failed();
         }
 

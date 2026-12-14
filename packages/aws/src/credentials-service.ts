@@ -85,13 +85,20 @@ export const mock = /*@__PURE__*/ Layer.succeed(
  * so the provider that resolved it supplies the region it authenticated
  * against.
  */
+/**
+ * A secret that is absent or empty. A `Redacted` value is always truthy, so
+ * `!secret` can't tell an empty one apart.
+ */
+export const isBlankSecret = (secret: Redacted.Redacted<string> | undefined): boolean =>
+  secret === undefined || Redacted.value(secret) === "";
+
 export const fromAwsCredentialIdentity = (
   identity: AwsCredentialIdentity,
   region: RegionName,
 ): ResolvedCredentials => ({
   accessKeyId: Redacted.make(identity.accessKeyId),
   secretAccessKey: identity.secretAccessKey,
-  sessionToken: identity.sessionToken,
+  sessionToken: isBlankSecret(identity.sessionToken) ? undefined : identity.sessionToken,
   region,
   expiration: identity.expiration?.getTime(),
 });

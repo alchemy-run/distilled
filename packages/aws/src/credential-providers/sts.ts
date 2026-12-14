@@ -12,7 +12,7 @@ import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import { Credentials, fromAwsCredentialIdentity } from "../credentials-service.ts";
+import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../credentials-service.ts";
 import * as Region from "../region.ts";
 import type { AssumeRoleRequest, AssumeRoleWithWebIdentityRequest } from "../services/sts.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
@@ -59,7 +59,11 @@ const stsCredentials = (
   response: StsResponse,
 ): Effect.Effect<AwsCredentialIdentity, CredentialSourceError> => {
   const credentials = response.Credentials;
-  if (!credentials?.AccessKeyId || !credentials.SecretAccessKey) {
+  if (
+    !credentials?.AccessKeyId ||
+    !credentials.SecretAccessKey ||
+    isBlankSecret(credentials.SecretAccessKey)
+  ) {
     return Effect.fail(
       new CredentialSourceError({
         message: `Invalid response from STS call with role ${roleArn}`,
