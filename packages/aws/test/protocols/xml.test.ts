@@ -494,6 +494,14 @@ describe("AwsProtocol REST-XML 2xx bodies that are not the output", () => {
     });
   }
 
+  it("keeps the real 200 status on an error code the operation does not declare", async () => {
+    const body = "<Error><Code>SomethingNew</Code><Message>m</Message></Error>";
+    const error = await Effect.runPromise(Effect.flip(capture(complete, body).pipe(Retry.none)));
+    assert.equal(error._tag, "UnknownAwsError");
+    assert.equal((error as { status?: number }).status, 200);
+    assert.equal((error as { code?: string }).code, "SomethingNew");
+  });
+
   for (const [name, body] of [
     ["another root element", `<Something xmlns="${xmlns}"><Bucket>b</Bucket></Something>`],
     ["an HTML page", "<html><head><title>Proxy</title></head><body>hello</body></html>"],

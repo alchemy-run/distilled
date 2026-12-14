@@ -88,12 +88,10 @@ export class Unreadable {
 /**
  * A 2xx body that is an error document. S3 can answer `200 OK` and then fail
  * (CompleteMultipartUpload, CopyObject, UploadPartCopy), and sends the error
- * as the body. The call fails as an error response with this body and
- * status {@link ErrorDocument.status}: a 503, so it is retried, as the AWS
- * SDKs do.
+ * as the body. The call fails as an error response with this body; its
+ * error class decides whether it is retried.
  */
 export class ErrorDocument {
-  static readonly status = 503;
   readonly body: string;
   constructor(body: string) {
     this.body = body;

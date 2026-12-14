@@ -766,14 +766,14 @@ const decodeWith = (
     response.request.method === "HEAD" ||
     (response.headers as Record<string, string>)["content-length"] === "0" ||
     response.status === 204;
-  const parse = (body: string | StreamBody, status = response.status) =>
+  const parse = (body: string | StreamBody) =>
     Effect.mapError(
       parserOf(
         prepared,
         errors,
         plan.protocol,
       )({
-        status,
+        status: response.status,
         statusText: "OK",
         headers: response.headers as Record<string, string>,
         body,
@@ -786,7 +786,7 @@ const decodeWith = (
     }
     const decoded = plan.decodeText(context, response as unknown as Response, text);
     // A 2xx error body fails like the error response it is.
-    if (decoded instanceof ErrorDocument) return parse(text, ErrorDocument.status);
+    if (decoded instanceof ErrorDocument) return parse(text);
     return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(stampRetryAfter(decoded.error));
   };
   const decoded = prepared.textBody

@@ -265,7 +265,7 @@ export const makeResponseParser = <A>(
         : undefined;
     if (deserialized instanceof ErrorDocument) {
       // A 2xx error body fails like the error response it is.
-      response = { ...response, status: ErrorDocument.status, body: deserialized.body };
+      response = { ...response, body: deserialized.body };
     } else if (response.status >= 200 && response.status < 300) {
       // Skip validation if requested - return raw deserialized response
       if (skipValidation) {
