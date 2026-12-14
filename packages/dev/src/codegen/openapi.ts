@@ -488,6 +488,20 @@ export interface OpenApiConvertOptions {
    */
   readonly errorDiscriminator?: string;
   /**
+   * How an {@link errorDiscriminator} value becomes its class name.
+   *
+   * - `"value"` (default): the value is the class name, so it must already
+   *   be a free shape name (`AppNotFound`); the convert fails otherwise.
+   * - `"pascal"`: the class is the PascalCase of the value (`route-taken` →
+   *   `RouteTaken`) and the matcher still reads the value as sent. A value
+   *   whose PascalCase is one of {@link statusToErrorClass}'s classes
+   *   (`forbidden` → `Forbidden`) gets no class of its own: that branch
+   *   is handled like one with no discriminator, so it keeps the class of
+   *   the status it is returned with (a `conflict` value in a 400 is
+   *   `BadRequest`).
+   */
+  readonly errorClassNames?: "value" | "pascal";
+  /**
    * How to turn an OpenAPI `operationId` into the Smithy/SDK operation name.
    * This is a convert policy, not a spec patch — the OpenAPI document is
    * left alone.
@@ -2026,8 +2040,18 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // Error class names and the service name are reserved up front so schema
   // components can never steal them. A discriminated error's class name is
-  // its wire value, so it is reserved first and must come out unchanged.
+  // its wire value (or its PascalCase, with `errorClassNames: "pascal"`),
+  // so it is reserved first and must come out as that name.
   const discriminator = options.errorDiscriminator;
+  const pascalNames = options.errorClassNames === "pascal";
+  // The status classes (`statusToErrorClass`): in `pascal` mode a value that
+  // names one of them has no class of its own, so its branch counts as untyped.
+  const statusClasses = new Set(Object.values(statusToErrorClass));
+  const taggedOf = (response: unknown) => {
+    const found = taggedErrorsOf(ctx, response, discriminator!);
+    const tags = found.tags.filter((t) => !(pascalNames && statusClasses.has(pascal(t.tag))));
+    return { tags, untyped: found.untyped || tags.length !== found.tags.length };
+  };
   const tagIds = new Map<string, string>(); // discriminator value → shape id
   if (discriminator !== undefined) {
     for (const pathItem of Object.values<any>(doc.paths ?? {})) {
@@ -2038,10 +2062,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (skipDeprecated && op.deprecated === true) continue;
         for (const [status, response] of Object.entries(op.responses ?? {})) {
           if (!/^[45]\d\d$/.test(status) || defaultErrorStatuses.has(status)) continue;
-          for (const { tag } of taggedErrorsOf(ctx, response, discriminator).tags) {
+          for (const { tag } of taggedOf(response).tags) {
             if (tagIds.has(tag)) continue;
             const name = uniqueName(ctx, tag);
-            if (name !== tag) {
+            if (name !== (pascalNames ? pascal(tag) : tag)) {
               throw new Error(
                 `Error ${discriminator} "${tag}" is not a free shape name (it would be "${name}")`,
               );
@@ -2430,7 +2454,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (body !== undefined) errorBodies.push({ status: Number(status), target: body });
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
-          const tagged = taggedErrorsOf(ctx, op.responses[status], discriminator);
+          const tagged = taggedOf(op.responses[status]);
           for (const { tag, description } of tagged.tags) {
             const id = tagIds.get(tag)!;
             const used = usedTags.get(tag) ?? { statuses: [], description };
