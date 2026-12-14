@@ -40,7 +40,8 @@ export interface ProtocolHandler {
 
   /**
    * Deserialize a 2xx response whose body has been read as text, without
-   * effects. A body the protocol cannot read comes back as {@link Unreadable}.
+   * effects. A body the protocol cannot read comes back as {@link Unreadable},
+   * and an error body as {@link ErrorDocument}.
    */
   readonly deserializeText: (response: TextResponse) => unknown;
 
@@ -81,6 +82,21 @@ export class Unreadable {
   constructor(error: ParseError, asRead: unknown) {
     this.error = error;
     this.asRead = asRead;
+  }
+}
+
+/**
+ * A 2xx body that is an error document. S3 can answer `200 OK` and then fail
+ * (CompleteMultipartUpload, CopyObject, UploadPartCopy), and sends the error
+ * as the body. The call fails as an error response with this body and
+ * status {@link ErrorDocument.status}: a 503, so it is retried, as the AWS
+ * SDKs do.
+ */
+export class ErrorDocument {
+  static readonly status = 503;
+  readonly body: string;
+  constructor(body: string) {
+    this.body = body;
   }
 }
 
