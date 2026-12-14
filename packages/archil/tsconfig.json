@@ -13,7 +13,8 @@
       "@distilled.cloud/s3/Endpoint": ["../s3/src/endpoint.ts"],
       "@distilled.cloud/s3/Retry": ["../s3/src/retry.ts"],
       "@distilled.cloud/s3/Signer": ["../s3/src/signer.ts"],
-      "@distilled.cloud/s3/SigV4": ["../s3/src/sigv4.ts"]
+      "@distilled.cloud/s3/SigV4": ["../s3/src/sigv4.ts"],
+      "@distilled.cloud/s3/Upload": ["../s3/src/upload.ts"]
     }
   },
   "references": [{ "path": "../core" }, { "path": "../s3" }]

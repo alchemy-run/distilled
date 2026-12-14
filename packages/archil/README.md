@@ -45,15 +45,22 @@ import * as S3 from "@distilled.cloud/s3";
 import * as Objects from "@distilled.cloud/archil/Objects";
 
 const program = Effect.gen(function* () {
-  yield* S3.putObject({ Bucket: diskId, Key: "notes.md", Body: "hello" }).pipe(
-    Objects.withPosixAttributes({ mode: 0o640, uid: 1000, gid: 1000 }),
-  );
+  yield* Objects.putObject({
+    Bucket: diskId,
+    Key: "notes.md",
+    Body: "hello",
+    mode: 0o640,
+    uid: 1000,
+    gid: 1000,
+  });
   yield* Objects.appendObject({ Bucket: diskId, Key: "app.log", Body: "line\n" });
   const { Contents } = yield* S3.listObjectsV2({ Bucket: diskId, Delimiter: "/" });
   return Contents?.map((object) => object.Key);
 }).pipe(Effect.provide(Objects.layerS3()));
 ```
 
-`appendObject` (Archil's `PUT ?append=true`) and `withPosixAttributes` (the
-owner and mode of a file a write creates) are the two things the S3 API does
-not have.
+Two things the S3 API does not have are in `Objects`: `appendObject`
+(Archil's `PUT ?append=true`), and the owner and mode of a file a write
+creates. `Objects.putObject`, `copyObject`, `createMultipartUpload` and
+`upload` are the S3 calls of the same name with `mode`, `uid` and `gid`
+options; `appendObject` takes them too.

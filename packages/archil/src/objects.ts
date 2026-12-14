@@ -5,8 +5,8 @@
  * (`s3.<color>.<region>....`, path-style). The bucket is the disk id, or
  * `<disk>.<branch>` for a branch. This module gives `@distilled.cloud/s3`
  * what it needs to reach that bucket, so the object calls are that package's
- * operations (`getObject`, `putObject`, `listObjectsV2`, `deleteObjects`,
- * `copyObject`, the multipart calls, `@distilled.cloud/s3/Upload`):
+ * operations (`getObject`, `headObject`, `listObjectsV2`, `deleteObject`,
+ * `deleteObjects`, the multipart calls):
  *
  * - {@link layerS3}: the account's API key from `Credentials`, sent as the
  *   `Authorization` header the official `disk` SDK sends.
@@ -16,9 +16,14 @@
  *   only needs that disk. Only they can presign
  *   (`@distilled.cloud/s3/Presign`).
  *
- * Two things the S3 API does not have stay here: {@link appendObject}
- * (`PUT ?append=true`) and {@link withPosixAttributes} (the owner and mode
- * of a file a write creates).
+ * Two things the S3 API does not have stay here:
+ *
+ * - {@link appendObject}: Archil's `PUT ?append=true`.
+ * - The owner and mode of a file a write creates ({@link PosixAttributes}:
+ *   `mode`, `uid`, `gid`). {@link putObject}, {@link copyObject},
+ *   {@link createMultipartUpload} and {@link upload} are the S3 calls of
+ *   the same name with those three options, and `appendObject` takes them
+ *   too.
  *
  * @example
  * ```ts
@@ -26,9 +31,14 @@
  * import * as Objects from "@distilled.cloud/archil/Objects";
  *
  * const program = Effect.gen(function* () {
- *   yield* S3.putObject({ Bucket: "dsk-0123456789abcdef", Key: "notes.md", Body: "hello" }).pipe(
- *     Objects.withPosixAttributes({ mode: 0o640, uid: 1000, gid: 1000 }),
- *   );
+ *   yield* Objects.putObject({
+ *     Bucket: "dsk-0123456789abcdef",
+ *     Key: "notes.md",
+ *     Body: "hello",
+ *     mode: 0o640,
+ *     uid: 1000,
+ *     gid: 1000,
+ *   });
  *   yield* Objects.appendObject({ Bucket: "dsk-0123456789abcdef", Key: "app.log", Body: "line\n" });
  *   return yield* S3.listObjectsV2({ Bucket: "dsk-0123456789abcdef", Delimiter: "/" });
  * }).pipe(Effect.provide(Objects.layerS3()));
@@ -36,12 +46,24 @@
  */
 
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { putObject } from "@distilled.cloud/s3";
+import {
+  copyObject as s3CopyObject,
+  type CopyObjectRequest,
+  createMultipartUpload as s3CreateMultipartUpload,
+  type CreateMultipartUploadRequest,
+  putObject as s3PutObject,
+  type PutObjectRequest,
+} from "@distilled.cloud/s3";
 import * as S3Credentials from "@distilled.cloud/s3/Credentials";
 import * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
 import * as S3Retry from "@distilled.cloud/s3/Retry";
 import * as S3Signer from "@distilled.cloud/s3/Signer";
 import { sign } from "@distilled.cloud/s3/SigV4";
+import {
+  upload as s3Upload,
+  type UploadInput,
+  type UploadOptions,
+} from "@distilled.cloud/s3/Upload";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -148,29 +170,75 @@ const beforeSigning =
       });
     });
 
-/** POSIX attributes applied when a write creates the file. */
+/**
+ * The owner and mode of the file a write creates. Archil's default is
+ * `root:root` with mode `0644`.
+ */
 export interface PosixAttributes {
-  readonly mode?: number;
-  readonly uid?: number;
-  readonly gid?: number;
+  /** Permission bits, at most `0o777`. */
+  readonly mode?: number | undefined;
+  /** Owning user id. */
+  readonly uid?: number | undefined;
+  /** Owning group id. */
+  readonly gid?: number | undefined;
 }
 
-/**
- * Give the files that the S3 writes of `effect` create this owner and mode
- * (the `x-archil-mode`, `x-archil-uid` and `x-archil-gid` headers; the
- * default is `root:root 0644`). Archil reads them on `putObject`,
- * `copyObject`, `createMultipartUpload` and {@link appendObject}.
- */
-export const withPosixAttributes = (attributes: PosixAttributes) =>
-  beforeSigning((request) => {
-    const headers = { ...request.headers };
-    if (attributes.mode !== undefined) headers["x-archil-mode"] = attributes.mode.toString(8);
-    if (attributes.uid !== undefined) headers["x-archil-uid"] = String(attributes.uid);
-    if (attributes.gid !== undefined) headers["x-archil-gid"] = String(attributes.gid);
-    return { ...request, headers };
-  });
+/** Archil's headers for {@link PosixAttributes}, for the ones that are set. */
+const posixHeaders = (attributes: PosixAttributes): Record<string, string> => {
+  const headers: Record<string, string> = {};
+  if (attributes.mode !== undefined) headers["x-archil-mode"] = attributes.mode.toString(8);
+  if (attributes.uid !== undefined) headers["x-archil-uid"] = String(attributes.uid);
+  if (attributes.gid !== undefined) headers["x-archil-gid"] = String(attributes.gid);
+  return headers;
+};
 
-export interface AppendObjectRequest {
+/** Send the S3 requests of `effect` with the owner and mode in `attributes`. */
+const withOwner =
+  (attributes: PosixAttributes) =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>): Effect.Effect<A, E, R | S3Credentials.Credentials> => {
+    const headers = posixHeaders(attributes);
+    return Object.keys(headers).length === 0
+      ? effect
+      : beforeSigning((request) => ({ ...request, headers: { ...request.headers, ...headers } }))(
+          effect,
+        );
+  };
+
+/** `@distilled.cloud/s3`'s `putObject`, plus the owner and mode of the file. */
+export const putObject = (input: PutObjectRequest & PosixAttributes) => {
+  const { mode, uid, gid, ...request } = input;
+  return s3PutObject(request).pipe(withOwner({ mode, uid, gid }));
+};
+
+/**
+ * `@distilled.cloud/s3`'s `copyObject`, plus the owner and mode of the
+ * copy. A value left out is the source file's.
+ */
+export const copyObject = (input: CopyObjectRequest & PosixAttributes) => {
+  const { mode, uid, gid, ...request } = input;
+  return s3CopyObject(request).pipe(withOwner({ mode, uid, gid }));
+};
+
+/**
+ * `@distilled.cloud/s3`'s `createMultipartUpload`, plus the owner and mode
+ * of the file the completed upload creates.
+ */
+export const createMultipartUpload = (input: CreateMultipartUploadRequest & PosixAttributes) => {
+  const { mode, uid, gid, ...request } = input;
+  return s3CreateMultipartUpload(request).pipe(withOwner({ mode, uid, gid }));
+};
+
+/**
+ * `@distilled.cloud/s3/Upload`'s `upload`, plus the owner and mode of the
+ * file: one `putObject` for a body of one part, a multipart upload above
+ * that.
+ */
+export const upload = (input: UploadInput & PosixAttributes, options?: UploadOptions) => {
+  const { mode, uid, gid, ...request } = input;
+  return s3Upload(request, options).pipe(withOwner({ mode, uid, gid }));
+};
+
+export interface AppendObjectRequest extends PosixAttributes {
   /** The disk id, or `<disk>.<branch>` for a branch. */
   readonly Bucket: string;
   readonly Key: string;
@@ -182,15 +250,20 @@ export interface AppendObjectRequest {
 /**
  * Append to an object, creating it when missing: Archil's one addition to
  * the S3 API. It is `putObject` sent to `?append=true`, so it fails with
- * `putObject`'s errors. An append is never retried, because a retry after a
+ * `putObject`'s errors. The owner and mode apply only when the append
+ * creates the file. An append is never retried, because a retry after a
  * lost answer would append the bytes twice.
  */
-export const appendObject = (input: AppendObjectRequest) =>
-  putObject(input).pipe(
-    // `putObject`'s own query (`x-id=PutObject`) names the S3 operation.
-    beforeSigning((request) => ({
-      ...request,
-      url: `${request.url.split("?", 1)[0]}?append=true`,
+export const appendObject = (input: AppendObjectRequest) => {
+  const { mode, uid, gid, ...request } = input;
+  const headers = posixHeaders({ mode, uid, gid });
+  return s3PutObject(request).pipe(
+    beforeSigning((signing) => ({
+      ...signing,
+      // `putObject`'s own query (`x-id=PutObject`) names the S3 operation.
+      url: `${signing.url.split("?", 1)[0]}?append=true`,
+      headers: { ...signing.headers, ...headers },
     })),
     S3Retry.none,
   );
+};
