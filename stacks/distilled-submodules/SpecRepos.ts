@@ -164,6 +164,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Questrade publishes no API description: the mirror transcribes its
   // documentation pages.
   { package: "questrade" },
+  // Markdown twins of the docs.radar.com/api reference pages.
+  { package: "radar" },
   { package: "railway" },
   { package: "reddit", mirror: "reddit-ads" },
   { package: "redis-cloud" },
