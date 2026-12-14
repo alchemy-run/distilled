@@ -92,6 +92,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "exa" },
   { package: "executor" },
   { package: "expo-eas" },
+  { package: "expo-push" },
   { package: "fly-io" },
   { package: "forgejo" },
   { package: "gcp" },

@@ -1,0 +1,25 @@
+{
+  "description": "Name the send body and its item after what they are. The page says the body of POST /send \"may either be a single message object ... or an array of up to 100 message objects\"; the SDK always sends the array, so the response's `data` is always a list of tickets (a single object answers a single ticket object instead, live probe 2026-12-14). The converter names a bare-array body `body` and the table's shape `Message`; Expo's Node client calls them `messages` and `ExpoPushMessage` (`sendPushNotificationsAsync(messages: ExpoPushMessage[])` in expo/expo-server-sdk-node src/ExpoClient.ts).",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#SendRequest/members/body",
+      "path": "/shapes/host.exp.push#SendRequest/members/messages"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#SendRequest/members/messages/traits/smithy.api#documentation",
+      "value": "The messages to send, at most 100, all for the same project. A message whose `to` lists several push tokens counts once per token."
+    },
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#Message",
+      "path": "/shapes/host.exp.push#PushMessage"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#SendRequestBodyList/member/target",
+      "value": "host.exp.push#PushMessage"
+    }
+  ]
+}
