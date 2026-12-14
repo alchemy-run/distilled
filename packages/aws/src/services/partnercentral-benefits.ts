@@ -191,16 +191,16 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export type Arns = string[];
-export type ContactEmail = string | redacted.Redacted<string>;
-export type ContactFirstName = string | redacted.Redacted<string>;
-export type ContactLastName = string | redacted.Redacted<string>;
-export type ContactPhone = string | redacted.Redacted<string>;
+export type ContactEmail = redacted.Redacted<string>;
+export type ContactFirstName = redacted.Redacted<string>;
+export type ContactLastName = redacted.Redacted<string>;
+export type ContactPhone = redacted.Redacted<string>;
 export interface Contact {
-  Email?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   BusinessTitle?: string | undefined;
-  Phone?: string | redacted.Redacted<string> | undefined;
+  Phone?: redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
 export type FileURI = string;

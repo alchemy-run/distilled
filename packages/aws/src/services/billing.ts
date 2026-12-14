@@ -235,10 +235,10 @@ export class ValidationException
     ),
   ).pipe(C.withBadRequestError) {}
 export type ArnString = string;
-export type ContractDocumentId = string | redacted.Redacted<string>;
+export type ContractDocumentId = redacted.Redacted<string>;
 export interface AssociateContractRequest {
   contractArn: string;
-  contractDocumentId: string | redacted.Redacted<string>;
+  contractDocumentId: redacted.Redacted<string>;
 }
 export interface AssociateContractResponse {}
 export type BillingViewArn = string;
@@ -258,8 +258,8 @@ export interface CancelContractualInvestmentAttestationRequest {
   reason: string;
 }
 export interface CancelContractualInvestmentAttestationResponse {}
-export type BillingViewName = string | redacted.Redacted<string>;
-export type BillingViewDescription = string | redacted.Redacted<string>;
+export type BillingViewName = redacted.Redacted<string>;
+export type BillingViewDescription = redacted.Redacted<string>;
 export type Dimension = "LINKED_ACCOUNT" | (string & {});
 export type Value = string;
 export type Values = string[];
@@ -296,8 +296,8 @@ export interface ResourceTag {
 }
 export type ResourceTagList = ResourceTag[];
 export interface CreateBillingViewRequest {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   sourceViews: string[];
   dataFilterExpression?: Expression | undefined;
   clientToken?: string | undefined;
@@ -307,12 +307,12 @@ export interface CreateBillingViewResponse {
   arn: string;
   createdAt?: Date | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
-export type SensitiveEmail = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
+export type SensitiveEmail = redacted.Redacted<string>;
 export interface ApproverDetails {
-  name: string | redacted.Redacted<string>;
-  title: string | redacted.Redacted<string>;
-  email: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  email: redacted.Redacted<string>;
 }
 export type CurrencyCode = string;
 export type CurrencyAmount = string;
@@ -339,7 +339,7 @@ export interface AttestationDetails {
   investmentDistributions?: InvestmentDistribution[] | undefined;
 }
 export interface AdditionalRecipient {
-  email: string | redacted.Redacted<string>;
+  email: redacted.Redacted<string>;
 }
 export type AdditionalRecipients = AdditionalRecipient[];
 export type AttestationClientToken = string;
@@ -347,7 +347,7 @@ export interface CreateContractualInvestmentAttestationRequest {
   contractArn: string;
   investmentSummaryId: string;
   investmentId: string;
-  contractDocumentId: string | redacted.Redacted<string>;
+  contractDocumentId: redacted.Redacted<string>;
   approverDetails: ApproverDetails;
   investmentDisbursedAt?: Date | undefined;
   attestationDetails: AttestationDetails;
@@ -451,8 +451,8 @@ export interface BillingViewHealthStatus {
 }
 export interface BillingViewElement {
   arn?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   billingViewType?: BillingViewType | undefined;
   ownerAccountId?: string | undefined;
   sourceAccountId?: string | undefined;
@@ -476,7 +476,7 @@ export interface Interval {
 }
 export type AccountList = string[];
 export interface LegalEntity {
-  legalEntityName: string | redacted.Redacted<string>;
+  legalEntityName: redacted.Redacted<string>;
 }
 export type LegalEntities = LegalEntity[];
 export type ContractRestriction = "ATTESTATION_SELF_SERVICE_BLOCKED" | (string & {});
@@ -678,8 +678,8 @@ export interface ListBillingViewsRequest {
 }
 export interface BillingViewListElement {
   arn?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   ownerAccountId?: string | undefined;
   sourceAccountId?: string | undefined;
   billingViewType?: BillingViewType | undefined;
@@ -1003,8 +1003,8 @@ export interface UpdateBillingPreferencesRequest {
 export interface UpdateBillingPreferencesResponse {}
 export interface UpdateBillingViewRequest {
   arn: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   dataFilterExpression?: Expression | undefined;
 }
 export interface UpdateBillingViewResponse {

@@ -206,7 +206,7 @@ export interface AssignTapePoolOutput {
   TapeARN?: string | undefined;
 }
 export type DomainUserName = string;
-export type DomainUserPassword = string | redacted.Redacted<string>;
+export type DomainUserPassword = redacted.Redacted<string>;
 export type ClientToken = string;
 export type FileSystemLocationARN = string;
 export type AuditDestinationARN = string;
@@ -221,7 +221,7 @@ export interface EndpointNetworkConfiguration {
 }
 export interface AssociateFileSystemInput {
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   ClientToken: string;
   GatewayARN: string;
   LocationARN: string;
@@ -668,12 +668,12 @@ export interface DescribeCacheReportOutput {
 export interface DescribeChapCredentialsInput {
   TargetARN: string;
 }
-export type ChapSecret = string | redacted.Redacted<string>;
+export type ChapSecret = redacted.Redacted<string>;
 export interface ChapInfo {
   TargetARN?: string | undefined;
-  SecretToAuthenticateInitiator?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateInitiator?: redacted.Redacted<string> | undefined;
   InitiatorName?: string | undefined;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export type ChapCredentials = ChapInfo[];
 export interface DescribeChapCredentialsOutput {
@@ -1095,7 +1095,7 @@ export interface JoinDomainInput {
   DomainControllers?: string[] | undefined;
   TimeoutInSeconds?: number | undefined;
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface JoinDomainOutput {
   GatewayARN?: string | undefined;
@@ -1349,18 +1349,18 @@ export interface RetrieveTapeRecoveryPointInput {
 export interface RetrieveTapeRecoveryPointOutput {
   TapeARN?: string | undefined;
 }
-export type LocalConsolePassword = string | redacted.Redacted<string>;
+export type LocalConsolePassword = redacted.Redacted<string>;
 export interface SetLocalConsolePasswordInput {
   GatewayARN: string;
-  LocalConsolePassword: string | redacted.Redacted<string>;
+  LocalConsolePassword: redacted.Redacted<string>;
 }
 export interface SetLocalConsolePasswordOutput {
   GatewayARN?: string | undefined;
 }
-export type SMBGuestPassword = string | redacted.Redacted<string>;
+export type SMBGuestPassword = redacted.Redacted<string>;
 export interface SetSMBGuestPasswordInput {
   GatewayARN: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface SetSMBGuestPasswordOutput {
   GatewayARN?: string | undefined;
@@ -1421,9 +1421,9 @@ export interface UpdateBandwidthRateLimitScheduleOutput {
 }
 export interface UpdateChapCredentialsInput {
   TargetARN: string;
-  SecretToAuthenticateInitiator: string | redacted.Redacted<string>;
+  SecretToAuthenticateInitiator: redacted.Redacted<string>;
   InitiatorName: string;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChapCredentialsOutput {
   TargetARN?: string | undefined;
@@ -1432,7 +1432,7 @@ export interface UpdateChapCredentialsOutput {
 export interface UpdateFileSystemAssociationInput {
   FileSystemAssociationARN: string;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   AuditDestinationARN?: string | undefined;
   CacheAttributes?: CacheAttributes | undefined;
 }
@@ -1523,11 +1523,11 @@ export interface UpdateSMBFileShareVisibilityInput {
 export interface UpdateSMBFileShareVisibilityOutput {
   GatewayARN?: string | undefined;
 }
-export type LdapsCaCertificateBundle = string | redacted.Redacted<string>;
+export type LdapsCaCertificateBundle = redacted.Redacted<string>;
 export interface UpdateSMBLdapsSettingsInput {
   GatewayARN: string;
   Transport: LdapTransport;
-  LdapsCaCertificateBundle?: string | redacted.Redacted<string> | undefined;
+  LdapsCaCertificateBundle?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateSMBLdapsSettingsOutput {
   GatewayARN?: string | undefined;

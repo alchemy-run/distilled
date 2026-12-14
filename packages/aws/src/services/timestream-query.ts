@@ -188,7 +188,7 @@ export interface CancelQueryResponse {
   CancellationMessage?: string | undefined;
 }
 export type ScheduledQueryName = string;
-export type QueryString = string | redacted.Redacted<string>;
+export type QueryString = redacted.Redacted<string>;
 export type ScheduleExpression = string;
 export interface ScheduleConfiguration {
   ScheduleExpression: string;
@@ -252,7 +252,7 @@ export interface TimestreamConfiguration {
 export interface TargetConfiguration {
   TimestreamConfiguration: TimestreamConfiguration;
 }
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
 export interface Tag {
@@ -274,11 +274,11 @@ export interface ErrorReportConfiguration {
 }
 export interface CreateScheduledQueryRequest {
   Name: string;
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   ScheduleConfiguration: ScheduleConfiguration;
   NotificationConfiguration: NotificationConfiguration;
   TargetConfiguration?: TargetConfiguration | undefined;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   ScheduledQueryExecutionRoleArn: string;
   Tags?: Tag[] | undefined;
   KmsKeyId?: string | undefined;
@@ -394,7 +394,7 @@ export type ScheduledQueryRunSummaryList = ScheduledQueryRunSummary[];
 export interface ScheduledQueryDescription {
   Arn: string;
   Name: string;
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   CreationTime?: Date | undefined;
   State: ScheduledQueryState;
   PreviousInvocationTime?: Date | undefined;
@@ -418,7 +418,7 @@ export interface ScheduledQueryInsights {
 export interface ExecuteScheduledQueryRequest {
   ScheduledQueryArn: string;
   InvocationTime: Date;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
   QueryInsights?: ScheduledQueryInsights | undefined;
 }
 export interface ExecuteScheduledQueryResponse {}
@@ -463,7 +463,7 @@ export interface ListTagsForResourceResponse {
   NextToken?: string | undefined;
 }
 export interface PrepareQueryRequest {
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   ValidateOnly?: boolean | undefined;
 }
 export type ScalarType =
@@ -504,11 +504,11 @@ export interface ParameterMapping {
 }
 export type ParameterMappingList = ParameterMapping[];
 export interface PrepareQueryResponse {
-  QueryString: string | redacted.Redacted<string>;
+  QueryString: redacted.Redacted<string>;
   Columns: SelectColumn[];
   Parameters: ParameterMapping[];
 }
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type PaginationToken = string;
 export type MaxQueryResults = number;
 export type QueryInsightsMode = "ENABLED_WITH_RATE_CONTROL" | "DISABLED" | (string & {});
@@ -516,8 +516,8 @@ export interface QueryInsights {
   Mode: QueryInsightsMode;
 }
 export interface QueryRequest {
-  QueryString: string | redacted.Redacted<string>;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  QueryString: redacted.Redacted<string>;
+  ClientToken?: redacted.Redacted<string> | undefined;
   NextToken?: string | undefined;
   MaxRows?: number | undefined;
   QueryInsights?: QueryInsights | undefined;

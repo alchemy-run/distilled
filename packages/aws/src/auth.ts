@@ -30,6 +30,7 @@ import {
   SsoPortalError,
   SsoRegion,
   SsoStartUrl,
+  isBlankSecret,
   type ResolvedCredentials,
 } from "./credentials-service.ts";
 import { Endpoint } from "./endpoint.ts";
@@ -68,9 +69,6 @@ export interface CachedSsoRoleCredentials {
 }
 
 const sha1 = (input: string) => createHash("sha1").update(input).digest("hex");
-
-const unredact = (value: string | Redacted.Redacted<string> | undefined): string | undefined =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 /**
  * Cache file name (without extension) of the SSO access token: sha1 of the
@@ -257,7 +255,7 @@ export const makeAuthService = () =>
       const message = `The SSO session token associated with profile=${profileName} was not found or is invalid. ${REFRESH_MESSAGE}`;
       const giveUp = (cause?: unknown) =>
         stillValid
-          ? Effect.succeed(ssoToken.accessToken)
+          ? Effect.succeed(Redacted.make(ssoToken.accessToken))
           : Console.log(message).pipe(
               Effect.andThen(
                 Effect.fail(new ExpiredSSOToken({ message, profile: profileName, cause })),
@@ -278,9 +276,9 @@ export const makeAuthService = () =>
         Effect.flatMap(({ createToken }) =>
           createToken({
             clientId,
-            clientSecret,
+            clientSecret: Redacted.make(clientSecret),
             grantType: "refresh_token",
-            refreshToken,
+            refreshToken: Redacted.make(refreshToken),
             region: ssoRegion,
           }).pipe(
             Effect.provide(additionalProperties),
@@ -288,14 +286,17 @@ export const makeAuthService = () =>
             Effect.provideService(
               Credentials,
               Effect.succeed(
-                fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, ssoRegion),
+                fromAwsCredentialIdentity(
+                  { accessKeyId: "", secretAccessKey: Redacted.make("") },
+                  ssoRegion,
+                ),
               ),
             ),
             Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
         Effect.flatMap((token) => {
-          const accessToken = unredact(token.accessToken);
+          const accessToken = token.accessToken;
           // The OIDC default lifetime is one hour.
           const expiresAt = new Date(Date.now() + (token.expiresIn ?? 3600) * 1000);
           return accessToken === undefined
@@ -309,7 +310,7 @@ export const makeAuthService = () =>
               : Effect.succeed({
                   accessToken,
                   expiresAt,
-                  refreshToken: unredact(token.refreshToken),
+                  refreshToken: token.refreshToken,
                 });
         }),
         Effect.result,
@@ -319,11 +320,12 @@ export const makeAuthService = () =>
       }
 
       const { accessToken, expiresAt, refreshToken: newRefreshToken } = refreshed.success;
+      // The cache file holds the plain tokens, as the AWS CLI writes them.
       const updated: SSOToken = {
         ...ssoToken,
-        accessToken,
+        accessToken: Redacted.value(accessToken),
         expiresAt: expiresAt.toISOString(),
-        refreshToken: newRefreshToken ?? refreshToken,
+        refreshToken: newRefreshToken ? Redacted.value(newRefreshToken) : refreshToken,
       };
       // Other processes (the AWS CLI, other SDKs) read the same file. A
       // failed write still leaves this process with a valid token. So does a
@@ -472,7 +474,7 @@ export const makeAuthService = () =>
               ssoToken,
               ssoTokenFilepath,
             })
-          : ssoToken.accessToken;
+          : Redacted.make(ssoToken.accessToken);
 
         let status: number | undefined;
         const failed = (detail?: string) =>
@@ -498,7 +500,7 @@ export const makeAuthService = () =>
                 Credentials,
                 Effect.succeed(
                   fromAwsCredentialIdentity(
-                    { accessKeyId: "", secretAccessKey: "" },
+                    { accessKeyId: "", secretAccessKey: Redacted.make("") },
                     profile.sso_region!,
                   ),
                 ),
@@ -520,19 +522,27 @@ export const makeAuthService = () =>
           ),
         );
         const accessKeyId = roleCredentials?.accessKeyId;
-        const secretAccessKey = unredact(roleCredentials?.secretAccessKey);
-        const sessionToken = unredact(roleCredentials?.sessionToken);
+        const secretAccessKey = roleCredentials?.secretAccessKey;
+        const sessionToken = roleCredentials?.sessionToken;
         const expiration = roleCredentials?.expiration;
-        if (!accessKeyId || !secretAccessKey || !sessionToken || !expiration) {
+        if (
+          !accessKeyId ||
+          !secretAccessKey ||
+          isBlankSecret(secretAccessKey) ||
+          !sessionToken ||
+          isBlankSecret(sessionToken) ||
+          !expiration
+        ) {
           return yield* failed();
         }
 
         const cached = yield* Effect.try({
           try: () =>
+            // The cache file holds the plain keys, as the AWS CLI writes them.
             JSON.stringify({
               accessKeyId,
-              secretAccessKey,
-              sessionToken,
+              secretAccessKey: Redacted.value(secretAccessKey),
+              sessionToken: Redacted.value(sessionToken),
               expiry: expiration,
               sso_account_id,
               sso_role_name,
@@ -543,8 +553,8 @@ export const makeAuthService = () =>
 
         return {
           accessKeyId: Redacted.make(accessKeyId),
-          secretAccessKey: Redacted.make(secretAccessKey),
-          sessionToken: Redacted.make(sessionToken),
+          secretAccessKey,
+          sessionToken,
           region,
           expiration,
         } satisfies ResolvedCredentials;

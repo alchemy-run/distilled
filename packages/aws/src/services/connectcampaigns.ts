@@ -380,13 +380,13 @@ export interface PauseCampaignRequest {
 }
 export interface PauseCampaignResponse {}
 export type ClientToken = string;
-export type DestinationPhoneNumber = string | redacted.Redacted<string>;
+export type DestinationPhoneNumber = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
 export type Attributes = { [key: string]: string | undefined };
 export interface DialRequest {
   clientToken: string;
-  phoneNumber: string | redacted.Redacted<string>;
+  phoneNumber: redacted.Redacted<string>;
   expirationTime: Date;
   attributes: { [key: string]: string | undefined };
 }

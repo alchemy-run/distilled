@@ -2592,11 +2592,11 @@ export interface ExecuteCommandRequest {
   interactive: boolean;
   task: string;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface Session {
   sessionId?: string | undefined;
   streamUrl?: string | undefined;
-  tokenValue?: string | redacted.Redacted<string> | undefined;
+  tokenValue?: redacted.Redacted<string> | undefined;
 }
 export interface ExecuteCommandResponse {
   clusterArn?: string | undefined;

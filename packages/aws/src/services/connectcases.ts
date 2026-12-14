@@ -157,7 +157,7 @@ export type FileArn = string;
 export interface FileContent {
   fileArn: string;
 }
-export type SlaName = string | redacted.Redacted<string>;
+export type SlaName = redacted.Redacted<string>;
 export type SlaType = string;
 export type FieldId = string;
 export interface EmptyFieldValue {}
@@ -200,7 +200,7 @@ export type FieldValueUnion =
 export type SlaFieldValueUnionList = FieldValueUnion[];
 export type TargetSlaMinutes = number;
 export interface SlaInputConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   fieldId?: string | undefined;
   targetFieldValues?: FieldValueUnion[] | undefined;
@@ -277,10 +277,10 @@ export interface BatchCreateRelatedItemIdentifier {
 }
 export type BatchCreateRelatedItemIdentifierList = BatchCreateRelatedItemIdentifier[];
 export type UserArn = string;
-export type CustomEntity = string | redacted.Redacted<string>;
+export type CustomEntity = redacted.Redacted<string>;
 export type UserUnion =
   | { userArn: string; customEntity?: undefined }
-  | { userArn?: undefined; customEntity: string | redacted.Redacted<string> };
+  | { userArn?: undefined; customEntity: redacted.Redacted<string> };
 export interface BatchCreateRelatedItemRequest {
   domainId: string;
   content: RelatedItemInputContent;
@@ -492,7 +492,7 @@ export interface FieldValueInput {
   value: FieldValueUnion;
 }
 export type FieldValueInputList = FieldValueInput[];
-export type CaseTitle = string | redacted.Redacted<string>;
+export type CaseTitle = redacted.Redacted<string>;
 export type CaseStatus = string;
 export type CustomerProfileArn = string;
 export interface BatchUpdateCaseRequest {
@@ -500,7 +500,7 @@ export interface BatchUpdateCaseRequest {
   cases: BatchUpdateCaseIdentifier[];
   fields: FieldValueInput[];
   performedBy?: UserUnion | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
   customerId?: string | undefined;
   clientToken?: string | undefined;
@@ -985,7 +985,7 @@ export interface FileFilter {
 }
 export type SlaStatus = string;
 export interface SlaFilter {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
 }
 export interface ConnectCaseFilter {
@@ -1123,7 +1123,7 @@ export interface ContactContent {
 export type SlaTargetTime = Date;
 export type SlaCompletionTime = Date;
 export interface SlaConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   status: string;
   fieldId?: string | undefined;

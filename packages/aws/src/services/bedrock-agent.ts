@@ -151,7 +151,7 @@ export interface AgentDescriptor {
   aliasArn?: string | undefined;
 }
 export type Name = string;
-export type CollaborationInstruction = string | redacted.Redacted<string>;
+export type CollaborationInstruction = redacted.Redacted<string>;
 export type RelayConversationHistory = "TO_COLLABORATOR" | "DISABLED" | (string & {});
 export type ClientToken = string;
 export interface AssociateAgentCollaboratorRequest {
@@ -159,7 +159,7 @@ export interface AssociateAgentCollaboratorRequest {
   agentVersion: string;
   agentDescriptor: AgentDescriptor;
   collaboratorName: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory?: RelayConversationHistory | undefined;
   clientToken?: string | undefined;
 }
@@ -169,7 +169,7 @@ export interface AgentCollaborator {
   agentVersion: string;
   agentDescriptor: AgentDescriptor;
   collaboratorId: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   collaboratorName: string;
   createdAt: Date;
   lastUpdatedAt: Date;
@@ -200,7 +200,7 @@ export interface AgentKnowledgeBase {
 export interface AssociateAgentKnowledgeBaseResponse {
   agentKnowledgeBase: AgentKnowledgeBase;
 }
-export type Instruction = string | redacted.Redacted<string>;
+export type Instruction = redacted.Redacted<string>;
 export type ModelIdentifier = string;
 export type OrchestrationType = "DEFAULT" | "CUSTOM_ORCHESTRATION" | (string & {});
 export type LambdaArn = string;
@@ -223,7 +223,7 @@ export type PromptType =
   | (string & {});
 export type CreationMode = "DEFAULT" | "OVERRIDDEN" | (string & {});
 export type PromptState = "ENABLED" | "DISABLED" | (string & {});
-export type BasePromptTemplate = string | redacted.Redacted<string>;
+export type BasePromptTemplate = redacted.Redacted<string>;
 export type Temperature = number;
 export type TopP = number;
 export type TopK = number;
@@ -240,7 +240,7 @@ export interface PromptConfiguration {
   promptType?: PromptType | undefined;
   promptCreationMode?: CreationMode | undefined;
   promptState?: PromptState | undefined;
-  basePromptTemplate?: string | redacted.Redacted<string> | undefined;
+  basePromptTemplate?: redacted.Redacted<string> | undefined;
   inferenceConfiguration?: InferenceConfiguration | undefined;
   parserMode?: CreationMode | undefined;
   foundationModel?: string | undefined;
@@ -273,7 +273,7 @@ export type AgentCollaboration = "SUPERVISOR" | "SUPERVISOR_ROUTER" | "DISABLED"
 export interface CreateAgentRequest {
   agentName: string;
   clientToken?: string | undefined;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   foundationModel?: string | undefined;
   description?: string | undefined;
   orchestrationType?: OrchestrationType | undefined;
@@ -308,7 +308,7 @@ export interface Agent {
   agentArn: string;
   agentVersion?: string | undefined;
   clientToken?: string | undefined;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   agentStatus: AgentStatus;
   foundationModel?: string | undefined;
   description?: string | undefined;
@@ -348,10 +348,10 @@ export interface S3Identifier {
   s3BucketName?: string | undefined;
   s3ObjectKey?: string | undefined;
 }
-export type Payload = string | redacted.Redacted<string>;
+export type Payload = redacted.Redacted<string>;
 export type APISchema =
   | { s3: S3Identifier; payload?: undefined }
-  | { s3?: undefined; payload: string | redacted.Redacted<string> };
+  | { s3?: undefined; payload: redacted.Redacted<string> };
 export type ActionGroupState = "ENABLED" | "DISABLED" | (string & {});
 export type FunctionDescription = string;
 export type ParameterDescription = string;
@@ -512,12 +512,12 @@ export interface ManagedKnowledgeBaseConnectorConfiguration {
   syncSchedule?: SyncSchedule | undefined;
 }
 export type S3BucketArn = string;
-export type S3Prefix = string | redacted.Redacted<string>;
-export type S3Prefixes = (string | redacted.Redacted<string>)[];
+export type S3Prefix = redacted.Redacted<string>;
+export type S3Prefixes = redacted.Redacted<string>[];
 export type BucketOwnerAccountId = string;
 export interface S3DataSourceConfiguration {
   bucketArn: string;
-  inclusionPrefixes?: (string | redacted.Redacted<string>)[] | undefined;
+  inclusionPrefixes?: redacted.Redacted<string>[] | undefined;
   bucketOwnerAccountId?: string | undefined;
 }
 export type Url = string;
@@ -535,18 +535,18 @@ export interface WebCrawlerLimits {
   rateLimit?: number | undefined;
   maxPages?: number | undefined;
 }
-export type FilterPattern = string | redacted.Redacted<string>;
-export type FilterList = (string | redacted.Redacted<string>)[];
+export type FilterPattern = redacted.Redacted<string>;
+export type FilterList = redacted.Redacted<string>[];
 export type WebScopeType = "HOST_ONLY" | "SUBDOMAINS" | (string & {});
-export type UserAgent = string | redacted.Redacted<string>;
-export type UserAgentHeader = string | redacted.Redacted<string>;
+export type UserAgent = redacted.Redacted<string>;
+export type UserAgentHeader = redacted.Redacted<string>;
 export interface WebCrawlerConfiguration {
   crawlerLimits?: WebCrawlerLimits | undefined;
-  inclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
-  exclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  inclusionFilters?: redacted.Redacted<string>[] | undefined;
+  exclusionFilters?: redacted.Redacted<string>[] | undefined;
   scope?: WebScopeType | undefined;
-  userAgent?: string | redacted.Redacted<string> | undefined;
-  userAgentHeader?: string | redacted.Redacted<string> | undefined;
+  userAgent?: redacted.Redacted<string> | undefined;
+  userAgentHeader?: redacted.Redacted<string> | undefined;
 }
 export interface WebDataSourceConfiguration {
   sourceConfiguration: WebSourceConfiguration;
@@ -563,11 +563,11 @@ export interface ConfluenceSourceConfiguration {
   credentialsSecretArn: string;
 }
 export type CrawlFilterConfigurationType = "PATTERN" | (string & {});
-export type FilteredObjectType = string | redacted.Redacted<string>;
+export type FilteredObjectType = redacted.Redacted<string>;
 export interface PatternObjectFilter {
-  objectType: string | redacted.Redacted<string>;
-  inclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
-  exclusionFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  objectType: redacted.Redacted<string>;
+  inclusionFilters?: redacted.Redacted<string>[] | undefined;
+  exclusionFilters?: redacted.Redacted<string>[] | undefined;
 }
 export type PatternObjectFilterList = PatternObjectFilter[];
 export interface PatternObjectFilterConfiguration {
@@ -789,9 +789,9 @@ export interface InputFlowNodeConfiguration {}
 export interface OutputFlowNodeConfiguration {}
 export type FlowKnowledgeBaseId = string;
 export type KnowledgeBaseModelIdentifier = string;
-export type KnowledgeBaseTextPrompt = string | redacted.Redacted<string>;
+export type KnowledgeBaseTextPrompt = redacted.Redacted<string>;
 export interface KnowledgeBasePromptTemplate {
-  textPromptTemplate?: string | redacted.Redacted<string> | undefined;
+  textPromptTemplate?: redacted.Redacted<string> | undefined;
 }
 export interface PromptModelInferenceConfiguration {
   temperature?: number | undefined;
@@ -851,10 +851,10 @@ export interface KnowledgeBaseFlowNodeConfiguration {
   orchestrationConfiguration?: KnowledgeBaseOrchestrationConfiguration | undefined;
 }
 export type FlowConditionName = string;
-export type FlowConditionExpression = string | redacted.Redacted<string>;
+export type FlowConditionExpression = redacted.Redacted<string>;
 export interface FlowCondition {
   name: string;
-  expression?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
 }
 export type FlowConditions = FlowCondition[];
 export interface ConditionFlowNodeConfiguration {
@@ -871,7 +871,7 @@ export interface PromptFlowNodeResourceConfiguration {
   promptArn: string;
 }
 export type PromptTemplateType = "TEXT" | "CHAT" | (string & {});
-export type TextPrompt = string | redacted.Redacted<string>;
+export type TextPrompt = redacted.Redacted<string>;
 export type CachePointType = "default" | (string & {});
 export interface CachePointBlock {
   type: CachePointType;
@@ -882,7 +882,7 @@ export interface PromptInputVariable {
 }
 export type PromptInputVariablesList = PromptInputVariable[];
 export interface TextPromptTemplateConfiguration {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   cachePoint?: CachePointBlock | undefined;
   inputVariables?: PromptInputVariable[] | undefined;
 }
@@ -975,10 +975,10 @@ export interface RetrievalFlowNodeConfiguration {
 }
 export interface IteratorFlowNodeConfiguration {}
 export interface CollectorFlowNodeConfiguration {}
-export type InlineCode = string | redacted.Redacted<string>;
+export type InlineCode = redacted.Redacted<string>;
 export type SupportedLanguages = "Python_3" | (string & {});
 export interface InlineCodeFlowNodeConfiguration {
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
   language: SupportedLanguages;
 }
 export interface LoopFlowNodeConfiguration {
@@ -1286,7 +1286,7 @@ export type FlowNodeIODataType =
   | "Object"
   | "Array"
   | (string & {});
-export type FlowNodeInputExpression = string | redacted.Redacted<string>;
+export type FlowNodeInputExpression = redacted.Redacted<string>;
 export type FlowNodeInputCategory =
   | "LoopCondition"
   | "ReturnValueToLoopStart"
@@ -1295,7 +1295,7 @@ export type FlowNodeInputCategory =
 export interface FlowNodeInput {
   name: string;
   type: FlowNodeIODataType;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   category?: FlowNodeInputCategory | undefined;
 }
 export type FlowNodeInputs = FlowNodeInput[];
@@ -1585,7 +1585,7 @@ export interface OpenSearchServerlessConfiguration {
 }
 export type OpenSearchManagedClusterDomainEndpoint = string;
 export type OpenSearchManagedClusterDomainArn = string;
-export type OpenSearchManagedClusterIndexName = string | redacted.Redacted<string>;
+export type OpenSearchManagedClusterIndexName = redacted.Redacted<string>;
 export interface OpenSearchManagedClusterFieldMapping {
   vectorField: string;
   textField: string;
@@ -1594,7 +1594,7 @@ export interface OpenSearchManagedClusterFieldMapping {
 export interface OpenSearchManagedClusterConfiguration {
   domainEndpoint: string;
   domainArn: string;
-  vectorIndexName: string | redacted.Redacted<string>;
+  vectorIndexName: redacted.Redacted<string>;
   fieldMapping: OpenSearchManagedClusterFieldMapping;
 }
 export type PineconeConnectionString = string;
@@ -1660,22 +1660,22 @@ export interface MongoDbAtlasConfiguration {
   endpointServiceName?: string | undefined;
   textIndexName?: string | undefined;
 }
-export type GraphArn = string | redacted.Redacted<string>;
+export type GraphArn = redacted.Redacted<string>;
 export interface NeptuneAnalyticsFieldMapping {
   textField: string;
   metadataField: string;
 }
 export interface NeptuneAnalyticsConfiguration {
-  graphArn: string | redacted.Redacted<string>;
+  graphArn: redacted.Redacted<string>;
   fieldMapping: NeptuneAnalyticsFieldMapping;
 }
-export type VectorBucketArn = string | redacted.Redacted<string>;
-export type IndexArn = string | redacted.Redacted<string>;
-export type IndexName = string | redacted.Redacted<string>;
+export type VectorBucketArn = redacted.Redacted<string>;
+export type IndexArn = redacted.Redacted<string>;
+export type IndexName = redacted.Redacted<string>;
 export interface S3VectorsConfiguration {
-  vectorBucketArn?: string | redacted.Redacted<string> | undefined;
-  indexArn?: string | redacted.Redacted<string> | undefined;
-  indexName?: string | redacted.Redacted<string> | undefined;
+  vectorBucketArn?: redacted.Redacted<string> | undefined;
+  indexArn?: redacted.Redacted<string> | undefined;
+  indexName?: redacted.Redacted<string> | undefined;
 }
 export interface StorageConfiguration {
   type: KnowledgeBaseStorageType;
@@ -1720,11 +1720,11 @@ export type KnowledgeBaseStatus =
   | "DELETE_UNSUCCESSFUL"
   | "UPDATE_UNSUCCESSFUL"
   | (string & {});
-export type MetadataKeyName = string | redacted.Redacted<string>;
+export type MetadataKeyName = redacted.Redacted<string>;
 export type FieldType = "STRING" | "STRING_LIST" | (string & {});
 export type SearchableStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataConfiguration {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: FieldType;
   searchability: SearchableStatus;
 }
@@ -1752,11 +1752,11 @@ export type PromptName = string;
 export type PromptDescription = string;
 export type PromptVariantName = string;
 export type PromptModelIdentifier = string;
-export type PromptMetadataKey = string | redacted.Redacted<string>;
-export type PromptMetadataValue = string | redacted.Redacted<string>;
+export type PromptMetadataKey = redacted.Redacted<string>;
+export type PromptMetadataValue = redacted.Redacted<string>;
 export interface PromptMetadataEntry {
-  key: string | redacted.Redacted<string>;
-  value: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type PromptMetadataList = PromptMetadataEntry[];
 export interface PromptAgentResource {
@@ -1816,20 +1816,20 @@ export interface CreatePromptVersionResponse {
   createdAt: Date;
   updatedAt: Date;
 }
-export type RetrievalInstructionName = string | redacted.Redacted<string>;
-export type RetrievalInstructionFieldText = string | redacted.Redacted<string>;
+export type RetrievalInstructionName = redacted.Redacted<string>;
+export type RetrievalInstructionFieldText = redacted.Redacted<string>;
 export interface RetrievalInstructionContent {
-  retrievalGuidance?: string | redacted.Redacted<string> | undefined;
-  persona?: string | redacted.Redacted<string> | undefined;
-  answerFormat?: string | redacted.Redacted<string> | undefined;
-  answerPolicy?: string | redacted.Redacted<string> | undefined;
+  retrievalGuidance?: redacted.Redacted<string> | undefined;
+  persona?: redacted.Redacted<string> | undefined;
+  answerFormat?: redacted.Redacted<string> | undefined;
+  answerPolicy?: redacted.Redacted<string> | undefined;
 }
-export type RetrievalInstructionDescription = string | redacted.Redacted<string>;
+export type RetrievalInstructionDescription = redacted.Redacted<string>;
 export interface CreateRetrievalInstructionRequest {
   clientToken?: string | undefined;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   instruction: RetrievalInstructionContent;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   customerEncryptionKeyArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1847,7 +1847,7 @@ export type RetrievalInstructionLastTransitionStatus =
 export interface CreateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
@@ -1855,7 +1855,7 @@ export interface CreateRetrievalInstructionResponse {
 }
 export interface CreateRetrievalInstructionVersionRequest {
   retrievalInstructionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export type RetrievalInstructionNumericalVersion = string;
@@ -1864,7 +1864,7 @@ export interface CreateRetrievalInstructionVersionResponse {
   retrievalInstructionArn: string;
   version: string;
   createdAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type VpcId = string;
 export type SubnetId = string;
@@ -2113,7 +2113,7 @@ export interface AgentVersion {
   agentName: string;
   agentArn: string;
   version: string;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   agentStatus: AgentStatus;
   foundationModel?: string | undefined;
   description?: string | undefined;
@@ -2155,7 +2155,7 @@ export interface DuplicateConnectionsFlowValidationDetails {
 }
 export interface DuplicateConditionExpressionFlowValidationDetails {
   node: string;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export interface UnreachableNodeFlowValidationDetails {
   node: string;
@@ -3613,13 +3613,13 @@ export type RetrievalInstructionFailureReasons = RetrievalInstructionFailureReas
 export interface GetRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   instruction?: RetrievalInstructionContent | undefined;
   createdAt: Date;
   updatedAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   customerEncryptionKeyArn?: string | undefined;
   lastTransitionStatusReasons?: RetrievalInstructionFailureReason[] | undefined;
   version?: string | undefined;
@@ -3651,20 +3651,20 @@ export interface GetVpcConfigurationResponse {
   vpcConfiguration: VpcConfiguration;
 }
 export type MetadataSourceType = "IN_LINE_ATTRIBUTE" | "S3_LOCATION" | (string & {});
-export type Key = string | redacted.Redacted<string>;
+export type Key = redacted.Redacted<string>;
 export type MetadataValueType = "BOOLEAN" | "NUMBER" | "STRING" | "STRING_LIST" | (string & {});
 export type NumberValue = number;
-export type StringValue = string | redacted.Redacted<string>;
-export type StringListValue = (string | redacted.Redacted<string>)[];
+export type StringValue = redacted.Redacted<string>;
+export type StringListValue = redacted.Redacted<string>[];
 export interface MetadataAttributeValue {
   type: MetadataValueType;
   numberValue?: number | undefined;
   booleanValue?: boolean | undefined;
-  stringValue?: string | redacted.Redacted<string> | undefined;
-  stringListValue?: (string | redacted.Redacted<string>)[] | undefined;
+  stringValue?: redacted.Redacted<string> | undefined;
+  stringListValue?: redacted.Redacted<string>[] | undefined;
 }
 export interface MetadataAttribute {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
   value: MetadataAttributeValue;
 }
 export type MetadataAttributes = MetadataAttribute[];
@@ -3689,14 +3689,14 @@ export interface DocumentMetadata {
 }
 export type CustomSourceType = "IN_LINE" | "S3_LOCATION" | (string & {});
 export type InlineContentType = "BYTE" | "TEXT" | (string & {});
-export type ByteContentBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ByteContentBlob = redacted.Redacted<Uint8Array>;
 export interface ByteContentDoc {
   mimeType: string;
-  data: Uint8Array | redacted.Redacted<Uint8Array>;
+  data: redacted.Redacted<Uint8Array>;
 }
-export type Data = string | redacted.Redacted<string>;
+export type Data = redacted.Redacted<string>;
 export interface TextContentDoc {
-  data: string | redacted.Redacted<string>;
+  data: redacted.Redacted<string>;
 }
 export interface InlineContent {
   type: InlineContentType;
@@ -3782,7 +3782,7 @@ export interface AgentCollaboratorSummary {
   agentVersion: string;
   collaboratorId: string;
   agentDescriptor: AgentDescriptor;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory: RelayConversationHistory;
   collaboratorName: string;
   createdAt: Date;
@@ -4016,12 +4016,12 @@ export interface ListRetrievalInstructionsRequest {
 export interface RetrievalInstructionSummary {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;
   updatedAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type RetrievalInstructionSummaries = RetrievalInstructionSummary[];
 export interface ListRetrievalInstructionsResponse {
@@ -4131,7 +4131,7 @@ export interface UntagResourceResponse {}
 export interface UpdateAgentRequest {
   agentId: string;
   agentName: string;
-  instruction?: string | redacted.Redacted<string> | undefined;
+  instruction?: redacted.Redacted<string> | undefined;
   foundationModel?: string | undefined;
   description?: string | undefined;
   orchestrationType?: OrchestrationType | undefined;
@@ -4180,7 +4180,7 @@ export interface UpdateAgentCollaboratorRequest {
   collaboratorId: string;
   agentDescriptor: AgentDescriptor;
   collaboratorName: string;
-  collaborationInstruction: string | redacted.Redacted<string>;
+  collaborationInstruction: redacted.Redacted<string>;
   relayConversationHistory?: RelayConversationHistory | undefined;
 }
 export interface UpdateAgentCollaboratorResponse {
@@ -4286,12 +4286,12 @@ export interface UpdatePromptResponse {
 export interface UpdateRetrievalInstructionRequest {
   retrievalInstructionId: string;
   instruction: RetrievalInstructionContent;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateRetrievalInstructionResponse {
   retrievalInstructionId: string;
   retrievalInstructionArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: RetrievalInstructionStatus;
   lastTransitionStatus: RetrievalInstructionLastTransitionStatus;
   createdAt: Date;

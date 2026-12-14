@@ -121,20 +121,20 @@ export class UnauthorizedException
   ).pipe(C.withAuthError) {}
 export type RoleNameType = string;
 export type AccountIdType = string;
-export type AccessTokenType = string | redacted.Redacted<string>;
+export type AccessTokenType = redacted.Redacted<string>;
 export interface GetRoleCredentialsRequest {
   roleName: string;
   accountId: string;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccessKeyType = string;
-export type SecretAccessKeyType = string | redacted.Redacted<string>;
-export type SessionTokenType = string | redacted.Redacted<string>;
+export type SecretAccessKeyType = redacted.Redacted<string>;
+export type SessionTokenType = redacted.Redacted<string>;
 export type ExpirationTimestampType = number;
 export interface RoleCredentials {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: number | undefined;
 }
 export interface GetRoleCredentialsResponse {
@@ -145,7 +145,7 @@ export type MaxResultType = number;
 export interface ListAccountRolesRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   accountId: string;
 }
 export interface RoleInfo {
@@ -160,7 +160,7 @@ export interface ListAccountRolesResponse {
 export interface ListAccountsRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccountNameType = string;
 export type EmailAddressType = string;
@@ -175,7 +175,7 @@ export interface ListAccountsResponse {
   accountList?: AccountInfo[] | undefined;
 }
 export interface LogoutRequest {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export interface LogoutResponse {}
 export type ErrorDescription = string;

@@ -269,12 +269,12 @@ export interface CreateDetectorVersionResult {
   status?: DetectorVersionStatus | undefined;
 }
 export type NoDashIdentifier = string;
-export type Elements = string | redacted.Redacted<string>;
-export type ElementsList = (string | redacted.Redacted<string>)[];
+export type Elements = redacted.Redacted<string>;
+export type ElementsList = redacted.Redacted<string>[];
 export type VariableType = string;
 export interface CreateListRequest {
   name: string;
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   variableType?: string | undefined;
   description?: string | undefined;
   tags?: Tag[] | undefined;
@@ -325,14 +325,14 @@ export interface CreateModelVersionResult {
   modelVersionNumber?: string | undefined;
   status?: string | undefined;
 }
-export type RuleExpression = string | redacted.Redacted<string>;
+export type RuleExpression = redacted.Redacted<string>;
 export type Language = "DETECTORPL" | (string & {});
 export type NonEmptyListOfStrings = string[];
 export interface CreateRuleRequest {
   ruleId: string;
   detectorId: string;
   description?: string | undefined;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   language: Language;
   outcomes: string[];
   tags?: Tag[] | undefined;
@@ -710,8 +710,8 @@ export interface GetEventRequest {
   eventTypeName: string;
 }
 export type AttributeKey = string;
-export type AttributeValue = string | redacted.Redacted<string>;
-export type EventAttributeMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AttributeValue = redacted.Redacted<string>;
+export type EventAttributeMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type EntityRestrictedString = string;
 export interface Entity {
   entityType: string;
@@ -722,7 +722,7 @@ export interface Event {
   eventId?: string | undefined;
   eventTypeName?: string | undefined;
   eventTimestamp?: string | undefined;
-  eventVariables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  eventVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   currentLabel?: string | undefined;
   labelTimestamp?: string | undefined;
   entities?: Entity[] | undefined;
@@ -732,8 +732,8 @@ export interface GetEventResult {
 }
 export type UtcTimestampISO8601 = string;
 export type VariableName = string;
-export type VariableValue = string | redacted.Redacted<string>;
-export type EventVariableMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type VariableValue = redacted.Redacted<string>;
+export type EventVariableMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ContentType = string;
 export interface ModelEndpointDataBlob {
   byteBuffer?: Uint8Array | undefined;
@@ -747,7 +747,7 @@ export interface GetEventPredictionRequest {
   eventTypeName: string;
   entities: Entity[];
   eventTimestamp: string;
-  eventVariables: { [key: string]: string | redacted.Redacted<string> | undefined };
+  eventVariables: { [key: string]: redacted.Redacted<string> | undefined };
   externalModelEndpointDataBlobs?: { [key: string]: ModelEndpointDataBlob | undefined } | undefined;
 }
 export type ModelPredictionMap = { [key: string]: number | undefined };
@@ -784,18 +784,18 @@ export interface GetEventPredictionMetadataRequest {
   detectorVersionId: string;
   predictionTimestamp: string;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface EventVariableSummary {
-  name?: string | redacted.Redacted<string> | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
-  source?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
+  source?: redacted.Redacted<string> | undefined;
 }
 export type ListOfEventVariableSummaries = EventVariableSummary[];
 export interface EvaluatedRule {
   ruleId?: string | undefined;
   ruleVersion?: string | undefined;
-  expression?: string | redacted.Redacted<string> | undefined;
-  expressionWithValues?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
+  expressionWithValues?: redacted.Redacted<string> | undefined;
   outcomes?: string[] | undefined;
   evaluated?: boolean | undefined;
   matched?: boolean | undefined;
@@ -965,7 +965,7 @@ export interface GetListElementsRequest {
   maxResults?: number | undefined;
 }
 export interface GetListElementsResult {
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   nextToken?: string | undefined;
 }
 export type ListsMetadataMaxResults = number;
@@ -1054,7 +1054,7 @@ export interface RuleDetail {
   description?: string | undefined;
   detectorId?: string | undefined;
   ruleVersion?: string | undefined;
-  expression?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
   language?: Language | undefined;
   outcomes?: string[] | undefined;
   lastUpdatedTime?: string | undefined;
@@ -1171,7 +1171,7 @@ export interface SendEventRequest {
   eventId: string;
   eventTypeName: string;
   eventTimestamp: string;
-  eventVariables: { [key: string]: string | redacted.Redacted<string> | undefined };
+  eventVariables: { [key: string]: redacted.Redacted<string> | undefined };
   assignedLabel?: string | undefined;
   labelTimestamp?: string | undefined;
   entities: Entity[];
@@ -1220,7 +1220,7 @@ export interface UpdateEventLabelResult {}
 export type ListUpdateMode = "REPLACE" | "APPEND" | "REMOVE" | (string & {});
 export interface UpdateListRequest {
   name: string;
-  elements?: (string | redacted.Redacted<string>)[] | undefined;
+  elements?: redacted.Redacted<string>[] | undefined;
   description?: string | undefined;
   updateMode?: ListUpdateMode | undefined;
   variableType?: string | undefined;
@@ -1262,7 +1262,7 @@ export interface UpdateRuleMetadataResult {}
 export interface UpdateRuleVersionRequest {
   rule: Rule;
   description?: string | undefined;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   language: Language;
   outcomes: string[];
   tags?: Tag[] | undefined;

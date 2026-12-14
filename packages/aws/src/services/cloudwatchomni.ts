@@ -225,7 +225,7 @@ export type ExperimentRunStatusReason =
   | "INTERNAL_ERROR"
   | "RESULTS_WRITE_FAILED"
   | (string & {});
-export type DetailText = string | redacted.Redacted<string>;
+export type DetailText = redacted.Redacted<string>;
 export type ProducerKind = "SDK" | "CUSTOM" | (string & {});
 export interface ExperimentProducer {
   kind: ProducerKind;
@@ -233,10 +233,10 @@ export interface ExperimentProducer {
   version?: string | undefined;
   externalId?: string | undefined;
 }
-export type RequestTemplate = string | redacted.Redacted<string>;
+export type RequestTemplate = redacted.Redacted<string>;
 export interface AgentCoreRuntimeTarget {
   endpointArn: string;
-  requestTemplate?: string | redacted.Redacted<string> | undefined;
+  requestTemplate?: redacted.Redacted<string> | undefined;
   version?: string | undefined;
 }
 export interface HttpsEndpointTarget {
@@ -278,16 +278,12 @@ export interface ExperimentEvaluator {
 }
 export type ExperimentEvaluatorList = ExperimentEvaluator[];
 export type RuleSource = "FILE" | "INLINE" | (string & {});
-export type EvaluatorLabel = string | redacted.Redacted<string>;
-export type PassLabelList = (string | redacted.Redacted<string>)[];
+export type EvaluatorLabel = redacted.Redacted<string>;
+export type PassLabelList = redacted.Redacted<string>[];
 export type RuleThreshold =
   | { minScore: number; maxScore?: undefined; passLabels?: undefined }
   | { minScore?: undefined; maxScore: number; passLabels?: undefined }
-  | {
-      minScore?: undefined;
-      maxScore?: undefined;
-      passLabels: (string | redacted.Redacted<string>)[];
-    };
+  | { minScore?: undefined; maxScore?: undefined; passLabels: redacted.Redacted<string>[] };
 export interface EvaluatorCriterion {
   evaluatorId: string;
   threshold: RuleThreshold;
@@ -382,9 +378,9 @@ export interface ExperimentRule {
   gates: RunGate[];
   contentHash?: string | undefined;
 }
-export type RunMetadataValue = string | redacted.Redacted<string>;
-export type RunMetadataMap = { [key: string]: string | redacted.Redacted<string> | undefined };
-export type Description = string | redacted.Redacted<string>;
+export type RunMetadataValue = redacted.Redacted<string>;
+export type RunMetadataMap = { [key: string]: redacted.Redacted<string> | undefined };
+export type Description = redacted.Redacted<string>;
 export type TraceStatsStatus = "PENDING" | "AVAILABLE" | "UNAVAILABLE" | (string & {});
 export type TraceStatsStatusReason =
   | "NO_TRACES"
@@ -509,7 +505,7 @@ export interface ExperimentRunDetails {
   source: ExperimentRunSource;
   status: ExperimentRunStatus;
   statusReason?: ExperimentRunStatusReason | undefined;
-  statusDetail?: string | redacted.Redacted<string> | undefined;
+  statusDetail?: redacted.Redacted<string> | undefined;
   producer?: ExperimentProducer | undefined;
   producerPrincipal: string;
   target: TargetConfig;
@@ -520,8 +516,8 @@ export interface ExperimentRunDetails {
   dataset?: ExperimentRunDataset | undefined;
   evaluators?: ExperimentEvaluator[] | undefined;
   rule?: ExperimentRule | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  description?: redacted.Redacted<string> | undefined;
   traceStats?: RunTraceStats | undefined;
   batchEvaluation?: BatchEvaluationProgress | undefined;
   summary?: ExperimentCaseSummary | undefined;
@@ -913,7 +909,7 @@ export type ExperimentConfig = { dataset: DatasetExperimentConfig };
 export interface CreateExperimentInput {
   clientToken?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   target: ExperimentTarget;
   experimentType: ExperimentType;
   experimentConfig: ExperimentConfig;
@@ -933,8 +929,8 @@ export interface ExperimentRunSummary {
   datasetVersion?: string | undefined;
   ruleName?: string | undefined;
   ruleContentHash?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  description?: redacted.Redacted<string> | undefined;
   traceStats?: RunTraceStats | undefined;
   verdict?: Verdict | undefined;
   verdictReasonCode?: VerdictReasonCode | undefined;
@@ -952,7 +948,7 @@ export interface ExperimentDetails {
   experimentId: string;
   experimentArn: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   target: ExperimentTarget;
   experimentType: ExperimentType;
   experimentConfig: ExperimentConfig;
@@ -979,14 +975,14 @@ export type IntegrationType =
 export interface OAuthCodeCredential {
   authCode: string;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface OAuthClientCredential {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   providerId?: string | undefined;
 }
 export interface ApiKeyCredential {
-  apiKeyValue: string | redacted.Redacted<string>;
+  apiKeyValue: redacted.Redacted<string>;
 }
 export type IntegrationCredential =
   | {
@@ -1046,13 +1042,13 @@ export interface CreateIntegrationOutput {
 }
 export type LookupName = string;
 export type LookupDescription = string;
-export type LookupBody = string | redacted.Redacted<string>;
+export type LookupBody = redacted.Redacted<string>;
 export type LookupQueryId = string;
 export type KmsKeyArn = string;
 export interface CreateLookupRequest {
   name: string;
   description?: string | undefined;
-  body?: string | redacted.Redacted<string> | undefined;
+  body?: redacted.Redacted<string> | undefined;
   queryId?: string | undefined;
   kmsKeyArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -1189,11 +1185,11 @@ export interface CreateOneTimeDeepLinkCodeInput {
   ttlSeconds?: number | undefined;
   redirectUrl?: string | undefined;
 }
-export type DeepLinkCode = string | redacted.Redacted<string>;
-export type DeepLinkUrl = string | redacted.Redacted<string>;
+export type DeepLinkCode = redacted.Redacted<string>;
+export type DeepLinkUrl = redacted.Redacted<string>;
 export interface CreateOneTimeDeepLinkCodeOutput {
-  code: string | redacted.Redacted<string>;
-  deepLinkUrl: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
+  deepLinkUrl: redacted.Redacted<string>;
   expiresAt: Date;
 }
 export type SpaceDataAccessRoleManagedPolicy =
@@ -1676,7 +1672,7 @@ export interface GetLookupDataRequest {
   identifier: string;
 }
 export interface GetLookupDataResponse {
-  rows: string | redacted.Redacted<string>;
+  rows: redacted.Redacted<string>;
 }
 export interface GetOmniDashboardInput {
   spaceId: string;
@@ -1708,13 +1704,13 @@ export interface GetSpaceCredentialsForOrganizationInput {
   context: SpaceCredentialRequestContext;
   credentialType: OrganizationCredentialType;
 }
-export type AccessKeyId = string | redacted.Redacted<string>;
-export type SecretAccessKey = string | redacted.Redacted<string>;
-export type SessionToken = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
+export type SecretAccessKey = redacted.Redacted<string>;
+export type SessionToken = redacted.Redacted<string>;
 export interface AwsCredentials {
-  accessKeyId: string | redacted.Redacted<string>;
-  secretAccessKey: string | redacted.Redacted<string>;
-  sessionToken: string | redacted.Redacted<string>;
+  accessKeyId: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
   expiration: Date;
 }
 export interface GetSpaceCredentialsForOrganizationOutput {
@@ -2102,8 +2098,8 @@ export interface ReportedRunInfo {
   evaluators?: ExperimentEvaluator[] | undefined;
   target?: TargetConfig | undefined;
   dataset: ExperimentRunDataset;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  description?: redacted.Redacted<string> | undefined;
   startedAt?: Date | undefined;
 }
 export type CaseId = string;
@@ -2124,13 +2120,13 @@ export type CaseStatusReason =
   | "SPANS_MISSING"
   | (string & {});
 export type ExperimentTraceId = string;
-export type CaseText = string | redacted.Redacted<string>;
+export type CaseText = redacted.Redacted<string>;
 export type TruncatedField = "input" | "output" | (string & {});
 export type TruncatedFieldList = TruncatedField[];
 export interface CaseTurn {
   traceId?: string | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
-  output?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   truncated?: TruncatedField[] | undefined;
 }
 export type CaseTurnList = CaseTurn[];
@@ -2146,8 +2142,8 @@ export interface ScoringError {
 export interface CaseEvaluatorResult {
   evaluatorId: string;
   score?: number | undefined;
-  label?: string | redacted.Redacted<string> | undefined;
-  explanation?: string | redacted.Redacted<string> | undefined;
+  label?: redacted.Redacted<string> | undefined;
+  explanation?: redacted.Redacted<string> | undefined;
   explanationTruncated?: boolean | undefined;
   error?: ScoringError | undefined;
 }
@@ -2234,8 +2230,8 @@ export interface StartExperimentRunInput {
   target: TargetConfig;
   dataset: ExperimentRunDataset;
   control?: ControlSource | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface StartExperimentRunOutput {
   run: ExperimentRunDetails;
@@ -2257,7 +2253,7 @@ export interface StartTelemetryQuerySessionResponse {
 export interface StopExperimentRunInput {
   experimentId: string;
   runId: string;
-  detail?: string | redacted.Redacted<string> | undefined;
+  detail?: redacted.Redacted<string> | undefined;
 }
 export interface StopExperimentRunOutput {
   run: ExperimentRunDetails;
@@ -2312,7 +2308,7 @@ export type ExperimentRunIdOrEmpty = string;
 export interface UpdateExperimentInput {
   experimentId: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   experimentConfig?: ExperimentConfig | undefined;
   baselineRunId?: string | undefined;
 }
@@ -2331,7 +2327,7 @@ export interface UpdateIntegrationOutput {
 export interface UpdateLookupRequest {
   identifier: string;
   description?: string | undefined;
-  body?: string | redacted.Redacted<string> | undefined;
+  body?: redacted.Redacted<string> | undefined;
   queryId?: string | undefined;
   kmsKeyArn?: string | undefined;
 }

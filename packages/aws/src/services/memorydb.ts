@@ -958,7 +958,7 @@ export type InputAuthenticationType = "password" | "iam" | (string & {});
 export type PasswordListInput = string[];
 export interface AuthenticationMode {
   Type?: InputAuthenticationType | undefined;
-  Passwords?: Array<string | redacted.Redacted<string>> | undefined;
+  Passwords?: Array<redacted.Redacted<string>> | undefined;
 }
 export type AccessString = string;
 export interface CreateUserRequest {

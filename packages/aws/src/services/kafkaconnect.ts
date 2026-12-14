@@ -291,11 +291,11 @@ export interface CreateCustomPluginResponse {
   name?: string | undefined;
   revision?: number | undefined;
 }
-export type __sensitiveString = string | redacted.Redacted<string>;
+export type __sensitiveString = redacted.Redacted<string>;
 export interface CreateWorkerConfigurationRequest {
   description?: string | undefined;
   name: string;
-  propertiesFileContent: string | redacted.Redacted<string>;
+  propertiesFileContent: redacted.Redacted<string>;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type __timestampIso8601 = Date;
@@ -505,7 +505,7 @@ export interface DescribeWorkerConfigurationRequest {
 export interface WorkerConfigurationRevisionDescription {
   creationTime?: Date | undefined;
   description?: string | undefined;
-  propertiesFileContent?: string | redacted.Redacted<string> | undefined;
+  propertiesFileContent?: redacted.Redacted<string> | undefined;
   revision?: number | undefined;
 }
 export interface DescribeWorkerConfigurationResponse {

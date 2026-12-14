@@ -1088,13 +1088,13 @@ export interface GetMetricDataQueryDefinitionInput {
   Id?: string | undefined;
 }
 export type DefinitionPath = string;
-export type MetricExpressionString = string | redacted.Redacted<string>;
+export type MetricExpressionString = redacted.Redacted<string>;
 export type QueryType = "PROMQL" | "SQL" | "METRIC_MATH" | (string & {});
 export interface GetMetricDataQueryDefinitionOutput {
   Id: string;
   Arn: string;
   Path: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   Type: QueryType;
   CreatedAt: Date;
   UpdatedAt: Date;
@@ -1517,7 +1517,7 @@ export interface PutMetricDataResponse {}
 export interface PutMetricDataQueryDefinitionInput {
   Id?: string | undefined;
   Path?: string | undefined;
-  Expression?: string | redacted.Redacted<string> | undefined;
+  Expression?: redacted.Redacted<string> | undefined;
   Type?: QueryType | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -1525,7 +1525,7 @@ export interface PutMetricDataQueryDefinitionOutput {
   Id: string;
   Arn: string;
   Path: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   Type: QueryType;
   CreatedAt: Date;
   UpdatedAt: Date;

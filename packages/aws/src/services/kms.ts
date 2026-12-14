@@ -600,24 +600,24 @@ export interface CreateAliasResponse {}
 export type CustomKeyStoreNameType = string;
 export type CloudHsmClusterIdType = string;
 export type TrustAnchorCertificateType = string;
-export type KeyStorePasswordType = string | redacted.Redacted<string>;
+export type KeyStorePasswordType = redacted.Redacted<string>;
 export type CustomKeyStoreType = "AWS_CLOUDHSM" | "EXTERNAL_KEY_STORE" | (string & {});
 export type XksProxyUriEndpointType = string;
 export type XksProxyUriPathType = string;
 export type XksProxyVpcEndpointServiceNameType = string;
 export type AccountIdType = string;
-export type XksProxyAuthenticationAccessKeyIdType = string | redacted.Redacted<string>;
-export type XksProxyAuthenticationRawSecretAccessKeyType = string | redacted.Redacted<string>;
+export type XksProxyAuthenticationAccessKeyIdType = redacted.Redacted<string>;
+export type XksProxyAuthenticationRawSecretAccessKeyType = redacted.Redacted<string>;
 export interface XksProxyAuthenticationCredentialType {
-  AccessKeyId: string | redacted.Redacted<string>;
-  RawSecretAccessKey: string | redacted.Redacted<string>;
+  AccessKeyId: redacted.Redacted<string>;
+  RawSecretAccessKey: redacted.Redacted<string>;
 }
 export type XksProxyConnectivityType = "PUBLIC_ENDPOINT" | "VPC_ENDPOINT_SERVICE" | (string & {});
 export interface CreateCustomKeyStoreRequest {
   CustomKeyStoreName: string;
   CloudHsmClusterId?: string | undefined;
   TrustAnchorCertificate?: string | undefined;
-  KeyStorePassword?: string | redacted.Redacted<string> | undefined;
+  KeyStorePassword?: redacted.Redacted<string> | undefined;
   CustomKeyStoreType?: CustomKeyStoreType | undefined;
   XksProxyUriEndpoint?: string | undefined;
   XksProxyUriPath?: string | undefined;
@@ -864,10 +864,10 @@ export interface DecapsulateRequest {
   GrantTokens?: string[] | undefined;
   DryRun?: boolean | undefined;
 }
-export type PlaintextType = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PlaintextType = redacted.Redacted<Uint8Array>;
 export interface DecapsulateResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   EncapsulationAlgorithm?: EncapsulationAlgorithmSpec | undefined;
 }
 export type KeyEncryptionMechanism = "RSAES_OAEP_SHA_256" | (string & {});
@@ -890,7 +890,7 @@ export interface DecryptRequest {
 }
 export interface DecryptResponse {
   KeyId?: string | undefined;
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   EncryptionAlgorithm?: EncryptionAlgorithmSpec | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyMaterialId?: string | undefined;
@@ -923,7 +923,7 @@ export interface DeriveSharedSecretRequest {
 }
 export interface DeriveSharedSecretResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyAgreementAlgorithm?: KeyAgreementAlgorithmSpec | undefined;
   KeyOrigin?: OriginType | undefined;
@@ -965,7 +965,7 @@ export type ConnectionErrorCodeType =
   | (string & {});
 export interface XksProxyConfigurationType {
   Connectivity?: XksProxyConnectivityType | undefined;
-  AccessKeyId?: string | redacted.Redacted<string> | undefined;
+  AccessKeyId?: redacted.Redacted<string> | undefined;
   UriEndpoint?: string | undefined;
   UriPath?: string | undefined;
   VpcEndpointServiceName?: string | undefined;
@@ -1025,13 +1025,13 @@ export interface EncapsulateRequest {
 }
 export interface EncapsulateResponse {
   KeyId?: string | undefined;
-  SharedSecret?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  SharedSecret?: redacted.Redacted<Uint8Array> | undefined;
   SharedSecretCiphertextBlob?: Uint8Array | undefined;
   EncapsulationAlgorithm?: EncapsulationAlgorithmSpec | undefined;
 }
 export interface EncryptRequest {
   KeyId: string;
-  Plaintext: Uint8Array | redacted.Redacted<Uint8Array>;
+  Plaintext: redacted.Redacted<Uint8Array>;
   EncryptionContext?: { [key: string]: string | undefined } | undefined;
   GrantTokens?: string[] | undefined;
   EncryptionAlgorithm?: EncryptionAlgorithmSpec | undefined;
@@ -1055,7 +1055,7 @@ export interface GenerateDataKeyRequest {
 }
 export interface GenerateDataKeyResponse {
   CiphertextBlob?: Uint8Array | undefined;
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   KeyId?: string | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
   KeyMaterialId?: string | undefined;
@@ -1084,7 +1084,7 @@ export interface GenerateDataKeyPairRequest {
 }
 export interface GenerateDataKeyPairResponse {
   PrivateKeyCiphertextBlob?: Uint8Array | undefined;
-  PrivateKeyPlaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  PrivateKeyPlaintext?: redacted.Redacted<Uint8Array> | undefined;
   PublicKey?: Uint8Array | undefined;
   KeyId?: string | undefined;
   KeyPairSpec?: DataKeyPairSpec | undefined;
@@ -1119,7 +1119,7 @@ export interface GenerateDataKeyWithoutPlaintextResponse {
   KeyMaterialId?: string | undefined;
 }
 export interface GenerateMacRequest {
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   KeyId: string;
   MacAlgorithm: MacAlgorithmSpec;
   GrantTokens?: string[] | undefined;
@@ -1136,7 +1136,7 @@ export interface GenerateRandomRequest {
   Recipient?: RecipientInfo | undefined;
 }
 export interface GenerateRandomResponse {
-  Plaintext?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Plaintext?: redacted.Redacted<Uint8Array> | undefined;
   CiphertextForRecipient?: Uint8Array | undefined;
 }
 export interface GetKeyLastUsageRequest {
@@ -1208,7 +1208,7 @@ export interface GetParametersForImportRequest {
 export interface GetParametersForImportResponse {
   KeyId?: string | undefined;
   ImportToken?: Uint8Array | undefined;
-  PublicKey?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  PublicKey?: redacted.Redacted<Uint8Array> | undefined;
   ParametersValidTo?: Date | undefined;
 }
 export interface GetPublicKeyRequest {
@@ -1436,7 +1436,7 @@ export interface ScheduleKeyDeletionResponse {
 export type MessageType = "RAW" | "DIGEST" | "EXTERNAL_MU" | (string & {});
 export interface SignRequest {
   KeyId: string;
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   MessageType?: MessageType | undefined;
   GrantTokens?: string[] | undefined;
   SigningAlgorithm: SigningAlgorithmSpec;
@@ -1466,7 +1466,7 @@ export interface UpdateAliasResponse {}
 export interface UpdateCustomKeyStoreRequest {
   CustomKeyStoreId: string;
   NewCustomKeyStoreName?: string | undefined;
-  KeyStorePassword?: string | redacted.Redacted<string> | undefined;
+  KeyStorePassword?: redacted.Redacted<string> | undefined;
   CloudHsmClusterId?: string | undefined;
   XksProxyUriEndpoint?: string | undefined;
   XksProxyUriPath?: string | undefined;
@@ -1488,7 +1488,7 @@ export interface UpdatePrimaryRegionRequest {
 export interface UpdatePrimaryRegionResponse {}
 export interface VerifyRequest {
   KeyId: string;
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   MessageType?: MessageType | undefined;
   Signature: Uint8Array;
   SigningAlgorithm: SigningAlgorithmSpec;
@@ -1501,7 +1501,7 @@ export interface VerifyResponse {
   SigningAlgorithm?: SigningAlgorithmSpec | undefined;
 }
 export interface VerifyMacRequest {
-  Message: Uint8Array | redacted.Redacted<Uint8Array>;
+  Message: redacted.Redacted<Uint8Array>;
   KeyId: string;
   MacAlgorithm: MacAlgorithmSpec;
   Mac: Uint8Array;

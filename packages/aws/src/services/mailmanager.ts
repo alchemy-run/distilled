@@ -188,10 +188,10 @@ export interface CreateAddressListImportJobRequest {
   ImportDataFormat: ImportDataFormat;
 }
 export type JobId = string;
-export type PreSignedUrl = string | redacted.Redacted<string>;
+export type PreSignedUrl = redacted.Redacted<string>;
 export interface CreateAddressListImportJobResponse {
   JobId: string;
-  PreSignedUrl: string | redacted.Redacted<string>;
+  PreSignedUrl: redacted.Redacted<string>;
 }
 export type ArchiveNameString = string;
 export type RetentionPeriod =
@@ -229,13 +229,13 @@ export type IngressPointName = string;
 export type IngressPointType = "OPEN" | "AUTH" | "MTLS" | (string & {});
 export type RuleSetId = string;
 export type TrafficPolicyId = string;
-export type SmtpPassword = string | redacted.Redacted<string>;
+export type SmtpPassword = redacted.Redacted<string>;
 export type SecretArn = string;
-export type CAContent = string | redacted.Redacted<string>;
-export type CrlContent = string | redacted.Redacted<string>;
+export type CAContent = redacted.Redacted<string>;
+export type CrlContent = redacted.Redacted<string>;
 export interface TrustStore {
-  CAContent: string | redacted.Redacted<string>;
-  CrlContent?: string | redacted.Redacted<string> | undefined;
+  CAContent: redacted.Redacted<string>;
+  CrlContent?: redacted.Redacted<string> | undefined;
   KmsKeyArn?: string | undefined;
 }
 export interface TlsAuthConfiguration {
@@ -243,7 +243,7 @@ export interface TlsAuthConfiguration {
 }
 export type IngressPointConfiguration =
   | {
-      SmtpPassword: string | redacted.Redacted<string>;
+      SmtpPassword: redacted.Redacted<string>;
       SecretArn?: undefined;
       TlsAuthConfiguration?: undefined;
     }
@@ -390,12 +390,12 @@ export type RuleStringOperator =
   | "ENDS_WITH"
   | "CONTAINS"
   | (string & {});
-export type RuleStringValue = string | redacted.Redacted<string>;
-export type RuleStringList = (string | redacted.Redacted<string>)[];
+export type RuleStringValue = redacted.Redacted<string>;
+export type RuleStringList = redacted.Redacted<string>[];
 export interface RuleStringExpression {
   Evaluate: RuleStringToEvaluate;
   Operator: RuleStringOperator;
-  Values: (string | redacted.Redacted<string>)[];
+  Values: redacted.Redacted<string>[];
 }
 export type RuleNumberEmailAttribute = "MESSAGE_SIZE" | (string & {});
 export type RuleNumberToEvaluate = { Attribute: RuleNumberEmailAttribute };
@@ -526,10 +526,10 @@ export interface AddHeaderAction {
   HeaderName: string;
   HeaderValue: string;
 }
-export type EmailAddress = string | redacted.Redacted<string>;
-export type Recipients = (string | redacted.Redacted<string>)[];
+export type EmailAddress = redacted.Redacted<string>;
+export type Recipients = redacted.Redacted<string>[];
 export interface ReplaceRecipientAction {
-  ReplaceWith?: (string | redacted.Redacted<string>)[] | undefined;
+  ReplaceWith?: redacted.Redacted<string>[] | undefined;
 }
 export interface DeliverToMailboxAction {
   ActionFailurePolicy?: ActionFailurePolicy | undefined;
@@ -556,16 +556,16 @@ export interface SnsAction {
 }
 export type StatusCode = string;
 export type SmtpReplyCode = string;
-export type DiagnosticMessage = string | redacted.Redacted<string>;
-export type BounceMessage = string | redacted.Redacted<string>;
+export type DiagnosticMessage = redacted.Redacted<string>;
+export type BounceMessage = redacted.Redacted<string>;
 export interface BounceAction {
   ActionFailurePolicy?: ActionFailurePolicy | undefined;
   RoleArn: string;
-  Sender: string | redacted.Redacted<string>;
+  Sender: redacted.Redacted<string>;
   StatusCode: string;
   SmtpReplyCode: string;
-  DiagnosticMessage: string | redacted.Redacted<string>;
-  Message?: string | redacted.Redacted<string> | undefined;
+  DiagnosticMessage: redacted.Redacted<string>;
+  Message?: redacted.Redacted<string> | undefined;
 }
 export type LambdaFunctionArn = string;
 export type LambdaInvocationType = "EVENT" | "REQUEST_RESPONSE" | (string & {});
@@ -604,14 +604,14 @@ export type ReplyEngine =
       AgentCoreRuntime?: undefined;
       AgentCoreHarness: AgentCoreHarnessReplyEngine;
     };
-export type ReplyFromEmailAddress = string | redacted.Redacted<string>;
+export type ReplyFromEmailAddress = redacted.Redacted<string>;
 export type ReplyRetryTimeMinutes = number;
 export type ConfigurationSetName = string;
 export interface ReplyAction {
   ActionFailurePolicy?: ActionFailurePolicy | undefined;
   RoleArn: string;
   Engine: ReplyEngine;
-  FromEmailAddress: string | redacted.Redacted<string>;
+  FromEmailAddress: redacted.Redacted<string>;
   RetryTimeMinutes?: number | undefined;
   ConfigurationSetName?: string | undefined;
 }
@@ -979,10 +979,10 @@ export interface DeleteTrafficPolicyRequest {
   TrafficPolicyId: string;
 }
 export interface DeleteTrafficPolicyResponse {}
-export type Address = string | redacted.Redacted<string>;
+export type Address = redacted.Redacted<string>;
 export interface DeregisterMemberFromAddressListRequest {
   AddressListId: string;
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
 }
 export interface DeregisterMemberFromAddressListResponse {}
 export interface GetAddonInstanceRequest {
@@ -1030,7 +1030,7 @@ export interface GetAddressListImportJobResponse {
   JobId: string;
   Name: string;
   Status: ImportJobStatus;
-  PreSignedUrl: string | redacted.Redacted<string>;
+  PreSignedUrl: redacted.Redacted<string>;
   ImportedItemsCount?: number | undefined;
   FailedItemsCount?: number | undefined;
   ImportDataFormat: ImportDataFormat;
@@ -1130,14 +1130,14 @@ export interface GetArchiveMessageRequest {
   ArchivedMessageId: string;
 }
 export type S3PresignedURL = string;
-export type SenderIpAddress = string | redacted.Redacted<string>;
+export type SenderIpAddress = redacted.Redacted<string>;
 export interface Metadata {
   Timestamp?: Date | undefined;
   IngressPointId?: string | undefined;
   TrafficPolicyId?: string | undefined;
   RuleSetId?: string | undefined;
   SenderHostname?: string | undefined;
-  SenderIpAddress?: string | redacted.Redacted<string> | undefined;
+  SenderIpAddress?: redacted.Redacted<string> | undefined;
   TlsCipherSuite?: string | undefined;
   TlsProtocol?: string | undefined;
   SendingMethod?: string | undefined;
@@ -1232,7 +1232,7 @@ export interface Row {
   XPriority?: string | undefined;
   IngressPointId?: string | undefined;
   SenderHostname?: string | undefined;
-  SenderIpAddress?: string | redacted.Redacted<string> | undefined;
+  SenderIpAddress?: redacted.Redacted<string> | undefined;
   Envelope?: Envelope | undefined;
   SourceArn?: string | undefined;
 }
@@ -1283,10 +1283,10 @@ export interface GetIngressPointResponse {
 }
 export interface GetMemberOfAddressListRequest {
   AddressListId: string;
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
 }
 export interface GetMemberOfAddressListResponse {
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
   CreatedTimestamp: Date;
 }
 export interface GetRelayRequest {
@@ -1371,7 +1371,7 @@ export interface ImportJob {
   JobId: string;
   Name: string;
   Status: ImportJobStatus;
-  PreSignedUrl: string | redacted.Redacted<string>;
+  PreSignedUrl: redacted.Redacted<string>;
   ImportedItemsCount?: number | undefined;
   FailedItemsCount?: number | undefined;
   ImportDataFormat: ImportDataFormat;
@@ -1463,9 +1463,9 @@ export interface ListIngressPointsResponse {
   IngressPoints?: IngressPoint[] | undefined;
   NextToken?: string | undefined;
 }
-export type AddressPrefix = string | redacted.Redacted<string>;
+export type AddressPrefix = redacted.Redacted<string>;
 export interface AddressFilter {
-  AddressPrefix?: string | redacted.Redacted<string> | undefined;
+  AddressPrefix?: redacted.Redacted<string> | undefined;
 }
 export type AddressPageSize = number;
 export interface ListMembersOfAddressListRequest {
@@ -1475,7 +1475,7 @@ export interface ListMembersOfAddressListRequest {
   PageSize?: number | undefined;
 }
 export interface SavedAddress {
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
   CreatedTimestamp: Date;
 }
 export type SavedAddresses = SavedAddress[];
@@ -1538,7 +1538,7 @@ export interface ListTrafficPoliciesResponse {
 }
 export interface RegisterMemberToAddressListRequest {
   AddressListId: string;
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
 }
 export interface RegisterMemberToAddressListResponse {}
 export interface StartAddressListImportJobRequest {

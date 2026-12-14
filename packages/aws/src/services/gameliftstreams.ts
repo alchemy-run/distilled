@@ -328,22 +328,22 @@ export interface CreateStreamSessionAdminShellInput {
 }
 export type SessionId = string;
 export type StreamUrl = string;
-export type TokenValue = string | redacted.Redacted<string>;
+export type TokenValue = redacted.Redacted<string>;
 export interface CreateStreamSessionAdminShellOutput {
   SessionId?: string | undefined;
   StreamUrl?: string | undefined;
-  TokenValue?: string | redacted.Redacted<string> | undefined;
+  TokenValue?: redacted.Redacted<string> | undefined;
 }
-export type SignalRequest = string | redacted.Redacted<string>;
+export type SignalRequest = redacted.Redacted<string>;
 export interface CreateStreamSessionConnectionInput {
   ClientToken?: string | undefined;
   Identifier: string;
   StreamSessionIdentifier: string;
-  SignalRequest: string | redacted.Redacted<string>;
+  SignalRequest: redacted.Redacted<string>;
 }
-export type SignalResponse = string | redacted.Redacted<string>;
+export type SignalResponse = redacted.Redacted<string>;
 export interface CreateStreamSessionConnectionOutput {
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
 }
 export type Protocol = "WebRTC" | (string & {});
 export type UrlExpiresAfterMinutes = number;
@@ -352,7 +352,7 @@ export type LocationList = string[];
 export type SessionLengthSeconds = number;
 export type GameLaunchArgList = string[];
 export type EnvironmentVariables = { [key: string]: string | undefined };
-export type IamRoleArn = string | redacted.Redacted<string>;
+export type IamRoleArn = redacted.Redacted<string>;
 export type ResolutionWidth = number;
 export type ResolutionHeight = number;
 export interface Resolution {
@@ -373,11 +373,11 @@ export interface CreateStreamUrlInput {
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ClientToken?: string | undefined;
 }
-export type StreamSessionStreamUrl = string | redacted.Redacted<string>;
+export type StreamSessionStreamUrl = redacted.Redacted<string>;
 export type StreamUrlStatus = "ACTIVE" | "EXPIRED" | "REVOKED" | "LIMIT_REACHED" | (string & {});
 export type StreamUrlStatusReason =
   | "userRevoked"
@@ -390,7 +390,7 @@ export type RemainingUses = number;
 export interface CreateStreamUrlOutput {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -405,7 +405,7 @@ export interface CreateStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface DeleteApplicationInput {
@@ -517,8 +517,8 @@ export interface GetStreamSessionOutput {
   StatusReason?: StreamSessionStatusReason | undefined;
   Protocol?: Protocol | undefined;
   Location?: string | undefined;
-  SignalRequest?: string | redacted.Redacted<string> | undefined;
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalRequest?: redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
   ConnectionTimeoutSeconds?: number | undefined;
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
@@ -530,7 +530,7 @@ export interface GetStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;
@@ -551,13 +551,13 @@ export interface StreamSessionSummary {
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
   Location?: string | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
 }
 export type StreamSessionSummaryList = StreamSessionSummary[];
 export interface GetStreamUrlOutput {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -572,7 +572,7 @@ export interface GetStreamUrlOutput {
   Description?: string | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   StreamSessions?: StreamSessionSummary[] | undefined;
 }
@@ -668,7 +668,7 @@ export interface ListStreamUrlsInput {
 export interface StreamUrlSummary {
   Arn: string;
   StreamUrlId?: string | undefined;
-  StreamUrl?: string | redacted.Redacted<string> | undefined;
+  StreamUrl?: redacted.Redacted<string> | undefined;
   Status?: StreamUrlStatus | undefined;
   StatusReason?: StreamUrlStatusReason | undefined;
   ExpiresAt?: Date | undefined;
@@ -709,7 +709,7 @@ export interface StartStreamSessionInput {
   Description?: string | undefined;
   Identifier: string;
   Protocol: Protocol;
-  SignalRequest: string | redacted.Redacted<string>;
+  SignalRequest: redacted.Redacted<string>;
   ApplicationIdentifier: string;
   UserId?: string | undefined;
   Locations?: string[] | undefined;
@@ -718,7 +718,7 @@ export interface StartStreamSessionInput {
   AdditionalLaunchArgs?: string[] | undefined;
   AdditionalEnvironmentVariables?: { [key: string]: string | undefined } | undefined;
   PerformanceStatsConfiguration?: PerformanceStatsConfiguration | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
 }
 export interface StartStreamSessionOutput {
@@ -730,8 +730,8 @@ export interface StartStreamSessionOutput {
   StatusReason?: StreamSessionStatusReason | undefined;
   Protocol?: Protocol | undefined;
   Location?: string | undefined;
-  SignalRequest?: string | redacted.Redacted<string> | undefined;
-  SignalResponse?: string | redacted.Redacted<string> | undefined;
+  SignalRequest?: redacted.Redacted<string> | undefined;
+  SignalResponse?: redacted.Redacted<string> | undefined;
   ConnectionTimeoutSeconds?: number | undefined;
   SessionLengthSeconds?: number | undefined;
   AdditionalLaunchArgs?: string[] | undefined;
@@ -743,7 +743,7 @@ export interface StartStreamSessionOutput {
   CreatedAt?: Date | undefined;
   ApplicationArn?: string | undefined;
   ExportFilesMetadata?: ExportFilesMetadata | undefined;
-  RoleArn?: string | redacted.Redacted<string> | undefined;
+  RoleArn?: redacted.Redacted<string> | undefined;
   DisplayConfiguration?: DisplayConfiguration | undefined;
   ApplicationStartedAt?: Date | undefined;
   StreamingStartedAt?: Date | undefined;

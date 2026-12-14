@@ -571,7 +571,7 @@ export interface GetAuthorizationTokenRequest {
   durationSeconds?: number | undefined;
 }
 export interface GetAuthorizationTokenResult {
-  authorizationToken?: string | redacted.Redacted<string> | undefined;
+  authorizationToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
 }
 export interface GetDomainPermissionsPolicyRequest {

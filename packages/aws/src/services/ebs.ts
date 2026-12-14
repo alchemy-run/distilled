@@ -268,7 +268,7 @@ export interface Tag {
 export type Tags = Tag[];
 export type Description = string;
 export type IdempotencyToken = string;
-export type KmsKeyArn = string | redacted.Redacted<string>;
+export type KmsKeyArn = redacted.Redacted<string>;
 export type Timeout = number;
 export interface StartSnapshotRequest {
   VolumeSize: number;
@@ -277,7 +277,7 @@ export interface StartSnapshotRequest {
   Description?: string | undefined;
   ClientToken?: string | undefined;
   Encrypted?: boolean | undefined;
-  KmsKeyArn?: string | redacted.Redacted<string> | undefined;
+  KmsKeyArn?: redacted.Redacted<string> | undefined;
   Timeout?: number | undefined;
 }
 export type OwnerId = string;
@@ -292,7 +292,7 @@ export interface StartSnapshotResponse {
   BlockSize?: number | undefined;
   Tags?: Tag[] | undefined;
   ParentSnapshotId?: string | undefined;
-  KmsKeyArn?: string | redacted.Redacted<string> | undefined;
+  KmsKeyArn?: redacted.Redacted<string> | undefined;
   SseType?: SSEType | undefined;
 }
 export type ErrorMessage = string;

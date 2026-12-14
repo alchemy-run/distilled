@@ -140,7 +140,7 @@ export class VerificationFailedException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type KeyArnOrKeyAliasType = string;
-export type CipherTextType = string | redacted.Redacted<string>;
+export type CipherTextType = redacted.Redacted<string>;
 export type EncryptionMode =
   | "ECB"
   | "CBC"
@@ -151,11 +151,11 @@ export type EncryptionMode =
   | "CFB128"
   | "OFB"
   | (string & {});
-export type InitializationVectorType = string | redacted.Redacted<string>;
+export type InitializationVectorType = redacted.Redacted<string>;
 export type PaddingType = "PKCS1" | "OAEP_SHA1" | "OAEP_SHA256" | "OAEP_SHA512" | (string & {});
 export interface SymmetricEncryptionAttributes {
   Mode: EncryptionMode;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
   PaddingType?: PaddingType | undefined;
 }
 export interface AsymmetricEncryptionAttributes {
@@ -176,20 +176,20 @@ export interface DukptEncryptionAttributes {
   Mode?: DukptEncryptionMode | undefined;
   DukptKeyDerivationType?: DukptDerivationType | undefined;
   DukptKeyVariant?: DukptKeyVariant | undefined;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
 }
 export type EmvMajorKeyDerivationMode = "EMV_OPTION_A" | "EMV_OPTION_B" | (string & {});
-export type PrimaryAccountNumberType = string | redacted.Redacted<string>;
+export type PrimaryAccountNumberType = redacted.Redacted<string>;
 export type NumberLengthEquals2 = string;
-export type SessionDerivationDataType = string | redacted.Redacted<string>;
+export type SessionDerivationDataType = redacted.Redacted<string>;
 export type EmvEncryptionMode = "ECB" | "CBC" | (string & {});
 export interface EmvEncryptionAttributes {
   MajorKeyDerivationMode: EmvMajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  SessionDerivationData: string | redacted.Redacted<string>;
+  SessionDerivationData: redacted.Redacted<string>;
   Mode?: EmvEncryptionMode | undefined;
-  InitializationVector?: string | redacted.Redacted<string> | undefined;
+  InitializationVector?: redacted.Redacted<string> | undefined;
 }
 export type EncryptionDecryptionAttributes =
   | {
@@ -216,7 +216,7 @@ export type EncryptionDecryptionAttributes =
       Dukpt?: undefined;
       Emv: EmvEncryptionAttributes;
     };
-export type Tr31WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr31WrappedKeyBlock = redacted.Redacted<string>;
 export type CertificateType = string;
 export type SymmetricKeyAlgorithm =
   | "TDES_2KEY"
@@ -241,7 +241,7 @@ export interface EcdhDerivationAttributes {
   SharedInformation: string;
 }
 export type WrappedKeyMaterial =
-  | { Tr31KeyBlock: string | redacted.Redacted<string>; DiffieHellmanSymmetricKey?: undefined }
+  | { Tr31KeyBlock: redacted.Redacted<string>; DiffieHellmanSymmetricKey?: undefined }
   | { Tr31KeyBlock?: undefined; DiffieHellmanSymmetricKey: EcdhDerivationAttributes };
 export type KeyCheckValueAlgorithm = string;
 export interface WrappedKey {
@@ -250,38 +250,38 @@ export interface WrappedKey {
 }
 export interface DecryptDataInput {
   KeyIdentifier: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
   DecryptionAttributes: EncryptionDecryptionAttributes;
   WrappedKey?: WrappedKey | undefined;
 }
 export type KeyArn = string;
 export type KeyCheckValue = string;
-export type PlainTextOutputType = string | redacted.Redacted<string>;
+export type PlainTextOutputType = redacted.Redacted<string>;
 export interface DecryptDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  PlainText: string | redacted.Redacted<string>;
+  PlainText: redacted.Redacted<string>;
 }
-export type PlainTextType = string | redacted.Redacted<string>;
+export type PlainTextType = redacted.Redacted<string>;
 export interface EncryptDataInput {
   KeyIdentifier: string;
-  PlainText: string | redacted.Redacted<string>;
+  PlainText: redacted.Redacted<string>;
   EncryptionAttributes: EncryptionDecryptionAttributes;
   WrappedKey?: WrappedKey | undefined;
 }
 export interface EncryptDataOutput {
   KeyArn: string;
   KeyCheckValue?: string | undefined;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
 }
 export type RandomKeyMaxLength = "BYTES_8" | "BYTES_16" | "BYTES_24" | (string & {});
 export interface KekValidationRequest {
   DeriveKeyAlgorithm: SymmetricKeyAlgorithm;
   RandomKeyMaxLength?: RandomKeyMaxLength | undefined;
 }
-export type As2805RandomKeyMaterial = string | redacted.Redacted<string>;
+export type As2805RandomKeyMaterial = redacted.Redacted<string>;
 export interface KekValidationResponse {
-  RandomKeySend: string | redacted.Redacted<string>;
+  RandomKeySend: redacted.Redacted<string>;
 }
 export type As2805KekValidationType =
   | { KekValidationRequest: KekValidationRequest; KekValidationResponse?: undefined }
@@ -295,39 +295,39 @@ export interface GenerateAs2805KekValidationInput {
 export interface GenerateAs2805KekValidationOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  RandomKeySend: string | redacted.Redacted<string>;
-  RandomKeyReceive: string | redacted.Redacted<string>;
+  RandomKeySend: redacted.Redacted<string>;
+  RandomKeyReceive: redacted.Redacted<string>;
 }
-export type TransactionDataType = string | redacted.Redacted<string>;
+export type TransactionDataType = redacted.Redacted<string>;
 export type MajorKeyDerivationMode = "EMV_OPTION_A" | "EMV_OPTION_B" | (string & {});
 export type HexLengthEquals4 = string;
 export interface SessionKeyEmvCommon {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export type HexLengthEquals8 = string;
 export interface SessionKeyMastercard {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   UnpredictableNumber: string;
 }
 export interface SessionKeyEmv2000 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export interface SessionKeyAmex {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
 }
 export interface SessionKeyVisa {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
 }
 export interface SessionKeyUnionPay {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
@@ -382,31 +382,31 @@ export type SessionKeyDerivation =
     };
 export interface GenerateAuthRequestCryptogramInput {
   KeyIdentifier: string;
-  TransactionData: string | redacted.Redacted<string>;
+  TransactionData: redacted.Redacted<string>;
   MajorKeyDerivationMode: MajorKeyDerivationMode;
   SessionKeyDerivationAttributes: SessionKeyDerivation;
 }
-export type AuthRequestCryptogramType = string | redacted.Redacted<string>;
+export type AuthRequestCryptogramType = redacted.Redacted<string>;
 export interface GenerateAuthRequestCryptogramOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  AuthRequestCryptogram: string | redacted.Redacted<string>;
+  AuthRequestCryptogram: redacted.Redacted<string>;
 }
-export type CardExpiryDateType = string | redacted.Redacted<string>;
+export type CardExpiryDateType = redacted.Redacted<string>;
 export interface AmexCardSecurityCodeVersion1 {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
 }
-export type ServiceCodeType = string | redacted.Redacted<string>;
+export type ServiceCodeType = redacted.Redacted<string>;
 export interface AmexCardSecurityCodeVersion2 {
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
 }
 export interface CardVerificationValue1 {
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
 }
 export interface CardVerificationValue2 {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
 }
 export type HexLengthBetween2And8 = string;
 export type HexLengthBetween2And4 = string;
@@ -415,17 +415,17 @@ export interface CardHolderVerificationValue {
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
-export type TrackDataType = string | redacted.Redacted<string>;
+export type TrackDataType = redacted.Redacted<string>;
 export interface DynamicCardVerificationCode {
   UnpredictableNumber: string;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
-  TrackData: string | redacted.Redacted<string>;
+  TrackData: redacted.Redacted<string>;
 }
 export interface DynamicCardVerificationValue {
   PanSequenceNumber: string;
-  CardExpiryDate: string | redacted.Redacted<string>;
-  ServiceCode: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
+  ServiceCode: redacted.Redacted<string>;
   ApplicationTransactionCounter: string;
 }
 export type CardGenerationAttributes =
@@ -495,17 +495,17 @@ export type CardGenerationAttributes =
 export type IntegerRangeBetween3And5Type = number;
 export interface GenerateCardValidationDataInput {
   KeyIdentifier: string;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   GenerationAttributes: CardGenerationAttributes;
   ValidationDataLength?: number | undefined;
 }
-export type ValidationDataType = string | redacted.Redacted<string>;
+export type ValidationDataType = redacted.Redacted<string>;
 export interface GenerateCardValidationDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  ValidationData: string | redacted.Redacted<string>;
+  ValidationData: redacted.Redacted<string>;
 }
-export type MessageDataType = string | redacted.Redacted<string>;
+export type MessageDataType = redacted.Redacted<string>;
 export type MacAlgorithm =
   | "ISO9797_ALGORITHM1"
   | "ISO9797_ALGORITHM3"
@@ -525,16 +525,13 @@ export type SessionKeyDerivationMode =
   | "VISA"
   | "UNION_PAY"
   | (string & {});
-export type ApplicationCryptogramType = string | redacted.Redacted<string>;
+export type ApplicationCryptogramType = redacted.Redacted<string>;
 export type SessionKeyDerivationValue =
-  | {
-      ApplicationCryptogram: string | redacted.Redacted<string>;
-      ApplicationTransactionCounter?: undefined;
-    }
+  | { ApplicationCryptogram: redacted.Redacted<string>; ApplicationTransactionCounter?: undefined }
   | { ApplicationCryptogram?: undefined; ApplicationTransactionCounter: string };
 export interface MacAlgorithmEmv {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   SessionKeyDerivationMode: SessionKeyDerivationMode;
   SessionKeyDerivationValue: SessionKeyDerivationValue;
@@ -583,41 +580,41 @@ export type MacAttributes =
 export type IntegerRangeBetween4And32 = number;
 export interface GenerateMacInput {
   KeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
   GenerationAttributes: MacAttributes;
   MacLength?: number | undefined;
 }
-export type MacOutputType = string | redacted.Redacted<string>;
+export type MacOutputType = redacted.Redacted<string>;
 export interface GenerateMacOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  Mac: string | redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
 }
-export type PinBlockLengthEquals16 = string | redacted.Redacted<string>;
+export type PinBlockLengthEquals16 = redacted.Redacted<string>;
 export type PinBlockFormatForEmvPinChange =
   | "ISO_FORMAT_0"
   | "ISO_FORMAT_1"
   | "ISO_FORMAT_3"
   | (string & {});
-export type CommandMessageDataType = string | redacted.Redacted<string>;
+export type CommandMessageDataType = redacted.Redacted<string>;
 export type PinBlockPaddingType = "NO_PADDING" | "ISO_IEC_7816_4" | (string & {});
 export type PinBlockLengthPosition = "NONE" | "FRONT_OF_PIN_BLOCK" | (string & {});
 export interface EmvCommonAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  ApplicationCryptogram: string | redacted.Redacted<string>;
+  ApplicationCryptogram: redacted.Redacted<string>;
   Mode: EmvEncryptionMode;
   PinBlockPaddingType: PinBlockPaddingType;
   PinBlockLengthPosition: PinBlockLengthPosition;
 }
 export interface CurrentPinAttributes {
   CurrentPinPekIdentifier: string;
-  CurrentEncryptedPinBlock: string | redacted.Redacted<string>;
+  CurrentEncryptedPinBlock: redacted.Redacted<string>;
 }
 export interface AmexAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   AuthorizationRequestKeyIdentifier: string;
@@ -625,7 +622,7 @@ export interface AmexAttributes {
 }
 export interface VisaAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
   AuthorizationRequestKeyIdentifier: string;
@@ -633,15 +630,15 @@ export interface VisaAttributes {
 }
 export interface Emv2000Attributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
   ApplicationTransactionCounter: string;
 }
 export interface MasterCardAttributes {
   MajorKeyDerivationMode: MajorKeyDerivationMode;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   PanSequenceNumber: string;
-  ApplicationCryptogram: string | redacted.Redacted<string>;
+  ApplicationCryptogram: redacted.Redacted<string>;
 }
 export type DerivationMethodAttributes =
   | {
@@ -681,15 +678,15 @@ export type DerivationMethodAttributes =
     };
 export interface GenerateMacEmvPinChangeInput {
   NewPinPekIdentifier: string;
-  NewEncryptedPinBlock: string | redacted.Redacted<string>;
+  NewEncryptedPinBlock: redacted.Redacted<string>;
   PinBlockFormat: PinBlockFormatForEmvPinChange;
   SecureMessagingIntegrityKeyIdentifier: string;
   SecureMessagingConfidentialityKeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
   DerivationMethodAttributes: DerivationMethodAttributes;
 }
-export type PinChangeMacOutputType = string | redacted.Redacted<string>;
-export type EncryptedPinBlockType = string | redacted.Redacted<string>;
+export type PinChangeMacOutputType = redacted.Redacted<string>;
+export type EncryptedPinBlockType = redacted.Redacted<string>;
 export interface VisaAmexDerivationOutputs {
   AuthorizationRequestKeyArn: string;
   AuthorizationRequestKeyCheckValue: string;
@@ -700,8 +697,8 @@ export interface GenerateMacEmvPinChangeOutput {
   NewPinPekArn: string;
   SecureMessagingIntegrityKeyArn: string;
   SecureMessagingConfidentialityKeyArn: string;
-  Mac: string | redacted.Redacted<string>;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   NewPinPekKeyCheckValue: string;
   SecureMessagingIntegrityKeyCheckValue: string;
   SecureMessagingConfidentialityKeyCheckValue: string;
@@ -712,34 +709,34 @@ export interface VisaPin {
   PinVerificationKeyIndex: number;
 }
 export interface VisaPinVerificationValue {
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   PinVerificationKeyIndex: number;
 }
-export type DecimalizationTableType = string | redacted.Redacted<string>;
+export type DecimalizationTableType = redacted.Redacted<string>;
 export type HexLengthEquals1 = string;
-export type PinValidationDataType = string | redacted.Redacted<string>;
+export type PinValidationDataType = redacted.Redacted<string>;
 export interface Ibm3624PinOffset {
-  EncryptedPinBlock: string | redacted.Redacted<string>;
-  DecimalizationTable: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
 export interface Ibm3624NaturalPin {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
 export interface Ibm3624RandomPin {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
 }
-export type PinOffsetType = string | redacted.Redacted<string>;
+export type PinOffsetType = redacted.Redacted<string>;
 export interface Ibm3624PinFromOffset {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
-  PinOffset: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
+  PinOffset: redacted.Redacted<string>;
 }
 export type PinGenerationAttributes =
   | {
@@ -802,20 +799,20 @@ export interface GeneratePinDataInput {
   EncryptionKeyIdentifier: string;
   GenerationAttributes: PinGenerationAttributes;
   PinDataLength?: number | undefined;
-  PrimaryAccountNumber?: string | redacted.Redacted<string> | undefined;
+  PrimaryAccountNumber?: redacted.Redacted<string> | undefined;
   PinBlockFormat: PinBlockFormatForPinData;
   EncryptionWrappedKey?: WrappedKey | undefined;
 }
-export type VerificationValueType = string | redacted.Redacted<string>;
+export type VerificationValueType = redacted.Redacted<string>;
 export type PinData =
-  | { PinOffset: string | redacted.Redacted<string>; VerificationValue?: undefined }
-  | { PinOffset?: undefined; VerificationValue: string | redacted.Redacted<string> };
+  | { PinOffset: redacted.Redacted<string>; VerificationValue?: undefined }
+  | { PinOffset?: undefined; VerificationValue: redacted.Redacted<string> };
 export interface GeneratePinDataOutput {
   GenerationKeyArn: string;
   GenerationKeyCheckValue: string;
   EncryptionKeyArn: string;
   EncryptionKeyCheckValue: string;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   PinData: PinData;
 }
 export type ReEncryptionAttributes =
@@ -825,7 +822,7 @@ export type ReEncryptionAttributes =
 export interface ReEncryptDataInput {
   IncomingKeyIdentifier: string;
   OutgoingKeyIdentifier: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
   IncomingEncryptionAttributes: ReEncryptionAttributes;
   OutgoingEncryptionAttributes: ReEncryptionAttributes;
   IncomingWrappedKey?: WrappedKey | undefined;
@@ -834,7 +831,7 @@ export interface ReEncryptDataInput {
 export interface ReEncryptDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  CipherText: string | redacted.Redacted<string>;
+  CipherText: redacted.Redacted<string>;
 }
 export type DiffieHellmanDerivationData = { SharedInformation: string };
 export interface IncomingDiffieHellmanTr31KeyBlock {
@@ -845,7 +842,7 @@ export interface IncomingDiffieHellmanTr31KeyBlock {
   KeyDerivationFunction: KeyDerivationFunction;
   KeyDerivationHashAlgorithm: KeyDerivationHashAlgorithm;
   DerivationData: DiffieHellmanDerivationData;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
 export type IncomingKeyMaterial = { DiffieHellmanTr31KeyBlock: IncomingDiffieHellmanTr31KeyBlock };
 export interface OutgoingTr31KeyBlock {
@@ -857,10 +854,10 @@ export interface TranslateKeyMaterialInput {
   OutgoingKeyMaterial: OutgoingKeyMaterial;
   KeyCheckValueAlgorithm?: string | undefined;
 }
-export type KeyMaterial = string | redacted.Redacted<string>;
+export type KeyMaterial = redacted.Redacted<string>;
 export type WrappedKeyMaterialFormat = string;
 export interface WrappedWorkingKey {
-  WrappedKeyMaterial: string | redacted.Redacted<string>;
+  WrappedKeyMaterial: redacted.Redacted<string>;
   KeyCheckValue: string;
   WrappedKeyMaterialFormat: string;
 }
@@ -868,11 +865,11 @@ export interface TranslateKeyMaterialOutput {
   WrappedKey: WrappedWorkingKey;
 }
 export interface TranslationPinDataIsoFormat034 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
 }
 export interface TranslationPinDataIsoFormat1 {}
 export interface TranslationPinDataAs2805Format0 {
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
 }
 export type TranslationIsoFormats =
   | {
@@ -910,7 +907,7 @@ export type TranslationIsoFormats =
       IsoFormat4?: undefined;
       As2805Format0: TranslationPinDataAs2805Format0;
     };
-export type HexEvenLengthBetween16And32 = string | redacted.Redacted<string>;
+export type HexEvenLengthBetween16And32 = redacted.Redacted<string>;
 export interface DukptDerivationAttributes {
   KeySerialNumber: string;
   DukptKeyDerivationType?: DukptDerivationType | undefined;
@@ -927,7 +924,7 @@ export interface TranslatePinDataInput {
   OutgoingKeyIdentifier: string;
   IncomingTranslationAttributes: TranslationIsoFormats;
   OutgoingTranslationAttributes: TranslationIsoFormats;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
+  EncryptedPinBlock: redacted.Redacted<string>;
   IncomingDukptAttributes?: DukptDerivationAttributes | undefined;
   OutgoingDukptAttributes?: DukptDerivationAttributes | undefined;
   IncomingWrappedKey?: WrappedKey | undefined;
@@ -935,37 +932,37 @@ export interface TranslatePinDataInput {
   IncomingAs2805Attributes?: As2805PekDerivationAttributes | undefined;
 }
 export interface TranslatePinDataOutput {
-  PinBlock: string | redacted.Redacted<string>;
+  PinBlock: redacted.Redacted<string>;
   KeyArn: string;
   KeyCheckValue: string;
 }
 export interface CryptogramVerificationArpcMethod1 {
   AuthResponseCode: string;
 }
-export type ProprietaryAuthenticationDataType = string | redacted.Redacted<string>;
+export type ProprietaryAuthenticationDataType = redacted.Redacted<string>;
 export interface CryptogramVerificationArpcMethod2 {
   CardStatusUpdate: string;
-  ProprietaryAuthenticationData?: string | redacted.Redacted<string> | undefined;
+  ProprietaryAuthenticationData?: redacted.Redacted<string> | undefined;
 }
 export type CryptogramAuthResponse =
   | { ArpcMethod1: CryptogramVerificationArpcMethod1; ArpcMethod2?: undefined }
   | { ArpcMethod1?: undefined; ArpcMethod2: CryptogramVerificationArpcMethod2 };
 export interface VerifyAuthRequestCryptogramInput {
   KeyIdentifier: string;
-  TransactionData: string | redacted.Redacted<string>;
-  AuthRequestCryptogram: string | redacted.Redacted<string>;
+  TransactionData: redacted.Redacted<string>;
+  AuthRequestCryptogram: redacted.Redacted<string>;
   MajorKeyDerivationMode: MajorKeyDerivationMode;
   SessionKeyDerivationAttributes: SessionKeyDerivation;
   AuthResponseAttributes?: CryptogramAuthResponse | undefined;
 }
-export type AuthResponseValueType = string | redacted.Redacted<string>;
+export type AuthResponseValueType = redacted.Redacted<string>;
 export interface VerifyAuthRequestCryptogramOutput {
   KeyArn: string;
   KeyCheckValue: string;
-  AuthResponseValue?: string | redacted.Redacted<string> | undefined;
+  AuthResponseValue?: redacted.Redacted<string> | undefined;
 }
 export interface DiscoverDynamicCardVerificationCode {
-  CardExpiryDate: string | redacted.Redacted<string>;
+  CardExpiryDate: redacted.Redacted<string>;
   UnpredictableNumber: string;
   ApplicationTransactionCounter: string;
 }
@@ -1052,19 +1049,19 @@ export type CardVerificationAttributes =
     };
 export interface VerifyCardValidationDataInput {
   KeyIdentifier: string;
-  PrimaryAccountNumber: string | redacted.Redacted<string>;
+  PrimaryAccountNumber: redacted.Redacted<string>;
   VerificationAttributes: CardVerificationAttributes;
-  ValidationData: string | redacted.Redacted<string>;
+  ValidationData: redacted.Redacted<string>;
 }
 export interface VerifyCardValidationDataOutput {
   KeyArn: string;
   KeyCheckValue: string;
 }
-export type MacType = string | redacted.Redacted<string>;
+export type MacType = redacted.Redacted<string>;
 export interface VerifyMacInput {
   KeyIdentifier: string;
-  MessageData: string | redacted.Redacted<string>;
-  Mac: string | redacted.Redacted<string>;
+  MessageData: redacted.Redacted<string>;
+  Mac: redacted.Redacted<string>;
   VerificationAttributes: MacAttributes;
   MacLength?: number | undefined;
 }
@@ -1074,13 +1071,13 @@ export interface VerifyMacOutput {
 }
 export interface VisaPinVerification {
   PinVerificationKeyIndex: number;
-  VerificationValue: string | redacted.Redacted<string>;
+  VerificationValue: redacted.Redacted<string>;
 }
 export interface Ibm3624PinVerification {
-  DecimalizationTable: string | redacted.Redacted<string>;
+  DecimalizationTable: redacted.Redacted<string>;
   PinValidationDataPadCharacter: string;
-  PinValidationData: string | redacted.Redacted<string>;
-  PinOffset: string | redacted.Redacted<string>;
+  PinValidationData: redacted.Redacted<string>;
+  PinOffset: redacted.Redacted<string>;
 }
 export type PinVerificationAttributes =
   | { VisaPin: VisaPinVerification; Ibm3624Pin?: undefined }
@@ -1093,8 +1090,8 @@ export interface VerifyPinDataInput {
   VerificationKeyIdentifier: string;
   EncryptionKeyIdentifier: string;
   VerificationAttributes: PinVerificationAttributes;
-  EncryptedPinBlock: string | redacted.Redacted<string>;
-  PrimaryAccountNumber?: string | redacted.Redacted<string> | undefined;
+  EncryptedPinBlock: redacted.Redacted<string>;
+  PrimaryAccountNumber?: redacted.Redacted<string> | undefined;
   PinBlockFormat: PinBlockFormatForPinData;
   PinDataLength?: number | undefined;
   DukptAttributes?: DukptAttributes | undefined;

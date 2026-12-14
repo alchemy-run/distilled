@@ -314,7 +314,7 @@ export type TypeName = string;
 export type Identifier = string;
 export type Operation = string;
 export type OperationStatus = string;
-export type Properties = string | redacted.Redacted<string>;
+export type Properties = redacted.Redacted<string>;
 export type StatusMessage = string;
 export type HandlerErrorCode = string;
 export interface ProgressEvent {
@@ -325,7 +325,7 @@ export interface ProgressEvent {
   Operation?: string | undefined;
   OperationStatus?: string | undefined;
   EventTime?: Date | undefined;
-  ResourceModel?: string | redacted.Redacted<string> | undefined;
+  ResourceModel?: redacted.Redacted<string> | undefined;
   StatusMessage?: string | undefined;
   ErrorCode?: string | undefined;
   RetryAfter?: Date | undefined;
@@ -341,7 +341,7 @@ export interface CreateResourceInput {
   TypeVersionId?: string | undefined;
   RoleArn?: string | undefined;
   ClientToken?: string | undefined;
-  DesiredState: string | redacted.Redacted<string>;
+  DesiredState: redacted.Redacted<string>;
 }
 export interface CreateResourceOutput {
   ProgressEvent?: ProgressEvent | undefined;
@@ -364,7 +364,7 @@ export interface GetResourceInput {
 }
 export interface ResourceDescription {
   Identifier?: string | undefined;
-  Properties?: string | redacted.Redacted<string> | undefined;
+  Properties?: redacted.Redacted<string> | undefined;
 }
 export interface GetResourceOutput {
   TypeName?: string | undefined;
@@ -417,7 +417,7 @@ export interface ListResourcesInput {
   RoleArn?: string | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
-  ResourceModel?: string | redacted.Redacted<string> | undefined;
+  ResourceModel?: redacted.Redacted<string> | undefined;
 }
 export type ResourceDescriptions = ResourceDescription[];
 export interface ListResourcesOutput {
@@ -425,14 +425,14 @@ export interface ListResourcesOutput {
   ResourceDescriptions?: ResourceDescription[] | undefined;
   NextToken?: string | undefined;
 }
-export type PatchDocument = string | redacted.Redacted<string>;
+export type PatchDocument = redacted.Redacted<string>;
 export interface UpdateResourceInput {
   TypeName: string;
   TypeVersionId?: string | undefined;
   RoleArn?: string | undefined;
   ClientToken?: string | undefined;
   Identifier: string;
-  PatchDocument: string | redacted.Redacted<string>;
+  PatchDocument: redacted.Redacted<string>;
 }
 export interface UpdateResourceOutput {
   ProgressEvent?: ProgressEvent | undefined;

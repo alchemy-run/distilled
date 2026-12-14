@@ -290,13 +290,13 @@ export interface AzureConnectorConfiguration {
 export type ConnectorConfiguration = { Azure: AzureConnectorConfiguration };
 export type RoleArn = string;
 export type ConnectorName = string;
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export interface CreateConnectorInput {
   ConnectorConfiguration: ConnectorConfiguration;
   RoleArn: string;
   Name: string;
   Tags?: { [key: string]: string | undefined } | undefined;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
 }
 export type ConnectorProvider = "AZURE" | (string & {});
 export interface Connector {
@@ -898,10 +898,10 @@ export interface ListCentralizationRulesForOrganizationOutput {
   NextToken?: string | undefined;
 }
 export type ListConnectorsMaxResults = number;
-export type ConnectorNextToken = string | redacted.Redacted<string>;
+export type ConnectorNextToken = redacted.Redacted<string>;
 export interface ListConnectorsInput {
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ConnectorSummary {
   Arn: string;
@@ -912,7 +912,7 @@ export interface ConnectorSummary {
 export type ConnectorSummaries = ConnectorSummary[];
 export interface ListConnectorsOutput {
   ConnectorSummaries: ConnectorSummary[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type ListDatasetIntegrationsMaxResults = number;
 export interface ListDatasetIntegrationsInput {
@@ -1014,7 +1014,7 @@ export interface ListResourcesByConnectorInput {
   ConnectorIdentifier: string;
   Selector: ConnectorQuery;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface AzureManagementGroupSummary {
   Id: string;
@@ -1102,7 +1102,7 @@ export type AzureConnectorQueryResults =
 export type ConnectorQueryResults = { Azure: AzureConnectorQueryResults };
 export interface ListResourcesByConnectorOutput {
   Results: ConnectorQueryResults;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type ResourceIdentifierPrefix = string;
 export type ResourceTypes = ResourceType[];
@@ -1242,7 +1242,7 @@ export interface PutConnectorTelemetryManifestInput {
   ConnectorIdentifier: string;
   Manifest: TelemetryManifest;
   ExpectedVersion?: number | undefined;
-  ClientToken?: string | redacted.Redacted<string> | undefined;
+  ClientToken?: redacted.Redacted<string> | undefined;
 }
 export interface PutConnectorTelemetryManifestOutput {
   Version: number;

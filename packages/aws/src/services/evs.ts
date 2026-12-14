@@ -272,11 +272,11 @@ export type RouteServerPeeringList = string[];
 export interface ConnectivityInfo {
   privateRouteServerPeerings: string[];
 }
-export type SolutionKey = string | redacted.Redacted<string>;
-export type VSanLicenseKey = string | redacted.Redacted<string>;
+export type SolutionKey = redacted.Redacted<string>;
+export type VSanLicenseKey = redacted.Redacted<string>;
 export interface LicenseInfo {
-  solutionKey: string | redacted.Redacted<string>;
-  vsanKey: string | redacted.Redacted<string>;
+  solutionKey: redacted.Redacted<string>;
+  vsanKey: redacted.Redacted<string>;
 }
 export type LicenseInfoList = LicenseInfo[];
 export type HostName = string;

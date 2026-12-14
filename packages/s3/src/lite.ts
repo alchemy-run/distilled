@@ -70,7 +70,8 @@ export const blob = (annotations?: Record<string, unknown>): Lite =>
 
 /**
  * A value sent as `schema` on the wire and held as `Redacted` in responses.
- * Requests accept the plain value or a `Redacted` one. Carries core's
+ * Its type is `Redacted` in requests too; encoding unwraps it (a plain value
+ * from an untyped caller still encodes as it is). Carries core's
  * sensitive marker, so `@distilled.cloud/core/sensitive` decides how logs and
  * error messages show it.
  */

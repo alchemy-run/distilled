@@ -338,11 +338,11 @@ export type CollectionPeriodMs = number;
 export interface TimeBasedCollectionScheme {
   periodMs: number;
 }
-export type EventExpression = string | redacted.Redacted<string>;
+export type EventExpression = redacted.Redacted<string>;
 export type TriggerMode = "ALWAYS" | "RISING_EDGE" | (string & {});
 export type LanguageVersion = number;
 export interface ConditionBasedCollectionScheme {
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   minimumTriggerIntervalMs?: number | undefined;
   triggerMode?: TriggerMode | undefined;
   conditionLanguageVersion?: number | undefined;
@@ -390,7 +390,7 @@ export interface StorageMaximumSize {
   unit: StorageMaximumSizeUnit;
   value: number;
 }
-export type StorageLocation = string | redacted.Redacted<string>;
+export type StorageLocation = redacted.Redacted<string>;
 export type StorageMinimumTimeToLiveUnit = "HOURS" | "DAYS" | "WEEKS" | (string & {});
 export type StorageMinimumTimeToLiveValue = number;
 export interface StorageMinimumTimeToLive {
@@ -399,11 +399,11 @@ export interface StorageMinimumTimeToLive {
 }
 export interface DataPartitionStorageOptions {
   maximumSize: StorageMaximumSize;
-  storageLocation: string | redacted.Redacted<string>;
+  storageLocation: redacted.Redacted<string>;
   minimumTimeToLive: StorageMinimumTimeToLive;
 }
 export interface DataPartitionUploadOptions {
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
   conditionLanguageVersion?: number | undefined;
 }
 export interface DataPartition {
@@ -416,21 +416,21 @@ export type PositiveLong = number;
 export interface TimeBasedSignalFetchConfig {
   executionFrequencyMs: number;
 }
-export type FetchConfigEventExpression = string | redacted.Redacted<string>;
+export type FetchConfigEventExpression = redacted.Redacted<string>;
 export interface ConditionBasedSignalFetchConfig {
-  conditionExpression: string | redacted.Redacted<string>;
+  conditionExpression: redacted.Redacted<string>;
   triggerMode: TriggerMode;
 }
 export type SignalFetchConfig =
   | { timeBased: TimeBasedSignalFetchConfig; conditionBased?: undefined }
   | { timeBased?: undefined; conditionBased: ConditionBasedSignalFetchConfig };
-export type ActionEventExpression = string | redacted.Redacted<string>;
-export type EventExpressionList = (string | redacted.Redacted<string>)[];
+export type ActionEventExpression = redacted.Redacted<string>;
+export type EventExpressionList = redacted.Redacted<string>[];
 export interface SignalFetchInformation {
   fullyQualifiedName: string;
   signalFetchConfig: SignalFetchConfig;
   conditionLanguageVersion?: number | undefined;
-  actions: (string | redacted.Redacted<string>)[];
+  actions: redacted.Redacted<string>[];
 }
 export type SignalFetchInformationList = SignalFetchInformation[];
 export interface CreateCampaignRequest {

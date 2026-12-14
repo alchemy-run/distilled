@@ -1390,7 +1390,7 @@ export type HlsIvInManifest = "EXCLUDE" | "INCLUDE" | (string & {});
 export type HlsIvSource = "EXPLICIT" | "FOLLOWS_SEGMENT_NUMBER" | (string & {});
 export interface StaticKeySettings {
   KeyProviderServer?: InputLocation | undefined;
-  StaticKeyValue?: string | redacted.Redacted<string> | undefined;
+  StaticKeyValue?: redacted.Redacted<string> | undefined;
 }
 export interface KeyProviderSettings {
   StaticKeySettings?: StaticKeySettings | undefined;

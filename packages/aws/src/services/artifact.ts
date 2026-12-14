@@ -204,7 +204,7 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type InquiryName = string | redacted.Redacted<string>;
+export type InquiryName = redacted.Redacted<string>;
 export type LongStringAttribute = string;
 export type ShortStringAttribute = string;
 export type FileSectionList = string[];
@@ -221,7 +221,7 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
 export interface CreateComplianceInquiryRequest {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   inquiryContent: InquiryContent;
   clientToken?: string | undefined;
   supportMode?: InquirySupportMode | undefined;
@@ -258,9 +258,9 @@ export interface ExportComplianceInquiryRequest {
   queryIdentifiers?: number[] | undefined;
   includeCitations?: boolean | undefined;
 }
-export type PresignedUrl = string | redacted.Redacted<string>;
+export type PresignedUrl = redacted.Redacted<string>;
 export interface ExportComplianceInquiryResponse {
-  documentPresignedUrl?: string | redacted.Redacted<string> | undefined;
+  documentPresignedUrl?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetAccountSettingsRequest {}
@@ -479,14 +479,14 @@ export type FeedbackReasonCode =
   | "IRRELEVANT_RESPONSE"
   | (string & {});
 export type FeedbackReasonCodeList = FeedbackReasonCode[];
-export type FeedbackCommentAttribute = string | redacted.Redacted<string>;
+export type FeedbackCommentAttribute = redacted.Redacted<string>;
 export interface PutComplianceInquiryFeedbackRequest {
   complianceInquiryId: string;
   queryIdentifier?: number | undefined;
   rating: FeedbackRating;
   responseRevisionId?: number | undefined;
   reasonCodes?: FeedbackReasonCode[] | undefined;
-  comment?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface PutComplianceInquiryFeedbackResponse {

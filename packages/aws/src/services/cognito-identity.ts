@@ -253,20 +253,20 @@ export interface IdentityDescription {
 export interface DescribeIdentityPoolInput {
   IdentityPoolId: string;
 }
-export type IdentityProviderToken = string | redacted.Redacted<string>;
-export type LoginsMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type IdentityProviderToken = redacted.Redacted<string>;
+export type LoginsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface GetCredentialsForIdentityInput {
   IdentityId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   CustomRoleArn?: string | undefined;
 }
 export type AccessKeyString = string;
-export type SecretKeyString = string | redacted.Redacted<string>;
+export type SecretKeyString = redacted.Redacted<string>;
 export type SessionTokenString = string;
 export interface Credentials {
   AccessKeyId?: string | undefined;
-  SecretKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  SecretKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface GetCredentialsForIdentityResponse {
@@ -277,7 +277,7 @@ export type AccountId = string;
 export interface GetIdInput {
   AccountId?: string | undefined;
   IdentityPoolId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetIdResponse {
   IdentityId?: string | undefined;
@@ -320,12 +320,12 @@ export interface GetIdentityPoolRolesResponse {
 }
 export interface GetOpenIdTokenInput {
   IdentityId: string;
-  Logins?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Logins?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
-export type OIDCToken = string | redacted.Redacted<string>;
+export type OIDCToken = redacted.Redacted<string>;
 export interface GetOpenIdTokenResponse {
   IdentityId?: string | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export type PrincipalTagID = string;
 export type PrincipalTagValue = string;
@@ -334,13 +334,13 @@ export type TokenDuration = number;
 export interface GetOpenIdTokenForDeveloperIdentityInput {
   IdentityPoolId: string;
   IdentityId?: string | undefined;
-  Logins: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Logins: { [key: string]: redacted.Redacted<string> | undefined };
   PrincipalTags?: { [key: string]: string | undefined } | undefined;
   TokenDuration?: number | undefined;
 }
 export interface GetOpenIdTokenForDeveloperIdentityResponse {
   IdentityId?: string | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface GetPrincipalTagAttributeMapInput {
   IdentityPoolId: string;
@@ -442,7 +442,7 @@ export interface UnlinkDeveloperIdentityInput {
 export interface UnlinkDeveloperIdentityResponse {}
 export interface UnlinkIdentityInput {
   IdentityId: string;
-  Logins: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Logins: { [key: string]: redacted.Redacted<string> | undefined };
   LoginsToRemove: string[];
 }
 export interface UnlinkIdentityResponse {}

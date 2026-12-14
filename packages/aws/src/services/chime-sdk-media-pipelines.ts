@@ -206,16 +206,16 @@ export class UnauthorizedClientException
     /*@__PURE__*/ T.HttpError(401),
   ).pipe(C.withAuthError) {}
 export type MediaPipelineSourceType = "ChimeSdkMeeting" | (string & {});
-export type Arn = string | redacted.Redacted<string>;
+export type Arn = redacted.Redacted<string>;
 export type MediaPipelineSinkType = "S3Bucket" | (string & {});
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type GuidString = string;
 export type AttendeeIdList = string[];
-export type ExternalUserIdType = string | redacted.Redacted<string>;
-export type ExternalUserIdList = (string | redacted.Redacted<string>)[];
+export type ExternalUserIdType = redacted.Redacted<string>;
+export type ExternalUserIdList = redacted.Redacted<string>[];
 export interface SelectedVideoStreams {
   AttendeeIds?: string[] | undefined;
-  ExternalUserIds?: (string | redacted.Redacted<string>)[] | undefined;
+  ExternalUserIds?: redacted.Redacted<string>[] | undefined;
 }
 export interface SourceConfiguration {
   SelectedVideoStreams?: SelectedVideoStreams | undefined;
@@ -337,13 +337,13 @@ export interface Tag {
 export type TagList = Tag[];
 export interface CreateMediaCapturePipelineRequest {
   SourceType: MediaPipelineSourceType;
-  SourceArn: string | redacted.Redacted<string>;
+  SourceArn: redacted.Redacted<string>;
   SinkType: MediaPipelineSinkType;
-  SinkArn: string | redacted.Redacted<string>;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  SinkArn: redacted.Redacted<string>;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   ChimeSdkMeetingConfiguration?: ChimeSdkMeetingConfiguration | undefined;
   SseAwsKeyManagementParams?: SseAwsKeyManagementParams | undefined;
-  SinkIamRoleArn?: string | redacted.Redacted<string> | undefined;
+  SinkIamRoleArn?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export type AmazonResourceName = string;
@@ -361,15 +361,15 @@ export interface MediaCapturePipeline {
   MediaPipelineId?: string | undefined;
   MediaPipelineArn?: string | undefined;
   SourceType?: MediaPipelineSourceType | undefined;
-  SourceArn?: string | redacted.Redacted<string> | undefined;
+  SourceArn?: redacted.Redacted<string> | undefined;
   Status?: MediaPipelineStatus | undefined;
   SinkType?: MediaPipelineSinkType | undefined;
-  SinkArn?: string | redacted.Redacted<string> | undefined;
+  SinkArn?: redacted.Redacted<string> | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
   ChimeSdkMeetingConfiguration?: ChimeSdkMeetingConfiguration | undefined;
   SseAwsKeyManagementParams?: SseAwsKeyManagementParams | undefined;
-  SinkIamRoleArn?: string | redacted.Redacted<string> | undefined;
+  SinkIamRoleArn?: redacted.Redacted<string> | undefined;
 }
 export interface CreateMediaCapturePipelineResponse {
   MediaCapturePipeline?: MediaCapturePipeline | undefined;
@@ -411,7 +411,7 @@ export interface ChimeSdkMeetingConcatenationConfiguration {
   ArtifactsConfiguration: ArtifactsConcatenationConfiguration;
 }
 export interface MediaCapturePipelineSourceConfiguration {
-  MediaPipelineArn: string | redacted.Redacted<string>;
+  MediaPipelineArn: redacted.Redacted<string>;
   ChimeSdkMeetingConfiguration: ChimeSdkMeetingConcatenationConfiguration;
 }
 export interface ConcatenationSource {
@@ -421,7 +421,7 @@ export interface ConcatenationSource {
 export type ConcatenationSourceList = ConcatenationSource[];
 export type ConcatenationSinkType = "S3Bucket" | (string & {});
 export interface S3BucketSinkConfiguration {
-  Destination: string | redacted.Redacted<string>;
+  Destination: redacted.Redacted<string>;
 }
 export interface ConcatenationSink {
   Type: ConcatenationSinkType;
@@ -431,7 +431,7 @@ export type ConcatenationSinkList = ConcatenationSink[];
 export interface CreateMediaConcatenationPipelineRequest {
   Sources: ConcatenationSource[];
   Sinks: ConcatenationSink[];
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface MediaConcatenationPipeline {
@@ -494,11 +494,11 @@ export interface KinesisVideoStreamRecordingSourceRuntimeConfiguration {
 }
 export type RecordingFileFormat = "Wav" | "Opus" | (string & {});
 export interface S3RecordingSinkRuntimeConfiguration {
-  Destination: string | redacted.Redacted<string>;
+  Destination: redacted.Redacted<string>;
   RecordingFileFormat: RecordingFileFormat;
 }
 export interface CreateMediaInsightsPipelineRequest {
-  MediaInsightsPipelineConfigurationArn: string | redacted.Redacted<string>;
+  MediaInsightsPipelineConfigurationArn: redacted.Redacted<string>;
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
     | undefined;
@@ -508,7 +508,7 @@ export interface CreateMediaInsightsPipelineRequest {
     | undefined;
   S3RecordingSinkRuntimeConfiguration?: S3RecordingSinkRuntimeConfiguration | undefined;
   Tags?: Tag[] | undefined;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export type MediaInsightsPipelineConfigurationElementType =
   | "AmazonTranscribeCallAnalyticsProcessor"
@@ -538,8 +538,8 @@ export interface MediaInsightsPipelineElementStatus {
 export type MediaInsightsPipelineElementStatuses = MediaInsightsPipelineElementStatus[];
 export interface MediaInsightsPipeline {
   MediaPipelineId?: string | undefined;
-  MediaPipelineArn?: string | redacted.Redacted<string> | undefined;
-  MediaInsightsPipelineConfigurationArn?: string | redacted.Redacted<string> | undefined;
+  MediaPipelineArn?: redacted.Redacted<string> | undefined;
+  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
   Status?: MediaPipelineStatus | undefined;
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
@@ -652,10 +652,10 @@ export interface AmazonTranscribeProcessorConfiguration {
   VocabularyFilterNames?: string | undefined;
 }
 export interface KinesisDataStreamSinkConfiguration {
-  InsightsTarget?: string | redacted.Redacted<string> | undefined;
+  InsightsTarget?: redacted.Redacted<string> | undefined;
 }
 export interface S3RecordingSinkConfiguration {
-  Destination?: string | redacted.Redacted<string> | undefined;
+  Destination?: redacted.Redacted<string> | undefined;
   RecordingFileFormat?: RecordingFileFormat | undefined;
 }
 export type VoiceAnalyticsConfigurationStatus = "Enabled" | "Disabled" | (string & {});
@@ -664,13 +664,13 @@ export interface VoiceAnalyticsProcessorConfiguration {
   VoiceToneAnalysisStatus?: VoiceAnalyticsConfigurationStatus | undefined;
 }
 export interface LambdaFunctionSinkConfiguration {
-  InsightsTarget?: string | redacted.Redacted<string> | undefined;
+  InsightsTarget?: redacted.Redacted<string> | undefined;
 }
 export interface SqsQueueSinkConfiguration {
-  InsightsTarget?: string | redacted.Redacted<string> | undefined;
+  InsightsTarget?: redacted.Redacted<string> | undefined;
 }
 export interface SnsTopicSinkConfiguration {
-  InsightsTarget?: string | redacted.Redacted<string> | undefined;
+  InsightsTarget?: redacted.Redacted<string> | undefined;
 }
 export interface VoiceEnhancementSinkConfiguration {
   Disabled?: boolean | undefined;
@@ -693,16 +693,16 @@ export type MediaInsightsPipelineConfigurationElements =
   MediaInsightsPipelineConfigurationElement[];
 export interface CreateMediaInsightsPipelineConfigurationRequest {
   MediaInsightsPipelineConfigurationName: string;
-  ResourceAccessRoleArn: string | redacted.Redacted<string>;
+  ResourceAccessRoleArn: redacted.Redacted<string>;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements: MediaInsightsPipelineConfigurationElement[];
   Tags?: Tag[] | undefined;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export interface MediaInsightsPipelineConfiguration {
   MediaInsightsPipelineConfigurationName?: string | undefined;
-  MediaInsightsPipelineConfigurationArn?: string | redacted.Redacted<string> | undefined;
-  ResourceAccessRoleArn?: string | redacted.Redacted<string> | undefined;
+  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
+  ResourceAccessRoleArn?: redacted.Redacted<string> | undefined;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements?: MediaInsightsPipelineConfigurationElement[] | undefined;
   MediaInsightsPipelineConfigurationId?: string | undefined;
@@ -718,7 +718,7 @@ export type LiveConnectorMuxType =
   | "AudioWithActiveSpeakerVideo"
   | (string & {});
 export interface ChimeSdkMeetingLiveConnectorConfiguration {
-  Arn: string | redacted.Redacted<string>;
+  Arn: redacted.Redacted<string>;
   MuxType: LiveConnectorMuxType;
   CompositedVideo?: CompositedVideoArtifactsConfiguration | undefined;
   SourceConfiguration?: SourceConfiguration | undefined;
@@ -729,11 +729,11 @@ export interface LiveConnectorSourceConfiguration {
 }
 export type LiveConnectorSourceList = LiveConnectorSourceConfiguration[];
 export type LiveConnectorSinkType = "RTMP" | (string & {});
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type AudioChannelsOption = "Stereo" | "Mono" | (string & {});
 export type AudioSampleRateOption = string;
 export interface LiveConnectorRTMPConfiguration {
-  Url: string | redacted.Redacted<string>;
+  Url: redacted.Redacted<string>;
   AudioChannels?: AudioChannelsOption | undefined;
   AudioSampleRate?: string | undefined;
 }
@@ -745,7 +745,7 @@ export type LiveConnectorSinkList = LiveConnectorSinkConfiguration[];
 export interface CreateMediaLiveConnectorPipelineRequest {
   Sources: LiveConnectorSourceConfiguration[];
   Sinks: LiveConnectorSinkConfiguration[];
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface MediaLiveConnectorPipeline {
@@ -770,7 +770,7 @@ export type KinesisVideoStreamPoolName = string;
 export interface CreateMediaPipelineKinesisVideoStreamPoolRequest {
   StreamConfiguration: KinesisVideoStreamConfiguration;
   PoolName: string;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export type KinesisVideoStreamPoolId = string;
@@ -783,7 +783,7 @@ export type KinesisVideoStreamPoolStatus =
   | (string & {});
 export type KinesisVideoStreamPoolSize = number;
 export interface KinesisVideoStreamPoolConfiguration {
-  PoolArn?: string | redacted.Redacted<string> | undefined;
+  PoolArn?: redacted.Redacted<string> | undefined;
   PoolName?: string | undefined;
   PoolId?: string | undefined;
   PoolStatus?: KinesisVideoStreamPoolStatus | undefined;
@@ -797,14 +797,14 @@ export interface CreateMediaPipelineKinesisVideoStreamPoolResponse {
 }
 export interface MediaStreamSource {
   SourceType: MediaPipelineSourceType;
-  SourceArn: string | redacted.Redacted<string>;
+  SourceArn: redacted.Redacted<string>;
 }
 export type MediaStreamSourceList = MediaStreamSource[];
 export type MediaStreamPipelineSinkType = "KinesisVideoStreamPool" | (string & {});
 export type ReservedStreamCapacity = number;
 export type MediaStreamType = "MixedAudio" | "IndividualAudio" | (string & {});
 export interface MediaStreamSink {
-  SinkArn: string | redacted.Redacted<string>;
+  SinkArn: redacted.Redacted<string>;
   SinkType: MediaStreamPipelineSinkType;
   ReservedStreamCapacity: number;
   MediaStreamType: MediaStreamType;
@@ -813,7 +813,7 @@ export type MediaStreamSinkList = MediaStreamSink[];
 export interface CreateMediaStreamPipelineRequest {
   Sources: MediaStreamSource[];
   Sinks: MediaStreamSink[];
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface MediaStreamPipeline {
@@ -930,7 +930,7 @@ export interface ListMediaInsightsPipelineConfigurationsRequest {
 export interface MediaInsightsPipelineConfigurationSummary {
   MediaInsightsPipelineConfigurationName?: string | undefined;
   MediaInsightsPipelineConfigurationId?: string | undefined;
-  MediaInsightsPipelineConfigurationArn?: string | redacted.Redacted<string> | undefined;
+  MediaInsightsPipelineConfigurationArn?: redacted.Redacted<string> | undefined;
 }
 export type MediaInsightsPipelineConfigurationSummaryList =
   MediaInsightsPipelineConfigurationSummary[];
@@ -945,7 +945,7 @@ export interface ListMediaPipelineKinesisVideoStreamPoolsRequest {
 export interface KinesisVideoStreamPoolSummary {
   PoolName?: string | undefined;
   PoolId?: string | undefined;
-  PoolArn?: string | redacted.Redacted<string> | undefined;
+  PoolArn?: redacted.Redacted<string> | undefined;
 }
 export type KinesisVideoStreamPoolSummaryList = KinesisVideoStreamPoolSummary[];
 export interface ListMediaPipelineKinesisVideoStreamPoolsResponse {
@@ -978,9 +978,9 @@ export interface KinesisVideoStreamSourceTaskConfiguration {
 }
 export interface StartSpeakerSearchTaskRequest {
   Identifier: string;
-  VoiceProfileDomainArn: string | redacted.Redacted<string>;
+  VoiceProfileDomainArn: redacted.Redacted<string>;
   KinesisVideoStreamSourceTaskConfiguration?: KinesisVideoStreamSourceTaskConfiguration | undefined;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export interface StartSpeakerSearchTaskResponse {
   SpeakerSearchTask?: SpeakerSearchTask | undefined;
@@ -990,7 +990,7 @@ export interface StartVoiceToneAnalysisTaskRequest {
   Identifier: string;
   LanguageCode: VoiceAnalyticsLanguageCode;
   KinesisVideoStreamSourceTaskConfiguration?: KinesisVideoStreamSourceTaskConfiguration | undefined;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export interface StartVoiceToneAnalysisTaskResponse {
   VoiceToneAnalysisTask?: VoiceToneAnalysisTask | undefined;
@@ -1018,7 +1018,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateMediaInsightsPipelineConfigurationRequest {
   Identifier: string;
-  ResourceAccessRoleArn: string | redacted.Redacted<string>;
+  ResourceAccessRoleArn: redacted.Redacted<string>;
   RealTimeAlertConfiguration?: RealTimeAlertConfiguration | undefined;
   Elements: MediaInsightsPipelineConfigurationElement[];
 }

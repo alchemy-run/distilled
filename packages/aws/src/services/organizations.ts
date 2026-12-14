@@ -486,16 +486,16 @@ export class UnsupportedAPIEndpointException
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export type HandshakeId = string;
-export type OneTimePasscode = string | redacted.Redacted<string>;
+export type OneTimePasscode = redacted.Redacted<string>;
 export interface AcceptHandshakeRequest {
   HandshakeId: string;
-  OneTimePasscode?: string | redacted.Redacted<string> | undefined;
+  OneTimePasscode?: redacted.Redacted<string> | undefined;
 }
 export type HandshakeArn = string;
-export type HandshakePartyId = string | redacted.Redacted<string>;
+export type HandshakePartyId = redacted.Redacted<string>;
 export type HandshakePartyType = "ACCOUNT" | "ORGANIZATION" | "EMAIL" | (string & {});
 export interface HandshakeParty {
-  Id: string | redacted.Redacted<string>;
+  Id: redacted.Redacted<string>;
   Type: HandshakePartyType;
 }
 export type HandshakeParties = HandshakeParty[];
@@ -514,7 +514,7 @@ export type ActionType =
   | "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE"
   | "TRANSFER_RESPONSIBILITY"
   | (string & {});
-export type HandshakeResourceValue = string | redacted.Redacted<string>;
+export type HandshakeResourceValue = redacted.Redacted<string>;
 export type HandshakeResourceType =
   | "ACCOUNT"
   | "ORGANIZATION"
@@ -533,7 +533,7 @@ export type HandshakeResourceType =
   | "VERIFICATION_METHOD"
   | (string & {});
 export interface HandshakeResource {
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Type?: HandshakeResourceType | undefined;
   Resources?: HandshakeResource[] | undefined;
 }
@@ -569,8 +569,8 @@ export interface CloseAccountRequest {
   AccountId: string;
 }
 export interface CloseAccountResponse {}
-export type Email = string | redacted.Redacted<string>;
-export type CreateAccountName = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
+export type CreateAccountName = redacted.Redacted<string>;
 export type RoleName = string;
 export type IAMUserAccessToBilling = "ALLOW" | "DENY" | (string & {});
 export type TagKey = string;
@@ -581,8 +581,8 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export interface CreateAccountRequest {
-  Email: string | redacted.Redacted<string>;
-  AccountName: string | redacted.Redacted<string>;
+  Email: redacted.Redacted<string>;
+  AccountName: redacted.Redacted<string>;
   RoleName?: string | undefined;
   IamUserAccessToBilling?: IAMUserAccessToBilling | undefined;
   Tags?: Tag[] | undefined;
@@ -608,7 +608,7 @@ export type CreateAccountFailureReason =
   | (string & {});
 export interface CreateAccountStatus {
   Id?: string | undefined;
-  AccountName?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
   State?: CreateAccountState | undefined;
   RequestedTimestamp?: Date | undefined;
   CompletedTimestamp?: Date | undefined;
@@ -620,8 +620,8 @@ export interface CreateAccountResponse {
   CreateAccountStatus?: CreateAccountStatus | undefined;
 }
 export interface CreateGovCloudAccountRequest {
-  Email: string | redacted.Redacted<string>;
-  AccountName: string | redacted.Redacted<string>;
+  Email: redacted.Redacted<string>;
+  AccountName: redacted.Redacted<string>;
   RoleName?: string | undefined;
   IamUserAccessToBilling?: IAMUserAccessToBilling | undefined;
   Tags?: Tag[] | undefined;
@@ -665,7 +665,7 @@ export interface Organization {
   FeatureSet?: OrganizationFeatureSet | undefined;
   MasterAccountArn?: string | undefined;
   MasterAccountId?: string | undefined;
-  MasterAccountEmail?: string | redacted.Redacted<string> | undefined;
+  MasterAccountEmail?: redacted.Redacted<string> | undefined;
   AvailablePolicyTypes?: PolicyTypeSummary[] | undefined;
 }
 export interface CreateOrganizationResponse {
@@ -744,7 +744,7 @@ export interface DeregisterDelegatedAdministratorResponse {}
 export interface DescribeAccountRequest {
   AccountId: string;
 }
-export type AccountName = string | redacted.Redacted<string>;
+export type AccountName = redacted.Redacted<string>;
 export type AccountStatus = "ACTIVE" | "SUSPENDED" | "PENDING_CLOSURE" | (string & {});
 export type AccountState =
   | "PENDING_ACTIVATION"
@@ -758,8 +758,8 @@ export type AccountJoinedMethod = "INVITED" | "CREATED" | (string & {});
 export interface Account {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Status?: AccountStatus | undefined;
   State?: AccountState | undefined;
   Paths?: string[] | undefined;
@@ -845,7 +845,7 @@ export interface DescribeResponsibilityTransferRequest {
   Id: string;
 }
 export type ResponsibilityTransferArn = string;
-export type ResponsibilityTransferName = string | redacted.Redacted<string>;
+export type ResponsibilityTransferName = redacted.Redacted<string>;
 export type ResponsibilityTransferType = "BILLING" | (string & {});
 export type ResponsibilityTransferStatus =
   | "REQUESTED"
@@ -857,11 +857,11 @@ export type ResponsibilityTransferStatus =
   | (string & {});
 export interface TransferParticipant {
   ManagementAccountId?: string | undefined;
-  ManagementAccountEmail?: string | redacted.Redacted<string> | undefined;
+  ManagementAccountEmail?: redacted.Redacted<string> | undefined;
 }
 export interface ResponsibilityTransfer {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Id?: string | undefined;
   Type?: ResponsibilityTransferType | undefined;
   Status?: ResponsibilityTransferStatus | undefined;
@@ -914,10 +914,10 @@ export interface EnablePolicyTypeRequest {
 export interface EnablePolicyTypeResponse {
   Root?: Root | undefined;
 }
-export type HandshakeNotes = string | redacted.Redacted<string>;
+export type HandshakeNotes = redacted.Redacted<string>;
 export interface InviteAccountToOrganizationRequest {
   Target: HandshakeParty;
-  Notes?: string | redacted.Redacted<string> | undefined;
+  Notes?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface InviteAccountToOrganizationResponse {
@@ -926,9 +926,9 @@ export interface InviteAccountToOrganizationResponse {
 export interface InviteOrganizationToTransferResponsibilityRequest {
   Type: ResponsibilityTransferType;
   Target: HandshakeParty;
-  Notes?: string | redacted.Redacted<string> | undefined;
+  Notes?: redacted.Redacted<string> | undefined;
   StartTimestamp: Date;
-  SourceName: string | redacted.Redacted<string>;
+  SourceName: redacted.Redacted<string>;
   Tags?: Tag[] | undefined;
 }
 export interface InviteOrganizationToTransferResponsibilityResponse {
@@ -1015,8 +1015,8 @@ export interface ListDelegatedAdministratorsRequest {
 export interface DelegatedAdministrator {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Status?: AccountStatus | undefined;
   State?: AccountState | undefined;
   JoinedMethod?: AccountJoinedMethod | undefined;
@@ -1258,7 +1258,7 @@ export interface UpdatePolicyResponse {
 }
 export interface UpdateResponsibilityTransferRequest {
   Id: string;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
 }
 export interface UpdateResponsibilityTransferResponse {
   ResponsibilityTransfer?: ResponsibilityTransfer | undefined;

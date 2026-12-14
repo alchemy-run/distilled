@@ -152,9 +152,9 @@ export interface BatchGetEventInput {
   eventIds: string[];
 }
 export type MessageRole = "USER" | "ASSISTANT" | "SYSTEM" | (string & {});
-export type MessageText = string | redacted.Redacted<string>;
+export type MessageText = redacted.Redacted<string>;
 export interface MessageContent {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
 }
 export interface Message {
   role: MessageRole;
@@ -238,11 +238,11 @@ export interface CreateEventOutput {
   event: EventDetail;
 }
 export type StrategyName = string;
-export type CreateMemoryContent = string | redacted.Redacted<string>;
+export type CreateMemoryContent = redacted.Redacted<string>;
 export interface CreateMemoryInput {
   spaceId: string;
   name: string;
-  content: string | redacted.Redacted<string>;
+  content: redacted.Redacted<string>;
   actorId: string;
   sessionId?: string | undefined;
   metadata?: { [key: string]: string | undefined } | undefined;
@@ -263,13 +263,13 @@ export type SpaceName = string;
 export type MemoryStrategyType = "SEMANTIC" | "SUMMARY" | "CUSTOM" | (string & {});
 export type MemoryStrategyName = string;
 export type MemoryStrategyDescription = string;
-export type ExtractionPrompt = string | redacted.Redacted<string>;
+export type ExtractionPrompt = redacted.Redacted<string>;
 export type TriggerEveryNMessages = number;
 export type TokenCount = number;
 export type IdleTimeoutSeconds = number;
 export type SeedMemoryCount = number;
 export interface MemoryStrategyConfiguration {
-  extractionPrompt?: string | redacted.Redacted<string> | undefined;
+  extractionPrompt?: redacted.Redacted<string> | undefined;
   extractEveryNMessages?: number | undefined;
   extractEveryNTokens?: number | undefined;
   idleTimeoutSeconds?: number | undefined;
@@ -364,7 +364,7 @@ export interface GetMemoryInput {
   strategyName?: string | undefined;
 }
 export type MemoryType = "SEMANTIC" | "SUMMARY" | "CUSTOM" | (string & {});
-export type SensitiveContent = string | redacted.Redacted<string>;
+export type SensitiveContent = redacted.Redacted<string>;
 export interface SystemMetadata {
   actorId?: string | undefined;
   sessionId?: string | undefined;
@@ -375,7 +375,7 @@ export interface Memory {
   memoryId: string;
   memoryType: MemoryType;
   strategyName?: string | undefined;
-  content: string | redacted.Redacted<string>;
+  content: redacted.Redacted<string>;
   systemMetadata: SystemMetadata;
   metadata?: { [key: string]: string | undefined } | undefined;
 }
@@ -492,7 +492,7 @@ export interface EventSearchSummary {
   score?: number | undefined;
   systemMetadata?: SystemMetadata | undefined;
   metadata?: { [key: string]: string | undefined } | undefined;
-  matchedContent?: string | redacted.Redacted<string> | undefined;
+  matchedContent?: redacted.Redacted<string> | undefined;
 }
 export type EventSearchSummaryList = EventSearchSummary[];
 export interface SearchEventsOutput {
@@ -513,7 +513,7 @@ export interface MemorySearchSummary {
   memoryId: string;
   memoryType?: MemoryType | undefined;
   strategyName?: string | undefined;
-  content?: string | redacted.Redacted<string> | undefined;
+  content?: redacted.Redacted<string> | undefined;
   score?: number | undefined;
   systemMetadata?: SystemMetadata | undefined;
   metadata?: { [key: string]: string | undefined } | undefined;
@@ -535,12 +535,12 @@ export interface UntagResourceRequest {
   tagKeys: string[];
 }
 export interface UntagResourceResponse {}
-export type MemoryUpdateContent = string | redacted.Redacted<string>;
+export type MemoryUpdateContent = redacted.Redacted<string>;
 export type MetadataMode = "REPLACE" | "MERGE" | (string & {});
 export interface UpdateMemoryInput {
   spaceId: string;
   memoryId: string;
-  content?: string | redacted.Redacted<string> | undefined;
+  content?: redacted.Redacted<string> | undefined;
   metadata?: { [key: string]: string | undefined } | undefined;
   metadataMode?: MetadataMode | undefined;
   actorId?: string | undefined;

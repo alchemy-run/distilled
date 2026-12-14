@@ -142,12 +142,12 @@ export class ValidationError
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
 export type NetworkId = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type SecurityGroupId = string;
 export type SecurityGroupIdList = string[];
 export interface BatchCreateUserRequestItem {
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   securityGroupIds: string[];
   username: string;
   inviteCode?: string | undefined;
@@ -155,17 +155,17 @@ export interface BatchCreateUserRequestItem {
   codeValidation?: boolean | undefined;
 }
 export type BatchCreateUserRequestItems = BatchCreateUserRequestItem[];
-export type ClientToken = string | redacted.Redacted<string>;
+export type ClientToken = redacted.Redacted<string>;
 export interface BatchCreateUserRequest {
   networkId: string;
   users: BatchCreateUserRequestItem[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export type UserId = string;
 export interface User {
   userId?: string | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   username?: string | undefined;
   securityGroups?: string[] | undefined;
   isAdmin?: boolean | undefined;
@@ -199,7 +199,7 @@ export type UserIds = string[];
 export interface BatchDeleteUserRequest {
   networkId: string;
   userIds: string[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface BatchUserSuccessResponseItem {
   userId: string;
@@ -214,7 +214,7 @@ export type Unames = string[];
 export interface BatchLookupUserUnameRequest {
   networkId: string;
   unames: string[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export type Uname = string;
 export interface BatchUnameSuccessResponseItem {
@@ -236,7 +236,7 @@ export interface BatchLookupUserUnameResponse {
 export interface BatchReinviteUserRequest {
   networkId: string;
   userIds: string[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface BatchReinviteUserResponse {
   message?: string | undefined;
@@ -248,7 +248,7 @@ export interface BatchResetDevicesForUserRequest {
   networkId: string;
   userId: string;
   appIds: string[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface BatchDeviceSuccessResponseItem {
   appId: string;
@@ -269,7 +269,7 @@ export interface BatchToggleUserSuspendStatusRequest {
   networkId: string;
   suspend: boolean;
   userIds: string[];
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface BatchToggleUserSuspendStatusResponse {
   message?: string | undefined;
@@ -281,7 +281,7 @@ export interface CreateBotRequest {
   username: string;
   displayName?: string | undefined;
   groupId: string;
-  challenge: string | redacted.Redacted<string>;
+  challenge: redacted.Redacted<string>;
 }
 export type BotId = string;
 export interface CreateBotResponse {
@@ -302,7 +302,7 @@ export interface CreateDataRetentionBotChallengeRequest {
   networkId: string;
 }
 export interface CreateDataRetentionBotChallengeResponse {
-  challenge: string | redacted.Redacted<string>;
+  challenge: redacted.Redacted<string>;
 }
 export type AccessLevel = "STANDARD" | "PREMIUM" | (string & {});
 export type TagKey = string;
@@ -312,7 +312,7 @@ export interface CreateNetworkRequest {
   networkName: string;
   accessLevel: AccessLevel;
   enablePremiumFreeTrial?: boolean | undefined;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -346,7 +346,7 @@ export interface CreateSecurityGroupRequest {
   networkId: string;
   name: string;
   securityGroupSettings: SecurityGroupSettingsRequest;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export type SecurityGroupStringList = string[];
 export interface CallingSettings {
@@ -431,7 +431,7 @@ export interface DeleteDataRetentionBotResponse {
 }
 export interface DeleteNetworkRequest {
   networkId: string;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteNetworkResponse {
   message?: string | undefined;
@@ -526,7 +526,7 @@ export interface GetOidcInfoRequest {
   grantType?: string | undefined;
   redirectUri?: string | undefined;
   url?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   codeVerifier?: string | undefined;
   certificate?: string | undefined;
 }
@@ -536,8 +536,8 @@ export interface OidcConfigInfo {
   companyId: string;
   scopes: string;
   issuer: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
-  secret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
+  secret?: redacted.Redacted<string> | undefined;
   redirectUrl?: string | undefined;
   userId?: string | undefined;
   customUsername?: string | undefined;
@@ -565,7 +565,7 @@ export interface GetOpentdfConfigRequest {
 export interface GetOpentdfConfigResponse {
   clientId: string;
   domain: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   provider: string;
 }
 export interface GetSecurityGroupRequest {
@@ -591,8 +591,8 @@ export interface GetUserRequest {
 }
 export interface GetUserResponse {
   userId: string;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   username?: string | undefined;
   isAdmin?: boolean | undefined;
   suspended?: boolean | undefined;
@@ -761,8 +761,8 @@ export interface ListUsersRequest {
   maxResults?: number | undefined;
   sortFields?: string | undefined;
   sortDirection?: SortDirection | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   username?: string | undefined;
   status?: UserStatus | undefined;
   groupId?: string | undefined;
@@ -787,7 +787,7 @@ export interface RegisterOidcConfigRequest {
   extraAuthParams?: string | undefined;
   issuer: string;
   scopes: string;
-  secret?: string | redacted.Redacted<string> | undefined;
+  secret?: redacted.Redacted<string> | undefined;
   ssoTokenBufferMinutes?: number | undefined;
   userId?: string | undefined;
 }
@@ -797,8 +797,8 @@ export interface RegisterOidcConfigResponse {
   companyId: string;
   scopes: string;
   issuer: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
-  secret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
+  secret?: redacted.Redacted<string> | undefined;
   redirectUrl?: string | undefined;
   userId?: string | undefined;
   customUsername?: string | undefined;
@@ -832,7 +832,7 @@ export interface RegisterOidcConfigTestResponse {
 export interface RegisterOpentdfConfigRequest {
   networkId: string;
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   domain: string;
   provider: string;
   dryRun?: boolean | undefined;
@@ -840,7 +840,7 @@ export interface RegisterOpentdfConfigRequest {
 export interface RegisterOpentdfConfigResponse {
   clientId: string;
   domain: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   provider: string;
 }
 export interface RegisterServerlessDataRetentionPortfolioRequest {
@@ -878,7 +878,7 @@ export interface UpdateBotRequest {
   botId: string;
   displayName?: string | undefined;
   groupId?: string | undefined;
-  challenge?: string | redacted.Redacted<string> | undefined;
+  challenge?: redacted.Redacted<string> | undefined;
   suspend?: boolean | undefined;
 }
 export interface UpdateBotResponse {
@@ -903,7 +903,7 @@ export interface UpdateGuestUserResponse {
 export interface UpdateNetworkRequest {
   networkId: string;
   networkName: string;
-  clientToken?: string | redacted.Redacted<string> | undefined;
+  clientToken?: redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
 }
 export interface UpdateNetworkResponse {
@@ -943,8 +943,8 @@ export interface UpdateSecurityGroupResponse {
   securityGroup: SecurityGroup;
 }
 export interface UpdateUserDetails {
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   username?: string | undefined;
   securityGroupIds?: string[] | undefined;
   inviteCode?: string | undefined;
@@ -960,8 +960,8 @@ export interface UpdateUserResponse {
   userId: string;
   networkId: string;
   securityGroupIds?: string[] | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
   middleName?: string | undefined;
   suspended: boolean;
   modified?: number | undefined;

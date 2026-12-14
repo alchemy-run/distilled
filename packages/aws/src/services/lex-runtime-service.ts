@@ -220,7 +220,7 @@ export interface IntentSummary {
   slotToElicit?: string | undefined;
 }
 export type IntentSummaryList = IntentSummary[];
-export type Text = string | redacted.Redacted<string>;
+export type Text = redacted.Redacted<string>;
 export type MessageFormatType =
   | "PlainText"
   | "CustomPayload"
@@ -233,7 +233,7 @@ export interface DialogAction {
   slots?: { [key: string]: string | undefined } | undefined;
   slotToElicit?: string | undefined;
   fulfillmentState?: FulfillmentState | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
   messageFormat?: MessageFormatType | undefined;
 }
 export type ActiveContextName = string;
@@ -244,13 +244,11 @@ export interface ActiveContextTimeToLive {
   turnsToLive?: number | undefined;
 }
 export type ParameterName = string;
-export type ActiveContextParametersMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type ActiveContextParametersMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface ActiveContext {
   name: string;
   timeToLive: ActiveContextTimeToLive;
-  parameters: { [key: string]: string | redacted.Redacted<string> | undefined };
+  parameters: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type ActiveContextsList = ActiveContext[];
 export interface GetSessionResponse {
@@ -260,23 +258,23 @@ export interface GetSessionResponse {
   dialogAction?: DialogAction | undefined;
   activeContexts?: ActiveContext[] | undefined;
 }
-export type SynthesizedJsonAttributesString = string | redacted.Redacted<string>;
+export type SynthesizedJsonAttributesString = redacted.Redacted<string>;
 export type HttpContentType = string;
 export type Accept = string;
-export type SynthesizedJsonActiveContextsString = string | redacted.Redacted<string>;
+export type SynthesizedJsonActiveContextsString = redacted.Redacted<string>;
 export interface PostContentRequest {
   botName: string;
   botAlias: string;
   userId: string;
-  sessionAttributes?: string | redacted.Redacted<string> | undefined;
-  requestAttributes?: string | redacted.Redacted<string> | undefined;
+  sessionAttributes?: redacted.Redacted<string> | undefined;
+  requestAttributes?: redacted.Redacted<string> | undefined;
   contentType: string;
   accept?: string | undefined;
   inputStream: T.StreamingInputBody;
-  activeContexts?: string | redacted.Redacted<string> | undefined;
+  activeContexts?: redacted.Redacted<string> | undefined;
 }
 export type SynthesizedJsonString = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type DialogState =
   | "ElicitIntent"
   | "ConfirmIntent"
@@ -285,7 +283,7 @@ export type DialogState =
   | "ReadyForFulfillment"
   | "Failed"
   | (string & {});
-export type SensitiveStringUnbounded = string | redacted.Redacted<string>;
+export type SensitiveStringUnbounded = redacted.Redacted<string>;
 export type BotVersion = string;
 export interface PostContentResponse {
   contentType?: string | undefined;
@@ -295,17 +293,17 @@ export interface PostContentResponse {
   slots?: string | undefined;
   sessionAttributes?: string | undefined;
   sentimentResponse?: string | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
-  encodedMessage?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
+  encodedMessage?: redacted.Redacted<string> | undefined;
   messageFormat?: MessageFormatType | undefined;
   dialogState?: DialogState | undefined;
   slotToElicit?: string | undefined;
   inputTranscript?: string | undefined;
-  encodedInputTranscript?: string | redacted.Redacted<string> | undefined;
+  encodedInputTranscript?: redacted.Redacted<string> | undefined;
   audioStream?: T.StreamingOutputBody | undefined;
   botVersion?: string | undefined;
   sessionId?: string | undefined;
-  activeContexts?: string | redacted.Redacted<string> | undefined;
+  activeContexts?: redacted.Redacted<string> | undefined;
 }
 export interface PostTextRequest {
   botName: string;
@@ -313,7 +311,7 @@ export interface PostTextRequest {
   userId: string;
   sessionAttributes?: { [key: string]: string | undefined } | undefined;
   requestAttributes?: { [key: string]: string | undefined } | undefined;
-  inputText: string | redacted.Redacted<string>;
+  inputText: redacted.Redacted<string>;
   activeContexts?: ActiveContext[] | undefined;
 }
 export interface IntentConfidence {
@@ -360,7 +358,7 @@ export interface PostTextResponse {
   alternativeIntents?: PredictedIntent[] | undefined;
   slots?: { [key: string]: string | undefined } | undefined;
   sessionAttributes?: { [key: string]: string | undefined } | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
   sentimentResponse?: SentimentResponse | undefined;
   messageFormat?: MessageFormatType | undefined;
   dialogState?: DialogState | undefined;
@@ -385,14 +383,14 @@ export interface PutSessionResponse {
   intentName?: string | undefined;
   slots?: string | undefined;
   sessionAttributes?: string | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
-  encodedMessage?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
+  encodedMessage?: redacted.Redacted<string> | undefined;
   messageFormat?: MessageFormatType | undefined;
   dialogState?: DialogState | undefined;
   slotToElicit?: string | undefined;
   audioStream?: T.StreamingOutputBody | undefined;
   sessionId?: string | undefined;
-  activeContexts?: string | redacted.Redacted<string> | undefined;
+  activeContexts?: redacted.Redacted<string> | undefined;
 }
 export type ErrorMessage = string;
 export type DeleteSessionError =

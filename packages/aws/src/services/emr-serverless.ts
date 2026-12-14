@@ -376,22 +376,22 @@ export interface ConfigurationOverrides {
   monitoringConfiguration?: MonitoringConfiguration | undefined;
   diskEncryptionConfiguration?: DiskEncryptionConfiguration | undefined;
 }
-export type EntryPointPath = string | redacted.Redacted<string>;
-export type EntryPointArgument = string | redacted.Redacted<string>;
-export type EntryPointArguments = (string | redacted.Redacted<string>)[];
-export type SparkSubmitParameters = string | redacted.Redacted<string>;
+export type EntryPointPath = redacted.Redacted<string>;
+export type EntryPointArgument = redacted.Redacted<string>;
+export type EntryPointArguments = redacted.Redacted<string>[];
+export type SparkSubmitParameters = redacted.Redacted<string>;
 export interface SparkSubmit {
-  entryPoint: string | redacted.Redacted<string>;
-  entryPointArguments?: (string | redacted.Redacted<string>)[] | undefined;
-  sparkSubmitParameters?: string | redacted.Redacted<string> | undefined;
+  entryPoint: redacted.Redacted<string>;
+  entryPointArguments?: redacted.Redacted<string>[] | undefined;
+  sparkSubmitParameters?: redacted.Redacted<string> | undefined;
 }
-export type Query = string | redacted.Redacted<string>;
-export type InitScriptPath = string | redacted.Redacted<string>;
-export type HiveCliParameters = string | redacted.Redacted<string>;
+export type Query = redacted.Redacted<string>;
+export type InitScriptPath = redacted.Redacted<string>;
+export type HiveCliParameters = redacted.Redacted<string>;
 export interface Hive {
-  query: string | redacted.Redacted<string>;
-  initQueryFile?: string | redacted.Redacted<string> | undefined;
-  parameters?: string | redacted.Redacted<string> | undefined;
+  query: redacted.Redacted<string>;
+  initQueryFile?: redacted.Redacted<string> | undefined;
+  parameters?: redacted.Redacted<string> | undefined;
 }
 export type JobDriver =
   | { sparkSubmit: SparkSubmit; hive?: undefined }
@@ -503,12 +503,12 @@ export interface GetSessionEndpointRequest {
   sessionId: string;
 }
 export type EndpointUrl = string;
-export type SessionAuthToken = string | redacted.Redacted<string>;
+export type SessionAuthToken = redacted.Redacted<string>;
 export interface GetSessionEndpointResponse {
   applicationId: string;
   sessionId: string;
   endpoint: string;
-  authToken: string | redacted.Redacted<string>;
+  authToken: redacted.Redacted<string>;
   authTokenExpiresAt: Date;
 }
 export type NextToken = string;

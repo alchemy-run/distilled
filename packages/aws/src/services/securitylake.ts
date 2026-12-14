@@ -359,7 +359,7 @@ export type HttpMethod = "POST" | "PUT" | (string & {});
 export interface HttpsNotificationConfiguration {
   endpoint: string;
   authorizationApiKeyName?: string | undefined;
-  authorizationApiKeyValue?: string | redacted.Redacted<string> | undefined;
+  authorizationApiKeyValue?: redacted.Redacted<string> | undefined;
   httpMethod?: HttpMethod | undefined;
   targetRoleArn: string;
 }

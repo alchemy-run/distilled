@@ -280,7 +280,7 @@ export interface BatchDisassociateResourcesFromCustomLineItemOutput {
   FailedDisassociatedResources?: DisassociateResourceResponseElement[] | undefined;
 }
 export type ClientToken = string;
-export type BillingGroupName = string | redacted.Redacted<string>;
+export type BillingGroupName = redacted.Redacted<string>;
 export type ResponsibilityTransferArn = string;
 export interface AccountGrouping {
   LinkedAccountIds?: string[] | undefined;
@@ -291,24 +291,24 @@ export type PricingPlanFullArn = string;
 export interface ComputationPreference {
   PricingPlanArn: string;
 }
-export type BillingGroupDescription = string | redacted.Redacted<string>;
+export type BillingGroupDescription = redacted.Redacted<string>;
 export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateBillingGroupInput {
   ClientToken?: string | undefined;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   AccountGrouping: AccountGrouping;
   ComputationPreference: ComputationPreference;
   PrimaryAccountId?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateBillingGroupOutput {
   Arn?: string | undefined;
 }
-export type CustomLineItemName = string | redacted.Redacted<string>;
-export type CustomLineItemDescription = string | redacted.Redacted<string>;
+export type CustomLineItemName = redacted.Redacted<string>;
+export type CustomLineItemDescription = redacted.Redacted<string>;
 export type CustomLineItemChargeValue = number;
 export interface CustomLineItemFlatChargeDetails {
   ChargeValue: number;
@@ -346,8 +346,8 @@ export interface PresentationObject {
 }
 export interface CreateCustomLineItemInput {
   ClientToken?: string | undefined;
-  Name: string | redacted.Redacted<string>;
-  Description: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   BillingGroupArn: string;
   BillingPeriodRange?: CustomLineItemBillingPeriodRange | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -359,21 +359,21 @@ export interface CreateCustomLineItemInput {
 export interface CreateCustomLineItemOutput {
   Arn?: string | undefined;
 }
-export type PricingPlanName = string | redacted.Redacted<string>;
-export type PricingPlanDescription = string | redacted.Redacted<string>;
+export type PricingPlanName = redacted.Redacted<string>;
+export type PricingPlanDescription = redacted.Redacted<string>;
 export type PricingRuleArnsInput = string[];
 export interface CreatePricingPlanInput {
   ClientToken?: string | undefined;
-  Name: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   PricingRuleArns?: string[] | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreatePricingPlanOutput {
   Arn?: string | undefined;
 }
-export type PricingRuleName = string | redacted.Redacted<string>;
-export type PricingRuleDescription = string | redacted.Redacted<string>;
+export type PricingRuleName = redacted.Redacted<string>;
+export type PricingRuleDescription = redacted.Redacted<string>;
 export type PricingRuleScope = "GLOBAL" | "SERVICE" | "BILLING_ENTITY" | "SKU" | (string & {});
 export type PricingRuleType = "MARKUP" | "DISCOUNT" | "TIERING" | (string & {});
 export type ModifierPercentage = number;
@@ -399,8 +399,8 @@ export type UsageType = string;
 export type Operation = string;
 export interface CreatePricingRuleInput {
   ClientToken?: string | undefined;
-  Name: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   Scope: PricingRuleScope;
   Type: PricingRuleType;
   ModifierPercentage?: number | undefined;
@@ -517,13 +517,13 @@ export interface ListAccountAssociationsInput {
   Filters?: ListAccountAssociationsFilter | undefined;
   NextToken?: string | undefined;
 }
-export type AccountName = string | redacted.Redacted<string>;
-export type AccountEmail = string | redacted.Redacted<string>;
+export type AccountName = redacted.Redacted<string>;
+export type AccountEmail = redacted.Redacted<string>;
 export interface AccountAssociationsListElement {
   AccountId?: string | undefined;
   BillingGroupArn?: string | undefined;
-  AccountName?: string | redacted.Redacted<string> | undefined;
-  AccountEmail?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
+  AccountEmail?: redacted.Redacted<string> | undefined;
 }
 export type AccountAssociationsList = AccountAssociationsListElement[];
 export interface ListAccountAssociationsOutput {
@@ -590,9 +590,9 @@ export interface ListBillingGroupAccountGrouping {
   ResponsibilityTransferArn?: string | undefined;
 }
 export interface BillingGroupListElement {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Arn?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   PrimaryAccountId?: string | undefined;
   ComputationPreference?: ComputationPreference | undefined;
   Size?: number | undefined;
@@ -609,10 +609,10 @@ export interface ListBillingGroupsOutput {
   NextToken?: string | undefined;
 }
 export type MaxCustomLineItemResults = number;
-export type CustomLineItemNameList = (string | redacted.Redacted<string>)[];
+export type CustomLineItemNameList = redacted.Redacted<string>[];
 export type CustomLineItemArns = string[];
 export interface ListCustomLineItemsFilter {
-  Names?: (string | redacted.Redacted<string>)[] | undefined;
+  Names?: redacted.Redacted<string>[] | undefined;
   BillingGroups?: string[] | undefined;
   Arns?: string[] | undefined;
   AccountIds?: string[] | undefined;
@@ -640,10 +640,10 @@ export type CustomLineItemProductCode = string;
 export type NumberOfAssociations = number;
 export interface CustomLineItemListElement {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   CurrencyCode?: CurrencyCode | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ProductCode?: string | undefined;
   BillingGroupArn?: string | undefined;
   CreationTime?: number | undefined;
@@ -672,10 +672,10 @@ export interface ListCustomLineItemVersionsInput {
   Filters?: ListCustomLineItemVersionsFilter | undefined;
 }
 export interface CustomLineItemVersionListElement {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   CurrencyCode?: CurrencyCode | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ProductCode?: string | undefined;
   BillingGroupArn?: string | undefined;
   CreationTime?: number | undefined;
@@ -707,9 +707,9 @@ export interface ListPricingPlansInput {
 }
 export type NumberOfAssociatedPricingRules = number;
 export interface PricingPlanListElement {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Arn?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Size?: number | undefined;
   CreationTime?: number | undefined;
   LastModifiedTime?: number | undefined;
@@ -752,9 +752,9 @@ export interface Tiering {
   CustomTiers?: CustomTier[] | undefined;
 }
 export interface PricingRuleListElement {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Arn?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Scope?: PricingRuleScope | undefined;
   Type?: PricingRuleType | undefined;
   ModifierPercentage?: number | undefined;
@@ -832,16 +832,16 @@ export interface UpdateBillingGroupAccountGrouping {
 }
 export interface UpdateBillingGroupInput {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Status?: BillingGroupStatus | undefined;
   ComputationPreference?: ComputationPreference | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   AccountGrouping?: UpdateBillingGroupAccountGrouping | undefined;
 }
 export interface UpdateBillingGroupOutput {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   PrimaryAccountId?: string | undefined;
   PricingPlanArn?: string | undefined;
   Size?: number | undefined;
@@ -873,8 +873,8 @@ export interface UpdateCustomLineItemChargeDetails {
 }
 export interface UpdateCustomLineItemInput {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ChargeDetails?: UpdateCustomLineItemChargeDetails | undefined;
   BillingPeriodRange?: CustomLineItemBillingPeriodRange | undefined;
 }
@@ -882,21 +882,21 @@ export type BillingGroupFullArn = string;
 export interface UpdateCustomLineItemOutput {
   Arn?: string | undefined;
   BillingGroupArn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ChargeDetails?: ListCustomLineItemChargeDetails | undefined;
   LastModifiedTime?: number | undefined;
   AssociationSize?: number | undefined;
 }
 export interface UpdatePricingPlanInput {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePricingPlanOutput {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Size?: number | undefined;
   LastModifiedTime?: number | undefined;
 }
@@ -909,16 +909,16 @@ export interface UpdateTieringInput {
 }
 export interface UpdatePricingRuleInput {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Type?: PricingRuleType | undefined;
   ModifierPercentage?: number | undefined;
   Tiering?: UpdateTieringInput | undefined;
 }
 export interface UpdatePricingRuleOutput {
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Scope?: PricingRuleScope | undefined;
   Type?: PricingRuleType | undefined;
   ModifierPercentage?: number | undefined;

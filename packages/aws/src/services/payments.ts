@@ -300,7 +300,7 @@ export type CardBrand =
   | "RUPAY"
   | "CHINA_UNIONPAY"
   | (string & {});
-export type Last4 = string | redacted.Redacted<string>;
+export type Last4 = redacted.Redacted<string>;
 export type ExpirationMonth = number;
 export type ExpirationYear = number;
 export type CardType = "CREDIT" | "DEBIT" | (string & {});
@@ -308,31 +308,31 @@ export type BankName = string;
 export type CountryCode = string;
 export interface Card {
   brand?: CardBrand | undefined;
-  last4: string | redacted.Redacted<string>;
+  last4: redacted.Redacted<string>;
   expirationMonth?: number | undefined;
   expirationYear?: number | undefined;
   cardType?: CardType | undefined;
   issuingBank?: string | undefined;
   issuerCountry?: string | undefined;
 }
-export type BankAccountNumberTail = string | redacted.Redacted<string>;
-export type AccountHolderName = string | redacted.Redacted<string>;
+export type BankAccountNumberTail = redacted.Redacted<string>;
+export type AccountHolderName = redacted.Redacted<string>;
 export type BankAccountType = "CHECKING" | "SAVINGS" | (string & {});
 export interface UsAchBankAccount {
-  accountNumberTail?: string | redacted.Redacted<string> | undefined;
-  accountHolderName?: string | redacted.Redacted<string> | undefined;
+  accountNumberTail?: redacted.Redacted<string> | undefined;
+  accountHolderName?: redacted.Redacted<string> | undefined;
   bankName?: string | undefined;
   accountType?: BankAccountType | undefined;
 }
 export interface SepaBankAccount {
-  accountNumberTail?: string | redacted.Redacted<string> | undefined;
-  accountHolderName?: string | redacted.Redacted<string> | undefined;
+  accountNumberTail?: redacted.Redacted<string> | undefined;
+  accountHolderName?: redacted.Redacted<string> | undefined;
   bankName?: string | undefined;
   accountType?: BankAccountType | undefined;
 }
 export interface UkBacsBankAccount {
-  accountNumberTail?: string | redacted.Redacted<string> | undefined;
-  accountHolderName?: string | redacted.Redacted<string> | undefined;
+  accountNumberTail?: redacted.Redacted<string> | undefined;
+  accountHolderName?: redacted.Redacted<string> | undefined;
   bankName?: string | undefined;
   accountType?: BankAccountType | undefined;
 }

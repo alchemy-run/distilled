@@ -311,24 +311,24 @@ export interface ListSearchJobResultsInput {
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
 }
-export type ObjectKey = string | redacted.Redacted<string>;
+export type ObjectKey = redacted.Redacted<string>;
 export interface S3ResultItem {
   BackupResourceArn?: string | undefined;
   SourceResourceArn?: string | undefined;
   BackupVaultName?: string | undefined;
-  ObjectKey?: string | redacted.Redacted<string> | undefined;
+  ObjectKey?: redacted.Redacted<string> | undefined;
   ObjectSize?: number | undefined;
   CreationTime?: Date | undefined;
   ETag?: string | undefined;
   VersionId?: string | undefined;
 }
-export type FilePath = string | redacted.Redacted<string>;
+export type FilePath = redacted.Redacted<string>;
 export interface EBSResultItem {
   BackupResourceArn?: string | undefined;
   SourceResourceArn?: string | undefined;
   BackupVaultName?: string | undefined;
   FileSystemIdentifier?: string | undefined;
-  FilePath?: string | redacted.Redacted<string> | undefined;
+  FilePath?: redacted.Redacted<string> | undefined;
   FileSize?: number | undefined;
   CreationTime?: Date | undefined;
   LastModifiedTime?: Date | undefined;

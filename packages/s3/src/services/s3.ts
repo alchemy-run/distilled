@@ -3018,7 +3018,7 @@ export type MpuObjectSize = number;
 export type IfMatch = string;
 export type IfNoneMatch = string;
 export type SSECustomerAlgorithm = string;
-export type SSECustomerKey = string | redacted.Redacted<string>;
+export type SSECustomerKey = redacted.Redacted<string>;
 export type SSECustomerKeyMD5 = string;
 export interface CompleteMultipartUploadRequest {
   Bucket: string;
@@ -3042,7 +3042,7 @@ export interface CompleteMultipartUploadRequest {
   IfMatch?: string | undefined;
   IfNoneMatch?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
 }
 export type Location = string;
@@ -3054,7 +3054,7 @@ export type ServerSideEncryption =
   | "aws:kms"
   | "aws:kms:dsse"
   | (string & {});
-export type SSEKMSKeyId = string | redacted.Redacted<string>;
+export type SSEKMSKeyId = redacted.Redacted<string>;
 export type BucketKeyEnabled = boolean;
 export interface CompleteMultipartUploadOutput {
   Location?: string | undefined;
@@ -3075,7 +3075,7 @@ export interface CompleteMultipartUploadOutput {
   ChecksumType?: ChecksumType | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
   VersionId?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
 }
@@ -3139,9 +3139,9 @@ export type StorageClass =
   | "AWS_BACKUP_LOW_COST_WARM"
   | (string & {});
 export type WebsiteRedirectLocation = string;
-export type SSEKMSEncryptionContext = string | redacted.Redacted<string>;
+export type SSEKMSEncryptionContext = redacted.Redacted<string>;
 export type CopySourceSSECustomerAlgorithm = string;
-export type CopySourceSSECustomerKey = string | redacted.Redacted<string>;
+export type CopySourceSSECustomerKey = redacted.Redacted<string>;
 export type CopySourceSSECustomerKeyMD5 = string;
 export type TaggingHeader = string;
 export type ObjectLockMode = "GOVERNANCE" | "COMPLIANCE" | (string & {});
@@ -3180,13 +3180,13 @@ export interface CopyObjectRequest {
   StorageClass?: StorageClass | undefined;
   WebsiteRedirectLocation?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   CopySourceSSECustomerAlgorithm?: string | undefined;
-  CopySourceSSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  CopySourceSSECustomerKey?: redacted.Redacted<string> | undefined;
   CopySourceSSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   Tagging?: string | undefined;
@@ -3224,8 +3224,8 @@ export interface CopyObjectOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
 }
@@ -3403,10 +3403,10 @@ export interface CreateMultipartUploadRequest {
   StorageClass?: StorageClass | undefined;
   WebsiteRedirectLocation?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestPayer?: RequestPayer | undefined;
   Tagging?: string | undefined;
@@ -3431,8 +3431,8 @@ export interface CreateMultipartUploadOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
@@ -3444,23 +3444,23 @@ export interface CreateSessionRequest {
   SessionMode?: SessionMode | undefined;
   Bucket: string;
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
 }
 export type AccessKeyIdValue = string;
-export type SessionCredentialValue = string | redacted.Redacted<string>;
+export type SessionCredentialValue = redacted.Redacted<string>;
 export type SessionExpiration = Date;
 export interface SessionCredentials {
   AccessKeyId: string;
-  SecretAccessKey: string | redacted.Redacted<string>;
-  SessionToken: string | redacted.Redacted<string>;
+  SecretAccessKey: redacted.Redacted<string>;
+  SessionToken: redacted.Redacted<string>;
   Expiration: Date;
 }
 export interface CreateSessionOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   Credentials: SessionCredentials;
 }
@@ -3783,7 +3783,7 @@ export interface GetBucketEncryptionRequest {
 }
 export interface ServerSideEncryptionByDefault {
   SSEAlgorithm: ServerSideEncryption;
-  KMSMasterKeyID?: string | redacted.Redacted<string> | undefined;
+  KMSMasterKeyID?: redacted.Redacted<string> | undefined;
 }
 export type EncryptionType = "NONE" | "SSE-C" | (string & {});
 export type EncryptionTypeList = EncryptionType[];
@@ -3841,7 +3841,7 @@ export interface GetBucketInventoryConfigurationRequest {
 export type InventoryFormat = "CSV" | "ORC" | "Parquet" | (string & {});
 export interface SSES3 {}
 export interface SSEKMS {
-  KeyId: string | redacted.Redacted<string>;
+  KeyId: redacted.Redacted<string>;
 }
 export interface InventoryEncryption {
   SSES3?: SSES3 | undefined;
@@ -4427,7 +4427,7 @@ export interface GetObjectRequest {
   ResponseExpires?: Date | undefined;
   VersionId?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   PartNumber?: number | undefined;
@@ -4482,7 +4482,7 @@ export interface GetObjectOutput {
   Metadata?: { [key: string]: string | undefined } | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -4555,7 +4555,7 @@ export interface GetObjectAttributesRequest {
   MaxParts?: number | undefined;
   PartNumberMarker?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -4718,7 +4718,7 @@ export interface GetPartOutput {
   VersionId?: string | undefined;
   ContentRange?: string | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -4767,7 +4767,7 @@ export interface HeadObjectRequest {
   ResponseExpires?: Date | undefined;
   VersionId?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   PartNumber?: number | undefined;
@@ -4809,7 +4809,7 @@ export interface HeadObjectOutput {
   Metadata?: { [key: string]: string | undefined } | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   StorageClass?: StorageClass | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -5153,7 +5153,7 @@ export interface ListPartsRequest {
   RequestPayer?: RequestPayer | undefined;
   ExpectedBucketOwner?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
 }
 export interface Part {
@@ -5430,10 +5430,10 @@ export interface PutObjectRequest {
   StorageClass?: StorageClass | undefined;
   WebsiteRedirectLocation?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestPayer?: RequestPayer | undefined;
   Tagging?: string | undefined;
@@ -5463,8 +5463,8 @@ export interface PutObjectOutput {
   VersionId?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
-  SSEKMSEncryptionContext?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
+  SSEKMSEncryptionContext?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   Size?: number | undefined;
   RequestCharged?: RequestCharged | undefined;
@@ -5671,7 +5671,7 @@ export type LocationPrefix = string;
 export type KMSContext = string;
 export interface Encryption {
   EncryptionType: ServerSideEncryption;
-  KMSKeyId?: string | redacted.Redacted<string> | undefined;
+  KMSKeyId?: redacted.Redacted<string> | undefined;
   KMSContext?: string | undefined;
 }
 export interface MetadataEntry {
@@ -5729,7 +5729,7 @@ export interface SelectObjectContentRequest {
   Bucket: string;
   Key: string;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   Expression: string;
   ExpressionType: ExpressionType;
@@ -5839,9 +5839,9 @@ export interface UpdateBucketMetadataJournalTableConfigurationRequest {
   ExpectedBucketOwner?: string | undefined;
 }
 export interface UpdateBucketMetadataJournalTableConfigurationResponse {}
-export type NonEmptyKmsKeyArnString = string | redacted.Redacted<string>;
+export type NonEmptyKmsKeyArnString = redacted.Redacted<string>;
 export interface SSEKMSEncryption {
-  KMSKeyArn: string | redacted.Redacted<string>;
+  KMSKeyArn: redacted.Redacted<string>;
   BucketKeyEnabled?: boolean | undefined;
 }
 export type ObjectEncryption = { SSEKMS: SSEKMSEncryption };
@@ -5878,7 +5878,7 @@ export interface UploadPartRequest {
   PartNumber: number;
   UploadId: string;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -5898,7 +5898,7 @@ export interface UploadPartOutput {
   ChecksumXXHASH128?: string | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
   VersionId?: string | undefined;
@@ -5916,10 +5916,10 @@ export interface UploadPartCopyRequest {
   PartNumber: number;
   UploadId: string;
   SSECustomerAlgorithm?: string | undefined;
-  SSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  SSECustomerKey?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   CopySourceSSECustomerAlgorithm?: string | undefined;
-  CopySourceSSECustomerKey?: string | redacted.Redacted<string> | undefined;
+  CopySourceSSECustomerKey?: redacted.Redacted<string> | undefined;
   CopySourceSSECustomerKeyMD5?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -5945,7 +5945,7 @@ export interface UploadPartCopyOutput {
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
   SSECustomerKeyMD5?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   BucketKeyEnabled?: boolean | undefined;
   RequestCharged?: RequestCharged | undefined;
   VersionId?: string | undefined;
@@ -5994,7 +5994,7 @@ export interface WriteGetObjectResponseRequest {
   Restore?: string | undefined;
   ServerSideEncryption?: ServerSideEncryption | undefined;
   SSECustomerAlgorithm?: string | undefined;
-  SSEKMSKeyId?: string | redacted.Redacted<string> | undefined;
+  SSEKMSKeyId?: redacted.Redacted<string> | undefined;
   SSECustomerKeyMD5?: string | undefined;
   StorageClass?: StorageClass | undefined;
   TagCount?: number | undefined;

@@ -1884,7 +1884,7 @@ export interface CreateAuthenticationProfileResult {
   AuthenticationProfileName?: string | undefined;
   AuthenticationProfileContent?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type ClusterSecurityGroupNameList = string[];
 export type VpcSecurityGroupIdList = string[];
 export type IamRoleArnList = string[];
@@ -1915,7 +1915,7 @@ export interface CreateClusterMessage {
   ClusterType?: string | undefined;
   NodeType?: string | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   ClusterSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   ClusterSubnetGroupName?: string | undefined;
@@ -1996,7 +1996,7 @@ export interface ClusterParameterGroupStatus {
 }
 export type ClusterParameterGroupStatusList = ClusterParameterGroupStatus[];
 export interface PendingModifiedValues {
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   NodeType?: string | undefined;
   NumberOfNodes?: number | undefined;
   ClusterType?: string | undefined;
@@ -3465,7 +3465,7 @@ export interface GetClusterCredentialsMessage {
 }
 export interface ClusterCredentials {
   DbUser?: string | undefined;
-  DbPassword?: string | redacted.Redacted<string> | undefined;
+  DbPassword?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface GetClusterCredentialsWithIAMMessage {
@@ -3476,7 +3476,7 @@ export interface GetClusterCredentialsWithIAMMessage {
 }
 export interface ClusterExtendedCredentials {
   DbUser?: string | undefined;
-  DbPassword?: string | redacted.Redacted<string> | undefined;
+  DbPassword?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
   NextRefreshTime?: Date | undefined;
 }
@@ -3485,7 +3485,7 @@ export interface GetIdentityCenterAuthTokenRequest {
   ClusterIds?: string[] | undefined;
 }
 export interface GetIdentityCenterAuthTokenResponse {
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
   ExpirationTime?: Date | undefined;
 }
 export type ReservedNodeExchangeActionType = "restore-cluster" | "resize-cluster" | (string & {});
@@ -3596,7 +3596,7 @@ export interface ModifyClusterMessage {
   NumberOfNodes?: number | undefined;
   ClusterSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   ClusterParameterGroupName?: string | undefined;
   AutomatedSnapshotRetentionPeriod?: number | undefined;
   ManualSnapshotRetentionPeriod?: number | undefined;

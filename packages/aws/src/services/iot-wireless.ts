@@ -149,10 +149,10 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type AmazonId = string;
-export type AppServerPrivateKey = string | redacted.Redacted<string>;
+export type AppServerPrivateKey = redacted.Redacted<string>;
 export interface SidewalkAccountInfo {
   AmazonId?: string | undefined;
-  AppServerPrivateKey?: string | redacted.Redacted<string> | undefined;
+  AppServerPrivateKey?: redacted.Redacted<string> | undefined;
 }
 export type ClientRequestToken = string;
 export type TagKey = string;
@@ -431,17 +431,17 @@ export type AppKey = string;
 export type NwkKey = string;
 export type JoinEui = string;
 export interface OtaaV1_1 {
-  AppKey?: string | redacted.Redacted<string> | undefined;
-  NwkKey?: string | redacted.Redacted<string> | undefined;
+  AppKey?: redacted.Redacted<string> | undefined;
+  NwkKey?: redacted.Redacted<string> | undefined;
   JoinEui?: string | undefined;
 }
 export type AppEui = string;
 export type GenAppKey = string;
 export interface OtaaV1_0_x {
-  AppKey?: string | redacted.Redacted<string> | undefined;
+  AppKey?: redacted.Redacted<string> | undefined;
   AppEui?: string | undefined;
   JoinEui?: string | undefined;
-  GenAppKey?: string | redacted.Redacted<string> | undefined;
+  GenAppKey?: redacted.Redacted<string> | undefined;
 }
 export type DevAddr = string;
 export type FNwkSIntKey = string;
@@ -449,10 +449,10 @@ export type SNwkSIntKey = string;
 export type NwkSEncKey = string;
 export type AppSKey = string;
 export interface SessionKeysAbpV1_1 {
-  FNwkSIntKey?: string | redacted.Redacted<string> | undefined;
-  SNwkSIntKey?: string | redacted.Redacted<string> | undefined;
-  NwkSEncKey?: string | redacted.Redacted<string> | undefined;
-  AppSKey?: string | redacted.Redacted<string> | undefined;
+  FNwkSIntKey?: redacted.Redacted<string> | undefined;
+  SNwkSIntKey?: redacted.Redacted<string> | undefined;
+  NwkSEncKey?: redacted.Redacted<string> | undefined;
+  AppSKey?: redacted.Redacted<string> | undefined;
 }
 export type FCntStart = number;
 export interface AbpV1_1 {
@@ -462,8 +462,8 @@ export interface AbpV1_1 {
 }
 export type NwkSKey = string;
 export interface SessionKeysAbpV1_0_x {
-  NwkSKey?: string | redacted.Redacted<string> | undefined;
-  AppSKey?: string | redacted.Redacted<string> | undefined;
+  NwkSKey?: redacted.Redacted<string> | undefined;
+  AppSKey?: redacted.Redacted<string> | undefined;
 }
 export interface AbpV1_0_x {
   DevAddr?: string | undefined;
@@ -722,7 +722,7 @@ export interface GetDestinationResponse {
 export interface GetDeviceProfileRequest {
   Id: string;
 }
-export type ApplicationServerPublicKey = string | redacted.Redacted<string>;
+export type ApplicationServerPublicKey = redacted.Redacted<string>;
 export type QualificationStatus = boolean;
 export type DakCertificateId = string;
 export type MaxAllowedSignature = number;
@@ -738,7 +738,7 @@ export interface DakCertificateMetadata {
 }
 export type DakCertificateMetadataList = DakCertificateMetadata[];
 export interface SidewalkGetDeviceProfile {
-  ApplicationServerPublicKey?: string | redacted.Redacted<string> | undefined;
+  ApplicationServerPublicKey?: redacted.Redacted<string> | undefined;
   QualificationStatus?: boolean | undefined;
   DakCertificateMetadata?: DakCertificateMetadata[] | undefined;
 }
@@ -1020,10 +1020,10 @@ export interface GetPartnerAccountRequest {
   PartnerAccountId: string;
   PartnerType: PartnerType;
 }
-export type Fingerprint = string | redacted.Redacted<string>;
+export type Fingerprint = redacted.Redacted<string>;
 export interface SidewalkAccountInfoWithFingerprint {
   AmazonId?: string | undefined;
-  Fingerprint?: string | redacted.Redacted<string> | undefined;
+  Fingerprint?: redacted.Redacted<string> | undefined;
   Arn?: string | undefined;
 }
 export type AccountLinked = boolean;
@@ -2169,7 +2169,7 @@ export interface UpdateNetworkAnalyzerConfigurationRequest {
 }
 export interface UpdateNetworkAnalyzerConfigurationResponse {}
 export interface SidewalkUpdateAccount {
-  AppServerPrivateKey?: string | redacted.Redacted<string> | undefined;
+  AppServerPrivateKey?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePartnerAccountRequest {
   Sidewalk: SidewalkUpdateAccount;

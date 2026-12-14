@@ -3,6 +3,7 @@
  */
 
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
@@ -25,8 +26,8 @@ export const envSource: CredentialSource = /*@__PURE__*/ Effect.suspend(() => {
   if (accessKeyId && secretAccessKey) {
     return Effect.succeed<AwsCredentialIdentity>({
       accessKeyId,
-      secretAccessKey,
-      ...(sessionToken && { sessionToken }),
+      secretAccessKey: Redacted.make(secretAccessKey),
+      ...(sessionToken && { sessionToken: Redacted.make(sessionToken) }),
       ...(expiry && { expiration: new Date(expiry) }),
       ...(credentialScope && { credentialScope }),
       ...(accountId && { accountId }),

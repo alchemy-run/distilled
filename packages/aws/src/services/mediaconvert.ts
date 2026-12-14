@@ -1056,7 +1056,7 @@ export type __stringPatternAZaZ0932 = string;
 export interface StaticKeyProvider {
   KeyFormat?: string | undefined;
   KeyFormatVersions?: string | undefined;
-  StaticKeyValue?: string | redacted.Redacted<string> | undefined;
+  StaticKeyValue?: redacted.Redacted<string> | undefined;
   Url?: string | undefined;
 }
 export type CmafKeyProviderType = "SPEKE" | "STATIC_KEY" | (string & {});

@@ -222,7 +222,7 @@ export interface IsolineAllowOptions {
   Hot?: boolean | undefined;
   Hov?: boolean | undefined;
 }
-export type TimestampWithTimezoneOffset = string | redacted.Redacted<string>;
+export type TimestampWithTimezoneOffset = redacted.Redacted<string>;
 export type BoundingBox = number[];
 export type Position = number[];
 export type LineString = number[][];
@@ -232,19 +232,19 @@ export interface Corridor {
 }
 export type LinearRing = number[][];
 export type LinearRings = number[][][];
-export type Polyline = string | redacted.Redacted<string>;
+export type Polyline = redacted.Redacted<string>;
 export interface PolylineCorridor {
-  Polyline: string | redacted.Redacted<string>;
+  Polyline: redacted.Redacted<string>;
   Radius: number;
 }
-export type PolylineRing = string | redacted.Redacted<string>;
-export type PolylineRingList = (string | redacted.Redacted<string>)[];
+export type PolylineRing = redacted.Redacted<string>;
+export type PolylineRingList = redacted.Redacted<string>[];
 export interface IsolineAvoidanceAreaGeometry {
   BoundingBox?: number[] | undefined;
   Corridor?: Corridor | undefined;
   Polygon?: number[][][] | undefined;
   PolylineCorridor?: PolylineCorridor | undefined;
-  PolylinePolygon?: (string | redacted.Redacted<string>)[] | undefined;
+  PolylinePolygon?: redacted.Redacted<string>[] | undefined;
 }
 export type IsolineAvoidanceAreaGeometryList = IsolineAvoidanceAreaGeometry[];
 export interface IsolineAvoidanceArea {
@@ -252,8 +252,8 @@ export interface IsolineAvoidanceArea {
   Geometry: IsolineAvoidanceAreaGeometry;
 }
 export type IsolineAvoidanceAreaList = IsolineAvoidanceArea[];
-export type TruckRoadType = string | redacted.Redacted<string>;
-export type TruckRoadTypeList = (string | redacted.Redacted<string>)[];
+export type TruckRoadType = redacted.Redacted<string>;
+export type TruckRoadTypeList = redacted.Redacted<string>[];
 export type IsolineZoneCategory =
   | "CongestionPricing"
   | "Environmental"
@@ -272,17 +272,17 @@ export interface IsolineAvoidanceOptions {
   SeasonalClosure?: boolean | undefined;
   TollRoads?: boolean | undefined;
   TollTransponders?: boolean | undefined;
-  TruckRoadTypes?: (string | redacted.Redacted<string>)[] | undefined;
+  TruckRoadTypes?: redacted.Redacted<string>[] | undefined;
   Tunnels?: boolean | undefined;
   UTurns?: boolean | undefined;
   ZoneCategories?: IsolineAvoidanceZoneCategory[] | undefined;
 }
 export type DistanceMeters = number;
 export type Heading = number;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type MatchingStrategy = "MatchAny" | "MatchMostSignificantRoad" | (string & {});
 export interface IsolineMatchingOptions {
-  NameHint?: string | redacted.Redacted<string> | undefined;
+  NameHint?: redacted.Redacted<string> | undefined;
   OnRoadThreshold?: number | undefined;
   Radius?: number | undefined;
   Strategy?: MatchingStrategy | undefined;
@@ -303,7 +303,7 @@ export interface IsolineGranularityOptions {
   MaxPoints?: number | undefined;
   MaxResolution?: number | undefined;
 }
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export type IsolineOptimizationObjective =
   | "AccurateCalculation"
   | "BalancedCalculation"
@@ -368,7 +368,7 @@ export interface IsolineTrailerOptions {
   TrailerCount?: number | undefined;
 }
 export type IsolineTruckType = "LightTruck" | "StraightTruck" | "Tractor" | (string & {});
-export type TunnelRestrictionCode = string | redacted.Redacted<string>;
+export type TunnelRestrictionCode = redacted.Redacted<string>;
 export interface WeightPerAxleGroup {
   Single?: number | undefined;
   Tandem?: number | undefined;
@@ -392,7 +392,7 @@ export interface IsolineTruckOptions {
   TireCount?: number | undefined;
   Trailer?: IsolineTrailerOptions | undefined;
   TruckType?: IsolineTruckType | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
   WeightPerAxle?: number | undefined;
   WeightPerAxleGroup?: WeightPerAxleGroup | undefined;
   Width?: number | undefined;
@@ -404,15 +404,15 @@ export interface IsolineTravelModeOptions {
 }
 export interface CalculateIsolinesRequest {
   Allow?: IsolineAllowOptions | undefined;
-  ArrivalTime?: string | redacted.Redacted<string> | undefined;
+  ArrivalTime?: redacted.Redacted<string> | undefined;
   Avoid?: IsolineAvoidanceOptions | undefined;
   DepartNow?: boolean | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   Destination?: number[] | undefined;
   DestinationOptions?: IsolineDestinationOptions | undefined;
   IsolineGeometryFormat?: GeometryFormat | undefined;
   IsolineGranularity?: IsolineGranularityOptions | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   OptimizeIsolineFor?: IsolineOptimizationObjective | undefined;
   OptimizeRoutingFor?: RoutingObjective | undefined;
   Origin?: number[] | undefined;
@@ -424,7 +424,7 @@ export interface CalculateIsolinesRequest {
 }
 export interface IsolineConnectionGeometry {
   LineString?: number[][] | undefined;
-  Polyline?: string | redacted.Redacted<string> | undefined;
+  Polyline?: redacted.Redacted<string> | undefined;
 }
 export interface IsolineConnection {
   FromPolygonIndex: number;
@@ -434,7 +434,7 @@ export interface IsolineConnection {
 export type IsolineConnectionList = IsolineConnection[];
 export interface IsolineShapeGeometry {
   Polygon?: number[][][] | undefined;
-  PolylinePolygon?: (string | redacted.Redacted<string>)[] | undefined;
+  PolylinePolygon?: redacted.Redacted<string>[] | undefined;
 }
 export type IsolineShapeGeometryList = IsolineShapeGeometry[];
 export interface Isoline {
@@ -445,8 +445,8 @@ export interface Isoline {
 }
 export type IsolineList = Isoline[];
 export interface CalculateIsolinesResponse {
-  ArrivalTime?: string | redacted.Redacted<string> | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  ArrivalTime?: redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   IsolineGeometryFormat: GeometryFormat;
   Isolines: Isoline[];
   PricingBucket: string;
@@ -460,7 +460,7 @@ export interface RouteMatrixAllowOptions {
 export interface RouteMatrixAvoidanceAreaGeometry {
   BoundingBox?: number[] | undefined;
   Polygon?: number[][][] | undefined;
-  PolylinePolygon?: (string | redacted.Redacted<string>)[] | undefined;
+  PolylinePolygon?: redacted.Redacted<string>[] | undefined;
 }
 export interface RouteMatrixAvoidanceArea {
   Geometry: RouteMatrixAvoidanceAreaGeometry;
@@ -483,13 +483,13 @@ export interface RouteMatrixAvoidanceOptions {
   Ferries?: boolean | undefined;
   TollRoads?: boolean | undefined;
   TollTransponders?: boolean | undefined;
-  TruckRoadTypes?: (string | redacted.Redacted<string>)[] | undefined;
+  TruckRoadTypes?: redacted.Redacted<string>[] | undefined;
   Tunnels?: boolean | undefined;
   UTurns?: boolean | undefined;
   ZoneCategories?: RouteMatrixAvoidanceZoneCategory[] | undefined;
 }
 export interface RouteMatrixMatchingOptions {
-  NameHint?: string | redacted.Redacted<string> | undefined;
+  NameHint?: redacted.Redacted<string> | undefined;
   OnRoadThreshold?: number | undefined;
   Radius?: number | undefined;
   Strategy?: MatchingStrategy | undefined;
@@ -509,10 +509,10 @@ export interface RouteMatrixDestination {
   Position: number[];
 }
 export type RouteMatrixDestinationList = RouteMatrixDestination[];
-export type CountryCode = string | redacted.Redacted<string>;
-export type CountryCodeList = (string | redacted.Redacted<string>)[];
+export type CountryCode = redacted.Redacted<string>;
+export type CountryCodeList = redacted.Redacted<string>[];
 export interface RouteMatrixExclusionOptions {
-  Countries: (string | redacted.Redacted<string>)[];
+  Countries: redacted.Redacted<string>[];
 }
 export interface RouteMatrixOriginOptions {
   AvoidActionsForDistance?: number | undefined;
@@ -593,7 +593,7 @@ export interface RouteMatrixTruckOptions {
   PayloadCapacity?: number | undefined;
   Trailer?: RouteMatrixTrailerOptions | undefined;
   TruckType?: RouteMatrixTruckType | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
   WeightPerAxle?: number | undefined;
   WeightPerAxleGroup?: WeightPerAxleGroup | undefined;
   Width?: number | undefined;
@@ -607,10 +607,10 @@ export interface CalculateRouteMatrixRequest {
   Allow?: RouteMatrixAllowOptions | undefined;
   Avoid?: RouteMatrixAvoidanceOptions | undefined;
   DepartNow?: boolean | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   Destinations: RouteMatrixDestination[];
   Exclude?: RouteMatrixExclusionOptions | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   OptimizeRoutingFor?: RoutingObjective | undefined;
   Origins: RouteMatrixOrigin[];
   RoutingBoundary?: RouteMatrixBoundary | undefined;
@@ -651,7 +651,7 @@ export interface RouteAvoidanceAreaGeometry {
   BoundingBox?: number[] | undefined;
   Polygon?: number[][][] | undefined;
   PolylineCorridor?: PolylineCorridor | undefined;
-  PolylinePolygon?: (string | redacted.Redacted<string>)[] | undefined;
+  PolylinePolygon?: redacted.Redacted<string>[] | undefined;
 }
 export type RouteAvoidanceAreaGeometryList = RouteAvoidanceAreaGeometry[];
 export interface RouteAvoidanceArea {
@@ -673,13 +673,13 @@ export interface RouteAvoidanceOptions {
   SeasonalClosure?: boolean | undefined;
   TollRoads?: boolean | undefined;
   TollTransponders?: boolean | undefined;
-  TruckRoadTypes?: (string | redacted.Redacted<string>)[] | undefined;
+  TruckRoadTypes?: redacted.Redacted<string>[] | undefined;
   Tunnels?: boolean | undefined;
   UTurns?: boolean | undefined;
   ZoneCategories?: RouteAvoidanceZoneCategory[] | undefined;
 }
 export interface RouteMatchingOptions {
-  NameHint?: string | redacted.Redacted<string> | undefined;
+  NameHint?: redacted.Redacted<string> | undefined;
   OnRoadThreshold?: number | undefined;
   Radius?: number | undefined;
   Strategy?: MatchingStrategy | undefined;
@@ -705,7 +705,7 @@ export interface RouteDriverOptions {
   Schedule?: RouteDriverScheduleInterval[] | undefined;
 }
 export interface RouteExclusionOptions {
-  Countries: (string | redacted.Redacted<string>)[];
+  Countries: redacted.Redacted<string>[];
 }
 export type MeasurementSystem = "Metric" | "Imperial" | (string & {});
 export type LanguageTag = string;
@@ -761,8 +761,8 @@ export type RouteSpanAdditionalFeature =
 export type RouteSpanAdditionalFeatureList = RouteSpanAdditionalFeature[];
 export type CurrencyCode = string;
 export interface RouteEmissionType {
-  Co2EmissionClass?: string | redacted.Redacted<string> | undefined;
-  Type: string | redacted.Redacted<string>;
+  Co2EmissionClass?: redacted.Redacted<string> | undefined;
+  Type: redacted.Redacted<string>;
 }
 export type RouteTollVehicleCategory = "Minibus" | (string & {});
 export interface RouteTollOptions {
@@ -786,7 +786,7 @@ export type RouteTravelMode =
   | (string & {});
 export type RouteEngineType = "Electric" | "InternalCombustion" | "PluginHybrid" | (string & {});
 export interface RouteVehicleLicensePlate {
-  LastCharacter?: string | redacted.Redacted<string> | undefined;
+  LastCharacter?: redacted.Redacted<string> | undefined;
 }
 export interface RouteCarOptions {
   EngineType?: RouteEngineType | undefined;
@@ -838,7 +838,7 @@ export interface RouteTruckOptions {
   TireCount?: number | undefined;
   Trailer?: RouteTrailerOptions | undefined;
   TruckType?: RouteTruckType | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
   WeightPerAxle?: number | undefined;
   WeightPerAxleGroup?: WeightPerAxleGroup | undefined;
   Width?: number | undefined;
@@ -943,16 +943,16 @@ export interface RouteWaypoint {
 export type RouteWaypointList = RouteWaypoint[];
 export interface CalculateRoutesRequest {
   Allow?: RouteAllowOptions | undefined;
-  ArrivalTime?: string | redacted.Redacted<string> | undefined;
+  ArrivalTime?: redacted.Redacted<string> | undefined;
   Avoid?: RouteAvoidanceOptions | undefined;
   DepartNow?: boolean | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   Destination: number[];
   DestinationOptions?: RouteDestinationOptions | undefined;
   Driver?: RouteDriverOptions | undefined;
   Exclude?: RouteExclusionOptions | undefined;
   InstructionsMeasurementSystem?: MeasurementSystem | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   Languages?: string[] | undefined;
   LegAdditionalFeatures?: RouteLegAdditionalFeature[] | undefined;
   LegGeometryFormat?: GeometryFormat | undefined;
@@ -985,31 +985,31 @@ export type RouteResponseNoticeList = RouteResponseNotice[];
 export type RouteFerryAfterTravelStepType = "Deboard" | (string & {});
 export interface RouteFerryAfterTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteFerryAfterTravelStepType;
 }
 export type RouteFerryAfterTravelStepList = RouteFerryAfterTravelStep[];
 export type Position23 = number[];
 export interface RouteFerryPlace {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   WaypointIndex?: number | undefined;
 }
 export interface RouteFerryArrival {
   Place: RouteFerryPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteFerryBeforeTravelStepType = "Board" | (string & {});
 export interface RouteFerryBeforeTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteFerryBeforeTravelStepType;
 }
 export type RouteFerryBeforeTravelStepList = RouteFerryBeforeTravelStep[];
 export interface RouteFerryDeparture {
   Place: RouteFerryPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteFerryNoticeCode =
   | "AccuratePolylineUnavailable"
@@ -1037,19 +1037,19 @@ export interface RoutePassThroughWaypoint {
   Place: RoutePassThroughPlace;
 }
 export type RoutePassThroughWaypointList = RoutePassThroughWaypoint[];
-export type CountryCode3 = string | redacted.Redacted<string>;
+export type CountryCode3 = redacted.Redacted<string>;
 export interface LocalizedString {
   Language?: string | undefined;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type LocalizedStringList = LocalizedString[];
 export interface RouteFerrySpan {
-  Country?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
   Distance?: number | undefined;
   Duration?: number | undefined;
   GeometryOffset?: number | undefined;
   Names?: LocalizedString[] | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
 }
 export type RouteFerrySpanList = RouteFerrySpan[];
 export interface RouteFerryOverviewSummary {
@@ -1068,7 +1068,7 @@ export interface RouteFerryTravelStep {
   Distance?: number | undefined;
   Duration: number;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteFerryTravelStepType;
 }
 export type RouteFerryTravelStepList = RouteFerryTravelStep[];
@@ -1079,19 +1079,19 @@ export interface RouteFerryLegDetails {
   Departure: RouteFerryDeparture;
   Notices?: RouteFerryNotice[] | undefined;
   PassThroughWaypoints?: RoutePassThroughWaypoint[] | undefined;
-  RouteName?: string | redacted.Redacted<string> | undefined;
+  RouteName?: redacted.Redacted<string> | undefined;
   Spans?: RouteFerrySpan[] | undefined;
   Summary?: RouteFerrySummary | undefined;
   TravelSteps?: RouteFerryTravelStep[] | undefined;
 }
 export interface RouteLegGeometry {
   LineString?: number[][] | undefined;
-  Polyline?: string | redacted.Redacted<string> | undefined;
+  Polyline?: redacted.Redacted<string> | undefined;
 }
 export type RoutePedestrianAfterTravelStepType = "Wait" | (string & {});
 export interface RoutePedestrianAfterTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RoutePedestrianAfterTravelStepType;
 }
 export type RoutePedestrianAfterTravelStepList = RoutePedestrianAfterTravelStep[];
@@ -1110,8 +1110,8 @@ export interface RouteAccessPointDetails {
 export type RouteSideOfStreet = "Left" | "Right" | (string & {});
 export interface RouteStationDetails {
   Accessibility?: RouteAccessibilityAvailabilityDetails | undefined;
-  PlatformName?: string | redacted.Redacted<string> | undefined;
-  ShortName?: string | redacted.Redacted<string> | undefined;
+  PlatformName?: redacted.Redacted<string> | undefined;
+  ShortName?: redacted.Redacted<string> | undefined;
 }
 export type RoutePedestrianPlaceType =
   | "AccessPoint"
@@ -1121,7 +1121,7 @@ export type RoutePedestrianPlaceType =
   | (string & {});
 export interface RoutePedestrianPlace {
   AccessPointDetails?: RouteAccessPointDetails | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   SideOfStreet?: RouteSideOfStreet | undefined;
@@ -1131,11 +1131,11 @@ export interface RoutePedestrianPlace {
 }
 export interface RoutePedestrianArrival {
   Place: RoutePedestrianPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export interface RoutePedestrianDeparture {
   Place: RoutePedestrianPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RoutePedestrianNoticeCode =
   | "AccuratePolylineUnavailable"
@@ -1184,7 +1184,7 @@ export type RouteDirection = "East" | "North" | "South" | "West" | (string & {})
 export interface RouteNumber {
   Direction?: RouteDirection | undefined;
   Language?: string | undefined;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type RouteNumberList = RouteNumber[];
 export interface RouteSpanSpeedLimitDetails {
@@ -1193,7 +1193,7 @@ export interface RouteSpanSpeedLimitDetails {
 }
 export interface RoutePedestrianSpan {
   BestCaseDuration?: number | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
   Distance?: number | undefined;
   Duration?: number | undefined;
   DynamicSpeed?: RouteSpanDynamicSpeedDetails | undefined;
@@ -1202,7 +1202,7 @@ export interface RoutePedestrianSpan {
   Incidents?: number[] | undefined;
   Names?: LocalizedString[] | undefined;
   PedestrianAccess?: RouteSpanPedestrianAccessAttribute[] | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
   RoadAttributes?: RouteSpanRoadAttribute[] | undefined;
   RouteNumbers?: RouteNumber[] | undefined;
   SpeedLimit?: RouteSpanSpeedLimitDetails | undefined;
@@ -1289,7 +1289,7 @@ export interface RoutePedestrianTravelStep {
   Duration: number;
   ExitNumber?: LocalizedString[] | undefined;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   KeepStepDetails?: RouteKeepStepDetails | undefined;
   NextRoad?: RouteRoad | undefined;
   RoundaboutEnterStepDetails?: RouteRoundaboutEnterStepDetails | undefined;
@@ -1351,7 +1351,7 @@ export type RouteVehicleAfterTravelStepType = "Park" | (string & {});
 export interface RouteVehicleAfterTravelStep {
   ChargeStepDetails?: RouteChargeStepDetails | undefined;
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteVehicleAfterTravelStepType;
 }
 export type RouteVehicleAfterTravelStepList = RouteVehicleAfterTravelStep[];
@@ -1362,7 +1362,7 @@ export type RouteVehiclePlaceType =
   | "Station"
   | (string & {});
 export interface RouteVehiclePlace {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   SideOfStreet?: RouteSideOfStreet | undefined;
@@ -1373,11 +1373,11 @@ export interface RouteVehiclePlace {
 }
 export interface RouteVehicleArrival {
   Place: RouteVehiclePlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export interface RouteVehicleDeparture {
   Place: RouteVehiclePlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteVehicleIncidentSeverity = "Critical" | "High" | "Medium" | "Low" | (string & {});
 export type RouteVehicleIncidentType =
@@ -1394,10 +1394,10 @@ export type RouteVehicleIncidentType =
   | "Weather"
   | (string & {});
 export interface RouteVehicleIncident {
-  Description?: string | redacted.Redacted<string> | undefined;
-  EndTime?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  EndTime?: redacted.Redacted<string> | undefined;
   Severity?: RouteVehicleIncidentSeverity | undefined;
-  StartTime?: string | redacted.Redacted<string> | undefined;
+  StartTime?: redacted.Redacted<string> | undefined;
   Type?: RouteVehicleIncidentType | undefined;
 }
 export type RouteVehicleIncidentList = RouteVehicleIncident[];
@@ -1459,10 +1459,10 @@ export interface RouteViolatedConstraints {
   TravelMode?: boolean | undefined;
   TruckRoadType?: string | undefined;
   TruckType?: RouteTruckType | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
 }
 export interface RouteVehicleNoticeDetail {
-  Title?: string | redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
   ViolatedConstraints?: RouteViolatedConstraints | undefined;
 }
 export type RouteVehicleNoticeDetailList = RouteVehicleNoticeDetail[];
@@ -1499,7 +1499,7 @@ export type RouteSpanTruckAccessAttributeList = RouteSpanTruckAccessAttribute[];
 export interface RouteVehicleSpan {
   BestCaseDuration?: number | undefined;
   CarAccess?: RouteSpanCarAccessAttribute[] | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
   Distance?: number | undefined;
   Duration?: number | undefined;
   DynamicSpeed?: RouteSpanDynamicSpeedDetails | undefined;
@@ -1510,7 +1510,7 @@ export interface RouteVehicleSpan {
   Names?: LocalizedString[] | undefined;
   Notices?: number[] | undefined;
   RailwayCrossing?: RouteSpanRailwayCrossingAttribute | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
   RoadAttributes?: RouteSpanRoadAttribute[] | undefined;
   RouteNumbers?: RouteNumber[] | undefined;
   ScooterAccess?: RouteSpanScooterAccessAttribute[] | undefined;
@@ -1584,29 +1584,29 @@ export type RouteTollPaymentMethod =
   | (string & {});
 export type RouteTollPaymentMethodList = RouteTollPaymentMethod[];
 export interface RouteTransponder {
-  SystemName?: string | redacted.Redacted<string> | undefined;
+  SystemName?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransponderList = RouteTransponder[];
 export interface RouteTollRate {
-  ApplicableTimes?: string | redacted.Redacted<string> | undefined;
+  ApplicableTimes?: redacted.Redacted<string> | undefined;
   ConvertedPrice?: RouteTollPrice | undefined;
-  Id: string | redacted.Redacted<string>;
+  Id: redacted.Redacted<string>;
   LocalPrice: RouteTollPrice;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Pass?: RouteTollPass | undefined;
   PaymentMethods: RouteTollPaymentMethod[];
   Transponders: RouteTransponder[];
 }
 export type RouteTollRateList = RouteTollRate[];
 export interface RouteToll {
-  Country?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
   PaymentSites: RouteTollPaymentSite[];
   Rates: RouteTollRate[];
   Systems: number[];
 }
 export type RouteTollList = RouteToll[];
 export interface RouteTollSystem {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type RouteTollSystemList = RouteTollSystem[];
 export interface RouteContinueHighwayStepDetails {
@@ -1665,7 +1665,7 @@ export interface RouteVehicleTravelStep {
   ExitNumber?: LocalizedString[] | undefined;
   ExitStepDetails?: RouteExitStepDetails | undefined;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   KeepStepDetails?: RouteKeepStepDetails | undefined;
   NextRoad?: RouteRoad | undefined;
   RampStepDetails?: RouteRampStepDetails | undefined;
@@ -1680,7 +1680,7 @@ export interface RouteVehicleTravelStep {
 export type RouteVehicleTravelStepList = RouteVehicleTravelStep[];
 export interface RouteZone {
   Category?: RouteZoneCategory | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type RouteZoneList = RouteZone[];
 export interface RouteVehicleLegDetails {
@@ -1695,19 +1695,19 @@ export interface RouteVehicleLegDetails {
   Tolls?: RouteToll[] | undefined;
   TollSystems?: RouteTollSystem[] | undefined;
   TravelSteps?: RouteVehicleTravelStep[] | undefined;
-  TruckRoadTypes?: (string | redacted.Redacted<string>)[] | undefined;
+  TruckRoadTypes?: redacted.Redacted<string>[] | undefined;
   Zones?: RouteZone[] | undefined;
 }
 export type RouteRentalAfterTravelStepType = "Park" | (string & {});
 export interface RouteRentalAfterTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteRentalAfterTravelStepType;
 }
 export type RouteRentalAfterTravelStepList = RouteRentalAfterTravelStep[];
 export interface RouteRentalAgency {
-  Name: string | redacted.Redacted<string>;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Url?: redacted.Redacted<string> | undefined;
 }
 export type RouteRentalPlaceType =
   | "AccessPoint"
@@ -1717,7 +1717,7 @@ export type RouteRentalPlaceType =
   | (string & {});
 export interface RouteRentalPlace {
   AccessPointDetails?: RouteAccessPointDetails | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   StationDetails?: RouteStationDetails | undefined;
@@ -1726,15 +1726,15 @@ export interface RouteRentalPlace {
 }
 export interface RouteRentalArrival {
   Place: RouteRentalPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteAttributionType = "Disclaimer" | "Tariff" | (string & {});
 export type RouteWebLinkDeviceType = "Android" | "Ios" | "Web" | (string & {});
 export interface RouteWebLink {
-  AnchorText?: string | redacted.Redacted<string> | undefined;
-  Description: string | redacted.Redacted<string>;
+  AnchorText?: redacted.Redacted<string> | undefined;
+  Description: redacted.Redacted<string>;
   DeviceType?: RouteWebLinkDeviceType | undefined;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
 }
 export interface RouteAttribution {
   AttributionType?: RouteAttributionType | undefined;
@@ -1744,14 +1744,14 @@ export type RouteAttributionList = RouteAttribution[];
 export type RouteRentalBeforeTravelStepType = "Setup" | (string & {});
 export interface RouteRentalBeforeTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteRentalBeforeTravelStepType;
 }
 export type RouteRentalBeforeTravelStepList = RouteRentalBeforeTravelStep[];
 export type RouteWebLinkList = RouteWebLink[];
 export interface RouteRentalDeparture {
   Place: RouteRentalPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export interface RouteRentalOverviewSummary {
   Duration: number;
@@ -1766,14 +1766,14 @@ export interface RouteRentalSummary {
 }
 export interface RouteRentalTransportModeDetails {
   AvailableSeats?: number | undefined;
-  Category?: string | redacted.Redacted<string> | undefined;
-  Color?: string | redacted.Redacted<string> | undefined;
+  Category?: redacted.Redacted<string> | undefined;
+  Color?: redacted.Redacted<string> | undefined;
   Engine?: RouteEngineType | undefined;
-  LicensePlate?: string | redacted.Redacted<string> | undefined;
+  LicensePlate?: redacted.Redacted<string> | undefined;
   Mode: RouteRentalMode;
-  Model?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  TextColor?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  TextColor?: redacted.Redacted<string> | undefined;
 }
 export type RouteRentalTravelStepType =
   | "Arrive"
@@ -1794,7 +1794,7 @@ export interface RouteRentalTravelStep {
   Duration: number;
   ExitStepDetails?: RouteExitStepDetails | undefined;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   KeepStepDetails?: RouteKeepStepDetails | undefined;
   RampStepDetails?: RouteRampStepDetails | undefined;
   RoundaboutEnterStepDetails?: RouteRoundaboutEnterStepDetails | undefined;
@@ -1820,18 +1820,18 @@ export interface RouteRentalLegDetails {
 export type RouteTaxiAfterTravelStepType = "Park" | (string & {});
 export interface RouteTaxiAfterTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteTaxiAfterTravelStepType;
 }
 export type RouteTaxiAfterTravelStepList = RouteTaxiAfterTravelStep[];
 export interface RouteTaxiAgency {
-  Name: string | redacted.Redacted<string>;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Url?: redacted.Redacted<string> | undefined;
 }
 export type RouteTaxiPlaceType = "AccessPoint" | "Station" | (string & {});
 export interface RouteTaxiPlace {
   AccessPointDetails?: RouteAccessPointDetails | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   StationDetails?: RouteStationDetails | undefined;
@@ -1840,18 +1840,18 @@ export interface RouteTaxiPlace {
 }
 export interface RouteTaxiArrival {
   Place: RouteTaxiPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteTaxiBeforeTravelStepType = "Wait" | (string & {});
 export interface RouteTaxiBeforeTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteTaxiBeforeTravelStepType;
 }
 export type RouteTaxiBeforeTravelStepList = RouteTaxiBeforeTravelStep[];
 export interface RouteTaxiDeparture {
   Place: RouteTaxiPlace;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteTaxiNoticeCode = "AccuratePolylineUnavailable" | "Other" | (string & {});
 export interface RouteTaxiNotice {
@@ -1872,14 +1872,14 @@ export interface RouteTaxiSummary {
 }
 export interface RouteTaxiTransportModeDetails {
   AvailableSeats?: number | undefined;
-  Category?: string | redacted.Redacted<string> | undefined;
-  Color?: string | redacted.Redacted<string> | undefined;
+  Category?: redacted.Redacted<string> | undefined;
+  Color?: redacted.Redacted<string> | undefined;
   Engine?: RouteEngineType | undefined;
-  LicensePlate?: string | redacted.Redacted<string> | undefined;
+  LicensePlate?: redacted.Redacted<string> | undefined;
   Mode: RouteTaxiMode;
-  Model?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  TextColor?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  TextColor?: redacted.Redacted<string> | undefined;
 }
 export type RouteTaxiTravelStepType =
   | "Arrive"
@@ -1900,7 +1900,7 @@ export interface RouteTaxiTravelStep {
   Duration: number;
   ExitStepDetails?: RouteExitStepDetails | undefined;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   KeepStepDetails?: RouteKeepStepDetails | undefined;
   RampStepDetails?: RouteRampStepDetails | undefined;
   RoundaboutEnterStepDetails?: RouteRoundaboutEnterStepDetails | undefined;
@@ -1927,17 +1927,17 @@ export interface RouteTaxiLegDetails {
 export type RouteTransitAfterTravelStepType = "Deboard" | (string & {});
 export interface RouteTransitAfterTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteTransitAfterTravelStepType;
 }
 export type RouteTransitAfterTravelStepList = RouteTransitAfterTravelStep[];
 export interface RouteTransitAgency {
-  Name: string | redacted.Redacted<string>;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Url?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransitPlaceType = "Station" | (string & {});
 export interface RouteTransitPlace {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   OriginalPosition?: number[] | undefined;
   Position: number[];
   StationDetails?: RouteStationDetails | undefined;
@@ -1954,12 +1954,12 @@ export interface RouteTransitArrival {
   Delay?: number | undefined;
   Place: RouteTransitPlace;
   Status?: RouteTransitTripStatus | undefined;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransitBeforeTravelStepType = "Board" | (string & {});
 export interface RouteTransitBeforeTravelStep {
   Duration: number;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteTransitBeforeTravelStepType;
 }
 export type RouteTransitBeforeTravelStepList = RouteTransitBeforeTravelStep[];
@@ -1967,7 +1967,7 @@ export interface RouteTransitDeparture {
   Delay?: number | undefined;
   Place: RouteTransitPlace;
   Status?: RouteTransitTripStatus | undefined;
-  Time?: string | redacted.Redacted<string> | undefined;
+  Time?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransitIncidentEffect =
   | "Delayed"
@@ -1993,26 +1993,26 @@ export type RouteTransitIncidentType =
   | "Weather"
   | (string & {});
 export interface RouteTransitIncident {
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Effect: RouteTransitIncidentEffect;
-  EndTime?: string | redacted.Redacted<string> | undefined;
-  StartTime?: string | redacted.Redacted<string> | undefined;
+  EndTime?: redacted.Redacted<string> | undefined;
+  StartTime?: redacted.Redacted<string> | undefined;
   Type: RouteTransitIncidentType;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransitIncidentList = RouteTransitIncident[];
 export type RouteTransitIntermediateStopAttribute = "NoEntry" | "NoExit" | (string & {});
 export type RouteTransitIntermediateStopAttributeList = RouteTransitIntermediateStopAttribute[];
-export type HexColor = string | redacted.Redacted<string>;
+export type HexColor = redacted.Redacted<string>;
 export interface RouteTransitTransportModeDetails {
   Accessibility?: RouteAccessibilityAvailabilityDetails | undefined;
-  Color?: string | redacted.Redacted<string> | undefined;
-  Headsign?: string | redacted.Redacted<string> | undefined;
-  LongRouteName?: string | redacted.Redacted<string> | undefined;
+  Color?: redacted.Redacted<string> | undefined;
+  Headsign?: redacted.Redacted<string> | undefined;
+  LongRouteName?: redacted.Redacted<string> | undefined;
   Mode: RouteTransitMode;
-  RouteName?: string | redacted.Redacted<string> | undefined;
-  ShortRouteName?: string | redacted.Redacted<string> | undefined;
-  TextColor?: string | redacted.Redacted<string> | undefined;
+  RouteName?: redacted.Redacted<string> | undefined;
+  ShortRouteName?: redacted.Redacted<string> | undefined;
+  TextColor?: redacted.Redacted<string> | undefined;
 }
 export interface RouteTransitIntermediateStop {
   Attributes?: RouteTransitIntermediateStopAttribute[] | undefined;
@@ -2024,9 +2024,9 @@ export interface RouteTransitIntermediateStop {
 export type RouteTransitIntermediateStopList = RouteTransitIntermediateStop[];
 export interface RouteTransitNextDeparture {
   Delay?: number | undefined;
-  PlatformName?: string | redacted.Redacted<string> | undefined;
+  PlatformName?: redacted.Redacted<string> | undefined;
   Status?: RouteTransitTripStatus | undefined;
-  Time: string | redacted.Redacted<string>;
+  Time: redacted.Redacted<string>;
   Transport?: RouteTransitTransportModeDetails | undefined;
 }
 export type RouteTransitNextDepartureList = RouteTransitNextDeparture[];
@@ -2050,12 +2050,12 @@ export interface RouteTransitNotice {
 }
 export type RouteTransitNoticeList = RouteTransitNotice[];
 export interface RouteTransitSpan {
-  Country?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
   Distance?: number | undefined;
   Duration?: number | undefined;
   GeometryOffset?: number | undefined;
   Names?: LocalizedString[] | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
 }
 export type RouteTransitSpanList = RouteTransitSpan[];
 export interface RouteTransitOverviewSummary {
@@ -2074,7 +2074,7 @@ export interface RouteTransitTravelStep {
   Distance?: number | undefined;
   Duration: number;
   GeometryOffset?: number | undefined;
-  Instruction?: string | redacted.Redacted<string> | undefined;
+  Instruction?: redacted.Redacted<string> | undefined;
   Type: RouteTransitTravelStepType;
 }
 export type RouteTransitTravelStepList = RouteTransitTravelStep[];
@@ -2179,10 +2179,10 @@ export type DayOfWeek =
   | "Saturday"
   | "Sunday"
   | (string & {});
-export type TimeOfDay = string | redacted.Redacted<string>;
+export type TimeOfDay = redacted.Redacted<string>;
 export interface WaypointOptimizationAccessHoursEntry {
   DayOfWeek: DayOfWeek;
-  TimeOfDay: string | redacted.Redacted<string>;
+  TimeOfDay: redacted.Redacted<string>;
 }
 export interface WaypointOptimizationAccessHours {
   From: WaypointOptimizationAccessHoursEntry;
@@ -2195,7 +2195,7 @@ export interface WaypointOptimizationSideOfStreetOptions {
 }
 export interface WaypointOptimizationDestinationOptions {
   AccessHours?: WaypointOptimizationAccessHours | undefined;
-  AppointmentTime?: string | redacted.Redacted<string> | undefined;
+  AppointmentTime?: redacted.Redacted<string> | undefined;
   Heading?: number | undefined;
   Id?: string | undefined;
   ServiceDuration?: number | undefined;
@@ -2210,7 +2210,7 @@ export interface WaypointOptimizationRestCycles {
   ShortCycle: WaypointOptimizationRestCycleDurations;
 }
 export interface WaypointOptimizationRestProfile {
-  Profile: string | redacted.Redacted<string>;
+  Profile: redacted.Redacted<string>;
 }
 export type WaypointOptimizationServiceTimeTreatment = "Rest" | "Work" | (string & {});
 export interface WaypointOptimizationDriverOptions {
@@ -2219,7 +2219,7 @@ export interface WaypointOptimizationDriverOptions {
   TreatServiceTimeAs?: WaypointOptimizationServiceTimeTreatment | undefined;
 }
 export interface WaypointOptimizationExclusionOptions {
-  Countries: (string | redacted.Redacted<string>)[];
+  Countries: redacted.Redacted<string>[];
 }
 export type WaypointOptimizationSequencingObjective =
   | "FastestRoute"
@@ -2265,7 +2265,7 @@ export interface WaypointOptimizationTruckOptions {
   Length?: number | undefined;
   Trailer?: WaypointOptimizationTrailerOptions | undefined;
   TruckType?: WaypointOptimizationTruckType | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
   WeightPerAxle?: number | undefined;
   Width?: number | undefined;
 }
@@ -2277,7 +2277,7 @@ export type WaypointIndex = number;
 export type BeforeWaypointsList = number[];
 export interface WaypointOptimizationWaypoint {
   AccessHours?: WaypointOptimizationAccessHours | undefined;
-  AppointmentTime?: string | redacted.Redacted<string> | undefined;
+  AppointmentTime?: redacted.Redacted<string> | undefined;
   Before?: number[] | undefined;
   Heading?: number | undefined;
   Id?: string | undefined;
@@ -2289,12 +2289,12 @@ export type WaypointOptimizationWaypointList = WaypointOptimizationWaypoint[];
 export interface OptimizeWaypointsRequest {
   Avoid?: WaypointOptimizationAvoidanceOptions | undefined;
   Clustering?: WaypointOptimizationClusteringOptions | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   Destination?: number[] | undefined;
   DestinationOptions?: WaypointOptimizationDestinationOptions | undefined;
   Driver?: WaypointOptimizationDriverOptions | undefined;
   Exclude?: WaypointOptimizationExclusionOptions | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   OptimizeSequencingFor?: WaypointOptimizationSequencingObjective | undefined;
   Origin: number[];
   OriginOptions?: WaypointOptimizationOriginOptions | undefined;
@@ -2322,7 +2322,7 @@ export type WaypointOptimizationConstraint =
   | (string & {});
 export interface WaypointOptimizationFailedConstraint {
   Constraint?: WaypointOptimizationConstraint | undefined;
-  Reason?: string | redacted.Redacted<string> | undefined;
+  Reason?: redacted.Redacted<string> | undefined;
 }
 export type WaypointOptimizationFailedConstraintList = WaypointOptimizationFailedConstraint[];
 export interface WaypointOptimizationImpedingWaypoint {
@@ -2333,9 +2333,9 @@ export interface WaypointOptimizationImpedingWaypoint {
 export type WaypointOptimizationImpedingWaypointList = WaypointOptimizationImpedingWaypoint[];
 export type ClusterIndex = number;
 export interface WaypointOptimizationOptimizedWaypoint {
-  ArrivalTime?: string | redacted.Redacted<string> | undefined;
+  ArrivalTime?: redacted.Redacted<string> | undefined;
   ClusterIndex?: number | undefined;
-  DepartureTime?: string | redacted.Redacted<string> | undefined;
+  DepartureTime?: redacted.Redacted<string> | undefined;
   Id: string;
   Position: number[];
 }
@@ -2359,7 +2359,7 @@ export interface RoadSnapTracePoint {
   Heading?: number | undefined;
   Position: number[];
   Speed?: number | undefined;
-  Timestamp?: string | redacted.Redacted<string> | undefined;
+  Timestamp?: redacted.Redacted<string> | undefined;
 }
 export type RoadSnapTracePointList = RoadSnapTracePoint[];
 export type RoadSnapTravelMode = "Car" | "Pedestrian" | "Scooter" | "Truck" | (string & {});
@@ -2386,14 +2386,14 @@ export interface RoadSnapTruckOptions {
   Height?: number | undefined;
   Length?: number | undefined;
   Trailer?: RoadSnapTrailerOptions | undefined;
-  TunnelRestrictionCode?: string | redacted.Redacted<string> | undefined;
+  TunnelRestrictionCode?: redacted.Redacted<string> | undefined;
   Width?: number | undefined;
 }
 export interface RoadSnapTravelModeOptions {
   Truck?: RoadSnapTruckOptions | undefined;
 }
 export interface SnapToRoadsRequest {
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   SnappedGeometryFormat?: GeometryFormat | undefined;
   SnapRadius?: number | undefined;
   TracePoints: RoadSnapTracePoint[];
@@ -2412,13 +2412,13 @@ export type RoadSnapNoticeCode =
 export type RoadSnapTracePointIndexList = number[];
 export interface RoadSnapNotice {
   Code: RoadSnapNoticeCode;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   TracePointIndexes: number[];
 }
 export type RoadSnapNoticeList = RoadSnapNotice[];
 export interface RoadSnapSnappedGeometry {
   LineString?: number[][] | undefined;
-  Polyline?: string | redacted.Redacted<string> | undefined;
+  Polyline?: redacted.Redacted<string> | undefined;
 }
 export interface RoadSnapSnappedTracePoint {
   Confidence: number;

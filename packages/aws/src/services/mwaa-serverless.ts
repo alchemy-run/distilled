@@ -180,12 +180,12 @@ export interface CreateAirflowUiUrlRequest {
   ExpiresInSeconds?: number | undefined;
   SessionDurationInSeconds?: number | undefined;
 }
-export type AuthorizedUrlString = string | redacted.Redacted<string>;
-export type SessionIdString = string | redacted.Redacted<string>;
+export type AuthorizedUrlString = redacted.Redacted<string>;
+export type SessionIdString = redacted.Redacted<string>;
 export type TimestampValue = Date;
 export interface CreateAirflowUiUrlResponse {
-  AuthorizedUrl: string | redacted.Redacted<string>;
-  SessionId: string | redacted.Redacted<string>;
+  AuthorizedUrl: redacted.Redacted<string>;
+  SessionId: redacted.Redacted<string>;
   UrlExpiresAt: Date;
   SessionExpiresAt: Date;
 }
@@ -222,12 +222,10 @@ export interface NetworkConfiguration {
   SubnetIds?: string[] | undefined;
 }
 export type EnvironmentVariableKey = string;
-export type EnvironmentVariableValue = string | redacted.Redacted<string>;
-export type EnvironmentVariablesMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type EnvironmentVariableValue = redacted.Redacted<string>;
+export type EnvironmentVariablesMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface Environment {
-  Variables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Variables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type TagKey = string;
 export type TagValue = string;
@@ -319,9 +317,9 @@ export interface GetWorkflowRequest {
 export interface ScheduleConfiguration {
   CronExpression?: string | undefined;
 }
-export type OnBehalfOfPrincipalString = string | redacted.Redacted<string>;
+export type OnBehalfOfPrincipalString = redacted.Redacted<string>;
 export interface OnBehalfOfDetails {
-  Subject?: string | redacted.Redacted<string> | undefined;
+  Subject?: redacted.Redacted<string> | undefined;
 }
 export type IdentityContextStatusValue = "ACTIVE" | "EXPIRED" | (string & {});
 export interface IdentityContextStatus {

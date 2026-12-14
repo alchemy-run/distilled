@@ -377,9 +377,9 @@ export interface GetTerminologyResponse {
   AuxiliaryDataLocation?: TerminologyDataLocation | undefined;
 }
 export type MergeStrategy = "OVERWRITE" | (string & {});
-export type TerminologyFile = Uint8Array | redacted.Redacted<Uint8Array>;
+export type TerminologyFile = redacted.Redacted<Uint8Array>;
 export interface TerminologyData {
-  File: Uint8Array | redacted.Redacted<Uint8Array>;
+  File: redacted.Redacted<Uint8Array>;
   Format: TerminologyDataFormat;
   Directionality?: Directionality | undefined;
 }
@@ -494,9 +494,9 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type DocumentContent = Uint8Array | redacted.Redacted<Uint8Array>;
+export type DocumentContent = redacted.Redacted<Uint8Array>;
 export interface Document {
-  Content: Uint8Array | redacted.Redacted<Uint8Array>;
+  Content: redacted.Redacted<Uint8Array>;
   ContentType: string;
 }
 export interface TranslateDocumentRequest {
@@ -506,9 +506,9 @@ export interface TranslateDocumentRequest {
   TargetLanguageCode: string;
   Settings?: TranslationSettings | undefined;
 }
-export type TranslatedDocumentContent = Uint8Array | redacted.Redacted<Uint8Array>;
+export type TranslatedDocumentContent = redacted.Redacted<Uint8Array>;
 export interface TranslatedDocument {
-  Content: Uint8Array | redacted.Redacted<Uint8Array>;
+  Content: redacted.Redacted<Uint8Array>;
 }
 export interface Term {
   SourceText?: string | undefined;

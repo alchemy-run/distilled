@@ -851,7 +851,7 @@ export interface GetAuthorizationTokenRequest {}
 export type Base64 = string;
 export type ExpirationTimestamp = Date;
 export interface AuthorizationData {
-  authorizationToken?: string | redacted.Redacted<string> | undefined;
+  authorizationToken?: redacted.Redacted<string> | undefined;
   expiresAt?: Date | undefined;
 }
 export interface GetAuthorizationTokenResponse {

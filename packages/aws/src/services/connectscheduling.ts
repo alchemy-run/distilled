@@ -179,13 +179,13 @@ export class ValidationException
 export type InstanceIdOrArn = string;
 export type UserIdOrArn = string;
 export type TimeOffId = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type RuleFailureAction = "REJECT" | "OVERRIDE" | (string & {});
 export interface ApproveTimeOffRequest {
   InstanceId: string;
   UserId: string;
   TimeOffId: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   RuleFailureAction?: RuleFailureAction | undefined;
 }
 export interface ApproveTimeOffResponse {}
@@ -193,7 +193,7 @@ export interface CancelTimeOffRequest {
   InstanceId: string;
   UserId: string;
   TimeOffId: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface CancelTimeOffResponse {}
 export type ShiftActivityIdOrArn = string;
@@ -205,7 +205,7 @@ export interface CreateTimeOffRequest {
   ShiftActivityId: string;
   StartAt: Date;
   EndAt: Date;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ApprovalType: ApprovalType;
   RuleFailureAction?: RuleFailureAction | undefined;
   ClientToken?: string | undefined;
@@ -250,7 +250,7 @@ export interface GetTimeOffResponse {
   StartAt: Date;
   EndAt: Date;
   Status: TimeOffStatus;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ValidationResults?: TimeOffValidationResult[] | undefined;
   CreatedBy: ActorInfo;
   CreatedAt: Date;
@@ -274,7 +274,7 @@ export interface RejectTimeOffRequest {
   InstanceId: string;
   UserId: string;
   TimeOffId: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface RejectTimeOffResponse {}
 export type Message = string;

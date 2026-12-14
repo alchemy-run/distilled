@@ -230,11 +230,11 @@ export interface AddKeyReplicationRegionsOutput {
 }
 export type MpaOperation = string;
 export type MpaTeamArn = string;
-export type MpaRequesterComment = string | redacted.Redacted<string>;
+export type MpaRequesterComment = redacted.Redacted<string>;
 export interface AssociateMpaTeamInput {
   Action: string;
   MpaTeamArn: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export type AssociationState = string;
 export interface MpaTeamAssociation {
@@ -301,7 +301,7 @@ export interface DisableDefaultKeyReplicationRegionsOutput {
 }
 export interface DisassociateMpaTeamInput {
   Action: string;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface DisassociateMpaTeamOutput {
   MpaTeamAssociation: MpaTeamAssociation;
@@ -314,14 +314,14 @@ export interface EnableDefaultKeyReplicationRegionsOutput {
 }
 export type KeyExportability = string;
 export type KeyVersion = string;
-export type OptionalBlockId = string | redacted.Redacted<string>;
-export type OptionalBlockValue = string | redacted.Redacted<string>;
-export type OptionalBlocks = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type OptionalBlockId = redacted.Redacted<string>;
+export type OptionalBlockValue = redacted.Redacted<string>;
+export type OptionalBlocks = { [key: string]: redacted.Redacted<string> | undefined };
 export interface KeyBlockHeaders {
   KeyModesOfUse?: KeyModesOfUse | undefined;
   KeyExportability?: string | undefined;
   KeyVersion?: string | undefined;
-  OptionalBlocks?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  OptionalBlocks?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ExportTr31KeyBlock {
   WrappingKeyIdentifier: string;
@@ -432,11 +432,11 @@ export interface ExportKeyInput {
   ExportAttributes?: ExportAttributes | undefined;
 }
 export type WrappedKeyMaterialFormat = string;
-export type KeyMaterial = string | redacted.Redacted<string>;
+export type KeyMaterial = redacted.Redacted<string>;
 export interface WrappedKey {
   WrappingKeyArn: string;
   WrappedKeyMaterialFormat: string;
-  KeyMaterial: string | redacted.Redacted<string>;
+  KeyMaterial: redacted.Redacted<string>;
   KeyCheckValue?: string | undefined;
   KeyCheckValueAlgorithm?: string | undefined;
 }
@@ -464,9 +464,9 @@ export interface GetCertificateSigningRequestInput {
   SigningAlgorithm: string;
   CertificateSubject: CertificateSubjectType;
 }
-export type CertificateSigningRequestType = string | redacted.Redacted<string>;
+export type CertificateSigningRequestType = redacted.Redacted<string>;
 export interface GetCertificateSigningRequestOutput {
-  CertificateSigningRequest: string | redacted.Redacted<string>;
+  CertificateSigningRequest: redacted.Redacted<string>;
 }
 export interface GetDefaultKeyReplicationRegionsInput {}
 export interface GetDefaultKeyReplicationRegionsOutput {
@@ -534,27 +534,27 @@ export interface TrustedCertificatePublicKey {
   PublicKeyCertificate: string;
   CertificateAuthorityPublicKeyIdentifier: string;
 }
-export type Tr31WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr31WrappedKeyBlock = redacted.Redacted<string>;
 export interface ImportTr31KeyBlock {
   WrappingKeyIdentifier: string;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
-export type Tr34WrappedKeyBlock = string | redacted.Redacted<string>;
+export type Tr34WrappedKeyBlock = redacted.Redacted<string>;
 export interface ImportTr34KeyBlock {
   CertificateAuthorityPublicKeyIdentifier: string;
   SigningKeyCertificate: string;
   ImportToken?: string | undefined;
   WrappingKeyIdentifier?: string | undefined;
   WrappingKeyCertificate?: string | undefined;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
   KeyBlockFormat: string;
   RandomNonce?: string | undefined;
 }
-export type WrappedKeyCryptogram = string | redacted.Redacted<string>;
+export type WrappedKeyCryptogram = redacted.Redacted<string>;
 export interface ImportKeyCryptogram {
   KeyAttributes: KeyAttributes;
   Exportable: boolean;
-  WrappedKeyCryptogram: string | redacted.Redacted<string>;
+  WrappedKeyCryptogram: redacted.Redacted<string>;
   ImportToken: string;
   WrappingSpec?: string | undefined;
 }
@@ -566,7 +566,7 @@ export interface ImportDiffieHellmanTr31KeyBlock {
   KeyDerivationFunction: KeyDerivationFunction;
   KeyDerivationHashAlgorithm: KeyDerivationHashAlgorithm;
   DerivationData: DiffieHellmanDerivationData;
-  WrappedKeyBlock: string | redacted.Redacted<string>;
+  WrappedKeyBlock: redacted.Redacted<string>;
 }
 export interface ImportAs2805KeyCryptogram {
   As2805KeyVariant: As2805KeyVariant;
@@ -574,7 +574,7 @@ export interface ImportAs2805KeyCryptogram {
   KeyAlgorithm: string;
   Exportable: boolean;
   WrappingKeyIdentifier: string;
-  WrappedKeyCryptogram: string | redacted.Redacted<string>;
+  WrappedKeyCryptogram: redacted.Redacted<string>;
 }
 export type ImportKeyMaterial =
   | {
@@ -646,7 +646,7 @@ export interface ImportKeyInput {
   Enabled?: boolean | undefined;
   Tags?: Tag[] | undefined;
   ReplicationRegions?: string[] | undefined;
-  RequesterComment?: string | redacted.Redacted<string> | undefined;
+  RequesterComment?: redacted.Redacted<string> | undefined;
 }
 export interface ImportKeyOutput {
   Key: Key;

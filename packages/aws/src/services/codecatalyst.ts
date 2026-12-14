@@ -138,10 +138,10 @@ export interface CreateAccessTokenRequest {
   name: string;
   expiresTime?: Date | undefined;
 }
-export type AccessTokenSecret = string | redacted.Redacted<string>;
+export type AccessTokenSecret = redacted.Redacted<string>;
 export type AccessTokenId = string;
 export interface CreateAccessTokenResponse {
-  secret: string | redacted.Redacted<string>;
+  secret: redacted.Redacted<string>;
   name: string;
   expiresTime: Date;
   accessTokenId: string;
@@ -679,10 +679,10 @@ export interface StartDevEnvironmentSessionRequest {
   id: string;
   sessionConfiguration: DevEnvironmentSessionConfiguration;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface DevEnvironmentAccessDetails {
-  streamUrl: string | redacted.Redacted<string>;
-  tokenValue: string | redacted.Redacted<string>;
+  streamUrl: redacted.Redacted<string>;
+  tokenValue: redacted.Redacted<string>;
 }
 export interface StartDevEnvironmentSessionResponse {
   accessDetails: DevEnvironmentAccessDetails;
