@@ -8,7 +8,8 @@ import { constructEvent, verifySignature, type WebhookEvent } from "../src/webho
 
 // The example delivery in Resend's docs (webhooks/verify-webhooks-requests),
 // signed with the Standard Webhooks reference secret.
-const SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+const SECRET_TEXT = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+const SECRET = Redacted.make(SECRET_TEXT);
 const ID = "msg_p5jXN8AQM9LWM0D4loKWxJek";
 const TIMESTAMP = "1614265330";
 const PAYLOAD = '{"test": 2432232314}';
@@ -20,7 +21,7 @@ const run = <A, E>(effect: Effect.Effect<A, E, TimingSafeEqual>) =>
 const headers = { id: ID, timestamp: TIMESTAMP, signature: SIGNATURE };
 
 const sign = (id: string, timestamp: string, payload: string) =>
-  `v1,${createHmac("sha256", Buffer.from(SECRET.slice("whsec_".length), "base64"))
+  `v1,${createHmac("sha256", Buffer.from(SECRET_TEXT.slice("whsec_".length), "base64"))
     .update(`${id}.${timestamp}.${payload}`)
     .digest("base64")}`;
 
@@ -32,12 +33,12 @@ describe("verifySignature", () => {
     await run(verifySignature({ payload: PAYLOAD, headers, secret: SECRET, toleranceSeconds: 0 }));
   });
 
-  test("accepts a Redacted secret, a secret without whsec_, and byte payloads", async () => {
+  test("accepts a secret without whsec_ and byte payloads", async () => {
     await run(
       verifySignature({
         payload: new TextEncoder().encode(PAYLOAD),
         headers,
-        secret: Redacted.make(SECRET.slice("whsec_".length)),
+        secret: Redacted.make(SECRET_TEXT.slice("whsec_".length)),
         toleranceSeconds: 0,
       }),
     );
@@ -95,7 +96,7 @@ describe("verifySignature", () => {
       verifySignature({
         payload: PAYLOAD,
         headers,
-        secret: "whsec_" + Buffer.from("another-endpoint-secret").toString("base64"),
+        secret: Redacted.make("whsec_" + Buffer.from("another-endpoint-secret").toString("base64")),
         toleranceSeconds: 0,
       }),
     );
@@ -153,7 +154,12 @@ describe("verifySignature", () => {
     );
     expect(timestamp.message).toContain("timestamp header is not a whole number");
     const secret = await failure(
-      verifySignature({ payload: PAYLOAD, headers, secret: "whsec_%%%", toleranceSeconds: 0 }),
+      verifySignature({
+        payload: PAYLOAD,
+        headers,
+        secret: Redacted.make("whsec_%%%"),
+        toleranceSeconds: 0,
+      }),
     );
     expect(secret.message).toContain("not a whsec_ base64 secret");
   });

@@ -103,7 +103,7 @@ const { access_token, expires_in } = yield* Token.issueStatelessChannelToken({
 
 `Line.channelAccessTokenEndpoint({ apiBaseUrl })` sends those calls to
 another origin. Secrets (`client_secret`, `client_assertion`, tokens) are
-`Redacted` in responses and accept `string | Redacted` in requests.
+`Redacted`, in requests and in responses.
 
 ## Retry key
 

@@ -285,8 +285,8 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
     const resolveCredentials = yield* Credentials;
     const creds = yield* resolveCredentials;
 
-    // Sensitive input members accept string | Redacted<string>; the wire
-    // wants the raw string.
+    // Sensitive input members are Redacted<string>; the wire wants the raw
+    // string.
     const request = yield* buildRequest({
       input: unwrapRedactedDeep(input),
       inputAst,

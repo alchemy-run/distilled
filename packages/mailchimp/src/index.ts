@@ -11,6 +11,7 @@
  * ```ts
  * import * as Effect from "effect/Effect";
  * import * as FetchHttpClient from "effect/http/FetchHttpClient";
+ * import * as Redacted from "effect/Redacted";
  * import * as Mailchimp from "@distilled.cloud/mailchimp";
  * import * as Transactional from "@distilled.cloud/mailchimp/transactional";
  *
@@ -20,14 +21,14 @@
  *   email_address: "ada@example.com",
  *   status_if_new: "subscribed",
  * }).pipe(
- *   Effect.provide(Mailchimp.fromApiKey({ apiKey: "...-us21" })),
+ *   Effect.provide(Mailchimp.fromApiKey({ apiKey: Redacted.make("...-us21") })),
  *   Effect.provide(FetchHttpClient.layer),
  * );
  *
  * const send = Transactional.sendMessage({
  *   message: { to: [{ email: "ada@example.com" }], subject: "Hi", text: "..." },
  * }).pipe(
- *   Effect.provide(Mailchimp.fromTransactionalApiKey({ apiKey: "md-..." })),
+ *   Effect.provide(Mailchimp.fromTransactionalApiKey({ apiKey: Redacted.make("md-...") })),
  *   Effect.provide(FetchHttpClient.layer),
  * );
  * ```

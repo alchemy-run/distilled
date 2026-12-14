@@ -115,7 +115,7 @@ credential; PagerDuty's fixed endpoint is redacted too, because all webhook
 kinds share one response union). Secrets the API only accepts — the other
 ClickPipes source credentials, backup bucket keys and connection strings,
 password and key-secret hashes, a new Postgres password — are typed
-`string | Redacted` and sent unwrapped. Key IDs (`accessKeyId`) stay plain
+`Redacted` and sent unwrapped. Key IDs (`accessKeyId`) stay plain
 strings.
 
 ## Auth

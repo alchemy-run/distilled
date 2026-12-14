@@ -348,7 +348,7 @@ const requestFor = (
   const jurisdiction = Context.getOrUndefined(context, Jurisdiction);
   if (jurisdiction !== undefined && takesJurisdiction(inputAst))
     headers[JURISDICTION_HEADER] = jurisdiction;
-  // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
+  // Sensitive members are `Redacted<string>`; the wire wants the string.
   const plain = unwrapRedactedDeep(input);
   const host = hostFor(plain, inputAst);
   if (host instanceof InvalidInput) return Effect.fail(host);

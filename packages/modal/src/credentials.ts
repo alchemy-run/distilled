@@ -277,7 +277,7 @@ const routerTransport = (): HttpClient.HttpClient =>
 /** Where a task's command router serves, from `sandboxGetCommandRouterAccess`. */
 export interface RouterAccess {
   readonly url: string;
-  readonly jwt: string | Redacted.Redacted<string>;
+  readonly jwt: Redacted.Redacted<string>;
 }
 
 /** The caller's credentials (or none), aimed at the router with its JWT. */
@@ -296,6 +296,6 @@ const routerCredentials = (
     (config): Config => ({
       ...config,
       apiBaseUrl: access.url.replace(/\/$/, ""),
-      bearerToken: Redacted.isRedacted(access.jwt) ? access.jwt : Redacted.make(access.jwt),
+      bearerToken: access.jwt,
     }),
   );
