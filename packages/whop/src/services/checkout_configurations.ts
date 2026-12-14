@@ -267,6 +267,8 @@ export type CreateCheckoutConfigurationRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
   | "frictionless_if_required";
+/** `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`. */
+export type CreateCheckoutConfigurationRequestTrialEligibility = "once_per_variant" | "always";
 /** Billing model for the variant. */
 export type CreateCheckoutConfigurationRequestVariantBillingType = "renewal" | "one_time";
 /** Payment method types explicitly disabled for this variant -- the `type` values from the payment method types catalogue. Types Whop no longer offers, and the read-only `unknown` placeholder, are dropped. */
@@ -393,6 +395,11 @@ export interface CreateCheckoutConfigurationRequest {
     | (string & {})
     | null
     | undefined;
+  /** `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`. */
+  trial_eligibility?:
+    | CreateCheckoutConfigurationRequestTrialEligibility
+    | (string & {})
+    | undefined;
   /** Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`. */
   variant?: CreateCheckoutConfigurationRequestVariant | null | undefined;
   /** Existing variant ID, prefixed `plan_`. Mutually exclusive with `variant`. */
@@ -441,6 +448,8 @@ export type CreateCheckoutConfigurationResponseThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
   | "frictionless_if_required";
+/** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+export type CreateCheckoutConfigurationResponseTrialEligibility = "once_per_variant" | "always";
 /** Billing model for the variant. */
 export type CreateCheckoutConfigurationResponseVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
@@ -514,6 +523,8 @@ export interface CreateCheckoutConfigurationResponse {
   redirect_url?: string | null | undefined;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: CreateCheckoutConfigurationResponseThreeDsLevel | null | undefined;
+  /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+  trial_eligibility: CreateCheckoutConfigurationResponseTrialEligibility;
   /** When the checkout configuration was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** Variant used for payment checkout. `null` in setup mode. */
@@ -572,6 +583,8 @@ export type GetCheckoutConfigurationResponseThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
   | "frictionless_if_required";
+/** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+export type GetCheckoutConfigurationResponseTrialEligibility = "once_per_variant" | "always";
 /** Billing model for the variant. */
 export type GetCheckoutConfigurationResponseVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
@@ -645,6 +658,8 @@ export interface GetCheckoutConfigurationResponse {
   redirect_url?: string | null | undefined;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: GetCheckoutConfigurationResponseThreeDsLevel | null | undefined;
+  /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+  trial_eligibility: GetCheckoutConfigurationResponseTrialEligibility;
   /** When the checkout configuration was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** Variant used for payment checkout. `null` in setup mode. */
@@ -715,6 +730,10 @@ export type ListCheckoutConfigurationsResponseDataItemThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
   | "frictionless_if_required";
+/** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+export type ListCheckoutConfigurationsResponseDataItemTrialEligibility =
+  | "once_per_variant"
+  | "always";
 /** Billing model for the variant. */
 export type ListCheckoutConfigurationsResponseDataItemVariantBillingType = "renewal" | "one_time";
 /** Sales method for the variant. */
@@ -788,6 +807,8 @@ export interface ListCheckoutConfigurationsResponseDataItem {
   redirect_url?: string | null | undefined;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies in setup mode; `null` uses frictionless 3DS. Payment mode uses the variant policy. */
   three_ds_level?: ListCheckoutConfigurationsResponseDataItemThreeDsLevel | null | undefined;
+  /** Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history. */
+  trial_eligibility: ListCheckoutConfigurationsResponseDataItemTrialEligibility;
   /** When the checkout configuration was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** Variant used for payment checkout. `null` in setup mode. */
@@ -978,6 +999,7 @@ function __c1(j: number): any {
           payment_method_configuration: S.optional(S.NullOr(__S(10, __c1, 2))),
           redirect_url: S.optional(S.NullOr(S.String)),
           three_ds_level: S.optional(S.NullOr(S.String)),
+          trial_eligibility: S.optional(S.String),
           variant: S.optional(S.NullOr(__S(11, __c1, 3))),
           variant_id: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
@@ -1033,6 +1055,7 @@ function __c2(j: number): any {
           purchase_url: S.optional(S.NullOr(S.String)),
           redirect_url: S.optional(S.NullOr(S.String)),
           three_ds_level: S.optional(S.NullOr(S.String)),
+          trial_eligibility: S.String,
           updated_at: S.String,
           variant: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
