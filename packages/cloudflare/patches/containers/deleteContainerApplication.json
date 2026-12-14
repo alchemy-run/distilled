@@ -3,11 +3,12 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#DeleteContainerApplicationResponse/members/message/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.containers#ApplicationsDeleteResponse/members/message/traits/smithy.api#required"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#DeleteContainerApplication/errors",
+      "path": "/shapes/com.cloudflare.containers#ApplicationsDelete/errors",
+      "before": "traits",
       "value": [
         {
           "target": "com.cloudflare.containers#InvalidRoute"
@@ -18,14 +19,29 @@
       ]
     },
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ApplicationsDelete",
+      "path": "/shapes/com.cloudflare.containers#DeleteContainerApplication"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#DeleteContainerApplication/input/target",
       "value": "com.cloudflare.containers#DeleteContainerApplicationRequest"
     },
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ApplicationsDeleteRequest",
+      "path": "/shapes/com.cloudflare.containers#DeleteContainerApplicationRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#DeleteContainerApplication/output/target",
       "value": "com.cloudflare.containers#DeleteContainerApplicationResponse"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ApplicationsDeleteResponse",
+      "path": "/shapes/com.cloudflare.containers#DeleteContainerApplicationResponse"
     }
   ]
 }

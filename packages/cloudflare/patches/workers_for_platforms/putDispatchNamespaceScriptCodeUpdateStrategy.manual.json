@@ -9,15 +9,11 @@
         "members": {
           "IMMEDIATE": {
             "target": "smithy.api#Unit",
-            "traits": {
-              "smithy.api#enumValue": "immediate"
-            }
+            "traits": { "smithy.api#enumValue": "immediate" }
           },
           "DEFERRED": {
             "target": "smithy.api#Unit",
-            "traits": {
-              "smithy.api#enumValue": "deferred"
-            }
+            "traits": { "smithy.api#enumValue": "deferred" }
           }
         }
       }

@@ -308,256 +308,272 @@ export class ViewNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface DnsRecordsDnsRecordBatchDelete {
-  id?: string | undefined;
+export interface RecordsBatchRequestDeletesItem {
+  /** Identifier. */
+  id: string;
 }
-export type BatchRecordRequestDeletesList = Array<DnsRecordsDnsRecordBatchDelete>;
-/** Settings for the DNS record. */
-export interface DnsRecordsDnsRecordBatchPatchInputSettings {
+export type RecordsBatchRequestDeletesList = Array<RecordsBatchRequestDeletesItem>;
+export type RecordsBatchRequestPatchesItemARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemAAAARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemCNAMERecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemMXRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemNSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings {
   /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv4Only?: boolean | undefined;
   /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv6Only?: boolean | undefined;
-  /** If enabled, causes the CNAME record to be resolved externally and the resulting address records (e.g., A and AAAA) to be returned instead of the CNAME record itself. This setting is unavailable for proxied records, since they are always flattened. */
-  flattenCname?: boolean | undefined;
 }
-/** Custom tags for the DNS record. This field has no effect on DNS responses. */
-export type DnsRecordsTags = Array<string>;
-export type DnsRecordsTtlCase1 = 1;
-/** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
-export type DnsRecordsTtl = number | DnsRecordsTtlCase1 | (number & {});
-/** Record type. */
-export type DnsRecordsDnsRecordBatchPatchInputType = "A";
-/** Latitude direction. */
-export type DnsRecordsDnsRecordBatchPatchInputDataLatDirection = "N" | "S";
-/** Longitude direction. */
-export type DnsRecordsDnsRecordBatchPatchInputDataLongDirection = "E" | "W";
-/** Components of a CAA record. */
-export interface DnsRecordsDnsRecordBatchPatchInputData {
-  /** Flags for the CAA record. */
-  flags?: number | undefined;
-  /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
-  tag?: string | undefined;
-  /** Value of the record. This field's semantics depend on the chosen tag. */
-  value?: string | undefined;
-  /** Algorithm. */
-  algorithm?: number | undefined;
-  /** Certificate. */
-  certificate?: string | undefined;
-  /** Key Tag. */
-  keyTag?: number | undefined;
-  /** Type. */
-  type?: number | undefined;
-  /** Protocol. */
-  protocol?: number | undefined;
-  /** Public Key. */
-  publicKey?: string | undefined;
-  /** Digest. */
-  digest?: string | undefined;
-  /** Digest Type. */
-  digestType?: number | undefined;
-  /** Priority. */
-  priority?: number | undefined;
-  /** Target. */
-  target?: string | undefined;
-  /** Altitude of location in meters. */
-  altitude?: number | undefined;
-  /** Degrees of latitude. */
-  latDegrees?: number | undefined;
-  /** Latitude direction. */
-  latDirection?: DnsRecordsDnsRecordBatchPatchInputDataLatDirection | (string & {}) | undefined;
-  /** Minutes of latitude. */
-  latMinutes?: number | undefined;
-  /** Seconds of latitude. */
-  latSeconds?: number | undefined;
-  /** Degrees of longitude. */
-  longDegrees?: number | undefined;
-  /** Longitude direction. */
-  longDirection?: DnsRecordsDnsRecordBatchPatchInputDataLongDirection | (string & {}) | undefined;
-  /** Minutes of longitude. */
-  longMinutes?: number | undefined;
-  /** Seconds of longitude. */
-  longSeconds?: number | undefined;
-  /** Horizontal precision of location. */
-  precisionHorz?: number | undefined;
-  /** Vertical precision of location. */
-  precisionVert?: number | undefined;
-  /** Size of location in meters. */
-  size?: number | undefined;
-  /** Order. */
-  order?: number | undefined;
-  /** Preference. */
-  preference?: number | undefined;
-  /** Regex. */
-  regex?: string | undefined;
-  /** Replacement. */
-  replacement?: string | undefined;
-  /** Service. */
-  service?: string | undefined;
-  /** Matching Type. */
-  matchingType?: number | undefined;
-  /** Selector. */
-  selector?: number | undefined;
-  /** Usage. */
-  usage?: number | undefined;
-  /** The port of the service. */
-  port?: number | undefined;
-  /** The record weight. */
-  weight?: number | undefined;
-  /** Fingerprint. */
-  fingerprint?: string | undefined;
-}
-export interface DnsRecordsDnsRecordBatchPatchInput {
+export type RecordsBatchRequestPatchesItemOpenpgpkeyRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPatchesItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPatchesItemOpenpgpkeyRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPatchesItemPTRRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemTXTRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemCAARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemCERTRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemDNSKEYRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemDSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemHTTPSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemLOCRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemNAPTRRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemSMIMEARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemSRVRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemSSHFPRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemSVCBRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemTLSARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItemURIRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesItem =
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestPatchesItemOpenpgpkeyRecord
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPatchesList = Array<RecordsBatchRequestPatchesItem>;
+export type RecordsBatchRequestPostsItemARecordType = "A";
+export type RecordsBatchRequestPostsItemARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemARecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: DnsRecordsDnsRecordBatchPatchInputType | (string & {}) | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordBatchPatchInputData | undefined;
-  id: string;
-}
-export type BatchRecordRequestPatchesList = Array<DnsRecordsDnsRecordBatchPatchInput>;
-/** Settings for the DNS record. */
-export interface DnsRecordsSettings {
-  /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
-  ipv4Only?: boolean | null | undefined;
-  /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
-  ipv6Only?: boolean | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsARecordType = "A";
-export interface DnsRecordsARecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** A valid IPv4 address. */
-  content?: string | undefined;
-  /** Enables private network routing to the origin. */
-  privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: DnsRecordsARecordType | (string & {}) | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemARecordTagsList | undefined;
 }
-/** Record type. */
-export type DnsRecordsAAAARecordType = "AAAA";
-export interface DnsRecordsAAAARecord {
+export type RecordsBatchRequestPostsItemAAAARecordType = "AAAA";
+export type RecordsBatchRequestPostsItemAAAARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemAAAARecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemAAAARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemAAAARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv6 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: DnsRecordsAAAARecordType | (string & {}) | undefined;
-}
-/** Settings for the DNS record. */
-export type DnsRecordsCNAMERecordSettings = DnsRecordsDnsRecordBatchPatchInputSettings;
-/** Record type. */
-export type DnsRecordsCNAMERecordType = "CNAME";
-export interface DnsRecordsCNAMERecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemAAAARecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemCNAMERecordType = "CNAME";
+export interface RecordsBatchRequestPostsItemCNAMERecordSettings {
+  /** If enabled, causes the CNAME record to be resolved externally and the resulting address records (e.g., A and AAAA) to be returned instead of the CNAME record itself. This setting is unavailable for proxied records, since they are always flattened. */
+  flattenCname?: boolean | undefined;
+  /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
+  ipv4Only?: boolean | undefined;
+  /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
+  ipv6Only?: boolean | undefined;
+}
+export type RecordsBatchRequestPostsItemCNAMERecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemCNAMERecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemCNAMERecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** A valid hostname. Must not match the record's name. */
   content?: string | undefined;
-  /** Record type. */
-  type?: DnsRecordsCNAMERecordType | (string & {}) | undefined;
-}
-/** Record type. */
-export type DnsRecordsMXRecordType = "MX";
-export interface DnsRecordsMXRecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPostsItemCNAMERecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemCNAMERecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemMXRecordType = "MX";
+export type RecordsBatchRequestPostsItemMXRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemMXRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemMXRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemMXRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** A valid mail server hostname. */
   content?: string | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Record type. */
-  type?: DnsRecordsMXRecordType | (string & {}) | undefined;
-}
-/** Record type. */
-export type DnsRecordsNSRecordType = "NS";
-export interface DnsRecordsNSRecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemMXRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemNSRecordType = "NS";
+export type RecordsBatchRequestPostsItemNSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemNSRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemNSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemNSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** A valid name server host name. */
   content?: string | undefined;
-  /** Record type. */
-  type?: DnsRecordsNSRecordType | (string & {}) | undefined;
-}
-/** Record type. */
-export type DnsRecordsOPENPGPKEYRecordType = "OPENPGPKEY";
-export interface DnsRecordsOPENPGPKEYRecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemNSRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecordType = "OPENPGPKEY";
+export type RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
   content?: string | undefined;
-  /** Record type. */
-  type?: DnsRecordsOPENPGPKEYRecordType | (string & {}) | undefined;
-}
-/** Record type. */
-export type DnsRecordsPTRRecordType = "PTR";
-export interface DnsRecordsPTRRecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemPTRRecordType = "PTR";
+export type RecordsBatchRequestPostsItemPTRRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemPTRRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemPTRRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemPTRRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
   /** Domain name pointing to the address. */
   content?: string | undefined;
-  /** Record type. */
-  type?: DnsRecordsPTRRecordType | (string & {}) | undefined;
-}
-/** Record type. */
-export type DnsRecordsTXTRecordType = "TXT";
-export interface DnsRecordsTXTRecord {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. Learn more at <https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/>. */
-  content?: string | undefined;
-  /** Record type. */
-  type?: DnsRecordsTXTRecordType | (string & {}) | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemPTRRecordTagsList | undefined;
 }
-/** Components of a CAA record. */
-export interface DnsRecordsCAARecordInputData {
+export type RecordsBatchRequestPostsItemTXTRecordType = "TXT";
+export type RecordsBatchRequestPostsItemTXTRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemTXTRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemTXTRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemTXTRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemTXTRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemCAARecordType = "CAA";
+export interface RecordsBatchRequestPostsItemCAARecordData {
   /** Flags for the CAA record. */
   flags?: number | undefined;
   /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
@@ -565,22 +581,31 @@ export interface DnsRecordsCAARecordInputData {
   /** Value of the record. This field's semantics depend on the chosen tag. */
   value?: string | undefined;
 }
-/** Record type. */
-export type DnsRecordsCAARecordInputType = "CAA";
-export interface DnsRecordsCAARecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsCAARecordInputData | undefined;
+export type RecordsBatchRequestPostsItemCAARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemCAARecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemCAARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsCAARecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemCAARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted CAA content. See 'data' to set CAA properties. */
+  content?: string | undefined;
+  /** Components of a CAA record. */
+  data?: RecordsBatchRequestPostsItemCAARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemCAARecordTagsList | undefined;
 }
-/** Components of a CERT record. */
-export interface DnsRecordsCERTRecordInputData {
+export type RecordsBatchRequestPostsItemCERTRecordType = "CERT";
+export interface RecordsBatchRequestPostsItemCERTRecordData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Certificate. */
@@ -590,22 +615,31 @@ export interface DnsRecordsCERTRecordInputData {
   /** Type. */
   type?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsCERTRecordInputType = "CERT";
-export interface DnsRecordsCERTRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a CERT record. */
-  data?: DnsRecordsCERTRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemCERTRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemCERTRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemCERTRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsCERTRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemCERTRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted CERT content. See 'data' to set CERT properties. */
+  content?: string | undefined;
+  /** Components of a CERT record. */
+  data?: RecordsBatchRequestPostsItemCERTRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemCERTRecordTagsList | undefined;
 }
-/** Components of a DNSKEY record. */
-export interface DnsRecordsDNSKEYRecordInputData {
+export type RecordsBatchRequestPostsItemDNSKEYRecordType = "DNSKEY";
+export interface RecordsBatchRequestPostsItemDNSKEYRecordData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Flags. */
@@ -615,22 +649,31 @@ export interface DnsRecordsDNSKEYRecordInputData {
   /** Public Key. */
   publicKey?: string | undefined;
 }
-/** Record type. */
-export type DnsRecordsDNSKEYRecordInputType = "DNSKEY";
-export interface DnsRecordsDNSKEYRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a DNSKEY record. */
-  data?: DnsRecordsDNSKEYRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemDNSKEYRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemDNSKEYRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemDNSKEYRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsDNSKEYRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemDNSKEYRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted DNSKEY content. See 'data' to set DNSKEY properties. */
+  content?: string | undefined;
+  /** Components of a DNSKEY record. */
+  data?: RecordsBatchRequestPostsItemDNSKEYRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemDNSKEYRecordTagsList | undefined;
 }
-/** Components of a DS record. */
-export interface DnsRecordsDSRecordInputData {
+export type RecordsBatchRequestPostsItemDSRecordType = "DS";
+export interface RecordsBatchRequestPostsItemDSRecordData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Digest. */
@@ -640,22 +683,31 @@ export interface DnsRecordsDSRecordInputData {
   /** Key Tag. */
   keyTag?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsDSRecordInputType = "DS";
-export interface DnsRecordsDSRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a DS record. */
-  data?: DnsRecordsDSRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemDSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemDSRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemDSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsDSRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemDSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted DS content. See 'data' to set DS properties. */
+  content?: string | undefined;
+  /** Components of a DS record. */
+  data?: RecordsBatchRequestPostsItemDSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemDSRecordTagsList | undefined;
 }
-/** Components of a HTTPS record. */
-export interface DnsRecordsHTTPSRecordInputData {
+export type RecordsBatchRequestPostsItemHTTPSRecordType = "HTTPS";
+export interface RecordsBatchRequestPostsItemHTTPSRecordData {
   /** Priority. */
   priority?: number | undefined;
   /** Target. */
@@ -663,32 +715,39 @@ export interface DnsRecordsHTTPSRecordInputData {
   /** Value. */
   value?: string | undefined;
 }
-/** Record type. */
-export type DnsRecordsHTTPSRecordInputType = "HTTPS";
-export interface DnsRecordsHTTPSRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a HTTPS record. */
-  data?: DnsRecordsHTTPSRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemHTTPSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemHTTPSRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemHTTPSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsHTTPSRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemHTTPSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted HTTPS content. See 'data' to set HTTPS properties. */
+  content?: string | undefined;
+  /** Components of a HTTPS record. */
+  data?: RecordsBatchRequestPostsItemHTTPSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemHTTPSRecordTagsList | undefined;
 }
-/** Latitude direction. */
-export type DnsRecordsLOCRecordInputDataLatDirection = "N" | "S";
-/** Longitude direction. */
-export type DnsRecordsLOCRecordInputDataLongDirection = "E" | "W";
-/** Components of a LOC record. */
-export interface DnsRecordsLOCRecordInputData {
+export type RecordsBatchRequestPostsItemLOCRecordType = "LOC";
+export type RecordsBatchRequestPostsItemLOCRecordDataLatDirection = "N" | "S";
+export type RecordsBatchRequestPostsItemLOCRecordDataLongDirection = "E" | "W";
+export interface RecordsBatchRequestPostsItemLOCRecordData {
   /** Altitude of location in meters. */
   altitude?: number | undefined;
   /** Degrees of latitude. */
   latDegrees?: number | undefined;
   /** Latitude direction. */
-  latDirection?: DnsRecordsLOCRecordInputDataLatDirection | (string & {}) | undefined;
+  latDirection?: RecordsBatchRequestPostsItemLOCRecordDataLatDirection | (string & {}) | undefined;
   /** Minutes of latitude. */
   latMinutes?: number | undefined;
   /** Seconds of latitude. */
@@ -696,7 +755,10 @@ export interface DnsRecordsLOCRecordInputData {
   /** Degrees of longitude. */
   longDegrees?: number | undefined;
   /** Longitude direction. */
-  longDirection?: DnsRecordsLOCRecordInputDataLongDirection | (string & {}) | undefined;
+  longDirection?:
+    | RecordsBatchRequestPostsItemLOCRecordDataLongDirection
+    | (string & {})
+    | undefined;
   /** Minutes of longitude. */
   longMinutes?: number | undefined;
   /** Seconds of longitude. */
@@ -708,22 +770,31 @@ export interface DnsRecordsLOCRecordInputData {
   /** Size of location in meters. */
   size?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsLOCRecordInputType = "LOC";
-export interface DnsRecordsLOCRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a LOC record. */
-  data?: DnsRecordsLOCRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemLOCRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemLOCRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemLOCRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsLOCRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemLOCRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted LOC content. See 'data' to set LOC properties. */
+  content?: string | undefined;
+  /** Components of a LOC record. */
+  data?: RecordsBatchRequestPostsItemLOCRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemLOCRecordTagsList | undefined;
 }
-/** Components of a NAPTR record. */
-export interface DnsRecordsNAPTRRecordInputData {
+export type RecordsBatchRequestPostsItemNAPTRRecordType = "NAPTR";
+export interface RecordsBatchRequestPostsItemNAPTRRecordData {
   /** Flags. */
   flags?: string | undefined;
   /** Order. */
@@ -737,22 +808,31 @@ export interface DnsRecordsNAPTRRecordInputData {
   /** Service. */
   service?: string | undefined;
 }
-/** Record type. */
-export type DnsRecordsNAPTRRecordInputType = "NAPTR";
-export interface DnsRecordsNAPTRRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a NAPTR record. */
-  data?: DnsRecordsNAPTRRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemNAPTRRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemNAPTRRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemNAPTRRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsNAPTRRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemNAPTRRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted NAPTR content. See 'data' to set NAPTR properties. */
+  content?: string | undefined;
+  /** Components of a NAPTR record. */
+  data?: RecordsBatchRequestPostsItemNAPTRRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemNAPTRRecordTagsList | undefined;
 }
-/** Components of a SMIMEA record. */
-export interface DnsRecordsSMIMEARecordInputData {
+export type RecordsBatchRequestPostsItemSMIMEARecordType = "SMIMEA";
+export interface RecordsBatchRequestPostsItemSMIMEARecordData {
   /** Certificate. */
   certificate?: string | undefined;
   /** Matching Type. */
@@ -762,22 +842,31 @@ export interface DnsRecordsSMIMEARecordInputData {
   /** Usage. */
   usage?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsSMIMEARecordInputType = "SMIMEA";
-export interface DnsRecordsSMIMEARecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a SMIMEA record. */
-  data?: DnsRecordsSMIMEARecordInputData | undefined;
+export type RecordsBatchRequestPostsItemSMIMEARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemSMIMEARecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemSMIMEARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsSMIMEARecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemSMIMEARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted SMIMEA content. See 'data' to set SMIMEA properties. */
+  content?: string | undefined;
+  /** Components of a SMIMEA record. */
+  data?: RecordsBatchRequestPostsItemSMIMEARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemSMIMEARecordTagsList | undefined;
 }
-/** Components of a SRV record. */
-export interface DnsRecordsSRVRecordInputData {
+export type RecordsBatchRequestPostsItemSRVRecordType = "SRV";
+export interface RecordsBatchRequestPostsItemSRVRecordData {
   /** The port of the service. */
   port?: number | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
@@ -787,22 +876,31 @@ export interface DnsRecordsSRVRecordInputData {
   /** The record weight. */
   weight?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsSRVRecordInputType = "SRV";
-export interface DnsRecordsSRVRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a SRV record. */
-  data?: DnsRecordsSRVRecordInputData | undefined;
+export type RecordsBatchRequestPostsItemSRVRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemSRVRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemSRVRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
   /** Record type. */
-  type?: DnsRecordsSRVRecordInputType | (string & {}) | undefined;
+  type: RecordsBatchRequestPostsItemSRVRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Priority, weight, port, and SRV target. See 'data' for setting the individual component values. */
+  content?: string | undefined;
+  /** Components of a SRV record. */
+  data?: RecordsBatchRequestPostsItemSRVRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemSRVRecordTagsList | undefined;
 }
-/** Components of a SSHFP record. */
-export interface DnsRecordsSSHFPRecordInputData {
+export type RecordsBatchRequestPostsItemSSHFPRecordType = "SSHFP";
+export interface RecordsBatchRequestPostsItemSSHFPRecordData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Fingerprint. */
@@ -810,1369 +908,2665 @@ export interface DnsRecordsSSHFPRecordInputData {
   /** Type. */
   type?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsSSHFPRecordInputType = "SSHFP";
-export interface DnsRecordsSSHFPRecordInput {
+export type RecordsBatchRequestPostsItemSSHFPRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemSSHFPRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemSSHFPRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemSSHFPRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Formatted SSHFP content. See 'data' to set SSHFP properties. */
+  content?: string | undefined;
   /** Components of a SSHFP record. */
-  data?: DnsRecordsSSHFPRecordInputData | undefined;
-  /** Record type. */
-  type?: DnsRecordsSSHFPRecordInputType | (string & {}) | undefined;
-}
-/** Components of a SVCB record. */
-export type DnsRecordsSVCBRecordInputData = DnsRecordsHTTPSRecordInputData;
-/** Record type. */
-export type DnsRecordsSVCBRecordInputType = "SVCB";
-export interface DnsRecordsSVCBRecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
+  data?: RecordsBatchRequestPostsItemSSHFPRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemSSHFPRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemSVCBRecordType = "SVCB";
+export type RecordsBatchRequestPostsItemSVCBRecordData =
+  RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsBatchRequestPostsItemSVCBRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemSVCBRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemSVCBRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemSVCBRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted SVCB content. See 'data' to set SVCB properties. */
+  content?: string | undefined;
   /** Components of a SVCB record. */
-  data?: DnsRecordsHTTPSRecordInputData | undefined;
-  /** Record type. */
-  type?: DnsRecordsSVCBRecordInputType | (string & {}) | undefined;
-}
-/** Components of a TLSA record. */
-export type DnsRecordsTLSARecordInputData = DnsRecordsSMIMEARecordInputData;
-/** Record type. */
-export type DnsRecordsTLSARecordInputType = "TLSA";
-export interface DnsRecordsTLSARecordInput {
-  comment?: string | undefined;
-  name?: string | undefined;
+  data?: RecordsBatchRequestPostsItemHTTPSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** Components of a TLSA record. */
-  data?: DnsRecordsSMIMEARecordInputData | undefined;
-  /** Record type. */
-  type?: DnsRecordsTLSARecordInputType | (string & {}) | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemSVCBRecordTagsList | undefined;
 }
-/** Components of a URI record. */
-export interface DnsRecordsURIRecordInputData {
+export type RecordsBatchRequestPostsItemTLSARecordType = "TLSA";
+export type RecordsBatchRequestPostsItemTLSARecordData =
+  RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsBatchRequestPostsItemTLSARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemTLSARecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemTLSARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemTLSARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted TLSA content. See 'data' to set TLSA properties. */
+  content?: string | undefined;
+  /** Components of a TLSA record. */
+  data?: RecordsBatchRequestPostsItemSMIMEARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemTLSARecordTagsList | undefined;
+}
+export type RecordsBatchRequestPostsItemURIRecordType = "URI";
+export interface RecordsBatchRequestPostsItemURIRecordData {
   /** The record content. */
   target?: string | undefined;
   /** The record weight. */
   weight?: number | undefined;
 }
-/** Record type. */
-export type DnsRecordsURIRecordInputType = "URI";
-export interface DnsRecordsURIRecordInput {
+export type RecordsBatchRequestPostsItemURIRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPostsItemURIRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPostsItemURIRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPostsItemURIRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
+  /** Formatted URI content. See 'data' to set URI properties. */
+  content?: string | undefined;
   /** Components of a URI record. */
-  data?: DnsRecordsURIRecordInputData | undefined;
+  data?: RecordsBatchRequestPostsItemURIRecordData | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Record type. */
-  type?: DnsRecordsURIRecordInputType | (string & {}) | undefined;
-}
-export type DnsRecordsDnsRecordBatchPostInput =
-  | DnsRecordsARecord
-  | DnsRecordsAAAARecord
-  | DnsRecordsCNAMERecord
-  | DnsRecordsMXRecord
-  | DnsRecordsNSRecord
-  | DnsRecordsOPENPGPKEYRecord
-  | DnsRecordsPTRRecord
-  | DnsRecordsTXTRecord
-  | DnsRecordsCAARecordInput
-  | DnsRecordsCERTRecordInput
-  | DnsRecordsDNSKEYRecordInput
-  | DnsRecordsDSRecordInput
-  | DnsRecordsHTTPSRecordInput
-  | DnsRecordsLOCRecordInput
-  | DnsRecordsNAPTRRecordInput
-  | DnsRecordsSMIMEARecordInput
-  | DnsRecordsSRVRecordInput
-  | DnsRecordsSSHFPRecordInput
-  | DnsRecordsSVCBRecordInput
-  | DnsRecordsTLSARecordInput
-  | DnsRecordsURIRecordInput;
-export type BatchRecordRequestPostsList = Array<DnsRecordsDnsRecordBatchPostInput>;
-/** Settings for the DNS record. */
-export type DnsRecordsDnsRecordBatchPutInputSettings = DnsRecordsDnsRecordBatchPatchInputSettings;
-/** Record type. */
-export type DnsRecordsDnsRecordBatchPutInputType = "A";
-/** Latitude direction. */
-export type DnsRecordsDnsRecordBatchPutInputDataLatDirection = "N" | "S";
-/** Longitude direction. */
-export type DnsRecordsDnsRecordBatchPutInputDataLongDirection = "E" | "W";
-/** Components of a CAA record. */
-export interface DnsRecordsDnsRecordBatchPutInputData {
-  /** Flags for the CAA record. */
-  flags?: number | undefined;
-  /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
-  tag?: string | undefined;
-  /** Value of the record. This field's semantics depend on the chosen tag. */
-  value?: string | undefined;
-  /** Algorithm. */
-  algorithm?: number | undefined;
-  /** Certificate. */
-  certificate?: string | undefined;
-  /** Key Tag. */
-  keyTag?: number | undefined;
-  /** Type. */
-  type?: number | undefined;
-  /** Protocol. */
-  protocol?: number | undefined;
-  /** Public Key. */
-  publicKey?: string | undefined;
-  /** Digest. */
-  digest?: string | undefined;
-  /** Digest Type. */
-  digestType?: number | undefined;
-  /** Priority. */
-  priority?: number | undefined;
-  /** Target. */
-  target?: string | undefined;
-  /** Altitude of location in meters. */
-  altitude?: number | undefined;
-  /** Degrees of latitude. */
-  latDegrees?: number | undefined;
-  /** Latitude direction. */
-  latDirection?: DnsRecordsDnsRecordBatchPutInputDataLatDirection | (string & {}) | undefined;
-  /** Minutes of latitude. */
-  latMinutes?: number | undefined;
-  /** Seconds of latitude. */
-  latSeconds?: number | undefined;
-  /** Degrees of longitude. */
-  longDegrees?: number | undefined;
-  /** Longitude direction. */
-  longDirection?: DnsRecordsDnsRecordBatchPutInputDataLongDirection | (string & {}) | undefined;
-  /** Minutes of longitude. */
-  longMinutes?: number | undefined;
-  /** Seconds of longitude. */
-  longSeconds?: number | undefined;
-  /** Horizontal precision of location. */
-  precisionHorz?: number | undefined;
-  /** Vertical precision of location. */
-  precisionVert?: number | undefined;
-  /** Size of location in meters. */
-  size?: number | undefined;
-  /** Order. */
-  order?: number | undefined;
-  /** Preference. */
-  preference?: number | undefined;
-  /** Regex. */
-  regex?: string | undefined;
-  /** Replacement. */
-  replacement?: string | undefined;
-  /** Service. */
-  service?: string | undefined;
-  /** Matching Type. */
-  matchingType?: number | undefined;
-  /** Selector. */
-  selector?: number | undefined;
-  /** Usage. */
-  usage?: number | undefined;
-  /** The port of the service. */
-  port?: number | undefined;
-  /** The record weight. */
-  weight?: number | undefined;
-  /** Fingerprint. */
-  fingerprint?: string | undefined;
-}
-export interface DnsRecordsDnsRecordBatchPutInput {
-  comment?: string | undefined;
-  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** A valid IPv4 address. */
-  content?: string | undefined;
-  /** Enables private network routing to the origin. */
-  privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: DnsRecordsDnsRecordBatchPutInputType | (string & {}) | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordBatchPutInputData | undefined;
-  id: string;
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPostsItemURIRecordTagsList | undefined;
 }
-export type BatchRecordRequestPutsList = Array<DnsRecordsDnsRecordBatchPutInput>;
+export type RecordsBatchRequestPostsItem =
+  | RecordsBatchRequestPostsItemARecord
+  | RecordsBatchRequestPostsItemAAAARecord
+  | RecordsBatchRequestPostsItemCNAMERecord
+  | RecordsBatchRequestPostsItemMXRecord
+  | RecordsBatchRequestPostsItemNSRecord
+  | RecordsBatchRequestPostsItemDNSRecordsOpenpgpkeyRecord
+  | RecordsBatchRequestPostsItemPTRRecord
+  | RecordsBatchRequestPostsItemTXTRecord
+  | RecordsBatchRequestPostsItemCAARecord
+  | RecordsBatchRequestPostsItemCERTRecord
+  | RecordsBatchRequestPostsItemDNSKEYRecord
+  | RecordsBatchRequestPostsItemDSRecord
+  | RecordsBatchRequestPostsItemHTTPSRecord
+  | RecordsBatchRequestPostsItemLOCRecord
+  | RecordsBatchRequestPostsItemNAPTRRecord
+  | RecordsBatchRequestPostsItemSMIMEARecord
+  | RecordsBatchRequestPostsItemSRVRecord
+  | RecordsBatchRequestPostsItemSSHFPRecord
+  | RecordsBatchRequestPostsItemSVCBRecord
+  | RecordsBatchRequestPostsItemTLSARecord
+  | RecordsBatchRequestPostsItemURIRecord;
+export type RecordsBatchRequestPostsList = Array<RecordsBatchRequestPostsItem>;
+export type RecordsBatchRequestPutsItemARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemAAAARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemCNAMERecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemMXRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemNSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export type RecordsBatchRequestPutsItemOpenpgpkeyRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchRequestPutsItemOpenpgpkeyRecordTagsList = Array<string>;
+export interface RecordsBatchRequestPutsItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchRequestPutsItemOpenpgpkeyRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsBatchRequestPutsItemOpenpgpkeyRecordTagsList | undefined;
+}
+export type RecordsBatchRequestPutsItemPTRRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemTXTRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemCAARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemCERTRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemDNSKEYRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemDSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemHTTPSRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemLOCRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemNAPTRRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemSMIMEARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemSRVRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemSSHFPRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemSVCBRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemTLSARecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItemURIRecord = RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsItem =
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestPutsItemOpenpgpkeyRecord
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem
+  | RecordsBatchRequestDeletesItem;
+export type RecordsBatchRequestPutsList = Array<RecordsBatchRequestPutsItem>;
 export interface BatchRecordRequest {
   /** Identifier. */
   zoneId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
-  deletes?: BatchRecordRequestDeletesList | undefined;
-  patches?: BatchRecordRequestPatchesList | undefined;
-  posts?: BatchRecordRequestPostsList | undefined;
-  puts?: BatchRecordRequestPutsList | undefined;
+  deletes?: RecordsBatchRequestDeletesList | undefined;
+  patches?: RecordsBatchRequestPatchesList | undefined;
+  posts?: RecordsBatchRequestPostsList | undefined;
+  puts?: RecordsBatchRequestPutsList | undefined;
 }
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordType = "A";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta {
+export type RecordsBatchResponseDeletesItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemARecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** A valid IPv4 address. */
-  content?: string | null | undefined;
-  /** Enables private network routing to the origin. */
-  privateRouting?: boolean | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemARecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta;
+  meta: RecordsBatchResponseDeletesItemARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordType = "AAAA";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMeta {
+export type RecordsBatchResponseDeletesItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemAAAARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemAAAARecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** A valid IPv6 address. */
-  content?: string | null | undefined;
-  /** Enables private network routing to the origin. */
-  privateRouting?: boolean | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemAAAARecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMeta;
+  meta: RecordsBatchResponseDeletesItemAAAARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Settings for the DNS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings {
+export type RecordsBatchResponseDeletesItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponseDeletesItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponseDeletesItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponseDeletesItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponseDeletesItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponseDeletesItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponseDeletesItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponseDeletesItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponseDeletesItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponseDeletesItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponseDeletesItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponseDeletesItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponseDeletesItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponseDeletesItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings {
   /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv4Only?: boolean | null | undefined;
   /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv6Only?: boolean | null | undefined;
-  /** If enabled, causes the CNAME record to be resolved externally and the resulting address records (e.g., A and AAAA) to be returned instead of the CNAME record itself. This setting is unavailable for proxied records, since they are always flattened. */
-  flattenCname?: boolean | null | undefined;
 }
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordType = "CNAME";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMeta {
-  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
-  deadGlue?: boolean | null | undefined;
-  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
-  isGlue?: boolean | null | undefined;
-  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMetaShadowedByList
-    | null
-    | undefined;
-  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedRecordsCount?: number | null | undefined;
-}
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  /** Settings for the DNS record. */
-  settings?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings
-    | null
-    | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** A valid hostname. Must not match the record's name. */
-  content?: string | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
-  /** When the record was created. */
-  createdOn: string;
+export type RecordsBatchResponseDeletesItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsBatchResponseDeletesItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsBatchResponseDeletesItemOpenpgpkeyRecord {
+  /** Identifier. */
   id: string;
-  /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMeta;
-  /** When the record was last modified. */
-  modifiedOn: string;
-  /** Whether the record can be proxied by Cloudflare or not. */
-  proxiable: boolean;
-  /** When the record tags were last modified. Omitted if there are no tags. */
-  tagsModifiedOn?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordType = "MX";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMeta {
-  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
-  deadGlue?: boolean | null | undefined;
-  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
-  isGlue?: boolean | null | undefined;
-  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMetaShadowedByList
-    | null
-    | undefined;
-  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedRecordsCount?: number | null | undefined;
-}
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** A valid mail server hostname. */
-  content?: string | null | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
-  /** When the record was created. */
-  createdOn: string;
-  id: string;
-  /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMeta;
-  /** When the record was last modified. */
-  modifiedOn: string;
-  /** Whether the record can be proxied by Cloudflare or not. */
-  proxiable: boolean;
-  /** When the record tags were last modified. Omitted if there are no tags. */
-  tagsModifiedOn?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordType = "NS";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMeta {
-  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
-  deadGlue?: boolean | null | undefined;
-  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
-  isGlue?: boolean | null | undefined;
-  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMetaShadowedByList
-    | null
-    | undefined;
-  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedRecordsCount?: number | null | undefined;
-}
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** A valid name server host name. */
-  content?: string | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
-  /** When the record was created. */
-  createdOn: string;
-  id: string;
-  /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMeta;
-  /** When the record was last modified. */
-  modifiedOn: string;
-  /** Whether the record can be proxied by Cloudflare or not. */
-  proxiable: boolean;
-  /** When the record tags were last modified. Omitted if there are no tags. */
-  tagsModifiedOn?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordType =
-  "OPENPGPKEY";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMeta {
-  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
-  deadGlue?: boolean | null | undefined;
-  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
-  isGlue?: boolean | null | undefined;
-  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMetaShadowedByList
-    | null
-    | undefined;
-  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedRecordsCount?: number | null | undefined;
-}
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
   /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
-  content?: string | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+  content: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMeta;
+  meta: RecordsBatchResponseDeletesItemOpenpgpkeyRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsBatchResponseDeletesItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchResponseDeletesItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordType = "PTR";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMeta {
+export type RecordsBatchResponseDeletesItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemPTRRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemPTRRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Domain name pointing to the address. */
-  content?: string | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemPTRRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMeta;
+  meta: RecordsBatchResponseDeletesItemPTRRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordType = "TXT";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMeta {
+export type RecordsBatchResponseDeletesItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemTXTRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemTXTRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. Learn more at <https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/>. */
-  content?: string | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemTXTRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMeta;
+  meta: RecordsBatchResponseDeletesItemTXTRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a CAA record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData {
-  /** Flags for the CAA record. */
-  flags?: number | null | undefined;
-  /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
-  tag?: string | null | undefined;
-  /** Value of the record. This field's semantics depend on the chosen tag. */
-  value?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordType = "CAA";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMeta {
+export type RecordsBatchResponseDeletesItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemCAARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemCAARecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted CAA content. See 'data' to set CAA properties. */
-  content?: string | null | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemCAARecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMeta;
+  meta: RecordsBatchResponseDeletesItemCAARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a CERT record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData {
-  /** Algorithm. */
-  algorithm?: number | null | undefined;
-  /** Certificate. */
-  certificate?: string | null | undefined;
-  /** Key Tag. */
-  keyTag?: number | null | undefined;
-  /** Type. */
-  type?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordType = "CERT";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMeta {
+export type RecordsBatchResponseDeletesItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemCERTRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemCERTRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted CERT content. See 'data' to set CERT properties. */
-  content?: string | null | undefined;
-  /** Components of a CERT record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemCERTRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMeta;
+  meta: RecordsBatchResponseDeletesItemCERTRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a DNSKEY record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData {
-  /** Algorithm. */
-  algorithm?: number | null | undefined;
-  /** Flags. */
-  flags?: number | null | undefined;
-  /** Protocol. */
-  protocol?: number | null | undefined;
-  /** Public Key. */
-  publicKey?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordType = "DNSKEY";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMeta {
+export type RecordsBatchResponseDeletesItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemDNSKEYRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemDNSKEYRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted DNSKEY content. See 'data' to set DNSKEY properties. */
-  content?: string | null | undefined;
-  /** Components of a DNSKEY record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMeta;
+  meta: RecordsBatchResponseDeletesItemDNSKEYRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a DS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData {
-  /** Algorithm. */
-  algorithm?: number | null | undefined;
-  /** Digest. */
-  digest?: string | null | undefined;
-  /** Digest Type. */
-  digestType?: number | null | undefined;
-  /** Key Tag. */
-  keyTag?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordType = "DS";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMeta {
+export type RecordsBatchResponseDeletesItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemDSRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemDSRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted DS content. See 'data' to set DS properties. */
-  content?: string | null | undefined;
-  /** Components of a DS record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemDSRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMeta;
+  meta: RecordsBatchResponseDeletesItemDSRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a HTTPS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData {
-  /** Priority. */
-  priority?: number | null | undefined;
-  /** Target. */
-  target?: string | null | undefined;
-  /** Value. */
-  value?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordType = "HTTPS";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMeta {
+export type RecordsBatchResponseDeletesItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemHTTPSRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemHTTPSRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted HTTPS content. See 'data' to set HTTPS properties. */
-  content?: string | null | undefined;
-  /** Components of a HTTPS record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMeta;
+  meta: RecordsBatchResponseDeletesItemHTTPSRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Latitude direction. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLatDirection =
-  | "N"
-  | "S";
-/** Longitude direction. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLongDirection =
-  | "E"
-  | "W";
-/** Components of a LOC record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData {
-  /** Altitude of location in meters. */
-  altitude?: number | null | undefined;
-  /** Degrees of latitude. */
-  latDegrees?: number | null | undefined;
-  /** Latitude direction. */
-  latDirection?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLatDirection
-    | null
-    | undefined;
-  /** Minutes of latitude. */
-  latMinutes?: number | null | undefined;
-  /** Seconds of latitude. */
-  latSeconds?: number | null | undefined;
-  /** Degrees of longitude. */
-  longDegrees?: number | null | undefined;
-  /** Longitude direction. */
-  longDirection?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLongDirection
-    | null
-    | undefined;
-  /** Minutes of longitude. */
-  longMinutes?: number | null | undefined;
-  /** Seconds of longitude. */
-  longSeconds?: number | null | undefined;
-  /** Horizontal precision of location. */
-  precisionHorz?: number | null | undefined;
-  /** Vertical precision of location. */
-  precisionVert?: number | null | undefined;
-  /** Size of location in meters. */
-  size?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordType = "LOC";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMeta {
+export type RecordsBatchResponseDeletesItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemLOCRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemLOCRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted LOC content. See 'data' to set LOC properties. */
-  content?: string | null | undefined;
-  /** Components of a LOC record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemLOCRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMeta;
+  meta: RecordsBatchResponseDeletesItemLOCRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a NAPTR record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData {
-  /** Flags. */
-  flags?: string | null | undefined;
-  /** Order. */
-  order?: number | null | undefined;
-  /** Preference. */
-  preference?: number | null | undefined;
-  /** Regex. */
-  regex?: string | null | undefined;
-  /** Replacement. */
-  replacement?: string | null | undefined;
-  /** Service. */
-  service?: string | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordType = "NAPTR";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMeta {
+export type RecordsBatchResponseDeletesItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemNAPTRRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemNAPTRRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted NAPTR content. See 'data' to set NAPTR properties. */
-  content?: string | null | undefined;
-  /** Components of a NAPTR record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMeta;
+  meta: RecordsBatchResponseDeletesItemNAPTRRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a SMIMEA record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData {
-  /** Certificate. */
-  certificate?: string | null | undefined;
-  /** Matching Type. */
-  matchingType?: number | null | undefined;
-  /** Selector. */
-  selector?: number | null | undefined;
-  /** Usage. */
-  usage?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordType = "SMIMEA";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMeta {
+export type RecordsBatchResponseDeletesItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemSMIMEARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemSMIMEARecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted SMIMEA content. See 'data' to set SMIMEA properties. */
-  content?: string | null | undefined;
-  /** Components of a SMIMEA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMeta;
+  meta: RecordsBatchResponseDeletesItemSMIMEARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a SRV record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData {
-  /** The port of the service. */
-  port?: number | null | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | null | undefined;
-  /** A valid hostname. */
-  target?: string | null | undefined;
-  /** The record weight. */
-  weight?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordType = "SRV";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMeta {
+export type RecordsBatchResponseDeletesItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemSRVRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemSRVRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Priority, weight, port, and SRV target. See 'data' for setting the individual component values. */
-  content?: string | null | undefined;
-  /** Components of a SRV record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemSRVRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMeta;
+  meta: RecordsBatchResponseDeletesItemSRVRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a SSHFP record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData {
-  /** Algorithm. */
-  algorithm?: number | null | undefined;
-  /** Fingerprint. */
-  fingerprint?: string | null | undefined;
-  /** Type. */
-  type?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordType = "SSHFP";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMeta {
+export type RecordsBatchResponseDeletesItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemSSHFPRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemSSHFPRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted SSHFP content. See 'data' to set SSHFP properties. */
-  content?: string | null | undefined;
-  /** Components of a SSHFP record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMeta;
+  meta: RecordsBatchResponseDeletesItemSSHFPRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a SVCB record. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordData =
-  DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData;
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordType = "SVCB";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMeta {
+export type RecordsBatchResponseDeletesItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemSVCBRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemSVCBRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted SVCB content. See 'data' to set SVCB properties. */
-  content?: string | null | undefined;
-  /** Components of a SVCB record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemSVCBRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMeta;
+  meta: RecordsBatchResponseDeletesItemSVCBRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a TLSA record. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordData =
-  DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData;
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordType = "TLSA";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMeta {
+export type RecordsBatchResponseDeletesItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemTLSARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemTLSARecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted TLSA content. See 'data' to set TLSA properties. */
-  content?: string | null | undefined;
-  /** Components of a TLSA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemTLSARecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMeta;
+  meta: RecordsBatchResponseDeletesItemTLSARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-/** Components of a URI record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData {
-  /** The record content. */
-  target?: string | null | undefined;
-  /** The record weight. */
-  weight?: number | null | undefined;
-}
-/** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordType = "URI";
-/** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMetaShadowedByList =
-  Array<string>;
-/** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMeta {
+export type RecordsBatchResponseDeletesItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponseDeletesItemURIRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: RecordsBatchResponseDeletesItemURIRecordMetaShadowedByList | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord {
-  comment?: string | null | undefined;
-  name: string;
-  proxied?: boolean | null | undefined;
-  settings?: DnsRecordsSettings | null | undefined;
-  tags?: DnsRecordsTags | null | undefined;
-  ttl: DnsRecordsTtl;
-  /** Formatted URI content. See 'data' to set URI properties. */
-  content?: string | null | undefined;
-  /** Components of a URI record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData | null | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | null | undefined;
-  /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordType;
-  /** When the record comment was last modified. Omitted if there is no comment. */
-  commentModifiedOn?: string | null | undefined;
+export interface RecordsBatchResponseDeletesItemURIRecord {
+  /** Identifier. */
+  id: string;
   /** When the record was created. */
   createdOn: string;
-  id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMeta;
+  meta: RecordsBatchResponseDeletesItemURIRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
   proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-export type DnsRecordsDnsRecordResponse =
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord;
-export type BatchRecordResponseDeletesList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePatchesList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePostsList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePutsList = Array<DnsRecordsDnsRecordResponse>;
+export type RecordsBatchResponseDeletesItem =
+  | RecordsBatchResponseDeletesItemARecord
+  | RecordsBatchResponseDeletesItemAAAARecord
+  | RecordsBatchResponseDeletesItemCNAMERecord
+  | RecordsBatchResponseDeletesItemMXRecord
+  | RecordsBatchResponseDeletesItemNSRecord
+  | RecordsBatchResponseDeletesItemOpenpgpkeyRecord
+  | RecordsBatchResponseDeletesItemPTRRecord
+  | RecordsBatchResponseDeletesItemTXTRecord
+  | RecordsBatchResponseDeletesItemCAARecord
+  | RecordsBatchResponseDeletesItemCERTRecord
+  | RecordsBatchResponseDeletesItemDNSKEYRecord
+  | RecordsBatchResponseDeletesItemDSRecord
+  | RecordsBatchResponseDeletesItemHTTPSRecord
+  | RecordsBatchResponseDeletesItemLOCRecord
+  | RecordsBatchResponseDeletesItemNAPTRRecord
+  | RecordsBatchResponseDeletesItemSMIMEARecord
+  | RecordsBatchResponseDeletesItemSRVRecord
+  | RecordsBatchResponseDeletesItemSSHFPRecord
+  | RecordsBatchResponseDeletesItemSVCBRecord
+  | RecordsBatchResponseDeletesItemTLSARecord
+  | RecordsBatchResponseDeletesItemURIRecord;
+export type RecordsBatchResponseDeletesList = Array<RecordsBatchResponseDeletesItem>;
+export type RecordsBatchResponsePatchesItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchResponsePatchesItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsBatchResponsePatchesItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsBatchResponsePatchesItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsBatchResponsePatchesItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchResponsePatchesItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePatchesItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePatchesItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePatchesItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePatchesItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePatchesItem =
+  | RecordsBatchResponsePatchesItemARecord
+  | RecordsBatchResponsePatchesItemAAAARecord
+  | RecordsBatchResponsePatchesItemCNAMERecord
+  | RecordsBatchResponsePatchesItemMXRecord
+  | RecordsBatchResponsePatchesItemNSRecord
+  | RecordsBatchResponsePatchesItemOpenpgpkeyRecord
+  | RecordsBatchResponsePatchesItemPTRRecord
+  | RecordsBatchResponsePatchesItemTXTRecord
+  | RecordsBatchResponsePatchesItemCAARecord
+  | RecordsBatchResponsePatchesItemCERTRecord
+  | RecordsBatchResponsePatchesItemDNSKEYRecord
+  | RecordsBatchResponsePatchesItemDSRecord
+  | RecordsBatchResponsePatchesItemHTTPSRecord
+  | RecordsBatchResponsePatchesItemLOCRecord
+  | RecordsBatchResponsePatchesItemNAPTRRecord
+  | RecordsBatchResponsePatchesItemSMIMEARecord
+  | RecordsBatchResponsePatchesItemSRVRecord
+  | RecordsBatchResponsePatchesItemSSHFPRecord
+  | RecordsBatchResponsePatchesItemSVCBRecord
+  | RecordsBatchResponsePatchesItemTLSARecord
+  | RecordsBatchResponsePatchesItemURIRecord;
+export type RecordsBatchResponsePatchesList = Array<RecordsBatchResponsePatchesItem>;
+export type RecordsBatchResponsePostsItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsBatchResponsePostsItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchResponsePostsItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsBatchResponsePostsItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsBatchResponsePostsItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsBatchResponsePostsItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchResponsePostsItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePostsItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePostsItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePostsItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePostsItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePostsItem =
+  | RecordsBatchResponsePostsItemARecord
+  | RecordsBatchResponsePostsItemAAAARecord
+  | RecordsBatchResponsePostsItemCNAMERecord
+  | RecordsBatchResponsePostsItemMXRecord
+  | RecordsBatchResponsePostsItemNSRecord
+  | RecordsBatchResponsePostsItemOpenpgpkeyRecord
+  | RecordsBatchResponsePostsItemPTRRecord
+  | RecordsBatchResponsePostsItemTXTRecord
+  | RecordsBatchResponsePostsItemCAARecord
+  | RecordsBatchResponsePostsItemCERTRecord
+  | RecordsBatchResponsePostsItemDNSKEYRecord
+  | RecordsBatchResponsePostsItemDSRecord
+  | RecordsBatchResponsePostsItemHTTPSRecord
+  | RecordsBatchResponsePostsItemLOCRecord
+  | RecordsBatchResponsePostsItemNAPTRRecord
+  | RecordsBatchResponsePostsItemSMIMEARecord
+  | RecordsBatchResponsePostsItemSRVRecord
+  | RecordsBatchResponsePostsItemSSHFPRecord
+  | RecordsBatchResponsePostsItemSVCBRecord
+  | RecordsBatchResponsePostsItemTLSARecord
+  | RecordsBatchResponsePostsItemURIRecord;
+export type RecordsBatchResponsePostsList = Array<RecordsBatchResponsePostsItem>;
+export type RecordsBatchResponsePutsItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsBatchResponsePutsItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsBatchResponsePutsItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsBatchResponsePutsItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsBatchResponsePutsItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsBatchResponsePutsItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsBatchResponsePutsItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsBatchResponsePutsItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsBatchResponsePutsItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsBatchResponsePutsItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsBatchResponsePutsItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsBatchResponsePutsItem =
+  | RecordsBatchResponsePutsItemARecord
+  | RecordsBatchResponsePutsItemAAAARecord
+  | RecordsBatchResponsePutsItemCNAMERecord
+  | RecordsBatchResponsePutsItemMXRecord
+  | RecordsBatchResponsePutsItemNSRecord
+  | RecordsBatchResponsePutsItemOpenpgpkeyRecord
+  | RecordsBatchResponsePutsItemPTRRecord
+  | RecordsBatchResponsePutsItemTXTRecord
+  | RecordsBatchResponsePutsItemCAARecord
+  | RecordsBatchResponsePutsItemCERTRecord
+  | RecordsBatchResponsePutsItemDNSKEYRecord
+  | RecordsBatchResponsePutsItemDSRecord
+  | RecordsBatchResponsePutsItemHTTPSRecord
+  | RecordsBatchResponsePutsItemLOCRecord
+  | RecordsBatchResponsePutsItemNAPTRRecord
+  | RecordsBatchResponsePutsItemSMIMEARecord
+  | RecordsBatchResponsePutsItemSRVRecord
+  | RecordsBatchResponsePutsItemSSHFPRecord
+  | RecordsBatchResponsePutsItemSVCBRecord
+  | RecordsBatchResponsePutsItemTLSARecord
+  | RecordsBatchResponsePutsItemURIRecord;
+export type RecordsBatchResponsePutsList = Array<RecordsBatchResponsePutsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BatchRecordResponse {
-  deletes?: BatchRecordResponseDeletesList | null | undefined;
-  patches?: BatchRecordResponsePatchesList | null | undefined;
-  posts?: BatchRecordResponsePostsList | null | undefined;
-  puts?: BatchRecordResponsePutsList | null | undefined;
+  deletes?: RecordsBatchResponseDeletesList | null | undefined;
+  patches?: RecordsBatchResponsePatchesList | null | undefined;
+  posts?: RecordsBatchResponsePostsList | null | undefined;
+  puts?: RecordsBatchResponsePutsList | null | undefined;
 }
-/** Record type. */
-export type CreateRecordRequestType =
+export type RecordsCreateRequestType =
   | "A"
   | "AAAA"
   | "CNAME"
@@ -2194,194 +3588,1149 @@ export type CreateRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
-/** Components of a record whose content is structured: one arm per record type. */
-export type DnsRecordsRecordInputData =
-  | DnsRecordsCAARecordInputData
-  | DnsRecordsCERTRecordInputData
-  | DnsRecordsDNSKEYRecordInputData
-  | DnsRecordsDSRecordInputData
-  | DnsRecordsHTTPSRecordInputData
-  | DnsRecordsLOCRecordInputData
-  | DnsRecordsNAPTRRecordInputData
-  | DnsRecordsSMIMEARecordInputData
-  | DnsRecordsSRVRecordInputData
-  | DnsRecordsSSHFPRecordInputData
-  | DnsRecordsHTTPSRecordInputData
-  | DnsRecordsSMIMEARecordInputData
-  | DnsRecordsURIRecordInputData;
+export type RecordsCreateRequestSettingsARecord =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsCreateRequestSettingsCNAMERecord =
+  RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsCreateRequestSettings =
+  | RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings
+  | RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsCreateRequestTagsList = Array<string>;
+export type RecordsCreateRequestDataCAARecord = RecordsBatchRequestPostsItemCAARecordData;
+export type RecordsCreateRequestDataCERTRecord = RecordsBatchRequestPostsItemCERTRecordData;
+export type RecordsCreateRequestDataDNSKEYRecord = RecordsBatchRequestPostsItemDNSKEYRecordData;
+export type RecordsCreateRequestDataDSRecord = RecordsBatchRequestPostsItemDSRecordData;
+export type RecordsCreateRequestDataHTTPSRecord = RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsCreateRequestDataLOCRecordLatDirection = "N" | "S";
+export type RecordsCreateRequestDataLOCRecordLongDirection = "E" | "W";
+export interface RecordsCreateRequestDataLOCRecord {
+  /** Altitude of location in meters. */
+  altitude?: number | undefined;
+  /** Degrees of latitude. */
+  latDegrees?: number | undefined;
+  /** Latitude direction. */
+  latDirection?: RecordsCreateRequestDataLOCRecordLatDirection | (string & {}) | undefined;
+  /** Minutes of latitude. */
+  latMinutes?: number | undefined;
+  /** Seconds of latitude. */
+  latSeconds?: number | undefined;
+  /** Degrees of longitude. */
+  longDegrees?: number | undefined;
+  /** Longitude direction. */
+  longDirection?: RecordsCreateRequestDataLOCRecordLongDirection | (string & {}) | undefined;
+  /** Minutes of longitude. */
+  longMinutes?: number | undefined;
+  /** Seconds of longitude. */
+  longSeconds?: number | undefined;
+  /** Horizontal precision of location. */
+  precisionHorz?: number | undefined;
+  /** Vertical precision of location. */
+  precisionVert?: number | undefined;
+  /** Size of location in meters. */
+  size?: number | undefined;
+}
+export type RecordsCreateRequestDataNAPTRRecord = RecordsBatchRequestPostsItemNAPTRRecordData;
+export type RecordsCreateRequestDataSMIMEARecord = RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsCreateRequestDataSRVRecord = RecordsBatchRequestPostsItemSRVRecordData;
+export type RecordsCreateRequestDataSSHFPRecord = RecordsBatchRequestPostsItemSSHFPRecordData;
+export type RecordsCreateRequestDataURIRecord = RecordsBatchRequestPostsItemURIRecordData;
+export type RecordsCreateRequestData =
+  | RecordsBatchRequestPostsItemCAARecordData
+  | RecordsBatchRequestPostsItemCERTRecordData
+  | RecordsBatchRequestPostsItemDNSKEYRecordData
+  | RecordsBatchRequestPostsItemDSRecordData
+  | RecordsBatchRequestPostsItemHTTPSRecordData
+  | RecordsCreateRequestDataLOCRecord
+  | RecordsBatchRequestPostsItemNAPTRRecordData
+  | RecordsBatchRequestPostsItemSMIMEARecordData
+  | RecordsBatchRequestPostsItemSRVRecordData
+  | RecordsBatchRequestPostsItemSSHFPRecordData
+  | RecordsBatchRequestPostsItemURIRecordData;
 export interface CreateRecordRequest {
   /** Identifier. */
   zoneId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsCreateRequestType | (string & {});
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: CreateRecordRequestType | (string & {}) | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsCreateRequestSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsCreateRequestTagsList | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
-  data?: DnsRecordsRecordInputData | undefined;
+  /** Components of a CAA record. */
+  data?: RecordsCreateRequestData | undefined;
 }
-export type CreateRecordResponse = DnsRecordsDnsRecordResponse;
-/** The list of zones linked to this view. */
-export type DnsSettingsZones = Array<string>;
+export type RecordsCreateResultARecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeA = "A";
+export type DnsRecordTagsList = Array<string>;
+export interface RecordsCreateResultARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeAAAA = "AAAA";
+export interface RecordsCreateResultAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeAAAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeCNAME = "CNAME";
+export interface RecordsCreateResultCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCNAME;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeMX = "MX";
+export interface RecordsCreateResultMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeMX;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeNS = "NS";
+export interface RecordsCreateResultNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsCreateResultOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsCreateResultOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsCreateResultOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsCreateResultOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsCreateResultOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsCreateResultOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsCreateResultPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypePTR = "PTR";
+export interface RecordsCreateResultPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypePTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeTXT = "TXT";
+export interface RecordsCreateResultTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTXT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeCAA = "CAA";
+export interface RecordsCreateResultCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeCERT = "CERT";
+export interface RecordsCreateResultCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCERT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeDNSKEY = "DNSKEY";
+export interface RecordsCreateResultDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDNSKEY;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeDS = "DS";
+export interface RecordsCreateResultDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeHTTPS = "HTTPS";
+export interface RecordsCreateResultHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeHTTPS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeLOC = "LOC";
+export interface RecordsCreateResultLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeLOC;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeNAPTR = "NAPTR";
+export interface RecordsCreateResultNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNAPTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeSMIMEA = "SMIMEA";
+export interface RecordsCreateResultSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSMIMEA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeSRV = "SRV";
+export interface RecordsCreateResultSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSRV;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeSSHFP = "SSHFP";
+export interface RecordsCreateResultSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSSHFP;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeSVCB = "SVCB";
+export interface RecordsCreateResultSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSVCB;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeTLSA = "TLSA";
+export interface RecordsCreateResultTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTLSA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResultURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsCreateResultURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsCreateResultURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type DnsRecordTypeURI = "URI";
+export interface RecordsCreateResultURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsCreateResultURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeURI;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsCreateResult =
+  | RecordsCreateResultARecord
+  | RecordsCreateResultAAAARecord
+  | RecordsCreateResultCNAMERecord
+  | RecordsCreateResultMXRecord
+  | RecordsCreateResultNSRecord
+  | RecordsCreateResultOpenpgpkeyRecord
+  | RecordsCreateResultPTRRecord
+  | RecordsCreateResultTXTRecord
+  | RecordsCreateResultCAARecord
+  | RecordsCreateResultCERTRecord
+  | RecordsCreateResultDNSKEYRecord
+  | RecordsCreateResultDSRecord
+  | RecordsCreateResultHTTPSRecord
+  | RecordsCreateResultLOCRecord
+  | RecordsCreateResultNAPTRRecord
+  | RecordsCreateResultSMIMEARecord
+  | RecordsCreateResultSRVRecord
+  | RecordsCreateResultSSHFPRecord
+  | RecordsCreateResultSVCBRecord
+  | RecordsCreateResultTLSARecord
+  | RecordsCreateResultURIRecord;
+export type CreateRecordResponse = RecordsCreateResult;
+export type SettingsAccountViewsCreateRequestZonesList = Array<string>;
 export interface CreateSettingAccountViewRequest {
   /** Identifier. */
   accountId: string;
+  /** The name of the view. */
   name: string;
-  zones: DnsSettingsZones;
+  /** The list of zones linked to this view. */
+  zones: SettingsAccountViewsCreateRequestZonesList;
 }
+export type SettingsAccountViewsCreateResponseZonesList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSettingAccountViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
+  /** Identifier. */
   id: string;
-}
-export interface DnsSettingsNameserverSetCreateMember {
-  ipCount?: number | undefined;
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
   name: string;
+  /** The list of zones linked to this view. */
+  zones: SettingsAccountViewsCreateResponseZonesList;
 }
-/** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
+export interface CreateSettingsAccountNameserverSetRequestNameserversItem {
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+  /** Number of IPv4 addresses and number of IPv6 addresses to allocate to this nameserver. All nameservers in an Advanced nameserver set must use the same value. */
+  ipCount?: number | undefined;
+}
 export type CreateSettingsAccountNameserverSetRequestNameserversList =
-  Array<DnsSettingsNameserverSetCreateMember>;
+  Array<CreateSettingsAccountNameserverSetRequestNameserversItem>;
 export interface CreateSettingsAccountNameserverSetRequest {
   /** Identifier. */
   accountId: string;
-  /** Whether to allocate the nameservers from distinct Advanced anycast groups. */
-  advanced?: boolean | undefined;
-  ipSet?: number | undefined;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
   name: string;
   /** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
   nameservers: CreateSettingsAccountNameserverSetRequestNameserversList;
+  /** Whether to allocate the nameservers from distinct Advanced anycast groups. */
+  advanced?: boolean | undefined;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet?: number | undefined;
 }
-/** IPv4 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv4Addresses = Array<string>;
-/** IPv6 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv6Addresses = Array<string>;
-export interface DnsSettingsNameserverSetResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List =
+  Array<string>;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List =
+  Array<string>;
+export interface CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List;
+  /** A unique lowercase Punycode nameserver name within the set. */
   name: string;
 }
-export type DnsSettingsNameserverSetStandardResponseNameserversList =
-  Array<DnsSettingsNameserverSetResponseMember>;
-export interface DnsSettingsNameserverSetStandardResponse {
-  /** When the nameserver set was created. */
-  createdOn: string;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversList =
+  Array<CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem>;
+export interface CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse {
+  /** Identifier for a nameserver set. */
   id: string;
-  ipSet: number;
-  name: string;
   /** Whether the nameserver set uses Advanced anycast groups. */
   advanced: boolean;
-  nameservers: DnsSettingsNameserverSetStandardResponseNameserversList;
-}
-export type DnsSettingsNameserverSetAddressGroupsItem = "a" | "b" | "c";
-/** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
-export type DnsSettingsNameserverSetAddressGroups =
-  Array<DnsSettingsNameserverSetAddressGroupsItem>;
-export interface DnsSettingsNameserverSetAdvancedResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv4Groups: DnsSettingsNameserverSetAddressGroups;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
-  ipv6Groups: DnsSettingsNameserverSetAddressGroups;
-  name: string;
-}
-export type DnsSettingsNameserverSetAdvancedResponseNameserversList =
-  Array<DnsSettingsNameserverSetAdvancedResponseMember>;
-export interface DnsSettingsNameserverSetAdvancedResponse {
   /** When the nameserver set was created. */
   createdOn: string;
-  id: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
   ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
   name: string;
+  nameservers: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversList;
+}
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List =
+  Array<string>;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList =
+  Array<CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem>;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List =
+  Array<string>;
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList =
+  Array<CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem>;
+export interface CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv4Groups: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv6Groups: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversList =
+  Array<CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem>;
+export interface CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
   /** Whether the nameserver set uses Advanced anycast groups. */
   advanced: boolean;
-  nameservers: DnsSettingsNameserverSetAdvancedResponseNameserversList;
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  nameservers: CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversList;
 }
-export type DnsSettingsNameserverSetResponse =
-  | DnsSettingsNameserverSetStandardResponse
-  | DnsSettingsNameserverSetAdvancedResponse;
-export type CreateSettingsAccountNameserverSetResponse = DnsSettingsNameserverSetResponse;
+export type CreateSettingsAccountNameserverSetResult =
+  | CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse
+  | CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse;
+export type CreateSettingsAccountNameserverSetResponse = CreateSettingsAccountNameserverSetResult;
 export interface CreateZoneTransferAclRequest {
   accountId: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface CreateZoneTransferForceAxfrRequest {
   zoneId: string;
 }
 export type CreateZoneTransferForceAxfrResponse = string;
-/** A list of peer tags. */
-export type SecondaryDnsPeersInput = Array<string>;
+export type ZoneTransfersIncomingCreateRequestPeersList = Array<string>;
 export interface CreateZoneTransferIncomingRequest {
   zoneId: string;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds: number;
+  /** Zone name. */
   name: string;
-  peers: SecondaryDnsPeersInput;
+  /** A list of peer tags. */
+  peers: ZoneTransfersIncomingCreateRequestPeersList;
 }
-/** A list of peer tags. */
-export type SecondaryDnsPeers = Array<string>;
+export type ZoneTransfersIncomingCreateResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneTransferIncomingResponse {
-  autoRefreshSeconds?: number | null | undefined;
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
+  autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersIncomingCreateResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
+export type ZoneTransfersOutgoingCreateRequestPeersList = Array<string>;
 export interface CreateZoneTransferOutgoingRequest {
   zoneId: string;
+  /** Zone name. */
   name: string;
-  peers: SecondaryDnsPeersInput;
+  /** A list of peer tags. */
+  peers: ZoneTransfersOutgoingCreateRequestPeersList;
 }
+export type ZoneTransfersOutgoingCreateResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneTransferOutgoingResponse {
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersOutgoingCreateResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface CreateZoneTransferPeerRequest {
   accountId: string;
+  /** The name of the peer. */
   name: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneTransferPeerResponse {
   id: string;
-  ip?: string | null | undefined;
-  ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
+  ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
+  ixfrEnable?: boolean | null | undefined;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface CreateZoneTransferTsigRequest {
   accountId: string;
+  /** TSIG algorithm. */
   algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateZoneTransferTsigResponse {
-  algo: string;
   id: string;
+  /** TSIG algorithm. */
+  algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
 export interface DeleteDnssecRequest {
@@ -2395,7 +4744,9 @@ export interface DeleteRecordRequest {
   /** Identifier. */
   dnsRecordId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRecordResponse {
+  /** Identifier. */
   id?: string | null | undefined;
 }
 export interface DeleteSettingAccountViewRequest {
@@ -2404,7 +4755,9 @@ export interface DeleteSettingAccountViewRequest {
   /** Identifier. */
   viewId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingAccountViewResponse {
+  /** Identifier. */
   id?: string | null | undefined;
 }
 export interface DeleteSettingsAccountNameserverSetRequest {
@@ -2413,25 +4766,30 @@ export interface DeleteSettingsAccountNameserverSetRequest {
   /** Identifier for a nameserver set. */
   nameserverSetId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSettingsAccountNameserverSetResponse {
+  /** Identifier for a nameserver set. */
   id: string;
 }
 export interface DeleteZoneTransferAclRequest {
   accountId: string;
   aclId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteZoneTransferAclResponse {
   id?: string | null | undefined;
 }
 export interface DeleteZoneTransferIncomingRequest {
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteZoneTransferIncomingResponse {
   id?: string | null | undefined;
 }
 export interface DeleteZoneTransferOutgoingRequest {
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteZoneTransferOutgoingResponse {
   id?: string | null | undefined;
 }
@@ -2439,6 +4797,7 @@ export interface DeleteZoneTransferPeerRequest {
   accountId: string;
   peerId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteZoneTransferPeerResponse {
   id?: string | null | undefined;
 }
@@ -2446,6 +4805,7 @@ export interface DeleteZoneTransferTsigRequest {
   accountId: string;
   tsigId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteZoneTransferTsigResponse {
   id?: string | null | undefined;
 }
@@ -2453,58 +4813,61 @@ export interface DisableZoneTransferOutgoingRequest {
   zoneId: string;
 }
 export type DisableZoneTransferOutgoingResponse = string;
-export interface DomainconnectGetDomainSettingsRequest {
-  /** Domain name. */
-  domain: string;
-}
-export type DomainconnectGetDomainSettingsResponseBodyMap = { [key: string]: unknown | undefined };
-export type DomainconnectGetDomainSettingsResponse = DomainconnectGetDomainSettingsResponseBodyMap;
-export interface DomainconnectGetProviderConfigurationRequest {
-  /** Provider ID. */
-  provider: string;
-  /** Service ID. */
-  service: string;
-  /** Account ID. */
-  account: string;
-}
-export type DomainConnectTemplateSpecAccountTagsList = Array<string>;
-export interface DomainConnectTemplateSpec {
-  accountTags?: DomainConnectTemplateSpecAccountTagsList | null | undefined;
-  proxied?: boolean | null | undefined;
-  status?: number | null | undefined;
-}
-export interface DomainConnectNeededByStratus {
-  logo?: string | null | undefined;
-  template?: unknown | null | undefined;
-  templateSpec?: DomainConnectTemplateSpec | null | undefined;
-}
-export interface DomainconnectGetProviderTemplateRequest {
-  /** Provider name. */
-  provider: string;
-  /** Service name. */
-  service: string;
-  /** Dump raw template. */
-  dump?: string | undefined;
-}
-export type DomainconnectGetProviderTemplateResponseBodyMap = {
-  [key: string]: unknown | undefined;
-};
-export type DomainconnectGetProviderTemplateResponse =
-  DomainconnectGetProviderTemplateResponseBodyMap;
-export interface DomainconnectPostVerifyRequest {
-  domain?: string | undefined;
-  hash?: string | undefined;
-  sig?: string | undefined;
-}
-export interface DomainConnectHttpStatus {
-  status?: string | null | undefined;
-}
 export interface EnableZoneTransferOutgoingRequest {
   zoneId: string;
 }
 export type EnableZoneTransferOutgoingResponse = string;
-/** Record type. */
-export type DnsRecordsType =
+export interface RecordsExportRequestComment {
+  /** If this parameter is present, only records *without* a comment are returned. */
+  absent?: string | undefined;
+  /** Substring of the DNS record comment. Comment filters are case-insensitive. */
+  contains?: string | undefined;
+  /** Suffix of the DNS record comment. Comment filters are case-insensitive. */
+  endswith?: string | undefined;
+  /** Exact value of the DNS record comment. Comment filters are case-insensitive. */
+  exact?: string | undefined;
+  /** If this parameter is present, only records *with* a comment are returned. */
+  present?: string | undefined;
+  /** Prefix of the DNS record comment. Comment filters are case-insensitive. */
+  startswith?: string | undefined;
+}
+export interface RecordsExportRequestContent {
+  /** Substring of the DNS record content. Content filters are case-insensitive. */
+  contains?: string | undefined;
+  /** Suffix of the DNS record content. Content filters are case-insensitive. */
+  endswith?: string | undefined;
+  /** Exact value of the DNS record content. Content filters are case-insensitive. */
+  exact?: string | undefined;
+  /** Prefix of the DNS record content. Content filters are case-insensitive. */
+  startswith?: string | undefined;
+}
+export type RecordsExportRequestMatch = "any" | "all";
+export interface RecordsExportRequestName {
+  /** Substring of the DNS record name. Name filters are case-insensitive. */
+  contains?: string | undefined;
+  /** Suffix of the DNS record name. Name filters are case-insensitive. */
+  endswith?: string | undefined;
+  /** Exact value of the DNS record name. Name filters are case-insensitive. */
+  exact?: string | undefined;
+  /** Prefix of the DNS record name. Name filters are case-insensitive. */
+  startswith?: string | undefined;
+}
+export interface RecordsExportRequestTag {
+  /** Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive. */
+  absent?: string | undefined;
+  /** A tag and value, of the form `&lt;tag-name&gt;:&lt;tag-value&gt;`. The API will only return DNS records that have a tag named `&lt;tag-name&gt;` whose value contains `&lt;tag-value&gt;`. Tag filters are case-insensitive. */
+  contains?: string | undefined;
+  /** A tag and value, of the form `&lt;tag-name&gt;:&lt;tag-value&gt;`. The API will only return DNS records that have a tag named `&lt;tag-name&gt;` whose value ends with `&lt;tag-value&gt;`. Tag filters are case-insensitive. */
+  endswith?: string | undefined;
+  /** A tag and value, of the form `&lt;tag-name&gt;:&lt;tag-value&gt;`. The API will only return DNS records that have a tag named `&lt;tag-name&gt;` whose value is `&lt;tag-value&gt;`. Tag filters are case-insensitive. */
+  exact?: string | undefined;
+  /** Name of a tag which must be present on the DNS record. Tag filters are case-insensitive. */
+  present?: string | undefined;
+  /** A tag and value, of the form `&lt;tag-name&gt;:&lt;tag-value&gt;`. The API will only return DNS records that have a tag named `&lt;tag-name&gt;` whose value starts with `&lt;tag-value&gt;`. Tag filters are case-insensitive. */
+  startswith?: string | undefined;
+}
+export type RecordsExportRequestTagMatch = "any" | "all";
+export type RecordsExportRequestType =
   | "A"
   | "AAAA"
   | "CAA"
@@ -2526,83 +4889,31 @@ export type DnsRecordsType =
   | "TLSA"
   | "TXT"
   | "URI";
-/** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
-export type DnsRecordsMatch = "any" | "all";
-/** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-export type DnsRecordsTagMatch = "any" | "all";
-export interface ExportRecordRequestName {
-  /** Exact value of the DNS record name. Name filters are case-insensitive. */
-  exact?: string | undefined;
-  /** Substring of the DNS record name. Name filters are case-insensitive. */
-  contains?: string | undefined;
-  /** Prefix of the DNS record name. Name filters are case-insensitive. */
-  startswith?: string | undefined;
-  /** Suffix of the DNS record name. Name filters are case-insensitive. */
-  endswith?: string | undefined;
-}
-export interface ExportRecordRequestContent {
-  /** Exact value of the DNS record content. Content filters are case-insensitive. */
-  exact?: string | undefined;
-  /** Substring of the DNS record content. Content filters are case-insensitive. */
-  contains?: string | undefined;
-  /** Prefix of the DNS record content. Content filters are case-insensitive. */
-  startswith?: string | undefined;
-  /** Suffix of the DNS record content. Content filters are case-insensitive. */
-  endswith?: string | undefined;
-}
-export interface ExportRecordRequestComment {
-  /** If this parameter is present, only records *with* a comment are returned. */
-  present?: string | undefined;
-  /** If this parameter is present, only records *without* a comment are returned. */
-  absent?: string | undefined;
-  /** Exact value of the DNS record comment. Comment filters are case-insensitive. */
-  exact?: string | undefined;
-  /** Substring of the DNS record comment. Comment filters are case-insensitive. */
-  contains?: string | undefined;
-  /** Prefix of the DNS record comment. Comment filters are case-insensitive. */
-  startswith?: string | undefined;
-  /** Suffix of the DNS record comment. Comment filters are case-insensitive. */
-  endswith?: string | undefined;
-}
-export interface ExportRecordRequestTag {
-  /** Name of a tag which must be present on the DNS record. Tag filters are case-insensitive. */
-  present?: string | undefined;
-  /** Name of a tag which must *not* be present on the DNS record. Tag filters are case-insensitive. */
-  absent?: string | undefined;
-  /** A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value is `<tag-value>`. Tag filters are case-insensitive. */
-  exact?: string | undefined;
-  /** A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value contains `<tag-value>`. Tag filters are case-insensitive. */
-  contains?: string | undefined;
-  /** A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value starts with `<tag-value>`. Tag filters are case-insensitive. */
-  startswith?: string | undefined;
-  /** A tag and value, of the form `<tag-name>:<tag-value>`. The API will only return DNS records that have a tag named `<tag-name>` whose value ends with `<tag-value>`. Tag filters are case-insensitive. */
-  endswith?: string | undefined;
-}
 export interface ExportRecordRequest {
   /** Identifier. */
   zoneId: string;
+  comment?: RecordsExportRequestComment | undefined;
+  content?: RecordsExportRequestContent | undefined;
   /** Whether to add the SOA and assigned apex NS records independently of the record filters. Set to `false` to export only matching stored records. Matching stored SOA and NS records are still exported. */
   includeGeneratedRecords?: boolean | undefined;
-  /** Record type. */
-  type?: DnsRecordsType | (string & {}) | undefined;
-  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
-  proxied?: boolean | undefined;
-  /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
-  match?: DnsRecordsMatch | (string & {}) | undefined;
-  /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
-  search?: string | undefined;
-  /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-  tagMatch?: DnsRecordsTagMatch | (string & {}) | undefined;
   /** Set to `true` to enable the `shadowed_by_name` filter. This does not add shadow metadata to the BIND output. */
   includeShadowMetadata?: boolean | undefined;
+  /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
+  match?: RecordsExportRequestMatch | (string & {}) | undefined;
+  name?: RecordsExportRequestName | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
+  search?: string | undefined;
   /** Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedByName?: string | undefined;
   /** Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowingName?: string | undefined;
-  name?: ExportRecordRequestName | undefined;
-  content?: ExportRecordRequestContent | undefined;
-  comment?: ExportRecordRequestComment | undefined;
-  tag?: ExportRecordRequestTag | undefined;
+  tag?: RecordsExportRequestTag | undefined;
+  /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
+  tagMatch?: RecordsExportRequestTagMatch | (string & {}) | undefined;
+  /** Record type. */
+  type?: RecordsExportRequestType | (string & {}) | undefined;
 }
 export interface ExportRecordResponse {}
 export interface ForceNotifyZoneTransferOutgoingRequest {
@@ -2612,68 +4923,66 @@ export type ForceNotifyZoneTransferOutgoingResponse = string;
 export interface GetAnalyticReportRequest {
   /** Identifier. */
   zoneId: string;
-  /** A comma-separated list of metrics to query. */
-  metrics?: string | undefined;
   /** A comma-separated list of dimensions to group results by. */
   dimensions?: string | undefined;
-  /** Start date and time of requesting data period in ISO 8601 format. */
-  since?: string | undefined;
-  /** End date and time of requesting data period in ISO 8601 format. */
-  until?: string | undefined;
-  /** Limit number of returned metrics. */
-  limit?: number | undefined;
-  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: string | undefined;
   /** Segmentation filter in 'attribute operator value' format. */
   filters?: string | undefined;
+  /** Limit number of returned metrics. */
+  limit?: number | undefined;
+  /** A comma-separated list of metrics to query. */
+  metrics?: string | undefined;
+  /** Start date and time of requesting data period in ISO 8601 format. */
+  since?: string | undefined;
+  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: string | undefined;
+  /** End date and time of requesting data period in ISO 8601 format. */
+  until?: string | undefined;
 }
-/** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-export type GetAnalyticReportResponseDataItemDimensionsList = Array<string>;
-/** Array with one item per requested metric. Each item is a single value. */
-export type GetAnalyticReportResponseDataItemMetricsList = Array<number>;
-export interface GetAnalyticReportResponseDataItem {
+export type AnalyticsReportsGetResponseDataItemDimensionsList = Array<string>;
+export type AnalyticsReportsGetResponseDataItemMetricsList = Array<number>;
+export interface AnalyticsReportsGetResponseDataItem {
   /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: GetAnalyticReportResponseDataItemDimensionsList;
+  dimensions: AnalyticsReportsGetResponseDataItemDimensionsList;
   /** Array with one item per requested metric. Each item is a single value. */
-  metrics: GetAnalyticReportResponseDataItemMetricsList;
+  metrics: AnalyticsReportsGetResponseDataItemMetricsList;
 }
-/** Array with one row per combination of dimension values. */
-export type GetAnalyticReportResponseDataList = Array<GetAnalyticReportResponseDataItem>;
-/** Array of dimension names. */
-export type DnsAnalyticsQueryDimensionsList = Array<string>;
-/** Array of metric names. */
-export type DnsAnalyticsQueryMetricsList = Array<string>;
-/** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-export type DnsAnalyticsQuerySortList = Array<string>;
-export interface DnsAnalyticsQuery {
+export type AnalyticsReportsGetResponseDataList = Array<AnalyticsReportsGetResponseDataItem>;
+export type AnalyticsReportsGetResponseQueryDimensionsList = Array<string>;
+export type AnalyticsReportsGetResponseQueryMetricsList = Array<string>;
+export type AnalyticsReportsGetResponseQuerySortList = Array<string>;
+export interface AnalyticsReportsGetResponseQuery {
   /** Array of dimension names. */
-  dimensions: DnsAnalyticsQueryDimensionsList;
-  filters?: string | null | undefined;
+  dimensions: AnalyticsReportsGetResponseQueryDimensionsList;
+  /** Limit number of returned metrics. */
   limit: number;
   /** Array of metric names. */
-  metrics: DnsAnalyticsQueryMetricsList;
+  metrics: AnalyticsReportsGetResponseQueryMetricsList;
+  /** Start date and time of requesting data period in ISO 8601 format. */
   since: string;
-  /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: DnsAnalyticsQuerySortList | null | undefined;
+  /** End date and time of requesting data period in ISO 8601 format. */
   until: string;
+  /** Segmentation filter in 'attribute operator value' format. */
+  filters?: string | null | undefined;
+  /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: AnalyticsReportsGetResponseQuerySortList | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAnalyticReportResponse {
   /** Array with one row per combination of dimension values. */
-  data: GetAnalyticReportResponseDataList;
+  data: AnalyticsReportsGetResponseDataList;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
   max: unknown;
   /** Minimum results for each metric (object mapping metric names to values). Currently always an empty object. */
   min: unknown;
-  query: DnsAnalyticsQuery;
+  query: AnalyticsReportsGetResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
   /** Total results for metrics across all data (object mapping metric names to values). */
   totals: unknown;
 }
-/** Unit of time to group data by. */
-export type DnsAnalyticsTimeDelta =
+export type AnalyticsReportsBytimesGetRequestTimeDelta =
   | "all"
   | "auto"
   | "year"
@@ -2687,101 +4996,128 @@ export type DnsAnalyticsTimeDelta =
 export interface GetAnalyticReportBytimeRequest {
   /** Identifier. */
   zoneId: string;
-  /** A comma-separated list of metrics to query. */
-  metrics?: string | undefined;
   /** A comma-separated list of dimensions to group results by. */
   dimensions?: string | undefined;
-  /** Start date and time of requesting data period in ISO 8601 format. */
-  since?: string | undefined;
-  /** End date and time of requesting data period in ISO 8601 format. */
-  until?: string | undefined;
-  /** Limit number of returned metrics. */
-  limit?: number | undefined;
-  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: string | undefined;
   /** Segmentation filter in 'attribute operator value' format. */
   filters?: string | undefined;
+  /** Limit number of returned metrics. */
+  limit?: number | undefined;
+  /** A comma-separated list of metrics to query. */
+  metrics?: string | undefined;
+  /** Start date and time of requesting data period in ISO 8601 format. */
+  since?: string | undefined;
+  /** A comma-separated list of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: string | undefined;
   /** Unit of time to group data by. */
-  timeDelta?: DnsAnalyticsTimeDelta | (string & {}) | undefined;
+  timeDelta?: AnalyticsReportsBytimesGetRequestTimeDelta | (string & {}) | undefined;
+  /** End date and time of requesting data period in ISO 8601 format. */
+  until?: string | undefined;
 }
-/** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-export type GetAnalyticReportBytimeResponseDataItemDimensionsList = Array<string>;
-/** Nominal metric values, broken down by time interval. */
-export type GetAnalyticReportBytimeResponseDataItemMetricsItemList = Array<number>;
-/** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
-export type GetAnalyticReportBytimeResponseDataItemMetricsList =
-  Array<GetAnalyticReportBytimeResponseDataItemMetricsItemList>;
-export interface GetAnalyticReportBytimeResponseDataItem {
+export type AnalyticsReportsBytimesGetResponseDataItemDimensionsList = Array<string>;
+export type AnalyticsReportsBytimesGetResponseDataItemMetricsItemList = Array<number>;
+export type AnalyticsReportsBytimesGetResponseDataItemMetricsList =
+  Array<AnalyticsReportsBytimesGetResponseDataItemMetricsItemList>;
+export interface AnalyticsReportsBytimesGetResponseDataItem {
   /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: GetAnalyticReportBytimeResponseDataItemDimensionsList;
+  dimensions: AnalyticsReportsBytimesGetResponseDataItemDimensionsList;
   /** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
-  metrics: GetAnalyticReportBytimeResponseDataItemMetricsList;
+  metrics: AnalyticsReportsBytimesGetResponseDataItemMetricsList;
 }
-/** Array with one row per combination of dimension values. */
-export type GetAnalyticReportBytimeResponseDataList =
-  Array<GetAnalyticReportBytimeResponseDataItem>;
-/** Array of dimension names. */
-export type GetAnalyticReportBytimeResponseQueryDimensionsList = Array<string>;
-/** Array of metric names. */
-export type GetAnalyticReportBytimeResponseQueryMetricsList = Array<string>;
-/** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-export type GetAnalyticReportBytimeResponseQuerySortList = Array<string>;
-export interface GetAnalyticReportBytimeResponseQuery {
+export type AnalyticsReportsBytimesGetResponseDataList =
+  Array<AnalyticsReportsBytimesGetResponseDataItem>;
+export type AnalyticsReportsBytimesGetResponseQueryDimensionsList = Array<string>;
+export type AnalyticsReportsBytimesGetResponseQueryMetricsList = Array<string>;
+export type AnalyticsReportsBytimesGetResponseQueryTimeDelta =
+  | "all"
+  | "auto"
+  | "year"
+  | "quarter"
+  | "month"
+  | "week"
+  | "day"
+  | "hour"
+  | "dekaminute"
+  | "minute";
+export type AnalyticsReportsBytimesGetResponseQuerySortList = Array<string>;
+export interface AnalyticsReportsBytimesGetResponseQuery {
   /** Array of dimension names. */
-  dimensions: GetAnalyticReportBytimeResponseQueryDimensionsList;
-  filters?: string | null | undefined;
+  dimensions: AnalyticsReportsBytimesGetResponseQueryDimensionsList;
+  /** Limit number of returned metrics. */
   limit: number;
   /** Array of metric names. */
-  metrics: GetAnalyticReportBytimeResponseQueryMetricsList;
+  metrics: AnalyticsReportsBytimesGetResponseQueryMetricsList;
+  /** Start date and time of requesting data period in ISO 8601 format. */
   since: string;
-  /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: GetAnalyticReportBytimeResponseQuerySortList | null | undefined;
+  /** Unit of time to group data by. */
+  timeDelta: AnalyticsReportsBytimesGetResponseQueryTimeDelta;
+  /** End date and time of requesting data period in ISO 8601 format. */
   until: string;
-  timeDelta: DnsAnalyticsTimeDelta;
+  /** Segmentation filter in 'attribute operator value' format. */
+  filters?: string | null | undefined;
+  /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
+  sort?: AnalyticsReportsBytimesGetResponseQuerySortList | null | undefined;
 }
-/** Array with exactly two items, representing the start and end time (respectively) of this time interval. */
-export type GetAnalyticReportBytimeResponseTimeIntervalsItemList = Array<string>;
-/** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
-export type GetAnalyticReportBytimeResponseTimeIntervalsList =
-  Array<GetAnalyticReportBytimeResponseTimeIntervalsItemList>;
+export type AnalyticsReportsBytimesGetResponseTimeIntervalsItemList = Array<string>;
+export type AnalyticsReportsBytimesGetResponseTimeIntervalsList =
+  Array<AnalyticsReportsBytimesGetResponseTimeIntervalsItemList>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAnalyticReportBytimeResponse {
   /** Array with one row per combination of dimension values. */
-  data: GetAnalyticReportBytimeResponseDataList;
+  data: AnalyticsReportsBytimesGetResponseDataList;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
   max: unknown;
   /** Minimum results for each metric (object mapping metric names to values). Currently always an empty object. */
   min: unknown;
-  query: GetAnalyticReportBytimeResponseQuery;
+  query: AnalyticsReportsBytimesGetResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
+  /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
+  timeIntervals: AnalyticsReportsBytimesGetResponseTimeIntervalsList;
   /** Total results for metrics across all data (object mapping metric names to values). */
   totals: unknown;
-  /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
-  timeIntervals: GetAnalyticReportBytimeResponseTimeIntervalsList;
 }
 export interface GetDnssecRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-export type DnssecStatus = "active" | "pending" | "disabled" | "pending-disabled" | "error";
+export type DnssecGetResponseStatus =
+  | "active"
+  | "pending"
+  | "disabled"
+  | "pending-disabled"
+  | "error";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDnssecResponse {
+  /** Algorithm key code. */
   algorithm?: string | null | undefined;
+  /** Digest hash. */
   digest?: string | null | undefined;
+  /** Type of digest algorithm. */
   digestAlgorithm?: string | null | undefined;
+  /** Coded type for digest algorithm. */
   digestType?: string | null | undefined;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. */
   dnssecMultiSigner?: boolean | null | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. */
   dnssecPresigned?: boolean | null | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. */
   dnssecUseNsec3?: boolean | null | undefined;
+  /** Full DS record. */
   ds?: string | null | undefined;
+  /** Flag for DNSSEC record. */
   flags?: number | null | undefined;
+  /** Code for key tag. */
   keyTag?: number | null | undefined;
+  /** Algorithm key type. */
   keyType?: string | null | undefined;
+  /** When DNSSEC was last modified. */
   modifiedOn?: string | null | undefined;
+  /** Public key for DS record. */
   publicKey?: string | null | undefined;
-  status?: DnssecStatus | null | undefined;
+  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+  status?: DnssecGetResponseStatus | null | undefined;
 }
 export interface GetRecordRequest {
   /** Identifier. */
@@ -2791,62 +5127,875 @@ export interface GetRecordRequest {
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
 }
-export type GetRecordResponse = DnsRecordsDnsRecordResponse;
+export type RecordsGetResultARecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeAAAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCNAME;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeMX;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsGetResultOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsGetResultOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsGetResultOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsGetResultOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsGetResultOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsGetResultOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsGetResultPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypePTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTXT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCERT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDNSKEY;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeHTTPS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeLOC;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNAPTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSMIMEA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSRV;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSSHFP;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSVCB;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTLSA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResultURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsGetResultURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsGetResultURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsGetResultURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsGetResultURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeURI;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsGetResult =
+  | RecordsGetResultARecord
+  | RecordsGetResultAAAARecord
+  | RecordsGetResultCNAMERecord
+  | RecordsGetResultMXRecord
+  | RecordsGetResultNSRecord
+  | RecordsGetResultOpenpgpkeyRecord
+  | RecordsGetResultPTRRecord
+  | RecordsGetResultTXTRecord
+  | RecordsGetResultCAARecord
+  | RecordsGetResultCERTRecord
+  | RecordsGetResultDNSKEYRecord
+  | RecordsGetResultDSRecord
+  | RecordsGetResultHTTPSRecord
+  | RecordsGetResultLOCRecord
+  | RecordsGetResultNAPTRRecord
+  | RecordsGetResultSMIMEARecord
+  | RecordsGetResultSRVRecord
+  | RecordsGetResultSSHFPRecord
+  | RecordsGetResultSVCBRecord
+  | RecordsGetResultTLSARecord
+  | RecordsGetResultURIRecord;
+export type GetRecordResponse = RecordsGetResult;
 export interface GetSettingAccountRequest {
   /** Identifier. */
   accountId: string;
 }
-export interface DnsSettingsInternalDnsResponse {
+export interface SettingsAccountGetResponseZoneDefaultsInternalDns {
   /** The ID of the zone to fallback to. */
-  referenceZoneId: string | null;
+  referenceZoneId?: string | null | undefined;
 }
-export interface DnsSettingsSoaResponse {
-  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
-  expire: number;
-  /** The time to live (TTL) for negative caching of records within the zone. */
-  minTtl: number;
-  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
-  mname: string | null;
-  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
-  refresh: number;
-  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
-  retry: number;
-  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
-  rname: string;
-  /** The time to live (TTL) of the SOA record itself. */
-  ttl: number;
-}
-/** Whether the zone mode is a regular or CDN/DNS only zone. */
-export type DnsSettingsZoneMode = "standard" | "cdn_only" | "dns_only";
-/** Nameserver type */
-export type DnsSettingsDnsSettingsAccountResponseNameserversType =
+export type SettingsAccountGetResponseZoneDefaultsNameserversType =
   | "cloudflare.standard"
   | "cloudflare.advanced"
   | "cloudflare.standard.random"
   | "custom.account"
   | "custom.tenant";
-/** Settings determining the nameservers through which the zone should be available. */
-export interface DnsSettingsDnsSettingsAccountResponseNameservers {
+export interface SettingsAccountGetResponseZoneDefaultsNameservers {
   /** Nameserver type */
-  type: DnsSettingsDnsSettingsAccountResponseNameserversType;
+  type: SettingsAccountGetResponseZoneDefaultsNameserversType;
 }
-/** Default settings for new zones created in this account. */
-export interface DnsSettingsDnsSettingsAccountResponse {
+export interface SettingsAccountGetResponseZoneDefaultsSoa {
+  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
+  expire?: number | null | undefined;
+  /** The time to live (TTL) for negative caching of records within the zone. */
+  minTtl?: number | null | undefined;
+  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
+  mname?: string | null | undefined;
+  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
+  refresh?: number | null | undefined;
+  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
+  retry?: number | null | undefined;
+  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
+  rname?: string | null | undefined;
+  /** The time to live (TTL) of the SOA record itself. */
+  ttl?: number | null | undefined;
+}
+export type SettingsAccountGetResponseZoneDefaultsZoneMode = "standard" | "cdn_only" | "dns_only";
+export interface SettingsAccountGetResponseZoneDefaults {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
   flattenAllCnames: boolean;
   /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
+  internalDns: SettingsAccountGetResponseZoneDefaultsInternalDns;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
   multiProvider: boolean;
+  /** Settings determining the nameservers through which the zone should be available. */
+  nameservers: SettingsAccountGetResponseZoneDefaultsNameservers;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
   nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
   secondaryOverrides: boolean;
   /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  /** Settings determining the nameservers through which the zone should be available. */
-  nameservers: DnsSettingsDnsSettingsAccountResponseNameservers;
+  soa: SettingsAccountGetResponseZoneDefaultsSoa;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: SettingsAccountGetResponseZoneDefaultsZoneMode;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingAccountResponse {
+  /** Default settings for new zones created in this account. */
+  zoneDefaults: SettingsAccountGetResponseZoneDefaults;
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
   enforceDnsOnly?: boolean | null | undefined;
-  zoneDefaults: DnsSettingsDnsSettingsAccountResponse;
 }
 export interface GetSettingAccountViewRequest {
   /** Identifier. */
@@ -2854,12 +6003,19 @@ export interface GetSettingAccountViewRequest {
   /** Identifier. */
   viewId: string;
 }
+export type SettingsAccountViewsGetResponseZonesList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingAccountViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
+  /** Identifier. */
   id: string;
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
+  name: string;
+  /** The list of zones linked to this view. */
+  zones: SettingsAccountViewsGetResponseZonesList;
 }
 export interface GetSettingsAccountNameserverSetRequest {
   /** Identifier. */
@@ -2867,76 +6023,157 @@ export interface GetSettingsAccountNameserverSetRequest {
   /** Identifier for a nameserver set. */
   nameserverSetId: string;
 }
-export type GetSettingsAccountNameserverSetResponse = DnsSettingsNameserverSetResponse;
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List =
+  Array<string>;
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List =
+  Array<string>;
+export interface GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversList =
+  Array<GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem>;
+export interface GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  nameservers: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversList;
+}
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List =
+  Array<string>;
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList =
+  Array<GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem>;
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List =
+  Array<string>;
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList =
+  Array<GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem>;
+export interface GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv4Groups: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv6Groups: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversList =
+  Array<GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem>;
+export interface GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  nameservers: GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversList;
+}
+export type GetSettingsAccountNameserverSetResult =
+  | GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse
+  | GetSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse;
+export type GetSettingsAccountNameserverSetResponse = GetSettingsAccountNameserverSetResult;
 export interface GetSettingZoneRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCloudflareType =
+export type SettingsZoneGetResponseInternalDns = SettingsAccountGetResponseZoneDefaultsInternalDns;
+export type SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCloudflareType =
   | "cloudflare.standard"
   | "cloudflare.advanced";
-export interface DnsSettingsZoneNameserversCloudflare {
+export interface SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCloudflare {
   /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCloudflareType | (string & {});
+  type: SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCloudflareType;
 }
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCustomExistingType =
+export type SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExistingType =
   | "custom.account"
   | "custom.tenant"
   | "custom.zone";
-export interface DnsSettingsZoneNameserversCustomExisting {
+export interface SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExisting {
+  /** Nameserver type. */
+  type: SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExistingType;
   /** Configured nameserver set number to use for this zone. */
   nsSet?: number | null | undefined;
-  /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCustomExistingType | (string & {});
 }
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCustomSetType = "custom";
-export interface DnsSettingsZoneNameserversCustomSet {
+export type SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSetType = "custom";
+export interface SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSet {
   /** Identifier of the account-owned Custom Nameserver Set to use for this zone. */
   nameserverSetId: string;
   /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCustomSetType;
+  type: SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSetType;
 }
-/** Controls the nameservers through which the zone is available. */
-export type DnsSettingsZoneNameservers =
-  | DnsSettingsZoneNameserversCloudflare
-  | DnsSettingsZoneNameserversCustomExisting
-  | DnsSettingsZoneNameserversCustomSet;
+export type SettingsZoneGetResponseNameservers =
+  | SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCloudflare
+  | SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExisting
+  | SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSet;
+export type SettingsZoneGetResponseSoa = SettingsAccountGetResponseZoneDefaultsSoa;
+export type SettingsZoneGetResponseZoneMode = "standard" | "cdn_only" | "dns_only";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingZoneResponse {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
   flattenAllCnames: boolean;
   /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
+  internalDns: SettingsAccountGetResponseZoneDefaultsInternalDns;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
   multiProvider: boolean;
+  /** Controls the nameservers through which the zone is available. */
+  nameservers: SettingsZoneGetResponseNameservers;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
   nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
   secondaryOverrides: boolean;
   /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  nameservers: DnsSettingsZoneNameservers;
+  soa: SettingsAccountGetResponseZoneDefaultsSoa;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: SettingsZoneGetResponseZoneMode;
 }
 export interface GetUsageAccountRequest {
   /** Identifier. */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUsageAccountResponse {
+  /** Maximum number of DNS records allowed across all public zones in the account. Null if using zone-level quota. */
+  recordQuota: number;
+  /** Current number of DNS records across all public zones in the account. */
+  recordUsage: number;
   /** Maximum number of DNS records allowed across all internal zones in the account. Only present if internal DNS is enabled. */
   internalRecordQuota?: number | null | undefined;
   /** Current number of DNS records across all internal zones in the account. Only present if internal DNS is enabled. */
   internalRecordUsage?: number | null | undefined;
-  /** Maximum number of DNS records allowed across all public zones in the account. Null if using zone-level quota. */
-  recordQuota: number | null;
-  /** Current number of DNS records across all public zones in the account. */
-  recordUsage: number;
 }
 export interface GetUsageZoneRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUsageZoneResponse {
   /** Maximum number of DNS records allowed for the zone. Null if using account-level quota. */
-  recordQuota: number | null;
+  recordQuota: number;
   /** Current number of DNS records in the zone. */
   recordUsage: number;
 }
@@ -2944,34 +6181,54 @@ export interface GetZoneTransferAclRequest {
   accountId: string;
   aclId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface GetZoneTransferIncomingRequest {
   zoneId: string;
 }
+export type ZoneTransfersIncomingGetResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneTransferIncomingResponse {
-  autoRefreshSeconds?: number | null | undefined;
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
+  autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersIncomingGetResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface GetZoneTransferOutgoingRequest {
   zoneId: string;
 }
+export type ZoneTransfersOutgoingGetResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneTransferOutgoingResponse {
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersOutgoingGetResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface GetZoneTransferOutgoingStatusRequest {
@@ -2982,32 +6239,43 @@ export interface GetZoneTransferPeerRequest {
   accountId: string;
   peerId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneTransferPeerResponse {
   id: string;
-  ip?: string | null | undefined;
-  ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
+  ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
+  ixfrEnable?: boolean | null | undefined;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface GetZoneTransferTsigRequest {
   accountId: string;
   tsigId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetZoneTransferTsigResponse {
-  algo: string;
   id: string;
+  /** TSIG algorithm. */
+  algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
 export interface ImportRecordRequest {
   /** Identifier. */
   zoneId: string;
-  /** BIND config to import. **Tip:** When using cURL, a file can be uploaded using `--form 'file=@bind_config.txt'`. */
+  /** BIND config to import. */
   file: string;
-  /** Whether or not proxiable records should receive the performance and security benefits of Cloudflare. The value should be either `true` or `false`. */
+  /** Whether or not proxiable records should receive the performance and security benefits of Cloudflare. */
   proxied?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ImportRecordResponse {
   /** Number of DNS records added. */
   recsAdded?: number | null | undefined;
@@ -3018,23 +6286,22 @@ export interface ListDnssecZskRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface DnssecDnskeyRecordHeader {
+export interface ListDnssecZskResultItemDNSKEYHdr {
   Class?: number | null | undefined;
   name?: string | null | undefined;
   rdlength?: number | null | undefined;
   rrtype?: number | null | undefined;
   ttl?: number | null | undefined;
 }
-export interface DnssecDnskeyRecord {
+export interface ListDnssecZskResultItemDNSKEY {
   algorithm?: number | null | undefined;
   flags?: number | null | undefined;
-  hdr?: DnssecDnskeyRecordHeader | null | undefined;
+  hdr?: ListDnssecZskResultItemDNSKEYHdr | null | undefined;
   protocol?: number | null | undefined;
   publicKey?: string | null | undefined;
 }
-/** Storage backend where the DNSSEC key material is stored. */
-export type DnssecKeyStorageLocation = "database" | "vault";
-export interface DnssecDnskeySigningKey {
+export type ListDnssecZskResultItemLocation = "database" | "vault";
+export interface ListDnssecZskResultItemSigningKey {
   /** Key encryption key name used to encrypt the private key. */
   kek?: string | null | undefined;
   /** Encrypted private key material for the signing key. */
@@ -3042,26 +6309,30 @@ export interface DnssecDnskeySigningKey {
   /** Public key content associated with the signing key. */
   pubkey?: string | null | undefined;
 }
-/** Lifecycle state tag attached to the DNSSEC key. */
-export type DnssecDnssecKeyState =
+export type ListDnssecZskResultItemTag =
   | "active"
   | "publish"
   | "external"
   | "retired"
   | "revoked"
   | "removed";
-export interface DnssecDnssecZsk {
-  dNSKEY?: DnssecDnskeyRecord | null | undefined;
-  location?: DnssecKeyStorageLocation | null | undefined;
+export interface ListDnssecZskResultItem {
+  dNSKEY?: ListDnssecZskResultItemDNSKEY | null | undefined;
+  /** Storage backend where the DNSSEC key material is stored. */
+  location?: ListDnssecZskResultItemLocation | null | undefined;
   /** Internal key name for the ZSK. */
   name?: string | null | undefined;
-  signingKey?: DnssecDnskeySigningKey | null | undefined;
-  tag?: DnssecDnssecKeyState | null | undefined;
+  signingKey?: ListDnssecZskResultItemSigningKey | null | undefined;
+  /** Lifecycle state tag attached to the DNSSEC key. */
+  tag?: ListDnssecZskResultItemTag | null | undefined;
 }
-export type ListDnssecZskResponseBodyList = Array<DnssecDnssecZsk>;
-export type ListDnssecZskResponse = ListDnssecZskResponseBodyList;
-/** Field to order DNS records by. */
-export type DnsRecordsOrder =
+export type ListDnssecZskResultList = Array<ListDnssecZskResultItem>;
+export type ListDnssecZskResponse = ListDnssecZskResultList;
+export type RecordsListRequestComment = RecordsExportRequestComment;
+export type RecordsListRequestContent = RecordsExportRequestContent;
+export type RecordsListRequestMatch = "any" | "all";
+export type RecordsListRequestName = RecordsExportRequestName;
+export type RecordsListRequestOrder =
   | "type"
   | "name"
   | "content"
@@ -3069,99 +6340,991 @@ export type DnsRecordsOrder =
   | "proxied"
   | "created_on"
   | "modified_on";
-/** Direction to order DNS records in. */
-export type DnsRecordsDirection = "asc" | "desc";
-export type ListRecordsRequestName = ExportRecordRequestName;
-export type ListRecordsRequestContent = ExportRecordRequestContent;
-export type ListRecordsRequestComment = ExportRecordRequestComment;
-export type ListRecordsRequestTag = ExportRecordRequestTag;
+export type RecordsListRequestTag = RecordsExportRequestTag;
+export type RecordsListRequestTagMatch = "any" | "all";
+export type RecordsListRequestType =
+  | "A"
+  | "AAAA"
+  | "CAA"
+  | "CERT"
+  | "CNAME"
+  | "DNSKEY"
+  | "DS"
+  | "HTTPS"
+  | "LOC"
+  | "MX"
+  | "NAPTR"
+  | "NS"
+  | "OPENPGPKEY"
+  | "PTR"
+  | "SMIMEA"
+  | "SRV"
+  | "SSHFP"
+  | "SVCB"
+  | "TLSA"
+  | "TXT"
+  | "URI";
 export interface ListRecordsRequest {
   /** Identifier. */
   zoneId: string;
-  /** Record type. */
-  type?: DnsRecordsType | (string & {}) | undefined;
-  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
-  proxied?: boolean | undefined;
-  /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
-  match?: DnsRecordsMatch | (string & {}) | undefined;
-  /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
-  search?: string | undefined;
-  /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-  tagMatch?: DnsRecordsTagMatch | (string & {}) | undefined;
+  comment?: RecordsExportRequestComment | undefined;
+  content?: RecordsExportRequestContent | undefined;
   /** Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`. */
   cursor?: string | undefined;
-  /** Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`. */
-  prevCursor?: string | undefined;
+  /** Direction to order DNS records in. */
+  direction?: string | undefined;
+  /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  includeShadowMetadata?: boolean | undefined;
+  /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
+  match?: RecordsListRequestMatch | (string & {}) | undefined;
+  name?: RecordsExportRequestName | undefined;
+  /** Field to order DNS records by. */
+  order?: RecordsListRequestOrder | (string & {}) | undefined;
   /** Page number for offset pagination. */
   page?: number | undefined;
   /** Number of DNS records per page. */
   perPage?: number | undefined;
-  /** Field to order DNS records by. */
-  order?: DnsRecordsOrder | (string & {}) | undefined;
-  /** Direction to order DNS records in. */
-  direction?: DnsRecordsDirection | (string & {}) | undefined;
-  /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  includeShadowMetadata?: boolean | undefined;
+  /** Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`. */
+  prevCursor?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
+  search?: string | undefined;
   /** Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedByName?: string | undefined;
   /** Returns NS records that shadow the given name, searching at the name itself and each of its ancestor names within the zone, excluding the zone apex. The value must be a subdomain of the zone; the zone apex is not accepted. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowingName?: string | undefined;
-  name?: ExportRecordRequestName | undefined;
-  content?: ExportRecordRequestContent | undefined;
-  comment?: ExportRecordRequestComment | undefined;
-  tag?: ExportRecordRequestTag | undefined;
+  tag?: RecordsExportRequestTag | undefined;
+  /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
+  tagMatch?: RecordsListRequestTagMatch | (string & {}) | undefined;
+  /** Record type. */
+  type?: RecordsListRequestType | (string & {}) | undefined;
 }
-export type ListRecordsResponseBodyList = Array<DnsRecordsDnsRecordResponse>;
+export type RecordsListResultItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemARecordType = "A";
+export interface RecordsListResultItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemARecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemAAAARecordType = "AAAA";
+export interface RecordsListResultItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemAAAARecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemCNAMERecordType = "CNAME";
+export interface RecordsListResultItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemCNAMERecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemMXRecordType = "MX";
+export interface RecordsListResultItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemMXRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemNSRecordType = "NS";
+export interface RecordsListResultItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemNSRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsListResultItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsListResultItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsListResultItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsListResultItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsListResultItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsListResultItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemPTRRecordType = "PTR";
+export interface RecordsListResultItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemPTRRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemTXTRecordType = "TXT";
+export interface RecordsListResultItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemTXTRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemCAARecordType = "CAA";
+export interface RecordsListResultItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemCAARecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemCERTRecordType = "CERT";
+export interface RecordsListResultItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemCERTRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemDNSKEYRecordType = "DNSKEY";
+export interface RecordsListResultItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemDNSKEYRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemDSRecordType = "DS";
+export interface RecordsListResultItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemDSRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemHTTPSRecordType = "HTTPS";
+export interface RecordsListResultItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemHTTPSRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemLOCRecordType = "LOC";
+export interface RecordsListResultItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemLOCRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemNAPTRRecordType = "NAPTR";
+export interface RecordsListResultItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemNAPTRRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemSMIMEARecordType = "SMIMEA";
+export interface RecordsListResultItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemSMIMEARecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemSRVRecordType = "SRV";
+export interface RecordsListResultItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemSRVRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemSSHFPRecordType = "SSHFP";
+export interface RecordsListResultItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemSSHFPRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemSVCBRecordType = "SVCB";
+export interface RecordsListResultItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemSVCBRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemTLSARecordType = "TLSA";
+export interface RecordsListResultItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemTLSARecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsListResultItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsListResultItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsListResultItemURIRecordType = "URI";
+export interface RecordsListResultItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsListResultItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Record type. */
+  type: RecordsListResultItemURIRecordType;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsListResultItem =
+  | RecordsListResultItemARecord
+  | RecordsListResultItemAAAARecord
+  | RecordsListResultItemCNAMERecord
+  | RecordsListResultItemMXRecord
+  | RecordsListResultItemNSRecord
+  | RecordsListResultItemOpenpgpkeyRecord
+  | RecordsListResultItemPTRRecord
+  | RecordsListResultItemTXTRecord
+  | RecordsListResultItemCAARecord
+  | RecordsListResultItemCERTRecord
+  | RecordsListResultItemDNSKEYRecord
+  | RecordsListResultItemDSRecord
+  | RecordsListResultItemHTTPSRecord
+  | RecordsListResultItemLOCRecord
+  | RecordsListResultItemNAPTRRecord
+  | RecordsListResultItemSMIMEARecord
+  | RecordsListResultItemSRVRecord
+  | RecordsListResultItemSSHFPRecord
+  | RecordsListResultItemSVCBRecord
+  | RecordsListResultItemTLSARecord
+  | RecordsListResultItemURIRecord;
+export type RecordsListResultList = Array<RecordsListResultItem>;
 export interface ListRecordsResponse {
-  result: ListRecordsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RecordsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. */
-export type DnsSettingsMatch = "any" | "all";
-/** Field to order DNS views by. */
-export type DnsSettingsOrder = "name" | "created_on" | "modified_on";
-/** Direction to order DNS views in. */
-export type DnsSettingsDirection = "asc" | "desc";
-export interface ListSettingAccountViewsRequestName {
-  /** Exact value of the DNS view name. */
-  exact?: string | undefined;
+export type SettingsAccountViewsListRequestDirection = "asc" | "desc";
+export type SettingsAccountViewsListRequestMatch = "any" | "all";
+export interface SettingsAccountViewsListRequestName {
   /** Substring of the DNS view name. */
   contains?: string | undefined;
-  /** Prefix of the DNS view name. */
-  startswith?: string | undefined;
   /** Suffix of the DNS view name. */
   endswith?: string | undefined;
+  /** Exact value of the DNS view name. */
+  exact?: string | undefined;
+  /** Prefix of the DNS view name. */
+  startswith?: string | undefined;
 }
+export type SettingsAccountViewsListRequestOrder = "name" | "created_on" | "modified_on";
 export interface ListSettingAccountViewsRequest {
   /** Identifier. */
   accountId: string;
-  /** A zone ID that exists in the zones list for the view. */
-  zoneId?: string | undefined;
-  /** A zone name that exists in the zones list for the view. */
-  zoneName?: string | undefined;
+  /** Direction to order DNS views in. */
+  direction?: SettingsAccountViewsListRequestDirection | (string & {}) | undefined;
   /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. */
-  match?: DnsSettingsMatch | (string & {}) | undefined;
+  match?: SettingsAccountViewsListRequestMatch | (string & {}) | undefined;
+  name?: SettingsAccountViewsListRequestName | undefined;
+  /** Field to order DNS views by. */
+  order?: SettingsAccountViewsListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of results per page. */
   perPage?: number | undefined;
-  /** Field to order DNS views by. */
-  order?: DnsSettingsOrder | (string & {}) | undefined;
-  /** Direction to order DNS views in. */
-  direction?: DnsSettingsDirection | (string & {}) | undefined;
-  name?: ListSettingAccountViewsRequestName | undefined;
+  /** A zone ID that exists in the zones list for the view. */
+  zoneId?: string | undefined;
+  /** A zone name that exists in the zones list for the view. */
+  zoneName?: string | undefined;
 }
-export interface DnsSettingsDnsViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
+export type SettingsAccountViewsListResultItemZonesList = Array<string>;
+export interface SettingsAccountViewsListResultItem {
+  /** Identifier. */
   id: string;
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
+  name: string;
+  /** The list of zones linked to this view. */
+  zones: SettingsAccountViewsListResultItemZonesList;
 }
-export type ListSettingAccountViewsResponseBodyList = Array<DnsSettingsDnsViewResponse>;
+export type SettingsAccountViewsListResultList = Array<SettingsAccountViewsListResultItem>;
 export interface ListSettingAccountViewsResponse {
-  result: ListSettingAccountViewsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SettingsAccountViewsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3173,88 +7336,192 @@ export interface ListSettingsAccountNameserverSetsRequest {
   /** Number of results per page. */
   perPage?: number | undefined;
 }
-export type ListSettingsAccountNameserverSetsResponseBodyList =
-  Array<DnsSettingsNameserverSetResponse>;
-export interface ListSettingsAccountNameserverSetsResponse {
-  result: ListSettingsAccountNameserverSetsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List =
+  Array<string>;
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List =
+  Array<string>;
+export interface ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItemIpv4List;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItemIpv6List;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
 }
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversList =
+  Array<ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversItem>;
+export interface ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  nameservers: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponseNameserversList;
+}
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List =
+  Array<string>;
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList =
+  Array<ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsItem>;
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List =
+  Array<string>;
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem =
+  | "a"
+  | "b"
+  | "c";
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList =
+  Array<ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsItem>;
+export interface ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItem {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv4Groups: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv4GroupsList;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6List;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv6Groups: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItemIpv6GroupsList;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversList =
+  Array<ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversItem>;
+export interface ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  nameservers: ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponseNameserversList;
+}
+export type ListSettingsAccountNameserverSetsResultItem =
+  | ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetStandardResponse
+  | ListSettingsAccountNameserverSetsResultItemDNSSettingsNameserverSetAdvancedResponse;
+export type ListSettingsAccountNameserverSetsResultList =
+  Array<ListSettingsAccountNameserverSetsResultItem>;
+export type ListSettingsAccountNameserverSetsResponse = ListSettingsAccountNameserverSetsResultList;
 export interface ListZoneTransferAclsRequest {
   accountId: string;
 }
-export interface SecondaryDnsAcl {
+export interface ZoneTransfersAclsListResultItem {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
-export type ListZoneTransferAclsResponseBodyList = Array<SecondaryDnsAcl>;
+export type ZoneTransfersAclsListResultList = Array<ZoneTransfersAclsListResultItem>;
 export interface ListZoneTransferAclsResponse {
-  result: ListZoneTransferAclsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ZoneTransfersAclsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListZoneTransferPeersRequest {
   accountId: string;
 }
-export interface SecondaryDnsPeer {
+export interface ZoneTransfersPeersListResultItem {
   id: string;
-  ip?: string | null | undefined;
-  ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
+  ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
+  ixfrEnable?: boolean | null | undefined;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
-export type ListZoneTransferPeersResponseBodyList = Array<SecondaryDnsPeer>;
+export type ZoneTransfersPeersListResultList = Array<ZoneTransfersPeersListResultItem>;
 export interface ListZoneTransferPeersResponse {
-  result: ListZoneTransferPeersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ZoneTransfersPeersListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListZoneTransferTsigsRequest {
   accountId: string;
 }
-export interface SecondaryDnsTsig {
-  algo: string;
+export interface ZoneTransfersTsigsListResultItem {
   id: string;
+  /** TSIG algorithm. */
+  algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
-export type ListZoneTransferTsigsResponseBodyList = Array<SecondaryDnsTsig>;
+export type ZoneTransfersTsigsListResultList = Array<ZoneTransfersTsigsListResultItem>;
 export interface ListZoneTransferTsigsResponse {
-  result: ListZoneTransferTsigsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ZoneTransfersTsigsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-export type PatchDnssecRequestStatus = "active" | "disabled";
+export type DnssecEditRequestStatus = "active" | "disabled";
 export interface PatchDnssecRequest {
   /** Identifier. */
   zoneId: string;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. */
   dnssecMultiSigner?: boolean | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. */
   dnssecPresigned?: boolean | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. */
   dnssecUseNsec3?: boolean | undefined;
   /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-  status?: PatchDnssecRequestStatus | (string & {}) | undefined;
+  status?: DnssecEditRequestStatus | (string & {}) | undefined;
 }
+export type DnssecEditResponseStatus =
+  | "active"
+  | "pending"
+  | "disabled"
+  | "pending-disabled"
+  | "error";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchDnssecResponse {
+  /** Algorithm key code. */
   algorithm?: string | null | undefined;
+  /** Digest hash. */
   digest?: string | null | undefined;
+  /** Type of digest algorithm. */
   digestAlgorithm?: string | null | undefined;
+  /** Coded type for digest algorithm. */
   digestType?: string | null | undefined;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. */
   dnssecMultiSigner?: boolean | null | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. */
   dnssecPresigned?: boolean | null | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. */
   dnssecUseNsec3?: boolean | null | undefined;
+  /** Full DS record. */
   ds?: string | null | undefined;
+  /** Flag for DNSSEC record. */
   flags?: number | null | undefined;
+  /** Code for key tag. */
   keyTag?: number | null | undefined;
+  /** Algorithm key type. */
   keyType?: string | null | undefined;
+  /** When DNSSEC was last modified. */
   modifiedOn?: string | null | undefined;
+  /** Public key for DS record. */
   publicKey?: string | null | undefined;
-  status?: DnssecStatus | null | undefined;
+  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+  status?: DnssecEditResponseStatus | null | undefined;
 }
-/** Record type. */
-export type PatchRecordRequestType =
+export type RecordsEditRequestType =
   | "A"
   | "AAAA"
   | "CNAME"
@@ -3276,6 +7543,63 @@ export type PatchRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
+export type RecordsEditRequestSettingsARecord =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsEditRequestSettingsCNAMERecord = RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsEditRequestSettings =
+  | RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings
+  | RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsEditRequestTagsList = Array<string>;
+export type RecordsEditRequestDataCAARecord = RecordsBatchRequestPostsItemCAARecordData;
+export type RecordsEditRequestDataCERTRecord = RecordsBatchRequestPostsItemCERTRecordData;
+export type RecordsEditRequestDataDNSKEYRecord = RecordsBatchRequestPostsItemDNSKEYRecordData;
+export type RecordsEditRequestDataDSRecord = RecordsBatchRequestPostsItemDSRecordData;
+export type RecordsEditRequestDataHTTPSRecord = RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsEditRequestDataLOCRecordLatDirection = "N" | "S";
+export type RecordsEditRequestDataLOCRecordLongDirection = "E" | "W";
+export interface RecordsEditRequestDataLOCRecord {
+  /** Altitude of location in meters. */
+  altitude?: number | undefined;
+  /** Degrees of latitude. */
+  latDegrees?: number | undefined;
+  /** Latitude direction. */
+  latDirection?: RecordsEditRequestDataLOCRecordLatDirection | (string & {}) | undefined;
+  /** Minutes of latitude. */
+  latMinutes?: number | undefined;
+  /** Seconds of latitude. */
+  latSeconds?: number | undefined;
+  /** Degrees of longitude. */
+  longDegrees?: number | undefined;
+  /** Longitude direction. */
+  longDirection?: RecordsEditRequestDataLOCRecordLongDirection | (string & {}) | undefined;
+  /** Minutes of longitude. */
+  longMinutes?: number | undefined;
+  /** Seconds of longitude. */
+  longSeconds?: number | undefined;
+  /** Horizontal precision of location. */
+  precisionHorz?: number | undefined;
+  /** Vertical precision of location. */
+  precisionVert?: number | undefined;
+  /** Size of location in meters. */
+  size?: number | undefined;
+}
+export type RecordsEditRequestDataNAPTRRecord = RecordsBatchRequestPostsItemNAPTRRecordData;
+export type RecordsEditRequestDataSMIMEARecord = RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsEditRequestDataSRVRecord = RecordsBatchRequestPostsItemSRVRecordData;
+export type RecordsEditRequestDataSSHFPRecord = RecordsBatchRequestPostsItemSSHFPRecordData;
+export type RecordsEditRequestDataURIRecord = RecordsBatchRequestPostsItemURIRecordData;
+export type RecordsEditRequestData =
+  | RecordsBatchRequestPostsItemCAARecordData
+  | RecordsBatchRequestPostsItemCERTRecordData
+  | RecordsBatchRequestPostsItemDNSKEYRecordData
+  | RecordsBatchRequestPostsItemDSRecordData
+  | RecordsBatchRequestPostsItemHTTPSRecordData
+  | RecordsEditRequestDataLOCRecord
+  | RecordsBatchRequestPostsItemNAPTRRecordData
+  | RecordsBatchRequestPostsItemSMIMEARecordData
+  | RecordsBatchRequestPostsItemSRVRecordData
+  | RecordsBatchRequestPostsItemSSHFPRecordData
+  | RecordsBatchRequestPostsItemURIRecordData;
 export interface PatchRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -3283,37 +7607,860 @@ export interface PatchRecordRequest {
   dnsRecordId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsEditRequestType | (string & {});
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: PatchRecordRequestType | (string & {}) | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsEditRequestSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsEditRequestTagsList | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
-  data?: DnsRecordsRecordInputData | undefined;
+  /** Components of a CAA record. */
+  data?: RecordsEditRequestData | undefined;
 }
-export type PatchRecordResponse = DnsRecordsDnsRecordResponse;
-/** Settings for this internal zone. */
-export interface DnsSettingsInternalDnsBase {
+export type RecordsEditResultARecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeAAAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCNAME;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeMX;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsEditResultOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsEditResultOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsEditResultOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsEditResultOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsEditResultOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsEditResultOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsEditResultPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypePTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTXT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCERT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDNSKEY;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeHTTPS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeLOC;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNAPTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSMIMEA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSRV;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSSHFP;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSVCB;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTLSA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResultURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsEditResultURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsEditResultURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsEditResultURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsEditResultURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeURI;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsEditResult =
+  | RecordsEditResultARecord
+  | RecordsEditResultAAAARecord
+  | RecordsEditResultCNAMERecord
+  | RecordsEditResultMXRecord
+  | RecordsEditResultNSRecord
+  | RecordsEditResultOpenpgpkeyRecord
+  | RecordsEditResultPTRRecord
+  | RecordsEditResultTXTRecord
+  | RecordsEditResultCAARecord
+  | RecordsEditResultCERTRecord
+  | RecordsEditResultDNSKEYRecord
+  | RecordsEditResultDSRecord
+  | RecordsEditResultHTTPSRecord
+  | RecordsEditResultLOCRecord
+  | RecordsEditResultNAPTRRecord
+  | RecordsEditResultSMIMEARecord
+  | RecordsEditResultSRVRecord
+  | RecordsEditResultSSHFPRecord
+  | RecordsEditResultSVCBRecord
+  | RecordsEditResultTLSARecord
+  | RecordsEditResultURIRecord;
+export type PatchRecordResponse = RecordsEditResult;
+export interface SettingsAccountEditRequestZoneDefaultsInternalDns {
   /** The ID of the zone to fallback to. */
   referenceZoneId?: string | undefined;
 }
-/** Components of the zone's SOA record. */
-export interface DnsSettingsSoaBase {
+export type SettingsAccountEditRequestZoneDefaultsNameserversType =
+  | "cloudflare.standard"
+  | "cloudflare.advanced"
+  | "cloudflare.standard.random"
+  | "custom.account"
+  | "custom.tenant";
+export interface SettingsAccountEditRequestZoneDefaultsNameservers {
+  /** Nameserver type */
+  type?: SettingsAccountEditRequestZoneDefaultsNameserversType | (string & {}) | undefined;
+}
+export interface SettingsAccountEditRequestZoneDefaultsSoa {
   /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
   expire?: number | undefined;
   /** The time to live (TTL) for negative caching of records within the zone. */
   minTtl?: number | undefined;
   /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
-  mname?: string | null | undefined;
+  mname?: string | undefined;
   /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
   refresh?: number | undefined;
   /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
@@ -3323,90 +8470,1017 @@ export interface DnsSettingsSoaBase {
   /** The time to live (TTL) of the SOA record itself. */
   ttl?: number | undefined;
 }
-/** Nameserver type */
-export type DnsSettingsDnsSettingsAccountPatchNameserversType =
+export type SettingsAccountEditRequestZoneDefaultsZoneMode = "standard" | "cdn_only" | "dns_only";
+export interface SettingsAccountEditRequestZoneDefaults {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames?: boolean | undefined;
+  /** Settings for this internal zone. */
+  internalDns?: SettingsAccountEditRequestZoneDefaultsInternalDns | undefined;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider?: boolean | undefined;
+  /** Settings determining the nameservers through which the zone should be available. */
+  nameservers?: SettingsAccountEditRequestZoneDefaultsNameservers | undefined;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl?: number | undefined;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides?: boolean | undefined;
+  /** Components of the zone's SOA record. */
+  soa?: SettingsAccountEditRequestZoneDefaultsSoa | undefined;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode?: SettingsAccountEditRequestZoneDefaultsZoneMode | (string & {}) | undefined;
+}
+export interface PatchSettingAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
+  enforceDnsOnly?: boolean | undefined;
+  /** Default settings for new zones created in this account. */
+  zoneDefaults?: SettingsAccountEditRequestZoneDefaults | undefined;
+}
+export type SettingsAccountEditResponseZoneDefaultsInternalDns =
+  SettingsAccountGetResponseZoneDefaultsInternalDns;
+export type SettingsAccountEditResponseZoneDefaultsNameserversType =
   | "cloudflare.standard"
   | "cloudflare.advanced"
   | "cloudflare.standard.random"
   | "custom.account"
   | "custom.tenant";
-/** Settings determining the nameservers through which the zone should be available. */
-export interface DnsSettingsDnsSettingsAccountPatchNameservers {
+export interface SettingsAccountEditResponseZoneDefaultsNameservers {
   /** Nameserver type */
-  type?: DnsSettingsDnsSettingsAccountPatchNameserversType | (string & {}) | undefined;
+  type: SettingsAccountEditResponseZoneDefaultsNameserversType;
 }
-/** Default settings for new zones created in this account. */
-export interface DnsSettingsDnsSettingsAccountPatch {
-  flattenAllCnames?: boolean | undefined;
-  internalDns?: DnsSettingsInternalDnsBase | undefined;
-  multiProvider?: boolean | undefined;
-  nsTtl?: number | undefined;
-  secondaryOverrides?: boolean | undefined;
-  soa?: DnsSettingsSoaBase | undefined;
-  zoneMode?: DnsSettingsZoneMode | (string & {}) | undefined;
+export type SettingsAccountEditResponseZoneDefaultsSoa = SettingsAccountGetResponseZoneDefaultsSoa;
+export type SettingsAccountEditResponseZoneDefaultsZoneMode = "standard" | "cdn_only" | "dns_only";
+export interface SettingsAccountEditResponseZoneDefaults {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames: boolean;
+  /** Settings for this internal zone. */
+  internalDns: SettingsAccountGetResponseZoneDefaultsInternalDns;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider: boolean;
   /** Settings determining the nameservers through which the zone should be available. */
-  nameservers?: DnsSettingsDnsSettingsAccountPatchNameservers | undefined;
+  nameservers: SettingsAccountEditResponseZoneDefaultsNameservers;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides: boolean;
+  /** Components of the zone's SOA record. */
+  soa: SettingsAccountGetResponseZoneDefaultsSoa;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: SettingsAccountEditResponseZoneDefaultsZoneMode;
 }
-export interface PatchSettingAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  enforceDnsOnly?: boolean | undefined;
-  zoneDefaults?: DnsSettingsDnsSettingsAccountPatch | undefined;
-}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingAccountResponse {
+  /** Default settings for new zones created in this account. */
+  zoneDefaults: SettingsAccountEditResponseZoneDefaults;
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
   enforceDnsOnly?: boolean | null | undefined;
-  zoneDefaults: DnsSettingsDnsSettingsAccountResponse;
 }
+export type SettingsAccountViewsEditRequestZonesList = Array<string>;
 export interface PatchSettingAccountViewRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier. */
   viewId: string;
+  /** The name of the view. */
   name?: string | undefined;
-  zones?: DnsSettingsZones | undefined;
+  /** The list of zones linked to this view. */
+  zones?: SettingsAccountViewsEditRequestZonesList | undefined;
 }
+export type SettingsAccountViewsEditResponseZonesList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingAccountViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
+  /** Identifier. */
   id: string;
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
+  name: string;
+  /** The list of zones linked to this view. */
+  zones: SettingsAccountViewsEditResponseZonesList;
 }
-export type PatchSettingZoneRequestNameservers =
-  | DnsSettingsZoneNameserversCloudflare
-  | DnsSettingsZoneNameserversCustomExisting
-  | DnsSettingsZoneNameserversCustomSet;
+export type SettingsZoneEditRequestInternalDns = SettingsAccountEditRequestZoneDefaultsInternalDns;
+export type SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCloudflareType =
+  | "cloudflare.standard"
+  | "cloudflare.advanced";
+export interface SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCloudflare {
+  /** Nameserver type. */
+  type: SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCloudflareType | (string & {});
+}
+export type SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExistingType =
+  | "custom.account"
+  | "custom.tenant"
+  | "custom.zone";
+export interface SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExisting {
+  /** Nameserver type. */
+  type:
+    | SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExistingType
+    | (string & {});
+  /** Configured nameserver set number to use for this zone. */
+  nsSet?: number | undefined;
+}
+export type SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomSetType = "custom";
+export interface SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomSet {
+  /** Identifier of the account-owned Custom Nameserver Set to use for this zone. */
+  nameserverSetId: string;
+  /** Nameserver type. */
+  type: SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomSetType;
+}
+export type SettingsZoneEditRequestNameservers =
+  | SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCloudflare
+  | SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExisting
+  | SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomSet;
+export type SettingsZoneEditRequestSoa = SettingsAccountEditRequestZoneDefaultsSoa;
+export type SettingsZoneEditRequestZoneMode = "standard" | "cdn_only" | "dns_only";
 export interface PatchSettingZoneRequest {
   /** Identifier. */
   zoneId: string;
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
   flattenAllCnames?: boolean | undefined;
-  internalDns?: DnsSettingsInternalDnsBase | undefined;
+  /** Settings for this internal zone. */
+  internalDns?: SettingsAccountEditRequestZoneDefaultsInternalDns | undefined;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
   multiProvider?: boolean | undefined;
+  /** Controls the nameservers through which the zone is available. */
+  nameservers?: SettingsZoneEditRequestNameservers | undefined;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
   nsTtl?: number | undefined;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
   secondaryOverrides?: boolean | undefined;
-  soa?: DnsSettingsSoaBase | undefined;
-  zoneMode?: DnsSettingsZoneMode | (string & {}) | undefined;
-  nameservers?: PatchSettingZoneRequestNameservers | undefined;
+  /** Components of the zone's SOA record. */
+  soa?: SettingsAccountEditRequestZoneDefaultsSoa | undefined;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode?: SettingsZoneEditRequestZoneMode | (string & {}) | undefined;
 }
+export type SettingsZoneEditResponseInternalDns = SettingsAccountGetResponseZoneDefaultsInternalDns;
+export type SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCloudflareType =
+  | "cloudflare.standard"
+  | "cloudflare.advanced";
+export interface SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCloudflare {
+  /** Nameserver type. */
+  type: SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCloudflareType;
+}
+export type SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomExistingType =
+  | "custom.account"
+  | "custom.tenant"
+  | "custom.zone";
+export interface SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomExisting {
+  /** Nameserver type. */
+  type: SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomExistingType;
+  /** Configured nameserver set number to use for this zone. */
+  nsSet?: number | null | undefined;
+}
+export type SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomSetType = "custom";
+export interface SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomSet {
+  /** Identifier of the account-owned Custom Nameserver Set to use for this zone. */
+  nameserverSetId: string;
+  /** Nameserver type. */
+  type: SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomSetType;
+}
+export type SettingsZoneEditResponseNameservers =
+  | SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCloudflare
+  | SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomExisting
+  | SettingsZoneEditResponseNameserversDNSSettingsZoneNameserversCustomSet;
+export type SettingsZoneEditResponseSoa = SettingsAccountGetResponseZoneDefaultsSoa;
+export type SettingsZoneEditResponseZoneMode = "standard" | "cdn_only" | "dns_only";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSettingZoneResponse {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
   flattenAllCnames: boolean;
   /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
+  internalDns: SettingsAccountGetResponseZoneDefaultsInternalDns;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
   multiProvider: boolean;
+  /** Controls the nameservers through which the zone is available. */
+  nameservers: SettingsZoneEditResponseNameservers;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
   nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
   secondaryOverrides: boolean;
   /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  nameservers: DnsSettingsZoneNameservers;
+  soa: SettingsAccountGetResponseZoneDefaultsSoa;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: SettingsZoneEditResponseZoneMode;
 }
 export interface ScanListRecordRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type ScanListRecordResponseBodyList = Array<DnsRecordsDnsRecordResponse>;
+export type RecordsScanListResultItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeAAAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCNAME;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeMX;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsScanListResultItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsScanListResultItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsScanListResultItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsScanListResultItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsScanListResultItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanListResultItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanListResultItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypePTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTXT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCERT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDNSKEY;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeHTTPS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeLOC;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNAPTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSMIMEA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSRV;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSSHFP;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSVCB;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTLSA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanListResultItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanListResultItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanListResultItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanListResultItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeURI;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsScanListResultItem =
+  | RecordsScanListResultItemARecord
+  | RecordsScanListResultItemAAAARecord
+  | RecordsScanListResultItemCNAMERecord
+  | RecordsScanListResultItemMXRecord
+  | RecordsScanListResultItemNSRecord
+  | RecordsScanListResultItemOpenpgpkeyRecord
+  | RecordsScanListResultItemPTRRecord
+  | RecordsScanListResultItemTXTRecord
+  | RecordsScanListResultItemCAARecord
+  | RecordsScanListResultItemCERTRecord
+  | RecordsScanListResultItemDNSKEYRecord
+  | RecordsScanListResultItemDSRecord
+  | RecordsScanListResultItemHTTPSRecord
+  | RecordsScanListResultItemLOCRecord
+  | RecordsScanListResultItemNAPTRRecord
+  | RecordsScanListResultItemSMIMEARecord
+  | RecordsScanListResultItemSRVRecord
+  | RecordsScanListResultItemSSHFPRecord
+  | RecordsScanListResultItemSVCBRecord
+  | RecordsScanListResultItemTLSARecord
+  | RecordsScanListResultItemURIRecord;
+export type RecordsScanListResultList = Array<RecordsScanListResultItem>;
 export interface ScanListRecordResponse {
-  result: ScanListRecordResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: RecordsScanListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3414,71 +9488,1229 @@ export interface ScanRecordRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ScanRecordResponse {
   /** Number of DNS records added. */
   recsAdded?: number | null | undefined;
   /** Total number of DNS records parsed. */
   totalRecordsParsed?: number | null | undefined;
 }
-export type DnsRecordsDnsRecordScanBatchAcceptInput =
-  | DnsRecordsARecord
-  | DnsRecordsAAAARecord
-  | DnsRecordsCNAMERecord
-  | DnsRecordsMXRecord
-  | DnsRecordsNSRecord
-  | DnsRecordsOPENPGPKEYRecord
-  | DnsRecordsPTRRecord
-  | DnsRecordsTXTRecord
-  | DnsRecordsCAARecordInput
-  | DnsRecordsCERTRecordInput
-  | DnsRecordsDNSKEYRecordInput
-  | DnsRecordsDSRecordInput
-  | DnsRecordsHTTPSRecordInput
-  | DnsRecordsLOCRecordInput
-  | DnsRecordsNAPTRRecordInput
-  | DnsRecordsSMIMEARecordInput
-  | DnsRecordsSRVRecordInput
-  | DnsRecordsSSHFPRecordInput
-  | DnsRecordsSVCBRecordInput
-  | DnsRecordsTLSARecordInput
-  | DnsRecordsURIRecordInput;
-export type ScanReviewRecordRequestAcceptsList = Array<DnsRecordsDnsRecordScanBatchAcceptInput>;
-export type DnsRecordsDnsRecordScanBatchReject = DnsRecordsDnsRecordBatchDelete;
-export type ScanReviewRecordRequestRejectsList = Array<DnsRecordsDnsRecordBatchDelete>;
+export type RecordsScanReviewRequestAcceptsItemARecordType = "A";
+export type RecordsScanReviewRequestAcceptsItemARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemARecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A valid IPv4 address. */
+  content?: string | undefined;
+  /** Enables private network routing to the origin. */
+  privateRouting?: boolean | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemARecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemAAAARecordType = "AAAA";
+export type RecordsScanReviewRequestAcceptsItemAAAARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemAAAARecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemAAAARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemAAAARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A valid IPv6 address. */
+  content?: string | undefined;
+  /** Enables private network routing to the origin. */
+  privateRouting?: boolean | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemAAAARecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemCNAMERecordType = "CNAME";
+export type RecordsScanReviewRequestAcceptsItemCNAMERecordSettings =
+  RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsScanReviewRequestAcceptsItemCNAMERecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemCNAMERecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemCNAMERecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A valid hostname. Must not match the record's name. */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPostsItemCNAMERecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemCNAMERecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemMXRecordType = "MX";
+export type RecordsScanReviewRequestAcceptsItemMXRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemMXRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemMXRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemMXRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A valid mail server hostname. */
+  content?: string | undefined;
+  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
+  priority?: number | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemMXRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemNSRecordType = "NS";
+export type RecordsScanReviewRequestAcceptsItemNSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemNSRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemNSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemNSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A valid name server host name. */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemNSRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecordType = "OPENPGPKEY";
+export type RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemPTRRecordType = "PTR";
+export type RecordsScanReviewRequestAcceptsItemPTRRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemPTRRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemPTRRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemPTRRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Domain name pointing to the address. */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemPTRRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemTXTRecordType = "TXT";
+export type RecordsScanReviewRequestAcceptsItemTXTRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemTXTRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemTXTRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemTXTRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. */
+  content?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemTXTRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemCAARecordType = "CAA";
+export type RecordsScanReviewRequestAcceptsItemCAARecordData =
+  RecordsBatchRequestPostsItemCAARecordData;
+export type RecordsScanReviewRequestAcceptsItemCAARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemCAARecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemCAARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemCAARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted CAA content. See 'data' to set CAA properties. */
+  content?: string | undefined;
+  /** Components of a CAA record. */
+  data?: RecordsBatchRequestPostsItemCAARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemCAARecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemCERTRecordType = "CERT";
+export type RecordsScanReviewRequestAcceptsItemCERTRecordData =
+  RecordsBatchRequestPostsItemCERTRecordData;
+export type RecordsScanReviewRequestAcceptsItemCERTRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemCERTRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemCERTRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemCERTRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted CERT content. See 'data' to set CERT properties. */
+  content?: string | undefined;
+  /** Components of a CERT record. */
+  data?: RecordsBatchRequestPostsItemCERTRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemCERTRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemDNSKEYRecordType = "DNSKEY";
+export type RecordsScanReviewRequestAcceptsItemDNSKEYRecordData =
+  RecordsBatchRequestPostsItemDNSKEYRecordData;
+export type RecordsScanReviewRequestAcceptsItemDNSKEYRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemDNSKEYRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemDNSKEYRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemDNSKEYRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted DNSKEY content. See 'data' to set DNSKEY properties. */
+  content?: string | undefined;
+  /** Components of a DNSKEY record. */
+  data?: RecordsBatchRequestPostsItemDNSKEYRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemDNSKEYRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemDSRecordType = "DS";
+export type RecordsScanReviewRequestAcceptsItemDSRecordData =
+  RecordsBatchRequestPostsItemDSRecordData;
+export type RecordsScanReviewRequestAcceptsItemDSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemDSRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemDSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemDSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted DS content. See 'data' to set DS properties. */
+  content?: string | undefined;
+  /** Components of a DS record. */
+  data?: RecordsBatchRequestPostsItemDSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemDSRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemHTTPSRecordType = "HTTPS";
+export type RecordsScanReviewRequestAcceptsItemHTTPSRecordData =
+  RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsScanReviewRequestAcceptsItemHTTPSRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemHTTPSRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemHTTPSRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemHTTPSRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted HTTPS content. See 'data' to set HTTPS properties. */
+  content?: string | undefined;
+  /** Components of a HTTPS record. */
+  data?: RecordsBatchRequestPostsItemHTTPSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemHTTPSRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemLOCRecordType = "LOC";
+export type RecordsScanReviewRequestAcceptsItemLOCRecordDataLatDirection = "N" | "S";
+export type RecordsScanReviewRequestAcceptsItemLOCRecordDataLongDirection = "E" | "W";
+export interface RecordsScanReviewRequestAcceptsItemLOCRecordData {
+  /** Altitude of location in meters. */
+  altitude?: number | undefined;
+  /** Degrees of latitude. */
+  latDegrees?: number | undefined;
+  /** Latitude direction. */
+  latDirection?:
+    | RecordsScanReviewRequestAcceptsItemLOCRecordDataLatDirection
+    | (string & {})
+    | undefined;
+  /** Minutes of latitude. */
+  latMinutes?: number | undefined;
+  /** Seconds of latitude. */
+  latSeconds?: number | undefined;
+  /** Degrees of longitude. */
+  longDegrees?: number | undefined;
+  /** Longitude direction. */
+  longDirection?:
+    | RecordsScanReviewRequestAcceptsItemLOCRecordDataLongDirection
+    | (string & {})
+    | undefined;
+  /** Minutes of longitude. */
+  longMinutes?: number | undefined;
+  /** Seconds of longitude. */
+  longSeconds?: number | undefined;
+  /** Horizontal precision of location. */
+  precisionHorz?: number | undefined;
+  /** Vertical precision of location. */
+  precisionVert?: number | undefined;
+  /** Size of location in meters. */
+  size?: number | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemLOCRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemLOCRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemLOCRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemLOCRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted LOC content. See 'data' to set LOC properties. */
+  content?: string | undefined;
+  /** Components of a LOC record. */
+  data?: RecordsScanReviewRequestAcceptsItemLOCRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemLOCRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemNAPTRRecordType = "NAPTR";
+export type RecordsScanReviewRequestAcceptsItemNAPTRRecordData =
+  RecordsBatchRequestPostsItemNAPTRRecordData;
+export type RecordsScanReviewRequestAcceptsItemNAPTRRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemNAPTRRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemNAPTRRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemNAPTRRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted NAPTR content. See 'data' to set NAPTR properties. */
+  content?: string | undefined;
+  /** Components of a NAPTR record. */
+  data?: RecordsBatchRequestPostsItemNAPTRRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemNAPTRRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemSMIMEARecordType = "SMIMEA";
+export type RecordsScanReviewRequestAcceptsItemSMIMEARecordData =
+  RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsScanReviewRequestAcceptsItemSMIMEARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemSMIMEARecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemSMIMEARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemSMIMEARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted SMIMEA content. See 'data' to set SMIMEA properties. */
+  content?: string | undefined;
+  /** Components of a SMIMEA record. */
+  data?: RecordsBatchRequestPostsItemSMIMEARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemSMIMEARecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemSRVRecordType = "SRV";
+export type RecordsScanReviewRequestAcceptsItemSRVRecordData =
+  RecordsBatchRequestPostsItemSRVRecordData;
+export type RecordsScanReviewRequestAcceptsItemSRVRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemSRVRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemSRVRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemSRVRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Priority, weight, port, and SRV target. See 'data' for setting the individual component values. */
+  content?: string | undefined;
+  /** Components of a SRV record. */
+  data?: RecordsBatchRequestPostsItemSRVRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemSRVRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemSSHFPRecordType = "SSHFP";
+export type RecordsScanReviewRequestAcceptsItemSSHFPRecordData =
+  RecordsBatchRequestPostsItemSSHFPRecordData;
+export type RecordsScanReviewRequestAcceptsItemSSHFPRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemSSHFPRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemSSHFPRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemSSHFPRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted SSHFP content. See 'data' to set SSHFP properties. */
+  content?: string | undefined;
+  /** Components of a SSHFP record. */
+  data?: RecordsBatchRequestPostsItemSSHFPRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemSSHFPRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemSVCBRecordType = "SVCB";
+export type RecordsScanReviewRequestAcceptsItemSVCBRecordData =
+  RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsScanReviewRequestAcceptsItemSVCBRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemSVCBRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemSVCBRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemSVCBRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted SVCB content. See 'data' to set SVCB properties. */
+  content?: string | undefined;
+  /** Components of a SVCB record. */
+  data?: RecordsBatchRequestPostsItemHTTPSRecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemSVCBRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemTLSARecordType = "TLSA";
+export type RecordsScanReviewRequestAcceptsItemTLSARecordData =
+  RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsScanReviewRequestAcceptsItemTLSARecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemTLSARecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemTLSARecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemTLSARecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted TLSA content. See 'data' to set TLSA properties. */
+  content?: string | undefined;
+  /** Components of a TLSA record. */
+  data?: RecordsBatchRequestPostsItemSMIMEARecordData | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemTLSARecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItemURIRecordType = "URI";
+export type RecordsScanReviewRequestAcceptsItemURIRecordData =
+  RecordsBatchRequestPostsItemURIRecordData;
+export type RecordsScanReviewRequestAcceptsItemURIRecordSettings =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewRequestAcceptsItemURIRecordTagsList = Array<string>;
+export interface RecordsScanReviewRequestAcceptsItemURIRecord {
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewRequestAcceptsItemURIRecordType;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Formatted URI content. See 'data' to set URI properties. */
+  content?: string | undefined;
+  /** Components of a URI record. */
+  data?: RecordsBatchRequestPostsItemURIRecordData | undefined;
+  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
+  priority?: number | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsScanReviewRequestAcceptsItemURIRecordTagsList | undefined;
+}
+export type RecordsScanReviewRequestAcceptsItem =
+  | RecordsScanReviewRequestAcceptsItemARecord
+  | RecordsScanReviewRequestAcceptsItemAAAARecord
+  | RecordsScanReviewRequestAcceptsItemCNAMERecord
+  | RecordsScanReviewRequestAcceptsItemMXRecord
+  | RecordsScanReviewRequestAcceptsItemNSRecord
+  | RecordsScanReviewRequestAcceptsItemDNSRecordsOpenpgpkeyRecord
+  | RecordsScanReviewRequestAcceptsItemPTRRecord
+  | RecordsScanReviewRequestAcceptsItemTXTRecord
+  | RecordsScanReviewRequestAcceptsItemCAARecord
+  | RecordsScanReviewRequestAcceptsItemCERTRecord
+  | RecordsScanReviewRequestAcceptsItemDNSKEYRecord
+  | RecordsScanReviewRequestAcceptsItemDSRecord
+  | RecordsScanReviewRequestAcceptsItemHTTPSRecord
+  | RecordsScanReviewRequestAcceptsItemLOCRecord
+  | RecordsScanReviewRequestAcceptsItemNAPTRRecord
+  | RecordsScanReviewRequestAcceptsItemSMIMEARecord
+  | RecordsScanReviewRequestAcceptsItemSRVRecord
+  | RecordsScanReviewRequestAcceptsItemSSHFPRecord
+  | RecordsScanReviewRequestAcceptsItemSVCBRecord
+  | RecordsScanReviewRequestAcceptsItemTLSARecord
+  | RecordsScanReviewRequestAcceptsItemURIRecord;
+export type RecordsScanReviewRequestAcceptsList = Array<RecordsScanReviewRequestAcceptsItem>;
+export type RecordsScanReviewRequestRejectsItem = RecordsBatchRequestDeletesItem;
+export type RecordsScanReviewRequestRejectsList = Array<RecordsBatchRequestDeletesItem>;
 export interface ScanReviewRecordRequest {
   /** Identifier. */
   zoneId: string;
-  accepts?: ScanReviewRecordRequestAcceptsList | undefined;
-  rejects?: ScanReviewRecordRequestRejectsList | undefined;
+  accepts?: RecordsScanReviewRequestAcceptsList | undefined;
+  rejects?: RecordsScanReviewRequestRejectsList | undefined;
 }
-export type ScanReviewRecordResponseAcceptsList = Array<DnsRecordsDnsRecordResponse>;
-export type ScanReviewRecordResponseRejectsList = Array<string>;
+export type RecordsScanReviewResponseAcceptsItemARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?:
+    | RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordMetaShadowedByList
+    | null
+    | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?:
+    | RecordsScanReviewResponseAcceptsItemDNSKEYRecordMetaShadowedByList
+    | null
+    | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?:
+    | RecordsScanReviewResponseAcceptsItemSMIMEARecordMetaShadowedByList
+    | null
+    | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItemURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsScanReviewResponseAcceptsItemURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsScanReviewResponseAcceptsItemURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsScanReviewResponseAcceptsItemURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsScanReviewResponseAcceptsItemURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsScanReviewResponseAcceptsItem =
+  | RecordsScanReviewResponseAcceptsItemARecord
+  | RecordsScanReviewResponseAcceptsItemAAAARecord
+  | RecordsScanReviewResponseAcceptsItemCNAMERecord
+  | RecordsScanReviewResponseAcceptsItemMXRecord
+  | RecordsScanReviewResponseAcceptsItemNSRecord
+  | RecordsScanReviewResponseAcceptsItemOpenpgpkeyRecord
+  | RecordsScanReviewResponseAcceptsItemPTRRecord
+  | RecordsScanReviewResponseAcceptsItemTXTRecord
+  | RecordsScanReviewResponseAcceptsItemCAARecord
+  | RecordsScanReviewResponseAcceptsItemCERTRecord
+  | RecordsScanReviewResponseAcceptsItemDNSKEYRecord
+  | RecordsScanReviewResponseAcceptsItemDSRecord
+  | RecordsScanReviewResponseAcceptsItemHTTPSRecord
+  | RecordsScanReviewResponseAcceptsItemLOCRecord
+  | RecordsScanReviewResponseAcceptsItemNAPTRRecord
+  | RecordsScanReviewResponseAcceptsItemSMIMEARecord
+  | RecordsScanReviewResponseAcceptsItemSRVRecord
+  | RecordsScanReviewResponseAcceptsItemSSHFPRecord
+  | RecordsScanReviewResponseAcceptsItemSVCBRecord
+  | RecordsScanReviewResponseAcceptsItemTLSARecord
+  | RecordsScanReviewResponseAcceptsItemURIRecord;
+export type RecordsScanReviewResponseAcceptsList = Array<RecordsScanReviewResponseAcceptsItem>;
+export type RecordsScanReviewResponseRejectsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ScanReviewRecordResponse {
-  accepts?: ScanReviewRecordResponseAcceptsList | null | undefined;
-  rejects?: ScanReviewRecordResponseRejectsList | null | undefined;
+  accepts?: RecordsScanReviewResponseAcceptsList | null | undefined;
+  rejects?: RecordsScanReviewResponseRejectsList | null | undefined;
 }
 export interface ScanTriggerRecordRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface DnsRecordsMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface DnsRecordsMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: DnsRecordsMessagesItemSource | null | undefined;
-}
-export type DnsRecordsMessages = Array<DnsRecordsMessagesItem>;
-export interface ScanTriggerRecordResponse {
-  errors: DnsRecordsMessages;
-  messages: DnsRecordsMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
-/** Record type. */
-export type UpdateRecordRequestType =
+export interface ScanTriggerRecordResponse {}
+export type RecordsUpdateRequestType =
   | "A"
   | "AAAA"
   | "CNAME"
@@ -3500,6 +10732,64 @@ export type UpdateRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
+export type RecordsUpdateRequestSettingsARecord =
+  RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings;
+export type RecordsUpdateRequestSettingsCNAMERecord =
+  RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsUpdateRequestSettings =
+  | RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings
+  | RecordsBatchRequestPostsItemCNAMERecordSettings;
+export type RecordsUpdateRequestTagsList = Array<string>;
+export type RecordsUpdateRequestDataCAARecord = RecordsBatchRequestPostsItemCAARecordData;
+export type RecordsUpdateRequestDataCERTRecord = RecordsBatchRequestPostsItemCERTRecordData;
+export type RecordsUpdateRequestDataDNSKEYRecord = RecordsBatchRequestPostsItemDNSKEYRecordData;
+export type RecordsUpdateRequestDataDSRecord = RecordsBatchRequestPostsItemDSRecordData;
+export type RecordsUpdateRequestDataHTTPSRecord = RecordsBatchRequestPostsItemHTTPSRecordData;
+export type RecordsUpdateRequestDataLOCRecordLatDirection = "N" | "S";
+export type RecordsUpdateRequestDataLOCRecordLongDirection = "E" | "W";
+export interface RecordsUpdateRequestDataLOCRecord {
+  /** Altitude of location in meters. */
+  altitude?: number | undefined;
+  /** Degrees of latitude. */
+  latDegrees?: number | undefined;
+  /** Latitude direction. */
+  latDirection?: RecordsUpdateRequestDataLOCRecordLatDirection | (string & {}) | undefined;
+  /** Minutes of latitude. */
+  latMinutes?: number | undefined;
+  /** Seconds of latitude. */
+  latSeconds?: number | undefined;
+  /** Degrees of longitude. */
+  longDegrees?: number | undefined;
+  /** Longitude direction. */
+  longDirection?: RecordsUpdateRequestDataLOCRecordLongDirection | (string & {}) | undefined;
+  /** Minutes of longitude. */
+  longMinutes?: number | undefined;
+  /** Seconds of longitude. */
+  longSeconds?: number | undefined;
+  /** Horizontal precision of location. */
+  precisionHorz?: number | undefined;
+  /** Vertical precision of location. */
+  precisionVert?: number | undefined;
+  /** Size of location in meters. */
+  size?: number | undefined;
+}
+export type RecordsUpdateRequestDataNAPTRRecord = RecordsBatchRequestPostsItemNAPTRRecordData;
+export type RecordsUpdateRequestDataSMIMEARecord = RecordsBatchRequestPostsItemSMIMEARecordData;
+export type RecordsUpdateRequestDataSRVRecord = RecordsBatchRequestPostsItemSRVRecordData;
+export type RecordsUpdateRequestDataSSHFPRecord = RecordsBatchRequestPostsItemSSHFPRecordData;
+export type RecordsUpdateRequestDataURIRecord = RecordsBatchRequestPostsItemURIRecordData;
+export type RecordsUpdateRequestData =
+  | RecordsBatchRequestPostsItemCAARecordData
+  | RecordsBatchRequestPostsItemCERTRecordData
+  | RecordsBatchRequestPostsItemDNSKEYRecordData
+  | RecordsBatchRequestPostsItemDSRecordData
+  | RecordsBatchRequestPostsItemHTTPSRecordData
+  | RecordsUpdateRequestDataLOCRecord
+  | RecordsBatchRequestPostsItemNAPTRRecordData
+  | RecordsBatchRequestPostsItemSMIMEARecordData
+  | RecordsBatchRequestPostsItemSRVRecordData
+  | RecordsBatchRequestPostsItemSSHFPRecordData
+  | RecordsBatchRequestPostsItemURIRecordData;
 export interface UpdateRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -3507,97 +10797,959 @@ export interface UpdateRecordRequest {
   dnsRecordId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsUpdateRequestType | (string & {});
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: UpdateRecordRequestType | (string & {}) | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: RecordsUpdateRequestSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: RecordsUpdateRequestTagsList | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
-  data?: DnsRecordsRecordInputData | undefined;
+  /** Components of a CAA record. */
+  data?: RecordsUpdateRequestData | undefined;
 }
-export type UpdateRecordResponse = DnsRecordsDnsRecordResponse;
+export type RecordsUpdateResultARecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultAAAARecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultAAAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultAAAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultAAAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultAAAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeAAAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultCNAMERecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultCNAMERecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultCNAMERecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultCNAMERecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultCNAMERecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCNAME;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultMXRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultMXRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultMXRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultMXRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultMXRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeMX;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultNSRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultNSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultNSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultNSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultNSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultOpenpgpkeyRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultOpenpgpkeyRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultOpenpgpkeyRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export type RecordsUpdateResultOpenpgpkeyRecordSettings =
+  RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+export type RecordsUpdateResultOpenpgpkeyRecordTagsList = Array<string>;
+export type RecordsUpdateResultOpenpgpkeyRecordType = "OPENPGPKEY";
+export interface RecordsUpdateResultOpenpgpkeyRecord {
+  /** Identifier. */
+  id: string;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment: string;
+  /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
+  content: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultOpenpgpkeyRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied: boolean;
+  /** Settings for the DNS record. */
+  settings: RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags: RecordsUpdateResultOpenpgpkeyRecordTagsList;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl: number;
+  /** Record type. */
+  type: RecordsUpdateResultOpenpgpkeyRecordType;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+}
+export type RecordsUpdateResultPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypePTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultTXTRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultTXTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultTXTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultTXTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultTXTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTXT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultCAARecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultCAARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultCAARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultCAARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultCAARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCAA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultCERTRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultCERTRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultCERTRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultCERTRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultCERTRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeCERT;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultDNSKEYRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultDNSKEYRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultDNSKEYRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultDNSKEYRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultDNSKEYRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDNSKEY;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultDSRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultDSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultDSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultDSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultDSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeDS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultHTTPSRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultHTTPSRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultHTTPSRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultHTTPSRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultHTTPSRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeHTTPS;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultLOCRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultLOCRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultLOCRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultLOCRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultLOCRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeLOC;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultNAPTRRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultNAPTRRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultNAPTRRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultNAPTRRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultNAPTRRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeNAPTR;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultSMIMEARecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultSMIMEARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultSMIMEARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultSMIMEARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultSMIMEARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSMIMEA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultSRVRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultSRVRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultSRVRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultSRVRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultSRVRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSRV;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultSSHFPRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultSSHFPRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultSSHFPRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultSSHFPRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultSSHFPRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSSHFP;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultSVCBRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultSVCBRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultSVCBRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultSVCBRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultSVCBRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeSVCB;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultTLSARecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultTLSARecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultTLSARecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultTLSARecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultTLSARecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeTLSA;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResultURIRecordMetaShadowedByList = Array<string>;
+export interface RecordsUpdateResultURIRecordMeta {
+  /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
+  deadGlue?: boolean | null | undefined;
+  /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
+  isGlue?: boolean | null | undefined;
+  /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedBy?: RecordsUpdateResultURIRecordMetaShadowedByList | null | undefined;
+  /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  shadowedRecordsCount?: number | null | undefined;
+}
+export interface RecordsUpdateResultURIRecord {
+  /** Identifier. */
+  id: string;
+  /** When the record was created. */
+  createdOn: string;
+  /** Extra Cloudflare-specific metadata about the record. */
+  meta: RecordsUpdateResultURIRecordMeta;
+  /** When the record was last modified. */
+  modifiedOn: string;
+  /** Whether the record can be proxied by Cloudflare or not. */
+  proxiable: boolean;
+  /** When the record comment was last modified. Omitted if there is no comment. */
+  commentModifiedOn?: string | null | undefined;
+  /** When the record tags were last modified. Omitted if there are no tags. */
+  tagsModifiedOn?: string | null | undefined;
+  name: string;
+  type: DnsRecordTypeURI;
+  ttl: number;
+  content?: string | null | undefined;
+  comment?: string | null | undefined;
+  proxied?: boolean | null | undefined;
+  priority?: number | null | undefined;
+  tags?: DnsRecordTagsList | null | undefined;
+  settings?: unknown | null | undefined;
+  data?: unknown | null | undefined;
+}
+export type RecordsUpdateResult =
+  | RecordsUpdateResultARecord
+  | RecordsUpdateResultAAAARecord
+  | RecordsUpdateResultCNAMERecord
+  | RecordsUpdateResultMXRecord
+  | RecordsUpdateResultNSRecord
+  | RecordsUpdateResultOpenpgpkeyRecord
+  | RecordsUpdateResultPTRRecord
+  | RecordsUpdateResultTXTRecord
+  | RecordsUpdateResultCAARecord
+  | RecordsUpdateResultCERTRecord
+  | RecordsUpdateResultDNSKEYRecord
+  | RecordsUpdateResultDSRecord
+  | RecordsUpdateResultHTTPSRecord
+  | RecordsUpdateResultLOCRecord
+  | RecordsUpdateResultNAPTRRecord
+  | RecordsUpdateResultSMIMEARecord
+  | RecordsUpdateResultSRVRecord
+  | RecordsUpdateResultSSHFPRecord
+  | RecordsUpdateResultSVCBRecord
+  | RecordsUpdateResultTLSARecord
+  | RecordsUpdateResultURIRecord;
+export type UpdateRecordResponse = RecordsUpdateResult;
 export interface UpdateZoneTransferAclRequest {
   accountId: string;
   aclId: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
+export type ZoneTransfersIncomingUpdateRequestPeersList = Array<string>;
 export interface UpdateZoneTransferIncomingRequest {
   zoneId: string;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds: number;
+  /** Zone name. */
   name: string;
-  peers: SecondaryDnsPeersInput;
+  /** A list of peer tags. */
+  peers: ZoneTransfersIncomingUpdateRequestPeersList;
 }
+export type ZoneTransfersIncomingUpdateResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateZoneTransferIncomingResponse {
-  autoRefreshSeconds?: number | null | undefined;
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
+  autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersIncomingUpdateResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
+export type ZoneTransfersOutgoingUpdateRequestPeersList = Array<string>;
 export interface UpdateZoneTransferOutgoingRequest {
   zoneId: string;
+  /** Zone name. */
   name: string;
-  peers: SecondaryDnsPeersInput;
+  /** A list of peer tags. */
+  peers: ZoneTransfersOutgoingUpdateRequestPeersList;
 }
+export type ZoneTransfersOutgoingUpdateResponsePeersList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateZoneTransferOutgoingResponse {
-  checkedTime?: string | null | undefined;
-  createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
+  checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
+  createdTime?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
-  peers?: SecondaryDnsPeers | null | undefined;
+  /** A list of peer tags. */
+  peers?: ZoneTransfersOutgoingUpdateResponsePeersList | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface UpdateZoneTransferPeerRequest {
   accountId: string;
   peerId: string;
-  ip?: string | undefined;
-  ixfrEnable?: boolean | undefined;
+  /** The name of the peer. */
   name: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
+  ip?: string | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
+  ixfrEnable?: boolean | undefined;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateZoneTransferPeerResponse {
   id: string;
-  ip?: string | null | undefined;
-  ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
+  ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
+  ixfrEnable?: boolean | null | undefined;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface UpdateZoneTransferTsigRequest {
   accountId: string;
   tsigId: string;
+  /** TSIG algorithm. */
   algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateZoneTransferTsigResponse {
-  algo: string;
   id: string;
+  /** TSIG algorithm. */
+  algo: string;
+  /** TSIG key name. */
   name: string;
+  /** TSIG secret. */
   secret: string | Redacted.Redacted<string>;
 }
 export type BatchRecordError = CloudflareOpError;
-/** Batch DNS Records Send a Batch of DNS Record API calls to be executed together. Notes: - Although Cloudflare will execute the batched operations in a single database transaction, Cloudflare's distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/batch-record-changes/ "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts */
+/** Send a Batch of DNS Record API calls to be executed together. Notes: - Although Cloudflare will execute the batched operations in a single database transaction, Cloudflare's distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/batch-record-changes/ "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts */
 export const batchRecord: API.OperationMethod<
   BatchRecordRequest,
   BatchRecordResponse,
@@ -3615,14 +11767,14 @@ export const batchRecord: API.OperationMethod<
 }));
 
 export type CreateRecordError = DnsRecordAlreadyExists | Forbidden | CloudflareOpError;
-/** Create DNS Record Create a new DNS record for a zone. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
+/** Create a new DNS record for a zone. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
 export const createRecord: API.OperationMethod<
   CreateRecordRequest,
   CreateRecordResponse,
   CreateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateRecordRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<CreateRecordResponse>,
   errors: [DnsRecordAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -3633,7 +11785,7 @@ export const createRecord: API.OperationMethod<
 }));
 
 export type CreateSettingAccountViewError = InternalDnsNotAvailable | CloudflareOpError;
-/** Create Internal DNS View Create Internal DNS View for an account */
+/** Create Internal DNS View for an account */
 export const createSettingAccountView: API.OperationMethod<
   CreateSettingAccountViewRequest,
   CreateSettingAccountViewResponse,
@@ -3651,7 +11803,7 @@ export const createSettingAccountView: API.OperationMethod<
 }));
 
 export type CreateSettingsAccountNameserverSetError = CloudflareOpError;
-/** Create Custom Nameserver Set Creates a named Custom Nameserver Set. Only the customer-defined name can be changed later. To change nameservers or addresses, create a new set, move any zone assignments, and delete the old set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+/** Creates a named Custom Nameserver Set. Only the customer-defined name can be changed later. To change nameservers or addresses, create a new set, move any zone assignments, and delete the old set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
 export const createSettingsAccountNameserverSet: API.OperationMethod<
   CreateSettingsAccountNameserverSetRequest,
   CreateSettingsAccountNameserverSetResponse,
@@ -3669,7 +11821,7 @@ export const createSettingsAccountNameserverSet: API.OperationMethod<
 }));
 
 export type CreateZoneTransferAclError = CloudflareOpError;
-/** Create ACL Create ACL. */
+/** Create ACL. */
 export const createZoneTransferAcl: API.OperationMethod<
   CreateZoneTransferAclRequest,
   CreateZoneTransferAclResponse,
@@ -3687,7 +11839,7 @@ export const createZoneTransferAcl: API.OperationMethod<
 }));
 
 export type CreateZoneTransferForceAxfrError = CloudflareOpError;
-/** Force AXFR Sends AXFR zone transfer request to primary nameserver(s). */
+/** Sends AXFR zone transfer request to primary nameserver(s). */
 export const createZoneTransferForceAxfr: API.OperationMethod<
   CreateZoneTransferForceAxfrRequest,
   CreateZoneTransferForceAxfrResponse,
@@ -3705,7 +11857,7 @@ export const createZoneTransferForceAxfr: API.OperationMethod<
 }));
 
 export type CreateZoneTransferIncomingError = CloudflareOpError;
-/** Create Secondary Zone Configuration Create secondary zone configuration for incoming zone transfers. */
+/** Create secondary zone configuration for incoming zone transfers. */
 export const createZoneTransferIncoming: API.OperationMethod<
   CreateZoneTransferIncomingRequest,
   CreateZoneTransferIncomingResponse,
@@ -3723,7 +11875,7 @@ export const createZoneTransferIncoming: API.OperationMethod<
 }));
 
 export type CreateZoneTransferOutgoingError = OutgoingZoneTransfersNotAllowed | CloudflareOpError;
-/** Create Primary Zone Configuration Create primary zone configuration for outgoing zone transfers. */
+/** Create primary zone configuration for outgoing zone transfers. */
 export const createZoneTransferOutgoing: API.OperationMethod<
   CreateZoneTransferOutgoingRequest,
   CreateZoneTransferOutgoingResponse,
@@ -3741,7 +11893,7 @@ export const createZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type CreateZoneTransferPeerError = CloudflareOpError;
-/** Create Peer Create Peer. */
+/** Create Peer. */
 export const createZoneTransferPeer: API.OperationMethod<
   CreateZoneTransferPeerRequest,
   CreateZoneTransferPeerResponse,
@@ -3759,7 +11911,7 @@ export const createZoneTransferPeer: API.OperationMethod<
 }));
 
 export type CreateZoneTransferTsigError = CloudflareOpError;
-/** Create TSIG Create TSIG. */
+/** Create TSIG. */
 export const createZoneTransferTsig: API.OperationMethod<
   CreateZoneTransferTsigRequest,
   CreateZoneTransferTsigResponse,
@@ -3777,7 +11929,7 @@ export const createZoneTransferTsig: API.OperationMethod<
 }));
 
 export type DeleteDnssecError = Forbidden | CloudflareOpError;
-/** Delete DNSSEC records Delete DNSSEC. */
+/** Delete DNSSEC. */
 export const deleteDnssec: API.OperationMethod<
   DeleteDnssecRequest,
   DeleteDnssecResponse,
@@ -3795,7 +11947,7 @@ export const deleteDnssec: API.OperationMethod<
 }));
 
 export type DeleteRecordError = RecordNotFound | CloudflareOpError;
-/** Delete DNS Record Permanently removes a DNS record from the zone. */
+/** Permanently removes a DNS record from the zone. */
 export const deleteRecord: API.OperationMethod<
   DeleteRecordRequest,
   DeleteRecordResponse,
@@ -3813,7 +11965,7 @@ export const deleteRecord: API.OperationMethod<
 }));
 
 export type DeleteSettingAccountViewError = ViewNotFound | CloudflareOpError;
-/** Delete Internal DNS View Delete an existing Internal DNS View */
+/** Delete an existing Internal DNS View */
 export const deleteSettingAccountView: API.OperationMethod<
   DeleteSettingAccountViewRequest,
   DeleteSettingAccountViewResponse,
@@ -3831,7 +11983,7 @@ export const deleteSettingAccountView: API.OperationMethod<
 }));
 
 export type DeleteSettingsAccountNameserverSetError = CloudflareOpError;
-/** Delete Custom Nameserver Set Deletes an unassigned Custom Nameserver Set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+/** Deletes an unassigned Custom Nameserver Set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
 export const deleteSettingsAccountNameserverSet: API.OperationMethod<
   DeleteSettingsAccountNameserverSetRequest,
   DeleteSettingsAccountNameserverSetResponse,
@@ -3849,7 +12001,7 @@ export const deleteSettingsAccountNameserverSet: API.OperationMethod<
 }));
 
 export type DeleteZoneTransferAclError = AclNotFound | CloudflareOpError;
-/** Delete ACL Delete ACL. */
+/** Delete ACL. */
 export const deleteZoneTransferAcl: API.OperationMethod<
   DeleteZoneTransferAclRequest,
   DeleteZoneTransferAclResponse,
@@ -3867,7 +12019,7 @@ export const deleteZoneTransferAcl: API.OperationMethod<
 }));
 
 export type DeleteZoneTransferIncomingError = IncomingZoneTransferNotFound | CloudflareOpError;
-/** Delete Secondary Zone Configuration Delete secondary zone configuration for incoming zone transfers. */
+/** Delete secondary zone configuration for incoming zone transfers. */
 export const deleteZoneTransferIncoming: API.OperationMethod<
   DeleteZoneTransferIncomingRequest,
   DeleteZoneTransferIncomingResponse,
@@ -3888,7 +12040,7 @@ export type DeleteZoneTransferOutgoingError =
   | OutgoingZoneTransferNotFound
   | OutgoingZoneTransfersNotAllowed
   | CloudflareOpError;
-/** Delete Primary Zone Configuration Delete primary zone configuration for outgoing zone transfers. */
+/** Delete primary zone configuration for outgoing zone transfers. */
 export const deleteZoneTransferOutgoing: API.OperationMethod<
   DeleteZoneTransferOutgoingRequest,
   DeleteZoneTransferOutgoingResponse,
@@ -3906,7 +12058,7 @@ export const deleteZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type DeleteZoneTransferPeerError = PeerNotFound | CloudflareOpError;
-/** Delete Peer Delete Peer. */
+/** Delete Peer. */
 export const deleteZoneTransferPeer: API.OperationMethod<
   DeleteZoneTransferPeerRequest,
   DeleteZoneTransferPeerResponse,
@@ -3924,7 +12076,7 @@ export const deleteZoneTransferPeer: API.OperationMethod<
 }));
 
 export type DeleteZoneTransferTsigError = TsigNotFound | CloudflareOpError;
-/** Delete TSIG Delete TSIG. */
+/** Delete TSIG. */
 export const deleteZoneTransferTsig: API.OperationMethod<
   DeleteZoneTransferTsigRequest,
   DeleteZoneTransferTsigResponse,
@@ -3942,7 +12094,7 @@ export const deleteZoneTransferTsig: API.OperationMethod<
 }));
 
 export type DisableZoneTransferOutgoingError = OutgoingZoneTransfersNotAllowed | CloudflareOpError;
-/** Disable Outgoing Zone Transfers Disable outgoing zone transfers for primary zone and clears IXFR backlog of primary zone. */
+/** Disable outgoing zone transfers for primary zone and clears IXFR backlog of primary zone. */
 export const disableZoneTransferOutgoing: API.OperationMethod<
   DisableZoneTransferOutgoingRequest,
   DisableZoneTransferOutgoingResponse,
@@ -3959,87 +12111,15 @@ export const disableZoneTransferOutgoing: API.OperationMethod<
   span: "DisableZoneTransferOutgoing",
 }));
 
-export type DomainconnectGetDomainSettingsError = CloudflareOpError;
-/** Provide settings if domain is served by Cloudflare Checks whether a domain is in Quicksilver and returns its settings. */
-export const domainconnectGetDomainSettings: API.OperationMethod<
-  DomainconnectGetDomainSettingsRequest,
-  DomainconnectGetDomainSettingsResponse,
-  DomainconnectGetDomainSettingsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DomainconnectGetDomainSettingsRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetDomainSettingsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DomainconnectGetDomainSettings",
-}));
-
-export type DomainconnectGetProviderConfigurationError = CloudflareOpError;
-/** Serve a provider configuration Provides Stratus with extra information about domain connect provider(s). */
-export const domainconnectGetProviderConfiguration: API.OperationMethod<
-  DomainconnectGetProviderConfigurationRequest,
-  DomainConnectNeededByStratus,
-  DomainconnectGetProviderConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DomainconnectGetProviderConfigurationRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<DomainConnectNeededByStratus>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DomainconnectGetProviderConfiguration",
-}));
-
-export type DomainconnectGetProviderTemplateError = CloudflareOpError;
-/** Serve a provider template Providers are the external parties that are configured to interact with Cloudflare. */
-export const domainconnectGetProviderTemplate: API.OperationMethod<
-  DomainconnectGetProviderTemplateRequest,
-  DomainconnectGetProviderTemplateResponse,
-  DomainconnectGetProviderTemplateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DomainconnectGetProviderTemplateRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetProviderTemplateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DomainconnectGetProviderTemplate",
-}));
-
-export type DomainconnectPostVerifyError = CloudflareOpError;
-/** Request domain connect validation Validates a Domain Connect signed request using DNS TXT public keys. */
-export const domainconnectPostVerify: API.OperationMethod<
-  DomainconnectPostVerifyRequest,
-  DomainConnectHttpStatus,
-  DomainconnectPostVerifyError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DomainconnectPostVerifyRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DomainConnectHttpStatus>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DomainconnectPostVerify",
-}));
-
 export type EnableZoneTransferOutgoingError = OutgoingZoneTransfersNotAllowed | CloudflareOpError;
-/** Enable Outgoing Zone Transfers Enable outgoing zone transfers for primary zone. */
+/** Enable outgoing zone transfers for primary zone. */
 export const enableZoneTransferOutgoing: API.OperationMethod<
   EnableZoneTransferOutgoingRequest,
   EnableZoneTransferOutgoingResponse,
   EnableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
+  input: __S(1184, __c37, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
@@ -4050,15 +12130,15 @@ export const enableZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type ExportRecordError = CloudflareOpError;
-/** Export DNS Records Export your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. Use the same record filters as the List DNS Records endpoint to export only matching stored records. By default, the SOA record (stored or generated) and assigned apex NS records, where applicable, are included regardless of filters. Secondary zones must have a stored SOA record to export in this mode. Set `include_generated_records=false` to export only matching stored records, without adding the SOA/nameserver section or requiring secondary zones to have an SOA record. Matching stored SOA and NS records are still exported. This may produce a partial zone rather than a complete zone. Workers-managed records are never exported. The export returns at most 5,000,000 matching stored records, in addition to any automatically included SOA and assigned apex NS records. It is not paginated and does not support `page`, `per_page`, `order`, `direction`, `cursor`, or `prev_cursor`. `include_shadow_metadata=true` is required when using `shadowed_by_name`; it does not add shadow metadata to the BIND output. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information. */
+/** Export your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. Use the same record filters as the List DNS Records endpoint to export only matching stored records. By default, the SOA record (stored or generated) and assigned apex NS records, where applicable, are included regardless of filters. Secondary zones must have a stored SOA record to export in this mode. Set `include_generated_records=false` to export only matching stored records, without adding the SOA/nameserver section or requiring secondary zones to have an SOA record. Matching stored SOA and NS records are still exported. This may produce a partial zone rather than a complete zone. Workers-managed records are never exported. The export returns at most 5,000,000 matching stored records, in addition to any automatically included SOA and assigned apex NS records. It is not paginated and does not support `page`, `per_page`, `order`, `direction`, `cursor`, or `prev_cursor`. `include_shadow_metadata=true` is required when using `shadowed_by_name`; it does not add shadow metadata to the BIND output. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information. */
 export const exportRecord: API.OperationMethod<
   ExportRecordRequest,
   ExportRecordResponse,
   ExportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<ExportRecordRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<ExportRecordResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ExportRecordRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<ExportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4068,14 +12148,14 @@ export const exportRecord: API.OperationMethod<
 }));
 
 export type ForceNotifyZoneTransferOutgoingError = CloudflareOpError;
-/** Force DNS NOTIFY Notifies the secondary nameserver(s) and clears IXFR backlog of primary zone. */
+/** Notifies the secondary nameserver(s) and clears IXFR backlog of primary zone. */
 export const forceNotifyZoneTransferOutgoing: API.OperationMethod<
   ForceNotifyZoneTransferOutgoingRequest,
   ForceNotifyZoneTransferOutgoingResponse,
   ForceNotifyZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4086,15 +12166,15 @@ export const forceNotifyZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type GetAnalyticReportError = CloudflareOpError;
-/** Table Retrieves a list of summarised aggregate metrics over a given time period. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
+/** Retrieves a list of summarised aggregate metrics over a given time period. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
 export const getAnalyticReport: API.OperationMethod<
   GetAnalyticReportRequest,
   GetAnalyticReportResponse,
   GetAnalyticReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetAnalyticReportRequest>,
-  output: __S(1508, __c47, 4) as any as S.Schema<GetAnalyticReportResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetAnalyticReportRequest>,
+  output: __S(1380, __c43, 4) as any as S.Schema<GetAnalyticReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4104,15 +12184,15 @@ export const getAnalyticReport: API.OperationMethod<
 }));
 
 export type GetAnalyticReportBytimeError = CloudflareOpError;
-/** By Time Retrieves a list of aggregate metrics grouped by time interval. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
+/** Retrieves a list of aggregate metrics grouped by time interval. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
 export const getAnalyticReportBytime: API.OperationMethod<
   GetAnalyticReportBytimeRequest,
   GetAnalyticReportBytimeResponse,
   GetAnalyticReportBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
-  output: __S(1574, __c49, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
+  output: __S(1446, __c45, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4122,15 +12202,15 @@ export const getAnalyticReportBytime: API.OperationMethod<
 }));
 
 export type GetDnssecError = Forbidden | CloudflareOpError;
-/** DNSSEC Details Details about DNSSEC status and configuration. */
+/** Details about DNSSEC status and configuration. */
 export const getDnssec: API.OperationMethod<
   GetDnssecRequest,
   GetDnssecResponse,
   GetDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetDnssecRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetDnssecResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetDnssecRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<GetDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4140,14 +12220,14 @@ export const getDnssec: API.OperationMethod<
 }));
 
 export type GetRecordError = Forbidden | RecordNotFound | CloudflareOpError;
-/** DNS Record Details Retrieves details for a specific DNS record in the zone. */
+/** Retrieves details for a specific DNS record in the zone. */
 export const getRecord: API.OperationMethod<
   GetRecordRequest,
   GetRecordResponse,
   GetRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetRecordRequest>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<GetRecordResponse>,
   errors: [Forbidden, RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4158,15 +12238,15 @@ export const getRecord: API.OperationMethod<
 }));
 
 export type GetSettingAccountError = CloudflareOpError;
-/** Show DNS Settings Show DNS settings for an account */
+/** Show DNS settings for an account */
 export const getSettingAccount: API.OperationMethod<
   GetSettingAccountRequest,
   GetSettingAccountResponse,
   GetSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetSettingAccountRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<GetSettingAccountResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetSettingAccountRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<GetSettingAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4176,14 +12256,14 @@ export const getSettingAccount: API.OperationMethod<
 }));
 
 export type GetSettingAccountViewError = ViewNotFound | CloudflareOpError;
-/** DNS Internal View Details Get DNS Internal View */
+/** Get DNS Internal View */
 export const getSettingAccountView: API.OperationMethod<
   GetSettingAccountViewRequest,
   GetSettingAccountViewResponse,
   GetSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetSettingAccountViewRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetSettingAccountViewRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<GetSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4194,14 +12274,14 @@ export const getSettingAccountView: API.OperationMethod<
 }));
 
 export type GetSettingsAccountNameserverSetError = CloudflareOpError;
-/** Get Custom Nameserver Set Gets a Custom Nameserver Set owned by an account. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+/** Gets a Custom Nameserver Set owned by an account. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
 export const getSettingsAccountNameserverSet: API.OperationMethod<
   GetSettingsAccountNameserverSetRequest,
   GetSettingsAccountNameserverSetResponse,
   GetSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4212,15 +12292,15 @@ export const getSettingsAccountNameserverSet: API.OperationMethod<
 }));
 
 export type GetSettingZoneError = Forbidden | CloudflareOpError;
-/** Show DNS Settings Show DNS settings for a zone */
+/** Show DNS settings for a zone */
 export const getSettingZone: API.OperationMethod<
   GetSettingZoneRequest,
   GetSettingZoneResponse,
   GetSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetSettingZoneRequest>,
-  output: __S(1891, __c59, 3) as any as S.Schema<GetSettingZoneResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetSettingZoneRequest>,
+  output: __S(1763, __c55, 3) as any as S.Schema<GetSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4230,15 +12310,15 @@ export const getSettingZone: API.OperationMethod<
 }));
 
 export type GetUsageAccountError = CloudflareOpError;
-/** Get DNS Record Usage for Account Get the current DNS record usage and quota for an account. May include internal DNS usage and quota. */
+/** Get the current DNS record usage and quota for an account. May include internal DNS usage and quota. */
 export const getUsageAccount: API.OperationMethod<
   GetUsageAccountRequest,
   GetUsageAccountResponse,
   GetUsageAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetUsageAccountRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetUsageAccountResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetUsageAccountRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetUsageAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4248,15 +12328,15 @@ export const getUsageAccount: API.OperationMethod<
 }));
 
 export type GetUsageZoneError = CloudflareOpError;
-/** Get DNS Record Usage Get the current DNS record usage for a zone, including the number of records and the quota limit. */
+/** Get the current DNS record usage for a zone, including the number of records and the quota limit. */
 export const getUsageZone: API.OperationMethod<
   GetUsageZoneRequest,
   GetUsageZoneResponse,
   GetUsageZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetUsageZoneRequest>,
-  output: __S(1953, __c61, 1) as any as S.Schema<GetUsageZoneResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetUsageZoneRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<GetUsageZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4266,14 +12346,14 @@ export const getUsageZone: API.OperationMethod<
 }));
 
 export type GetZoneTransferAclError = AclNotFound | CloudflareOpError;
-/** ACL Details Get ACL. */
+/** Get ACL. */
 export const getZoneTransferAcl: API.OperationMethod<
   GetZoneTransferAclRequest,
   GetZoneTransferAclResponse,
   GetZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferAclRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetZoneTransferAclRequest>,
   output: __S(480, __c15, 0) as any as S.Schema<GetZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4284,14 +12364,14 @@ export const getZoneTransferAcl: API.OperationMethod<
 }));
 
 export type GetZoneTransferIncomingError = IncomingZoneTransferNotFound | CloudflareOpError;
-/** Secondary Zone Configuration Details Get secondary zone configuration for incoming zone transfers. */
+/** Get secondary zone configuration for incoming zone transfers. */
 export const getZoneTransferIncoming: API.OperationMethod<
   GetZoneTransferIncomingRequest,
   GetZoneTransferIncomingResponse,
   GetZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4305,14 +12385,14 @@ export type GetZoneTransferOutgoingError =
   | OutgoingZoneTransferNotFound
   | OutgoingZoneTransfersNotAllowed
   | CloudflareOpError;
-/** Primary Zone Configuration Details Get primary zone configuration for outgoing zone transfers. */
+/** Get primary zone configuration for outgoing zone transfers. */
 export const getZoneTransferOutgoing: API.OperationMethod<
   GetZoneTransferOutgoingRequest,
   GetZoneTransferOutgoingResponse,
   GetZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
@@ -4323,14 +12403,14 @@ export const getZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type GetZoneTransferOutgoingStatusError = CloudflareOpError;
-/** Get Outgoing Zone Transfer Status Get primary zone transfer status. */
+/** Get primary zone transfer status. */
 export const getZoneTransferOutgoingStatus: API.OperationMethod<
   GetZoneTransferOutgoingStatusRequest,
   GetZoneTransferOutgoingStatusResponse,
   GetZoneTransferOutgoingStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4341,14 +12421,14 @@ export const getZoneTransferOutgoingStatus: API.OperationMethod<
 }));
 
 export type GetZoneTransferPeerError = PeerNotFound | CloudflareOpError;
-/** Peer Details Get Peer. */
+/** Get Peer. */
 export const getZoneTransferPeer: API.OperationMethod<
   GetZoneTransferPeerRequest,
   GetZoneTransferPeerResponse,
   GetZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4359,14 +12439,14 @@ export const getZoneTransferPeer: API.OperationMethod<
 }));
 
 export type GetZoneTransferTsigError = TsigNotFound | CloudflareOpError;
-/** TSIG Details Get TSIG. */
+/** Get TSIG. */
 export const getZoneTransferTsig: API.OperationMethod<
   GetZoneTransferTsigRequest,
   GetZoneTransferTsigResponse,
   GetZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4377,15 +12457,15 @@ export const getZoneTransferTsig: API.OperationMethod<
 }));
 
 export type ImportRecordError = CloudflareOpError;
-/** Import DNS Records You can upload your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. It assumes that cURL is called from a location with bind_config.txt (valid BIND config) present. Each import accepts zone files up to 32 MiB and parses at most the zone or account record quota plus a small buffer for skipped records, including records expanded by `$GENERATE` directives, which may expand to at most 1,000,000 records in total. Up to 1,000 warning or error messages are returned per import, followed by a warning with the number of messages left out, if any. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information. */
+/** You can upload your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this endpoint. It assumes that cURL is called from a location with bind_config.txt (valid BIND config) present. Each import accepts zone files up to 32 MiB and parses at most the zone or account record quota plus a small buffer for skipped records, including records expanded by `$GENERATE` directives, which may expand to at most 1,000,000 records in total. Up to 1,000 warning or error messages are returned per import, followed by a warning with the number of messages left out, if any. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information. */
 export const importRecord: API.OperationMethod<
   ImportRecordRequest,
   ImportRecordResponse,
   ImportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ImportRecordRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<ImportRecordResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ImportRecordRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<ImportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4395,15 +12475,15 @@ export const importRecord: API.OperationMethod<
 }));
 
 export type ListDnssecZskError = CloudflareOpError;
-/** List DNSSEC ZSKs List the Zone Signing Keys (ZSKs) that DNSSEC uses for the zone. */
+/** List the Zone Signing Keys (ZSKs) that DNSSEC uses for the zone. */
 export const listDnssecZsk: API.OperationMethod<
   ListDnssecZskRequest,
   ListDnssecZskResponse,
   ListDnssecZskError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListDnssecZskRequest>,
-  output: __S(2246, __c70, 6) as any as S.Schema<ListDnssecZskResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListDnssecZskRequest>,
+  output: __S(2118, __c66, 6) as any as S.Schema<ListDnssecZskResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4413,17 +12493,17 @@ export const listDnssecZsk: API.OperationMethod<
 }));
 
 export type ListRecordsError = Forbidden | CloudflareOpError;
-/** List DNS Records List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length. */
+/** List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length. */
 export const listRecords: API.PaginatedOperationMethod<
   ListRecordsRequest,
   ListRecordsResponse,
   ListRecordsError,
   CloudflareOpContext,
-  DnsRecordsDnsRecordResponse
+  RecordsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2272, __c71, 0) as any as S.Schema<ListRecordsRequest>,
-    output: __S(2304, __c72, 0) as any as S.Schema<ListRecordsResponse>,
+    input: __S(2144, __c67, 0) as any as S.Schema<ListRecordsRequest>,
+    output: __S(2177, __c68, 1) as any as S.Schema<ListRecordsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4442,17 +12522,17 @@ export const listRecords: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingAccountViewsError = CloudflareOpError;
-/** List Internal DNS Views List DNS Internal Views for an Account */
+/** List DNS Internal Views for an Account */
 export const listSettingAccountViews: API.PaginatedOperationMethod<
   ListSettingAccountViewsRequest,
   ListSettingAccountViewsResponse,
   ListSettingAccountViewsError,
   CloudflareOpContext,
-  DnsSettingsDnsViewResponse
+  SettingsAccountViewsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2336, __c73, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
-    output: __S(2339, __c73, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
+    input: __S(2208, __c69, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
+    output: __S(2211, __c69, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4471,46 +12551,35 @@ export const listSettingAccountViews: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSettingsAccountNameserverSetsError = CloudflareOpError;
-/** List Custom Nameserver Sets Lists an account's Custom Nameserver Sets. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
-export const listSettingsAccountNameserverSets: API.PaginatedOperationMethod<
+/** Lists an account's Custom Nameserver Sets. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+export const listSettingsAccountNameserverSets: API.OperationMethod<
   ListSettingsAccountNameserverSetsRequest,
   ListSettingsAccountNameserverSetsResponse,
   ListSettingsAccountNameserverSetsError,
-  CloudflareOpContext,
-  DnsSettingsNameserverSetResponse
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2368, __c74, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
-    output: __S(2370, __c74, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListSettingsAccountNameserverSets",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSettingsAccountNameserverSets",
+}));
 
 export type ListZoneTransferAclsError = CloudflareOpError;
-/** List ACLs List ACLs. */
+/** List ACLs. */
 export const listZoneTransferAcls: API.PaginatedOperationMethod<
   ListZoneTransferAclsRequest,
   ListZoneTransferAclsResponse,
   ListZoneTransferAclsError,
   CloudflareOpContext,
-  SecondaryDnsAcl
+  ZoneTransfersAclsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
-    output: __S(2403, __c75, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
+    input: __S(2272, __c71, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
+    output: __S(2275, __c71, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4523,17 +12592,17 @@ export const listZoneTransferAcls: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListZoneTransferPeersError = CloudflareOpError;
-/** List Peers List Peers. */
+/** List Peers. */
 export const listZoneTransferPeers: API.PaginatedOperationMethod<
   ListZoneTransferPeersRequest,
   ListZoneTransferPeersResponse,
   ListZoneTransferPeersError,
   CloudflareOpContext,
-  SecondaryDnsPeer
+  ZoneTransfersPeersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2432, __c76, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
-    output: __S(2435, __c76, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
+    input: __S(2304, __c72, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
+    output: __S(2307, __c72, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4546,17 +12615,17 @@ export const listZoneTransferPeers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListZoneTransferTsigsError = CloudflareOpError;
-/** List TSIGs List TSIGs. */
+/** List TSIGs. */
 export const listZoneTransferTsigs: API.PaginatedOperationMethod<
   ListZoneTransferTsigsRequest,
   ListZoneTransferTsigsResponse,
   ListZoneTransferTsigsError,
   CloudflareOpContext,
-  SecondaryDnsTsig
+  ZoneTransfersTsigsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2464, __c77, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
-    output: __S(2467, __c77, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
+    input: __S(2336, __c73, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
+    output: __S(2339, __c73, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4569,15 +12638,15 @@ export const listZoneTransferTsigs: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchDnssecError = Forbidden | CloudflareOpError;
-/** Edit DNSSEC Status Enable or disable DNSSEC. */
+/** Enable or disable DNSSEC. */
 export const patchDnssec: API.OperationMethod<
   PatchDnssecRequest,
   PatchDnssecResponse,
   PatchDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<PatchDnssecRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<PatchDnssecResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<PatchDnssecRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<PatchDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4587,14 +12656,14 @@ export const patchDnssec: API.OperationMethod<
 }));
 
 export type PatchRecordError = CloudflareOpError;
-/** Update DNS Record Update an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
+/** Update an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
 export const patchRecord: API.OperationMethod<
   PatchRecordRequest,
   PatchRecordResponse,
   PatchRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<PatchRecordRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PatchRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<PatchRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4605,15 +12674,15 @@ export const patchRecord: API.OperationMethod<
 }));
 
 export type PatchSettingAccountError = DnsSettingNotAvailable | CloudflareOpError;
-/** Update DNS Settings Update DNS settings for an account */
+/** Update DNS settings for an account */
 export const patchSettingAccount: API.OperationMethod<
   PatchSettingAccountRequest,
   PatchSettingAccountResponse,
   PatchSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2562, __c80, 2) as any as S.Schema<PatchSettingAccountRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<PatchSettingAccountResponse>,
+  input: __S(2434, __c76, 2) as any as S.Schema<PatchSettingAccountRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<PatchSettingAccountResponse>,
   errors: [DnsSettingNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4623,14 +12692,14 @@ export const patchSettingAccount: API.OperationMethod<
 }));
 
 export type PatchSettingAccountViewError = ViewNotFound | CloudflareOpError;
-/** Update Internal DNS View Update an existing Internal DNS View */
+/** Update an existing Internal DNS View */
 export const patchSettingAccountView: API.OperationMethod<
   PatchSettingAccountViewRequest,
   PatchSettingAccountViewResponse,
   PatchSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4641,15 +12710,15 @@ export const patchSettingAccountView: API.OperationMethod<
 }));
 
 export type PatchSettingZoneError = Forbidden | CloudflareOpError;
-/** Update DNS Settings Update DNS settings for a zone */
+/** Update DNS settings for a zone */
 export const patchSettingZone: API.OperationMethod<
   PatchSettingZoneRequest,
   PatchSettingZoneResponse,
   PatchSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<PatchSettingZoneRequest>,
-  output: __S(1891, __c59, 3) as any as S.Schema<PatchSettingZoneResponse>,
+  input: __S(2530, __c79, 2) as any as S.Schema<PatchSettingZoneRequest>,
+  output: __S(1763, __c55, 3) as any as S.Schema<PatchSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4659,17 +12728,17 @@ export const patchSettingZone: API.OperationMethod<
 }));
 
 export type ScanListRecordError = CloudflareOpError;
-/** List Scanned DNS Records Retrieves the list of DNS records discovered up to this point by the asynchronous scan. These records are temporary until explicitly accepted or rejected via `POST /scan/review`. Additional records may be discovered by the scan later. */
+/** Retrieves the list of DNS records discovered up to this point by the asynchronous scan. These records are temporary until explicitly accepted or rejected via `POST /scan/review`. Additional records may be discovered by the scan later. */
 export const scanListRecord: API.PaginatedOperationMethod<
   ScanListRecordRequest,
   ScanListRecordResponse,
   ScanListRecordError,
   CloudflareOpContext,
-  DnsRecordsDnsRecordResponse
+  RecordsScanListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2688, __c84, 0) as any as S.Schema<ScanListRecordRequest>,
-    output: __S(2304, __c72, 0) as any as S.Schema<ScanListRecordResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<ScanListRecordRequest>,
+    output: __S(2177, __c68, 1) as any as S.Schema<ScanListRecordResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4682,15 +12751,15 @@ export const scanListRecord: API.PaginatedOperationMethod<
 ) as any;
 
 export type ScanRecordError = CloudflareOpError;
-/** Scan DNS Records Scan for common DNS records on your domain and automatically add them to your zone. Useful if you haven't updated your nameservers yet. */
+/** Scan for common DNS records on your domain and automatically add them to your zone. Useful if you haven't updated your nameservers yet. */
 export const scanRecord: API.OperationMethod<
   ScanRecordRequest,
   ScanRecordResponse,
   ScanRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ScanRecordRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<ScanRecordResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ScanRecordRequest>,
+  output: __S(2080, __c65, 0) as any as S.Schema<ScanRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4700,15 +12769,15 @@ export const scanRecord: API.OperationMethod<
 }));
 
 export type ScanReviewRecordError = CloudflareOpError;
-/** Review Scanned DNS Records Accept or reject DNS records found by the DNS records scan. Accepted records will be permanently added to the zone, while rejected records will be permanently deleted. */
+/** Accept or reject DNS records found by the DNS records scan. Accepted records will be permanently added to the zone, while rejected records will be permanently deleted. */
 export const scanReviewRecord: API.OperationMethod<
   ScanReviewRecordRequest,
   ScanReviewRecordResponse,
   ScanReviewRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ScanReviewRecordRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<ScanReviewRecordResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ScanReviewRecordRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<ScanReviewRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4718,15 +12787,15 @@ export const scanReviewRecord: API.OperationMethod<
 }));
 
 export type ScanTriggerRecordError = CloudflareOpError;
-/** Trigger DNS Record Scan Initiates an asynchronous scan for common DNS records on your domain. Note that this **does not** automatically add records to your zone. The scan runs in the background, and results can be reviewed later using the `/scan/review` endpoints. Useful if you haven't updated your nameservers yet. */
+/** Initiates an asynchronous scan for common DNS records on your domain. Note that this **does not** automatically add records to your zone. The scan runs in the background, and results can be reviewed later using the `/scan/review` endpoints. Useful if you haven't updated your nameservers yet. */
 export const scanTriggerRecord: API.OperationMethod<
   ScanTriggerRecordRequest,
   ScanTriggerRecordResponse,
   ScanTriggerRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ScanTriggerRecordRequest>,
-  output: __S(2788, __c87, 4) as any as S.Schema<ScanTriggerRecordResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ScanTriggerRecordRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<ScanTriggerRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4736,14 +12805,14 @@ export const scanTriggerRecord: API.OperationMethod<
 }));
 
 export type UpdateRecordError = CloudflareOpError;
-/** Overwrite DNS Record Overwrite an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
+/** Overwrite an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
 export const updateRecord: API.OperationMethod<
   UpdateRecordRequest,
   UpdateRecordResponse,
   UpdateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateRecordRequest>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<UpdateRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4754,14 +12823,14 @@ export const updateRecord: API.OperationMethod<
 }));
 
 export type UpdateZoneTransferAclError = AclNotFound | CloudflareOpError;
-/** Update ACL Modify ACL. */
+/** Modify ACL. */
 export const updateZoneTransferAcl: API.OperationMethod<
   UpdateZoneTransferAclRequest,
   UpdateZoneTransferAclResponse,
   UpdateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
   output: __S(480, __c15, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4772,14 +12841,14 @@ export const updateZoneTransferAcl: API.OperationMethod<
 }));
 
 export type UpdateZoneTransferIncomingError = IncomingZoneTransferNotFound | CloudflareOpError;
-/** Update Secondary Zone Configuration Update secondary zone configuration for incoming zone transfers. */
+/** Update secondary zone configuration for incoming zone transfers. */
 export const updateZoneTransferIncoming: API.OperationMethod<
   UpdateZoneTransferIncomingRequest,
   UpdateZoneTransferIncomingResponse,
   UpdateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4793,14 +12862,14 @@ export type UpdateZoneTransferOutgoingError =
   | OutgoingZoneTransferNotFound
   | OutgoingZoneTransfersNotAllowed
   | CloudflareOpError;
-/** Update Primary Zone Configuration Update primary zone configuration for outgoing zone transfers. */
+/** Update primary zone configuration for outgoing zone transfers. */
 export const updateZoneTransferOutgoing: API.OperationMethod<
   UpdateZoneTransferOutgoingRequest,
   UpdateZoneTransferOutgoingResponse,
   UpdateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
@@ -4811,14 +12880,14 @@ export const updateZoneTransferOutgoing: API.OperationMethod<
 }));
 
 export type UpdateZoneTransferPeerError = PeerNotFound | CloudflareOpError;
-/** Update Peer Modify Peer. */
+/** Modify Peer. */
 export const updateZoneTransferPeer: API.OperationMethod<
   UpdateZoneTransferPeerRequest,
   UpdateZoneTransferPeerResponse,
   UpdateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4829,14 +12898,14 @@ export const updateZoneTransferPeer: API.OperationMethod<
 }));
 
 export type UpdateZoneTransferTsigError = TsigNotFound | CloudflareOpError;
-/** Update TSIG Modify TSIG. */
+/** Modify TSIG. */
 export const updateZoneTransferTsig: API.OperationMethod<
   UpdateZoneTransferTsigRequest,
   UpdateZoneTransferTsigResponse,
   UpdateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4852,61 +12921,41 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          flags: S.optional(S.Number),
-          tag: S.optional(S.String),
-          value: S.optional(S.String),
-          algorithm: S.optional(S.Number),
-          certificate: S.optional(S.String),
-          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
-          type: S.optional(S.Number),
-          protocol: S.optional(S.Number),
-          publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
-          digest: S.optional(S.String),
-          digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
-          priority: S.optional(S.Number),
-          target: S.optional(S.String),
-          altitude: S.optional(S.Number),
-          latDegrees: S.optional(S.Number.pipe(T.Body("lat_degrees"))),
-          latDirection: S.optional(S.String.pipe(T.Body("lat_direction"))),
-          latMinutes: S.optional(S.Number.pipe(T.Body("lat_minutes"))),
-          latSeconds: S.optional(S.Number.pipe(T.Body("lat_seconds"))),
-          longDegrees: S.optional(S.Number.pipe(T.Body("long_degrees"))),
-          longDirection: S.optional(S.String.pipe(T.Body("long_direction"))),
-          longMinutes: S.optional(S.Number.pipe(T.Body("long_minutes"))),
-          longSeconds: S.optional(S.Number.pipe(T.Body("long_seconds"))),
-          precisionHorz: S.optional(S.Number.pipe(T.Body("precision_horz"))),
-          precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
-          size: S.optional(S.Number),
-          order: S.optional(S.Number),
-          preference: S.optional(S.Number),
-          regex: S.optional(S.String),
-          replacement: S.optional(S.String),
-          service: S.optional(S.String),
-          matchingType: S.optional(S.Number.pipe(T.Body("matching_type"))),
-          selector: S.optional(S.Number),
-          usage: S.optional(S.Number),
-          port: S.optional(S.Number),
-          weight: S.optional(S.Number),
-          fingerprint: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInputData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(162, __c5, 2)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
-          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
-          priority: S.optional(S.Number),
-          data: S.optional(__S(0, __c0, 0)),
           id: S.String,
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInput" });
+      ).annotate({ identifier: "RecordsBatchRequestPatchesItemOpenpgpkeyRecord" });
+    case 1:
+      return S.Union([
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(0, __c0, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+      ]);
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -4914,9 +12963,9 @@ function __c0(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
-          deletes: S.optional(__S(161, __c5, 1)),
+          deletes: S.optional(__S(129, __c4, 1)),
           patches: S.optional(__S(2, __c0, 2)),
-          posts: S.optional(__S(179, __c5, 19)),
+          posts: S.optional(__S(146, __c4, 18)),
           puts: S.optional(__S(2, __c0, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/batch", code: 200 }))
@@ -4925,10 +12974,10 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          deletes: S.optional(S.NullOr(__S(128, __c4, 0))),
-          patches: S.optional(S.NullOr(__S(128, __c4, 0))),
-          posts: S.optional(S.NullOr(__S(128, __c4, 0))),
-          puts: S.optional(S.NullOr(__S(128, __c4, 0))),
+          deletes: S.optional(S.NullOr(__S(149, __c4, 21))),
+          patches: S.optional(S.NullOr(__S(149, __c4, 21))),
+          posts: S.optional(S.NullOr(__S(149, __c4, 21))),
+          puts: S.optional(S.NullOr(__S(149, __c4, 21))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BatchRecordResponse" });
   }
@@ -4942,15 +12991,6 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.Number, S.Number]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv4_only"))),
-          ipv6Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv6_only"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsSettings" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           deadGlue: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dead_glue"))),
@@ -4960,497 +13000,34 @@ function __c2(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("shadowed_records_count")),
           ),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          privateRouting: S.optional(S.NullOr(S.Boolean).pipe(T.Body("private_routing"))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord" });
-    case 4:
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemARecordMeta" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ipv4Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv4_only"))),
           ipv6Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv6_only"))),
-          flattenCname: S.optional(S.NullOr(S.Boolean).pipe(T.Body("flatten_cname"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings",
-      });
-    case 5:
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemOpenpgpkeyRecordSettings" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          comment: S.String,
+          content: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(68, __c2, 4))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
+          proxiable: S.Boolean,
+          proxied: S.Boolean,
+          settings: __S(65, __c2, 1),
+          tags: __S(32, __c1, 0),
+          ttl: S.Number,
           type: S.String,
           commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord",
-      });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          priority: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          flags: S.optional(S.NullOr(S.Number)),
-          tag: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData",
-      });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(72, __c2, 8))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.NullOr(S.Number)),
-          certificate: S.optional(S.NullOr(S.String)),
-          keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
-          type: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData",
-      });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(74, __c2, 10))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord",
-      });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.NullOr(S.Number)),
-          flags: S.optional(S.NullOr(S.Number)),
-          protocol: S.optional(S.NullOr(S.Number)),
-          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData",
-      });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(76, __c2, 12))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord",
-      });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.NullOr(S.Number)),
-          digest: S.optional(S.NullOr(S.String)),
-          digestType: S.optional(S.NullOr(S.Number).pipe(T.Body("digest_type"))),
-          keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData",
-      });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(78, __c2, 14))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          priority: S.optional(S.NullOr(S.Number)),
-          target: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData",
-      });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(80, __c2, 16))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord",
-      });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          altitude: S.optional(S.NullOr(S.Number)),
-          latDegrees: S.optional(S.NullOr(S.Number).pipe(T.Body("lat_degrees"))),
-          latDirection: S.optional(S.NullOr(S.String).pipe(T.Body("lat_direction"))),
-          latMinutes: S.optional(S.NullOr(S.Number).pipe(T.Body("lat_minutes"))),
-          latSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("lat_seconds"))),
-          longDegrees: S.optional(S.NullOr(S.Number).pipe(T.Body("long_degrees"))),
-          longDirection: S.optional(S.NullOr(S.String).pipe(T.Body("long_direction"))),
-          longMinutes: S.optional(S.NullOr(S.Number).pipe(T.Body("long_minutes"))),
-          longSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("long_seconds"))),
-          precisionHorz: S.optional(S.NullOr(S.Number).pipe(T.Body("precision_horz"))),
-          precisionVert: S.optional(S.NullOr(S.Number).pipe(T.Body("precision_vert"))),
-          size: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData",
-      });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(82, __c2, 18))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          flags: S.optional(S.NullOr(S.String)),
-          order: S.optional(S.NullOr(S.Number)),
-          preference: S.optional(S.NullOr(S.Number)),
-          regex: S.optional(S.NullOr(S.String)),
-          replacement: S.optional(S.NullOr(S.String)),
-          service: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData",
-      });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(84, __c2, 20))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord",
-      });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          certificate: S.optional(S.NullOr(S.String)),
-          matchingType: S.optional(S.NullOr(S.Number).pipe(T.Body("matching_type"))),
-          selector: S.optional(S.NullOr(S.Number)),
-          usage: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData",
-      });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(86, __c2, 22))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord",
-      });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.optional(S.NullOr(S.Number)),
-          priority: S.optional(S.NullOr(S.Number)),
-          target: S.optional(S.NullOr(S.String)),
-          weight: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData",
-      });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(88, __c2, 24))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.NullOr(S.Number)),
-          fingerprint: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData",
-      });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(90, __c2, 26))),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord",
-      });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          target: S.optional(S.NullOr(S.String)),
-          weight: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData",
-      });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          settings: S.optional(S.NullOr(__S(65, __c2, 1))),
-          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          ttl: __S(64, __c2, 0),
-          content: S.optional(S.NullOr(S.String)),
-          data: S.optional(S.NullOr(__S(92, __c2, 28))),
-          priority: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          meta: __S(66, __c2, 2),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          proxiable: S.Boolean,
-          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord" });
-    case 30:
-      return S.Union([
-        __S(67, __c2, 3),
-        __S(67, __c2, 3),
-        __S(69, __c2, 5),
-        __S(70, __c2, 6),
-        __S(71, __c2, 7),
-        __S(71, __c2, 7),
-        __S(71, __c2, 7),
-        __S(71, __c2, 7),
-        __S(73, __c2, 9),
-        __S(75, __c2, 11),
-        __S(77, __c2, 13),
-        __S(79, __c2, 15),
-        __S(81, __c2, 17),
-        __S(83, __c2, 19),
-        __S(85, __c2, 21),
-        __S(87, __c2, 23),
-        __S(89, __c2, 25),
-        __S(91, __c2, 27),
-        __S(81, __c2, 17),
-        __S(87, __c2, 23),
-        __S(93, __c2, 29),
-      ]);
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemOpenpgpkeyRecord" });
   }
 }
 function __c3(j: number): any {
@@ -5458,12 +13035,27 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ipv4Only: S.optional(S.Boolean.pipe(T.Body("ipv4_only"))),
+          ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPatchesItemOpenpgpkeyRecordSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          flattenCname: S.optional(S.Boolean.pipe(T.Body("flatten_cname"))),
+          ipv4Only: S.optional(S.Boolean.pipe(T.Body("ipv4_only"))),
+          ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCNAMERecordSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           flags: S.optional(S.Number),
           tag: S.optional(S.String),
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCAARecordInputData" });
-    case 1:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCAARecordData" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.Number),
@@ -5471,8 +13063,8 @@ function __c3(j: number): any {
           keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
           type: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInputData" });
-    case 2:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCERTRecordData" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.Number),
@@ -5480,8 +13072,8 @@ function __c3(j: number): any {
           protocol: S.optional(S.Number),
           publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInputData" });
-    case 3:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDNSKEYRecordData" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.Number),
@@ -5489,16 +13081,16 @@ function __c3(j: number): any {
           digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
           keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInputData" });
-    case 4:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDSRecordData" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           priority: S.optional(S.Number),
           target: S.optional(S.String),
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInputData" });
-    case 5:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemHTTPSRecordData" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           altitude: S.optional(S.Number),
@@ -5514,8 +13106,8 @@ function __c3(j: number): any {
           precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
           size: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInputData" });
-    case 6:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemLOCRecordData" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           flags: S.optional(S.String),
@@ -5525,8 +13117,8 @@ function __c3(j: number): any {
           replacement: S.optional(S.String),
           service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInputData" });
-    case 7:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNAPTRRecordData" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           certificate: S.optional(S.String),
@@ -5534,8 +13126,8 @@ function __c3(j: number): any {
           selector: S.optional(S.Number),
           usage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInputData" });
-    case 8:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSMIMEARecordData" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           port: S.optional(S.Number),
@@ -5543,28 +13135,307 @@ function __c3(j: number): any {
           target: S.optional(S.String),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInputData" });
-    case 9:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSRVRecordData" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.Number),
           fingerprint: S.optional(S.String),
           type: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInputData" });
-    case 10:
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSSHFPRecordData" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           target: S.optional(S.String),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsURIRecordInputData" });
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemURIRecordData" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(94, __c2, 30));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestDeletesItem" });
+    case 1:
+      return S.Array(__S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemARecord" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(97, __c3, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCNAMERecord" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          priority: S.optional(S.Number),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemMXRecord" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNSRecord" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(98, __c3, 2)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCAARecord" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(99, __c3, 3)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemCERTRecord" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(100, __c3, 4)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDNSKEYRecord" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(101, __c3, 5)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemDSRecord" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(102, __c3, 6)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemHTTPSRecord" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(103, __c3, 7)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemLOCRecord" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(104, __c3, 8)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemNAPTRRecord" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(105, __c3, 9)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSMIMEARecord" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(106, __c3, 10)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSRVRecord" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(107, __c3, 11)),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemSSHFPRecord" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
+          comment: S.optional(S.String),
+          content: S.optional(S.String),
+          data: S.optional(__S(108, __c3, 12)),
+          priority: S.optional(S.Number),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(96, __c3, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RecordsBatchRequestPostsItemURIRecord" });
+    case 17:
+      return S.Union([
+        __S(130, __c4, 2),
+        __S(130, __c4, 2),
+        __S(131, __c4, 3),
+        __S(132, __c4, 4),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(134, __c4, 6),
+        __S(135, __c4, 7),
+        __S(136, __c4, 8),
+        __S(137, __c4, 9),
+        __S(138, __c4, 10),
+        __S(139, __c4, 11),
+        __S(140, __c4, 12),
+        __S(141, __c4, 13),
+        __S(142, __c4, 14),
+        __S(143, __c4, 15),
+        __S(138, __c4, 10),
+        __S(141, __c4, 13),
+        __S(144, __c4, 16),
+      ]);
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          proxiable: S.Boolean,
+          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
+          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
+        }),
+      ).annotate({ identifier: "RecordsBatchResponseDeletesItemARecord" });
+    case 20:
+      return S.Union([
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(66, __c2, 2),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+        __S(147, __c4, 19),
+      ]);
+    case 21:
+      return S.Array(__S(148, __c4, 20));
   }
 }
 function __c5(j: number): any {
@@ -5572,243 +13443,23 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchDelete" });
-    case 1:
-      return S.Array(__S(160, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4Only: S.optional(S.Boolean.pipe(T.Body("ipv4_only"))),
-          ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
-          flattenCname: S.optional(S.Boolean.pipe(T.Body("flatten_cname"))),
-        }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInputSettings" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
           comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsARecord" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
           proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(162, __c5, 2)),
+          settings: S.optional(__S(256, __c8, 0)),
           tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsCNAMERecord" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
           priority: S.optional(S.Number),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsMXRecord" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsNSRecord" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(96, __c3, 0)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsCAARecordInput" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(97, __c3, 1)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInput" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(98, __c3, 2)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInput" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(99, __c3, 3)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInput" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(100, __c3, 4)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInput" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(101, __c3, 5)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInput" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(102, __c3, 6)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInput" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(103, __c3, 7)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInput" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(104, __c3, 8)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInput" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(105, __c3, 9)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInput" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(106, __c3, 10)),
-          priority: S.optional(S.Number),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsURIRecordInput" });
-    case 18:
-      return S.Union([
-        __S(163, __c5, 3),
-        __S(163, __c5, 3),
-        __S(164, __c5, 4),
-        __S(165, __c5, 5),
-        __S(166, __c5, 6),
-        __S(166, __c5, 6),
-        __S(166, __c5, 6),
-        __S(166, __c5, 6),
-        __S(167, __c5, 7),
-        __S(168, __c5, 8),
-        __S(169, __c5, 9),
-        __S(170, __c5, 10),
-        __S(171, __c5, 11),
-        __S(172, __c5, 12),
-        __S(173, __c5, 13),
-        __S(174, __c5, 14),
-        __S(175, __c5, 15),
-        __S(176, __c5, 16),
-        __S(171, __c5, 11),
-        __S(174, __c5, 14),
-        __S(177, __c5, 17),
-      ]);
-    case 19:
-      return S.Array(__S(178, __c5, 18));
+          data: S.optional(__S(257, __c8, 1)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRecordRequest" });
   }
 }
 function __c6(j: number): any {
@@ -5816,39 +13467,65 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
-          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
-          priority: S.optional(S.Number),
-          data: S.optional(__S(256, __c8, 0)),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRecordRequest" });
+          id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          meta: __S(64, __c2, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          proxiable: S.Boolean,
+          commentModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("comment_modified_on"))),
+          tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
+          name: S.String,
+          type: S.String,
+          ttl: S.Number,
+          content: S.optional(S.NullOr(S.String)),
+          comment: S.optional(S.NullOr(S.String)),
+          proxied: S.optional(S.NullOr(S.Boolean)),
+          priority: S.optional(S.NullOr(S.Number)),
+          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
+          settings: S.optional(S.NullOr(S.Unknown)),
+          data: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "RecordsCreateResultARecord" });
+    case 1:
+      return S.Union([
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(66, __c2, 2),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+        __S(192, __c6, 0),
+      ]);
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(94, __c2, 30).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(193, __c6, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRecordResponse" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(96, __c3, 0), __S(97, __c3, 1)]);
+    case 1:
       return S.Union([
-        __S(96, __c3, 0),
-        __S(97, __c3, 1),
         __S(98, __c3, 2),
         __S(99, __c3, 3),
         __S(100, __c3, 4),
@@ -5857,9 +13534,9 @@ function __c8(j: number): any {
         __S(103, __c3, 7),
         __S(104, __c3, 8),
         __S(105, __c3, 9),
-        __S(100, __c3, 4),
-        __S(103, __c3, 7),
         __S(106, __c3, 10),
+        __S(107, __c3, 11),
+        __S(108, __c3, 12),
       ]);
   }
 }
@@ -5884,11 +13561,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdTime: S.String.pipe(T.Body("created_time")),
           modifiedTime: S.String.pipe(T.Body("modified_time")),
           name: S.String,
           zones: __S(32, __c1, 0),
-          id: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingAccountViewResponse" });
   }
@@ -5898,20 +13575,20 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipCount: S.optional(S.Number.pipe(T.Body("ip_count"))),
           name: S.String,
+          ipCount: S.optional(S.Number.pipe(T.Body("ip_count"))),
         }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetCreateMember" });
+      ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequestNameserversItem" });
     case 1:
       return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          advanced: S.optional(S.Boolean),
-          ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
           name: S.String,
           nameservers: __S(353, __c11, 1),
+          advanced: S.optional(S.Boolean),
+          ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
         })
           .pipe(
             T.Http({
@@ -5941,20 +13618,26 @@ function __c13(j: number): any {
           ipv6: __S(32, __c1, 0),
           name: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetResponseMember" });
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponseNameserversItem",
+      });
     case 1:
       return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          advanced: S.Boolean,
+          createdOn: S.String.pipe(T.Body("created_on")),
           ipSet: S.Number.pipe(T.Body("ip_set")),
           name: S.String,
-          advanced: S.Boolean,
           nameservers: __S(417, __c13, 1),
         }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetStandardResponse" });
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetStandardResponse",
+      });
     case 3:
       return S.Array(S.String);
     case 4:
@@ -5966,20 +13649,26 @@ function __c13(j: number): any {
           ipv6Groups: __S(419, __c13, 3).pipe(T.Body("ipv6_groups")),
           name: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponseMember" });
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponseNameserversItem",
+      });
     case 5:
       return S.Array(__S(420, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          advanced: S.Boolean,
+          createdOn: S.String.pipe(T.Body("created_on")),
           ipSet: S.Number.pipe(T.Body("ip_set")),
           name: S.String,
-          advanced: S.Boolean,
           nameservers: __S(421, __c13, 5),
         }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponse" });
+      ).annotate({
+        identifier:
+          "CreateSettingsAccountNameserverSetResultDNSSettingsNameserverSetAdvancedResponse",
+      });
     case 7:
       return S.Union([__S(418, __c13, 2), __S(422, __c13, 6)]);
   }
@@ -6056,10 +13745,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           autoRefreshSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("auto_refresh_seconds"))),
           checkedTime: S.optional(S.NullOr(S.String).pipe(T.Body("checked_time"))),
           createdTime: S.optional(S.NullOr(S.String).pipe(T.Body("created_time"))),
-          id: S.optional(S.NullOr(S.String)),
           modifiedTime: S.optional(S.NullOr(S.String).pipe(T.Body("modified_time"))),
           name: S.optional(S.NullOr(S.String)),
           peers: S.optional(S.NullOr(__S(32, __c1, 0))),
@@ -6089,9 +13778,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           checkedTime: S.optional(S.NullOr(S.String).pipe(T.Body("checked_time"))),
           createdTime: S.optional(S.NullOr(S.String).pipe(T.Body("created_time"))),
-          id: S.optional(S.NullOr(S.String)),
           lastTransferredTime: S.optional(S.NullOr(S.String).pipe(T.Body("last_transferred_time"))),
           name: S.optional(S.NullOr(S.String)),
           peers: S.optional(S.NullOr(__S(32, __c1, 0))),
@@ -6125,9 +13814,9 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          name: S.String,
           ip: S.optional(S.NullOr(S.String)),
           ixfrEnable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ixfr_enable"))),
-          name: S.String,
           port: S.optional(S.NullOr(S.Number)),
           tsigId: S.optional(S.NullOr(S.String).pipe(T.Body("tsig_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6160,8 +13849,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          algo: S.String,
           id: S.String,
+          algo: S.String,
           name: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6361,104 +14050,6 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.String.pipe(T.Label()),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/v2/{domain}/settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetDomainSettingsRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        __S(1216, __c38, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetDomainSettingsResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String.pipe(T.Label()),
-          service: S.String.pipe(T.Label()),
-          account: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/v2/provconf/{provider}/{service}/{account}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetProviderConfigurationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountTags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          status: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "DomainConnectTemplateSpec" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          logo: S.optional(S.NullOr(S.String)),
-          template: S.optional(S.NullOr(S.Unknown)),
-          templateSpec: S.optional(S.NullOr(__S(1249, __c39, 1)).pipe(T.Body("template_spec"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainConnectNeededByStratus" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String.pipe(T.Label()),
-          service: S.String.pipe(T.Label()),
-          dump: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/v2/domainTemplates/providers/{provider}/services/{service}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetProviderTemplateRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.optional(S.String),
-          hash: S.optional(S.String),
-          sig: S.optional(S.String),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/v1/verify", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectPostVerifyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainConnectHttpStatus" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
         })
           .pipe(
@@ -6472,64 +14063,68 @@ function __c42(j: number): any {
       ).annotate({ identifier: "EnableZoneTransferOutgoingRequest" });
   }
 }
-function __c43(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          comment: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("comment"))),
+          content: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("content"))),
           includeGeneratedRecords: S.optional(S.Boolean.pipe(T.Query("include_generated_records"))),
-          type: S.optional(S.String.pipe(T.Query())),
-          proxied: S.optional(S.Boolean.pipe(T.Query())),
-          match: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          match: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
+          proxied: S.optional(S.Boolean.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
-          content: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("content"))),
-          comment: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("comment"))),
-          tag: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("tag"))),
+          tag: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("tag"))),
+          tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
+          type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/export", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ExportRecordRequest" });
-    case 1:
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          absent: S.optional(S.String),
+          contains: S.optional(S.String),
+          endswith: S.optional(S.String),
+          exact: S.optional(S.String),
+          present: S.optional(S.String),
+          startswith: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordsExportRequestComment" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contains: S.optional(S.String),
+          endswith: S.optional(S.String),
+          exact: S.optional(S.String),
+          startswith: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecordsExportRequestContent" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
         identifier: "ExportRecordResponse",
       });
   }
 }
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          present: S.optional(S.String),
-          absent: S.optional(S.String),
-          exact: S.optional(S.String),
-          contains: S.optional(S.String),
-          startswith: S.optional(S.String),
-          endswith: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportRecordRequestComment" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          exact: S.optional(S.String),
-          contains: S.optional(S.String),
-          startswith: S.optional(S.String),
-          endswith: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportRecordRequestName" });
-  }
-}
-function __c46(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6547,19 +14142,19 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ForceNotifyZoneTransferOutgoingRequest" });
   }
 }
-function __c47(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          metrics: S.optional(S.String.pipe(T.Query())),
           dimensions: S.optional(S.String.pipe(T.Query())),
-          since: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          metrics: S.optional(S.String.pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_analytics/report", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6568,57 +14163,57 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1536, __c48, 0),
+          metrics: __S(1408, __c44, 0),
         }),
-      ).annotate({ identifier: "GetAnalyticReportResponseDataItem" });
+      ).annotate({ identifier: "AnalyticsReportsGetResponseDataItem" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          filters: S.optional(S.NullOr(S.String)),
           limit: S.Number,
           metrics: __S(32, __c1, 0),
           since: S.String,
-          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
           until: S.String,
+          filters: S.optional(S.NullOr(S.String)),
+          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
-      ).annotate({ identifier: "DnsAnalyticsQuery" });
+      ).annotate({ identifier: "AnalyticsReportsGetResponseQuery" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1506, __c47, 2),
+          data: __S(1378, __c43, 2),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1507, __c47, 3),
+          query: __S(1379, __c43, 3),
           rows: S.Number,
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportResponse" });
   }
 }
-function __c48(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c49(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          metrics: S.optional(S.String.pipe(T.Query())),
           dimensions: S.optional(S.String.pipe(T.Query())),
-          since: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          metrics: S.optional(S.String.pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
           timeDelta: S.optional(S.String.pipe(T.Query("time_delta"))),
+          until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -6630,47 +14225,47 @@ function __c49(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeRequest" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1569, __c49, 1),
+          metrics: __S(1441, __c45, 1),
         }),
-      ).annotate({ identifier: "GetAnalyticReportBytimeResponseDataItem" });
+      ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseDataItem" });
     case 3:
-      return S.Array(__S(1570, __c49, 2));
+      return S.Array(__S(1442, __c45, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          filters: S.optional(S.NullOr(S.String)),
           limit: S.Number,
           metrics: __S(32, __c1, 0),
           since: S.String,
-          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
-          until: S.String,
           timeDelta: S.String.pipe(T.Body("time_delta")),
+          until: S.String,
+          filters: S.optional(S.NullOr(S.String)),
+          sort: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
-      ).annotate({ identifier: "GetAnalyticReportBytimeResponseQuery" });
+      ).annotate({ identifier: "AnalyticsReportsBytimesGetResponseQuery" });
     case 5:
       return S.Array(__S(32, __c1, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1571, __c49, 3),
+          data: __S(1443, __c45, 3),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1572, __c49, 4),
+          query: __S(1444, __c45, 4),
           rows: S.Number,
+          timeIntervals: __S(1445, __c45, 5).pipe(T.Body("time_intervals")),
           totals: S.Unknown,
-          timeIntervals: __S(1573, __c49, 5).pipe(T.Body("time_intervals")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeResponse" });
   }
 }
-function __c50(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6682,7 +14277,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetDnssecRequest" });
   }
 }
-function __c51(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6705,7 +14300,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetDnssecResponse" });
   }
 }
-function __c52(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,7 +14320,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetRecordRequest" });
   }
 }
-function __c53(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6737,59 +14332,59 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetSettingAccountRequest" });
   }
 }
-function __c54(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceZoneId: S.NullOr(S.String).pipe(T.Body("reference_zone_id")),
+          referenceZoneId: S.optional(S.NullOr(S.String).pipe(T.Body("reference_zone_id"))),
         }),
-      ).annotate({ identifier: "DnsSettingsInternalDnsResponse" });
+      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsInternalDns" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expire: S.Number,
-          minTtl: S.Number.pipe(T.Body("min_ttl")),
-          mname: S.NullOr(S.String),
-          refresh: S.Number,
-          retry: S.Number,
-          rname: S.String,
-          ttl: S.Number,
-        }),
-      ).annotate({ identifier: "DnsSettingsSoaResponse" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponseNameservers" });
+      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsNameservers" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          expire: S.optional(S.NullOr(S.Number)),
+          minTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("min_ttl"))),
+          mname: S.optional(S.NullOr(S.String)),
+          refresh: S.optional(S.NullOr(S.Number)),
+          retry: S.optional(S.NullOr(S.Number)),
+          rname: S.optional(S.NullOr(S.String)),
+          ttl: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaultsSoa" });
   }
 }
-function __c55(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1600, __c50, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
+          nameservers: __S(1601, __c50, 1),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1729, __c54, 1),
+          soa: __S(1602, __c50, 2),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1730, __c54, 2),
         }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponse" });
+      ).annotate({ identifier: "SettingsAccountGetResponseZoneDefaults" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          zoneDefaults: __S(1632, __c51, 0).pipe(T.Body("zone_defaults")),
           enforceDnsOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: __S(1760, __c55, 0).pipe(T.Body("zone_defaults")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingAccountResponse" });
   }
 }
-function __c56(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6808,7 +14403,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetSettingAccountViewRequest" });
   }
 }
-function __c57(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6827,7 +14422,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetSettingsAccountNameserverSetRequest" });
   }
 }
-function __c58(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6839,40 +14434,44 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetSettingZoneRequest" });
   }
 }
-function __c59(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           type: S.String,
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }),
-      ).annotate({ identifier: "DnsSettingsZoneNameserversCustomExisting" });
+      ).annotate({
+        identifier: "SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomExisting",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
           nameserverSetId: S.String.pipe(T.Body("nameserver_set_id")),
           type: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsZoneNameserversCustomSet" });
+      ).annotate({
+        identifier: "SettingsZoneGetResponseNameserversDNSSettingsZoneNameserversCustomSet",
+      });
     case 2:
-      return S.Union([__S(1730, __c54, 2), __S(1888, __c59, 0), __S(1889, __c59, 1)]);
+      return S.Union([__S(1601, __c50, 1), __S(1760, __c55, 0), __S(1761, __c55, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1600, __c50, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
+          nameservers: __S(1762, __c55, 2),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1729, __c54, 1),
+          soa: __S(1602, __c50, 2),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1890, __c59, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingZoneResponse" });
   }
 }
-function __c60(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6887,15 +14486,15 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          recordQuota: S.Number.pipe(T.Body("record_quota")),
+          recordUsage: S.Number.pipe(T.Body("record_usage")),
           internalRecordQuota: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_quota"))),
           internalRecordUsage: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_usage"))),
-          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
-          recordUsage: S.Number.pipe(T.Body("record_usage")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUsageAccountResponse" });
   }
 }
-function __c61(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6908,13 +14507,13 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
+          recordQuota: S.Number.pipe(T.Body("record_quota")),
           recordUsage: S.Number.pipe(T.Body("record_usage")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUsageZoneResponse" });
   }
 }
-function __c62(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6933,7 +14532,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetZoneTransferAclRequest" });
   }
 }
-function __c63(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6947,7 +14546,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetZoneTransferIncomingRequest" });
   }
 }
-function __c64(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6961,7 +14560,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingRequest" });
   }
 }
-function __c65(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6979,7 +14578,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingStatusRequest" });
   }
 }
-function __c66(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6998,7 +14597,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetZoneTransferPeerRequest" });
   }
 }
-function __c67(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7017,7 +14616,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetZoneTransferTsigRequest" });
   }
 }
-function __c68(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7026,19 +14625,12 @@ function __c68(j: number): any {
           file: S.String,
           proxied: S.optional(S.String),
         })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/zones/{zone_id}/dns_records/import",
-              code: 200,
-              contentType: "multipart",
-            }),
-          )
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/import", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ImportRecordRequest" });
   }
 }
-function __c69(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7049,7 +14641,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ImportRecordResponse" });
   }
 }
-function __c70(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7068,17 +14660,17 @@ function __c70(j: number): any {
           rrtype: S.optional(S.NullOr(S.Number).pipe(T.Body("Rrtype"))),
           ttl: S.optional(S.NullOr(S.Number).pipe(T.Body("Ttl"))),
         }),
-      ).annotate({ identifier: "DnssecDnskeyRecordHeader" });
+      ).annotate({ identifier: "ListDnssecZskResultItemDNSKEYHdr" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.optional(S.NullOr(S.Number).pipe(T.Body("Algorithm"))),
           flags: S.optional(S.NullOr(S.Number).pipe(T.Body("Flags"))),
-          hdr: S.optional(S.NullOr(__S(2241, __c70, 1)).pipe(T.Body("Hdr"))),
+          hdr: S.optional(S.NullOr(__S(2113, __c66, 1)).pipe(T.Body("Hdr"))),
           protocol: S.optional(S.NullOr(S.Number).pipe(T.Body("Protocol"))),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("PublicKey"))),
         }),
-      ).annotate({ identifier: "DnssecDnskeyRecord" });
+      ).annotate({ identifier: "ListDnssecZskResultItemDNSKEY" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7086,80 +14678,82 @@ function __c70(j: number): any {
           privkey: S.optional(S.NullOr(S.String)),
           pubkey: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DnssecDnskeySigningKey" });
+      ).annotate({ identifier: "ListDnssecZskResultItemSigningKey" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dNSKEY: S.optional(S.NullOr(__S(2242, __c70, 2)).pipe(T.Body("DNSKEY"))),
+          dNSKEY: S.optional(S.NullOr(__S(2114, __c66, 2)).pipe(T.Body("DNSKEY"))),
           location: S.optional(S.NullOr(S.String).pipe(T.Body("Location"))),
           name: S.optional(S.NullOr(S.String).pipe(T.Body("Name"))),
-          signingKey: S.optional(S.NullOr(__S(2243, __c70, 3)).pipe(T.Body("SigningKey"))),
+          signingKey: S.optional(S.NullOr(__S(2115, __c66, 3)).pipe(T.Body("SigningKey"))),
           tag: S.optional(S.NullOr(S.String).pipe(T.Body("Tag"))),
         }),
-      ).annotate({ identifier: "DnssecDnssecZsk" });
+      ).annotate({ identifier: "ListDnssecZskResultItem" });
     case 5:
-      return S.Array(__S(2244, __c70, 4));
+      return S.Array(__S(2116, __c66, 4));
     case 6:
       return S.suspend(() =>
-        __S(2245, __c70, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2117, __c66, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnssecZskResponse" });
   }
 }
-function __c71(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          type: S.optional(S.String.pipe(T.Query())),
-          proxied: S.optional(S.Boolean.pipe(T.Query())),
-          match: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
+          comment: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("comment"))),
+          content: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("content"))),
           cursor: S.optional(S.String.pipe(T.Query())),
-          prevCursor: S.optional(S.String.pipe(T.Query("prev_cursor"))),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          match: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          prevCursor: S.optional(S.String.pipe(T.Query("prev_cursor"))),
+          proxied: S.optional(S.Boolean.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
-          content: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("content"))),
-          comment: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("comment"))),
-          tag: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("tag"))),
+          tag: S.optional(__S(1248, __c39, 0).pipe(T.DeepQuery("tag"))),
+          tagMatch: S.optional(S.String.pipe(T.Query("tag_match"))),
+          type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecordsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(193, __c6, 1));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(128, __c4, 0).pipe(T.EnvelopePayload()),
+          result: __S(2176, __c68, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecordsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          zoneId: S.optional(S.String.pipe(T.Query("zone_id"))),
-          zoneName: S.optional(S.String.pipe(T.Query("zone_name"))),
+          direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(1280, __c40, 0).pipe(T.DeepQuery("name"))),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
+          zoneId: S.optional(S.String.pipe(T.Query("zone_id"))),
+          zoneName: S.optional(S.String.pipe(T.Query("zone_name"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_settings/views", code: 200 }),
@@ -7169,25 +14763,25 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdTime: S.String.pipe(T.Body("created_time")),
           modifiedTime: S.String.pipe(T.Body("modified_time")),
           name: S.String,
           zones: __S(32, __c1, 0),
-          id: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsDnsViewResponse" });
+      ).annotate({ identifier: "SettingsAccountViewsListResultItem" });
     case 2:
-      return S.Array(__S(2337, __c73, 1));
+      return S.Array(__S(2209, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2338, __c73, 2).pipe(T.EnvelopePayload()),
+          result: __S(2210, __c69, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingAccountViewsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7209,14 +14803,11 @@ function __c74(j: number): any {
       return S.Array(__S(423, __c13, 7));
     case 2:
       return S.suspend(() =>
-        S.Struct({
-          result: __S(2369, __c74, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2241, __c70, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsAccountNameserverSetsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7235,19 +14826,19 @@ function __c75(j: number): any {
           ipRange: S.String.pipe(T.Body("ip_range")),
           name: S.String,
         }),
-      ).annotate({ identifier: "SecondaryDnsAcl" });
+      ).annotate({ identifier: "ZoneTransfersAclsListResultItem" });
     case 2:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
+          result: __S(2274, __c71, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferAclsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7263,25 +14854,25 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          name: S.String,
           ip: S.optional(S.NullOr(S.String)),
           ixfrEnable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ixfr_enable"))),
-          name: S.String,
           port: S.optional(S.NullOr(S.Number)),
           tsigId: S.optional(S.NullOr(S.String).pipe(T.Body("tsig_id"))),
         }),
-      ).annotate({ identifier: "SecondaryDnsPeer" });
+      ).annotate({ identifier: "ZoneTransfersPeersListResultItem" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
+          result: __S(2306, __c72, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferPeersResponse" });
   }
 }
-function __c77(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7296,24 +14887,24 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          algo: S.String,
           id: S.String,
+          algo: S.String,
           name: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
         }),
-      ).annotate({ identifier: "SecondaryDnsTsig" });
+      ).annotate({ identifier: "ZoneTransfersTsigsListResultItem" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2466, __c77, 2).pipe(T.EnvelopePayload()),
+          result: __S(2338, __c73, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferTsigsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7329,7 +14920,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PatchDnssecRequest" });
   }
 }
-function __c79(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7337,17 +14928,17 @@ function __c79(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           dnsRecordId: S.String.pipe(T.Label("dns_record_id")),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
           comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(256, __c8, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           priority: S.optional(S.Number),
-          data: S.optional(__S(256, __c8, 0)),
+          data: S.optional(__S(257, __c8, 1)),
         })
           .pipe(
             T.Http({
@@ -7360,62 +14951,62 @@ function __c79(j: number): any {
       ).annotate({ identifier: "PatchRecordRequest" });
   }
 }
-function __c80(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountPatchNameservers" });
+      ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaultsNameservers" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2464, __c77, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
+          nameservers: S.optional(__S(2432, __c76, 0)),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2593, __c81, 1)),
+          soa: S.optional(__S(2465, __c77, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(2560, __c80, 0)),
         }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountPatch" });
+      ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaults" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           enforceDnsOnly: S.optional(S.Boolean.pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: S.optional(__S(2561, __c80, 1).pipe(T.Body("zone_defaults"))),
+          zoneDefaults: S.optional(__S(2433, __c76, 1).pipe(T.Body("zone_defaults"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingAccountRequest" });
   }
 }
-function __c81(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           referenceZoneId: S.optional(S.String.pipe(T.Body("reference_zone_id"))),
         }),
-      ).annotate({ identifier: "DnsSettingsInternalDnsBase" });
+      ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaultsInternalDns" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           expire: S.optional(S.Number),
           minTtl: S.optional(S.Number.pipe(T.Body("min_ttl"))),
-          mname: S.optional(S.NullOr(S.String)),
+          mname: S.optional(S.String),
           refresh: S.optional(S.Number),
           retry: S.optional(S.Number),
           rname: S.optional(S.String),
           ttl: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsSettingsSoaBase" });
+      ).annotate({ identifier: "SettingsAccountEditRequestZoneDefaultsSoa" });
   }
 }
-function __c82(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7436,27 +15027,38 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PatchSettingAccountViewRequest" });
   }
 }
-function __c83(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          nsSet: S.optional(S.Number.pipe(T.Body("ns_set"))),
+        }),
+      ).annotate({
+        identifier: "SettingsZoneEditRequestNameserversDNSSettingsZoneNameserversCustomExisting",
+      });
+    case 1:
+      return S.Union([__S(1601, __c50, 1), __S(2528, __c79, 0), __S(1761, __c55, 1)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2464, __c77, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
+          nameservers: S.optional(__S(2529, __c79, 1)),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2593, __c81, 1)),
+          soa: S.optional(__S(2465, __c77, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(1890, __c59, 2)),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingZoneRequest" });
   }
 }
-function __c84(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,7 +15072,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ScanListRecordRequest" });
   }
 }
-function __c85(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7482,14 +15084,14 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ScanRecordRequest" });
   }
 }
-function __c86(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          accepts: S.optional(__S(179, __c5, 19)),
-          rejects: S.optional(__S(161, __c5, 1)),
+          accepts: S.optional(__S(146, __c4, 18)),
+          rejects: S.optional(__S(129, __c4, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/scan/review", code: 200 }),
@@ -7499,13 +15101,13 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accepts: S.optional(S.NullOr(__S(128, __c4, 0))),
+          accepts: S.optional(S.NullOr(__S(149, __c4, 21))),
           rejects: S.optional(S.NullOr(__S(32, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanReviewRecordResponse" });
   }
 }
-function __c87(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7517,34 +15119,9 @@ function __c87(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanTriggerRecordRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DnsRecordsMessagesItemSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(2785, __c87, 1))),
-        }),
-      ).annotate({ identifier: "DnsRecordsMessagesItem" });
-    case 3:
-      return S.Array(__S(2786, __c87, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(2787, __c87, 3),
-          messages: __S(2787, __c87, 3),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanTriggerRecordResponse" });
   }
 }
-function __c88(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7552,17 +15129,17 @@ function __c88(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           dnsRecordId: S.String.pipe(T.Label("dns_record_id")),
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          name: S.String,
+          ttl: S.Number,
+          type: S.String,
           comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
           content: S.optional(S.String),
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(256, __c8, 0)),
+          tags: S.optional(__S(32, __c1, 0)),
           priority: S.optional(S.Number),
-          data: S.optional(__S(256, __c8, 0)),
+          data: S.optional(__S(257, __c8, 1)),
         })
           .pipe(
             T.Http({
@@ -7575,7 +15152,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateRecordRequest" });
   }
 }
-function __c89(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7596,7 +15173,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferAclRequest" });
   }
 }
-function __c90(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,7 +15190,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferIncomingRequest" });
   }
 }
-function __c91(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7629,16 +15206,16 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferOutgoingRequest" });
   }
 }
-function __c92(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           peerId: S.String.pipe(T.Label("peer_id")),
+          name: S.String,
           ip: S.optional(S.String),
           ixfrEnable: S.optional(S.Boolean.pipe(T.Body("ixfr_enable"))),
-          name: S.String,
           port: S.optional(S.Number),
           tsigId: S.optional(S.String.pipe(T.Body("tsig_id"))),
         })
@@ -7653,7 +15230,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferPeerRequest" });
   }
 }
-function __c93(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -118,76 +118,124 @@ export class VpcTunnelNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface InfraNetwork {
+export interface DirectoryServicesCreateRequestHostInfraIPv4HostNetwork {
   tunnelId: string;
 }
-export interface InfraIPv4Host {
+export interface DirectoryServicesCreateRequestHostInfraIPv4Host {
   ipv4: string;
-  network: InfraNetwork;
+  network: DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
 }
-export interface InfraIPv6Host {
+export type DirectoryServicesCreateRequestHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export interface DirectoryServicesCreateRequestHostInfraIPv6Host {
   ipv6: string;
-  network: InfraNetwork;
+  network: DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
 }
-export interface InfraDualStackHost {
+export type DirectoryServicesCreateRequestHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export interface DirectoryServicesCreateRequestHostInfraDualStackHost {
   ipv4: string;
   ipv6: string;
-  network: InfraNetwork;
+  network: DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
 }
-export type InfraResolverNetworkResolverIpsList = Array<string>;
-export interface InfraResolverNetwork {
-  resolverIps?: InfraResolverNetworkResolverIpsList | null | undefined;
+export type DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetwork {
   tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetworkResolverIpsList
+    | undefined;
 }
-export interface InfraHostnameHost {
+export interface DirectoryServicesCreateRequestHostInfraHostnameHost {
   hostname: string;
-  resolverNetwork: InfraResolverNetwork;
+  resolverNetwork: DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetwork;
 }
-export type InfraServiceHost =
-  | InfraIPv4Host
-  | InfraIPv6Host
-  | InfraDualStackHost
-  | InfraHostnameHost;
-/** TLS settings for a connectivity service. */
-export interface InfraApiTlsSettings {
-  /** TLS certificate verification mode for the connection to the origin. - `"verify_full"` -- verify certificate chain and hostname (default) - `"verify_ca"` -- verify certificate chain only, skip hostname check - `"disabled"` -- do not verify the server certificate at all `disabled` cannot be combined with `certificate_authority`: a custom CA is only used to verify the server certificate. */
+export type DirectoryServicesCreateRequestHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesCreateRequestHostInfraHostnameHost;
+export type DirectoryServicesCreateRequestType = "tcp" | "http";
+export interface DirectoryServicesCreateRequestTlsSettings {
+  /** TLS certificate verification mode for the connection to the origin. */
+  certVerificationMode: string;
+  /** UUID of the custom CA certificate or chain. */
+  certificateAuthority?: string | undefined;
+  /** UUID of the mTLS client certificate and private key. */
+  clientCertificate?: string | undefined;
+}
+export type DirectoryServicesCreateRequestAppProtocol = "postgresql" | "mysql";
+export interface CreateDirectoryServiceRequest {
+  /** Account identifier */
+  accountId: string;
+  host: DirectoryServicesCreateRequestHost;
+  name: string;
+  type: DirectoryServicesCreateRequestType | (string & {});
+  createdAt?: string | undefined;
+  httpPort?: number | undefined;
+  httpsPort?: number | undefined;
+  serviceId?: string | undefined;
+  /** TLS settings for a connectivity service. */
+  tlsSettings?: DirectoryServicesCreateRequestTlsSettings | undefined;
+  updatedAt?: string | undefined;
+  appProtocol?: DirectoryServicesCreateRequestAppProtocol | (string & {}) | undefined;
+  tcpPort?: number | undefined;
+}
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraIPv4HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraIPv4Host =
+  DirectoryServicesCreateRequestHostInfraIPv4Host;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraIPv6Host =
+  DirectoryServicesCreateRequestHostInfraIPv6Host;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraDualStackHost =
+  DirectoryServicesCreateRequestHostInfraDualStackHost;
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork {
+  tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList
+    | null
+    | undefined;
+}
+export interface DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHost {
+  hostname: string;
+  resolverNetwork: DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork;
+}
+export type DirectoryServicesCreateResultInfraHTTPServiceConfigHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHost;
+export type DirectoryServicesCreateResultType = "tcp" | "http";
+export interface DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings {
+  /** TLS certificate verification mode for the connection to the origin. */
   certVerificationMode: string;
   /** UUID of the custom CA certificate or chain. */
   certificateAuthority?: string | null | undefined;
   /** UUID of the mTLS client certificate and private key. */
   clientCertificate?: string | null | undefined;
 }
-export type CreateDirectoryServiceRequestType = "tcp" | "http";
-export type CreateDirectoryServiceRequestAppProtocol = "postgresql" | "mysql";
-export interface CreateDirectoryServiceRequest {
-  /** Account identifier */
-  accountId: string;
-  host?: InfraServiceHost | undefined;
-  name?: string | undefined;
-  tlsSettings?: InfraApiTlsSettings | null | undefined;
-  type?: CreateDirectoryServiceRequestType | (string & {}) | undefined;
-  httpPort?: number | null | undefined;
-  httpsPort?: number | null | undefined;
-  appProtocol?: CreateDirectoryServiceRequestAppProtocol | (string & {}) | null | undefined;
-  tcpPort?: number | null | undefined;
-}
-export type DirectoryServicesUpdateResultType = "tcp" | "http";
-export type InfraTcpServiceConfigAppProtocol = "postgresql" | "mysql";
-export interface InfraServiceConfig {
-  host: InfraServiceHost;
+export type DirectoryServicesCreateResultInfraTCPServiceConfigAppProtocol = "postgresql" | "mysql";
+export interface DirectoryServicesCreateResult {
+  host: DirectoryServicesCreateResultInfraHTTPServiceConfigHost;
   name: string;
-  type: DirectoryServicesUpdateResultType;
+  type: DirectoryServicesCreateResultType;
   createdAt?: string | null | undefined;
   httpPort?: number | null | undefined;
   httpsPort?: number | null | undefined;
   serviceId?: string | null | undefined;
   /** TLS settings for a connectivity service. */
-  tlsSettings?: InfraApiTlsSettings | null | undefined;
+  tlsSettings?: DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings | null | undefined;
   updatedAt?: string | null | undefined;
-  appProtocol?: InfraTcpServiceConfigAppProtocol | null | undefined;
+  appProtocol?: DirectoryServicesCreateResultInfraTCPServiceConfigAppProtocol | null | undefined;
   tcpPort?: number | null | undefined;
 }
-export type CreateDirectoryServiceResponse = InfraServiceConfig;
+export type CreateDirectoryServiceResponse = DirectoryServicesCreateResult;
 export interface DeleteDirectoryServiceRequest {
   accountId: string;
   serviceId: string;
@@ -197,44 +245,224 @@ export interface GetDirectoryServiceRequest {
   accountId: string;
   serviceId: string;
 }
-export type GetDirectoryServiceResponse = InfraServiceConfig;
-export type InfraServiceType = "tcp" | "http";
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraIPv4HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraIPv4Host =
+  DirectoryServicesCreateRequestHostInfraIPv4Host;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraIPv6Host =
+  DirectoryServicesCreateRequestHostInfraIPv6Host;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraDualStackHost =
+  DirectoryServicesCreateRequestHostInfraDualStackHost;
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork {
+  tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList
+    | null
+    | undefined;
+}
+export interface DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHost {
+  hostname: string;
+  resolverNetwork: DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork;
+}
+export type DirectoryServicesGetResultInfraHTTPServiceConfigHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesGetResultInfraHTTPServiceConfigHostInfraHostnameHost;
+export type DirectoryServicesGetResultType = "tcp" | "http";
+export type DirectoryServicesGetResultInfraHTTPServiceConfigTlsSettings =
+  DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings;
+export type DirectoryServicesGetResultInfraTCPServiceConfigAppProtocol = "postgresql" | "mysql";
+export interface DirectoryServicesGetResult {
+  host: DirectoryServicesGetResultInfraHTTPServiceConfigHost;
+  name: string;
+  type: DirectoryServicesGetResultType;
+  createdAt?: string | null | undefined;
+  httpPort?: number | null | undefined;
+  httpsPort?: number | null | undefined;
+  serviceId?: string | null | undefined;
+  /** TLS settings for a connectivity service. */
+  tlsSettings?: DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings | null | undefined;
+  updatedAt?: string | null | undefined;
+  appProtocol?: DirectoryServicesGetResultInfraTCPServiceConfigAppProtocol | null | undefined;
+  tcpPort?: number | null | undefined;
+}
+export type GetDirectoryServiceResponse = DirectoryServicesGetResult;
+export type DirectoryServicesListRequestType = "tcp" | "http";
 export interface ListDirectoryServicesRequest {
   /** Account identifier */
   accountId: string;
-  type?: InfraServiceType | (string & {}) | undefined;
   /** Current page in the response */
   page?: number | undefined;
   /** Max amount of entries returned per page */
   perPage?: number | undefined;
+  type?: DirectoryServicesListRequestType | (string & {}) | undefined;
 }
-export type InfraConnectivityServiceArray = Array<InfraServiceConfig>;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraIPv4HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraIPv4Host =
+  DirectoryServicesCreateRequestHostInfraIPv4Host;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraIPv6Host =
+  DirectoryServicesCreateRequestHostInfraIPv6Host;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraDualStackHost =
+  DirectoryServicesCreateRequestHostInfraDualStackHost;
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork {
+  tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList
+    | null
+    | undefined;
+}
+export interface DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHost {
+  hostname: string;
+  resolverNetwork: DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork;
+}
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesListResultItemInfraHTTPServiceConfigHostInfraHostnameHost;
+export type DirectoryServicesListResultItemType = "tcp" | "http";
+export type DirectoryServicesListResultItemInfraHTTPServiceConfigTlsSettings =
+  DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings;
+export type DirectoryServicesListResultItemInfraTCPServiceConfigAppProtocol =
+  | "postgresql"
+  | "mysql";
+export interface DirectoryServicesListResultItem {
+  host: DirectoryServicesListResultItemInfraHTTPServiceConfigHost;
+  name: string;
+  type: DirectoryServicesListResultItemType;
+  createdAt?: string | null | undefined;
+  httpPort?: number | null | undefined;
+  httpsPort?: number | null | undefined;
+  serviceId?: string | null | undefined;
+  /** TLS settings for a connectivity service. */
+  tlsSettings?: DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings | null | undefined;
+  updatedAt?: string | null | undefined;
+  appProtocol?: DirectoryServicesListResultItemInfraTCPServiceConfigAppProtocol | null | undefined;
+  tcpPort?: number | null | undefined;
+}
+export type DirectoryServicesListResultList = Array<DirectoryServicesListResultItem>;
 export interface ListDirectoryServicesResponse {
-  result: InfraConnectivityServiceArray;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: DirectoryServicesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type UpdateDirectoryServiceRequestType = "tcp" | "http";
-export type UpdateDirectoryServiceRequestAppProtocol = "postgresql" | "mysql";
+export type DirectoryServicesUpdateRequestHostInfraIPv4HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateRequestHostInfraIPv4Host =
+  DirectoryServicesCreateRequestHostInfraIPv4Host;
+export type DirectoryServicesUpdateRequestHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateRequestHostInfraIPv6Host =
+  DirectoryServicesCreateRequestHostInfraIPv6Host;
+export type DirectoryServicesUpdateRequestHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateRequestHostInfraDualStackHost =
+  DirectoryServicesCreateRequestHostInfraDualStackHost;
+export type DirectoryServicesUpdateRequestHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesUpdateRequestHostInfraHostnameHostResolverNetwork {
+  tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesUpdateRequestHostInfraHostnameHostResolverNetworkResolverIpsList
+    | undefined;
+}
+export interface DirectoryServicesUpdateRequestHostInfraHostnameHost {
+  hostname: string;
+  resolverNetwork: DirectoryServicesUpdateRequestHostInfraHostnameHostResolverNetwork;
+}
+export type DirectoryServicesUpdateRequestHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesUpdateRequestHostInfraHostnameHost;
+export type DirectoryServicesUpdateRequestType = "tcp" | "http";
+export type DirectoryServicesUpdateRequestTlsSettings = DirectoryServicesCreateRequestTlsSettings;
+export type DirectoryServicesUpdateRequestAppProtocol = "postgresql" | "mysql";
 export interface UpdateDirectoryServiceRequest {
   accountId: string;
   serviceId: string;
-  host?: InfraServiceHost | undefined;
-  name?: string | undefined;
-  tlsSettings?: InfraApiTlsSettings | null | undefined;
-  type?: UpdateDirectoryServiceRequestType | (string & {}) | undefined;
+  host: DirectoryServicesUpdateRequestHost;
+  name: string;
+  type: DirectoryServicesUpdateRequestType | (string & {});
+  createdAt?: string | undefined;
+  httpPort?: number | undefined;
+  httpsPort?: number | undefined;
+  /** TLS settings for a connectivity service. */
+  tlsSettings?: DirectoryServicesCreateRequestTlsSettings | undefined;
+  updatedAt?: string | undefined;
+  appProtocol?: DirectoryServicesUpdateRequestAppProtocol | (string & {}) | undefined;
+  tcpPort?: number | undefined;
+}
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraIPv4HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraIPv4Host =
+  DirectoryServicesCreateRequestHostInfraIPv4Host;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraIPv6HostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraIPv6Host =
+  DirectoryServicesCreateRequestHostInfraIPv6Host;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraDualStackHostNetwork =
+  DirectoryServicesCreateRequestHostInfraIPv4HostNetwork;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraDualStackHost =
+  DirectoryServicesCreateRequestHostInfraDualStackHost;
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList =
+  Array<string>;
+export interface DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork {
+  tunnelId: string;
+  resolverIps?:
+    | DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetworkResolverIpsList
+    | null
+    | undefined;
+}
+export interface DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHost {
+  hostname: string;
+  resolverNetwork: DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork;
+}
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigHost =
+  | DirectoryServicesCreateRequestHostInfraIPv4Host
+  | DirectoryServicesCreateRequestHostInfraIPv6Host
+  | DirectoryServicesCreateRequestHostInfraDualStackHost
+  | DirectoryServicesUpdateResultInfraHTTPServiceConfigHostInfraHostnameHost;
+export type DirectoryServicesUpdateResultType = "tcp" | "http";
+export type DirectoryServicesUpdateResultInfraHTTPServiceConfigTlsSettings =
+  DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings;
+export type DirectoryServicesUpdateResultInfraTCPServiceConfigAppProtocol = "postgresql" | "mysql";
+export interface DirectoryServicesUpdateResult {
+  host: DirectoryServicesUpdateResultInfraHTTPServiceConfigHost;
+  name: string;
+  type: DirectoryServicesUpdateResultType;
+  createdAt?: string | null | undefined;
   httpPort?: number | null | undefined;
   httpsPort?: number | null | undefined;
-  appProtocol?: UpdateDirectoryServiceRequestAppProtocol | (string & {}) | null | undefined;
+  serviceId?: string | null | undefined;
+  /** TLS settings for a connectivity service. */
+  tlsSettings?: DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings | null | undefined;
+  updatedAt?: string | null | undefined;
+  appProtocol?: DirectoryServicesUpdateResultInfraTCPServiceConfigAppProtocol | null | undefined;
   tcpPort?: number | null | undefined;
 }
-export type UpdateDirectoryServiceResponse = InfraServiceConfig;
+export type UpdateDirectoryServiceResponse = DirectoryServicesUpdateResult;
 export type CreateDirectoryServiceError =
   | VpcServiceNameAlreadyExists
   | VpcTunnelNotFound
   | Forbidden
   | CloudflareOpError;
-/** Create Workers VPC connectivity service Creates a new Workers VPC connectivity service in the account. */
+/** Creates a new Workers VPC connectivity service in the account. */
 export const createDirectoryService: API.OperationMethod<
   CreateDirectoryServiceRequest,
   CreateDirectoryServiceResponse,
@@ -252,15 +480,15 @@ export const createDirectoryService: API.OperationMethod<
 }));
 
 export type DeleteDirectoryServiceError = VpcServiceNotFound | Forbidden | CloudflareOpError;
-/** Delete Workers VPC connectivity service Removes a single Workers VPC connectivity service by its ID. Any Worker bindings referencing this service will stop working. */
+/** Removes a single Workers VPC connectivity service by its ID. Any Worker bindings referencing this service will stop working. */
 export const deleteDirectoryService: API.OperationMethod<
   DeleteDirectoryServiceRequest,
   DeleteDirectoryServiceResponse,
   DeleteDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DeleteDirectoryServiceRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<DeleteDirectoryServiceResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeleteDirectoryServiceRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<DeleteDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -270,14 +498,14 @@ export const deleteDirectoryService: API.OperationMethod<
 }));
 
 export type GetDirectoryServiceError = VpcServiceNotFound | Forbidden | CloudflareOpError;
-/** Get Workers VPC connectivity service Fetches a single Workers VPC connectivity service by its ID. */
+/** Fetches a single Workers VPC connectivity service by its ID. */
 export const getDirectoryService: API.OperationMethod<
   GetDirectoryServiceRequest,
   GetDirectoryServiceResponse,
   GetDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetDirectoryServiceRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetDirectoryServiceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<GetDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -288,17 +516,17 @@ export const getDirectoryService: API.OperationMethod<
 }));
 
 export type ListDirectoryServicesError = Forbidden | CloudflareOpError;
-/** List Workers VPC connectivity services Lists the Workers VPC connectivity services in the account. */
+/** Lists the Workers VPC connectivity services in the account. */
 export const listDirectoryServices: API.PaginatedOperationMethod<
   ListDirectoryServicesRequest,
   ListDirectoryServicesResponse,
   ListDirectoryServicesError,
   CloudflareOpContext,
-  InfraServiceConfig
+  DirectoryServicesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<ListDirectoryServicesRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<ListDirectoryServicesResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListDirectoryServicesRequest>,
+    output: __S(98, __c6, 2) as any as S.Schema<ListDirectoryServicesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -322,14 +550,14 @@ export type UpdateDirectoryServiceError =
   | VpcTunnelNotFound
   | Forbidden
   | CloudflareOpError;
-/** Update Workers VPC connectivity service Updates an existing Workers VPC connectivity service by its ID. */
+/** Updates an existing Workers VPC connectivity service by its ID. */
 export const updateDirectoryService: API.OperationMethod<
   UpdateDirectoryServiceRequest,
   UpdateDirectoryServiceResponse,
   UpdateDirectoryServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateDirectoryServiceRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<UpdateDirectoryServiceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UpdateDirectoryServiceResponse>,
   errors: [VpcServiceNotFound, VpcServiceNameAlreadyExists, VpcTunnelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -346,14 +574,17 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          host: S.optional(__S(23, __c1, 7)),
-          name: S.optional(S.String),
-          tlsSettings: S.optional(S.NullOr(__S(24, __c1, 8)).pipe(T.Body("tls_settings"))),
-          type: S.optional(S.String),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
+          host: __S(50, __c3, 2),
+          name: S.String,
+          type: S.String,
+          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
+          httpPort: S.optional(S.Number.pipe(T.Body("http_port"))),
+          httpsPort: S.optional(S.Number.pipe(T.Body("https_port"))),
+          serviceId: S.optional(S.String.pipe(T.Body("service_id"))),
+          tlsSettings: S.optional(__S(51, __c3, 3).pipe(T.Body("tls_settings"))),
+          updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
+          appProtocol: S.optional(S.String.pipe(T.Body("app_protocol"))),
+          tcpPort: S.optional(S.Number.pipe(T.Body("tcp_port"))),
         })
           .pipe(
             T.Http({
@@ -373,21 +604,21 @@ function __c1(j: number): any {
         S.Struct({
           tunnelId: S.String.pipe(T.Body("tunnel_id")),
         }),
-      ).annotate({ identifier: "InfraNetwork" });
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv4HostNetwork" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ipv4: S.String,
           network: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "InfraIPv4Host" });
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv4Host" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           ipv6: S.String,
           network: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "InfraIPv6Host" });
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraIPv6Host" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -395,23 +626,28 @@ function __c1(j: number): any {
           ipv6: S.String,
           network: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "InfraDualStackHost" });
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraDualStackHost" });
     case 4:
       return S.Array(S.String);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resolverIps: S.optional(S.NullOr(__S(20, __c1, 4)).pipe(T.Body("resolver_ips"))),
           tunnelId: S.String.pipe(T.Body("tunnel_id")),
+          resolverIps: S.optional(S.NullOr(__S(20, __c1, 4)).pipe(T.Body("resolver_ips"))),
         }),
-      ).annotate({ identifier: "InfraResolverNetwork" });
+      ).annotate({
+        identifier:
+          "DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHostResolverNetwork",
+      });
     case 6:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
           resolverNetwork: __S(21, __c1, 5).pipe(T.Body("resolver_network")),
         }),
-      ).annotate({ identifier: "InfraHostnameHost" });
+      ).annotate({
+        identifier: "DirectoryServicesCreateResultInfraHTTPServiceConfigHostInfraHostnameHost",
+      });
     case 7:
       return S.Union([__S(17, __c1, 1), __S(18, __c1, 2), __S(19, __c1, 3), __S(22, __c1, 6)]);
     case 8:
@@ -423,7 +659,7 @@ function __c1(j: number): any {
           ),
           clientCertificate: S.optional(S.NullOr(S.String).pipe(T.Body("client_certificate"))),
         }),
-      ).annotate({ identifier: "InfraApiTlsSettings" });
+      ).annotate({ identifier: "DirectoryServicesCreateResultInfraHTTPServiceConfigTlsSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -439,7 +675,7 @@ function __c1(j: number): any {
           appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
           tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
         }),
-      ).annotate({ identifier: "InfraServiceConfig" });
+      ).annotate({ identifier: "DirectoryServicesCreateResult" });
   }
 }
 function __c2(j: number): any {
@@ -451,6 +687,36 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
+          resolverIps: S.optional(__S(20, __c1, 4).pipe(T.Body("resolver_ips"))),
+        }),
+      ).annotate({
+        identifier: "DirectoryServicesCreateRequestHostInfraHostnameHostResolverNetwork",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          resolverNetwork: __S(48, __c3, 0).pipe(T.Body("resolver_network")),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestHostInfraHostnameHost" });
+    case 2:
+      return S.Union([__S(17, __c1, 1), __S(18, __c1, 2), __S(19, __c1, 3), __S(49, __c3, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          certVerificationMode: S.String.pipe(T.Body("cert_verification_mode")),
+          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
+          clientCertificate: S.optional(S.String.pipe(T.Body("client_certificate"))),
+        }),
+      ).annotate({ identifier: "DirectoryServicesCreateRequestTlsSettings" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -473,7 +739,7 @@ function __c3(j: number): any {
       });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -492,15 +758,15 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetDirectoryServiceRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          type: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          type: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -516,27 +782,29 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(81, __c5, 1).pipe(T.EnvelopePayload()),
+          result: __S(97, __c6, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDirectoryServicesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           serviceId: S.String.pipe(T.Label("service_id")),
-          host: S.optional(__S(23, __c1, 7)),
-          name: S.optional(S.String),
-          tlsSettings: S.optional(S.NullOr(__S(24, __c1, 8)).pipe(T.Body("tls_settings"))),
-          type: S.optional(S.String),
-          httpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("http_port"))),
-          httpsPort: S.optional(S.NullOr(S.Number).pipe(T.Body("https_port"))),
-          appProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("app_protocol"))),
-          tcpPort: S.optional(S.NullOr(S.Number).pipe(T.Body("tcp_port"))),
+          host: __S(50, __c3, 2),
+          name: S.String,
+          type: S.String,
+          createdAt: S.optional(S.String.pipe(T.Body("created_at"))),
+          httpPort: S.optional(S.Number.pipe(T.Body("http_port"))),
+          httpsPort: S.optional(S.Number.pipe(T.Body("https_port"))),
+          tlsSettings: S.optional(__S(51, __c3, 3).pipe(T.Body("tls_settings"))),
+          updatedAt: S.optional(S.String.pipe(T.Body("updated_at"))),
+          appProtocol: S.optional(S.String.pipe(T.Body("app_protocol"))),
+          tcpPort: S.optional(S.Number.pipe(T.Body("tcp_port"))),
         })
           .pipe(
             T.Http({

@@ -4,10 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { CloudflareServiceErrors } from "../errors.ts";
-import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
-  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -34,79 +32,102 @@ const TELEMETRY = {
 
 export interface CreateVulnerabilityDiscoveryRepositoryRequest {
   accountId: string;
-  /** Optional. Supply this header to safely retry a request. Required when `worker_script_name` is supplied. */
   idempotencyKey?: string | undefined;
   name: string;
   workerScriptName?: string | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportErrorCode =
-  "worker_import_failed";
-export type ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportErrorMessage =
-  "Worker import failed.";
-export interface ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportError {
-  code: ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportErrorCode;
-  message: ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportErrorMessage;
-}
-/** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
-export type ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryReadiness =
+export type CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryReadiness =
   | "awaiting_source"
   | "processing"
   | "ready"
   | "failed";
-export type ManagedDefenseVulnerabilityDiscoveryCreatedRepositorySource = "upload" | "worker";
-export interface ManagedDefenseVulnerabilityDiscoveryCreatedRepository {
+export type CreateVulnerabilityDiscoveryRepositoryResultCase0RepositorySource = "upload" | "worker";
+export type CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportErrorCode =
+  "worker_import_failed";
+export type CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportErrorMessage =
+  "Worker import failed.";
+export interface CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportError {
+  code: CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportErrorCode;
+  message: CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportErrorMessage;
+}
+export interface CreateVulnerabilityDiscoveryRepositoryResultCase0Repository {
   id: string;
-  importError?: ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportError | null | undefined;
   name: string;
   /** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
-  readiness: ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryReadiness;
-  source: ManagedDefenseVulnerabilityDiscoveryCreatedRepositorySource;
+  readiness: CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryReadiness;
+  source: CreateVulnerabilityDiscoveryRepositoryResultCase0RepositorySource;
+  importError?:
+    | CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportError
+    | null
+    | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryUploadCredentialsExpiresIn = 3600;
-export interface ManagedDefenseVulnerabilityDiscoveryUploadCredentials {
-  expiresIn: ManagedDefenseVulnerabilityDiscoveryUploadCredentialsExpiresIn;
-  remote: string;
+export type CreateVulnerabilityDiscoveryRepositoryResultCase0UploadExpiresIn = 3600;
+export interface CreateVulnerabilityDiscoveryRepositoryResultCase0Upload {
   token: string | Redacted.Redacted<string>;
+  expiresIn: CreateVulnerabilityDiscoveryRepositoryResultCase0UploadExpiresIn;
+  remote: string;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase0 {
-  repository: ManagedDefenseVulnerabilityDiscoveryCreatedRepository;
-  upload: ManagedDefenseVulnerabilityDiscoveryUploadCredentials;
+export interface CreateVulnerabilityDiscoveryRepositoryResultCase0 {
+  repository: CreateVulnerabilityDiscoveryRepositoryResultCase0Repository;
+  upload: CreateVulnerabilityDiscoveryRepositoryResultCase0Upload;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase1 {
-  repository: ManagedDefenseVulnerabilityDiscoveryCreatedRepository;
+export type CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryReadiness =
+  | "awaiting_source"
+  | "processing"
+  | "ready"
+  | "failed";
+export type CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositorySource =
+  | "upload"
+  | "worker";
+export type CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportErrorCode =
+  "worker_import_failed";
+export type CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportErrorMessage =
+  "Worker import failed.";
+export interface CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportError {
+  code: CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportErrorCode;
+  message: CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportErrorMessage;
 }
-export type ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResult =
-  | ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase0
-  | ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase1;
+export interface CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepository {
+  id: string;
+  name: string;
+  /** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
+  readiness: CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryReadiness;
+  source: CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositorySource;
+  importError?:
+    | CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepositoryImportError
+    | null
+    | undefined;
+}
+export interface CreateVulnerabilityDiscoveryRepositoryResultRepository {
+  repository: CreateVulnerabilityDiscoveryRepositoryResultRepositoryRepository;
+}
+export type CreateVulnerabilityDiscoveryRepositoryResult =
+  | CreateVulnerabilityDiscoveryRepositoryResultCase0
+  | CreateVulnerabilityDiscoveryRepositoryResultRepository;
 export type CreateVulnerabilityDiscoveryRepositoryResponse =
-  ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResult;
-/** Explicit hostname scopes. Every hostname must be authorized for this repository before review admission; rejected scopes return 422 and do not persist a scan request. */
+  CreateVulnerabilityDiscoveryRepositoryResult;
 export type CreateVulnerabilityDiscoveryScanRequestReposItemHostsList = Array<string>;
 export interface CreateVulnerabilityDiscoveryScanRequestReposItem {
+  name: string;
   /** Branch to scan. Defaults to the repository's default branch. */
   branch?: string | undefined;
   /** Explicit hostname scopes. Every hostname must be authorized for this repository before review admission; rejected scopes return 422 and do not persist a scan request. */
   hosts?: CreateVulnerabilityDiscoveryScanRequestReposItemHostsList | undefined;
-  name: string;
 }
-/** Repository names must be unique within a request. */
 export type CreateVulnerabilityDiscoveryScanRequestReposList =
   Array<CreateVulnerabilityDiscoveryScanRequestReposItem>;
-/** UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days. */
-export interface ManagedDefenseVulnerabilityDiscoveryTelemetryWindow {
+export interface CreateVulnerabilityDiscoveryScanRequestTelemetryWindow {
   end: string;
   start: string;
 }
 export interface CreateVulnerabilityDiscoveryScanRequest {
   accountId: string;
-  /** Optional. Supply this header to safely retry a request. Required when `worker_script_name` is supplied. */
   idempotencyKey?: string | undefined;
   /** Repository names must be unique within a request. */
   repos: CreateVulnerabilityDiscoveryScanRequestReposList;
   /** Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance. */
-  telemetryWindow?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | undefined;
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | undefined;
 }
-/** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
 export type CreateVulnerabilityDiscoveryScanResponseInitiatedBy = "customer" | "operator";
 export type CreateVulnerabilityDiscoveryScanResponsePhase =
   | "provisioning"
@@ -114,18 +135,18 @@ export type CreateVulnerabilityDiscoveryScanResponsePhase =
   | "analyzing"
   | "reporting"
   | "finalizing";
-export type ManagedDefenseVulnerabilityDiscoveryScanRepositoryPhase =
+export type CreateVulnerabilityDiscoveryScanResponseRepositoriesItemPhase =
   | "provisioning"
   | "indexing"
   | "analyzing"
   | "reporting"
   | "finalizing";
-export type ManagedDefenseVulnerabilityDiscoveryScanRepositoryReportStatus =
+export type CreateVulnerabilityDiscoveryScanResponseRepositoriesItemReportStatus =
   | "not_ready"
   | "pending_review"
   | "published"
   | "withdrawn";
-export type ManagedDefenseVulnerabilityDiscoveryScanRepositoryStatus =
+export type CreateVulnerabilityDiscoveryScanResponseRepositoriesItemStatus =
   | "requested"
   | "accepted"
   | "running"
@@ -133,15 +154,15 @@ export type ManagedDefenseVulnerabilityDiscoveryScanRepositoryStatus =
   | "failed"
   | "rejected"
   | "cancelled";
-export interface ManagedDefenseVulnerabilityDiscoveryScanRepository {
+export interface CreateVulnerabilityDiscoveryScanResponseRepositoriesItem {
   id: string;
   name: string;
-  phase: ManagedDefenseVulnerabilityDiscoveryScanRepositoryPhase | null;
-  reportStatus: ManagedDefenseVulnerabilityDiscoveryScanRepositoryReportStatus;
-  status: ManagedDefenseVulnerabilityDiscoveryScanRepositoryStatus;
+  phase: CreateVulnerabilityDiscoveryScanResponseRepositoriesItemPhase;
+  reportStatus: CreateVulnerabilityDiscoveryScanResponseRepositoriesItemReportStatus;
+  status: CreateVulnerabilityDiscoveryScanResponseRepositoriesItemStatus;
 }
 export type CreateVulnerabilityDiscoveryScanResponseRepositoriesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryScanRepository>;
+  Array<CreateVulnerabilityDiscoveryScanResponseRepositoriesItem>;
 export type CreateVulnerabilityDiscoveryScanResponseStatus =
   | "requested"
   | "accepted"
@@ -150,338 +171,385 @@ export type CreateVulnerabilityDiscoveryScanResponseStatus =
   | "failed"
   | "rejected"
   | "cancelled";
+export type CreateVulnerabilityDiscoveryScanResponseTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateVulnerabilityDiscoveryScanResponse {
-  completedAt: string | null;
   id: string;
+  completedAt: string;
   /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
   initiatedBy: CreateVulnerabilityDiscoveryScanResponseInitiatedBy;
-  message: string | null;
-  phase: CreateVulnerabilityDiscoveryScanResponsePhase | null;
+  message: string;
+  phase: CreateVulnerabilityDiscoveryScanResponsePhase;
   repositories: CreateVulnerabilityDiscoveryScanResponseRepositoriesList;
-  startedAt: string | null;
+  startedAt: string;
   status: CreateVulnerabilityDiscoveryScanResponseStatus;
   submittedAt: string;
   /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
-  supersededBy: string | null;
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
-  telemetryWindow?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | null | undefined;
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
 export interface GetVulnerabilityDiscoveryReportRequest {
   accountId: string;
   repoId: string;
   scanId: string;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication {
+export interface GetVulnerabilityDiscoveryReportResponsePublication {
   publishedAt: string;
   revisionId: string;
   version: number;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportExternalLink {
-  title: string;
-  url: string;
-}
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryReportExternalLinksList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportExternalLink>;
-/** Least-privileged position required to trigger the finding. Optional on legacy report revisions. */
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingAttackerPosition =
-  | "external"
-  | "authenticated"
-  | "internal"
-  | "post_compromise";
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingConditionsList = Array<string>;
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingExternalLinksList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportExternalLink>;
-/** Accepted settled impact-charter premises cited by the finding. Optional on legacy report revisions. */
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingImpactIdsList = Array<string>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportFindingLocation {
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemConditionsList = Array<string>;
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemLocation {
   file: string;
   line: number;
+  route: string;
   /** Repository the file is in, present only when it is not the finding's repository (another repository of the same report). `file` is then relative to that repository. */
   repo?: string | null | undefined;
-  route: string | null;
 }
-/** Method used or needed to close the proof. Optional on legacy report revisions. */
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingProofMethod =
-  | "structural"
-  | "experimental"
-  | "acquired_source"
-  | "public_knowledge"
-  | "team_question";
-/** Current proof lifecycle state. `closed` means the finding is proven. A pending state means the path through the scanned repository is confirmed and one question the scanned source cannot settle, stated in `open_question`, is still open: `pending_source` waits on a dependency's or runtime's source, `pending_public` on public information, `pending_experiment` on a measurement, and `pending_team` on a fact the owning team knows, such as a deployment or consumer detail. The report's conditions and severity assume it resolves in the attacker's favour. Optional on legacy report revisions. */
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingProofState =
-  | "closed"
-  | "pending_source"
-  | "pending_public"
-  | "pending_experiment"
-  | "pending_team";
-export interface ManagedDefenseVulnerabilityDiscoveryReportReachability {
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityItem {
   consumer: string;
   reachable: boolean;
   via: string;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingReachabilityList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportReachability>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportFindingRemediation {
-  codeChanges: string | null;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemRemediation {
+  codeChanges: string;
   strategy: string;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingSeverity =
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemSeverity =
   | "critical"
   | "high"
   | "medium"
   | "low"
   | "info";
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetryReferencesList =
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetryReferencesList =
   Array<string>;
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetryState =
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetryState =
   | "no_route"
   | "no_telemetry"
   | "no_match"
   | "matched";
-export interface ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetry {
-  references: ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetryReferencesList;
-  state: ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetryState;
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetry {
+  references: GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetryReferencesList;
+  state: GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetryState;
 }
-/** Accepted settled threat-model premises cited by the finding. Optional on legacy report revisions. */
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingThreatIdsList = Array<string>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportTraceStep {
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceItem {
   line: number;
   path: string;
-  /** Repository the step is in, present only when it is not the finding's repository (a library or consumer of the same report). `path` is then relative to that repository. */
-  repo?: string | null | undefined;
   scope: string;
   why: string;
+  /** Repository the step is in, present only when it is not the finding's repository (a library or consumer of the same report). `path` is then relative to that repository. */
+  repo?: string | null | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportFindingTraceList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportTraceStep>;
-export type ManagedDefenseVulnerabilityDiscoveryReportWafRuleAction =
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceItem>;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroadAction =
   | "block"
   | "managed_challenge"
   | "js_challenge"
   | "log";
-export type ManagedDefenseVulnerabilityDiscoveryReportWafRuleConfidence = "low" | "medium" | "high";
-export interface ManagedDefenseVulnerabilityDiscoveryReportWafRule {
-  action: ManagedDefenseVulnerabilityDiscoveryReportWafRuleAction;
-  confidence: ManagedDefenseVulnerabilityDiscoveryReportWafRuleConfidence;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroadConfidence =
+  | "low"
+  | "medium"
+  | "high";
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroad {
+  action: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroadAction;
+  confidence: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroadConfidence;
   description: string;
   expression: string;
   falsePositiveRisk: string;
   name: string;
   rationale: string;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportWafRules {
-  broad: ManagedDefenseVulnerabilityDiscoveryReportWafRule | null;
-  targeted: ManagedDefenseVulnerabilityDiscoveryReportWafRule | null;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargetedAction =
+  | "block"
+  | "managed_challenge"
+  | "js_challenge"
+  | "log";
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargetedConfidence =
+  | "low"
+  | "medium"
+  | "high";
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargeted {
+  action: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargetedAction;
+  confidence: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargetedConfidence;
+  description: string;
+  expression: string;
+  falsePositiveRisk: string;
+  name: string;
+  rationale: string;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportFinding {
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRules {
+  broad: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroad;
+  targeted: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesTargeted;
+}
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemAttackerPosition =
+  | "external"
+  | "authenticated"
+  | "internal"
+  | "post_compromise";
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem {
+  title: string;
+  url: string;
+}
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem>;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemImpactIdsList = Array<string>;
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemProofMethod =
+  | "structural"
+  | "experimental"
+  | "acquired_source"
+  | "public_knowledge"
+  | "team_question";
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemProofState =
+  | "closed"
+  | "pending_source"
+  | "pending_public"
+  | "pending_experiment"
+  | "pending_team";
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsItemThreatIdsList = Array<string>;
+export interface GetVulnerabilityDiscoveryReportResponseReportFindingsItem {
+  id: string;
+  conditions: GetVulnerabilityDiscoveryReportResponseReportFindingsItemConditionsList;
+  cwe: string;
+  impact: string;
+  location: GetVulnerabilityDiscoveryReportResponseReportFindingsItemLocation;
+  reachability: GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityList;
+  remediation: GetVulnerabilityDiscoveryReportResponseReportFindingsItemRemediation;
+  rootCause: string;
+  severity: GetVulnerabilityDiscoveryReportResponseReportFindingsItemSeverity;
+  severityBasis: string;
+  summary: string;
+  telemetry: GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetry;
+  title: string;
+  trace: GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceList;
+  wafRules: GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRules;
   /** Least-privileged position required to trigger the finding. Optional on legacy report revisions. */
   attackerPosition?:
-    | ManagedDefenseVulnerabilityDiscoveryReportFindingAttackerPosition
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemAttackerPosition
     | null
     | undefined;
-  conditions: ManagedDefenseVulnerabilityDiscoveryReportFindingConditionsList;
-  cwe: string;
   externalLinks?:
-    | ManagedDefenseVulnerabilityDiscoveryReportFindingExternalLinksList
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksList
     | null
     | undefined;
-  id: string;
-  impact: string;
   /** Accepted settled impact-charter premises cited by the finding. Optional on legacy report revisions. */
-  impactIds?: ManagedDefenseVulnerabilityDiscoveryReportFindingImpactIdsList | null | undefined;
-  location: ManagedDefenseVulnerabilityDiscoveryReportFindingLocation;
+  impactIds?:
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemImpactIdsList
+    | null
+    | undefined;
   /** One bounded unresolved proof question. For a finding in a pending proof state, it names what must be checked, in the source, public information, a measurement or with the owning team that `proof_state` names, to prove or refute the finding. Optional on legacy report revisions. */
   openQuestion?: string | null | undefined;
   /** Method used or needed to close the proof. Optional on legacy report revisions. */
-  proofMethod?: ManagedDefenseVulnerabilityDiscoveryReportFindingProofMethod | null | undefined;
+  proofMethod?:
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemProofMethod
+    | null
+    | undefined;
   /** Current proof lifecycle state. `closed` means the finding is proven. A pending state means the path through the scanned repository is confirmed and one question the scanned source cannot settle, stated in `open_question`, is still open: `pending_source` waits on a dependency's or runtime's source, `pending_public` on public information, `pending_experiment` on a measurement, and `pending_team` on a fact the owning team knows, such as a deployment or consumer detail. The report's conditions and severity assume it resolves in the attacker's favour. Optional on legacy report revisions. */
-  proofState?: ManagedDefenseVulnerabilityDiscoveryReportFindingProofState | null | undefined;
-  reachability: ManagedDefenseVulnerabilityDiscoveryReportFindingReachabilityList;
-  remediation: ManagedDefenseVulnerabilityDiscoveryReportFindingRemediation;
-  rootCause: string;
-  severity: ManagedDefenseVulnerabilityDiscoveryReportFindingSeverity;
-  severityBasis: string;
-  summary: string;
-  telemetry: ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetry;
+  proofState?:
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemProofState
+    | null
+    | undefined;
   /** Accepted settled threat-model premises cited by the finding. Optional on legacy report revisions. */
-  threatIds?: ManagedDefenseVulnerabilityDiscoveryReportFindingThreatIdsList | null | undefined;
-  title: string;
-  trace: ManagedDefenseVulnerabilityDiscoveryReportFindingTraceList;
-  wafRules: ManagedDefenseVulnerabilityDiscoveryReportWafRules | null;
+  threatIds?:
+    | GetVulnerabilityDiscoveryReportResponseReportFindingsItemThreatIdsList
+    | null
+    | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryReportFindingsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportFinding>;
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryReportLimitationsList = Array<string>;
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryReportOverallSeverity =
+export type GetVulnerabilityDiscoveryReportResponseReportFindingsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItem>;
+export type GetVulnerabilityDiscoveryReportResponseReportOverallSeverity =
   | "critical"
   | "high"
   | "medium"
   | "low"
   | "info";
-export interface ManagedDefenseVulnerabilityDiscoveryReportErrorPath {
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsItem {
+  id: string;
   hits: number;
   host: string;
-  id: string;
   path: string;
   status: number;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttpErrorPathsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportErrorPath>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportHotPath {
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsItem {
+  id: string;
   hits: number;
   host: string;
-  id: string;
   path: string;
   topStatus: number;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttpHotPathsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportHotPath>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttp {
-  errorPaths: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttpErrorPathsList;
-  hotPaths: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttpHotPathsList;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttp {
+  errorPaths: GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsList;
+  hotPaths: GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsList;
   requestVolume: number;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTelemetryTargetHostsList = Array<string>;
-export type ManagedDefenseVulnerabilityDiscoveryReportTelemetryTargetKind = "worker" | "origin";
-export interface ManagedDefenseVulnerabilityDiscoveryReportTelemetryTarget {
-  hosts: ManagedDefenseVulnerabilityDiscoveryReportTelemetryTargetHostsList;
-  kind: ManagedDefenseVulnerabilityDiscoveryReportTelemetryTargetKind;
-  telemetryWindow?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | null | undefined;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextTargetHostsList =
+  Array<string>;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextTargetKind =
+  | "worker"
+  | "origin";
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextTargetTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextTarget {
+  hosts: GetVulnerabilityDiscoveryReportResponseReportTrafficContextTargetHostsList;
+  kind: GetVulnerabilityDiscoveryReportResponseReportTrafficContextTargetKind;
+  /** UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days. */
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportObservedPath {
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsItem {
+  id: string;
   hitVolume: number;
   host: string;
-  id: string;
   path: string;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportObservedWafRulePathsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportObservedPath>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportObservedWafRule {
-  hitVolume: number;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItem {
   id: string;
+  hitVolume: number;
+  paths: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsList;
+  ruleId: string;
+  ruleVersion: number;
   /** Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included. */
   name?: string | null | undefined;
-  paths: ManagedDefenseVulnerabilityDiscoveryReportObservedWafRulePathsList;
-  ruleId: string;
-  ruleVersion: number | null;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWafRulesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportObservedWafRule>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWaf {
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWaf {
   hitVolume: number;
-  rules: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWafRulesList;
+  rules: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesList;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPerformance {
-  avgOriginLatencyMs: number | null;
-  errorRate: number;
-  estimatedRequests: number;
-}
-export interface ManagedDefenseVulnerabilityDiscoveryReportWebAssetsRisk {
-  description: string | null;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsItem {
+  description: string;
   name: string;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportWebAssetsOperationRiskLabelsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportWebAssetsRisk>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportWebAssetsOperation {
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemPerformance {
+  avgOriginLatencyMs: number;
+  errorRate: number;
+  estimatedRequests: number;
+}
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItem {
+  id: string;
   endpoint: string;
   host: string;
-  id: string;
   method: string;
-  performance?: ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPerformance | null | undefined;
-  riskLabels: ManagedDefenseVulnerabilityDiscoveryReportWebAssetsOperationRiskLabelsList;
+  riskLabels: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsList;
+  performance?:
+    | GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemPerformance
+    | null
+    | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsOperationsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportWebAssetsOperation>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPath {
-  avgOriginLatencyMs: number | null;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsItem {
+  id: string;
+  avgOriginLatencyMs: number;
   errorRate: number;
   estimatedRequests: number;
   host: string;
-  id: string;
   path: string;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsPathsList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPath>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsRiskTypesItem {
-  description: string | null;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesItem {
+  description: string;
   name: string;
   operationCount: number;
 }
-export type ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsRiskTypesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsRiskTypesItem>;
-export interface ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssets {
-  operations: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsOperationsList;
-  paths: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsPathsList;
-  riskTypes: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsRiskTypesList;
+export type GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesItem>;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssets {
+  operations: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsList;
+  paths: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsList;
+  riskTypes: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesList;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryReportTrafficContext {
-  http: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttp | null;
-  target: ManagedDefenseVulnerabilityDiscoveryReportTelemetryTarget | null;
-  waf: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWaf | null;
-  webAssets: ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssets | null;
+export interface GetVulnerabilityDiscoveryReportResponseReportTrafficContext {
+  http: GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttp;
+  target: GetVulnerabilityDiscoveryReportResponseReportTrafficContextTarget;
+  waf: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWaf;
+  webAssets: GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssets;
 }
-export interface ManagedDefenseVulnerabilityDiscoveryRepositoryReport {
-  externalLinks?:
-    | ManagedDefenseVulnerabilityDiscoveryRepositoryReportExternalLinksList
-    | null
-    | undefined;
-  findings: ManagedDefenseVulnerabilityDiscoveryRepositoryReportFindingsList;
-  limitations?:
-    | ManagedDefenseVulnerabilityDiscoveryRepositoryReportLimitationsList
-    | null
-    | undefined;
-  overallSeverity: ManagedDefenseVulnerabilityDiscoveryRepositoryReportOverallSeverity;
+export type GetVulnerabilityDiscoveryReportResponseReportExternalLinksItem =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem;
+export type GetVulnerabilityDiscoveryReportResponseReportExternalLinksList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem>;
+export type GetVulnerabilityDiscoveryReportResponseReportLimitationsList = Array<string>;
+export interface GetVulnerabilityDiscoveryReportResponseReport {
+  findings: GetVulnerabilityDiscoveryReportResponseReportFindingsList;
+  overallSeverity: GetVulnerabilityDiscoveryReportResponseReportOverallSeverity;
   repositoryId: string;
   repositoryName: string;
   summary: string;
-  trafficContext: ManagedDefenseVulnerabilityDiscoveryReportTrafficContext;
+  trafficContext: GetVulnerabilityDiscoveryReportResponseReportTrafficContext;
+  externalLinks?: GetVulnerabilityDiscoveryReportResponseReportExternalLinksList | null | undefined;
+  limitations?: GetVulnerabilityDiscoveryReportResponseReportLimitationsList | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetVulnerabilityDiscoveryReportResponse {
-  publication: ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication;
-  report: ManagedDefenseVulnerabilityDiscoveryRepositoryReport;
+  publication: GetVulnerabilityDiscoveryReportResponsePublication;
+  report: GetVulnerabilityDiscoveryReportResponseReport;
   repositoryId: string;
   scanId: string;
 }
 export interface GetVulnerabilityDiscoveryRepositoryRequest {
   accountId: string;
   repoId: string;
-  scanLimit?: number | undefined;
   scanCursor?: string | undefined;
+  scanLimit?: number | undefined;
 }
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryImportErrorCode = "worker_import_failed";
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryImportErrorMessage =
-  "Worker import failed.";
-export interface ManagedDefenseVulnerabilityDiscoveryRepositoryImportError {
-  code: ManagedDefenseVulnerabilityDiscoveryRepositoryImportErrorCode;
-  message: ManagedDefenseVulnerabilityDiscoveryRepositoryImportErrorMessage;
-}
-/** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
-export type ManagedDefenseVulnerabilityDiscoveryRepositoryReadiness =
+export type GetVulnerabilityDiscoveryRepositoryResponseRepositoryReadiness =
   | "awaiting_source"
   | "processing"
   | "ready"
   | "failed";
-export type ManagedDefenseVulnerabilityDiscoveryRepositorySource = "upload" | "worker";
-export interface ManagedDefenseVulnerabilityDiscoveryRepository {
-  createdAt: string;
+export type GetVulnerabilityDiscoveryRepositoryResponseRepositorySource = "upload" | "worker";
+export type GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportErrorCode =
+  "worker_import_failed";
+export type GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportErrorMessage =
+  "Worker import failed.";
+export interface GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportError {
+  code: GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportErrorCode;
+  message: GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportErrorMessage;
+}
+export interface GetVulnerabilityDiscoveryRepositoryResponseRepository {
   id: string;
-  importError?: ManagedDefenseVulnerabilityDiscoveryRepositoryImportError | null | undefined;
+  createdAt: string;
   name: string;
   /** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
-  readiness: ManagedDefenseVulnerabilityDiscoveryRepositoryReadiness;
-  source: ManagedDefenseVulnerabilityDiscoveryRepositorySource;
+  readiness: GetVulnerabilityDiscoveryRepositoryResponseRepositoryReadiness;
+  source: GetVulnerabilityDiscoveryRepositoryResponseRepositorySource;
+  importError?: GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportError | null | undefined;
 }
-/** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
-export type ManagedDefenseVulnerabilityDiscoveryScanInitiatedBy = "customer" | "operator";
-export type ManagedDefenseVulnerabilityDiscoveryScanPhase =
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemInitiatedBy =
+  | "customer"
+  | "operator";
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemPhase =
   | "provisioning"
   | "indexing"
   | "analyzing"
   | "reporting"
   | "finalizing";
-export type ManagedDefenseVulnerabilityDiscoveryScanRepositoriesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryScanRepository>;
-export type ManagedDefenseVulnerabilityDiscoveryScanStatus =
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemPhase =
+  | "provisioning"
+  | "indexing"
+  | "analyzing"
+  | "reporting"
+  | "finalizing";
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemReportStatus =
+  | "not_ready"
+  | "pending_review"
+  | "published"
+  | "withdrawn";
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemStatus =
   | "requested"
   | "accepted"
   | "running"
@@ -489,33 +557,52 @@ export type ManagedDefenseVulnerabilityDiscoveryScanStatus =
   | "failed"
   | "rejected"
   | "cancelled";
-export interface ManagedDefenseVulnerabilityDiscoveryScan {
-  completedAt: string | null;
+export interface GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItem {
   id: string;
+  name: string;
+  phase: GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemPhase;
+  reportStatus: GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemReportStatus;
+  status: GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItemStatus;
+}
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesList =
+  Array<GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesItem>;
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemStatus =
+  | "requested"
+  | "accepted"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "cancelled";
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+export interface GetVulnerabilityDiscoveryRepositoryResponseScansItem {
+  id: string;
+  completedAt: string;
   /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
-  initiatedBy: ManagedDefenseVulnerabilityDiscoveryScanInitiatedBy;
-  message: string | null;
-  phase: ManagedDefenseVulnerabilityDiscoveryScanPhase | null;
-  repositories: ManagedDefenseVulnerabilityDiscoveryScanRepositoriesList;
-  startedAt: string | null;
-  status: ManagedDefenseVulnerabilityDiscoveryScanStatus;
+  initiatedBy: GetVulnerabilityDiscoveryRepositoryResponseScansItemInitiatedBy;
+  message: string;
+  phase: GetVulnerabilityDiscoveryRepositoryResponseScansItemPhase;
+  repositories: GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesList;
+  startedAt: string;
+  status: GetVulnerabilityDiscoveryRepositoryResponseScansItemStatus;
   submittedAt: string;
   /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
-  supersededBy: string | null;
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
-  telemetryWindow?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | null | undefined;
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
 export type GetVulnerabilityDiscoveryRepositoryResponseScansList =
-  Array<ManagedDefenseVulnerabilityDiscoveryScan>;
+  Array<GetVulnerabilityDiscoveryRepositoryResponseScansItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetVulnerabilityDiscoveryRepositoryResponse {
-  repository: ManagedDefenseVulnerabilityDiscoveryRepository;
+  repository: GetVulnerabilityDiscoveryRepositoryResponseRepository;
   scans: GetVulnerabilityDiscoveryRepositoryResponseScansList;
 }
 export interface GetVulnerabilityDiscoveryScanRequest {
   accountId: string;
   scanId: string;
 }
-/** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
 export type GetVulnerabilityDiscoveryScanResponseInitiatedBy = "customer" | "operator";
 export type GetVulnerabilityDiscoveryScanResponsePhase =
   | "provisioning"
@@ -523,8 +610,34 @@ export type GetVulnerabilityDiscoveryScanResponsePhase =
   | "analyzing"
   | "reporting"
   | "finalizing";
+export type GetVulnerabilityDiscoveryScanResponseRepositoriesItemPhase =
+  | "provisioning"
+  | "indexing"
+  | "analyzing"
+  | "reporting"
+  | "finalizing";
+export type GetVulnerabilityDiscoveryScanResponseRepositoriesItemReportStatus =
+  | "not_ready"
+  | "pending_review"
+  | "published"
+  | "withdrawn";
+export type GetVulnerabilityDiscoveryScanResponseRepositoriesItemStatus =
+  | "requested"
+  | "accepted"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "cancelled";
+export interface GetVulnerabilityDiscoveryScanResponseRepositoriesItem {
+  id: string;
+  name: string;
+  phase: GetVulnerabilityDiscoveryScanResponseRepositoriesItemPhase;
+  reportStatus: GetVulnerabilityDiscoveryScanResponseRepositoriesItemReportStatus;
+  status: GetVulnerabilityDiscoveryScanResponseRepositoriesItemStatus;
+}
 export type GetVulnerabilityDiscoveryScanResponseRepositoriesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryScanRepository>;
+  Array<GetVulnerabilityDiscoveryScanResponseRepositoriesItem>;
 export type GetVulnerabilityDiscoveryScanResponseStatus =
   | "requested"
   | "accepted"
@@ -533,34 +646,57 @@ export type GetVulnerabilityDiscoveryScanResponseStatus =
   | "failed"
   | "rejected"
   | "cancelled";
+export type GetVulnerabilityDiscoveryScanResponseTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetVulnerabilityDiscoveryScanResponse {
-  completedAt: string | null;
   id: string;
+  completedAt: string;
   /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
   initiatedBy: GetVulnerabilityDiscoveryScanResponseInitiatedBy;
-  message: string | null;
-  phase: GetVulnerabilityDiscoveryScanResponsePhase | null;
+  message: string;
+  phase: GetVulnerabilityDiscoveryScanResponsePhase;
   repositories: GetVulnerabilityDiscoveryScanResponseRepositoriesList;
-  startedAt: string | null;
+  startedAt: string;
   status: GetVulnerabilityDiscoveryScanResponseStatus;
   submittedAt: string;
   /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
-  supersededBy: string | null;
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
-  telemetryWindow?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | null | undefined;
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
 export interface ListVulnerabilityDiscoveryRepositoriesRequest {
   accountId: string;
-  limit?: number | undefined;
   cursor?: string | undefined;
+  limit?: number | undefined;
 }
-export type ListVulnerabilityDiscoveryRepositoriesResponseBodyList =
-  Array<ManagedDefenseVulnerabilityDiscoveryRepository>;
-export interface ListVulnerabilityDiscoveryRepositoriesResponse {
-  result: ListVulnerabilityDiscoveryRepositoriesResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+export type ListVulnerabilityDiscoveryRepositoriesResultItemReadiness =
+  | "awaiting_source"
+  | "processing"
+  | "ready"
+  | "failed";
+export type ListVulnerabilityDiscoveryRepositoriesResultItemSource = "upload" | "worker";
+export type ListVulnerabilityDiscoveryRepositoriesResultItemImportErrorCode =
+  "worker_import_failed";
+export type ListVulnerabilityDiscoveryRepositoriesResultItemImportErrorMessage =
+  "Worker import failed.";
+export interface ListVulnerabilityDiscoveryRepositoriesResultItemImportError {
+  code: ListVulnerabilityDiscoveryRepositoriesResultItemImportErrorCode;
+  message: ListVulnerabilityDiscoveryRepositoriesResultItemImportErrorMessage;
 }
+export interface ListVulnerabilityDiscoveryRepositoriesResultItem {
+  id: string;
+  createdAt: string;
+  name: string;
+  /** Source state. `awaiting_source`: the upload repository's default branch has no commits yet. `processing`: an import is in progress. `ready`: source is available. `failed`: the Worker import failed or could not be verified. */
+  readiness: ListVulnerabilityDiscoveryRepositoriesResultItemReadiness;
+  source: ListVulnerabilityDiscoveryRepositoriesResultItemSource;
+  importError?: ListVulnerabilityDiscoveryRepositoriesResultItemImportError | null | undefined;
+}
+export type ListVulnerabilityDiscoveryRepositoriesResultList =
+  Array<ListVulnerabilityDiscoveryRepositoriesResultItem>;
+export type ListVulnerabilityDiscoveryRepositoriesResponse =
+  ListVulnerabilityDiscoveryRepositoriesResultList;
 export type ListVulnerabilityDiscoveryScansRequestStatusCase0 =
   | "requested"
   | "accepted"
@@ -586,57 +722,31 @@ export type ListVulnerabilityDiscoveryScansRequestStatus =
   | ListVulnerabilityDiscoveryScansRequestStatusCase1List;
 export interface ListVulnerabilityDiscoveryScansRequest {
   accountId: string;
-  limit?: number | undefined;
   cursor?: string | undefined;
+  limit?: number | undefined;
+  repo?: string | undefined;
   /** Repeat parameter or provide comma-separated values. */
   status?: ListVulnerabilityDiscoveryScansRequestStatus | undefined;
-  repo?: string | undefined;
 }
-export type ListVulnerabilityDiscoveryScansResponseBodyList =
-  Array<ManagedDefenseVulnerabilityDiscoveryScan>;
-export interface ListVulnerabilityDiscoveryScansResponse {
-  result: ListVulnerabilityDiscoveryScansResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface VulnerabilityDiscoveryRepositoriesCreateTokenRequest {
-  accountId: string;
-  repoId: string;
-}
-export type VulnerabilityDiscoveryRepositoriesCreateTokenResponseExpiresIn = 3600;
-export interface VulnerabilityDiscoveryRepositoriesCreateTokenResponse {
-  expiresIn: VulnerabilityDiscoveryRepositoriesCreateTokenResponseExpiresIn;
-  remote: string;
-  token: string | Redacted.Redacted<string>;
-}
-export interface VulnerabilityDiscoveryScansGetReportRequest {
-  accountId: string;
-  scanId: string;
-}
-export type ManagedDefenseVulnerabilityDiscoveryReportDocumentV2OverallSeverity =
-  | "critical"
-  | "high"
-  | "medium"
-  | "low"
-  | "info";
-export type ManagedDefenseVulnerabilityDiscoveryReportDocumentV2RepositoriesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryRepositoryReport>;
-export type ManagedDefenseVulnerabilityDiscoveryReportDocumentV2SchemaVersion = 2;
-export interface ManagedDefenseVulnerabilityDiscoveryReportDocumentV2 {
-  executiveSummary: string;
-  /** Revision requests must echo the existing generation timestamp unchanged. */
-  generatedAt: string;
-  overallSeverity: ManagedDefenseVulnerabilityDiscoveryReportDocumentV2OverallSeverity;
-  repositories: ManagedDefenseVulnerabilityDiscoveryReportDocumentV2RepositoriesList;
-  schemaVersion: ManagedDefenseVulnerabilityDiscoveryReportDocumentV2SchemaVersion;
-  title: string;
-}
-export type ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryReportStatus =
+export type ListVulnerabilityDiscoveryScansResultItemInitiatedBy = "customer" | "operator";
+export type ListVulnerabilityDiscoveryScansResultItemPhase =
+  | "provisioning"
+  | "indexing"
+  | "analyzing"
+  | "reporting"
+  | "finalizing";
+export type ListVulnerabilityDiscoveryScansResultItemRepositoriesItemPhase =
+  | "provisioning"
+  | "indexing"
+  | "analyzing"
+  | "reporting"
+  | "finalizing";
+export type ListVulnerabilityDiscoveryScansResultItemRepositoriesItemReportStatus =
   | "not_ready"
   | "pending_review"
   | "published"
   | "withdrawn";
-export type ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryScanStatus =
+export type ListVulnerabilityDiscoveryScansResultItemRepositoriesItemStatus =
   | "requested"
   | "accepted"
   | "running"
@@ -644,22 +754,355 @@ export type ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryScan
   | "failed"
   | "rejected"
   | "cancelled";
-export interface ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepository {
+export interface ListVulnerabilityDiscoveryScansResultItemRepositoriesItem {
   id: string;
   name: string;
-  reportStatus: ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryReportStatus;
-  scanStatus: ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryScanStatus;
+  phase: ListVulnerabilityDiscoveryScansResultItemRepositoriesItemPhase;
+  reportStatus: ListVulnerabilityDiscoveryScansResultItemRepositoriesItemReportStatus;
+  status: ListVulnerabilityDiscoveryScansResultItemRepositoriesItemStatus;
+}
+export type ListVulnerabilityDiscoveryScansResultItemRepositoriesList =
+  Array<ListVulnerabilityDiscoveryScansResultItemRepositoriesItem>;
+export type ListVulnerabilityDiscoveryScansResultItemStatus =
+  | "requested"
+  | "accepted"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "cancelled";
+export type ListVulnerabilityDiscoveryScansResultItemTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+export interface ListVulnerabilityDiscoveryScansResultItem {
+  id: string;
+  completedAt: string;
+  /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
+  initiatedBy: ListVulnerabilityDiscoveryScansResultItemInitiatedBy;
+  message: string;
+  phase: ListVulnerabilityDiscoveryScansResultItemPhase;
+  repositories: ListVulnerabilityDiscoveryScansResultItemRepositoriesList;
+  startedAt: string;
+  status: ListVulnerabilityDiscoveryScansResultItemStatus;
+  submittedAt: string;
+  /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
+  supersededBy: string;
+  /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
+}
+export type ListVulnerabilityDiscoveryScansResultList =
+  Array<ListVulnerabilityDiscoveryScansResultItem>;
+export type ListVulnerabilityDiscoveryScansResponse = ListVulnerabilityDiscoveryScansResultList;
+export interface VulnerabilityDiscoveryScansGetReportRequest {
+  accountId: string;
+  scanId: string;
+}
+export type VulnerabilityDiscoveryScansGetReportResponsePublication =
+  GetVulnerabilityDiscoveryReportResponsePublication;
+export type VulnerabilityDiscoveryScansGetReportResponseReportOverallSeverity =
+  | "critical"
+  | "high"
+  | "medium"
+  | "low"
+  | "info";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemConditionsList =
+  Array<string>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemLocation =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemLocation;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemReachabilityItem =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemReachabilityList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemRemediation =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemRemediation;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemSeverity =
+  | "critical"
+  | "high"
+  | "medium"
+  | "low"
+  | "info";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetryReferencesList =
+  Array<string>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetryState =
+  | "no_route"
+  | "no_telemetry"
+  | "no_match"
+  | "matched";
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetry {
+  references: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetryReferencesList;
+  state: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetryState;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTraceItem =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTraceList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroadAction =
+  | "block"
+  | "managed_challenge"
+  | "js_challenge"
+  | "log";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroadConfidence =
+  | "low"
+  | "medium"
+  | "high";
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroad {
+  action: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroadAction;
+  confidence: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroadConfidence;
+  description: string;
+  expression: string;
+  falsePositiveRisk: string;
+  name: string;
+  rationale: string;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargetedAction =
+  | "block"
+  | "managed_challenge"
+  | "js_challenge"
+  | "log";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargetedConfidence =
+  | "low"
+  | "medium"
+  | "high";
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargeted {
+  action: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargetedAction;
+  confidence: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargetedConfidence;
+  description: string;
+  expression: string;
+  falsePositiveRisk: string;
+  name: string;
+  rationale: string;
+}
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRules {
+  broad: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesBroad;
+  targeted: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRulesTargeted;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemAttackerPosition =
+  | "external"
+  | "authenticated"
+  | "internal"
+  | "post_compromise";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemExternalLinksItem =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemExternalLinksList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemImpactIdsList =
+  Array<string>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemProofMethod =
+  | "structural"
+  | "experimental"
+  | "acquired_source"
+  | "public_knowledge"
+  | "team_question";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemProofState =
+  | "closed"
+  | "pending_source"
+  | "pending_public"
+  | "pending_experiment"
+  | "pending_team";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemThreatIdsList =
+  Array<string>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItem {
+  id: string;
+  conditions: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemConditionsList;
+  cwe: string;
+  impact: string;
+  location: GetVulnerabilityDiscoveryReportResponseReportFindingsItemLocation;
+  reachability: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemReachabilityList;
+  remediation: GetVulnerabilityDiscoveryReportResponseReportFindingsItemRemediation;
+  rootCause: string;
+  severity: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemSeverity;
+  severityBasis: string;
+  summary: string;
+  telemetry: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTelemetry;
+  title: string;
+  trace: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemTraceList;
+  wafRules: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemWafRules;
+  /** Least-privileged position required to trigger the finding. Optional on legacy report revisions. */
+  attackerPosition?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemAttackerPosition
+    | null
+    | undefined;
+  externalLinks?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemExternalLinksList
+    | null
+    | undefined;
+  /** Accepted settled impact-charter premises cited by the finding. Optional on legacy report revisions. */
+  impactIds?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemImpactIdsList
+    | null
+    | undefined;
+  /** One bounded unresolved proof question. For a finding in a pending proof state, it names what must be checked, in the source, public information, a measurement or with the owning team that `proof_state` names, to prove or refute the finding. Optional on legacy report revisions. */
+  openQuestion?: string | null | undefined;
+  /** Method used or needed to close the proof. Optional on legacy report revisions. */
+  proofMethod?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemProofMethod
+    | null
+    | undefined;
+  /** Current proof lifecycle state. `closed` means the finding is proven. A pending state means the path through the scanned repository is confirmed and one question the scanned source cannot settle, stated in `open_question`, is still open: `pending_source` waits on a dependency's or runtime's source, `pending_public` on public information, `pending_experiment` on a measurement, and `pending_team` on a fact the owning team knows, such as a deployment or consumer detail. The report's conditions and severity assume it resolves in the attacker's favour. Optional on legacy report revisions. */
+  proofState?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemProofState
+    | null
+    | undefined;
+  /** Accepted settled threat-model premises cited by the finding. Optional on legacy report revisions. */
+  threatIds?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItemThreatIdsList
+    | null
+    | undefined;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsList =
+  Array<VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemOverallSeverity =
+  | "critical"
+  | "high"
+  | "medium"
+  | "low"
+  | "info";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpErrorPathsItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpErrorPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpHotPathsItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpHotPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsItem>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttp {
+  errorPaths: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpErrorPathsList;
+  hotPaths: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttpHotPathsList;
+  requestVolume: number;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTargetHostsList =
+  Array<string>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTargetKind =
+  | "worker"
+  | "origin";
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTargetTelemetryWindow =
+  CreateVulnerabilityDiscoveryScanRequestTelemetryWindow;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTarget {
+  hosts: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTargetHostsList;
+  kind: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTargetKind;
+  /** UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days. */
+  telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesItemPathsItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesItemPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsItem>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesItem {
+  id: string;
+  hitVolume: number;
+  paths: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesItemPathsList;
+  ruleId: string;
+  ruleVersion: number;
+  /** Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included. */
+  name?: string | null | undefined;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesList =
+  Array<VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesItem>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWaf {
+  hitVolume: number;
+  rules: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWafRulesList;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItemRiskLabelsItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItemRiskLabelsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItemPerformance =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemPerformance;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItem {
+  id: string;
+  endpoint: string;
+  host: string;
+  method: string;
+  riskLabels: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItemRiskLabelsList;
+  performance?:
+    | GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemPerformance
+    | null
+    | undefined;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsList =
+  Array<VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsPathsItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsPathsList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsRiskTypesItem =
+  GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsRiskTypesList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesItem>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssets {
+  operations: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsOperationsList;
+  paths: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsPathsList;
+  riskTypes: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssetsRiskTypesList;
+}
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContext {
+  http: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextHttp;
+  target: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextTarget;
+  waf: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWaf;
+  webAssets: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContextWebAssets;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemExternalLinksItem =
+  GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemExternalLinksList =
+  Array<GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemLimitationsList =
+  Array<string>;
+export interface VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItem {
+  findings: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemFindingsList;
+  overallSeverity: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemOverallSeverity;
+  repositoryId: string;
+  repositoryName: string;
+  summary: string;
+  trafficContext: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemTrafficContext;
+  externalLinks?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemExternalLinksList
+    | null
+    | undefined;
+  limitations?:
+    | VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItemLimitationsList
+    | null
+    | undefined;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesList =
+  Array<VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesItem>;
+export type VulnerabilityDiscoveryScansGetReportResponseReportSchemaVersion = 2;
+export interface VulnerabilityDiscoveryScansGetReportResponseReport {
+  executiveSummary: string;
+  /** Revision requests must echo the existing generation timestamp unchanged. */
+  generatedAt: string;
+  overallSeverity: VulnerabilityDiscoveryScansGetReportResponseReportOverallSeverity;
+  repositories: VulnerabilityDiscoveryScansGetReportResponseReportRepositoriesList;
+  schemaVersion: VulnerabilityDiscoveryScansGetReportResponseReportSchemaVersion;
+  title: string;
+}
+export type VulnerabilityDiscoveryScansGetReportResponseRepositoriesItemReportStatus =
+  | "not_ready"
+  | "pending_review"
+  | "published"
+  | "withdrawn";
+export type VulnerabilityDiscoveryScansGetReportResponseRepositoriesItemScanStatus =
+  | "requested"
+  | "accepted"
+  | "running"
+  | "completed"
+  | "failed"
+  | "rejected"
+  | "cancelled";
+export interface VulnerabilityDiscoveryScansGetReportResponseRepositoriesItem {
+  id: string;
+  name: string;
+  reportStatus: VulnerabilityDiscoveryScansGetReportResponseRepositoriesItemReportStatus;
+  scanStatus: VulnerabilityDiscoveryScansGetReportResponseRepositoriesItemScanStatus;
 }
 export type VulnerabilityDiscoveryScansGetReportResponseRepositoriesList =
-  Array<ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepository>;
+  Array<VulnerabilityDiscoveryScansGetReportResponseRepositoriesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface VulnerabilityDiscoveryScansGetReportResponse {
-  publication: ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication | null;
-  report: ManagedDefenseVulnerabilityDiscoveryReportDocumentV2 | null;
+  publication: GetVulnerabilityDiscoveryReportResponsePublication;
+  report: VulnerabilityDiscoveryScansGetReportResponseReport;
   repositories: VulnerabilityDiscoveryScansGetReportResponseRepositoriesList;
   scanId: string;
 }
 export type CreateVulnerabilityDiscoveryRepositoryError = CloudflareOpError;
-/** Create repository Creates an upload repository or reserves an asynchronous deployed Worker import by name. Worker imports require Idempotency-Key. Push upload source to `main` or specify the `branch` to scan in the scan request. */
+/** Creates an upload repository or reserves an asynchronous deployed Worker import by name. Worker imports require Idempotency-Key. Push upload source to `main` or specify the `branch` to scan in the scan request. */
 export const createVulnerabilityDiscoveryRepository: API.OperationMethod<
   CreateVulnerabilityDiscoveryRepositoryRequest,
   CreateVulnerabilityDiscoveryRepositoryResponse,
@@ -667,7 +1110,7 @@ export const createVulnerabilityDiscoveryRepository: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateVulnerabilityDiscoveryRepositoryRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<CreateVulnerabilityDiscoveryRepositoryResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<CreateVulnerabilityDiscoveryRepositoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -677,15 +1120,15 @@ export const createVulnerabilityDiscoveryRepository: API.OperationMethod<
 }));
 
 export type CreateVulnerabilityDiscoveryScanError = CloudflareOpError;
-/** Create scan Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it. */
+/** Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it. */
 export const createVulnerabilityDiscoveryScan: API.OperationMethod<
   CreateVulnerabilityDiscoveryScanRequest,
   CreateVulnerabilityDiscoveryScanResponse,
   CreateVulnerabilityDiscoveryScanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<CreateVulnerabilityDiscoveryScanRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<CreateVulnerabilityDiscoveryScanResponse>,
+  input: __S(66, __c2, 2) as any as S.Schema<CreateVulnerabilityDiscoveryScanRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<CreateVulnerabilityDiscoveryScanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -695,15 +1138,15 @@ export const createVulnerabilityDiscoveryScan: API.OperationMethod<
 }));
 
 export type GetVulnerabilityDiscoveryReportError = CloudflareOpError;
-/** Get reviewed vulnerability report Gets the repository projection of the active operator-reviewed scan report. `scan_id` is the customer scan's stable request ID. */
+/** Gets the repository projection of the active operator-reviewed scan report. `scan_id` is the customer scan's stable request ID. */
 export const getVulnerabilityDiscoveryReport: API.OperationMethod<
   GetVulnerabilityDiscoveryReportRequest,
   GetVulnerabilityDiscoveryReportResponse,
   GetVulnerabilityDiscoveryReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetVulnerabilityDiscoveryReportRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<GetVulnerabilityDiscoveryReportResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetVulnerabilityDiscoveryReportRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetVulnerabilityDiscoveryReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -713,15 +1156,15 @@ export const getVulnerabilityDiscoveryReport: API.OperationMethod<
 }));
 
 export type GetVulnerabilityDiscoveryRepositoryError = CloudflareOpError;
-/** Get repository Gets repository metadata, source readiness, and customer scan history. */
+/** Gets repository metadata, source readiness, and customer scan history. */
 export const getVulnerabilityDiscoveryRepository: API.OperationMethod<
   GetVulnerabilityDiscoveryRepositoryRequest,
   GetVulnerabilityDiscoveryRepositoryResponse,
   GetVulnerabilityDiscoveryRepositoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetVulnerabilityDiscoveryRepositoryRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<GetVulnerabilityDiscoveryRepositoryResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetVulnerabilityDiscoveryRepositoryRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<GetVulnerabilityDiscoveryRepositoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -731,15 +1174,15 @@ export const getVulnerabilityDiscoveryRepository: API.OperationMethod<
 }));
 
 export type GetVulnerabilityDiscoveryScanError = CloudflareOpError;
-/** Get scan Gets one customer-requested scan across its review and execution lifecycle. */
+/** Gets one customer-requested scan across its review and execution lifecycle. */
 export const getVulnerabilityDiscoveryScan: API.OperationMethod<
   GetVulnerabilityDiscoveryScanRequest,
   GetVulnerabilityDiscoveryScanResponse,
   GetVulnerabilityDiscoveryScanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetVulnerabilityDiscoveryScanRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<GetVulnerabilityDiscoveryScanResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetVulnerabilityDiscoveryScanRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<GetVulnerabilityDiscoveryScanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -749,99 +1192,51 @@ export const getVulnerabilityDiscoveryScan: API.OperationMethod<
 }));
 
 export type ListVulnerabilityDiscoveryRepositoriesError = CloudflareOpError;
-/** List repositories Lists repositories available for vulnerability discovery in an account. */
-export const listVulnerabilityDiscoveryRepositories: API.PaginatedOperationMethod<
+/** Lists repositories available for vulnerability discovery in an account. */
+export const listVulnerabilityDiscoveryRepositories: API.OperationMethod<
   ListVulnerabilityDiscoveryRepositoriesRequest,
   ListVulnerabilityDiscoveryRepositoriesResponse,
   ListVulnerabilityDiscoveryRepositoriesError,
-  CloudflareOpContext,
-  ManagedDefenseVulnerabilityDiscoveryRepository
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListVulnerabilityDiscoveryRepositoriesRequest>,
-    output: __S(450, __c14, 2) as any as S.Schema<ListVulnerabilityDiscoveryRepositoriesResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListVulnerabilityDiscoveryRepositories",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "limit",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListVulnerabilityDiscoveryScansError = CloudflareOpError;
-/** List scans Lists customer-requested scans across review and execution lifecycle states. */
-export const listVulnerabilityDiscoveryScans: API.PaginatedOperationMethod<
-  ListVulnerabilityDiscoveryScansRequest,
-  ListVulnerabilityDiscoveryScansResponse,
-  ListVulnerabilityDiscoveryScansError,
-  CloudflareOpContext,
-  ManagedDefenseVulnerabilityDiscoveryScan
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(482, __c15, 2) as any as S.Schema<ListVulnerabilityDiscoveryScansRequest>,
-    output: __S(483, __c15, 3) as any as S.Schema<ListVulnerabilityDiscoveryScansResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListVulnerabilityDiscoveryScans",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "limit",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type VulnerabilityDiscoveryRepositoriesCreateTokenError = CloudflareOpError;
-/** Create upload token Creates a one-hour write token for an existing upload repository. Worker-imported repositories are system-managed and cannot receive upload tokens. */
-export const vulnerabilityDiscoveryRepositoriesCreateToken: API.OperationMethod<
-  VulnerabilityDiscoveryRepositoriesCreateTokenRequest,
-  VulnerabilityDiscoveryRepositoriesCreateTokenResponse,
-  VulnerabilityDiscoveryRepositoriesCreateTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    512,
-    __c16,
-    0,
-  ) as any as S.Schema<VulnerabilityDiscoveryRepositoriesCreateTokenRequest>,
-  output: __S(
-    64,
-    __c2,
-    0,
-  ) as any as S.Schema<VulnerabilityDiscoveryRepositoriesCreateTokenResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListVulnerabilityDiscoveryRepositoriesRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<ListVulnerabilityDiscoveryRepositoriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "VulnerabilityDiscoveryRepositoriesCreateToken",
+  span: "ListVulnerabilityDiscoveryRepositories",
+}));
+
+export type ListVulnerabilityDiscoveryScansError = CloudflareOpError;
+/** Lists customer-requested scans across review and execution lifecycle states. */
+export const listVulnerabilityDiscoveryScans: API.OperationMethod<
+  ListVulnerabilityDiscoveryScansRequest,
+  ListVulnerabilityDiscoveryScansResponse,
+  ListVulnerabilityDiscoveryScansError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(450, __c14, 2) as any as S.Schema<ListVulnerabilityDiscoveryScansRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<ListVulnerabilityDiscoveryScansResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVulnerabilityDiscoveryScans",
 }));
 
 export type VulnerabilityDiscoveryScansGetReportError = CloudflareOpError;
-/** Get reviewed vulnerability report Gets the active operator-reviewed scan report. Repository metadata records report readiness even when no publication is available. */
+/** Gets the active operator-reviewed scan report. Repository metadata records report readiness even when no publication is available. */
 export const vulnerabilityDiscoveryScansGetReport: API.OperationMethod<
   VulnerabilityDiscoveryScansGetReportRequest,
   VulnerabilityDiscoveryScansGetReportResponse,
   VulnerabilityDiscoveryScansGetReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<VulnerabilityDiscoveryScansGetReportRequest>,
-  output: __S(549, __c17, 5) as any as S.Schema<VulnerabilityDiscoveryScansGetReportResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<VulnerabilityDiscoveryScansGetReportRequest>,
+  output: __S(485, __c15, 5) as any as S.Schema<VulnerabilityDiscoveryScansGetReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -874,29 +1269,37 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          importError: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("import_error"))),
           name: S.String,
           readiness: S.String,
           source: S.String,
+          importError: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("import_error"))),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryCreatedRepository" });
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryRepositoryResultCase0Repository" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repository: __S(1, __c0, 1),
-          upload: __S(64, __c2, 0),
+          token: S.String.pipe(T.SensitiveValue({})),
+          expiresIn: S.Number.pipe(T.Body("expires_in")),
+          remote: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase0" });
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryRepositoryResultCase0Upload" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           repository: __S(1, __c0, 1),
+          upload: __S(2, __c0, 2),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryCreateRepositoryResultCase1" });
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryRepositoryResultCase0" });
     case 4:
-      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
+      return S.suspend(() =>
+        S.Struct({
+          repository: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryRepositoryResultRepository" });
     case 5:
-      return S.suspend(() => __S(4, __c0, 4).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.Union([__S(3, __c0, 3), __S(4, __c0, 4)]);
+    case 6:
+      return S.suspend(() => __S(5, __c0, 5).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "CreateVulnerabilityDiscoveryRepositoryResponse",
       });
   }
@@ -910,7 +1313,7 @@ function __c1(j: number): any {
           message: S.String,
         }),
       ).annotate({
-        identifier: "ManagedDefenseVulnerabilityDiscoveryCreatedRepositoryImportError",
+        identifier: "CreateVulnerabilityDiscoveryRepositoryResultCase0RepositoryImportError",
       });
   }
 }
@@ -919,25 +1322,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expiresIn: S.Number.pipe(T.Body("expires_in")),
-          remote: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryUploadCredentials" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          branch: S.optional(S.String),
-          hosts: S.optional(__S(160, __c5, 0)),
           name: S.String,
+          branch: S.optional(S.String),
+          hosts: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanRequestReposItem" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -945,8 +1336,8 @@ function __c3(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          repos: __S(97, __c3, 1),
-          telemetryWindow: S.optional(__S(128, __c4, 0).pipe(T.Body("telemetry_window"))),
+          repos: __S(65, __c2, 1),
+          telemetryWindow: S.optional(__S(96, __c3, 0).pipe(T.Body("telemetry_window"))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -957,7 +1348,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -965,48 +1356,48 @@ function __c4(j: number): any {
           end: S.String,
           start: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryTelemetryWindow" });
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanRequestTelemetryWindow" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          phase: S.NullOr(S.String),
+          phase: S.String,
           reportStatus: S.String.pipe(T.Body("report_status")),
           status: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryScanRepository" });
+      ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanResponseRepositoriesItem" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          completedAt: S.NullOr(S.String).pipe(T.Body("completed_at")),
           id: S.String,
+          completedAt: S.String.pipe(T.Body("completed_at")),
           initiatedBy: S.String.pipe(T.Body("initiated_by")),
-          message: S.NullOr(S.String),
-          phase: S.NullOr(S.String),
-          repositories: __S(193, __c6, 1),
-          startedAt: S.NullOr(S.String).pipe(T.Body("started_at")),
+          message: S.String,
+          phase: S.String,
+          repositories: __S(161, __c5, 1),
+          startedAt: S.String.pipe(T.Body("started_at")),
           status: S.String,
           submittedAt: S.String.pipe(T.Body("submitted_at")),
-          supersededBy: S.NullOr(S.String).pipe(T.Body("superseded_by")),
-          telemetryWindow: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("telemetry_window"))),
+          supersededBy: S.String.pipe(T.Body("superseded_by")),
+          telemetryWindow: S.optional(S.NullOr(__S(96, __c3, 0)).pipe(T.Body("telemetry_window"))),
         }),
       ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1025,15 +1416,15 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          publication: __S(256, __c8, 0),
-          report: __S(292, __c9, 4),
+          publication: __S(224, __c7, 0),
+          report: __S(260, __c8, 4),
           repositoryId: S.String.pipe(T.Body("repository_id")),
           scanId: S.String.pipe(T.Body("scan_id")),
         }),
       ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1042,62 +1433,63 @@ function __c8(j: number): any {
           revisionId: S.String.pipe(T.Body("revision_id")),
           version: S.Number,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication" });
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponsePublication" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportExternalLink" });
-    case 2:
-      return S.Array(__S(257, __c8, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           file: S.String,
           line: S.Number,
+          route: S.String,
           repo: S.optional(S.NullOr(S.String)),
-          route: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportFindingLocation" });
-    case 4:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemLocation",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           consumer: S.String,
           reachable: S.Boolean,
           via: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportReachability" });
-    case 5:
-      return S.Array(__S(260, __c8, 4));
-    case 6:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemReachabilityItem",
+      });
+    case 3:
+      return S.Array(__S(226, __c7, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          codeChanges: S.NullOr(S.String).pipe(T.Body("code_changes")),
+          codeChanges: S.String.pipe(T.Body("code_changes")),
           strategy: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportFindingRemediation" });
-    case 7:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemRemediation",
+      });
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          references: __S(160, __c5, 0),
+          references: __S(128, __c4, 0),
           state: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportFindingTelemetry" });
-    case 8:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemTelemetry",
+      });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           line: S.Number,
           path: S.String,
-          repo: S.optional(S.NullOr(S.String)),
           scope: S.String,
           why: S.String,
+          repo: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportTraceStep" });
-    case 9:
-      return S.Array(__S(264, __c8, 8));
-    case 10:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemTraceItem",
+      });
+    case 7:
+      return S.Array(__S(230, __c7, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
@@ -1108,157 +1500,243 @@ function __c8(j: number): any {
           name: S.String,
           rationale: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWafRule" });
-    case 11:
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRulesBroad",
+      });
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          broad: S.NullOr(__S(266, __c8, 10)),
-          targeted: S.NullOr(__S(266, __c8, 10)),
+          broad: __S(232, __c7, 8),
+          targeted: __S(232, __c7, 8),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWafRules" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemWafRules",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          url: S.String,
+        }),
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItemExternalLinksItem",
+      });
+    case 11:
+      return S.Array(__S(234, __c7, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          attackerPosition: S.optional(S.NullOr(S.String).pipe(T.Body("attacker_position"))),
-          conditions: __S(160, __c5, 0),
-          cwe: S.String,
-          externalLinks: S.optional(S.NullOr(__S(258, __c8, 2)).pipe(T.Body("external_links"))),
           id: S.String,
+          conditions: __S(128, __c4, 0),
+          cwe: S.String,
           impact: S.String,
-          impactIds: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("impact_ids"))),
-          location: __S(259, __c8, 3),
-          openQuestion: S.optional(S.NullOr(S.String).pipe(T.Body("open_question"))),
-          proofMethod: S.optional(S.NullOr(S.String).pipe(T.Body("proof_method"))),
-          proofState: S.optional(S.NullOr(S.String).pipe(T.Body("proof_state"))),
-          reachability: __S(261, __c8, 5),
-          remediation: __S(262, __c8, 6),
+          location: __S(225, __c7, 1),
+          reachability: __S(227, __c7, 3),
+          remediation: __S(228, __c7, 4),
           rootCause: S.String.pipe(T.Body("root_cause")),
           severity: S.String,
           severityBasis: S.String.pipe(T.Body("severity_basis")),
           summary: S.String,
-          telemetry: __S(263, __c8, 7),
-          threatIds: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("threat_ids"))),
+          telemetry: __S(229, __c7, 5),
           title: S.String,
-          trace: __S(265, __c8, 9),
-          wafRules: S.NullOr(__S(267, __c8, 11)).pipe(T.Body("waf_rules")),
+          trace: __S(231, __c7, 7),
+          wafRules: __S(233, __c7, 9).pipe(T.Body("waf_rules")),
+          attackerPosition: S.optional(S.NullOr(S.String).pipe(T.Body("attacker_position"))),
+          externalLinks: S.optional(S.NullOr(__S(235, __c7, 11)).pipe(T.Body("external_links"))),
+          impactIds: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("impact_ids"))),
+          openQuestion: S.optional(S.NullOr(S.String).pipe(T.Body("open_question"))),
+          proofMethod: S.optional(S.NullOr(S.String).pipe(T.Body("proof_method"))),
+          proofState: S.optional(S.NullOr(S.String).pipe(T.Body("proof_state"))),
+          threatIds: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("threat_ids"))),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportFinding" });
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponseReportFindingsItem" });
     case 13:
-      return S.Array(__S(268, __c8, 12));
+      return S.Array(__S(236, __c7, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           hits: S.Number,
           host: S.String,
-          id: S.String,
           path: S.String,
           status: S.Number,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportErrorPath" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpErrorPathsItem",
+      });
     case 15:
-      return S.Array(__S(270, __c8, 14));
+      return S.Array(__S(238, __c7, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           hits: S.Number,
           host: S.String,
-          id: S.String,
           path: S.String,
           topStatus: S.Number.pipe(T.Body("top_status")),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportHotPath" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttpHotPathsItem",
+      });
     case 17:
-      return S.Array(__S(272, __c8, 16));
+      return S.Array(__S(240, __c7, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          errorPaths: __S(271, __c8, 15).pipe(T.Body("error_paths")),
-          hotPaths: __S(273, __c8, 17).pipe(T.Body("hot_paths")),
+          errorPaths: __S(239, __c7, 15).pipe(T.Body("error_paths")),
+          hotPaths: __S(241, __c7, 17).pipe(T.Body("hot_paths")),
           requestVolume: S.Number.pipe(T.Body("request_volume")),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportTrafficContextHttp" });
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextHttp" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(160, __c5, 0),
+          hosts: __S(128, __c4, 0),
           kind: S.String,
-          telemetryWindow: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("telemetry_window"))),
+          telemetryWindow: S.optional(S.NullOr(__S(96, __c3, 0)).pipe(T.Body("telemetry_window"))),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportTelemetryTarget" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextTarget",
+      });
     case 20:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           hitVolume: S.Number.pipe(T.Body("hit_volume")),
           host: S.String,
-          id: S.String,
           path: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportObservedPath" });
+      ).annotate({
+        identifier:
+          "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItemPathsItem",
+      });
     case 21:
-      return S.Array(__S(276, __c8, 20));
+      return S.Array(__S(244, __c7, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          hitVolume: S.Number.pipe(T.Body("hit_volume")),
           id: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          paths: __S(277, __c8, 21),
+          hitVolume: S.Number.pipe(T.Body("hit_volume")),
+          paths: __S(245, __c7, 21),
           ruleId: S.String.pipe(T.Body("rule_id")),
-          ruleVersion: S.NullOr(S.Number).pipe(T.Body("rule_version")),
+          ruleVersion: S.Number.pipe(T.Body("rule_version")),
+          name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportObservedWafRule" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWafRulesItem",
+      });
     case 23:
-      return S.Array(__S(278, __c8, 22));
+      return S.Array(__S(246, __c7, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           hitVolume: S.Number.pipe(T.Body("hit_volume")),
-          rules: __S(279, __c8, 23),
+          rules: __S(247, __c7, 23),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWaf" });
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWaf" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          avgOriginLatencyMs: S.NullOr(S.Number).pipe(T.Body("avg_origin_latency_ms")),
+          description: S.String,
+          name: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemRiskLabelsItem",
+      });
+    case 26:
+      return S.Array(__S(249, __c7, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          avgOriginLatencyMs: S.Number.pipe(T.Body("avg_origin_latency_ms")),
           errorRate: S.Number.pipe(T.Body("error_rate")),
           estimatedRequests: S.Number.pipe(T.Body("estimated_requests")),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPerformance" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.NullOr(S.String),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWebAssetsRisk" });
-    case 27:
-      return S.Array(__S(282, __c8, 26));
+      ).annotate({
+        identifier:
+          "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItemPerformance",
+      });
     case 28:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           endpoint: S.String,
           host: S.String,
-          id: S.String,
           method: S.String,
-          performance: S.optional(S.NullOr(__S(281, __c8, 25))),
-          riskLabels: __S(283, __c8, 27).pipe(T.Body("risk_labels")),
+          riskLabels: __S(250, __c7, 26).pipe(T.Body("risk_labels")),
+          performance: S.optional(S.NullOr(__S(251, __c7, 27))),
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWebAssetsOperation" });
+      ).annotate({
+        identifier:
+          "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsOperationsItem",
+      });
     case 29:
-      return S.Array(__S(284, __c8, 28));
+      return S.Array(__S(252, __c7, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          avgOriginLatencyMs: S.NullOr(S.Number).pipe(T.Body("avg_origin_latency_ms")),
+          id: S.String,
+          avgOriginLatencyMs: S.Number.pipe(T.Body("avg_origin_latency_ms")),
           errorRate: S.Number.pipe(T.Body("error_rate")),
           estimatedRequests: S.Number.pipe(T.Body("estimated_requests")),
           host: S.String,
-          id: S.String,
           path: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportWebAssetsPath" });
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsPathsItem",
+      });
     case 31:
-      return S.Array(__S(286, __c8, 30));
+      return S.Array(__S(254, __c7, 30));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          name: S.String,
+          operationCount: S.Number.pipe(T.Body("operation_count")),
+        }),
+      ).annotate({
+        identifier:
+          "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssetsRiskTypesItem",
+      });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: __S(253, __c7, 29),
+          paths: __S(255, __c7, 31),
+          riskTypes: __S(257, __c8, 1).pipe(T.Body("risk_types")),
+        }),
+      ).annotate({
+        identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContextWebAssets",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          http: __S(242, __c7, 18),
+          target: __S(243, __c7, 19),
+          waf: __S(248, __c7, 24),
+          webAssets: __S(258, __c8, 2).pipe(T.Body("web_assets")),
+        }),
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponseReportTrafficContext" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          findings: __S(237, __c7, 13),
+          overallSeverity: S.String.pipe(T.Body("overall_severity")),
+          repositoryId: S.String.pipe(T.Body("repository_id")),
+          repositoryName: S.String.pipe(T.Body("repository_name")),
+          summary: S.String,
+          trafficContext: __S(259, __c8, 3).pipe(T.Body("traffic_context")),
+          externalLinks: S.optional(S.NullOr(__S(235, __c7, 11)).pipe(T.Body("external_links"))),
+          limitations: S.optional(S.NullOr(__S(128, __c4, 0))),
+        }),
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryReportResponseReport" });
   }
 }
 function __c9(j: number): any {
@@ -1266,59 +1744,10 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.NullOr(S.String),
-          name: S.String,
-          operationCount: S.Number.pipe(T.Body("operation_count")),
-        }),
-      ).annotate({
-        identifier:
-          "ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssetsRiskTypesItem",
-      });
-    case 1:
-      return S.Array(__S(288, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          operations: __S(285, __c8, 29),
-          paths: __S(287, __c8, 31),
-          riskTypes: __S(289, __c9, 1).pipe(T.Body("risk_types")),
-        }),
-      ).annotate({
-        identifier: "ManagedDefenseVulnerabilityDiscoveryReportTrafficContextWebAssets",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          http: S.NullOr(__S(274, __c8, 18)),
-          target: S.NullOr(__S(275, __c8, 19)),
-          waf: S.NullOr(__S(280, __c8, 24)),
-          webAssets: S.NullOr(__S(290, __c9, 2)).pipe(T.Body("web_assets")),
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportTrafficContext" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          externalLinks: S.optional(S.NullOr(__S(258, __c8, 2)).pipe(T.Body("external_links"))),
-          findings: __S(269, __c8, 13),
-          limitations: S.optional(S.NullOr(__S(160, __c5, 0))),
-          overallSeverity: S.String.pipe(T.Body("overall_severity")),
-          repositoryId: S.String.pipe(T.Body("repository_id")),
-          repositoryName: S.String.pipe(T.Body("repository_name")),
-          summary: S.String,
-          trafficContext: __S(291, __c9, 3).pipe(T.Body("traffic_context")),
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryRepositoryReport" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           repoId: S.String.pipe(T.Label("repo_id")),
-          scanLimit: S.optional(S.Number.pipe(T.Query("scan_limit"))),
           scanCursor: S.optional(S.String.pipe(T.Query("scan_cursor"))),
+          scanLimit: S.optional(S.Number.pipe(T.Query("scan_limit"))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1330,34 +1759,34 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repository: __S(352, __c11, 0),
-          scans: __S(384, __c12, 0),
+          repository: __S(320, __c10, 0),
+          scans: __S(352, __c11, 0),
         }),
       ).annotate({ identifier: "GetVulnerabilityDiscoveryRepositoryResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          name: S.String,
+          readiness: S.String,
+          source: S.String,
+          importError: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("import_error"))),
+        }),
+      ).annotate({ identifier: "GetVulnerabilityDiscoveryRepositoryResponseRepository" });
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          id: S.String,
-          importError: S.optional(S.NullOr(__S(32, __c1, 0)).pipe(T.Body("import_error"))),
-          name: S.String,
-          readiness: S.String,
-          source: S.String,
-        }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryRepository" });
+      return S.Array(__S(162, __c5, 2));
   }
 }
 function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(194, __c6, 2));
-  }
-}
-function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1374,14 +1803,14 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetVulnerabilityDiscoveryScanRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1391,30 +1820,27 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "ListVulnerabilityDiscoveryRepositoriesRequest" });
     case 1:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(449, __c14, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListVulnerabilityDiscoveryRepositoriesResponse" });
+      return S.suspend(() => __S(417, __c13, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "ListVulnerabilityDiscoveryRepositoriesResponse",
+      });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Union([S.String, __S(480, __c15, 0)]);
+      return S.Union([S.String, __S(448, __c14, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(481, __c15, 1).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(__S(449, __c14, 1).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1424,32 +1850,12 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListVulnerabilityDiscoveryScansRequest" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(384, __c12, 0).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListVulnerabilityDiscoveryScansResponse" });
+      return S.suspend(() => __S(352, __c11, 0).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "ListVulnerabilityDiscoveryScansResponse",
+      });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          repoId: S.String.pipe(T.Label("repo_id")),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/token",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "VulnerabilityDiscoveryRepositoriesCreateTokenRequest" });
-  }
-}
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1465,18 +1871,18 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "VulnerabilityDiscoveryScansGetReportRequest" });
     case 1:
-      return S.Array(__S(292, __c9, 4));
+      return S.Array(__S(260, __c8, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           executiveSummary: S.String.pipe(T.Body("executive_summary")),
           generatedAt: S.String.pipe(T.Body("generated_at")),
           overallSeverity: S.String.pipe(T.Body("overall_severity")),
-          repositories: __S(545, __c17, 1),
+          repositories: __S(481, __c15, 1),
           schemaVersion: S.Number.pipe(T.Body("schema_version")),
           title: S.String,
         }),
-      ).annotate({ identifier: "ManagedDefenseVulnerabilityDiscoveryReportDocumentV2" });
+      ).annotate({ identifier: "VulnerabilityDiscoveryScansGetReportResponseReport" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1485,17 +1891,15 @@ function __c17(j: number): any {
           reportStatus: S.String.pipe(T.Body("report_status")),
           scanStatus: S.String.pipe(T.Body("scan_status")),
         }),
-      ).annotate({
-        identifier: "ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepository",
-      });
+      ).annotate({ identifier: "VulnerabilityDiscoveryScansGetReportResponseRepositoriesItem" });
     case 4:
-      return S.Array(__S(547, __c17, 3));
+      return S.Array(__S(483, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          publication: S.NullOr(__S(256, __c8, 0)),
-          report: S.NullOr(__S(546, __c17, 2)),
-          repositories: __S(548, __c17, 4),
+          publication: __S(224, __c7, 0),
+          report: __S(482, __c15, 2),
+          repositories: __S(484, __c15, 4),
           scanId: S.String.pipe(T.Body("scan_id")),
         }),
       ).annotate({ identifier: "VulnerabilityDiscoveryScansGetReportResponse" });

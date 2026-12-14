@@ -2,9 +2,24 @@
   "description": "Align hyperdrive#ConfigsCreate with distilled cloudflare/hyperdrive createConfig",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsCreate",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateConfig"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsCreateRequest",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateConfigRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.hyperdrive#CreateConfig/input/target",
       "value": "com.cloudflare.hyperdrive#CreateConfigRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.hyperdrive#ConfigsCreateResponse",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateConfigResponse"
     },
     {
       "op": "replace",

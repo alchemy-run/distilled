@@ -35,6 +35,16 @@
         "translatedText": "translated_text",
         "wordCount": "word_count"
       }
+    },
+    {
+      "op": "add",
+      "path": "/metadata/opAliases",
+      "value": [
+        {
+          "alias": "createAiToMarkdown",
+          "target": "transformToMarkdown"
+        }
+      ]
     }
   ]
 }

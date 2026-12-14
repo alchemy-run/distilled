@@ -2,9 +2,24 @@
   "description": "Align token_validation#RulesGet with distilled cloudflare/token-validation getRule",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#RulesGet",
+      "path": "/shapes/com.cloudflare.token_validation#GetRule"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#RulesGetRequest",
+      "path": "/shapes/com.cloudflare.token_validation#GetRuleRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.token_validation#GetRule/input/target",
       "value": "com.cloudflare.token_validation#GetRuleRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.token_validation#RulesGetResponse",
+      "path": "/shapes/com.cloudflare.token_validation#GetRuleResponse"
     },
     {
       "op": "replace",

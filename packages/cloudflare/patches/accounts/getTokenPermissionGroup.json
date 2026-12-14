@@ -2,18 +2,33 @@
   "description": "Align accounts#TokensPermissionGroupsGet with distilled cloudflare/accounts getTokenPermissionGroup",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/input/target",
-      "value": "com.cloudflare.accounts#ListTokensPermissionGroupsRequest"
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensPermissionGroupsGet",
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroup"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensPermissionGroupsGetRequest",
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroupRequest"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/output/target",
-      "value": "com.cloudflare.accounts#ListTokensPermissionGroupsResponse"
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroup/input/target",
+      "value": "com.cloudflare.accounts#GetTokenPermissionGroupRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensPermissionGroupsGetResponse",
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroupResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroup/output/target",
+      "value": "com.cloudflare.accounts#GetTokenPermissionGroupResponse"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/errors",
+      "path": "/shapes/com.cloudflare.accounts#GetTokenPermissionGroup/errors",
       "value": [
         {
           "target": "com.cloudflare.accounts#InvalidRoute"

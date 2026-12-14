@@ -2,9 +2,24 @@
   "description": "Align web3#HostnamesIpfsUniversalPathsContentListsEntriesList with distilled cloudflare/web3 listHostnameIpfsUniversalPathContentListEntries",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.web3#HostnamesIpfsUniversalPathsContentListsEntriesList",
+      "path": "/shapes/com.cloudflare.web3#ListHostnameIpfsUniversalPathContentListEntries"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.web3#HostnamesIpfsUniversalPathsContentListsEntriesListRequest",
+      "path": "/shapes/com.cloudflare.web3#ListHostnameIpfsUniversalPathContentListEntriesRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.web3#ListHostnameIpfsUniversalPathContentListEntries/input/target",
       "value": "com.cloudflare.web3#ListHostnameIpfsUniversalPathContentListEntriesRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.web3#HostnamesIpfsUniversalPathsContentListsEntriesListResponse",
+      "path": "/shapes/com.cloudflare.web3#ListHostnameIpfsUniversalPathContentListEntriesResponse"
     },
     {
       "op": "replace",

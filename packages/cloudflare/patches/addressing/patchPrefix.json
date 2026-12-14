@@ -2,9 +2,24 @@
   "description": "Align addressing#PrefixesEdit with distilled cloudflare/addressing patchPrefix",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.addressing#PrefixesEdit",
+      "path": "/shapes/com.cloudflare.addressing#PatchPrefix"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.addressing#PrefixesEditRequest",
+      "path": "/shapes/com.cloudflare.addressing#PatchPrefixRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.addressing#PatchPrefix/input/target",
       "value": "com.cloudflare.addressing#PatchPrefixRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.addressing#PrefixesEditResponse",
+      "path": "/shapes/com.cloudflare.addressing#PatchPrefixResponse"
     },
     {
       "op": "replace",

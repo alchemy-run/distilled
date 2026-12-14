@@ -91,17 +91,17 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/tools/target",
+      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/tools/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/triggers/target",
+      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/triggers/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#ZarazZarazConfigReturn/members/variables/target",
+      "path": "/shapes/com.cloudflare.zaraz#HistoryConfigsGetResultValueConfig/members/variables/target",
       "value": "com.cloudflare.zaraz#UntypedConfigMap"
     }
   ]

@@ -2,9 +2,24 @@
   "description": "Align rulesets#UpdateForAccount with distilled cloudflare/rulesets updateRulesetForAccount",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateForAccount",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateForAccountRequest",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForAccountRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForAccount/input/target",
       "value": "com.cloudflare.rulesets#UpdateRulesetForAccountRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateForAccountResponse",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForAccountResponse"
     },
     {
       "op": "replace",

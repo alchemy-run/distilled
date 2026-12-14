@@ -132,103 +132,109 @@ export class VariantsNotConfigured
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type BulkDeleteOriginCloudRegionsRequestBodyList = Array<string>;
 export interface BulkDeleteOriginCloudRegionsRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkDeleteOriginCloudRegionsRequestBodyList;
 }
-/** Result for a single item in a batch operation. */
-export interface CacheSettingsOriginCloudRegionV2BatchItemResult {
-  /** Error message explaining why the item failed. Present only on failed items. */
-  error?: string | null | undefined;
+export interface OriginCloudRegionsBulkDeleteResponseFailedItem {
   /** The origin IP address for this item. */
   originIp: string;
+  /** Error message explaining why the item failed. Present only on failed items. */
+  error?: string | null | undefined;
   /** Cloud vendor region identifier. Present on succeeded items (the new value for upsert, the deleted value for delete). */
   region?: string | null | undefined;
   /** Cloud vendor identifier. Present on succeeded items (the new value for upsert, the deleted value for delete). */
   vendor?: string | null | undefined;
 }
-/** Items that could not be applied, with error details. */
-export type BulkDeleteOriginCloudRegionsResponseFailedList =
-  Array<CacheSettingsOriginCloudRegionV2BatchItemResult>;
-/** Items that were successfully applied. */
-export type BulkDeleteOriginCloudRegionsResponseSucceededList =
-  Array<CacheSettingsOriginCloudRegionV2BatchItemResult>;
+export type OriginCloudRegionsBulkDeleteResponseFailedList =
+  Array<OriginCloudRegionsBulkDeleteResponseFailedItem>;
+export type OriginCloudRegionsBulkDeleteResponseSucceededItem =
+  OriginCloudRegionsBulkDeleteResponseFailedItem;
+export type OriginCloudRegionsBulkDeleteResponseSucceededList =
+  Array<OriginCloudRegionsBulkDeleteResponseFailedItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BulkDeleteOriginCloudRegionsResponse {
   /** Items that could not be applied, with error details. */
-  failed: BulkDeleteOriginCloudRegionsResponseFailedList;
+  failed: OriginCloudRegionsBulkDeleteResponseFailedList;
   /** Items that were successfully applied. */
-  succeeded: BulkDeleteOriginCloudRegionsResponseSucceededList;
+  succeeded: OriginCloudRegionsBulkDeleteResponseSucceededList;
 }
-/** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-export type CacheSettingsOriginCloudRegionV2RequestVendor = "aws" | "azure" | "gcp" | "oci";
-/** Request body for creating or replacing an origin cloud region mapping. */
-export interface CacheSettingsOriginCloudRegionV2Request {
+export type OriginCloudRegionsBulkUpdateRequestBodyItemVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsBulkUpdateRequestBodyItem {
   /** Origin IP address (IPv4 or IPv6). For the single PUT endpoint (`PUT /origin/cloud_regions/{origin_ip}`), this field must match the path parameter or the request will be rejected with a 400 error. For the batch PUT endpoint, this field identifies which mapping to upsert. */
   originIp: string;
   /** Cloud vendor region identifier. Must be a valid region for the specified vendor as returned by the supported_regions endpoint. */
   region: string;
   /** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-  vendor: CacheSettingsOriginCloudRegionV2RequestVendor | (string & {});
+  vendor: OriginCloudRegionsBulkUpdateRequestBodyItemVendor | (string & {});
 }
-export type BulkPutOriginCloudRegionsRequestBodyList =
-  Array<CacheSettingsOriginCloudRegionV2Request>;
+export type OriginCloudRegionsBulkUpdateRequestBodyList =
+  Array<OriginCloudRegionsBulkUpdateRequestBodyItem>;
 export interface BulkPutOriginCloudRegionsRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkPutOriginCloudRegionsRequestBodyList;
+  body: OriginCloudRegionsBulkUpdateRequestBodyList;
 }
-/** Items that could not be applied, with error details. */
-export type BulkPutOriginCloudRegionsResponseFailedList =
-  Array<CacheSettingsOriginCloudRegionV2BatchItemResult>;
-/** Items that were successfully applied. */
-export type BulkPutOriginCloudRegionsResponseSucceededList =
-  Array<CacheSettingsOriginCloudRegionV2BatchItemResult>;
+export type OriginCloudRegionsBulkUpdateResponseFailedItem =
+  OriginCloudRegionsBulkDeleteResponseFailedItem;
+export type OriginCloudRegionsBulkUpdateResponseFailedList =
+  Array<OriginCloudRegionsBulkDeleteResponseFailedItem>;
+export type OriginCloudRegionsBulkUpdateResponseSucceededItem =
+  OriginCloudRegionsBulkDeleteResponseFailedItem;
+export type OriginCloudRegionsBulkUpdateResponseSucceededList =
+  Array<OriginCloudRegionsBulkDeleteResponseFailedItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface BulkPutOriginCloudRegionsResponse {
   /** Items that could not be applied, with error details. */
-  failed: BulkPutOriginCloudRegionsResponseFailedList;
+  failed: OriginCloudRegionsBulkUpdateResponseFailedList;
   /** Items that were successfully applied. */
-  succeeded: BulkPutOriginCloudRegionsResponseSucceededList;
+  succeeded: OriginCloudRegionsBulkUpdateResponseSucceededList;
 }
 export interface ClearCacheReserveRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** The current state of the Cache Reserve Clear operation. */
-export type CacheSettingsCacheReserveClearState = "In-progress" | "Completed";
+export type CacheReserveClearResponseId = "cache_reserve_clear";
+export type CacheReserveClearResponseState = "In-progress" | "Completed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ClearCacheReserveResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** ID of the zone setting. */
+  id: CacheReserveClearResponseId;
+  /** The time that the latest Cache Reserve Clear operation started. */
+  startTs: string;
+  /** The current state of the Cache Reserve Clear operation. */
+  state: CacheReserveClearResponseState;
+  /** The time that the latest Cache Reserve Clear operation completed. */
+  endTs?: string | null | undefined;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  endTs?: string | null | undefined;
-  startTs: string;
-  state: CacheSettingsCacheReserveClearState;
 }
-/** Enable or disable the Smart Tiered Cache. */
-export type CreateSmartTieredCacheRequestValue = "on" | "off";
+export type SmartTieredCacheCreateRequestValue = "on" | "off";
 export interface CreateSmartTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
   /** Enable or disable the Smart Tiered Cache. */
-  value: CreateSmartTieredCacheRequestValue | (string & {});
+  value: SmartTieredCacheCreateRequestValue | (string & {});
 }
-/** Value of the Smart Tiered Cache zone setting. */
-export type CacheSettingsSmartTieredCacheValue = "on" | "off";
+export type SmartTieredCacheCreateResponseId = "tiered_cache_smart_topology_enable";
+export type SmartTieredCacheCreateResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSmartTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: SmartTieredCacheCreateResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** Value of the Smart Tiered Cache zone setting. */
+  value: SmartTieredCacheCreateResponseValue;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsSmartTieredCacheValue;
 }
 export interface DeleteOriginCloudRegionRequest {
   /** Identifier. */
   zoneId: string;
-  /** Origin IP address whose mapping should be deleted. */
   originIP: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteOriginCloudRegionResponse {
   /** The origin IP address whose mapping was deleted. */
   originIp: string;
@@ -237,9 +243,13 @@ export interface DeleteSmartTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
 }
+export type SmartTieredCacheDeleteResponseId = "tiered_cache_smart_topology_enable";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSmartTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: SmartTieredCacheDeleteResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
@@ -247,9 +257,13 @@ export interface DeleteVariantRequest {
   /** Identifier. */
   zoneId: string;
 }
+export type VariantsDeleteResponseId = "variants";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteVariantResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: VariantsDeleteResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
@@ -257,133 +271,140 @@ export interface GetCacheReserveRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Value of the Cache Reserve zone setting. */
-export type CacheSettingsCacheReserveValue = "on" | "off";
+export type CacheReserveGetResponseId = "cache_reserve";
+export type CacheReserveGetResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCacheReserveResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsCacheReserveValue;
+  /** The identifier of the caching setting. */
+  id: CacheReserveGetResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Cache Reserve zone setting. */
+  value: CacheReserveGetResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
 export interface GetOriginCloudRegionRequest {
   /** Identifier. */
   zoneId: string;
-  /** Origin IP address to look up. IPv4 and IPv6 are supported. */
   originIP: string;
 }
-/** Cloud vendor hosting the origin. */
-export type GetOriginCloudRegionResponseVendor = "aws" | "azure" | "gcp" | "oci";
+export type OriginCloudRegionsGetResponseVendor = "aws" | "azure" | "gcp" | "oci";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetOriginCloudRegionResponse {
-  /** Time this mapping was last modified. */
-  modifiedOn?: string | null | undefined;
   /** The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6). */
   originIp: string;
   /** Cloud vendor region identifier. */
   region: string;
   /** Cloud vendor hosting the origin. */
-  vendor: GetOriginCloudRegionResponseVendor;
+  vendor: OriginCloudRegionsGetResponseVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
 }
 export interface GetRegionalTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Value of the Regional Tiered Cache zone setting. */
-export type CacheSettingsRegionalTieredCacheValue = "on" | "off";
+export type RegionalTieredCacheGetResponseId = "tc_regional";
+export type RegionalTieredCacheGetResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRegionalTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsRegionalTieredCacheValue;
+  /** The identifier of the caching setting. */
+  id: RegionalTieredCacheGetResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Regional Tiered Cache zone setting. */
+  value: RegionalTieredCacheGetResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
 export interface GetSmartTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
 }
+export type SmartTieredCacheGetResponseId = "tiered_cache_smart_topology_enable";
+export type SmartTieredCacheGetResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSmartTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsSmartTieredCacheValue;
+  /** The identifier of the caching setting. */
+  id: SmartTieredCacheGetResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Smart Tiered Cache zone setting. */
+  value: SmartTieredCacheGetResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
 export interface GetVariantRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** List of strings with the MIME types of all the variants that should be served for avif. */
-export type CacheSettingsVariantsValueAvifList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for bmp. */
-export type CacheSettingsVariantsValueBmpList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for gif. */
-export type CacheSettingsVariantsValueGifList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for jp2. */
-export type CacheSettingsVariantsValueJp2List = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for jpeg. */
-export type CacheSettingsVariantsValueJpegList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for jpg. */
-export type CacheSettingsVariantsValueJpgList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for jpg2. */
-export type CacheSettingsVariantsValueJpg2List = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for png. */
-export type CacheSettingsVariantsValuePngList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for tif. */
-export type CacheSettingsVariantsValueTifList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for tiff. */
-export type CacheSettingsVariantsValueTiffList = Array<string>;
-/** List of strings with the MIME types of all the variants that should be served for webp. */
-export type CacheSettingsVariantsValueWebpList = Array<string>;
-/** Value of the zone setting. */
-export interface CacheSettingsVariantsValue {
+export type VariantsGetResponseId = "variants";
+export type VariantsGetResponseValueAvifList = Array<string>;
+export type VariantsGetResponseValueBmpList = Array<string>;
+export type VariantsGetResponseValueGifList = Array<string>;
+export type VariantsGetResponseValueJp2List = Array<string>;
+export type VariantsGetResponseValueJpegList = Array<string>;
+export type VariantsGetResponseValueJpgList = Array<string>;
+export type VariantsGetResponseValueJpg2List = Array<string>;
+export type VariantsGetResponseValuePngList = Array<string>;
+export type VariantsGetResponseValueTifList = Array<string>;
+export type VariantsGetResponseValueTiffList = Array<string>;
+export type VariantsGetResponseValueWebpList = Array<string>;
+export interface VariantsGetResponseValue {
   /** List of strings with the MIME types of all the variants that should be served for avif. */
-  avif?: CacheSettingsVariantsValueAvifList | null | undefined;
+  avif?: VariantsGetResponseValueAvifList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for bmp. */
-  bmp?: CacheSettingsVariantsValueBmpList | null | undefined;
+  bmp?: VariantsGetResponseValueBmpList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for gif. */
-  gif?: CacheSettingsVariantsValueGifList | null | undefined;
+  gif?: VariantsGetResponseValueGifList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for jp2. */
-  jp2?: CacheSettingsVariantsValueJp2List | null | undefined;
+  jp2?: VariantsGetResponseValueJp2List | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for jpeg. */
-  jpeg?: CacheSettingsVariantsValueJpegList | null | undefined;
+  jpeg?: VariantsGetResponseValueJpegList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for jpg. */
-  jpg?: CacheSettingsVariantsValueJpgList | null | undefined;
+  jpg?: VariantsGetResponseValueJpgList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for jpg2. */
-  jpg2?: CacheSettingsVariantsValueJpg2List | null | undefined;
+  jpg2?: VariantsGetResponseValueJpg2List | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for png. */
-  png?: CacheSettingsVariantsValuePngList | null | undefined;
+  png?: VariantsGetResponseValuePngList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for tif. */
-  tif?: CacheSettingsVariantsValueTifList | null | undefined;
+  tif?: VariantsGetResponseValueTifList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for tiff. */
-  tiff?: CacheSettingsVariantsValueTiffList | null | undefined;
+  tiff?: VariantsGetResponseValueTiffList | null | undefined;
   /** List of strings with the MIME types of all the variants that should be served for webp. */
-  webp?: CacheSettingsVariantsValueWebpList | null | undefined;
+  webp?: VariantsGetResponseValueWebpList | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetVariantResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsVariantsValue;
+  /** The identifier of the caching setting. */
+  id: VariantsGetResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the zone setting. */
+  value: VariantsGetResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
-/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
 export type InvalidateRequestTagsList = Array<string>;
-/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
 export type InvalidateRequestHostsList = Array<string>;
-/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
 export type InvalidateRequestPrefixesList = Array<string>;
-/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-export type InvalidateRequestFilesList = Array<string>;
+export type InvalidateRequestFilesCachePurgeSingleFileList = Array<string>;
+export type InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap = {
+  [key: string]: string | undefined;
+};
+export interface InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersItem {
+  /** Request headers and the values the content was cached with. */
+  headers?: InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap | undefined;
+  /** Full URL of the content. */
+  url?: string | undefined;
+}
+export type InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersList =
+  Array<InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersItem>;
+export type InvalidateRequestFiles =
+  | InvalidateRequestFilesCachePurgeSingleFileList
+  | InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersList;
 export interface InvalidateRequest {
-  /** The zone ID. */
   zoneId: string;
   /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
   tags?: InvalidateRequestTagsList | undefined;
@@ -394,23 +415,34 @@ export interface InvalidateRequest {
   /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
   purgeEverything?: boolean | undefined;
   /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-  files?: InvalidateRequestFilesList | undefined;
+  files?: InvalidateRequestFiles | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface InvalidateResponse {
   id: string;
 }
-/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
 export type InvalidateEnvironmentRequestTagsList = Array<string>;
-/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
 export type InvalidateEnvironmentRequestHostsList = Array<string>;
-/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
 export type InvalidateEnvironmentRequestPrefixesList = Array<string>;
-/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-export type InvalidateEnvironmentRequestFilesList = Array<string>;
+export type InvalidateEnvironmentRequestFilesCachePurgeSingleFileList = Array<string>;
+export type InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap = {
+  [key: string]: string | undefined;
+};
+export interface InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItem {
+  /** Request headers and the values the content was cached with. */
+  headers?:
+    | InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap
+    | undefined;
+  /** Full URL of the content. */
+  url?: string | undefined;
+}
+export type InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersList =
+  Array<InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItem>;
+export type InvalidateEnvironmentRequestFiles =
+  | InvalidateEnvironmentRequestFilesCachePurgeSingleFileList
+  | InvalidateEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersList;
 export interface InvalidateEnvironmentRequest {
-  /** The zone ID. */
   zoneId: string;
-  /** The environment ID, from Version Management. */
   environmentId: string;
   /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
   tags?: InvalidateEnvironmentRequestTagsList | undefined;
@@ -421,8 +453,9 @@ export interface InvalidateEnvironmentRequest {
   /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
   purgeEverything?: boolean | undefined;
   /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-  files?: InvalidateEnvironmentRequestFilesList | undefined;
+  files?: InvalidateEnvironmentRequestFiles | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface InvalidateEnvironmentResponse {
   id: string;
 }
@@ -434,103 +467,100 @@ export interface ListOriginCloudRegionsRequest {
   /** Number of items per page. */
   perPage?: number | undefined;
 }
-/** Cloud vendor hosting the origin. */
-export type CacheSettingsOriginCloudRegionV2EntryVendor = "aws" | "azure" | "gcp" | "oci";
-/** A single origin IP-to-cloud-region mapping. */
-export interface CacheSettingsOriginCloudRegionV2Entry {
-  /** Time this mapping was last modified. */
-  modifiedOn?: string | null | undefined;
+export type OriginCloudRegionsListResultItemVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsListResultItem {
   /** The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6). */
   originIp: string;
   /** Cloud vendor region identifier. */
   region: string;
   /** Cloud vendor hosting the origin. */
-  vendor: CacheSettingsOriginCloudRegionV2EntryVendor;
+  vendor: OriginCloudRegionsListResultItemVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
 }
-export type ListOriginCloudRegionsResponseBodyList = Array<CacheSettingsOriginCloudRegionV2Entry>;
+export type OriginCloudRegionsListResultList = Array<OriginCloudRegionsListResultItem>;
 export interface ListOriginCloudRegionsResponse {
-  result: ListOriginCloudRegionsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OriginCloudRegionsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type OriginCloudRegionsBulkDeleteV1RequestBodyList = Array<string>;
 export interface OriginCloudRegionsBulkDeleteV1Request {
   /** Identifier. */
   zoneId: string;
-  body: OriginCloudRegionsBulkDeleteV1RequestBodyList;
 }
 export type OriginCloudRegionsBulkDeleteV1ResponseId = "origin_public_cloud_region";
-/** Result for a single item in a batch operation. */
-export interface CacheSettingsOriginCloudRegionBatchItemResult {
-  /** Error message explaining why the item failed. Present only on failed items. */
-  error?: string | null | undefined;
+export interface OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem {
   /** The origin IP address for this item. */
   originIp: string;
+  /** Error message explaining why the item failed. Present only on failed items. */
+  error?: string | null | undefined;
   /** Cloud vendor region identifier. Present on succeeded items for patch operations. */
   region?: string | null | undefined;
   /** Cloud vendor identifier. Present on succeeded items for patch operations. */
   vendor?: string | null | undefined;
 }
-/** Items that could not be applied, with error details. */
 export type OriginCloudRegionsBulkDeleteV1ResponseValueFailedList =
-  Array<CacheSettingsOriginCloudRegionBatchItemResult>;
-/** Items that were successfully applied. */
+  Array<OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem>;
+export type OriginCloudRegionsBulkDeleteV1ResponseValueSucceededItem =
+  OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem;
 export type OriginCloudRegionsBulkDeleteV1ResponseValueSucceededList =
-  Array<CacheSettingsOriginCloudRegionBatchItemResult>;
+  Array<OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem>;
 export interface OriginCloudRegionsBulkDeleteV1ResponseValue {
   /** Items that could not be applied, with error details. */
   failed: OriginCloudRegionsBulkDeleteV1ResponseValueFailedList;
   /** Items that were successfully applied. */
   succeeded: OriginCloudRegionsBulkDeleteV1ResponseValueSucceededList;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsBulkDeleteV1Response {
+  id: OriginCloudRegionsBulkDeleteV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsBulkDeleteV1ResponseId;
+  value: OriginCloudRegionsBulkDeleteV1ResponseValue;
   /** Time the mapping set was last modified. Null when no items were successfully applied. */
   modifiedOn?: string | null | undefined;
-  value: OriginCloudRegionsBulkDeleteV1ResponseValue;
 }
-/** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-export type CacheSettingsOriginCloudRegionRequestVendor = "aws" | "azure" | "gcp" | "oci";
-/** Request body for creating or updating an origin cloud region mapping. */
-export interface CacheSettingsOriginCloudRegionRequest {
+export type OriginCloudRegionsBulkEditV1RequestBodyItemVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsBulkEditV1RequestBodyItem {
   /** Origin IP address (IPv4 or IPv6). Normalized to canonical form before storage (RFC 5952 for IPv6). */
   ip: string;
   /** Cloud vendor region identifier. Must be a valid region for the specified vendor as returned by the supported_regions endpoint. */
   region: string;
   /** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-  vendor: CacheSettingsOriginCloudRegionRequestVendor | (string & {});
+  vendor: OriginCloudRegionsBulkEditV1RequestBodyItemVendor | (string & {});
 }
 export type OriginCloudRegionsBulkEditV1RequestBodyList =
-  Array<CacheSettingsOriginCloudRegionRequest>;
+  Array<OriginCloudRegionsBulkEditV1RequestBodyItem>;
 export interface OriginCloudRegionsBulkEditV1Request {
   /** Identifier. */
   zoneId: string;
   body: OriginCloudRegionsBulkEditV1RequestBodyList;
 }
 export type OriginCloudRegionsBulkEditV1ResponseId = "origin_public_cloud_region";
-/** Items that could not be applied, with error details. */
+export type OriginCloudRegionsBulkEditV1ResponseValueFailedItem =
+  OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem;
 export type OriginCloudRegionsBulkEditV1ResponseValueFailedList =
-  Array<CacheSettingsOriginCloudRegionBatchItemResult>;
-/** Items that were successfully applied. */
+  Array<OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem>;
+export type OriginCloudRegionsBulkEditV1ResponseValueSucceededItem =
+  OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem;
 export type OriginCloudRegionsBulkEditV1ResponseValueSucceededList =
-  Array<CacheSettingsOriginCloudRegionBatchItemResult>;
+  Array<OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem>;
 export interface OriginCloudRegionsBulkEditV1ResponseValue {
   /** Items that could not be applied, with error details. */
   failed: OriginCloudRegionsBulkEditV1ResponseValueFailedList;
   /** Items that were successfully applied. */
   succeeded: OriginCloudRegionsBulkEditV1ResponseValueSucceededList;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsBulkEditV1Response {
+  id: OriginCloudRegionsBulkEditV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsBulkEditV1ResponseId;
+  value: OriginCloudRegionsBulkEditV1ResponseValue;
   /** Time the mapping set was last modified. Null when no items were successfully applied. */
   modifiedOn?: string | null | undefined;
-  value: OriginCloudRegionsBulkEditV1ResponseValue;
 }
-/** Cloud vendor hosting the origin. Must be one of the supported vendors. */
 export type OriginCloudRegionsCreateV1RequestVendor = "aws" | "azure" | "gcp" | "oci";
 export interface OriginCloudRegionsCreateV1Request {
   /** Identifier. */
@@ -543,43 +573,54 @@ export interface OriginCloudRegionsCreateV1Request {
   vendor: OriginCloudRegionsCreateV1RequestVendor | (string & {});
 }
 export type OriginCloudRegionsCreateV1ResponseId = "origin_public_cloud_region";
-/** Cloud vendor hosting the origin. */
-export type CacheSettingsOriginCloudRegionEntryVendor = "aws" | "azure" | "gcp" | "oci";
-/** A single origin IP-to-cloud-region mapping. */
-export interface CacheSettingsOriginCloudRegionEntry {
-  /** Time this mapping was last modified. */
-  modifiedOn?: string | null | undefined;
+export type OriginCloudRegionsCreateV1ResponseValueVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsCreateV1ResponseValue {
   /** The origin IP address (IPv4 or IPv6, canonicalized). */
   originIp: string;
   /** Cloud vendor region identifier. */
   region: string;
   /** Cloud vendor hosting the origin. */
-  vendor: CacheSettingsOriginCloudRegionEntryVendor;
+  vendor: OriginCloudRegionsCreateV1ResponseValueVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsCreateV1Response {
+  id: OriginCloudRegionsCreateV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsCreateV1ResponseId;
+  /** A single origin IP-to-cloud-region mapping. */
+  value: OriginCloudRegionsCreateV1ResponseValue;
   /** Time the mapping was last modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginCloudRegionEntry;
 }
 export interface OriginCloudRegionsDeleteV1Request {
   /** Identifier. */
   zoneId: string;
-  /** Origin IP address whose mapping should be deleted. */
   originIp: string;
 }
 export type OriginCloudRegionsDeleteV1ResponseId = "origin_public_cloud_region";
+export type OriginCloudRegionsDeleteV1ResponseValueVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsDeleteV1ResponseValue {
+  /** The origin IP address (IPv4 or IPv6, canonicalized). */
+  originIp: string;
+  /** Cloud vendor region identifier. */
+  region: string;
+  /** Cloud vendor hosting the origin. */
+  vendor: OriginCloudRegionsDeleteV1ResponseValueVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsDeleteV1Response {
+  id: OriginCloudRegionsDeleteV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsDeleteV1ResponseId;
+  /** A single origin IP-to-cloud-region mapping. */
+  value: OriginCloudRegionsDeleteV1ResponseValue;
   /** Time the mapping was last modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginCloudRegionEntry;
 }
-/** Cloud vendor hosting the origin. Must be one of the supported vendors. */
 export type OriginCloudRegionsEditV1RequestVendor = "aws" | "azure" | "gcp" | "oci";
 export interface OriginCloudRegionsEditV1Request {
   /** Identifier. */
@@ -592,245 +633,404 @@ export interface OriginCloudRegionsEditV1Request {
   vendor: OriginCloudRegionsEditV1RequestVendor | (string & {});
 }
 export type OriginCloudRegionsEditV1ResponseId = "origin_public_cloud_region";
-export type OriginCloudRegionsEditV1ResponseValueList = Array<CacheSettingsOriginCloudRegionEntry>;
+export type OriginCloudRegionsEditV1ResponseValueItemVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsEditV1ResponseValueItem {
+  /** The origin IP address (IPv4 or IPv6, canonicalized). */
+  originIp: string;
+  /** Cloud vendor region identifier. */
+  region: string;
+  /** Cloud vendor hosting the origin. */
+  vendor: OriginCloudRegionsEditV1ResponseValueItemVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
+}
+export type OriginCloudRegionsEditV1ResponseValueList =
+  Array<OriginCloudRegionsEditV1ResponseValueItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsEditV1Response {
+  id: OriginCloudRegionsEditV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsEditV1ResponseId;
+  value: OriginCloudRegionsEditV1ResponseValueList;
   /** Time the mapping set was last modified. Null when no mappings exist. */
   modifiedOn?: string | null | undefined;
-  value: OriginCloudRegionsEditV1ResponseValueList;
 }
 export interface OriginCloudRegionsGetV1Request {
   /** Identifier. */
   zoneId: string;
-  /** Origin IP address to look up. IPv4 and IPv6 are supported. */
   originIp: string;
 }
 export type OriginCloudRegionsGetV1ResponseId = "origin_public_cloud_region";
+export type OriginCloudRegionsGetV1ResponseValueVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsGetV1ResponseValue {
+  /** The origin IP address (IPv4 or IPv6, canonicalized). */
+  originIp: string;
+  /** Cloud vendor region identifier. */
+  region: string;
+  /** Cloud vendor hosting the origin. */
+  vendor: OriginCloudRegionsGetV1ResponseValueVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsGetV1Response {
+  id: OriginCloudRegionsGetV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsGetV1ResponseId;
+  /** A single origin IP-to-cloud-region mapping. */
+  value: OriginCloudRegionsGetV1ResponseValue;
   /** Time the mapping was last modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginCloudRegionEntry;
 }
 export interface OriginCloudRegionsListV1Request {
   /** Identifier. */
   zoneId: string;
 }
 export type OriginCloudRegionsListV1ResponseId = "origin_public_cloud_region";
-export type OriginCloudRegionsListV1ResponseValueList = Array<CacheSettingsOriginCloudRegionEntry>;
+export type OriginCloudRegionsListV1ResponseValueItemVendor = "aws" | "azure" | "gcp" | "oci";
+export interface OriginCloudRegionsListV1ResponseValueItem {
+  /** The origin IP address (IPv4 or IPv6, canonicalized). */
+  originIp: string;
+  /** Cloud vendor region identifier. */
+  region: string;
+  /** Cloud vendor hosting the origin. */
+  vendor: OriginCloudRegionsListV1ResponseValueItemVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
+}
+export type OriginCloudRegionsListV1ResponseValueList =
+  Array<OriginCloudRegionsListV1ResponseValueItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsListV1Response {
+  id: OriginCloudRegionsListV1ResponseId;
   /** Whether the setting can be modified by the current user. */
   editable: boolean;
-  id: OriginCloudRegionsListV1ResponseId;
+  value: OriginCloudRegionsListV1ResponseValueList;
   /** Time the mapping set was last modified. Null when no mappings exist. */
   modifiedOn?: string | null | undefined;
-  value: OriginCloudRegionsListV1ResponseValueList;
 }
 export interface OriginCloudRegionsSupportedRegionsV1Request {
   /** Identifier. */
   zoneId: string;
 }
-/** Cloudflare Tiered Cache upper-tier colocation codes co-located with this cloud region. Requests from zones with a matching origin mapping will be routed through these colos. */
-export type CacheSettingsSupportedCloudRegionUpperTierColosList = Array<string>;
-/** A single supported cloud region with associated Tiered Cache upper-tier colocations. */
-export interface CacheSettingsSupportedCloudRegion {
+export type OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueItemUpperTierColosList =
+  Array<string>;
+export interface OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueItem {
   /** Cloud vendor region identifier. */
   name: string;
   /** Cloudflare Tiered Cache upper-tier colocation codes co-located with this cloud region. Requests from zones with a matching origin mapping will be routed through these colos. */
-  upperTierColos: CacheSettingsSupportedCloudRegionUpperTierColosList;
+  upperTierColos: OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueItemUpperTierColosList;
 }
 export type OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueList =
-  Array<CacheSettingsSupportedCloudRegion>;
-/** Map of vendor name to list of supported regions. */
+  Array<OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueItem>;
 export type OriginCloudRegionsSupportedRegionsV1ResponseVendorsMap = {
   [key: string]: OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueList | undefined;
 };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface OriginCloudRegionsSupportedRegionsV1Response {
   /** Whether Cloudflare airport codes (IATA colo identifiers) were successfully resolved for the `upper_tier_colos` field on each region. When `false`, the `upper_tier_colos` arrays may be empty or incomplete. */
   obtainedCodes: boolean;
   /** Map of vendor name to list of supported regions. */
   vendors: OriginCloudRegionsSupportedRegionsV1ResponseVendorsMap;
 }
+export type CacheReserveEditRequestValue = "on" | "off";
 export interface PatchCacheReserveRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsCacheReserveValue | (string & {});
+  /** Value of the Cache Reserve zone setting. */
+  value: CacheReserveEditRequestValue | (string & {});
 }
+export type CacheReserveEditResponseId = "cache_reserve";
+export type CacheReserveEditResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchCacheReserveResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsCacheReserveValue;
+  /** The identifier of the caching setting. */
+  id: CacheReserveEditResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Cache Reserve zone setting. */
+  value: CacheReserveEditResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
+export type RegionalTieredCacheEditRequestValue = "on" | "off";
 export interface PatchRegionalTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsRegionalTieredCacheValue | (string & {});
+  /** Value of the Regional Tiered Cache zone setting. */
+  value: RegionalTieredCacheEditRequestValue | (string & {});
 }
+export type RegionalTieredCacheEditResponseId = "tc_regional";
+export type RegionalTieredCacheEditResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchRegionalTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsRegionalTieredCacheValue;
+  /** The identifier of the caching setting. */
+  id: RegionalTieredCacheEditResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Regional Tiered Cache zone setting. */
+  value: RegionalTieredCacheEditResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
-/** Enable or disable the Smart Tiered Cache. */
-export type PatchSmartTieredCacheRequestValue = "on" | "off";
+export type SmartTieredCacheEditRequestValue = "on" | "off";
 export interface PatchSmartTieredCacheRequest {
   /** Identifier. */
   zoneId: string;
   /** Enable or disable the Smart Tiered Cache. */
-  value: PatchSmartTieredCacheRequestValue | (string & {});
+  value: SmartTieredCacheEditRequestValue | (string & {});
 }
+export type SmartTieredCacheEditResponseId = "tiered_cache_smart_topology_enable";
+export type SmartTieredCacheEditResponseValue = "on" | "off";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchSmartTieredCacheResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsSmartTieredCacheValue;
+  /** The identifier of the caching setting. */
+  id: SmartTieredCacheEditResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the Smart Tiered Cache zone setting. */
+  value: SmartTieredCacheEditResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+export type VariantsEditRequestValueAvifList = Array<string>;
+export type VariantsEditRequestValueBmpList = Array<string>;
+export type VariantsEditRequestValueGifList = Array<string>;
+export type VariantsEditRequestValueJp2List = Array<string>;
+export type VariantsEditRequestValueJpegList = Array<string>;
+export type VariantsEditRequestValueJpgList = Array<string>;
+export type VariantsEditRequestValueJpg2List = Array<string>;
+export type VariantsEditRequestValuePngList = Array<string>;
+export type VariantsEditRequestValueTifList = Array<string>;
+export type VariantsEditRequestValueTiffList = Array<string>;
+export type VariantsEditRequestValueWebpList = Array<string>;
+export interface VariantsEditRequestValue {
+  /** List of strings with the MIME types of all the variants that should be served for avif. */
+  avif?: VariantsEditRequestValueAvifList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for bmp. */
+  bmp?: VariantsEditRequestValueBmpList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for gif. */
+  gif?: VariantsEditRequestValueGifList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jp2. */
+  jp2?: VariantsEditRequestValueJp2List | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpeg. */
+  jpeg?: VariantsEditRequestValueJpegList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpg. */
+  jpg?: VariantsEditRequestValueJpgList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpg2. */
+  jpg2?: VariantsEditRequestValueJpg2List | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for png. */
+  png?: VariantsEditRequestValuePngList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for tif. */
+  tif?: VariantsEditRequestValueTifList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for tiff. */
+  tiff?: VariantsEditRequestValueTiffList | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for webp. */
+  webp?: VariantsEditRequestValueWebpList | undefined;
 }
 export interface PatchVariantRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsVariantsValue;
+  /** Value of the zone setting. */
+  value: VariantsEditRequestValue;
 }
+export type VariantsEditResponseId = "variants";
+export type VariantsEditResponseValueAvifList = Array<string>;
+export type VariantsEditResponseValueBmpList = Array<string>;
+export type VariantsEditResponseValueGifList = Array<string>;
+export type VariantsEditResponseValueJp2List = Array<string>;
+export type VariantsEditResponseValueJpegList = Array<string>;
+export type VariantsEditResponseValueJpgList = Array<string>;
+export type VariantsEditResponseValueJpg2List = Array<string>;
+export type VariantsEditResponseValuePngList = Array<string>;
+export type VariantsEditResponseValueTifList = Array<string>;
+export type VariantsEditResponseValueTiffList = Array<string>;
+export type VariantsEditResponseValueWebpList = Array<string>;
+export interface VariantsEditResponseValue {
+  /** List of strings with the MIME types of all the variants that should be served for avif. */
+  avif?: VariantsEditResponseValueAvifList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for bmp. */
+  bmp?: VariantsEditResponseValueBmpList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for gif. */
+  gif?: VariantsEditResponseValueGifList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jp2. */
+  jp2?: VariantsEditResponseValueJp2List | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpeg. */
+  jpeg?: VariantsEditResponseValueJpegList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpg. */
+  jpg?: VariantsEditResponseValueJpgList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for jpg2. */
+  jpg2?: VariantsEditResponseValueJpg2List | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for png. */
+  png?: VariantsEditResponseValuePngList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for tif. */
+  tif?: VariantsEditResponseValueTifList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for tiff. */
+  tiff?: VariantsEditResponseValueTiffList | null | undefined;
+  /** List of strings with the MIME types of all the variants that should be served for webp. */
+  webp?: VariantsEditResponseValueWebpList | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchVariantResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value: CacheSettingsVariantsValue;
+  /** The identifier of the caching setting. */
+  id: VariantsEditResponseId;
   /** Whether the setting is editable. */
   editable: boolean;
+  /** Value of the zone setting. */
+  value: VariantsEditResponseValue;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
-/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
-export type PurgeCacheRequestTagsList = Array<string>;
-/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
-export type PurgeCacheRequestHostsList = Array<string>;
-/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
-export type PurgeCacheRequestPrefixesList = Array<string>;
-/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-export type PurgeCacheRequestFilesList = Array<string>;
+export type PurgeRequestTagsList = Array<string>;
+export type PurgeRequestHostsList = Array<string>;
+export type PurgeRequestPrefixesList = Array<string>;
+export type PurgeRequestFilesCachePurgeSingleFileList = Array<string>;
+export type PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap = {
+  [key: string]: string | undefined;
+};
+export interface PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersItem {
+  /** Request headers and the values the content was cached with. */
+  headers?: PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap | undefined;
+  /** Full URL of the content. */
+  url?: string | undefined;
+}
+export type PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersList =
+  Array<PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersItem>;
+export type PurgeRequestFiles =
+  | PurgeRequestFilesCachePurgeSingleFileList
+  | PurgeRequestFilesCachePurgeSingleFileWithURLAndHeadersList;
 export interface PurgeCacheRequest {
-  /** The zone ID. */
   zoneId: string;
   /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
-  tags?: PurgeCacheRequestTagsList | undefined;
+  tags?: PurgeRequestTagsList | undefined;
   /** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
-  hosts?: PurgeCacheRequestHostsList | undefined;
+  hosts?: PurgeRequestHostsList | undefined;
   /** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
-  prefixes?: PurgeCacheRequestPrefixesList | undefined;
+  prefixes?: PurgeRequestPrefixesList | undefined;
   /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
   purgeEverything?: boolean | undefined;
   /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-  files?: PurgeCacheRequestFilesList | undefined;
+  files?: PurgeRequestFiles | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PurgeCacheResponse {
   id: string;
 }
-/** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
-export type PurgeEnvironmentCacheRequestTagsList = Array<string>;
-/** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
-export type PurgeEnvironmentCacheRequestHostsList = Array<string>;
-/** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
-export type PurgeEnvironmentCacheRequestPrefixesList = Array<string>;
-/** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-export type PurgeEnvironmentCacheRequestFilesList = Array<string>;
+export type PurgeEnvironmentRequestTagsList = Array<string>;
+export type PurgeEnvironmentRequestHostsList = Array<string>;
+export type PurgeEnvironmentRequestPrefixesList = Array<string>;
+export type PurgeEnvironmentRequestFilesCachePurgeSingleFileList = Array<string>;
+export type PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap = {
+  [key: string]: string | undefined;
+};
+export interface PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItem {
+  /** Request headers and the values the content was cached with. */
+  headers?:
+    | PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItemHeadersMap
+    | undefined;
+  /** Full URL of the content. */
+  url?: string | undefined;
+}
+export type PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersList =
+  Array<PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersItem>;
+export type PurgeEnvironmentRequestFiles =
+  | PurgeEnvironmentRequestFilesCachePurgeSingleFileList
+  | PurgeEnvironmentRequestFilesCachePurgeSingleFileWithURLAndHeadersList;
 export interface PurgeEnvironmentCacheRequest {
-  /** The zone ID. */
   zoneId: string;
-  /** The environment ID, from Version Management. */
   environmentId: string;
   /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
-  tags?: PurgeEnvironmentCacheRequestTagsList | undefined;
+  tags?: PurgeEnvironmentRequestTagsList | undefined;
   /** Hostnames, such as `www.example.com`. Targets all content cached for these hostnames. See [Purge cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/). */
-  hosts?: PurgeEnvironmentCacheRequestHostsList | undefined;
+  hosts?: PurgeEnvironmentRequestHostsList | undefined;
   /** URL prefixes, each a hostname followed by a path, such as `www.example.com/blog/`. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See [Purge cache by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/). */
-  prefixes?: PurgeEnvironmentCacheRequestPrefixesList | undefined;
+  prefixes?: PurgeEnvironmentRequestPrefixesList | undefined;
   /** Set to `true` to target all cached content in the zone, or in the environment for the environment endpoints. Must be the only field in the request. See [Purge everything](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-everything/). */
   purgeEverything?: boolean | undefined;
   /** Full URLs, such as `https://www.example.com/css/styles.css`. Targets the content cached for each URL. If your cache key includes request headers, send objects with `url` and `headers` instead. See [Purge by single-file](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/). */
-  files?: PurgeEnvironmentCacheRequestFilesList | undefined;
+  files?: PurgeEnvironmentRequestFiles | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PurgeEnvironmentCacheResponse {
   id: string;
 }
-/** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-export type PutOriginCloudRegionRequestVendor = "aws" | "azure" | "gcp" | "oci";
+export type OriginCloudRegionsUpdateRequestVendor = "aws" | "azure" | "gcp" | "oci";
 export interface PutOriginCloudRegionRequest {
   /** Identifier. */
   zoneId: string;
   /** Cloud vendor region identifier. Must be a valid region for the specified vendor as returned by the supported_regions endpoint. */
   region: string;
   /** Cloud vendor hosting the origin. Must be one of the supported vendors. */
-  vendor: PutOriginCloudRegionRequestVendor | (string & {});
-  /** Origin IP address to create or replace. */
+  vendor: OriginCloudRegionsUpdateRequestVendor | (string & {});
   originIP: string;
-  /** Origin IP address (IPv4 or IPv6). For the single PUT endpoint (`PUT /origin/cloud_regions/{origin_ip}`), this field must match the path parameter or the request will be rejected with a 400 error. */
+  /** Origin IP address (IPv4 or IPv6). For the single PUT endpoint (`PUT /origin/cloud_regions/{origin_ip}`), this field must match the path parameter or the request will be rejected with a 400 error. For the batch PUT endpoint, this field identifies which mapping to upsert. */
   originIp: string;
 }
-/** Cloud vendor hosting the origin. */
-export type PutOriginCloudRegionResponseVendor = "aws" | "azure" | "gcp" | "oci";
+export type OriginCloudRegionsUpdateResponseVendor = "aws" | "azure" | "gcp" | "oci";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutOriginCloudRegionResponse {
-  /** Time this mapping was last modified. */
-  modifiedOn?: string | null | undefined;
   /** The origin IP address (IPv4 or IPv6). Normalized to canonical form (RFC 5952 for IPv6). */
   originIp: string;
   /** Cloud vendor region identifier. */
   region: string;
   /** Cloud vendor hosting the origin. */
-  vendor: PutOriginCloudRegionResponseVendor;
+  vendor: OriginCloudRegionsUpdateResponseVendor;
+  /** Time this mapping was last modified. */
+  modifiedOn?: string | null | undefined;
 }
 export interface StatusCacheReserveRequest {
   /** Identifier. */
   zoneId: string;
 }
+export type CacheReserveStatusResponseId = "cache_reserve_clear";
+export type CacheReserveStatusResponseState = "In-progress" | "Completed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface StatusCacheReserveResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** ID of the zone setting. */
+  id: CacheReserveStatusResponseId;
+  /** The time that the latest Cache Reserve Clear operation started. */
+  startTs: string;
+  /** The current state of the Cache Reserve Clear operation. */
+  state: CacheReserveStatusResponseState;
+  /** The time that the latest Cache Reserve Clear operation completed. */
+  endTs?: string | null | undefined;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  endTs?: string | null | undefined;
-  startTs: string;
-  state: CacheSettingsCacheReserveClearState;
 }
 export interface SupportedRegionsOriginCloudRegionRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type SupportedRegionsOriginCloudRegionResponseVendorsValueList =
-  Array<CacheSettingsSupportedCloudRegion>;
-/** Map of vendor name to list of supported regions. */
-export type SupportedRegionsOriginCloudRegionResponseVendorsMap = {
-  [key: string]: SupportedRegionsOriginCloudRegionResponseVendorsValueList | undefined;
+export type OriginCloudRegionsSupportedRegionsResponseVendorsValueItemUpperTierColosList =
+  Array<string>;
+export interface OriginCloudRegionsSupportedRegionsResponseVendorsValueItem {
+  /** Cloud vendor region identifier. */
+  name: string;
+  /** Cloudflare Tiered Cache upper-tier colocation codes co-located with this cloud region. Requests from zones with a matching origin mapping will be routed through these colos. */
+  upperTierColos: OriginCloudRegionsSupportedRegionsResponseVendorsValueItemUpperTierColosList;
+}
+export type OriginCloudRegionsSupportedRegionsResponseVendorsValueList =
+  Array<OriginCloudRegionsSupportedRegionsResponseVendorsValueItem>;
+export type OriginCloudRegionsSupportedRegionsResponseVendorsMap = {
+  [key: string]: OriginCloudRegionsSupportedRegionsResponseVendorsValueList | undefined;
 };
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SupportedRegionsOriginCloudRegionResponse {
   /** Whether Cloudflare airport codes (IATA colo identifiers) were successfully resolved for the `upper_tier_colos` field on each region. When `false`, the `upper_tier_colos` arrays may be empty or incomplete. */
   obtainedCodes: boolean;
   /** Map of vendor name to list of supported regions. */
-  vendors: SupportedRegionsOriginCloudRegionResponseVendorsMap;
+  vendors: OriginCloudRegionsSupportedRegionsResponseVendorsMap;
 }
 export type BulkDeleteOriginCloudRegionsError = CloudflareOpError;
-/** Batch delete origin cloud region mappings Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently -- successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array. */
+/** Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently -- successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array. */
 export const bulkDeleteOriginCloudRegions: API.OperationMethod<
   BulkDeleteOriginCloudRegionsRequest,
   BulkDeleteOriginCloudRegionsResponse,
   BulkDeleteOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
-  output: __S(158, __c39, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -840,15 +1040,15 @@ export const bulkDeleteOriginCloudRegions: API.OperationMethod<
 }));
 
 export type BulkPutOriginCloudRegionsError = CloudflareOpError;
-/** Batch create or replace origin cloud region mappings Upserts up to 100 IP-to-cloud-region mappings in a single request. Items in the request body are created or replaced; mappings not included in the request body are preserved unchanged (this is a merge operation, not a full collection replacement). Each item is validated independently -- valid items are applied and invalid items are returned in the `failed` array. The vendor and region for every item are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`. */
+/** Upserts up to 100 IP-to-cloud-region mappings in a single request. Items in the request body are created or replaced; mappings not included in the request body are preserved unchanged (this is a merge operation, not a full collection replacement). Each item is validated independently -- valid items are applied and invalid items are returned in the `failed` array. The vendor and region for every item are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`. */
 export const bulkPutOriginCloudRegions: API.OperationMethod<
   BulkPutOriginCloudRegionsRequest,
   BulkPutOriginCloudRegionsResponse,
   BulkPutOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c40, 2) as any as S.Schema<BulkPutOriginCloudRegionsRequest>,
-  output: __S(158, __c39, 2) as any as S.Schema<BulkPutOriginCloudRegionsResponse>,
+  input: __S(314, __c39, 2) as any as S.Schema<BulkPutOriginCloudRegionsRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<BulkPutOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -858,15 +1058,15 @@ export const bulkPutOriginCloudRegions: API.OperationMethod<
 }));
 
 export type ClearCacheReserveError = CloudflareOpError;
-/** Start Cache Reserve Clear You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
+/** You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
 export const clearCacheReserve: API.OperationMethod<
   ClearCacheReserveRequest,
   ClearCacheReserveResponse,
   ClearCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<ClearCacheReserveRequest>,
-  output: __S(168, __c42, 0) as any as S.Schema<ClearCacheReserveResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<ClearCacheReserveRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<ClearCacheReserveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -876,15 +1076,15 @@ export const clearCacheReserve: API.OperationMethod<
 }));
 
 export type CreateSmartTieredCacheError = CloudflareOpError;
-/** Create Smart Tiered Cache setting Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
+/** Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
 export const createSmartTieredCache: API.OperationMethod<
   CreateSmartTieredCacheRequest,
   CreateSmartTieredCacheResponse,
   CreateSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<CreateSmartTieredCacheRequest>,
-  output: __S(173, __c43, 1) as any as S.Schema<CreateSmartTieredCacheResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<CreateSmartTieredCacheRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<CreateSmartTieredCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -897,15 +1097,15 @@ export type DeleteOriginCloudRegionError =
   | OriginCloudRegionNotFound
   | Forbidden
   | CloudflareOpError;
-/** Delete an origin cloud region mapping Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted IP on success. Returns 404 if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted. */
+/** Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted IP on success. Returns 404 if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted. */
 export const deleteOriginCloudRegion: API.OperationMethod<
   DeleteOriginCloudRegionRequest,
   DeleteOriginCloudRegionResponse,
   DeleteOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<DeleteOriginCloudRegionRequest>,
-  output: __S(177, __c44, 1) as any as S.Schema<DeleteOriginCloudRegionResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<DeleteOriginCloudRegionRequest>,
+  output: __S(353, __c44, 1) as any as S.Schema<DeleteOriginCloudRegionResponse>,
   errors: [OriginCloudRegionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -915,7 +1115,7 @@ export const deleteOriginCloudRegion: API.OperationMethod<
 }));
 
 export type DeleteSmartTieredCacheError = CloudflareOpError;
-/** Delete Smart Tiered Cache setting Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
+/** Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
 export const deleteSmartTieredCache: API.OperationMethod<
   DeleteSmartTieredCacheRequest,
   DeleteSmartTieredCacheResponse,
@@ -923,7 +1123,7 @@ export const deleteSmartTieredCache: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteSmartTieredCacheRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteSmartTieredCacheResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteSmartTieredCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -933,15 +1133,15 @@ export const deleteSmartTieredCache: API.OperationMethod<
 }));
 
 export type DeleteVariantError = VariantsNotConfigured | Forbidden | CloudflareOpError;
-/** Delete variants setting Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
+/** Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
 export const deleteVariant: API.OperationMethod<
   DeleteVariantRequest,
   DeleteVariantResponse,
   DeleteVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteVariantRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteVariantResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteVariantRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteVariantResponse>,
   errors: [VariantsNotConfigured, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -951,15 +1151,15 @@ export const deleteVariant: API.OperationMethod<
 }));
 
 export type GetCacheReserveError = SettingUnavailableForPlan | Forbidden | CloudflareOpError;
-/** Get Cache Reserve setting Increase cache lifetimes by automatically storing all cacheable files into Cloudflare's persistent object storage buckets. Requires Cache Reserve subscription. Note: using Tiered Cache with Cache Reserve is highly recommended to reduce Reserve operations costs. See the [developer docs](https://developers.cloudflare.com/cache/about/cache-reserve) for more information. */
+/** Increase cache lifetimes by automatically storing all cacheable files into Cloudflare's persistent object storage buckets. Requires Cache Reserve subscription. Note: using Tiered Cache with Cache Reserve is highly recommended to reduce Reserve operations costs. See the [developer docs](https://developers.cloudflare.com/cache/about/cache-reserve) for more information. */
 export const getCacheReserve: API.OperationMethod<
   GetCacheReserveRequest,
   GetCacheReserveResponse,
   GetCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetCacheReserveRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetCacheReserveResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetCacheReserveRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<GetCacheReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -969,15 +1169,15 @@ export const getCacheReserve: API.OperationMethod<
 }));
 
 export type GetOriginCloudRegionError = OriginCloudRegionNotFound | Forbidden | CloudflareOpError;
-/** Get an origin cloud region mapping Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 if the zone has no mappings or if the specified IP has no mapping. */
+/** Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 if the zone has no mappings or if the specified IP has no mapping. */
 export const getOriginCloudRegion: API.OperationMethod<
   GetOriginCloudRegionRequest,
   GetOriginCloudRegionResponse,
   GetOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetOriginCloudRegionRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<GetOriginCloudRegionResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetOriginCloudRegionRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<GetOriginCloudRegionResponse>,
   errors: [OriginCloudRegionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -991,15 +1191,15 @@ export type GetRegionalTieredCacheError =
   | Forbidden
   | Unauthorized
   | CloudflareOpError;
-/** Get Regional Tiered Cache setting Instructs Cloudflare to check a regional hub data center on the way to your upper tier. This can help improve performance for smart and custom tiered cache topologies. */
+/** Instructs Cloudflare to check a regional hub data center on the way to your upper tier. This can help improve performance for smart and custom tiered cache topologies. */
 export const getRegionalTieredCache: API.OperationMethod<
   GetRegionalTieredCacheRequest,
   GetRegionalTieredCacheResponse,
   GetRegionalTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetRegionalTieredCacheRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetRegionalTieredCacheResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetRegionalTieredCacheRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<GetRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden, Unauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1009,15 +1209,15 @@ export const getRegionalTieredCache: API.OperationMethod<
 }));
 
 export type GetSmartTieredCacheError = Forbidden | CloudflareOpError;
-/** Get Smart Tiered Cache setting Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
+/** Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
 export const getSmartTieredCache: API.OperationMethod<
   GetSmartTieredCacheRequest,
   GetSmartTieredCacheResponse,
   GetSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetSmartTieredCacheRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetSmartTieredCacheResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetSmartTieredCacheRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<GetSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1027,15 +1227,15 @@ export const getSmartTieredCache: API.OperationMethod<
 }));
 
 export type GetVariantError = VariantsNotConfigured | Forbidden | CloudflareOpError;
-/** Get variants setting Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
+/** Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
 export const getVariant: API.OperationMethod<
   GetVariantRequest,
   GetVariantResponse,
   GetVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetVariantRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<GetVariantResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetVariantRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<GetVariantResponse>,
   errors: [VariantsNotConfigured, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1045,15 +1245,15 @@ export const getVariant: API.OperationMethod<
 }));
 
 export type InvalidateError = CloudflareOpError;
-/** Invalidate Cached Content Marks cached content as stale in every Cloudflare data center and cache tier, including Cache Reserve. The content stays in cache. The next request for it makes Cloudflare revalidate it with your origin, using the `ETag` and `Last-Modified` values it was cached with: - If your origin answers `304 Not Modified`, Cloudflare serves the cached copy without downloading it again, and `CF-Cache-Status` is `REVALIDATED`. - If your origin sends a full response, Cloudflare serves and caches the new content, and `CF-Cache-Status` is `EXPIRED`. With Tiered Cache, each tier revalidates with the tier above it, so a visitor can see `EXPIRED` even when your origin answered `304`. Until content is revalidated, your `stale-while-revalidate` and `stale-if-error` directives still apply, counted from the time you invalidated it. For example, if your origin fails during revalidation, Cloudflare can keep serving the stale copy for the `stale-if-error` window. ### Invalidate or purge? - **Invalidate** when content may not have changed, for example after a deploy. Unchanged content costs your origin a `304` instead of a full response. That saving needs an origin that sends `ETag` or `Last-Modified` and answers conditional requests. Otherwise, every revalidation downloads the full response. - **Purge**, with `POST /zones/{zone_id}/purge_cache`, when content must not be served again, for example content you removed for legal or security reasons. Invalidating takes the same request bodies as purging, needs the same permission, and counts against the same rate limits. After a broad invalidation, such as `purge_everything`, expect more conditional requests to your origin while visitors request the invalidated content again. ### Choose what to invalidate Send one of these fields in the request body: - `files`: specific URLs. If your cache key includes request headers, send each URL with the header values it was cached with. - `tags`: all content whose `Cache-Tag` response header contains one of the tags. - `hosts`: all content cached for the hostnames. - `prefixes`: all content whose URL starts with one of the prefixes. - `purge_everything`: all cached content in the zone. ### Check the result A `200` response with `success: true` means Cloudflare accepted the request. To check, request an invalidated URL and confirm that the `CF-Cache-Status` response header is `REVALIDATED` or `EXPIRED`. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits). */
+/** Marks cached content as stale in every Cloudflare data center and cache tier, including Cache Reserve. The content stays in cache. The next request for it makes Cloudflare revalidate it with your origin, using the `ETag` and `Last-Modified` values it was cached with: - If your origin answers `304 Not Modified`, Cloudflare serves the cached copy without downloading it again, and `CF-Cache-Status` is `REVALIDATED`. - If your origin sends a full response, Cloudflare serves and caches the new content, and `CF-Cache-Status` is `EXPIRED`. With Tiered Cache, each tier revalidates with the tier above it, so a visitor can see `EXPIRED` even when your origin answered `304`. Until content is revalidated, your `stale-while-revalidate` and `stale-if-error` directives still apply, counted from the time you invalidated it. For example, if your origin fails during revalidation, Cloudflare can keep serving the stale copy for the `stale-if-error` window. */
 export const invalidate: API.OperationMethod<
   InvalidateRequest,
   InvalidateResponse,
   InvalidateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<InvalidateRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<InvalidateResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<InvalidateRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<InvalidateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1063,15 +1263,15 @@ export const invalidate: API.OperationMethod<
 }));
 
 export type InvalidateEnvironmentError = CloudflareOpError;
-/** Invalidate Cached Content by Environment Marks cached content as stale for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/invalidate_cache`: the next request for invalidated content makes Cloudflare revalidate it with your origin, and the request body takes the same fields. Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To delete the content instead, use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`. Invalidating by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits). */
+/** Marks cached content as stale for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/invalidate_cache`: the next request for invalidated content makes Cloudflare revalidate it with your origin, and the request body takes the same fields. Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To delete the content instead, use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`. Invalidating by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments. */
 export const invalidateEnvironment: API.OperationMethod<
   InvalidateEnvironmentRequest,
   InvalidateEnvironmentResponse,
   InvalidateEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<InvalidateEnvironmentRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<InvalidateEnvironmentResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<InvalidateEnvironmentRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<InvalidateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1081,17 +1281,17 @@ export const invalidateEnvironment: API.OperationMethod<
 }));
 
 export type ListOriginCloudRegionsError = Forbidden | CloudflareOpError;
-/** List origin cloud region mappings Returns all IP-to-cloud-region mappings configured for the zone with pagination support. Each mapping tells Cloudflare which cloud vendor and region hosts the origin at that IP, enabling the edge to route via the nearest Tiered Cache upper-tier co-located with that cloud provider. Returns an empty array when no mappings exist. */
+/** Returns all IP-to-cloud-region mappings configured for the zone with pagination support. Each mapping tells Cloudflare which cloud vendor and region hosts the origin at that IP, enabling the edge to route via the nearest Tiered Cache upper-tier co-located with that cloud provider. Returns an empty array when no mappings exist. */
 export const listOriginCloudRegions: API.PaginatedOperationMethod<
   ListOriginCloudRegionsRequest,
   ListOriginCloudRegionsResponse,
   ListOriginCloudRegionsError,
   CloudflareOpContext,
-  CacheSettingsOriginCloudRegionV2Entry
+  OriginCloudRegionsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c14, 0) as any as S.Schema<ListOriginCloudRegionsRequest>,
-    output: __S(59, __c14, 3) as any as S.Schema<ListOriginCloudRegionsResponse>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListOriginCloudRegionsRequest>,
+    output: __S(115, __c14, 3) as any as S.Schema<ListOriginCloudRegionsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1110,15 +1310,15 @@ export const listOriginCloudRegions: API.PaginatedOperationMethod<
 ) as any;
 
 export type OriginCloudRegionsBulkDeleteV1Error = CloudflareOpError;
-/** Batch delete origin cloud region mappings Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently -- successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array. */
+/** Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently -- successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array. */
 export const originCloudRegionsBulkDeleteV1: API.OperationMethod<
   OriginCloudRegionsBulkDeleteV1Request,
   OriginCloudRegionsBulkDeleteV1Response,
   OriginCloudRegionsBulkDeleteV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Request>,
-  output: __S(67, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Response>,
+  input: __S(120, __c15, 0) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Request>,
+  output: __S(131, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1128,15 +1328,15 @@ export const originCloudRegionsBulkDeleteV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsBulkEditV1Error = CloudflareOpError;
-/** Batch create or update origin cloud region mappings Adds or updates up to 100 IP-to-cloud-region mappings in a single request. Each item is validated independently -- valid items are applied and invalid items are returned in the `failed` array. The vendor and region for every item are validated against the list from `GET /zones/{zone_id}/cache/origin_cloud_regions/supported_regions`. */
+/** Adds or updates up to 100 IP-to-cloud-region mappings in a single request. Each item is validated independently -- valid items are applied and invalid items are returned in the `failed` array. The vendor and region for every item are validated against the list from `GET /zones/{zone_id}/cache/origin_cloud_regions/supported_regions`. */
 export const originCloudRegionsBulkEditV1: API.OperationMethod<
   OriginCloudRegionsBulkEditV1Request,
   OriginCloudRegionsBulkEditV1Response,
   OriginCloudRegionsBulkEditV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c17, 2) as any as S.Schema<OriginCloudRegionsBulkEditV1Request>,
-  output: __S(67, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkEditV1Response>,
+  input: __S(138, __c17, 2) as any as S.Schema<OriginCloudRegionsBulkEditV1Request>,
+  output: __S(131, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkEditV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1146,15 +1346,15 @@ export const originCloudRegionsBulkEditV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsCreateV1Error = CloudflareOpError;
-/** Create an origin cloud region mapping Adds a single IP-to-cloud-region mapping for the zone. The IP must be a valid IPv4 or IPv6 address and is normalized to canonical form before storage (RFC 5952 for IPv6). Returns 400 (code 1145) if a mapping for that IP already exists -- use PATCH to update an existing entry. The vendor and region are validated against the list from `GET /zones/{zone_id}/cache/origin_cloud_regions/supported_regions`. */
+/** Adds a single IP-to-cloud-region mapping for the zone. The IP must be a valid IPv4 or IPv6 address and is normalized to canonical form before storage (RFC 5952 for IPv6). Returns 400 (code 1145) if a mapping for that IP already exists -- use PATCH to update an existing entry. The vendor and region are validated against the list from `GET /zones/{zone_id}/cache/origin_cloud_regions/supported_regions`. */
 export const originCloudRegionsCreateV1: API.OperationMethod<
   OriginCloudRegionsCreateV1Request,
   OriginCloudRegionsCreateV1Response,
   OriginCloudRegionsCreateV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<OriginCloudRegionsCreateV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsCreateV1Response>,
+  input: __S(144, __c18, 0) as any as S.Schema<OriginCloudRegionsCreateV1Request>,
+  output: __S(160, __c20, 0) as any as S.Schema<OriginCloudRegionsCreateV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1164,15 +1364,15 @@ export const originCloudRegionsCreateV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsDeleteV1Error = CloudflareOpError;
-/** Delete an origin cloud region mapping Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted entry on success. Returns 404 (code 1163) if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted. */
+/** Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted entry on success. Returns 404 (code 1163) if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted. */
 export const originCloudRegionsDeleteV1: API.OperationMethod<
   OriginCloudRegionsDeleteV1Request,
   OriginCloudRegionsDeleteV1Response,
   OriginCloudRegionsDeleteV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Response>,
+  input: __S(168, __c21, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Request>,
+  output: __S(160, __c20, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1182,15 +1382,15 @@ export const originCloudRegionsDeleteV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsEditV1Error = CloudflareOpError;
-/** Create or update an origin cloud region mapping Adds or updates a single IP-to-cloud-region mapping for the zone. Unlike POST, this operation is idempotent -- if a mapping for the IP already exists it is overwritten. Returns the complete updated list of all mappings for the zone. Returns 403 (code 1164) when the zone has reached the limit of 3,500 IP mappings. */
+/** Adds or updates a single IP-to-cloud-region mapping for the zone. Unlike POST, this operation is idempotent -- if a mapping for the IP already exists it is overwritten. Returns the complete updated list of all mappings for the zone. Returns 403 (code 1164) when the zone has reached the limit of 3,500 IP mappings. */
 export const originCloudRegionsEditV1: API.OperationMethod<
   OriginCloudRegionsEditV1Request,
   OriginCloudRegionsEditV1Response,
   OriginCloudRegionsEditV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<OriginCloudRegionsEditV1Request>,
-  output: __S(93, __c23, 1) as any as S.Schema<OriginCloudRegionsEditV1Response>,
+  input: __S(176, __c22, 0) as any as S.Schema<OriginCloudRegionsEditV1Request>,
+  output: __S(185, __c23, 1) as any as S.Schema<OriginCloudRegionsEditV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1200,15 +1400,15 @@ export const originCloudRegionsEditV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsGetV1Error = CloudflareOpError;
-/** Get an origin cloud region mapping Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 (code 1142) if the zone has no mappings or if the specified IP has no mapping. */
+/** Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 (code 1142) if the zone has no mappings or if the specified IP has no mapping. */
 export const originCloudRegionsGetV1: API.OperationMethod<
   OriginCloudRegionsGetV1Request,
   OriginCloudRegionsGetV1Response,
   OriginCloudRegionsGetV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<OriginCloudRegionsGetV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsGetV1Response>,
+  input: __S(192, __c24, 0) as any as S.Schema<OriginCloudRegionsGetV1Request>,
+  output: __S(160, __c20, 0) as any as S.Schema<OriginCloudRegionsGetV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1218,15 +1418,15 @@ export const originCloudRegionsGetV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsListV1Error = CloudflareOpError;
-/** List origin cloud region mappings Returns all IP-to-cloud-region mappings configured for the zone. Each mapping tells Cloudflare which cloud vendor and region hosts the origin at that IP, enabling the edge to route via the nearest Tiered Cache upper-tier co-located with that cloud provider. Returns an empty array when no mappings exist. */
+/** Returns all IP-to-cloud-region mappings configured for the zone. Each mapping tells Cloudflare which cloud vendor and region hosts the origin at that IP, enabling the edge to route via the nearest Tiered Cache upper-tier co-located with that cloud provider. Returns an empty array when no mappings exist. */
 export const originCloudRegionsListV1: API.OperationMethod<
   OriginCloudRegionsListV1Request,
   OriginCloudRegionsListV1Response,
   OriginCloudRegionsListV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<OriginCloudRegionsListV1Request>,
-  output: __S(93, __c23, 1) as any as S.Schema<OriginCloudRegionsListV1Response>,
+  input: __S(200, __c25, 0) as any as S.Schema<OriginCloudRegionsListV1Request>,
+  output: __S(185, __c23, 1) as any as S.Schema<OriginCloudRegionsListV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1236,15 +1436,15 @@ export const originCloudRegionsListV1: API.OperationMethod<
 }));
 
 export type OriginCloudRegionsSupportedRegionsV1Error = CloudflareOpError;
-/** List supported cloud vendors and regions Returns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled. */
+/** Returns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled. */
 export const originCloudRegionsSupportedRegionsV1: API.OperationMethod<
   OriginCloudRegionsSupportedRegionsV1Request,
   OriginCloudRegionsSupportedRegionsV1Response,
   OriginCloudRegionsSupportedRegionsV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Request>,
-  output: __S(111, __c27, 3) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Response>,
+  input: __S(208, __c26, 0) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Request>,
+  output: __S(219, __c27, 3) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1254,15 +1454,15 @@ export const originCloudRegionsSupportedRegionsV1: API.OperationMethod<
 }));
 
 export type PatchCacheReserveError = SettingUnavailableForPlan | Forbidden | CloudflareOpError;
-/** Change Cache Reserve setting Increase cache lifetimes by automatically storing all cacheable files into Cloudflare's persistent object storage buckets. Requires Cache Reserve subscription. Note: using Tiered Cache with Cache Reserve is highly recommended to reduce Reserve operations costs. See the [developer docs](https://developers.cloudflare.com/cache/about/cache-reserve) for more information. */
+/** Increase cache lifetimes by automatically storing all cacheable files into Cloudflare's persistent object storage buckets. Requires Cache Reserve subscription. Note: using Tiered Cache with Cache Reserve is highly recommended to reduce Reserve operations costs. See the [developer docs](https://developers.cloudflare.com/cache/about/cache-reserve) for more information. */
 export const patchCacheReserve: API.OperationMethod<
   PatchCacheReserveRequest,
   PatchCacheReserveResponse,
   PatchCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<PatchCacheReserveRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<PatchCacheReserveResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<PatchCacheReserveRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<PatchCacheReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1275,15 +1475,15 @@ export type PatchRegionalTieredCacheError =
   | SettingUnavailableForPlan
   | Forbidden
   | CloudflareOpError;
-/** Change Regional Tiered Cache setting Instructs Cloudflare to check a regional hub data center on the way to your upper tier. This can help improve performance for smart and custom tiered cache topologies. */
+/** Instructs Cloudflare to check a regional hub data center on the way to your upper tier. This can help improve performance for smart and custom tiered cache topologies. */
 export const patchRegionalTieredCache: API.OperationMethod<
   PatchRegionalTieredCacheRequest,
   PatchRegionalTieredCacheResponse,
   PatchRegionalTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<PatchRegionalTieredCacheRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<PatchRegionalTieredCacheResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<PatchRegionalTieredCacheRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<PatchRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1293,15 +1493,15 @@ export const patchRegionalTieredCache: API.OperationMethod<
 }));
 
 export type PatchSmartTieredCacheError = Forbidden | CloudflareOpError;
-/** Patch Smart Tiered Cache setting Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
+/** Smart Tiered Cache dynamically selects the single closest upper tier for each of your website's origins with no configuration required, using our in-house performance and routing data. Cloudflare collects latency data for each request to an origin, and uses the latency data to determine how well any upper-tier data center is connected with an origin. As a result, Cloudflare can select the data center with the lowest latency to be the upper-tier for an origin. */
 export const patchSmartTieredCache: API.OperationMethod<
   PatchSmartTieredCacheRequest,
   PatchSmartTieredCacheResponse,
   PatchSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<PatchSmartTieredCacheRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<PatchSmartTieredCacheResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<PatchSmartTieredCacheRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<PatchSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1311,15 +1511,15 @@ export const patchSmartTieredCache: API.OperationMethod<
 }));
 
 export type PatchVariantError = Forbidden | CloudflareOpError;
-/** Change variants setting Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
+/** Variant support enables caching variants of images with certain file extensions in addition to the original. This only applies when the origin server sends the 'Vary: Accept' response header. If the origin server sends 'Vary: Accept' but does not serve the variant requested, the response will not be cached. This will be indicated with BYPASS cache status in the response headers. */
 export const patchVariant: API.OperationMethod<
   PatchVariantRequest,
   PatchVariantResponse,
   PatchVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<PatchVariantRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<PatchVariantResponse>,
+  input: __S(249, __c31, 1) as any as S.Schema<PatchVariantRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<PatchVariantResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1329,15 +1529,15 @@ export const patchVariant: API.OperationMethod<
 }));
 
 export type PurgeCacheError = CloudflareOpError;
-/** Purge Cached Content Deletes cached content in every Cloudflare data center and cache tier, including Cache Reserve. The next request for purged content is a cache `MISS`: Cloudflare fetches the full response from your origin and caches it again. Cloudflare does not serve purged content from cache again, even if your origin is unavailable. To keep content cached and have Cloudflare revalidate it with your origin instead, use `POST /zones/{zone_id}/invalidate_cache`. ### Choose what to purge Send one of these fields in the request body: - `files`: specific URLs. If your cache key includes request headers, send each URL with the header values it was cached with. - `tags`: all content whose `Cache-Tag` response header contains one of the tags. - `hosts`: all content cached for the hostnames. - `prefixes`: all content whose URL starts with one of the prefixes. - `purge_everything`: all cached content in the zone. ### Check the result A `200` response with `success: true` means Cloudflare accepted the request. It does not confirm that any content was cached or removed. To check, request a purged URL and confirm that the `CF-Cache-Status` response header is `MISS`. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits). */
+/** Deletes cached content in every Cloudflare data center and cache tier, including Cache Reserve. The next request for purged content is a cache `MISS`: Cloudflare fetches the full response from your origin and caches it again. Cloudflare does not serve purged content from cache again, even if your origin is unavailable. To keep content cached and have Cloudflare revalidate it with your origin instead, use `POST /zones/{zone_id}/invalidate_cache`. */
 export const purgeCache: API.OperationMethod<
   PurgeCacheRequest,
   PurgeCacheResponse,
   PurgeCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<PurgeCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<PurgeCacheResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<PurgeCacheRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<PurgeCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1347,15 +1547,15 @@ export const purgeCache: API.OperationMethod<
 }));
 
 export type PurgeEnvironmentCacheError = CloudflareOpError;
-/** Purge Cached Content by Environment Deletes cached content for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields. Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`. Purging by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments. ### Availability and limits Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits). */
+/** Deletes cached content for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields. Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`. Purging by URL (`files`) does not work for environments that select requests by IP address, country, ASN, or threat score, and fails with error `1136`. Use `tags`, `hosts`, `prefixes`, or `purge_everything` for those environments. */
 export const purgeEnvironmentCache: API.OperationMethod<
   PurgeEnvironmentCacheRequest,
   PurgeEnvironmentCacheResponse,
   PurgeEnvironmentCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<PurgeEnvironmentCacheRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<PurgeEnvironmentCacheResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<PurgeEnvironmentCacheRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<PurgeEnvironmentCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1365,15 +1565,15 @@ export const purgeEnvironmentCache: API.OperationMethod<
 }));
 
 export type PutOriginCloudRegionError = Forbidden | CloudflareOpError;
-/** Create or replace an origin cloud region mapping Creates a new IP-to-cloud-region mapping or replaces the existing mapping for the specified IP. PUT is idempotent -- calling it repeatedly with the same body produces the same result. The IP path parameter is normalized to canonical form (RFC 5952 for IPv6) before storage. The vendor and region are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`. Returns 400 if the `origin_ip` in the body does not match the URL path parameter. Returns 403 (code 1164) when the zone has reached the limit of 3,500 IP mappings. */
+/** Creates a new IP-to-cloud-region mapping or replaces the existing mapping for the specified IP. PUT is idempotent -- calling it repeatedly with the same body produces the same result. The IP path parameter is normalized to canonical form (RFC 5952 for IPv6) before storage. The vendor and region are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`. Returns 400 if the `origin_ip` in the body does not match the URL path parameter. Returns 403 (code 1164) when the zone has reached the limit of 3,500 IP mappings. */
 export const putOriginCloudRegion: API.OperationMethod<
   PutOriginCloudRegionRequest,
   PutOriginCloudRegionResponse,
   PutOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<PutOriginCloudRegionRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<PutOriginCloudRegionResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<PutOriginCloudRegionRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<PutOriginCloudRegionResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1383,15 +1583,15 @@ export const putOriginCloudRegion: API.OperationMethod<
 }));
 
 export type StatusCacheReserveError = CloudflareOpError;
-/** Get Cache Reserve Clear You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
+/** You can use Cache Reserve Clear to clear your Cache Reserve, but you must first disable Cache Reserve. In most cases, this will be accomplished within 24 hours. You cannot re-enable Cache Reserve while this process is ongoing. Keep in mind that you cannot undo or cancel this operation. */
 export const statusCacheReserve: API.OperationMethod<
   StatusCacheReserveRequest,
   StatusCacheReserveResponse,
   StatusCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<StatusCacheReserveRequest>,
-  output: __S(168, __c42, 0) as any as S.Schema<StatusCacheReserveResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<StatusCacheReserveRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<StatusCacheReserveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1401,15 +1601,15 @@ export const statusCacheReserve: API.OperationMethod<
 }));
 
 export type SupportedRegionsOriginCloudRegionError = CloudflareOpError;
-/** List supported cloud vendors and regions Returns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled. */
+/** Returns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled. */
 export const supportedRegionsOriginCloudRegion: API.OperationMethod<
   SupportedRegionsOriginCloudRegionRequest,
   SupportedRegionsOriginCloudRegionResponse,
   SupportedRegionsOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<SupportedRegionsOriginCloudRegionRequest>,
-  output: __S(111, __c27, 3) as any as S.Schema<SupportedRegionsOriginCloudRegionResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<SupportedRegionsOriginCloudRegionRequest>,
+  output: __S(219, __c27, 3) as any as S.Schema<SupportedRegionsOriginCloudRegionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1443,6 +1643,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          editable: S.Boolean,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSmartTieredCacheResponse" });
@@ -1477,19 +1678,6 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.String,
-          editable: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCacheReserveResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           originIP: S.String.pipe(T.Label()),
         })
@@ -1504,20 +1692,20 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetOriginCloudRegionRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           originIp: S.String.pipe(T.Body("origin_ip")),
           region: S.String,
           vendor: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOriginCloudRegionResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1535,7 +1723,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRegionalTieredCacheRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1553,7 +1741,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetSmartTieredCacheRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1565,31 +1753,37 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetVariantRequest" });
   }
 }
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avif: S.optional(S.NullOr(__S(152, __c38, 0))),
-          bmp: S.optional(S.NullOr(__S(152, __c38, 0))),
-          gif: S.optional(S.NullOr(__S(152, __c38, 0))),
-          jp2: S.optional(S.NullOr(__S(152, __c38, 0))),
-          jpeg: S.optional(S.NullOr(__S(152, __c38, 0))),
-          jpg: S.optional(S.NullOr(__S(152, __c38, 0))),
-          jpg2: S.optional(S.NullOr(__S(152, __c38, 0))),
-          png: S.optional(S.NullOr(__S(152, __c38, 0))),
-          tif: S.optional(S.NullOr(__S(152, __c38, 0))),
-          tiff: S.optional(S.NullOr(__S(152, __c38, 0))),
-          webp: S.optional(S.NullOr(__S(152, __c38, 0))),
+          avif: S.optional(S.NullOr(__S(72, __c9, 0))),
+          bmp: S.optional(S.NullOr(__S(72, __c9, 0))),
+          gif: S.optional(S.NullOr(__S(72, __c9, 0))),
+          jp2: S.optional(S.NullOr(__S(72, __c9, 0))),
+          jpeg: S.optional(S.NullOr(__S(72, __c9, 0))),
+          jpg: S.optional(S.NullOr(__S(72, __c9, 0))),
+          jpg2: S.optional(S.NullOr(__S(72, __c9, 0))),
+          png: S.optional(S.NullOr(__S(72, __c9, 0))),
+          tif: S.optional(S.NullOr(__S(72, __c9, 0))),
+          tiff: S.optional(S.NullOr(__S(72, __c9, 0))),
+          webp: S.optional(S.NullOr(__S(72, __c9, 0))),
         }),
-      ).annotate({ identifier: "CacheSettingsVariantsValue" });
+      ).annotate({ identifier: "VariantsGetResponseValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(40, __c10, 0),
           editable: S.Boolean,
+          value: __S(80, __c10, 0),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetVariantResponse" });
   }
@@ -1600,11 +1794,11 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(152, __c38, 0)),
-          hosts: S.optional(__S(152, __c38, 0)),
-          prefixes: S.optional(__S(152, __c38, 0)),
+          tags: S.optional(__S(72, __c9, 0)),
+          hosts: S.optional(__S(72, __c9, 0)),
+          prefixes: S.optional(__S(72, __c9, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(152, __c38, 0)),
+          files: S.optional(__S(99, __c12, 3)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/invalidate_cache", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1614,6 +1808,19 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(96, __c12, 0)),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InvalidateRequestFilesCachePurgeSingleFileWithURLAndHeadersItem" });
+    case 2:
+      return S.Array(__S(97, __c12, 1));
+    case 3:
+      return S.Union([__S(72, __c9, 0), __S(98, __c12, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1628,11 +1835,11 @@ function __c13(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(152, __c38, 0)),
-          hosts: S.optional(__S(152, __c38, 0)),
-          prefixes: S.optional(__S(152, __c38, 0)),
+          tags: S.optional(__S(72, __c9, 0)),
+          hosts: S.optional(__S(72, __c9, 0)),
+          prefixes: S.optional(__S(72, __c9, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(152, __c38, 0)),
+          files: S.optional(__S(99, __c12, 3)),
         })
           .pipe(
             T.Http({
@@ -1660,18 +1867,18 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           originIp: S.String.pipe(T.Body("origin_ip")),
           region: S.String,
           vendor: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2Entry" });
+      ).annotate({ identifier: "OriginCloudRegionsListResultItem" });
     case 2:
-      return S.Array(__S(57, __c14, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(58, __c14, 2).pipe(T.EnvelopePayload()),
+          result: __S(114, __c14, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOriginCloudRegionsResponse" });
@@ -1683,7 +1890,6 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(152, __c38, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1701,28 +1907,28 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(S.String)),
           originIp: S.String.pipe(T.Body("origin-ip")),
+          error: S.optional(S.NullOr(S.String)),
           region: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionBatchItemResult" });
+      ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1ResponseValueFailedItem" });
     case 1:
-      return S.Array(__S(64, __c16, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(65, __c16, 1),
-          succeeded: __S(65, __c16, 1),
+          failed: __S(129, __c16, 1),
+          succeeded: __S(129, __c16, 1),
         }),
       ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1ResponseValue" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          editable: S.Boolean,
           id: S.String,
+          editable: S.Boolean,
+          value: __S(130, __c16, 2),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(66, __c16, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1Response" });
   }
@@ -1736,14 +1942,14 @@ function __c17(j: number): any {
           region: S.String,
           vendor: S.String,
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionRequest" });
+      ).annotate({ identifier: "OriginCloudRegionsBulkEditV1RequestBodyItem" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(69, __c17, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1782,12 +1988,12 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           originIp: S.String.pipe(T.Body("origin-ip")),
           region: S.String,
           vendor: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionEntry" });
+      ).annotate({ identifier: "OriginCloudRegionsCreateV1ResponseValue" });
   }
 }
 function __c20(j: number): any {
@@ -1795,10 +2001,10 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.Boolean,
           id: S.String,
+          editable: S.Boolean,
+          value: __S(152, __c19, 0),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(76, __c19, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsCreateV1Response" });
   }
@@ -1846,14 +2052,14 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(76, __c19, 0));
+      return S.Array(__S(152, __c19, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          editable: S.Boolean,
           id: S.String,
+          editable: S.Boolean,
+          value: __S(184, __c23, 0),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(92, __c23, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsEditV1Response" });
   }
@@ -1919,18 +2125,18 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          upperTierColos: __S(152, __c38, 0).pipe(T.Body("upper_tier_colos")),
+          upperTierColos: __S(72, __c9, 0).pipe(T.Body("upper_tier_colos")),
         }),
-      ).annotate({ identifier: "CacheSettingsSupportedCloudRegion" });
+      ).annotate({ identifier: "OriginCloudRegionsSupportedRegionsV1ResponseVendorsValueItem" });
     case 1:
-      return S.Array(__S(108, __c27, 0));
+      return S.Array(__S(216, __c27, 0));
     case 2:
-      return S.Record(S.String, __S(109, __c27, 1));
+      return S.Record(S.String, __S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           obtainedCodes: S.Boolean.pipe(T.Body("obtained_codes")),
-          vendors: __S(110, __c27, 2),
+          vendors: __S(218, __c27, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsSupportedRegionsV1Response" });
   }
@@ -1991,8 +2197,24 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          avif: S.optional(__S(72, __c9, 0)),
+          bmp: S.optional(__S(72, __c9, 0)),
+          gif: S.optional(__S(72, __c9, 0)),
+          jp2: S.optional(__S(72, __c9, 0)),
+          jpeg: S.optional(__S(72, __c9, 0)),
+          jpg: S.optional(__S(72, __c9, 0)),
+          jpg2: S.optional(__S(72, __c9, 0)),
+          png: S.optional(__S(72, __c9, 0)),
+          tif: S.optional(__S(72, __c9, 0)),
+          tiff: S.optional(__S(72, __c9, 0)),
+          webp: S.optional(__S(72, __c9, 0)),
+        }),
+      ).annotate({ identifier: "VariantsEditRequestValue" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(40, __c10, 0),
+          value: __S(248, __c31, 0),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/cache/variants", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2005,11 +2227,11 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(152, __c38, 0)),
-          hosts: S.optional(__S(152, __c38, 0)),
-          prefixes: S.optional(__S(152, __c38, 0)),
+          tags: S.optional(__S(72, __c9, 0)),
+          hosts: S.optional(__S(72, __c9, 0)),
+          prefixes: S.optional(__S(72, __c9, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(152, __c38, 0)),
+          files: S.optional(__S(99, __c12, 3)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/purge_cache", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2023,11 +2245,11 @@ function __c33(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(152, __c38, 0)),
-          hosts: S.optional(__S(152, __c38, 0)),
-          prefixes: S.optional(__S(152, __c38, 0)),
+          tags: S.optional(__S(72, __c9, 0)),
+          hosts: S.optional(__S(72, __c9, 0)),
+          prefixes: S.optional(__S(72, __c9, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(152, __c38, 0)),
+          files: S.optional(__S(99, __c12, 3)),
         })
           .pipe(
             T.Http({
@@ -2100,7 +2322,6 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(152, __c38, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2116,32 +2337,26 @@ function __c37(j: number): any {
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(S.String)),
           originIp: S.String.pipe(T.Body("origin_ip")),
+          error: S.optional(S.NullOr(S.String)),
           region: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2BatchItemResult" });
+      ).annotate({ identifier: "OriginCloudRegionsBulkDeleteResponseFailedItem" });
     case 1:
-      return S.Array(__S(156, __c39, 0));
+      return S.Array(__S(304, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(157, __c39, 1),
-          succeeded: __S(157, __c39, 1),
+          failed: __S(305, __c38, 1),
+          succeeded: __S(305, __c38, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2150,14 +2365,14 @@ function __c40(j: number): any {
           region: S.String,
           vendor: S.String,
         }),
-      ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2Request" });
+      ).annotate({ identifier: "OriginCloudRegionsBulkUpdateRequestBodyItem" });
     case 1:
-      return S.Array(__S(160, __c40, 0));
+      return S.Array(__S(312, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(161, __c40, 1).pipe(T.HttpBody()),
+          body: __S(313, __c39, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2170,7 +2385,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "BulkPutOriginCloudRegionsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2188,21 +2403,21 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ClearCacheReserveRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          endTs: S.optional(S.NullOr(S.String).pipe(T.Body("end_ts"))),
           startTs: S.String.pipe(T.Body("start_ts")),
           state: S.String,
+          endTs: S.optional(S.NullOr(S.String).pipe(T.Body("end_ts"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ClearCacheReserveResponse" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2219,12 +2434,17 @@ function __c43(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSmartTieredCacheRequest" });
-    case 1:
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
           value: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSmartTieredCacheResponse" });
   }

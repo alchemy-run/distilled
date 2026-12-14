@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsCreateForAccountResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -13,7 +13,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsCreateForAccountResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -23,7 +23,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsCreateForZoneResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -33,7 +33,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsCreateForZoneResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -43,7 +43,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetForAccountResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -53,7 +53,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetForAccountResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -63,7 +63,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetForZoneResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -73,7 +73,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetForZoneResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -83,7 +83,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateForAccountResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -93,7 +93,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateForAccountResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -103,7 +103,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateForZoneResultSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -113,7 +113,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateForZoneResultSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -123,7 +123,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsListForAccountResultItemSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -133,7 +133,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppResponseSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsListForAccountResultItemSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -143,7 +143,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/domain",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsListForZoneResultItemSaaSApplication/members/domain",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -153,7 +153,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessAppsSaaSApplication/members/session_duration",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsListForZoneResultItemSaaSApplication/members/session_duration",
       "value": {
         "target": "smithy.api#String",
         "traits": {

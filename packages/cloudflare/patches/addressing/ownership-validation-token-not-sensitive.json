@@ -11,15 +11,15 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.addressing#AddressingIpamPrefixes/members/ownership_validation_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.addressing#PrefixesListResultItem/members/ownership_validation_token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.addressing#PatchPrefixResponse/members/ownership_validation_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.addressing#PrefixesEditResponse/members/ownership_validation_token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.addressing#ValidatePrefixResponse/members/ownership_validation_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.addressing#PrefixesValidateResponse/members/ownership_validation_token/traits/smithy.api#sensitive"
     }
   ]
 }

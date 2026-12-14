@@ -38,9 +38,13 @@ export interface DeleteOriginTlsComplianceModeRequest {
   /** Identifier. */
   zoneId: string;
 }
+export type DeleteResponseId = "origin_tls_compliance_modes";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteOriginTlsComplianceModeResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: DeleteResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
@@ -48,41 +52,61 @@ export interface GetOriginTlsComplianceModeRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
-export type CacheSettingsOriginTlsComplianceModesValue = Array<string>;
+export type GetResponseId = "origin_tls_compliance_modes";
+export type GetResponseValueList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetOriginTlsComplianceModeResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: GetResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: GetResponseValueList;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginTlsComplianceModesValue;
 }
+export type EditRequestValueList = Array<string>;
 export interface PatchOriginTlsComplianceModeRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsOriginTlsComplianceModesValue;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: EditRequestValueList;
 }
+export type EditResponseId = "origin_tls_compliance_modes";
+export type EditResponseValueList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchOriginTlsComplianceModeResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: EditResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: EditResponseValueList;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginTlsComplianceModesValue;
 }
+export type UpdateRequestValueList = Array<string>;
 export interface PutOriginTlsComplianceModeRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsOriginTlsComplianceModesValue;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: UpdateRequestValueList;
 }
+export type UpdateResponseId = "origin_tls_compliance_modes";
+export type UpdateResponseValueList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutOriginTlsComplianceModeResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** The identifier of the caching setting. */
+  id: UpdateResponseId;
+  /** Whether the setting is editable. */
+  editable: boolean;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: UpdateResponseValueList;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginTlsComplianceModesValue;
 }
 export type DeleteOriginTlsComplianceModeError = CloudflareOpError;
-/** Delete Origin TLS Compliance Modes setting Delete the Origin TLS Compliance Modes setting for the zone, removing any configured compliance constraint. After deletion, Cloudflare's default behavior applies (no compliance filtering of the key-exchange algorithm list sent to the origin). */
+/** Delete the Origin TLS Compliance Modes setting for the zone, removing any configured compliance constraint. After deletion, Cloudflare's default behavior applies (no compliance filtering of the key-exchange algorithm list sent to the origin). */
 export const deleteOriginTlsComplianceMode: API.OperationMethod<
   DeleteOriginTlsComplianceModeRequest,
   DeleteOriginTlsComplianceModeResponse,
@@ -100,7 +124,7 @@ export const deleteOriginTlsComplianceMode: API.OperationMethod<
 }));
 
 export type GetOriginTlsComplianceModeError = CloudflareOpError;
-/** Get Origin TLS Compliance Modes setting Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. The value is a list of named compliance modes (currently `fips` and `pqh`). Multiple modes are combined as the intersection of their permitted algorithm lists. An empty list (or no rule configured) means no compliance constraint is applied. */
+/** Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. The value is a list of named compliance modes (currently `fips` and `pqh`). Multiple modes are combined as the intersection of their permitted algorithm lists. An empty list (or no rule configured) means no compliance constraint is applied. */
 export const getOriginTlsComplianceMode: API.OperationMethod<
   GetOriginTlsComplianceModeRequest,
   GetOriginTlsComplianceModeResponse,
@@ -118,7 +142,7 @@ export const getOriginTlsComplianceMode: API.OperationMethod<
 }));
 
 export type PatchOriginTlsComplianceModeError = CloudflareOpError;
-/** Change Origin TLS Compliance Modes setting Update the set of TLS compliance modes for the zone. PATCH performs a full replace of the modes list, not a merge -- the request body is treated as the complete new list, and any modes not present in it are removed. (To remove a single mode from an existing configuration, send the updated list without it.) The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
+/** Update the set of TLS compliance modes for the zone. PATCH performs a full replace of the modes list, not a merge -- the request body is treated as the complete new list, and any modes not present in it are removed. (To remove a single mode from an existing configuration, send the updated list without it.) The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
 export const patchOriginTlsComplianceMode: API.OperationMethod<
   PatchOriginTlsComplianceModeRequest,
   PatchOriginTlsComplianceModeResponse,
@@ -136,7 +160,7 @@ export const patchOriginTlsComplianceMode: API.OperationMethod<
 }));
 
 export type PutOriginTlsComplianceModeError = CloudflareOpError;
-/** Replace Origin TLS Compliance Modes setting Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge -- any modes not present in the request body are removed. The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
+/** Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge -- any modes not present in the request body are removed. The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
 export const putOriginTlsComplianceMode: API.OperationMethod<
   PutOriginTlsComplianceModeRequest,
   PutOriginTlsComplianceModeResponse,
@@ -174,6 +198,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          editable: S.Boolean,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteOriginTlsComplianceModeResponse" });
@@ -205,8 +230,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          editable: S.Boolean,
           value: __S(4, __c2, 0),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOriginTlsComplianceModeResponse" });
   }

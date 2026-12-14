@@ -2,9 +2,24 @@
   "description": "Align custom_certificates#PrioritizeUpdate with distilled cloudflare/custom-certificates putPrioritize",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_certificates#PrioritizeUpdate",
+      "path": "/shapes/com.cloudflare.custom_certificates#PutPrioritize"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_certificates#PrioritizeUpdateRequest",
+      "path": "/shapes/com.cloudflare.custom_certificates#PutPrioritizeRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.custom_certificates#PutPrioritize/input/target",
       "value": "com.cloudflare.custom_certificates#PutPrioritizeRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_certificates#PrioritizeUpdateResponse",
+      "path": "/shapes/com.cloudflare.custom_certificates#PutPrioritizeResponse"
     },
     {
       "op": "replace",

@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.iam#UpdateUserGroupRequestPoliciesItem/members/id/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.iam#UserGroupsUpdateRequestPoliciesItem/members/id/traits/smithy.api#required"
     }
   ]
 }

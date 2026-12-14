@@ -217,62 +217,66 @@ export class ZonePurged
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface ApiShieldLabelRequest {
-  description?: string | undefined;
-  metadata?: unknown | undefined;
+export interface LabelsUserBulkCreateRequestBodyItem {
+  /** The name of the label */
   name: string;
+  /** The description of the label */
+  description?: string | undefined;
+  /** Metadata for the label */
+  metadata?: unknown | undefined;
 }
-export type BulkCreateLabelUsersRequestBodyList = Array<ApiShieldLabelRequest>;
+export type LabelsUserBulkCreateRequestBodyList = Array<LabelsUserBulkCreateRequestBodyItem>;
 export interface BulkCreateLabelUsersRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkCreateLabelUsersRequestBodyList;
+  body: LabelsUserBulkCreateRequestBodyList;
 }
-/** * `user` - label is owned by the user * `managed` - label is owned by cloudflare */
-export type ApiShieldLabelSource = "user" | "managed";
-export interface ApiShieldLabel {
+export type LabelsUserBulkCreateResultItemSource = "user" | "managed";
+export interface LabelsUserBulkCreateResultItem {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserBulkCreateResultItemSource;
 }
-export type BulkCreateLabelUsersResponseBodyList = Array<ApiShieldLabel>;
+export type LabelsUserBulkCreateResultList = Array<LabelsUserBulkCreateResultItem>;
 export interface BulkCreateLabelUsersResponse {
-  result: BulkCreateLabelUsersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: LabelsUserBulkCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** List of managed label names. */
-export type BulkCreateOperationLabelsRequestManagedLabelsList = Array<string>;
-export interface BulkCreateOperationLabelsRequestManaged {
+export type OperationsLabelsBulkCreateRequestSelectorIncludeOperationIdsList = Array<string>;
+export interface OperationsLabelsBulkCreateRequestSelectorInclude {
+  operationIds: OperationsLabelsBulkCreateRequestSelectorIncludeOperationIdsList;
+}
+export interface OperationsLabelsBulkCreateRequestSelector {
+  include: OperationsLabelsBulkCreateRequestSelectorInclude;
+}
+export type OperationsLabelsBulkCreateRequestManagedLabelsList = Array<string>;
+export interface OperationsLabelsBulkCreateRequestManaged {
   /** List of managed label names. */
-  labels?: BulkCreateOperationLabelsRequestManagedLabelsList | undefined;
+  labels?: OperationsLabelsBulkCreateRequestManagedLabelsList | undefined;
 }
-export type ApiShieldOperationIdSelectorIncludeOperationIdsList = Array<string>;
-export interface ApiShieldOperationIdSelectorInclude {
-  operationIds: ApiShieldOperationIdSelectorIncludeOperationIdsList;
-}
-/** Operation IDs selector */
-export interface ApiShieldOperationIdSelector {
-  include: ApiShieldOperationIdSelectorInclude;
-}
-/** List of user label names. */
-export type BulkCreateOperationLabelsRequestUserLabelsList = Array<string>;
-export interface BulkCreateOperationLabelsRequestUser {
+export type OperationsLabelsBulkCreateRequestUserLabelsList = Array<string>;
+export interface OperationsLabelsBulkCreateRequestUser {
   /** List of user label names. */
-  labels?: BulkCreateOperationLabelsRequestUserLabelsList | undefined;
+  labels?: OperationsLabelsBulkCreateRequestUserLabelsList | undefined;
 }
 export interface BulkCreateOperationLabelsRequest {
   /** Identifier. */
   zoneId: string;
-  managed?: BulkCreateOperationLabelsRequestManaged | undefined;
-  selector: ApiShieldOperationIdSelector;
-  user?: BulkCreateOperationLabelsRequestUser | undefined;
+  /** Operation IDs selector */
+  selector: OperationsLabelsBulkCreateRequestSelector;
+  managed?: OperationsLabelsBulkCreateRequestManaged | undefined;
+  user?: OperationsLabelsBulkCreateRequestUser | undefined;
 }
-/** The HTTP method used to access the endpoint. */
-export type ApiShieldMethod =
+export type OperationsLabelsBulkCreateResultItemMethod =
   | "GET"
   | "POST"
   | "HEAD"
@@ -282,328 +286,621 @@ export type ApiShieldMethod =
   | "CONNECT"
   | "PATCH"
   | "TRACE";
-export type ApiShieldOperationWithLabelsOnlyLabelsList = Array<ApiShieldLabel>;
-export interface ApiShieldOperationWithLabelsOnly {
-  endpoint: string;
-  host: string;
-  method: ApiShieldMethod;
+export type OperationsLabelsBulkCreateResultItemLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsBulkCreateResultItemLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
   lastUpdated: string;
-  operationId: string;
-  labels?: ApiShieldOperationWithLabelsOnlyLabelsList | null | undefined;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsBulkCreateResultItemLabelsItemSource;
 }
-export type BulkCreateOperationLabelsResponseBodyList = Array<ApiShieldOperationWithLabelsOnly>;
+export type OperationsLabelsBulkCreateResultItemLabelsList =
+  Array<OperationsLabelsBulkCreateResultItemLabelsItem>;
+export interface OperationsLabelsBulkCreateResultItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsBulkCreateResultItemMethod;
+  /** UUID. */
+  operationId: string;
+  labels?: OperationsLabelsBulkCreateResultItemLabelsList | null | undefined;
+}
+export type OperationsLabelsBulkCreateResultList = Array<OperationsLabelsBulkCreateResultItem>;
 export interface BulkCreateOperationLabelsResponse {
-  result: BulkCreateOperationLabelsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OperationsLabelsBulkCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ApiShieldBasicOperation {
+export type OperationsBulkCreateRequestBodyItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export interface OperationsBulkCreateRequestBodyItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
   endpoint: string;
+  /** RFC3986-compliant host. */
   host: string;
-  method: ApiShieldMethod | (string & {});
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsBulkCreateRequestBodyItemMethod | (string & {});
 }
-export type BulkCreateOperationsRequestBodyList = Array<ApiShieldBasicOperation>;
+export type OperationsBulkCreateRequestBodyList = Array<OperationsBulkCreateRequestBodyItem>;
 export interface BulkCreateOperationsRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkCreateOperationsRequestBodyList;
+  body: OperationsBulkCreateRequestBodyList;
 }
-export interface ApiShieldOperationFeatureThresholdsThresholds {
+export type OperationsBulkCreateResultItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds {
+  /** The total number of auth-ids seen across this calculation. */
   authIdTokens?: number | null | undefined;
+  /** The number of data points used for the threshold suggestion calculation. */
   dataPoints?: number | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The p50 quantile of requests (in period_seconds). */
   p50?: number | null | undefined;
+  /** The p90 quantile of requests (in period_seconds). */
   p90?: number | null | undefined;
+  /** The p99 quantile of requests (in period_seconds). */
   p99?: number | null | undefined;
+  /** The period over which this threshold is suggested. */
   periodSeconds?: number | null | undefined;
+  /** The estimated number of requests covered by these calculations. */
   requests?: number | null | undefined;
+  /** The suggested threshold in requests done by the same auth_id or period_seconds. */
   suggestedThreshold?: number | null | undefined;
 }
-export interface ApiShieldOperationFeatureThresholds {
-  thresholds?: ApiShieldOperationFeatureThresholdsThresholds | null | undefined;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds {
+  thresholds?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds
+    | null
+    | undefined;
 }
-/** An array containing the learned parameter schemas. */
-export type ApiShieldParameterSchemasDefinitionParametersList = Array<unknown>;
-/** An operation schema object containing a response. */
-export interface ApiShieldParameterSchemasDefinition {
+export type OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList =
+  Array<unknown>;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas {
   /** An array containing the learned parameter schemas. */
-  parameters?: ApiShieldParameterSchemasDefinitionParametersList | null | undefined;
+  parameters?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList
+    | null
+    | undefined;
   /** An empty response object. This field is required to yield a valid operation schema. */
   responses?: unknown | null | undefined;
 }
-export interface ApiShieldOperationFeatureParameterSchemasParameterSchemas {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas {
   lastUpdated?: string | null | undefined;
-  parameterSchemas?: ApiShieldParameterSchemasDefinition | null | undefined;
+  /** An operation schema object containing a response. */
+  parameterSchemas?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas
+    | null
+    | undefined;
 }
-export interface ApiShieldOperationFeatureParameterSchemas {
-  parameterSchemas: ApiShieldOperationFeatureParameterSchemasParameterSchemas;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemas {
+  parameterSchemas: OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas;
 }
-/** API Routing settings on endpoint. */
-export interface ApiShieldOperationFeatureApiRoutingApiRouting {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting {
   lastUpdated?: string | null | undefined;
   /** Target route. */
   route?: string | null | undefined;
 }
-export interface ApiShieldOperationFeatureApiRouting {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting {
   /** API Routing settings on endpoint. */
-  apiRouting?: ApiShieldOperationFeatureApiRoutingApiRouting | null | undefined;
+  apiRouting?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting
+    | null
+    | undefined;
 }
-/** Upper and lower bound for percentile estimate */
-export interface ApiShieldConfidenceIntervalsBounds {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90 {
   /** Lower bound for percentile estimate */
   lower?: number | null | undefined;
   /** Upper bound for percentile estimate */
   upper?: number | null | undefined;
 }
-export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals {
-  p90?: ApiShieldConfidenceIntervalsBounds | null | undefined;
-  p95?: ApiShieldConfidenceIntervalsBounds | null | undefined;
-  p99?: ApiShieldConfidenceIntervalsBounds | null | undefined;
+export type OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP95 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP99 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals {
+  /** Upper and lower bound for percentile estimate */
+  p90?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90
+    | null
+    | undefined;
+  /** Upper and lower bound for percentile estimate */
+  p95?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90
+    | null
+    | undefined;
+  /** Upper and lower bound for percentile estimate */
+  p99?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90
+    | null
+    | undefined;
 }
-export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold {
   confidenceIntervals?:
-    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals
     | null
     | undefined;
   /** Suggested threshold. */
   mean?: number | null | undefined;
 }
-export interface ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals {
   lastUpdated?: string | null | undefined;
   suggestedThreshold?:
-    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold
     | null
     | undefined;
 }
-export interface ApiShieldOperationFeatureConfidenceIntervals {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals {
   confidenceIntervals?:
-    | ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals
     | null
     | undefined;
 }
-/** Schema active on endpoint. */
-export interface ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema {
-  createdAt?: string | null | undefined;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema {
+  /** UUID. */
   id?: string | null | undefined;
+  createdAt?: string | null | undefined;
   /** Schema file name. */
   name?: string | null | undefined;
 }
-/** Action taken on requests failing validation. */
-export type ApiShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+export type OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
   | "none"
   | "log"
   | "block";
-export interface ApiShieldOperationFeatureSchemaInfoSchemaInfo {
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo {
   /** Schema active on endpoint. */
-  activeSchema?: ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema | null | undefined;
+  activeSchema?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema
+    | null
+    | undefined;
   /** Action taken on requests failing validation. */
   mitigationAction?:
-    | ApiShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
     | null
     | undefined;
 }
-export interface ApiShieldOperationFeatureSchemaInfo {
-  schemaInfo?: ApiShieldOperationFeatureSchemaInfoSchemaInfo | null | undefined;
+export interface OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfo {
+  schemaInfo?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo
+    | null
+    | undefined;
 }
-export type ApiShieldOperationFeatures =
-  | ApiShieldOperationFeatureThresholds
-  | ApiShieldOperationFeatureParameterSchemas
-  | ApiShieldOperationFeatureApiRouting
-  | ApiShieldOperationFeatureConfidenceIntervals
-  | ApiShieldOperationFeatureSchemaInfo;
-export interface ApiShieldOperation {
+export type OperationsBulkCreateResultItemFeatures =
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemas
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfo;
+export interface OperationsBulkCreateResultItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
   endpoint: string;
+  /** RFC3986-compliant host. */
   host: string;
-  method: ApiShieldMethod;
   lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsBulkCreateResultItemMethod;
+  /** UUID. */
   operationId: string;
-  features?: ApiShieldOperationFeatures | null | undefined;
+  features?: OperationsBulkCreateResultItemFeatures | null | undefined;
 }
-export type BulkCreateOperationsResponseBodyList = Array<ApiShieldOperation>;
+export type OperationsBulkCreateResultList = Array<OperationsBulkCreateResultItem>;
 export interface BulkCreateOperationsResponse {
-  result: BulkCreateOperationsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OperationsBulkCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type BulkDeleteLabelUsersRequestBodyList = Array<string>;
 export interface BulkDeleteLabelUsersRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkDeleteLabelUsersRequestBodyList;
 }
-export type BulkDeleteLabelUsersResponseBodyList = Array<ApiShieldLabel>;
+export type LabelsUserBulkDeleteResultItemSource = "user" | "managed";
+export interface LabelsUserBulkDeleteResultItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
+  lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserBulkDeleteResultItemSource;
+}
+export type LabelsUserBulkDeleteResultList = Array<LabelsUserBulkDeleteResultItem>;
 export interface BulkDeleteLabelUsersResponse {
-  result: BulkDeleteLabelUsersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: LabelsUserBulkDeleteResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-/** List of managed label names. */
-export type BulkDeleteOperationLabelsRequestManagedLabelsList = Array<string>;
-export interface BulkDeleteOperationLabelsRequestManaged {
-  /** List of managed label names. */
-  labels?: BulkDeleteOperationLabelsRequestManagedLabelsList | undefined;
-}
-/** List of user label names. */
-export type BulkDeleteOperationLabelsRequestUserLabelsList = Array<string>;
-export interface BulkDeleteOperationLabelsRequestUser {
-  /** List of user label names. */
-  labels?: BulkDeleteOperationLabelsRequestUserLabelsList | undefined;
 }
 export interface BulkDeleteOperationLabelsRequest {
   /** Identifier. */
   zoneId: string;
-  managed?: BulkDeleteOperationLabelsRequestManaged | undefined;
-  selector: ApiShieldOperationIdSelector;
-  user?: BulkDeleteOperationLabelsRequestUser | undefined;
 }
-export type BulkDeleteOperationLabelsResponseBodyList = Array<ApiShieldOperationWithLabelsOnly>;
+export type OperationsLabelsBulkDeleteResultItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsLabelsBulkDeleteResultItemLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsBulkDeleteResultItemLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
+  lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsBulkDeleteResultItemLabelsItemSource;
+}
+export type OperationsLabelsBulkDeleteResultItemLabelsList =
+  Array<OperationsLabelsBulkDeleteResultItemLabelsItem>;
+export interface OperationsLabelsBulkDeleteResultItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsBulkDeleteResultItemMethod;
+  /** UUID. */
+  operationId: string;
+  labels?: OperationsLabelsBulkDeleteResultItemLabelsList | null | undefined;
+}
+export type OperationsLabelsBulkDeleteResultList = Array<OperationsLabelsBulkDeleteResultItem>;
 export interface BulkDeleteOperationLabelsResponse {
-  result: BulkDeleteOperationLabelsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OperationsLabelsBulkDeleteResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ApiShieldObjectWithOperationId {
-  /** UUID. */
-  operationId: string;
-}
-export type BulkDeleteOperationsRequestBodyList = Array<ApiShieldObjectWithOperationId>;
 export interface BulkDeleteOperationsRequest {
   /** Identifier. */
   zoneId: string;
-  body: BulkDeleteOperationsRequestBodyList;
 }
-export interface ApiShieldMessagesItemSource {
-  pointer?: string | null | undefined;
+export interface BulkDeleteOperationsResponse {}
+export type DiscoveryOperationsBulkEditRequestBodyValueState = "review" | "ignored";
+export interface DiscoveryOperationsBulkEditRequestBodyValue {
+  /** Mark state of operation in API Discovery */
+  state?: DiscoveryOperationsBulkEditRequestBodyValueState | (string & {}) | undefined;
 }
-export interface ApiShieldMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: ApiShieldMessagesItemSource | null | undefined;
-}
-export type ApiShieldMessages = Array<ApiShieldMessagesItem>;
-export interface ApiShieldApiResponseCommon {
-  errors: ApiShieldMessages;
-  messages: ApiShieldMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
-/** Mark state of operation in API Discovery * `review` - Mark operation as for review * `ignored` - Mark operation as ignored */
-export type ApiShieldApiDiscoveryStatePatch = "review" | "ignored";
-/** Mappings of discovered operations (keys) to objects describing their state */
-export interface ApiShieldApiDiscoveryPatchMultipleRequestEntry {
-  state?: ApiShieldApiDiscoveryStatePatch | (string & {}) | null | undefined;
-}
-export type ApiShieldApiDiscoveryPatchMultipleRequest = {
-  [key: string]: ApiShieldApiDiscoveryPatchMultipleRequestEntry | undefined;
+export type DiscoveryOperationsBulkEditRequestBodyMap = {
+  [key: string]: DiscoveryOperationsBulkEditRequestBodyValue | undefined;
 };
 export interface BulkPatchDiscoveryOperationsRequest {
   /** Identifier. */
   zoneId: string;
-  body: ApiShieldApiDiscoveryPatchMultipleRequest;
+  body: DiscoveryOperationsBulkEditRequestBodyMap;
 }
-export type BulkPatchDiscoveryOperationsResponse = ApiShieldApiDiscoveryPatchMultipleRequest;
-/** List of managed label names. Providing an empty array will result in all managed labels being removed from all affected operations */
-export type BulkUpdateOperationLabelsRequestManagedLabelsList = Array<string>;
-/** Managed labels to replace for all affected operations */
-export interface BulkUpdateOperationLabelsRequestManaged {
+export type DiscoveryOperationsBulkEditResultValueState = "review" | "ignored";
+export interface DiscoveryOperationsBulkEditResultValue {
+  /** Mark state of operation in API Discovery */
+  state?: DiscoveryOperationsBulkEditResultValueState | null | undefined;
+}
+export type DiscoveryOperationsBulkEditResultMap = {
+  [key: string]: DiscoveryOperationsBulkEditResultValue | undefined;
+};
+export type BulkPatchDiscoveryOperationsResponse = DiscoveryOperationsBulkEditResultMap;
+export type OperationsLabelsBulkUpdateRequestManagedLabelsList = Array<string>;
+export interface OperationsLabelsBulkUpdateRequestManaged {
   /** List of managed label names. Providing an empty array will result in all managed labels being removed from all affected operations */
-  labels: BulkUpdateOperationLabelsRequestManagedLabelsList;
+  labels: OperationsLabelsBulkUpdateRequestManagedLabelsList;
 }
-/** List of user label names. Providing an empty array will result in all user labels being removed from all affected operations */
-export type BulkUpdateOperationLabelsRequestUserLabelsList = Array<string>;
-/** User labels to replace for all affected operations */
-export interface BulkUpdateOperationLabelsRequestUser {
+export type OperationsLabelsBulkUpdateRequestSelectorIncludeOperationIdsList = Array<string>;
+export interface OperationsLabelsBulkUpdateRequestSelectorInclude {
+  operationIds: OperationsLabelsBulkUpdateRequestSelectorIncludeOperationIdsList;
+}
+export interface OperationsLabelsBulkUpdateRequestSelector {
+  include: OperationsLabelsBulkUpdateRequestSelectorInclude;
+}
+export type OperationsLabelsBulkUpdateRequestUserLabelsList = Array<string>;
+export interface OperationsLabelsBulkUpdateRequestUser {
   /** List of user label names. Providing an empty array will result in all user labels being removed from all affected operations */
-  labels: BulkUpdateOperationLabelsRequestUserLabelsList;
+  labels: OperationsLabelsBulkUpdateRequestUserLabelsList;
 }
 export interface BulkUpdateOperationLabelsRequest {
   /** Identifier. */
   zoneId: string;
   /** Managed labels to replace for all affected operations */
-  managed: BulkUpdateOperationLabelsRequestManaged;
-  selector: ApiShieldOperationIdSelector;
+  managed: OperationsLabelsBulkUpdateRequestManaged;
+  /** Operation IDs selector */
+  selector: OperationsLabelsBulkUpdateRequestSelector;
   /** User labels to replace for all affected operations */
-  user: BulkUpdateOperationLabelsRequestUser;
+  user: OperationsLabelsBulkUpdateRequestUser;
 }
-export type BulkUpdateOperationLabelsResponseBodyList = Array<ApiShieldOperationWithLabelsOnly>;
+export type OperationsLabelsBulkUpdateResultItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsLabelsBulkUpdateResultItemLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsBulkUpdateResultItemLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
+  lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsBulkUpdateResultItemLabelsItemSource;
+}
+export type OperationsLabelsBulkUpdateResultItemLabelsList =
+  Array<OperationsLabelsBulkUpdateResultItemLabelsItem>;
+export interface OperationsLabelsBulkUpdateResultItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsBulkUpdateResultItemMethod;
+  /** UUID. */
+  operationId: string;
+  labels?: OperationsLabelsBulkUpdateResultItemLabelsList | null | undefined;
+}
+export type OperationsLabelsBulkUpdateResultList = Array<OperationsLabelsBulkUpdateResultItem>;
 export interface BulkUpdateOperationLabelsResponse {
-  result: BulkUpdateOperationLabelsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OperationsLabelsBulkUpdateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** List of hosts to be targeted in the expression */
-export type CreateExpressionTemplateFallthroughRequestHostsList = Array<string>;
+export type ExpressionTemplateFallthroughCreateRequestHostsList = Array<string>;
 export interface CreateExpressionTemplateFallthroughRequest {
   /** Identifier. */
   zoneId: string;
   /** List of hosts to be targeted in the expression */
-  hosts: CreateExpressionTemplateFallthroughRequestHostsList;
+  hosts: ExpressionTemplateFallthroughCreateRequestHostsList;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateExpressionTemplateFallthroughResponse {
   /** WAF Expression for fallthrough */
   expression: string;
   /** Title for the expression */
   title: string;
 }
+export type OperationsCreateRequestMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
 export interface CreateOperationRequest {
   /** Identifier. */
   zoneId: string;
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
   endpoint: string;
+  /** RFC3986-compliant host. */
   host: string;
-  method: ApiShieldMethod | (string & {});
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsCreateRequestMethod | (string & {});
 }
-export type ApiShieldOperationSchemaFragmentParametersItemMap = {
+export type OperationsCreateResponseMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureThresholdsThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList =
+  Array<unknown>;
+export interface OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas {
+  /** An array containing the learned parameter schemas. */
+  parameters?:
+    | OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList
+    | null
+    | undefined;
+  /** An empty response object. This field is required to yield a valid operation schema. */
+  responses?: unknown | null | undefined;
+}
+export interface OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas {
+  lastUpdated?: string | null | undefined;
+  /** An operation schema object containing a response. */
+  parameterSchemas?:
+    | OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas
+    | null
+    | undefined;
+}
+export interface OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemas {
+  parameterSchemas: OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas;
+}
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureAPIRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP95 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP99 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema;
+export type OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export interface OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo {
+  /** Schema active on endpoint. */
+  activeSchema?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema
+    | null
+    | undefined;
+  /** Action taken on requests failing validation. */
+  mitigationAction?:
+    | OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | null
+    | undefined;
+}
+export interface OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfo {
+  schemaInfo?:
+    | OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo
+    | null
+    | undefined;
+}
+export type OperationsCreateResponseFeatures =
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds
+  | OperationsCreateResponseFeaturesAPIShieldOperationFeatureParameterSchemas
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals
+  | OperationsCreateResponseFeaturesAPIShieldOperationFeatureSchemaInfo;
+export type OperationsCreateResponseSchemasLearnedParametersItemMap = {
   [key: string]: unknown | undefined;
 };
-/** OpenAPI parameter objects describing path, query, header, or cookie parameters. */
-export type ApiShieldOperationSchemaFragmentParametersList =
-  Array<ApiShieldOperationSchemaFragmentParametersItemMap>;
-/** OpenAPI request body object describing the expected request payload. */
-export type ApiShieldOperationSchemaFragmentRequestBodyMap = { [key: string]: unknown | undefined };
-/** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. */
-export interface ApiShieldOperationSchemaFragment {
+export type OperationsCreateResponseSchemasLearnedParametersList =
+  Array<OperationsCreateResponseSchemasLearnedParametersItemMap>;
+export type OperationsCreateResponseSchemasLearnedRequestBodyMap = {
+  [key: string]: unknown | undefined;
+};
+export interface OperationsCreateResponseSchemasLearned {
   /** OpenAPI parameter objects describing path, query, header, or cookie parameters. */
-  parameters?: ApiShieldOperationSchemaFragmentParametersList | null | undefined;
+  parameters?: OperationsCreateResponseSchemasLearnedParametersList | null | undefined;
   /** OpenAPI request body object describing the expected request payload. */
-  requestBody?: ApiShieldOperationSchemaFragmentRequestBodyMap | null | undefined;
+  requestBody?: OperationsCreateResponseSchemasLearnedRequestBodyMap | null | undefined;
 }
-/** OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas. */
-export interface ApiShieldOperationSchemas {
-  learned?: ApiShieldOperationSchemaFragment | null | undefined;
-  uploaded?: ApiShieldOperationSchemaFragment | null | undefined;
+export type OperationsCreateResponseSchemasUploadedParametersItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type OperationsCreateResponseSchemasUploadedParametersList =
+  Array<OperationsCreateResponseSchemasUploadedParametersItemMap>;
+export type OperationsCreateResponseSchemasUploadedRequestBodyMap = {
+  [key: string]: unknown | undefined;
+};
+export interface OperationsCreateResponseSchemasUploaded {
+  /** OpenAPI parameter objects describing path, query, header, or cookie parameters. */
+  parameters?: OperationsCreateResponseSchemasUploadedParametersList | null | undefined;
+  /** OpenAPI request body object describing the expected request payload. */
+  requestBody?: OperationsCreateResponseSchemasUploadedRequestBodyMap | null | undefined;
 }
+export interface OperationsCreateResponseSchemas {
+  /** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. */
+  learned?: OperationsCreateResponseSchemasLearned | null | undefined;
+  /** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. */
+  uploaded?: OperationsCreateResponseSchemasUploaded | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateOperationResponse {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
   endpoint: string;
+  /** RFC3986-compliant host. */
   host: string;
-  method: ApiShieldMethod;
   lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsCreateResponseMethod;
+  /** UUID. */
   operationId: string;
-  features?: ApiShieldOperationFeatures | null | undefined;
-  schemas?: ApiShieldOperationSchemas | null | undefined;
+  features?: OperationsCreateResponseFeatures | null | undefined;
+  /** OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas. */
+  schemas?: OperationsCreateResponseSchemas | null | undefined;
 }
-/** List of managed label names. */
-export type CreateOperationLabelRequestManagedList = Array<string>;
-/** List of user label names. */
-export type CreateOperationLabelRequestUserList = Array<string>;
+export type OperationsLabelsCreateRequestManagedList = Array<string>;
+export type OperationsLabelsCreateRequestUserList = Array<string>;
 export interface CreateOperationLabelRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
   /** List of managed label names. */
-  managed?: CreateOperationLabelRequestManagedList | undefined;
+  managed?: OperationsLabelsCreateRequestManagedList | undefined;
   /** List of user label names. */
-  user?: CreateOperationLabelRequestUserList | undefined;
+  user?: OperationsLabelsCreateRequestUserList | undefined;
 }
-export type CreateOperationLabelResponseLabelsList = Array<ApiShieldLabel>;
-export interface CreateOperationLabelResponse {
-  endpoint: string;
-  host: string;
-  method: ApiShieldMethod;
+export type OperationsLabelsCreateResponseMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsLabelsCreateResponseLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsCreateResponseLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
   lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsCreateResponseLabelsItemSource;
+}
+export type OperationsLabelsCreateResponseLabelsList =
+  Array<OperationsLabelsCreateResponseLabelsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CreateOperationLabelResponse {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsCreateResponseMethod;
+  /** UUID. */
   operationId: string;
-  labels?: CreateOperationLabelResponseLabelsList | null | undefined;
+  labels?: OperationsLabelsCreateResponseLabelsList | null | undefined;
 }
 export interface CreateUserSchemaRequest {
   /** Identifier. */
@@ -617,108 +914,131 @@ export interface CreateUserSchemaRequest {
   /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | undefined;
 }
-/** Kind of schema */
-export type ApiShieldOldKind = "openapi_v3";
-export interface ApiShieldOldPublicSchema {
+export type UserSchemasCreateResponseSchemaKind = "openapi_v3";
+export interface UserSchemasCreateResponseSchema {
   createdAt: string;
-  kind: ApiShieldOldKind;
+  /** Kind of schema */
+  kind: UserSchemasCreateResponseSchemaKind;
   /** Name of the schema */
   name: string;
+  /** UUID. */
   schemaId: string;
   /** Source of the schema */
   source?: string | null | undefined;
+  /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | null | undefined;
 }
-/** JSONPath location(s) in the schema where these events were encountered. See [https://goessner.net/articles/JsonPath/](https://goessner.net/articles/JsonPath/) for JSONPath specification. */
-export type ApiShieldOldSchemaUploadLogEventLocationsList = Array<string>;
-export interface ApiShieldOldSchemaUploadLogEvent {
+export type UserSchemasCreateResponseUploadDetailsWarningsItemLocationsList = Array<string>;
+export interface UserSchemasCreateResponseUploadDetailsWarningsItem {
   /** Code that identifies the event that occurred. */
   code: number;
-  /** JSONPath location(s) in the schema where these events were encountered. See [https://goessner.net/articles/JsonPath/](https://goessner.net/articles/JsonPath/) for JSONPath specification. */
-  locations?: ApiShieldOldSchemaUploadLogEventLocationsList | null | undefined;
+  /** JSONPath location(s) in the schema where these events were encountered. See https://goessner.net/articles/JsonPath/ for JSONPath specification. */
+  locations?: UserSchemasCreateResponseUploadDetailsWarningsItemLocationsList | null | undefined;
   /** Diagnostic message that describes the event. */
   message?: string | null | undefined;
 }
-/** Diagnostic warning events that occurred during processing. These events are non-critical errors found within the schema. */
-export type ApiShieldOldSchemaUploadDetailsWarningsOnlyWarningsList =
-  Array<ApiShieldOldSchemaUploadLogEvent>;
-export interface ApiShieldOldSchemaUploadDetailsWarningsOnly {
+export type UserSchemasCreateResponseUploadDetailsWarningsList =
+  Array<UserSchemasCreateResponseUploadDetailsWarningsItem>;
+export interface UserSchemasCreateResponseUploadDetails {
   /** Diagnostic warning events that occurred during processing. These events are non-critical errors found within the schema. */
-  warnings?: ApiShieldOldSchemaUploadDetailsWarningsOnlyWarningsList | null | undefined;
+  warnings?: UserSchemasCreateResponseUploadDetailsWarningsList | null | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateUserSchemaResponse {
-  schema: ApiShieldOldPublicSchema;
-  uploadDetails?: ApiShieldOldSchemaUploadDetailsWarningsOnly | null | undefined;
+  schema: UserSchemasCreateResponseSchema;
+  uploadDetails?: UserSchemasCreateResponseUploadDetails | null | undefined;
 }
 export interface DeleteLabelUserRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
 }
+export type LabelsUserDeleteResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteLabelUserResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserDeleteResponseSource;
 }
 export interface DeleteOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
 }
-/** List of managed label names. */
-export type DeleteOperationLabelRequestManagedList = Array<string>;
-/** List of user label names. */
-export type DeleteOperationLabelRequestUserList = Array<string>;
+export interface DeleteOperationResponse {}
 export interface DeleteOperationLabelRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
-  /** List of managed label names. */
-  managed?: DeleteOperationLabelRequestManagedList | undefined;
-  /** List of user label names. */
-  user?: DeleteOperationLabelRequestUserList | undefined;
 }
-export type DeleteOperationLabelResponseLabelsList = Array<ApiShieldLabel>;
-export interface DeleteOperationLabelResponse {
-  endpoint: string;
-  host: string;
-  method: ApiShieldMethod;
+export type OperationsLabelsDeleteResponseMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsLabelsDeleteResponseLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsDeleteResponseLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
   lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsDeleteResponseLabelsItemSource;
+}
+export type OperationsLabelsDeleteResponseLabelsList =
+  Array<OperationsLabelsDeleteResponseLabelsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface DeleteOperationLabelResponse {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsDeleteResponseMethod;
+  /** UUID. */
   operationId: string;
-  labels?: DeleteOperationLabelResponseLabelsList | null | undefined;
+  labels?: OperationsLabelsDeleteResponseLabelsList | null | undefined;
 }
 export interface DeleteUserSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the schema-ID */
   schemaId: string;
 }
-export interface DeleteUserSchemaResponse {
-  errors: ApiShieldMessages;
-  messages: ApiShieldMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
-/** Mark state of operation in API Discovery * `review` - Mark operation as for review * `ignored` - Mark operation as ignored */
+export interface DeleteUserSchemaResponse {}
 export type EditDiscoveryOperationRequestState = "review" | "ignored";
 export interface EditDiscoveryOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Discovery ID of a discovered operation */
+  /** UUID. */
   discoveryId: string;
-  /** Mark state of operation in API Discovery * `review` - Mark operation as for review * `ignored` - Mark operation as ignored */
+  /** Mark state of operation in API Discovery */
   state?: EditDiscoveryOperationRequestState | (string & {}) | undefined;
 }
-/** State of operation in API Discovery * `review` - Operation is not saved into API Shield Endpoint Management * `saved` - Operation is saved into API Shield Endpoint Management * `ignored` - Operation is marked as ignored */
-export type ApiShieldApiDiscoveryState = "review" | "saved" | "ignored";
+export type EditDiscoveryOperationResponseState = "review" | "saved" | "ignored";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditDiscoveryOperationResponse {
-  state?: ApiShieldApiDiscoveryState | null | undefined;
+  /** State of operation in API Discovery */
+  state?: EditDiscoveryOperationResponseState | null | undefined;
 }
 export interface GetConfigurationRequest {
   /** Identifier. */
@@ -726,332 +1046,572 @@ export interface GetConfigurationRequest {
   /** Ensures that the configuration is written or retrieved in normalized fashion */
   normalize?: boolean | undefined;
 }
-/** The type of characteristic. */
-export type ApiShieldAuthIdCharacteristicType = "header" | "cookie";
-/** Auth ID Characteristic */
-export interface ApiShieldAuthIdCharacteristic {
+export type ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType =
+  | "header"
+  | "cookie";
+export interface ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic {
   /** The name of the characteristic field, i.e., the header or cookie name. */
   name: string;
   /** The type of characteristic. */
-  type: ApiShieldAuthIdCharacteristicType | (string & {});
+  type: ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType;
 }
-/** The type of characteristic. */
-export type ApiShieldAuthIdCharacteristicJwtClaimType = "jwt";
-/** Auth ID Characteristic extracted from JWT Token Claims */
-export interface ApiShieldAuthIdCharacteristicJwtClaim {
+export type ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType =
+  "jwt";
+export interface ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim {
   /** Claim location expressed as `$(token_config_id):$(json_path)`, where `token_config_id` is the ID of the token configuration used in validating the JWT, and `json_path` is a RFC 9535 JSONPath (https://goessner.net/articles/JsonPath/, https://www.rfc-editor.org/rfc/rfc9535.html). The JSONPath expression may be in dot or bracket notation, may only specify literal keys or array indexes, and must return a singleton value, which will be interpreted as a string. */
   name: string;
   /** The type of characteristic. */
-  type: ApiShieldAuthIdCharacteristicJwtClaimType;
+  type: ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType;
 }
-export type ApiShieldAuthIdCharacteristicsItem =
-  | ApiShieldAuthIdCharacteristic
-  | ApiShieldAuthIdCharacteristicJwtClaim;
-export type ApiShieldAuthIdCharacteristics = Array<ApiShieldAuthIdCharacteristicsItem>;
+export type ConfigurationsGetResponseAuthIdCharacteristicsItem =
+  | ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic
+  | ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim;
+export type ConfigurationsGetResponseAuthIdCharacteristicsList =
+  Array<ConfigurationsGetResponseAuthIdCharacteristicsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigurationResponse {
-  authIdCharacteristics: ApiShieldAuthIdCharacteristics;
+  authIdCharacteristics: ConfigurationsGetResponseAuthIdCharacteristicsList;
 }
 export interface GetDiscoveryRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type GetDiscoveryResponseSchemasList = Array<unknown>;
+export type DiscoveryGetResponseSchemasList = Array<unknown>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDiscoveryResponse {
-  schemas: GetDiscoveryResponseSchemasList;
+  schemas: DiscoveryGetResponseSchemasList;
   timestamp: string;
 }
-export interface GetDiscoveryOperationRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Discovery ID of a discovered operation */
-  discoveryId: string;
-}
-export interface ApiShieldTrafficStatsTrafficStats {
-  lastUpdated: string;
-  /** The period in seconds these statistics were computed over */
-  periodSeconds: number;
-  /** The average number of requests seen during this period */
-  requests: number;
-}
-export interface ApiShieldTrafficStats {
-  trafficStats?: ApiShieldTrafficStatsTrafficStats | null | undefined;
-}
-/** * `ML` - Discovered operation was sourced using ML API Discovery * `SessionIdentifier` - Discovered operation was sourced using Session Identifier API Discovery * `LabelDiscovery` - Discovered operation was identified to have a specific label */
-export type ApiShieldApiDiscoveryOrigin = "ML" | "SessionIdentifier" | "LabelDiscovery";
-/** API discovery engine(s) that discovered this operation */
-export type ApiShieldDiscoveryOperationOriginList = Array<ApiShieldApiDiscoveryOrigin>;
-export interface ApiShieldDiscoveryOperation {
-  features?: ApiShieldTrafficStats | null | undefined;
-  id: string;
-  lastUpdated: string;
-  /** API discovery engine(s) that discovered this operation */
-  origin: ApiShieldDiscoveryOperationOriginList;
-  state: ApiShieldApiDiscoveryState;
-  endpoint: string;
-  host: string;
-  method: ApiShieldMethod;
-}
-export type GetDiscoveryOperationResponseBodyList = Array<ApiShieldDiscoveryOperation>;
-export type GetDiscoveryOperationResponse = GetDiscoveryOperationResponseBodyList;
 export interface GetLabelManagedRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
   /** Include `mapped_resources` for each label */
   withMappedResourceCounts?: boolean | undefined;
 }
+export type LabelsManagedGetResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetLabelManagedResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsManagedGetResponseSource;
+  /** Provides counts of what resources are linked to this label */
   mappedResources?: unknown | null | undefined;
 }
 export interface GetLabelUserRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
   /** Include `mapped_resources` for each label */
   withMappedResourceCounts?: boolean | undefined;
 }
+export type LabelsUserGetResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetLabelUserResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserGetResponseSource;
+  /** Provides counts of what resources are linked to this label */
   mappedResources?: unknown | null | undefined;
 }
-export type GetOperationRequestFeatureItem =
+export type OperationsGetRequestFeature =
   | "thresholds"
   | "parameter_schemas"
   | "schema_info"
   | "confidence_intervals";
-export type GetOperationRequestFeatureList = Array<GetOperationRequestFeatureItem | (string & {})>;
+export type OperationsGetRequestFeatureList = Array<OperationsGetRequestFeature | (string & {})>;
 export interface GetOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
   /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
-  feature?: GetOperationRequestFeatureList | undefined;
+  feature?: OperationsGetRequestFeatureList | undefined;
   /** When true, includes OpenAPI schemas (both uploaded and learned) for the operation in the response. Due to the conversion overhead, this parameter is only supported on single-operation retrieval. */
   withSchemas?: boolean | undefined;
 }
+export type OperationsGetResponseMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureThresholdsThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList =
+  Array<unknown>;
+export interface OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas {
+  /** An array containing the learned parameter schemas. */
+  parameters?:
+    | OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList
+    | null
+    | undefined;
+  /** An empty response object. This field is required to yield a valid operation schema. */
+  responses?: unknown | null | undefined;
+}
+export interface OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas {
+  lastUpdated?: string | null | undefined;
+  /** An operation schema object containing a response. */
+  parameterSchemas?:
+    | OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas
+    | null
+    | undefined;
+}
+export interface OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemas {
+  parameterSchemas: OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas;
+}
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureAPIRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP95 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP99 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema;
+export type OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export interface OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo {
+  /** Schema active on endpoint. */
+  activeSchema?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema
+    | null
+    | undefined;
+  /** Action taken on requests failing validation. */
+  mitigationAction?:
+    | OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | null
+    | undefined;
+}
+export interface OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfo {
+  schemaInfo?:
+    | OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo
+    | null
+    | undefined;
+}
+export type OperationsGetResponseFeatures =
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds
+  | OperationsGetResponseFeaturesAPIShieldOperationFeatureParameterSchemas
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals
+  | OperationsGetResponseFeaturesAPIShieldOperationFeatureSchemaInfo;
+export type OperationsGetResponseSchemasLearnedParametersItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type OperationsGetResponseSchemasLearnedParametersList =
+  Array<OperationsGetResponseSchemasLearnedParametersItemMap>;
+export type OperationsGetResponseSchemasLearnedRequestBodyMap = {
+  [key: string]: unknown | undefined;
+};
+export interface OperationsGetResponseSchemasLearned {
+  /** OpenAPI parameter objects describing path, query, header, or cookie parameters. */
+  parameters?: OperationsGetResponseSchemasLearnedParametersList | null | undefined;
+  /** OpenAPI request body object describing the expected request payload. */
+  requestBody?: OperationsGetResponseSchemasLearnedRequestBodyMap | null | undefined;
+}
+export type OperationsGetResponseSchemasUploadedParametersItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type OperationsGetResponseSchemasUploadedParametersList =
+  Array<OperationsGetResponseSchemasUploadedParametersItemMap>;
+export type OperationsGetResponseSchemasUploadedRequestBodyMap = {
+  [key: string]: unknown | undefined;
+};
+export interface OperationsGetResponseSchemasUploaded {
+  /** OpenAPI parameter objects describing path, query, header, or cookie parameters. */
+  parameters?: OperationsGetResponseSchemasUploadedParametersList | null | undefined;
+  /** OpenAPI request body object describing the expected request payload. */
+  requestBody?: OperationsGetResponseSchemasUploadedRequestBodyMap | null | undefined;
+}
+export interface OperationsGetResponseSchemas {
+  /** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. */
+  learned?: OperationsGetResponseSchemasLearned | null | undefined;
+  /** An OpenAPI operation object fragment containing schema information for an operation. May include parameter definitions, request body specifications, and a component schema extension. */
+  uploaded?: OperationsGetResponseSchemasUploaded | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetOperationResponse {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
   endpoint: string;
+  /** RFC3986-compliant host. */
   host: string;
-  method: ApiShieldMethod;
   lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsGetResponseMethod;
+  /** UUID. */
   operationId: string;
-  features?: ApiShieldOperationFeatures | null | undefined;
-  schemas?: ApiShieldOperationSchemas | null | undefined;
+  features?: OperationsGetResponseFeatures | null | undefined;
+  /** OpenAPI JSON schemas for an operation, including both user-uploaded and Cloudflare-learned schemas. */
+  schemas?: OperationsGetResponseSchemas | null | undefined;
 }
 export interface GetOperationSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
 }
-/** When set, this applies a mitigation action to this operation - `log` log request when request does not conform to schema for this operation - `block` deny access to the site when request does not conform to schema for this operation - `none` will skip mitigation for this operation - `null` indicates that no operation level mitigation is in place, see Zone Level Schema Validation Settings for mitigation action that will be applied */
-export type ApiShieldOldOperationMitigationAction = "log" | "block" | "none";
-export interface ApiShieldOldOperationSchemaValidationSettings {
-  mitigationAction?: ApiShieldOldOperationMitigationAction | null | undefined;
+export type OperationsSchemaValidationGetResponseMitigationAction = "log" | "block" | "none";
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface GetOperationSchemaValidationResponse {
+  /** When set, this applies a mitigation action to this operation */
+  mitigationAction?: OperationsSchemaValidationGetResponseMitigationAction | null | undefined;
+  /** UUID. */
   operationId?: string | null | undefined;
 }
 export interface GetSettingSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** The default mitigation action used when there is no mitigation action defined on the operation Mitigation actions are as follows: * `log` - log request when request does not conform to schema * `block` - deny access to the site when request does not conform to schema A special value of of `none` will skip running schema validation entirely for the request when there is no mitigation action defined on the operation */
-export type ApiShieldOldValidationDefaultMitigationAction = "none" | "log" | "block";
-/** When set, this overrides both zone level and operation level mitigation actions. - `none` will skip running schema validation entirely for the request - `null` indicates that no override is in place */
-export type ApiShieldOldValidationOverrideMitigationAction = "none";
-export interface ApiShieldOldZoneSchemaValidationSettings {
-  validationDefaultMitigationAction?:
-    | ApiShieldOldValidationDefaultMitigationAction
-    | null
-    | undefined;
-  validationOverrideMitigationAction?:
-    | ApiShieldOldValidationOverrideMitigationAction
-    | null
-    | undefined;
-}
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface GetSettingSchemaValidationResponse {}
 export interface GetUserSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the schema-ID */
   schemaId: string;
   /** Omit the source-files of schemas and only retrieve their meta-data. */
   omitSource?: boolean | undefined;
 }
+export type UserSchemasGetResponseKind = "openapi_v3";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetUserSchemaResponse {
   createdAt: string;
-  kind: ApiShieldOldKind;
+  /** Kind of schema */
+  kind: UserSchemasGetResponseKind;
   /** Name of the schema */
   name: string;
+  /** UUID. */
   schemaId: string;
   /** Source of the schema */
   source?: string | null | undefined;
+  /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | null | undefined;
 }
-/** Filter results to only include the specified hosts. */
-export type ListDiscoveryOperationsRequestHostList = Array<string>;
-/** Filter results to only include the specified HTTP methods. */
-export type ListDiscoveryOperationsRequestMethodList = Array<string>;
-/** Direction to order results. */
-export type ListDiscoveryOperationsRequestDirection = "asc" | "desc";
-/** Field to order by */
-export type ListDiscoveryOperationsRequestOrder =
+export type DiscoveryOperationsListRequestDirection = "asc" | "desc";
+export type DiscoveryOperationsListRequestHostList = Array<string>;
+export type DiscoveryOperationsListRequestMethodList = Array<string>;
+export type DiscoveryOperationsListRequestOrder =
   | "host"
   | "method"
   | "endpoint"
   | "traffic_stats.requests"
   | "traffic_stats.last_updated";
+export type DiscoveryOperationsListRequestOrigin = "ML" | "SessionIdentifier" | "LabelDiscovery";
+export type DiscoveryOperationsListRequestState = "review" | "saved" | "ignored";
 export interface ListDiscoveryOperationsRequest {
   /** Identifier. */
   zoneId: string;
+  /** When `true`, only return API Discovery results that are not saved into API Shield Endpoint Management */
+  diff?: boolean | undefined;
+  /** Direction to order results. */
+  direction?: DiscoveryOperationsListRequestDirection | (string & {}) | undefined;
+  /** Filter results to only include endpoints containing this pattern. */
+  endpoint?: string | undefined;
+  /** Filter results to only include the specified hosts. */
+  host?: DiscoveryOperationsListRequestHostList | undefined;
+  /** Filter results to only include the specified HTTP methods. */
+  method?: DiscoveryOperationsListRequestMethodList | undefined;
+  /** Field to order by */
+  order?: DiscoveryOperationsListRequestOrder | (string & {}) | undefined;
+  /** Filter results to only include discovery results sourced from a particular discovery engine */
+  origin?: DiscoveryOperationsListRequestOrigin | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Filter results to only include the specified hosts. */
-  host?: ListDiscoveryOperationsRequestHostList | undefined;
-  /** Filter results to only include the specified HTTP methods. */
-  method?: ListDiscoveryOperationsRequestMethodList | undefined;
-  /** Filter results to only include endpoints containing this pattern. */
-  endpoint?: string | undefined;
-  /** Direction to order results. */
-  direction?: ListDiscoveryOperationsRequestDirection | (string & {}) | undefined;
-  /** Field to order by */
-  order?: ListDiscoveryOperationsRequestOrder | (string & {}) | undefined;
-  /** When `true`, only return API Discovery results that are not saved into API Shield Endpoint Management */
-  diff?: boolean | undefined;
-  /** Filter results to only include discovery results sourced from a particular discovery engine * `ML` - Discovered operations that were sourced using ML API Discovery * `SessionIdentifier` - Discovered operations that were sourced using Session Identifier API Discovery */
-  origin?: ApiShieldApiDiscoveryOrigin | (string & {}) | undefined;
-  /** Filter results to only include discovery results in a particular state. States are as follows * `review` - Discovered operations that are not saved into API Shield Endpoint Management * `saved` - Discovered operations that are already saved into API Shield Endpoint Management * `ignored` - Discovered operations that have been marked as ignored */
-  state?: ApiShieldApiDiscoveryState | (string & {}) | undefined;
+  /** Filter results to only include discovery results in a particular state. States are as follows */
+  state?: DiscoveryOperationsListRequestState | (string & {}) | undefined;
 }
-export type ListDiscoveryOperationsResponseBodyList = Array<ApiShieldDiscoveryOperation>;
+export type DiscoveryOperationsListResultItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type DiscoveryOperationsListResultItemOriginItem =
+  | "ML"
+  | "SessionIdentifier"
+  | "LabelDiscovery";
+export type DiscoveryOperationsListResultItemOriginList =
+  Array<DiscoveryOperationsListResultItemOriginItem>;
+export type DiscoveryOperationsListResultItemState = "review" | "saved" | "ignored";
+export interface DiscoveryOperationsListResultItemFeaturesTrafficStats {
+  lastUpdated: string;
+  /** The period in seconds these statistics were computed over */
+  periodSeconds: number;
+  /** The average number of requests seen during this period */
+  requests: number;
+}
+export interface DiscoveryOperationsListResultItemFeatures {
+  trafficStats?: DiscoveryOperationsListResultItemFeaturesTrafficStats | null | undefined;
+}
+export interface DiscoveryOperationsListResultItem {
+  /** UUID. */
+  id: string;
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: DiscoveryOperationsListResultItemMethod;
+  /** API discovery engine(s) that discovered this operation */
+  origin: DiscoveryOperationsListResultItemOriginList;
+  /** State of operation in API Discovery */
+  state: DiscoveryOperationsListResultItemState;
+  features?: DiscoveryOperationsListResultItemFeatures | null | undefined;
+}
+export type DiscoveryOperationsListResultList = Array<DiscoveryOperationsListResultItem>;
 export interface ListDiscoveryOperationsResponse {
-  result: ListDiscoveryOperationsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: DiscoveryOperationsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Field to order by */
-export type ListLabelsRequestOrder =
+export type LabelsListRequestDirection = "asc" | "desc";
+export type LabelsListRequestOrder =
   | "name"
   | "description"
   | "created_at"
   | "last_updated"
   | "mapped_resources.operations";
-/** Direction to order results. */
-export type ListLabelsRequestDirection = "asc" | "desc";
+export type LabelsListRequestSource = "user" | "managed";
 export interface ListLabelsRequest {
   /** Identifier. */
   zoneId: string;
+  /** Direction to order results. */
+  direction?: LabelsListRequestDirection | (string & {}) | undefined;
+  /** Filter for labels where the name or description matches using substring match */
+  filter?: string | undefined;
+  /** Field to order by */
+  order?: LabelsListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Field to order by */
-  order?: ListLabelsRequestOrder | (string & {}) | undefined;
-  /** Direction to order results. */
-  direction?: ListLabelsRequestDirection | (string & {}) | undefined;
   /** Filter for labels with source */
-  source?: ApiShieldLabelSource | (string & {}) | undefined;
-  /** Filter for labels where the name or description matches using substring match */
-  filter?: string | undefined;
+  source?: LabelsListRequestSource | (string & {}) | undefined;
   /** Include `mapped_resources` for each label */
   withMappedResourceCounts?: boolean | undefined;
 }
-export interface ApiShieldFullLabel {
+export type LabelsListResultItemSource = "user" | "managed";
+export interface LabelsListResultItem {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsListResultItemSource;
+  /** Provides counts of what resources are linked to this label */
   mappedResources?: unknown | null | undefined;
 }
-export type ListLabelsResponseBodyList = Array<ApiShieldFullLabel>;
+export type LabelsListResultList = Array<LabelsListResultItem>;
 export interface ListLabelsResponse {
-  result: ListLabelsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: LabelsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`. */
-export type ListOperationsRequestOrder = "method" | "host" | "endpoint" | "thresholds.$key";
-/** Direction to order results. */
-export type ListOperationsRequestDirection = "asc" | "desc";
-/** Filter results to only include the specified hosts. */
-export type ListOperationsRequestHostList = Array<string>;
-/** Filter results to only include the specified HTTP methods. */
-export type ListOperationsRequestMethodList = Array<string>;
-export type ListOperationsRequestFeatureItem =
+export type OperationsListRequestDirection = "asc" | "desc";
+export type OperationsListRequestFeature =
   | "thresholds"
   | "parameter_schemas"
   | "schema_info"
   | "confidence_intervals";
-export type ListOperationsRequestFeatureList = Array<
-  ListOperationsRequestFeatureItem | (string & {})
->;
+export type OperationsListRequestFeatureList = Array<OperationsListRequestFeature | (string & {})>;
+export type OperationsListRequestHostList = Array<string>;
+export type OperationsListRequestMethodList = Array<string>;
+export type OperationsListRequestOrder = "method" | "host" | "endpoint" | "thresholds.$key";
 export interface ListOperationsRequest {
   /** Identifier. */
   zoneId: string;
+  /** Direction to order results. */
+  direction?: OperationsListRequestDirection | (string & {}) | undefined;
+  /** Filter results to only include endpoints containing this pattern. */
+  endpoint?: string | undefined;
+  /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
+  feature?: OperationsListRequestFeatureList | undefined;
+  /** Filter results to only include the specified hosts. */
+  host?: OperationsListRequestHostList | undefined;
+  /** Filter results to only include the specified HTTP methods. */
+  method?: OperationsListRequestMethodList | undefined;
+  /** Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`. */
+  order?: OperationsListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Field to order by. When requesting a feature, the feature keys are available for ordering as well, e.g., `thresholds.suggested_threshold`. */
-  order?: ListOperationsRequestOrder | (string & {}) | undefined;
-  /** Direction to order results. */
-  direction?: ListOperationsRequestDirection | (string & {}) | undefined;
-  /** Filter results to only include the specified hosts. */
-  host?: ListOperationsRequestHostList | undefined;
-  /** Filter results to only include the specified HTTP methods. */
-  method?: ListOperationsRequestMethodList | undefined;
-  /** Filter results to only include endpoints containing this pattern. */
-  endpoint?: string | undefined;
-  /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
-  feature?: ListOperationsRequestFeatureList | undefined;
 }
-export type ListOperationsResponseBodyList = Array<ApiShieldOperation>;
+export type OperationsListResultItemMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList =
+  Array<unknown>;
+export interface OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas {
+  /** An array containing the learned parameter schemas. */
+  parameters?:
+    | OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList
+    | null
+    | undefined;
+  /** An empty response object. This field is required to yield a valid operation schema. */
+  responses?: unknown | null | undefined;
+}
+export interface OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas {
+  lastUpdated?: string | null | undefined;
+  /** An operation schema object containing a response. */
+  parameterSchemas?:
+    | OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas
+    | null
+    | undefined;
+}
+export interface OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemas {
+  parameterSchemas: OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas;
+}
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureAPIRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP95 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP99 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema;
+export type OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export interface OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo {
+  /** Schema active on endpoint. */
+  activeSchema?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema
+    | null
+    | undefined;
+  /** Action taken on requests failing validation. */
+  mitigationAction?:
+    | OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | null
+    | undefined;
+}
+export interface OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfo {
+  schemaInfo?:
+    | OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo
+    | null
+    | undefined;
+}
+export type OperationsListResultItemFeatures =
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds
+  | OperationsListResultItemFeaturesAPIShieldOperationFeatureParameterSchemas
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals
+  | OperationsListResultItemFeaturesAPIShieldOperationFeatureSchemaInfo;
+export interface OperationsListResultItem {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsListResultItemMethod;
+  /** UUID. */
+  operationId: string;
+  features?: OperationsListResultItemFeatures | null | undefined;
+}
+export type OperationsListResultList = Array<OperationsListResultItem>;
 export interface ListOperationsResponse {
-  result: ListOperationsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: OperationsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Receive schema only for the given host(s). */
-export type ListSchemasRequestHostList = Array<string>;
-export type ListSchemasRequestFeatureItem =
+export type SchemasListRequestFeature =
   | "thresholds"
   | "parameter_schemas"
   | "schema_info"
   | "confidence_intervals";
-export type ListSchemasRequestFeatureList = Array<ListSchemasRequestFeatureItem | (string & {})>;
-export type ListSchemasRequestIncludeSchemaKindItem = "learned";
-export type ListSchemasRequestIncludeSchemaKindList = Array<
-  ListSchemasRequestIncludeSchemaKindItem | (string & {})
+export type SchemasListRequestFeatureList = Array<SchemasListRequestFeature | (string & {})>;
+export type SchemasListRequestHostList = Array<string>;
+export type SchemasListRequestIncludeSchemaKind = "learned";
+export type SchemasListRequestIncludeSchemaKindList = Array<
+  SchemasListRequestIncludeSchemaKind | (string & {})
 >;
 export interface ListSchemasRequest {
   /** Identifier. */
   zoneId: string;
-  /** Receive schema only for the given host(s). */
-  host?: ListSchemasRequestHostList | undefined;
   /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
-  feature?: ListSchemasRequestFeatureList | undefined;
+  feature?: SchemasListRequestFeatureList | undefined;
+  /** Receive schema only for the given host(s). */
+  host?: SchemasListRequestHostList | undefined;
   /** Schema kinds to include in exported OpenAPI schemas. */
-  includeSchemaKind?: ListSchemasRequestIncludeSchemaKindList | undefined;
+  includeSchemaKind?: SchemasListRequestIncludeSchemaKindList | undefined;
 }
-export type ListSchemasResponseSchemasList = Array<unknown>;
+export type SchemasListResponseSchemasList = Array<unknown>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListSchemasResponse {
-  schemas?: ListSchemasResponseSchemasList | null | undefined;
+  schemas?: SchemasListResponseSchemasList | null | undefined;
   timestamp?: string | null | undefined;
 }
 export interface ListUserSchemaHostsRequest {
@@ -1062,259 +1622,550 @@ export interface ListUserSchemaHostsRequest {
   /** Maximum number of results per page. */
   perPage?: number | undefined;
 }
-/** Hosts serving the schema, e.g zone.host.com */
-export type ApiShieldOldResponseUserSchemasHostsHostsList = Array<string>;
-export interface ApiShieldOldResponseUserSchemasHosts {
+export type UserSchemasHostsListResultItemHostsList = Array<string>;
+export interface UserSchemasHostsListResultItem {
   createdAt: string;
   /** Hosts serving the schema, e.g zone.host.com */
-  hosts: ApiShieldOldResponseUserSchemasHostsHostsList;
+  hosts: UserSchemasHostsListResultItemHostsList;
   /** Name of the schema */
   name: string;
+  /** UUID. */
   schemaId: string;
 }
-export type ListUserSchemaHostsResponseBodyList = Array<ApiShieldOldResponseUserSchemasHosts>;
+export type UserSchemasHostsListResultList = Array<UserSchemasHostsListResultItem>;
 export interface ListUserSchemaHostsResponse {
-  result: ListUserSchemaHostsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserSchemasHostsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type ListUserSchemaOperationsRequestFeatureItem =
+export type UserSchemasOperationsListRequestFeature =
   | "thresholds"
   | "parameter_schemas"
   | "schema_info"
   | "confidence_intervals";
-export type ListUserSchemaOperationsRequestFeatureList = Array<
-  ListUserSchemaOperationsRequestFeatureItem | (string & {})
+export type UserSchemasOperationsListRequestFeatureList = Array<
+  UserSchemasOperationsListRequestFeature | (string & {})
 >;
-/** Filter results to only include the specified hosts. */
-export type ListUserSchemaOperationsRequestHostList = Array<string>;
-/** Filter results to only include the specified HTTP methods. */
-export type ListUserSchemaOperationsRequestMethodList = Array<string>;
-export type ListUserSchemaOperationsRequestOperationStatus = "new" | "existing";
+export type UserSchemasOperationsListRequestHostList = Array<string>;
+export type UserSchemasOperationsListRequestMethodList = Array<string>;
+export type UserSchemasOperationsListRequestOperationStatus = "new" | "existing";
 export interface ListUserSchemaOperationsRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the schema-ID */
   schemaId: string;
-  /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
-  feature?: ListUserSchemaOperationsRequestFeatureList | undefined;
-  /** Filter results to only include the specified hosts. */
-  host?: ListUserSchemaOperationsRequestHostList | undefined;
-  /** Filter results to only include the specified HTTP methods. */
-  method?: ListUserSchemaOperationsRequestMethodList | undefined;
   /** Filter results to only include endpoints containing this pattern. */
   endpoint?: string | undefined;
+  /** Add feature(s) to the results. The feature name that is given here corresponds to the resulting feature object. Have a look at the top-level object description for more details on the specific meaning. */
+  feature?: UserSchemasOperationsListRequestFeatureList | undefined;
+  /** Filter results to only include the specified hosts. */
+  host?: UserSchemasOperationsListRequestHostList | undefined;
+  /** Filter results to only include the specified HTTP methods. */
+  method?: UserSchemasOperationsListRequestMethodList | undefined;
+  /** Filter results by whether operations exist in API Shield Endpoint Management or not. `new` will just return operations from the schema that do not exist in API Shield Endpoint Management. `existing` will just return operations from the schema that already exist in API Shield Endpoint Management. */
+  operationStatus?: UserSchemasOperationsListRequestOperationStatus | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Filter results by whether operations exist in API Shield Endpoint Management or not. `new` will just return operations from the schema that do not exist in API Shield Endpoint Management. `existing` will just return operations from the schema that already exist in API Shield Endpoint Management. */
-  operationStatus?: ListUserSchemaOperationsRequestOperationStatus | (string & {}) | undefined;
 }
-export type ListUserSchemaOperationsResponseBodyItem = ApiShieldOperation | ApiShieldBasicOperation;
-export type ListUserSchemaOperationsResponseBodyList =
-  Array<ListUserSchemaOperationsResponseBodyItem>;
+export type UserSchemasOperationsListResultItemAPIShieldOperationMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureThresholdsThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureThresholds =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList =
+  Array<unknown>;
+export interface UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas {
+  /** An array containing the learned parameter schemas. */
+  parameters?:
+    | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemasParametersList
+    | null
+    | undefined;
+  /** An empty response object. This field is required to yield a valid operation schema. */
+  responses?: unknown | null | undefined;
+}
+export interface UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas {
+  lastUpdated?: string | null | undefined;
+  /** An operation schema object containing a response. */
+  parameterSchemas?:
+    | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas
+    | null
+    | undefined;
+}
+export interface UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemas {
+  parameterSchemas: UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas;
+}
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureAPIRouting =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP95 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP99 =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureConfidenceIntervals =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema =
+  OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema;
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export interface UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo {
+  /** Schema active on endpoint. */
+  activeSchema?:
+    | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema
+    | null
+    | undefined;
+  /** Action taken on requests failing validation. */
+  mitigationAction?:
+    | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoMitigationAction
+    | null
+    | undefined;
+}
+export interface UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfo {
+  schemaInfo?:
+    | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo
+    | null
+    | undefined;
+}
+export type UserSchemasOperationsListResultItemAPIShieldOperationFeatures =
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds
+  | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureParameterSchemas
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting
+  | OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals
+  | UserSchemasOperationsListResultItemAPIShieldOperationFeaturesAPIShieldOperationFeatureSchemaInfo;
+export interface UserSchemasOperationsListResultItemAPIShieldOperation {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: UserSchemasOperationsListResultItemAPIShieldOperationMethod;
+  /** UUID. */
+  operationId: string;
+  features?: UserSchemasOperationsListResultItemAPIShieldOperationFeatures | null | undefined;
+}
+export type UserSchemasOperationsListResultItemAPIShieldBasicOperationMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export interface UserSchemasOperationsListResultItemAPIShieldBasicOperation {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  /** The HTTP method used to access the endpoint. */
+  method: UserSchemasOperationsListResultItemAPIShieldBasicOperationMethod;
+}
+export type UserSchemasOperationsListResultItem =
+  | UserSchemasOperationsListResultItemAPIShieldOperation
+  | UserSchemasOperationsListResultItemAPIShieldBasicOperation;
+export type UserSchemasOperationsListResultList = Array<UserSchemasOperationsListResultItem>;
 export interface ListUserSchemaOperationsResponse {
-  result: ListUserSchemaOperationsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserSchemasOperationsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListUserSchemasRequest {
   /** Identifier. */
   zoneId: string;
+  /** Omit the source-files of schemas and only retrieve their meta-data. */
+  omitSource?: boolean | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
-  /** Omit the source-files of schemas and only retrieve their meta-data. */
-  omitSource?: boolean | undefined;
   /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | undefined;
 }
-export type ListUserSchemasResponseBodyList = Array<ApiShieldOldPublicSchema>;
+export type UserSchemasListResultItemKind = "openapi_v3";
+export interface UserSchemasListResultItem {
+  createdAt: string;
+  /** Kind of schema */
+  kind: UserSchemasListResultItemKind;
+  /** Name of the schema */
+  name: string;
+  /** UUID. */
+  schemaId: string;
+  /** Source of the schema */
+  source?: string | null | undefined;
+  /** Flag whether schema is enabled for validation. */
+  validationEnabled?: boolean | null | undefined;
+}
+export type UserSchemasListResultList = Array<UserSchemasListResultItem>;
 export interface ListUserSchemasResponse {
-  result: ListUserSchemasResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: UserSchemasListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface PatchLabelUserRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
+  /** The description of the label */
   description?: string | undefined;
+  /** Metadata for the label */
   metadata?: unknown | undefined;
 }
+export type LabelsUserEditResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchLabelUserResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserEditResponseSource;
 }
-/** Operation ID to mitigation action mappings */
-export interface ApiShieldOldOperationSchemaValidationSettingsMultipleRequestEntry {
-  mitigationAction?: ApiShieldOldOperationMitigationAction | (string & {}) | null | undefined;
+export type OperationsSchemaValidationEditRequestSettingsMultipleRequestMitigationAction =
+  | "log"
+  | "block"
+  | "none";
+export interface OperationsSchemaValidationEditRequestSettingsMultipleRequest {
+  /** When set, this applies a mitigation action to this operation */
+  mitigationAction?:
+    | OperationsSchemaValidationEditRequestSettingsMultipleRequestMitigationAction
+    | (string & {})
+    | undefined;
 }
-export type ApiShieldOldOperationSchemaValidationSettingsMultipleRequest = {
-  [key: string]: ApiShieldOldOperationSchemaValidationSettingsMultipleRequestEntry | undefined;
-};
 export interface PatchOperationSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
-  body: ApiShieldOldOperationSchemaValidationSettingsMultipleRequest;
+  settingsMultipleRequest: OperationsSchemaValidationEditRequestSettingsMultipleRequest;
 }
-export type PatchOperationSchemaValidationResponse =
-  ApiShieldOldOperationSchemaValidationSettingsMultipleRequest;
-/** The default mitigation action used when there is no mitigation action defined on the operation Mitigation actions are as follows: * `log` - log request when request does not conform to schema * `block` - deny access to the site when request does not conform to schema A special value of of `none` will skip running schema validation entirely for the request when there is no mitigation action defined on the operation `null` will have no effect. */
-export type ApiShieldOldValidationDefaultMitigationActionPatch = "none" | "log" | "block";
-/** When set, this overrides both zone level and operation level mitigation actions. - `none` will skip running schema validation entirely for the request To clear any override, use the special value `disable_override` `null` will have no effect. */
-export type ApiShieldOldValidationOverrideMitigationActionPatch = "none" | "disable_override";
+export type OperationsSchemaValidationEditResponseMitigationAction = "log" | "block" | "none";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PatchOperationSchemaValidationResponse {
+  /** When set, this applies a mitigation action to this operation */
+  mitigationAction?: OperationsSchemaValidationEditResponseMitigationAction | null | undefined;
+}
+export type SettingsSchemaValidationEditRequestValidationDefaultMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export type SettingsSchemaValidationEditRequestValidationOverrideMitigationAction =
+  | "none"
+  | "disable_override";
 export interface PatchSettingSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
+  /** The default mitigation action used when there is no mitigation action defined on the operation Mitigation actions are as follows: */
   validationDefaultMitigationAction?:
-    | ApiShieldOldValidationDefaultMitigationActionPatch
+    | SettingsSchemaValidationEditRequestValidationDefaultMitigationAction
     | (string & {})
-    | null
     | undefined;
+  /** When set, this overrides both zone level and operation level mitigation actions. */
   validationOverrideMitigationAction?:
-    | ApiShieldOldValidationOverrideMitigationActionPatch
+    | SettingsSchemaValidationEditRequestValidationOverrideMitigationAction
     | (string & {})
-    | null
     | undefined;
 }
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface PatchSettingSchemaValidationResponse {}
 export interface PatchUserSchemaRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the schema-ID */
   schemaId: string;
   /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | undefined;
 }
+export type UserSchemasEditResponseKind = "openapi_v3";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchUserSchemaResponse {
   createdAt: string;
-  kind: ApiShieldOldKind;
+  /** Kind of schema */
+  kind: UserSchemasEditResponseKind;
   /** Name of the schema */
   name: string;
+  /** UUID. */
   schemaId: string;
   /** Source of the schema */
   source?: string | null | undefined;
+  /** Flag whether schema is enabled for validation. */
   validationEnabled?: boolean | null | undefined;
 }
+export type ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType =
+  | "header"
+  | "cookie";
+export interface ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic {
+  /** The name of the characteristic field, i.e., the header or cookie name. */
+  name: string;
+  /** The type of characteristic. */
+  type:
+    | ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType
+    | (string & {});
+}
+export type ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType =
+  "jwt";
+export interface ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim {
+  /** Claim location expressed as `$(token_config_id):$(json_path)`, where `token_config_id` is the ID of the token configuration used in validating the JWT, and `json_path` is a RFC 9535 JSONPath (https://goessner.net/articles/JsonPath/, https://www.rfc-editor.org/rfc/rfc9535.html). The JSONPath expression may be in dot or bracket notation, may only specify literal keys or array indexes, and must return a singleton value, which will be interpreted as a string. */
+  name: string;
+  /** The type of characteristic. */
+  type: ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType;
+}
+export type ConfigurationsUpdateRequestAuthIdCharacteristicsItem =
+  | ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic
+  | ConfigurationsUpdateRequestAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim;
+export type ConfigurationsUpdateRequestAuthIdCharacteristicsList =
+  Array<ConfigurationsUpdateRequestAuthIdCharacteristicsItem>;
 export interface PutConfigurationRequest {
   /** Identifier. */
   zoneId: string;
   /** Ensures that the configuration is written or retrieved in normalized fashion */
   normalize?: boolean | undefined;
-  authIdCharacteristics: ApiShieldAuthIdCharacteristics;
+  authIdCharacteristics: ConfigurationsUpdateRequestAuthIdCharacteristicsList;
 }
+export type ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType =
+  | "header"
+  | "cookie";
+export interface ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic {
+  /** The name of the characteristic field, i.e., the header or cookie name. */
+  name: string;
+  /** The type of characteristic. */
+  type: ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicType;
+}
+export type ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType =
+  "jwt";
+export interface ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim {
+  /** Claim location expressed as `$(token_config_id):$(json_path)`, where `token_config_id` is the ID of the token configuration used in validating the JWT, and `json_path` is a RFC 9535 JSONPath (https://goessner.net/articles/JsonPath/, https://www.rfc-editor.org/rfc/rfc9535.html). The JSONPath expression may be in dot or bracket notation, may only specify literal keys or array indexes, and must return a singleton value, which will be interpreted as a string. */
+  name: string;
+  /** The type of characteristic. */
+  type: ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaimType;
+}
+export type ConfigurationsUpdateResponseAuthIdCharacteristicsItem =
+  | ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic
+  | ConfigurationsUpdateResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristicJWTClaim;
+export type ConfigurationsUpdateResponseAuthIdCharacteristicsList =
+  Array<ConfigurationsUpdateResponseAuthIdCharacteristicsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutConfigurationResponse {
-  authIdCharacteristics: ApiShieldAuthIdCharacteristics;
+  authIdCharacteristics: ConfigurationsUpdateResponseAuthIdCharacteristicsList;
+}
+export type LabelsManagedResourcesOperationUpdateRequestSelectorIncludeOperationIdsList =
+  Array<string>;
+export interface LabelsManagedResourcesOperationUpdateRequestSelectorInclude {
+  operationIds: LabelsManagedResourcesOperationUpdateRequestSelectorIncludeOperationIdsList;
+}
+export interface LabelsManagedResourcesOperationUpdateRequestSelector {
+  include: LabelsManagedResourcesOperationUpdateRequestSelectorInclude;
 }
 export interface PutLabelManagedResourceOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
-  selector: ApiShieldOperationIdSelector;
+  /** Operation IDs selector */
+  selector: LabelsManagedResourcesOperationUpdateRequestSelector;
 }
+export type LabelsManagedResourcesOperationUpdateResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutLabelManagedResourceOperationResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsManagedResourcesOperationUpdateResponseSource;
+  /** Provides counts of what resources are linked to this label */
   mappedResources?: unknown | null | undefined;
 }
 export interface PutLabelUserRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
+  /** The description of the label */
   description?: string | undefined;
+  /** Metadata for the label */
   metadata?: unknown | undefined;
 }
+export type LabelsUserUpdateResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutLabelUserResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserUpdateResponseSource;
+}
+export type LabelsUserResourcesOperationUpdateRequestSelectorIncludeOperationIdsList =
+  Array<string>;
+export interface LabelsUserResourcesOperationUpdateRequestSelectorInclude {
+  operationIds: LabelsUserResourcesOperationUpdateRequestSelectorIncludeOperationIdsList;
+}
+export interface LabelsUserResourcesOperationUpdateRequestSelector {
+  include: LabelsUserResourcesOperationUpdateRequestSelectorInclude;
 }
 export interface PutLabelUserResourceOperationRequest {
   /** Identifier. */
   zoneId: string;
-  /** The label name */
+  /** The name of the label */
   name: string;
-  selector: ApiShieldOperationIdSelector;
+  /** Operation IDs selector */
+  selector: LabelsUserResourcesOperationUpdateRequestSelector;
 }
+export type LabelsUserResourcesOperationUpdateResponseSource = "user" | "managed";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutLabelUserResourceOperationResponse {
   createdAt: string;
+  /** The description of the label */
   description: string;
   lastUpdated: string;
+  /** Metadata for the label */
   metadata: unknown;
+  /** The name of the label */
   name: string;
-  source: ApiShieldLabelSource;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: LabelsUserResourcesOperationUpdateResponseSource;
+  /** Provides counts of what resources are linked to this label */
   mappedResources?: unknown | null | undefined;
 }
+export type OperationsSchemaValidationUpdateRequestMitigationAction = "log" | "block" | "none";
 export interface PutOperationSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
-  mitigationAction?: ApiShieldOldOperationMitigationAction | (string & {}) | null | undefined;
+  /** When set, this applies a mitigation action to this operation */
+  mitigationAction?:
+    | OperationsSchemaValidationUpdateRequestMitigationAction
+    | (string & {})
+    | undefined;
 }
-/** When set, this overrides both zone level and operation level mitigation actions. - `none` will skip running schema validation entirely for the request - `null` indicates that no override is in place To clear any override, use the special value `disable_override` or `null` */
-export type ApiShieldOldValidationOverrideMitigationActionWrite = "none" | "disable_override";
+export type OperationsSchemaValidationUpdateResponseMitigationAction = "log" | "block" | "none";
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface PutOperationSchemaValidationResponse {
+  /** When set, this applies a mitigation action to this operation */
+  mitigationAction?: OperationsSchemaValidationUpdateResponseMitigationAction | null | undefined;
+  /** UUID. */
+  operationId?: string | null | undefined;
+}
+export type SettingsSchemaValidationUpdateRequestValidationDefaultMitigationAction =
+  | "none"
+  | "log"
+  | "block";
+export type SettingsSchemaValidationUpdateRequestValidationOverrideMitigationAction =
+  | "none"
+  | "disable_override";
 export interface PutSettingSchemaValidationRequest {
   /** Identifier. */
   zoneId: string;
-  validationDefaultMitigationAction: ApiShieldOldValidationDefaultMitigationAction | (string & {});
+  /** The default mitigation action used when there is no mitigation action defined on the operation */
+  validationDefaultMitigationAction:
+    | SettingsSchemaValidationUpdateRequestValidationDefaultMitigationAction
+    | (string & {});
+  /** When set, this overrides both zone level and operation level mitigation actions. */
   validationOverrideMitigationAction?:
-    | ApiShieldOldValidationOverrideMitigationActionWrite
+    | SettingsSchemaValidationUpdateRequestValidationOverrideMitigationAction
     | (string & {})
-    | null
     | undefined;
 }
-/** List of managed label names. Omitting this property or passing an empty array will result in all managed labels being removed from the operation */
-export type UpdateOperationLabelRequestManagedList = Array<string>;
-/** List of user label names. Omitting this property or passing an empty array will result in all user labels being removed from the operation */
-export type UpdateOperationLabelRequestUserList = Array<string>;
+/** Raw response payload (operation does not use the standard v4 result envelope). */
+export interface PutSettingSchemaValidationResponse {}
+export type OperationsLabelsUpdateRequestManagedList = Array<string>;
+export type OperationsLabelsUpdateRequestUserList = Array<string>;
 export interface UpdateOperationLabelRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier for the operation */
+  /** UUID. */
   operationId: string;
   /** List of managed label names. Omitting this property or passing an empty array will result in all managed labels being removed from the operation */
-  managed?: UpdateOperationLabelRequestManagedList | undefined;
+  managed?: OperationsLabelsUpdateRequestManagedList | undefined;
   /** List of user label names. Omitting this property or passing an empty array will result in all user labels being removed from the operation */
-  user?: UpdateOperationLabelRequestUserList | undefined;
+  user?: OperationsLabelsUpdateRequestUserList | undefined;
 }
-export type UpdateOperationLabelResponseLabelsList = Array<ApiShieldLabel>;
-export interface UpdateOperationLabelResponse {
-  endpoint: string;
-  host: string;
-  method: ApiShieldMethod;
+export type OperationsLabelsUpdateResponseMethod =
+  | "GET"
+  | "POST"
+  | "HEAD"
+  | "OPTIONS"
+  | "PUT"
+  | "DELETE"
+  | "CONNECT"
+  | "PATCH"
+  | "TRACE";
+export type OperationsLabelsUpdateResponseLabelsItemSource = "user" | "managed";
+export interface OperationsLabelsUpdateResponseLabelsItem {
+  createdAt: string;
+  /** The description of the label */
+  description: string;
   lastUpdated: string;
+  /** Metadata for the label */
+  metadata: unknown;
+  /** The name of the label */
+  name: string;
+  /** - `user` - label is owned by the user - `managed` - label is owned by cloudflare */
+  source: OperationsLabelsUpdateResponseLabelsItemSource;
+}
+export type OperationsLabelsUpdateResponseLabelsList =
+  Array<OperationsLabelsUpdateResponseLabelsItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateOperationLabelResponse {
+  /** The endpoint which can contain path parameter templates in curly braces, each will be replaced from left to right with {varN}, starting with {var1}, during insertion. This will further be Cloudflare-normalized upon insertion. See: https://developers.cloudflare.com/rules/normalization/how-it-works/. */
+  endpoint: string;
+  /** RFC3986-compliant host. */
+  host: string;
+  lastUpdated: string;
+  /** The HTTP method used to access the endpoint. */
+  method: OperationsLabelsUpdateResponseMethod;
+  /** UUID. */
   operationId: string;
-  labels?: UpdateOperationLabelResponseLabelsList | null | undefined;
+  labels?: OperationsLabelsUpdateResponseLabelsList | null | undefined;
 }
 export type BulkCreateLabelUsersError = LabelAlreadyExists | Forbidden | CloudflareOpError;
-/** Create user-defined operation labels Creates one or more user-defined labels for classifying web and API operations. */
+/** Creates one or more user-defined labels for classifying web and API operations. */
 export const bulkCreateLabelUsers: API.PaginatedOperationMethod<
   BulkCreateLabelUsersRequest,
   BulkCreateLabelUsersResponse,
   BulkCreateLabelUsersError,
   CloudflareOpContext,
-  ApiShieldLabel
+  LabelsUserBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1026, __c64, 2) as any as S.Schema<BulkCreateLabelUsersRequest>,
-    output: __S(1056, __c66, 0) as any as S.Schema<BulkCreateLabelUsersResponse>,
+    input: __S(962, __c60, 2) as any as S.Schema<BulkCreateLabelUsersRequest>,
+    output: __S(992, __c62, 0) as any as S.Schema<BulkCreateLabelUsersResponse>,
     errors: [LabelAlreadyExists, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1327,17 +2178,17 @@ export const bulkCreateLabelUsers: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkCreateOperationLabelsError = CloudflareOpError;
-/** Attach labels to web or API operations Attaches labels to multiple web or API operations in one request. */
+/** Attaches labels to multiple web or API operations in one request. */
 export const bulkCreateOperationLabels: API.PaginatedOperationMethod<
   BulkCreateOperationLabelsRequest,
   BulkCreateOperationLabelsResponse,
   BulkCreateOperationLabelsError,
   CloudflareOpContext,
-  ApiShieldOperationWithLabelsOnly
+  OperationsLabelsBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<BulkCreateOperationLabelsRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<BulkCreateOperationLabelsResponse>,
+    input: __S(1, __c0, 1) as any as S.Schema<BulkCreateOperationLabelsRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkCreateOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1350,17 +2201,17 @@ export const bulkCreateOperationLabels: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkCreateOperationsError = CloudflareOpError;
-/** Create web or API operations Creates one or more web or API operations. Hosts, methods, and paths are normalized; an existing matching operation is returned instead of duplicated. */
+/** Creates one or more web or API operations. Hosts, methods, and paths are normalized; an existing matching operation is returned instead of duplicated. */
 export const bulkCreateOperations: API.PaginatedOperationMethod<
   BulkCreateOperationsRequest,
   BulkCreateOperationsResponse,
   BulkCreateOperationsError,
   CloudflareOpContext,
-  ApiShieldOperation
+  OperationsBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c5, 1) as any as S.Schema<BulkCreateOperationsRequest>,
-    output: __S(129, __c8, 1) as any as S.Schema<BulkCreateOperationsResponse>,
+    input: __S(65, __c4, 1) as any as S.Schema<BulkCreateOperationsRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<BulkCreateOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1373,17 +2224,17 @@ export const bulkCreateOperations: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkDeleteLabelUsersError = CloudflareOpError;
-/** Delete user-defined operation labels Deletes one or more user-defined labels and removes their associations with web and API operations. */
+/** Deletes one or more user-defined labels and removes their associations with web and API operations. */
 export const bulkDeleteLabelUsers: API.PaginatedOperationMethod<
   BulkDeleteLabelUsersRequest,
   BulkDeleteLabelUsersResponse,
   BulkDeleteLabelUsersError,
   CloudflareOpContext,
-  ApiShieldLabel
+  LabelsUserBulkDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<BulkDeleteLabelUsersRequest>,
-    output: __S(1056, __c66, 0) as any as S.Schema<BulkDeleteLabelUsersResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<BulkDeleteLabelUsersRequest>,
+    output: __S(992, __c62, 0) as any as S.Schema<BulkDeleteLabelUsersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1396,17 +2247,17 @@ export const bulkDeleteLabelUsers: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkDeleteOperationLabelsError = CloudflareOpError;
-/** Remove labels from web or API operations Removes labels from multiple web or API operations in one request. */
+/** Removes labels from multiple web or API operations in one request. */
 export const bulkDeleteOperationLabels: API.PaginatedOperationMethod<
   BulkDeleteOperationLabelsRequest,
   BulkDeleteOperationLabelsResponse,
   BulkDeleteOperationLabelsError,
   CloudflareOpContext,
-  ApiShieldOperationWithLabelsOnly
+  OperationsLabelsBulkDeleteResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<BulkDeleteOperationLabelsRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<BulkDeleteOperationLabelsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<BulkDeleteOperationLabelsRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkDeleteOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1419,15 +2270,15 @@ export const bulkDeleteOperationLabels: API.PaginatedOperationMethod<
 ) as any;
 
 export type BulkDeleteOperationsError = InvalidObjectIdentifier | CloudflareOpError;
-/** Delete web or API operations Deletes multiple web or API operations from endpoint management in one request. */
+/** Deletes multiple web or API operations from endpoint management in one request. */
 export const bulkDeleteOperations: API.OperationMethod<
   BulkDeleteOperationsRequest,
-  ApiShieldApiResponseCommon,
+  BulkDeleteOperationsResponse,
   BulkDeleteOperationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Schema<BulkDeleteOperationsRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<ApiShieldApiResponseCommon>,
+  input: __S(192, __c12, 0) as any as S.Schema<BulkDeleteOperationsRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<BulkDeleteOperationsResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1440,15 +2291,15 @@ export type BulkPatchDiscoveryOperationsError =
   | InvalidObjectIdentifier
   | NotEntitled
   | CloudflareOpError;
-/** Edit discovered web and API operations Updates the state of one or more discovered web and API operations. */
+/** Updates the state of one or more discovered web and API operations. */
 export const bulkPatchDiscoveryOperations: API.OperationMethod<
   BulkPatchDiscoveryOperationsRequest,
   BulkPatchDiscoveryOperationsResponse,
   BulkPatchDiscoveryOperationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(242, __c15, 2) as any as S.Schema<BulkPatchDiscoveryOperationsRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<BulkPatchDiscoveryOperationsResponse>,
+  input: __S(226, __c14, 2) as any as S.Schema<BulkPatchDiscoveryOperationsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<BulkPatchDiscoveryOperationsResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1458,17 +2309,17 @@ export const bulkPatchDiscoveryOperations: API.OperationMethod<
 }));
 
 export type BulkUpdateOperationLabelsError = CloudflareOpError;
-/** Replace labels on web or API operations Replaces the complete label sets on multiple web or API operations in one request. */
+/** Replaces the complete label sets on multiple web or API operations in one request. */
 export const bulkUpdateOperationLabels: API.PaginatedOperationMethod<
   BulkUpdateOperationLabelsRequest,
   BulkUpdateOperationLabelsResponse,
   BulkUpdateOperationLabelsError,
   CloudflareOpContext,
-  ApiShieldOperationWithLabelsOnly
+  OperationsLabelsBulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(257, __c16, 1) as any as S.Schema<BulkUpdateOperationLabelsRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<BulkUpdateOperationLabelsResponse>,
+    input: __S(241, __c15, 1) as any as S.Schema<BulkUpdateOperationLabelsRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<BulkUpdateOperationLabelsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1481,15 +2332,15 @@ export const bulkUpdateOperationLabels: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateExpressionTemplateFallthroughError = InvalidObjectIdentifier | CloudflareOpError;
-/** Generate a fallthrough WAF expression template Generates a WAF expression template that matches fallthrough traffic for the supplied API hosts. This operation is deprecated and should not be used for new integrations. */
+/** Generates a WAF expression template that matches fallthrough traffic for the supplied API hosts. This operation is deprecated and should not be used for new integrations. */
 export const createExpressionTemplateFallthrough: API.OperationMethod<
   CreateExpressionTemplateFallthroughRequest,
   CreateExpressionTemplateFallthroughResponse,
   CreateExpressionTemplateFallthroughError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreateExpressionTemplateFallthroughRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<CreateExpressionTemplateFallthroughResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<CreateExpressionTemplateFallthroughRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<CreateExpressionTemplateFallthroughResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1499,15 +2350,15 @@ export const createExpressionTemplateFallthrough: API.OperationMethod<
 }));
 
 export type CreateOperationError = InvalidObjectIdentifier | Forbidden | CloudflareOpError;
-/** Create a web or API operation Creates one web or API operation. The host, method, and path are normalized; an existing matching operation is returned instead of duplicated. */
+/** Creates one web or API operation. The host, method, and path are normalized; an existing matching operation is returned instead of duplicated. */
 export const createOperation: API.OperationMethod<
   CreateOperationRequest,
   CreateOperationResponse,
   CreateOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateOperationRequest>,
-  output: __S(308, __c19, 4) as any as S.Schema<CreateOperationResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateOperationRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<CreateOperationResponse>,
   errors: [InvalidObjectIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1517,15 +2368,15 @@ export const createOperation: API.OperationMethod<
 }));
 
 export type CreateOperationLabelError = CloudflareOpError;
-/** Attach labels to a web or API operation Attaches one or more labels to a web or API operation. */
+/** Attaches one or more labels to a web or API operation. */
 export const createOperationLabel: API.OperationMethod<
   CreateOperationLabelRequest,
   CreateOperationLabelResponse,
   CreateOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateOperationLabelRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<CreateOperationLabelResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<CreateOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1535,15 +2386,15 @@ export const createOperationLabel: API.OperationMethod<
 }));
 
 export type CreateUserSchemaError = InvalidObjectIdentifier | Forbidden | CloudflareOpError;
-/** Upload a legacy schema Uploads an OpenAPI schema that defines expected request formats for API endpoints. Deprecated; use `/zones/{zone_id}/schema_validation/schemas` instead. */
+/** Uploads an OpenAPI schema that defines expected request formats for API endpoints. Deprecated; use `/zones/{zone_id}/schema_validation/schemas` instead. */
 export const createUserSchema: API.OperationMethod<
   CreateUserSchemaRequest,
   CreateUserSchemaResponse,
   CreateUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<CreateUserSchemaRequest>,
-  output: __S(356, __c22, 4) as any as S.Schema<CreateUserSchemaResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateUserSchemaRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<CreateUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1553,15 +2404,15 @@ export const createUserSchema: API.OperationMethod<
 }));
 
 export type DeleteLabelUserError = LabelNotFound | Forbidden | CloudflareOpError;
-/** Delete a user-defined operation label Deletes a user-defined label and removes its associations with web and API operations. */
+/** Deletes a user-defined label and removes its associations with web and API operations. */
 export const deleteLabelUser: API.OperationMethod<
   DeleteLabelUserRequest,
   DeleteLabelUserResponse,
   DeleteLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteLabelUserRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteLabelUserResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteLabelUserResponse>,
   errors: [LabelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1575,15 +2426,15 @@ export type DeleteOperationError =
   | OperationNotFound
   | Forbidden
   | CloudflareOpError;
-/** Delete a web or API operation Deletes a web or API operation from endpoint management so its feature configuration is no longer tracked. */
+/** Deletes a web or API operation from endpoint management so its feature configuration is no longer tracked. */
 export const deleteOperation: API.OperationMethod<
   DeleteOperationRequest,
-  ApiShieldApiResponseCommon,
+  DeleteOperationResponse,
   DeleteOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteOperationRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<ApiShieldApiResponseCommon>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteOperationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<DeleteOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1593,15 +2444,15 @@ export const deleteOperation: API.OperationMethod<
 }));
 
 export type DeleteOperationLabelError = CloudflareOpError;
-/** Remove labels from a web or API operation Removes one or more labels from a web or API operation. */
+/** Removes one or more labels from a web or API operation. */
 export const deleteOperationLabel: API.OperationMethod<
   DeleteOperationLabelRequest,
   DeleteOperationLabelResponse,
   DeleteOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteOperationLabelRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteOperationLabelResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<DeleteOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1615,15 +2466,15 @@ export type DeleteUserSchemaError =
   | SchemaNotFound
   | Forbidden
   | CloudflareOpError;
-/** Delete a schema Permanently removes an uploaded OpenAPI schema from API Shield schema validation. Operations using this schema will lose their validation rules. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
+/** Permanently removes an uploaded OpenAPI schema from API Shield schema validation. Operations using this schema will lose their validation rules. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
 export const deleteUserSchema: API.OperationMethod<
   DeleteUserSchemaRequest,
   DeleteUserSchemaResponse,
   DeleteUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteUserSchemaRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<DeleteUserSchemaResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteUserSchemaRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<DeleteUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1633,15 +2484,15 @@ export const deleteUserSchema: API.OperationMethod<
 }));
 
 export type EditDiscoveryOperationError = CloudflareOpError;
-/** Edit a discovered web or API operation Updates the state of a discovered web or API operation. */
+/** Updates the state of a discovered web or API operation. */
 export const editDiscoveryOperation: API.OperationMethod<
   EditDiscoveryOperationRequest,
   EditDiscoveryOperationResponse,
   EditDiscoveryOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<EditDiscoveryOperationRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<EditDiscoveryOperationResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<EditDiscoveryOperationRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<EditDiscoveryOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1655,15 +2506,15 @@ export type GetConfigurationError =
   | NotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get session identifier settings Returns the authentication identifier characteristics configured for the zone. Header, cookie, or JWT claim values identify distinct API sessions. */
+/** Returns the authentication identifier characteristics configured for the zone. Header, cookie, or JWT claim values identify distinct API sessions. */
 export const getConfiguration: API.OperationMethod<
   GetConfigurationRequest,
   GetConfigurationResponse,
   GetConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<GetConfigurationResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetConfigurationRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<GetConfigurationResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1673,15 +2524,15 @@ export const getConfiguration: API.OperationMethod<
 }));
 
 export type GetDiscoveryError = InvalidObjectIdentifier | NotEntitled | CloudflareOpError;
-/** Export discovered API operations as OpenAPI schemas Returns the latest API operations discovered from zone traffic, rendered as OpenAPI schemas. */
+/** Returns the latest API operations discovered from zone traffic, rendered as OpenAPI schemas. */
 export const getDiscovery: API.OperationMethod<
   GetDiscoveryRequest,
   GetDiscoveryResponse,
   GetDiscoveryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetDiscoveryRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<GetDiscoveryResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetDiscoveryRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<GetDiscoveryResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1690,34 +2541,16 @@ export const getDiscovery: API.OperationMethod<
   span: "GetDiscovery",
 }));
 
-export type GetDiscoveryOperationError = CloudflareOpError;
-/** Get a discovered web or API operation Returns a discovered web or API operation by discovery ID. */
-export const getDiscoveryOperation: API.OperationMethod<
-  GetDiscoveryOperationRequest,
-  GetDiscoveryOperationResponse,
-  GetDiscoveryOperationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetDiscoveryOperationRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<GetDiscoveryOperationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDiscoveryOperation",
-}));
-
 export type GetLabelManagedError = CloudflareOpError;
-/** Get a managed operation label Returns a managed label and the web and API operations associated with it. */
+/** Returns a managed label and the web and API operations associated with it. */
 export const getLabelManaged: API.OperationMethod<
   GetLabelManagedRequest,
   GetLabelManagedResponse,
   GetLabelManagedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetLabelManagedRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<GetLabelManagedResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetLabelManagedRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetLabelManagedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1727,15 +2560,15 @@ export const getLabelManaged: API.OperationMethod<
 }));
 
 export type GetLabelUserError = LabelNotFound | Forbidden | CloudflareOpError;
-/** Get a user-defined operation label Returns a user-defined label and the web and API operations associated with it. */
+/** Returns a user-defined label and the web and API operations associated with it. */
 export const getLabelUser: API.OperationMethod<
   GetLabelUserRequest,
   GetLabelUserResponse,
   GetLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetLabelUserRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<GetLabelUserResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetLabelUserRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetLabelUserResponse>,
   errors: [LabelNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1749,15 +2582,15 @@ export type GetOperationError =
   | OperationNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get a web or API operation Returns a web or API operation, including its schema validation settings and requested feature data. */
+/** Returns a web or API operation, including its schema validation settings and requested feature data. */
 export const getOperation: API.OperationMethod<
   GetOperationRequest,
   GetOperationResponse,
   GetOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetOperationRequest>,
-  output: __S(308, __c19, 4) as any as S.Schema<GetOperationResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetOperationRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<GetOperationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1770,15 +2603,15 @@ export type GetOperationSchemaValidationError =
   | InvalidObjectIdentifier
   | OperationNotFound
   | CloudflareOpError;
-/** Retrieve operation-level schema validation settings Retrieves operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` instead. */
+/** Retrieves operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` instead. */
 export const getOperationSchemaValidation: API.OperationMethod<
   GetOperationSchemaValidationRequest,
-  ApiShieldOldOperationSchemaValidationSettings,
+  GetOperationSchemaValidationResponse,
   GetOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetOperationSchemaValidationRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<ApiShieldOldOperationSchemaValidationSettings>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetOperationSchemaValidationRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<GetOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1788,15 +2621,15 @@ export const getOperationSchemaValidation: API.OperationMethod<
 }));
 
 export type GetSettingSchemaValidationError = InvalidObjectIdentifier | CloudflareOpError;
-/** Retrieve zone level schema validation settings Retrieves zone level schema validation settings currently set on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
+/** Retrieves zone level schema validation settings currently set on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
 export const getSettingSchemaValidation: API.OperationMethod<
   GetSettingSchemaValidationRequest,
-  ApiShieldOldZoneSchemaValidationSettings,
+  GetSettingSchemaValidationResponse,
   GetSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetSettingSchemaValidationRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ApiShieldOldZoneSchemaValidationSettings>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<GetSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1810,15 +2643,15 @@ export type GetUserSchemaError =
   | SchemaNotFound
   | Forbidden
   | CloudflareOpError;
-/** Retrieve information about a specific schema on a zone Gets detailed information about a specific uploaded OpenAPI schema, including its contents and validation configuration. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
+/** Gets detailed information about a specific uploaded OpenAPI schema, including its contents and validation configuration. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
 export const getUserSchema: API.OperationMethod<
   GetUserSchemaRequest,
   GetUserSchemaResponse,
   GetUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetUserSchemaRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<GetUserSchemaResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetUserSchemaRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<GetUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1828,17 +2661,17 @@ export const getUserSchema: API.OperationMethod<
 }));
 
 export type ListDiscoveryOperationsError = CloudflareOpError;
-/** List discovered web and API operations Returns the latest web and API operations discovered from zone traffic. */
+/** Returns the latest web and API operations discovered from zone traffic. */
 export const listDiscoveryOperations: API.PaginatedOperationMethod<
   ListDiscoveryOperationsRequest,
   ListDiscoveryOperationsResponse,
   ListDiscoveryOperationsError,
   CloudflareOpContext,
-  ApiShieldDiscoveryOperation
+  DiscoveryOperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListDiscoveryOperationsRequest>,
-    output: __S(737, __c46, 1) as any as S.Schema<ListDiscoveryOperationsResponse>,
+    input: __S(672, __c42, 0) as any as S.Schema<ListDiscoveryOperationsRequest>,
+    output: __S(677, __c42, 5) as any as S.Schema<ListDiscoveryOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1857,17 +2690,17 @@ export const listDiscoveryOperations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListLabelsError = ZonePurged | Forbidden | NotFound | CloudflareOpError;
-/** List operation labels Returns all managed and user-defined labels available for web and API operations in the zone. */
+/** Returns all managed and user-defined labels available for web and API operations in the zone. */
 export const listLabels: API.PaginatedOperationMethod<
   ListLabelsRequest,
   ListLabelsResponse,
   ListLabelsError,
   CloudflareOpContext,
-  ApiShieldFullLabel
+  LabelsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c47, 0) as any as S.Schema<ListLabelsRequest>,
-    output: __S(755, __c47, 3) as any as S.Schema<ListLabelsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<ListLabelsRequest>,
+    output: __S(691, __c43, 3) as any as S.Schema<ListLabelsResponse>,
     errors: [ZonePurged, Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1886,17 +2719,17 @@ export const listLabels: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListOperationsError = Forbidden | CloudflareOpError;
-/** List web and API operations Lists web and API operations tracked for the zone, including each operation's method, path, and feature configuration. */
+/** Lists web and API operations tracked for the zone, including each operation's method, path, and feature configuration. */
 export const listOperations: API.PaginatedOperationMethod<
   ListOperationsRequest,
   ListOperationsResponse,
   ListOperationsError,
   CloudflareOpContext,
-  ApiShieldOperation
+  OperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c48, 0) as any as S.Schema<ListOperationsRequest>,
-    output: __S(129, __c8, 1) as any as S.Schema<ListOperationsResponse>,
+    input: __S(704, __c44, 0) as any as S.Schema<ListOperationsRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<ListOperationsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1915,15 +2748,15 @@ export const listOperations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSchemasError = InvalidObjectIdentifier | CloudflareOpError;
-/** Export web and API operations as OpenAPI schemas Returns tracked web and API operations and their feature configuration rendered as OpenAPI schemas. */
+/** Returns tracked web and API operations and their feature configuration rendered as OpenAPI schemas. */
 export const listSchemas: API.OperationMethod<
   ListSchemasRequest,
   ListSchemasResponse,
   ListSchemasError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListSchemasRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<ListSchemasResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListSchemasRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<ListSchemasResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1933,17 +2766,17 @@ export const listSchemas: API.OperationMethod<
 }));
 
 export type ListUserSchemaHostsError = CloudflareOpError;
-/** Retrieve schema hosts in a zone Lists all unique hosts found in uploaded OpenAPI schemas for the zone. Useful for understanding which domains have schema coverage. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/hosts` instead. */
+/** Lists all unique hosts found in uploaded OpenAPI schemas for the zone. Useful for understanding which domains have schema coverage. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/hosts` instead. */
 export const listUserSchemaHosts: API.PaginatedOperationMethod<
   ListUserSchemaHostsRequest,
   ListUserSchemaHostsResponse,
   ListUserSchemaHostsError,
   CloudflareOpContext,
-  ApiShieldOldResponseUserSchemasHosts
+  UserSchemasHostsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c50, 0) as any as S.Schema<ListUserSchemaHostsRequest>,
-    output: __S(803, __c50, 3) as any as S.Schema<ListUserSchemaHostsResponse>,
+    input: __S(736, __c46, 0) as any as S.Schema<ListUserSchemaHostsRequest>,
+    output: __S(739, __c46, 3) as any as S.Schema<ListUserSchemaHostsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1962,17 +2795,17 @@ export const listUserSchemaHosts: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListUserSchemaOperationsError = CloudflareOpError;
-/** Retrieve all operations from a schema Retrieves all operations from the schema. Operations that already exist in API Shield Endpoint Management will be returned as full operations. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}/operations` instead. */
+/** Retrieves all operations from the schema. Operations that already exist in API Shield Endpoint Management will be returned as full operations. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}/operations` instead. */
 export const listUserSchemaOperations: API.PaginatedOperationMethod<
   ListUserSchemaOperationsRequest,
   ListUserSchemaOperationsResponse,
   ListUserSchemaOperationsError,
   CloudflareOpContext,
-  ListUserSchemaOperationsResponseBodyItem
+  UserSchemasOperationsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(816, __c51, 0) as any as S.Schema<ListUserSchemaOperationsRequest>,
-    output: __S(819, __c51, 3) as any as S.Schema<ListUserSchemaOperationsResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListUserSchemaOperationsRequest>,
+    output: __S(755, __c47, 3) as any as S.Schema<ListUserSchemaOperationsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1991,17 +2824,17 @@ export const listUserSchemaOperations: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListUserSchemasError = ZonePurged | Forbidden | CloudflareOpError;
-/** Retrieve information about all schemas on a zone Lists all OpenAPI schemas uploaded to API Shield for the zone, including their validation status and associated operations. Deprecated; use `/zones/{zone_id}/schema_validation/schemas` instead. */
+/** Lists all OpenAPI schemas uploaded to API Shield for the zone, including their validation status and associated operations. Deprecated; use `/zones/{zone_id}/schema_validation/schemas` instead. */
 export const listUserSchemas: API.PaginatedOperationMethod<
   ListUserSchemasRequest,
   ListUserSchemasResponse,
   ListUserSchemasError,
   CloudflareOpContext,
-  ApiShieldOldPublicSchema
+  UserSchemasListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(832, __c52, 0) as any as S.Schema<ListUserSchemasRequest>,
-    output: __S(834, __c52, 2) as any as S.Schema<ListUserSchemasResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListUserSchemasRequest>,
+    output: __S(770, __c48, 2) as any as S.Schema<ListUserSchemasResponse>,
     errors: [ZonePurged, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2020,15 +2853,15 @@ export const listUserSchemas: API.PaginatedOperationMethod<
 ) as any;
 
 export type PatchLabelUserError = LabelNotFound | CloudflareOpError;
-/** Edit a user-defined operation label Updates only the supplied fields on a user-defined label. */
+/** Updates only the supplied fields on a user-defined label. */
 export const patchLabelUser: API.OperationMethod<
   PatchLabelUserRequest,
   PatchLabelUserResponse,
   PatchLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<PatchLabelUserRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<PatchLabelUserResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<PatchLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<PatchLabelUserResponse>,
   errors: [LabelNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2038,15 +2871,15 @@ export const patchLabelUser: API.OperationMethod<
 }));
 
 export type PatchOperationSchemaValidationError = InvalidObjectIdentifier | CloudflareOpError;
-/** Update multiple operation-level schema validation settings Updates multiple operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations` instead. */
+/** Updates multiple operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations` instead. */
 export const patchOperationSchemaValidation: API.OperationMethod<
   PatchOperationSchemaValidationRequest,
   PatchOperationSchemaValidationResponse,
   PatchOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c54, 2) as any as S.Schema<PatchOperationSchemaValidationRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<PatchOperationSchemaValidationResponse>,
+  input: __S(801, __c50, 1) as any as S.Schema<PatchOperationSchemaValidationRequest>,
+  output: __S(802, __c50, 2) as any as S.Schema<PatchOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2056,15 +2889,15 @@ export const patchOperationSchemaValidation: API.OperationMethod<
 }));
 
 export type PatchSettingSchemaValidationError = InvalidObjectIdentifier | CloudflareOpError;
-/** Update zone level schema validation settings Updates zone level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
+/** Updates zone level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
 export const patchSettingSchemaValidation: API.OperationMethod<
   PatchSettingSchemaValidationRequest,
-  ApiShieldOldZoneSchemaValidationSettings,
+  PatchSettingSchemaValidationResponse,
   PatchSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<PatchSettingSchemaValidationRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ApiShieldOldZoneSchemaValidationSettings>,
+  input: __S(816, __c51, 0) as any as S.Schema<PatchSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<PatchSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2078,15 +2911,15 @@ export type PatchUserSchemaError =
   | SchemaNotFound
   | Forbidden
   | CloudflareOpError;
-/** Enable validation for a schema Activates schema validation for an uploaded OpenAPI schema. Requests to matching endpoints will be validated against the schema definitions. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
+/** Activates schema validation for an uploaded OpenAPI schema. Requests to matching endpoints will be validated against the schema definitions. Deprecated; use `/zones/{zone_id}/schema_validation/schemas/{schema_id}` instead. */
 export const patchUserSchema: API.OperationMethod<
   PatchUserSchemaRequest,
   PatchUserSchemaResponse,
   PatchUserSchemaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<PatchUserSchemaRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<PatchUserSchemaResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<PatchUserSchemaRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<PatchUserSchemaResponse>,
   errors: [InvalidObjectIdentifier, SchemaNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2100,15 +2933,15 @@ export type PutConfigurationError =
   | NotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update session identifier settings Replaces the zone's authentication identifier characteristics used to identify distinct API sessions. */
+/** Replaces the zone's authentication identifier characteristics used to identify distinct API sessions. */
 export const putConfiguration: API.OperationMethod<
   PutConfigurationRequest,
   PutConfigurationResponse,
   PutConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<PutConfigurationRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<PutConfigurationResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<PutConfigurationRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<PutConfigurationResponse>,
   errors: [InvalidObjectIdentifier, NotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2118,15 +2951,15 @@ export const putConfiguration: API.OperationMethod<
 }));
 
 export type PutLabelManagedResourceOperationError = CloudflareOpError;
-/** Replace operations attached to a managed label Replaces the complete set of web and API operations attached to the managed label. */
+/** Replaces the complete set of web and API operations attached to the managed label. */
 export const putLabelManagedResourceOperation: API.OperationMethod<
   PutLabelManagedResourceOperationRequest,
   PutLabelManagedResourceOperationResponse,
   PutLabelManagedResourceOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<PutLabelManagedResourceOperationRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<PutLabelManagedResourceOperationResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<PutLabelManagedResourceOperationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<PutLabelManagedResourceOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2136,15 +2969,15 @@ export const putLabelManagedResourceOperation: API.OperationMethod<
 }));
 
 export type PutLabelUserError = LabelNotFound | CloudflareOpError;
-/** Update a user-defined operation label Replaces all editable fields on a user-defined label. */
+/** Replaces all editable fields on a user-defined label. */
 export const putLabelUser: API.OperationMethod<
   PutLabelUserRequest,
   PutLabelUserResponse,
   PutLabelUserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<PutLabelUserRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<PutLabelUserResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<PutLabelUserRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<PutLabelUserResponse>,
   errors: [LabelNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2154,15 +2987,15 @@ export const putLabelUser: API.OperationMethod<
 }));
 
 export type PutLabelUserResourceOperationError = CloudflareOpError;
-/** Replace operations attached to a user-defined label Replaces the complete set of web and API operations attached to the user-defined label. */
+/** Replaces the complete set of web and API operations attached to the user-defined label. */
 export const putLabelUserResourceOperation: API.OperationMethod<
   PutLabelUserResourceOperationRequest,
   PutLabelUserResourceOperationResponse,
   PutLabelUserResourceOperationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<PutLabelUserResourceOperationRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<PutLabelUserResourceOperationResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<PutLabelUserResourceOperationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<PutLabelUserResourceOperationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2175,15 +3008,15 @@ export type PutOperationSchemaValidationError =
   | InvalidObjectIdentifier
   | OperationNotFound
   | CloudflareOpError;
-/** Update operation-level schema validation settings Updates operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` instead. */
+/** Updates operation-level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings/operations/{operation_id}` instead. */
 export const putOperationSchemaValidation: API.OperationMethod<
   PutOperationSchemaValidationRequest,
-  ApiShieldOldOperationSchemaValidationSettings,
+  PutOperationSchemaValidationResponse,
   PutOperationSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<PutOperationSchemaValidationRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<ApiShieldOldOperationSchemaValidationSettings>,
+  input: __S(912, __c57, 0) as any as S.Schema<PutOperationSchemaValidationRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<PutOperationSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier, OperationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2193,15 +3026,15 @@ export const putOperationSchemaValidation: API.OperationMethod<
 }));
 
 export type PutSettingSchemaValidationError = InvalidObjectIdentifier | CloudflareOpError;
-/** Update zone level schema validation settings Updates zone level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
+/** Updates zone level schema validation settings on the zone. Deprecated; use `/zones/{zone_id}/schema_validation/settings` instead. */
 export const putSettingSchemaValidation: API.OperationMethod<
   PutSettingSchemaValidationRequest,
-  ApiShieldOldZoneSchemaValidationSettings,
+  PutSettingSchemaValidationResponse,
   PutSettingSchemaValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<PutSettingSchemaValidationRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ApiShieldOldZoneSchemaValidationSettings>,
+  input: __S(928, __c58, 0) as any as S.Schema<PutSettingSchemaValidationRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<PutSettingSchemaValidationResponse>,
   errors: [InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2211,15 +3044,15 @@ export const putSettingSchemaValidation: API.OperationMethod<
 }));
 
 export type UpdateOperationLabelError = CloudflareOpError;
-/** Replace labels on a web or API operation Replaces the complete label set on a web or API operation. */
+/** Replaces the complete label set on a web or API operation. */
 export const updateOperationLabel: API.OperationMethod<
   UpdateOperationLabelRequest,
   UpdateOperationLabelResponse,
   UpdateOperationLabelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<UpdateOperationLabelRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<UpdateOperationLabelResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<UpdateOperationLabelRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<UpdateOperationLabelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2234,10 +3067,16 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          labels: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "OperationsLabelsBulkCreateRequestManaged" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          managed: S.optional(__S(32, __c2, 0)),
-          selector: __S(65, __c4, 1),
-          user: S.optional(__S(32, __c2, 0)),
+          selector: __S(49, __c3, 1),
+          managed: S.optional(__S(0, __c0, 0)),
+          user: S.optional(__S(0, __c0, 0)),
         })
           .pipe(
             T.Http({
@@ -2253,17 +3092,31 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          host: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
+          operationId: S.String.pipe(T.Body("operation_id")),
+          labels: S.optional(S.NullOr(__S(977, __c61, 1))),
+        }),
+      ).annotate({ identifier: "OperationsLabelsBulkCreateResultItem" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(17, __c1, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateOperationLabelsResponse" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          labels: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "BulkCreateOperationLabelsRequestManaged" });
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -2271,50 +3124,26 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpoint: S.String,
-          host: S.String,
-          method: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          operationId: S.String.pipe(T.Body("operation_id")),
-          labels: S.optional(S.NullOr(__S(1041, __c65, 1))),
+          operationIds: __S(32, __c2, 0).pipe(T.Body("operation_ids")),
         }),
-      ).annotate({ identifier: "ApiShieldOperationWithLabelsOnly" });
+      ).annotate({ identifier: "OperationsLabelsBulkCreateRequestSelectorInclude" });
     case 1:
-      return S.Array(__S(48, __c3, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(49, __c3, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkCreateOperationLabelsResponse" });
+          include: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "OperationsLabelsBulkCreateRequestSelector" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operationIds: __S(16, __c1, 0).pipe(T.Body("operation_ids")),
-        }),
-      ).annotate({ identifier: "ApiShieldOperationIdSelectorInclude" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          include: __S(64, __c4, 0),
-        }),
-      ).annotate({ identifier: "ApiShieldOperationIdSelector" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(160, __c10, 0));
+      return S.Array(__S(144, __c9, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(80, __c5, 0).pipe(T.HttpBody()),
+          body: __S(64, __c4, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/api_gateway/operations", code: 200 }),
@@ -2323,13 +3152,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "BulkCreateOperationsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2344,137 +3173,188 @@ function __c7(j: number): any {
           requests: S.optional(S.NullOr(S.Number)),
           suggestedThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("suggested_threshold"))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureThresholdsThresholds" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholdsThresholds",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          thresholds: S.optional(S.NullOr(__S(112, __c7, 0))),
+          thresholds: S.optional(S.NullOr(__S(96, __c6, 0))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureThresholds" });
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureThresholds",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(S.NullOr(__S(96, __c6, 0))),
+          parameters: S.optional(S.NullOr(__S(80, __c5, 0))),
           responses: S.optional(S.NullOr(S.Unknown)),
         }),
-      ).annotate({ identifier: "ApiShieldParameterSchemasDefinition" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemasParameterSchemas",
+      });
     case 3:
       return S.suspend(() =>
         S.Struct({
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           parameterSchemas: S.optional(
-            S.NullOr(__S(114, __c7, 2)).pipe(T.Body("parameter_schemas")),
+            S.NullOr(__S(98, __c6, 2)).pipe(T.Body("parameter_schemas")),
           ),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureParameterSchemasParameterSchemas" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemasParameterSchemas",
+      });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          parameterSchemas: __S(115, __c7, 3).pipe(T.Body("parameter_schemas")),
+          parameterSchemas: __S(99, __c6, 3).pipe(T.Body("parameter_schemas")),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureParameterSchemas" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureParameterSchemas",
+      });
     case 5:
       return S.suspend(() =>
         S.Struct({
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           route: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureApiRoutingApiRouting" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRoutingApiRouting",
+      });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          apiRouting: S.optional(S.NullOr(__S(117, __c7, 5)).pipe(T.Body("api_routing"))),
+          apiRouting: S.optional(S.NullOr(__S(101, __c6, 5)).pipe(T.Body("api_routing"))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureApiRouting" });
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureAPIRouting",
+      });
     case 7:
       return S.suspend(() =>
         S.Struct({
           lower: S.optional(S.NullOr(S.Number)),
           upper: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ApiShieldConfidenceIntervalsBounds" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervalsP90",
+      });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          p90: S.optional(S.NullOr(__S(119, __c7, 7))),
-          p95: S.optional(S.NullOr(__S(119, __c7, 7))),
-          p99: S.optional(S.NullOr(__S(119, __c7, 7))),
+          p90: S.optional(S.NullOr(__S(103, __c6, 7))),
+          p95: S.optional(S.NullOr(__S(103, __c6, 7))),
+          p99: S.optional(S.NullOr(__S(103, __c6, 7))),
         }),
       ).annotate({
         identifier:
-          "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals",
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThresholdConfidenceIntervals",
       });
     case 9:
       return S.suspend(() =>
         S.Struct({
           confidenceIntervals: S.optional(
-            S.NullOr(__S(120, __c7, 8)).pipe(T.Body("confidence_intervals")),
+            S.NullOr(__S(104, __c6, 8)).pipe(T.Body("confidence_intervals")),
           ),
           mean: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({
         identifier:
-          "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold",
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervalsSuggestedThreshold",
       });
     case 10:
       return S.suspend(() =>
         S.Struct({
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           suggestedThreshold: S.optional(
-            S.NullOr(__S(121, __c7, 9)).pipe(T.Body("suggested_threshold")),
+            S.NullOr(__S(105, __c6, 9)).pipe(T.Body("suggested_threshold")),
           ),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureConfidenceIntervalsConfidenceIntervals" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervalsConfidenceIntervals",
+      });
     case 11:
       return S.suspend(() =>
         S.Struct({
           confidenceIntervals: S.optional(
-            S.NullOr(__S(122, __c7, 10)).pipe(T.Body("confidence_intervals")),
+            S.NullOr(__S(106, __c6, 10)).pipe(T.Body("confidence_intervals")),
           ),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureConfidenceIntervals" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureConfidenceIntervals",
+      });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfoActiveSchema",
+      });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          activeSchema: S.optional(S.NullOr(__S(124, __c7, 12)).pipe(T.Body("active_schema"))),
+          activeSchema: S.optional(S.NullOr(__S(108, __c6, 12)).pipe(T.Body("active_schema"))),
           mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfoSchemaInfo" });
+      ).annotate({
+        identifier:
+          "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfoSchemaInfo",
+      });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          schemaInfo: S.optional(S.NullOr(__S(125, __c7, 13)).pipe(T.Body("schema_info"))),
+          schemaInfo: S.optional(S.NullOr(__S(109, __c6, 13)).pipe(T.Body("schema_info"))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationFeatureSchemaInfo" });
+      ).annotate({
+        identifier: "OperationsBulkCreateResultItemFeaturesAPIShieldOperationFeatureSchemaInfo",
+      });
     case 15:
       return S.Union([
-        __S(113, __c7, 1),
-        __S(116, __c7, 4),
-        __S(118, __c7, 6),
-        __S(123, __c7, 11),
-        __S(126, __c7, 14),
+        __S(97, __c6, 1),
+        __S(100, __c6, 4),
+        __S(102, __c6, 6),
+        __S(107, __c6, 11),
+        __S(110, __c6, 14),
       ]);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(128, __c8, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(112, __c7, 0).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateOperationsResponse" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(144, __c9, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(128, __c8, 0).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkCreateOperationsResponse" });
+          endpoint: S.String,
+          host: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
+          operationId: S.String.pipe(T.Body("operation_id")),
+          features: S.optional(S.NullOr(__S(111, __c6, 15))),
+        }),
+      ).annotate({ identifier: "OperationsBulkCreateResultItem" });
   }
 }
 function __c9(j: number): any {
@@ -2485,11 +3365,8 @@ function __c9(j: number): any {
           endpoint: S.String,
           host: S.String,
           method: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(127, __c7, 15))),
         }),
-      ).annotate({ identifier: "ApiShieldOperation" });
+      ).annotate({ identifier: "OperationsBulkCreateRequestBodyItem" });
   }
 }
 function __c10(j: number): any {
@@ -2497,20 +3374,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpoint: S.String,
-          host: S.String,
-          method: S.String,
-        }),
-      ).annotate({ identifier: "ApiShieldBasicOperation" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(16, __c1, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2523,15 +3387,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "BulkDeleteLabelUsersRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          managed: S.optional(__S(32, __c2, 0)),
-          selector: __S(65, __c4, 1),
-          user: S.optional(__S(32, __c2, 0)),
         })
           .pipe(
             T.Http({
@@ -2544,21 +3405,12 @@ function __c12(j: number): any {
       ).annotate({ identifier: "BulkDeleteOperationLabelsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationId: S.String.pipe(T.Body("operation_id")),
-        }),
-      ).annotate({ identifier: "ApiShieldObjectWithOperationId" });
-    case 1:
-      return S.Array(__S(208, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(209, __c13, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "DELETE", uri: "/zones/{zone_id}/api_gateway/operations", code: 200 }),
@@ -2567,50 +3419,29 @@ function __c13(j: number): any {
       ).annotate({ identifier: "BulkDeleteOperationsRequest" });
   }
 }
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "BulkDeleteOperationsResponse",
+      });
+  }
+}
 function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ApiShieldMessagesItemSource" });
+      ).annotate({ identifier: "DiscoveryOperationsBulkEditRequestBodyValue" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(224, __c14, 0))),
-        }),
-      ).annotate({ identifier: "ApiShieldMessagesItem" });
-    case 2:
-      return S.Array(__S(225, __c14, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(226, __c14, 2),
-          messages: __S(226, __c14, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ApiShieldApiResponseCommon" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ApiShieldApiDiscoveryPatchMultipleRequestEntry" });
-    case 1:
-      return S.Record(S.String, __S(240, __c15, 0));
+      return S.Record(S.String, __S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(241, __c15, 1).pipe(T.HttpBody()),
+          body: __S(225, __c14, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2623,25 +3454,33 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BulkPatchDiscoveryOperationsRequest" });
     case 3:
       return S.suspend(() =>
-        __S(241, __c15, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DiscoveryOperationsBulkEditResultValue" });
+    case 4:
+      return S.Record(S.String, __S(227, __c14, 3));
+    case 5:
+      return S.suspend(() =>
+        __S(228, __c14, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPatchDiscoveryOperationsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(16, __c1, 0),
+          labels: __S(32, __c2, 0),
         }),
-      ).annotate({ identifier: "BulkUpdateOperationLabelsRequestManaged" });
+      ).annotate({ identifier: "OperationsLabelsBulkUpdateRequestManaged" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          managed: __S(256, __c16, 0),
-          selector: __S(65, __c4, 1),
-          user: __S(256, __c16, 0),
+          managed: __S(240, __c15, 0),
+          selector: __S(49, __c3, 1),
+          user: __S(240, __c15, 0),
         })
           .pipe(
             T.Http({
@@ -2654,13 +3493,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "BulkUpdateOperationLabelsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          hosts: __S(16, __c1, 0),
+          hosts: __S(32, __c2, 0),
         })
           .pipe(
             T.Http({
@@ -2680,7 +3519,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateExpressionTemplateFallthroughResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2701,49 +3540,49 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateOperationRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(S.NullOr(__S(305, __c19, 1))),
-          requestBody: S.optional(S.NullOr(__S(304, __c19, 0))),
+          parameters: S.optional(S.NullOr(__S(289, __c18, 1))),
+          requestBody: S.optional(S.NullOr(__S(288, __c18, 0))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationSchemaFragment" });
+      ).annotate({ identifier: "OperationsCreateResponseSchemasLearned" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          learned: S.optional(S.NullOr(__S(306, __c19, 2))),
-          uploaded: S.optional(S.NullOr(__S(306, __c19, 2))),
+          learned: S.optional(S.NullOr(__S(290, __c18, 2))),
+          uploaded: S.optional(S.NullOr(__S(290, __c18, 2))),
         }),
-      ).annotate({ identifier: "ApiShieldOperationSchemas" });
+      ).annotate({ identifier: "OperationsCreateResponseSchemas" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
           host: S.String,
-          method: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
           operationId: S.String.pipe(T.Body("operation_id")),
-          features: S.optional(S.NullOr(__S(127, __c7, 15))),
-          schemas: S.optional(S.NullOr(__S(307, __c19, 3))),
+          features: S.optional(S.NullOr(__S(111, __c6, 15))),
+          schemas: S.optional(S.NullOr(__S(291, __c18, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOperationResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          managed: S.optional(__S(16, __c1, 0)),
-          user: S.optional(__S(16, __c1, 0)),
+          managed: S.optional(__S(32, __c2, 0)),
+          user: S.optional(__S(32, __c2, 0)),
         })
           .pipe(
             T.Http({
@@ -2756,22 +3595,22 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateOperationLabelRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
           host: S.String,
-          method: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
           operationId: S.String.pipe(T.Body("operation_id")),
-          labels: S.optional(S.NullOr(__S(1041, __c65, 1))),
+          labels: S.optional(S.NullOr(__S(977, __c61, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateOperationLabelResponse" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2798,28 +3637,28 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
-          locations: S.optional(S.NullOr(__S(16, __c1, 0))),
+          locations: S.optional(S.NullOr(__S(32, __c2, 0))),
           message: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ApiShieldOldSchemaUploadLogEvent" });
+      ).annotate({ identifier: "UserSchemasCreateResponseUploadDetailsWarningsItem" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(S.NullOr(__S(354, __c22, 2))),
+          warnings: S.optional(S.NullOr(__S(338, __c21, 2))),
         }),
-      ).annotate({ identifier: "ApiShieldOldSchemaUploadDetailsWarningsOnly" });
+      ).annotate({ identifier: "UserSchemasCreateResponseUploadDetails" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(368, __c23, 0),
-          uploadDetails: S.optional(S.NullOr(__S(355, __c22, 3)).pipe(T.Body("upload_details"))),
+          schema: __S(352, __c22, 0),
+          uploadDetails: S.optional(S.NullOr(__S(339, __c21, 3)).pipe(T.Body("upload_details"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateUserSchemaResponse" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2831,10 +3670,10 @@ function __c23(j: number): any {
           source: S.optional(S.NullOr(S.String)),
           validationEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("validation_enabled"))),
         }),
-      ).annotate({ identifier: "ApiShieldOldPublicSchema" });
+      ).annotate({ identifier: "UserSchemasCreateResponseSchema" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2853,7 +3692,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteLabelUserRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2868,7 +3707,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteLabelUserResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2887,15 +3726,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteOperationRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          managed: S.optional(__S(16, __c1, 0)),
-          user: S.optional(__S(16, __c1, 0)),
         })
           .pipe(
             T.Http({
@@ -2908,7 +3745,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteOperationLabelRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2927,7 +3764,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteUserSchemaRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2953,7 +3790,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "EditDiscoveryOperationResponse" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2968,7 +3805,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetConfigurationRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2976,20 +3813,23 @@ function __c31(j: number): any {
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "ApiShieldAuthIdCharacteristic" });
+      ).annotate({
+        identifier:
+          "ConfigurationsGetResponseAuthIdCharacteristicsItemAPIShieldAuthIDCharacteristic",
+      });
     case 1:
-      return S.Union([__S(496, __c31, 0), __S(496, __c31, 0)]);
+      return S.Union([__S(480, __c30, 0), __S(480, __c30, 0)]);
     case 2:
-      return S.Array(__S(497, __c31, 1));
+      return S.Array(__S(481, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authIdCharacteristics: __S(498, __c31, 2).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(482, __c30, 2).pipe(T.Body("auth_id_characteristics")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConfigurationResponse" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3002,75 +3842,13 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schemas: __S(96, __c6, 0),
+          schemas: __S(80, __c5, 0),
           timestamp: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDiscoveryResponse" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          discoveryId: S.String.pipe(T.Label("discovery_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDiscoveryOperationRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(563, __c35, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDiscoveryOperationResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          periodSeconds: S.Number.pipe(T.Body("period_seconds")),
-          requests: S.Number,
-        }),
-      ).annotate({ identifier: "ApiShieldTrafficStatsTrafficStats" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          trafficStats: S.optional(S.NullOr(__S(560, __c35, 0)).pipe(T.Body("traffic_stats"))),
-        }),
-      ).annotate({ identifier: "ApiShieldTrafficStats" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          features: S.optional(S.NullOr(__S(561, __c35, 1))),
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          origin: __S(544, __c34, 0),
-          state: S.String,
-          endpoint: S.String,
-          host: S.String,
-          method: S.String,
-        }),
-      ).annotate({ identifier: "ApiShieldDiscoveryOperation" });
-    case 3:
-      return S.Array(__S(562, __c35, 2));
-  }
-}
-function __c36(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3092,7 +3870,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetLabelManagedRequest" });
   }
 }
-function __c37(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3108,7 +3886,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetLabelManagedResponse" });
   }
 }
-function __c38(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,14 +3908,14 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetLabelUserRequest" });
   }
 }
-function __c39(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          feature: S.optional(__S(544, __c34, 0).pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
           withSchemas: S.optional(S.Boolean.pipe(T.Query("with_schemas"))),
         })
           .pipe(
@@ -3151,7 +3929,13 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetOperationRequest" });
   }
 }
-function __c40(j: number): any {
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3170,7 +3954,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetOperationSchemaValidationRequest" });
   }
 }
-function __c41(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3178,10 +3962,10 @@ function __c41(j: number): any {
           mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
           operationId: S.optional(S.NullOr(S.String).pipe(T.Body("operation_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ApiShieldOldOperationSchemaValidationSettings" });
+      ).annotate({ identifier: "GetOperationSchemaValidationResponse" });
   }
 }
-function __c42(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3199,22 +3983,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetSettingSchemaValidationRequest" });
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          validationDefaultMitigationAction: S.optional(
-            S.NullOr(S.String).pipe(T.Body("validation_default_mitigation_action")),
-          ),
-          validationOverrideMitigationAction: S.optional(
-            S.NullOr(S.String).pipe(T.Body("validation_override_mitigation_action")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ApiShieldOldZoneSchemaValidationSettings" });
-  }
-}
-function __c44(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3234,7 +4003,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetUserSchemaRequest" });
   }
 }
-function __c45(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3249,21 +4018,21 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetUserSchemaResponse" });
   }
 }
-function __c46(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          diff: S.optional(S.Boolean.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          endpoint: S.optional(S.String.pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          origin: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          host: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          endpoint: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          diff: S.optional(S.Boolean.pipe(T.Query())),
-          origin: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -3278,24 +4047,53 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(563, __c35, 3).pipe(T.EnvelopePayload()),
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          periodSeconds: S.Number.pipe(T.Body("period_seconds")),
+          requests: S.Number,
+        }),
+      ).annotate({ identifier: "DiscoveryOperationsListResultItemFeaturesTrafficStats" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          trafficStats: S.optional(S.NullOr(__S(673, __c42, 1)).pipe(T.Body("traffic_stats"))),
+        }),
+      ).annotate({ identifier: "DiscoveryOperationsListResultItemFeatures" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          endpoint: S.String,
+          host: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          method: S.String,
+          origin: __S(576, __c36, 0),
+          state: S.String,
+          features: S.optional(S.NullOr(__S(674, __c42, 2))),
+        }),
+      ).annotate({ identifier: "DiscoveryOperationsListResultItem" });
+    case 4:
+      return S.Array(__S(675, __c42, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(676, __c42, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDiscoveryOperationsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           withMappedResourceCounts: S.optional(
             S.Boolean.pipe(T.Query("with_mapped_resource_counts")),
           ),
@@ -3314,32 +4112,32 @@ function __c47(j: number): any {
           source: S.String,
           mappedResources: S.optional(S.NullOr(S.Unknown).pipe(T.Body("mapped_resources"))),
         }),
-      ).annotate({ identifier: "ApiShieldFullLabel" });
+      ).annotate({ identifier: "LabelsListResultItem" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
+          result: __S(690, __c43, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLabelsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          endpoint: S.optional(S.String.pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          host: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          endpoint: S.optional(S.String.pipe(T.Query())),
-          feature: S.optional(__S(544, __c34, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/api_gateway/operations", code: 200 }),
@@ -3348,15 +4146,15 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListOperationsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          host: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          feature: S.optional(__S(544, __c34, 0).pipe(T.Query())),
-          includeSchemaKind: S.optional(__S(544, __c34, 0).pipe(T.Query("include_schema_kind"))),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          includeSchemaKind: S.optional(__S(576, __c36, 0).pipe(T.Query("include_schema_kind"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/api_gateway/schemas", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -3364,13 +4162,13 @@ function __c49(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(S.NullOr(__S(96, __c6, 0))),
+          schemas: S.optional(S.NullOr(__S(80, __c5, 0))),
           timestamp: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSchemasResponse" });
   }
 }
-function __c50(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3392,36 +4190,36 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
-          hosts: __S(16, __c1, 0),
+          hosts: __S(32, __c2, 0),
           name: S.String,
           schemaId: S.String.pipe(T.Body("schema_id")),
         }),
-      ).annotate({ identifier: "ApiShieldOldResponseUserSchemasHosts" });
+      ).annotate({ identifier: "UserSchemasHostsListResultItem" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(802, __c50, 2).pipe(T.EnvelopePayload()),
+          result: __S(738, __c46, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaHostsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           schemaId: S.String.pipe(T.Label("schema_id")),
-          feature: S.optional(__S(544, __c34, 0).pipe(T.Query())),
-          host: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          method: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           endpoint: S.optional(S.String.pipe(T.Query())),
+          feature: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          host: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          method: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          operationStatus: S.optional(S.String.pipe(T.Query("operation_status"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          operationStatus: S.optional(S.String.pipe(T.Query("operation_status"))),
         })
           .pipe(
             T.Http({
@@ -3433,27 +4231,27 @@ function __c51(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaOperationsRequest" });
     case 1:
-      return S.Union([__S(144, __c9, 0), __S(160, __c10, 0)]);
+      return S.Union([__S(128, __c8, 0), __S(144, __c9, 0)]);
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(818, __c51, 2).pipe(T.EnvelopePayload()),
+          result: __S(754, __c47, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemaOperationsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          omitSource: S.optional(S.Boolean.pipe(T.Query("omit_source"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          omitSource: S.optional(S.Boolean.pipe(T.Query("omit_source"))),
           validationEnabled: S.optional(S.Boolean.pipe(T.Query("validation_enabled"))),
         })
           .pipe(
@@ -3462,17 +4260,17 @@ function __c52(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemasRequest" });
     case 1:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(833, __c52, 1).pipe(T.EnvelopePayload()),
+          result: __S(769, __c48, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUserSchemasResponse" });
   }
 }
-function __c53(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,23 +4291,19 @@ function __c53(j: number): any {
       ).annotate({ identifier: "PatchLabelUserRequest" });
   }
 }
-function __c54(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
+          mitigationAction: S.optional(S.String.pipe(T.Body("mitigation_action"))),
         }),
-      ).annotate({
-        identifier: "ApiShieldOldOperationSchemaValidationSettingsMultipleRequestEntry",
-      });
+      ).annotate({ identifier: "OperationsSchemaValidationEditRequestSettingsMultipleRequest" });
     case 1:
-      return S.Record(S.String, __S(864, __c54, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(865, __c54, 1).pipe(T.HttpBody()),
+          settingsMultipleRequest: __S(800, __c50, 0).pipe(T.Body("settings_multiple_request")),
         })
           .pipe(
             T.Http({
@@ -3520,23 +4314,25 @@ function __c54(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchOperationSchemaValidationRequest" });
-    case 3:
+    case 2:
       return S.suspend(() =>
-        __S(865, __c54, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchOperationSchemaValidationResponse" });
   }
 }
-function __c55(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           validationDefaultMitigationAction: S.optional(
-            S.NullOr(S.String).pipe(T.Body("validation_default_mitigation_action")),
+            S.String.pipe(T.Body("validation_default_mitigation_action")),
           ),
           validationOverrideMitigationAction: S.optional(
-            S.NullOr(S.String).pipe(T.Body("validation_override_mitigation_action")),
+            S.String.pipe(T.Body("validation_override_mitigation_action")),
           ),
         })
           .pipe(
@@ -3550,7 +4346,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "PatchSettingSchemaValidationRequest" });
   }
 }
-function __c56(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3570,14 +4366,14 @@ function __c56(j: number): any {
       ).annotate({ identifier: "PatchUserSchemaRequest" });
   }
 }
-function __c57(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           normalize: S.optional(S.Boolean.pipe(T.Query())),
-          authIdCharacteristics: __S(498, __c31, 2).pipe(T.Body("auth_id_characteristics")),
+          authIdCharacteristics: __S(482, __c30, 2).pipe(T.Body("auth_id_characteristics")),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/api_gateway/configuration", code: 200 }),
@@ -3586,14 +4382,14 @@ function __c57(j: number): any {
       ).annotate({ identifier: "PutConfigurationRequest" });
   }
 }
-function __c58(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String.pipe(T.Label()),
-          selector: __S(65, __c4, 1),
+          selector: __S(49, __c3, 1),
         })
           .pipe(
             T.Http({
@@ -3606,7 +4402,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "PutLabelManagedResourceOperationRequest" });
   }
 }
-function __c59(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3627,14 +4423,14 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PutLabelUserRequest" });
   }
 }
-function __c60(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           name: S.String.pipe(T.Label()),
-          selector: __S(65, __c4, 1),
+          selector: __S(49, __c3, 1),
         })
           .pipe(
             T.Http({
@@ -3647,14 +4443,14 @@ function __c60(j: number): any {
       ).annotate({ identifier: "PutLabelUserResourceOperationRequest" });
   }
 }
-function __c61(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          mitigationAction: S.optional(S.NullOr(S.String).pipe(T.Body("mitigation_action"))),
+          mitigationAction: S.optional(S.String.pipe(T.Body("mitigation_action"))),
         })
           .pipe(
             T.Http({
@@ -3667,7 +4463,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "PutOperationSchemaValidationRequest" });
   }
 }
-function __c62(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3677,7 +4473,7 @@ function __c62(j: number): any {
             T.Body("validation_default_mitigation_action"),
           ),
           validationOverrideMitigationAction: S.optional(
-            S.NullOr(S.String).pipe(T.Body("validation_override_mitigation_action")),
+            S.String.pipe(T.Body("validation_override_mitigation_action")),
           ),
         })
           .pipe(
@@ -3691,15 +4487,15 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PutSettingSchemaValidationRequest" });
   }
 }
-function __c63(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           operationId: S.String.pipe(T.Label("operation_id")),
-          managed: S.optional(__S(16, __c1, 0)),
-          user: S.optional(__S(16, __c1, 0)),
+          managed: S.optional(__S(32, __c2, 0)),
+          user: S.optional(__S(32, __c2, 0)),
         })
           .pipe(
             T.Http({
@@ -3712,23 +4508,23 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateOperationLabelRequest" });
   }
 }
-function __c64(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
           description: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          name: S.String,
         }),
-      ).annotate({ identifier: "ApiShieldLabelRequest" });
+      ).annotate({ identifier: "LabelsUserBulkCreateRequestBodyItem" });
     case 1:
-      return S.Array(__S(1024, __c64, 0));
+      return S.Array(__S(960, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(1025, __c64, 1).pipe(T.HttpBody()),
+          body: __S(961, __c60, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/api_gateway/labels/user", code: 200 }),
@@ -3737,7 +4533,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "BulkCreateLabelUsersRequest" });
   }
 }
-function __c65(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3749,17 +4545,17 @@ function __c65(j: number): any {
           name: S.String,
           source: S.String,
         }),
-      ).annotate({ identifier: "ApiShieldLabel" });
+      ).annotate({ identifier: "LabelsUserBulkCreateResultItem" });
     case 1:
-      return S.Array(__S(1040, __c65, 0));
+      return S.Array(__S(976, __c61, 0));
   }
 }
-function __c66(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1041, __c65, 1).pipe(T.EnvelopePayload()),
+          result: __S(977, __c61, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateLabelUsersResponse" });

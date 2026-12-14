@@ -40,6 +40,7 @@ export interface DayReportAsnRequest {
   asnId: number;
   date?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DayReportAsnResponse {
   cidr?: string | null | undefined;
   date?: string | null | undefined;
@@ -50,6 +51,7 @@ export interface DeleteConfigAsnRequest {
   accountId: string;
   asnId: number;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteConfigAsnResponse {
   asn?: number | null | undefined;
 }
@@ -58,6 +60,7 @@ export interface FullReportAsnRequest {
   accountId: string;
   asnId: number;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface FullReportAsnResponse {
   cidr?: string | null | undefined;
   date?: string | null | undefined;
@@ -67,11 +70,12 @@ export interface GetConfigAsnRequest {
   /** Identifier. */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigAsnResponse {
   asn?: number | null | undefined;
 }
 export type DayReportAsnError = CloudflareOpError;
-/** Get daily report Gets all the data the botnet tracking database has for a given ASN registered to user account for given date. If no date is given, it will return results for the previous day. */
+/** Gets all the data the botnet tracking database has for a given ASN registered to user account for given date. If no date is given, it will return results for the previous day. */
 export const dayReportAsn: API.OperationMethod<
   DayReportAsnRequest,
   DayReportAsnResponse,
@@ -89,7 +93,7 @@ export const dayReportAsn: API.OperationMethod<
 }));
 
 export type DeleteConfigAsnError = CloudflareOpError;
-/** Delete an ASN Delete an ASN from botnet threat feed for a given user. */
+/** Delete an ASN from botnet threat feed for a given user. */
 export const deleteConfigAsn: API.OperationMethod<
   DeleteConfigAsnRequest,
   DeleteConfigAsnResponse,
@@ -107,7 +111,7 @@ export const deleteConfigAsn: API.OperationMethod<
 }));
 
 export type FullReportAsnError = CloudflareOpError;
-/** Get full report Gets all the data the botnet threat feed tracking database has for a given ASN registered to user account. */
+/** Gets all the data the botnet threat feed tracking database has for a given ASN registered to user account. */
 export const fullReportAsn: API.OperationMethod<
   FullReportAsnRequest,
   FullReportAsnResponse,
@@ -125,7 +129,7 @@ export const fullReportAsn: API.OperationMethod<
 }));
 
 export type GetConfigAsnError = CloudflareOpError;
-/** Get list of ASNs Gets a list of all ASNs registered for a user for the DDoS Botnet Feed API. */
+/** Gets a list of all ASNs registered for a user for the DDoS Botnet Feed API. */
 export const getConfigAsn: API.OperationMethod<
   GetConfigAsnRequest,
   GetConfigAsnResponse,

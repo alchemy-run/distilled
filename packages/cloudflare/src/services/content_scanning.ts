@@ -82,23 +82,40 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreatePayloadRequestBodyItem {
+export type CreateRequestValue = "enabled" | "disabled";
+export interface CreateContentScanningRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The status value for Content Scanning. */
+  value: CreateRequestValue | (string & {});
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CreateContentScanningResponse {
+  /** Defines the last modification date (ISO 8601) of the Content Scanning status. */
+  modified?: string | null | undefined;
+  /** Defines the status of Content Scanning. */
+  value?: string | null | undefined;
+}
+export interface PayloadsCreateRequestBodyItem {
+  /** Defines the custom content extraction expression used to reach content objects in the request. */
   payload: string;
 }
-export type CreatePayloadRequestBodyList = Array<CreatePayloadRequestBodyItem>;
+export type PayloadsCreateRequestBodyList = Array<PayloadsCreateRequestBodyItem>;
 export interface CreatePayloadRequest {
   /** Defines an identifier. */
   zoneId: string;
-  body: CreatePayloadRequestBodyList;
+  body: PayloadsCreateRequestBodyList;
 }
-/** Defines a Content Scanning custom expression. */
-export interface WadPublicCustomScan {
+export interface PayloadsCreateResultItem {
+  /** Defines the unique ID for this Content Scanning custom expression. */
   id?: string | null | undefined;
+  /** Defines the custom content extraction expression used to reach content objects in the request. */
   payload?: string | null | undefined;
 }
-export type CreatePayloadResponseBodyList = Array<WadPublicCustomScan>;
+export type PayloadsCreateResultList = Array<PayloadsCreateResultItem>;
 export interface CreatePayloadResponse {
-  result: CreatePayloadResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PayloadsCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -108,9 +125,11 @@ export interface DeletePayloadRequest {
   /** Defines the unique ID for this Content Scanning custom expression. */
   expressionId: string;
 }
-export type DeletePayloadResponseBodyList = Array<WadPublicCustomScan>;
+export type PayloadsDeleteResultItem = PayloadsCreateResultItem;
+export type PayloadsDeleteResultList = Array<PayloadsCreateResultItem>;
 export interface DeletePayloadResponse {
-  result: DeletePayloadResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PayloadsDeleteResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -118,26 +137,28 @@ export interface DisableContentScanningRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-export type DisableContentScanningResponseBodyCase1List = Array<unknown>;
-export type DisableContentScanningResponseBody =
-  | unknown
-  | DisableContentScanningResponseBodyCase1List
-  | string;
-export type DisableContentScanningResponse = DisableContentScanningResponseBody;
+export type DisableContentScanningResponse = unknown;
 export interface EnableContentScanningRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-export type EnableContentScanningResponseBodyCase1List = Array<unknown>;
-export type EnableContentScanningResponseBody =
-  | unknown
-  | EnableContentScanningResponseBodyCase1List
-  | string;
-export type EnableContentScanningResponse = EnableContentScanningResponseBody;
+export type EnableContentScanningResponse = unknown;
+export interface GetContentScanningRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetContentScanningResponse {
+  /** Defines the last modification date (ISO 8601) of the Content Scanning status. */
+  modified?: string | null | undefined;
+  /** Defines the status of Content Scanning. */
+  value?: string | null | undefined;
+}
 export interface GetSettingsRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSettingsResponse {
   /** Defines the last modification date (ISO 8601) of the Content Scanning status. */
   modified?: string | null | undefined;
@@ -148,13 +169,14 @@ export interface ListPayloadsRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-export type ListPayloadsResponseBodyList = Array<WadPublicCustomScan>;
+export type PayloadsListResultItem = PayloadsCreateResultItem;
+export type PayloadsListResultList = Array<PayloadsCreateResultItem>;
 export interface ListPayloadsResponse {
-  result: ListPayloadsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: PayloadsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The status value for Content Scanning. */
 export type UpdateRequestValue = "enabled" | "disabled";
 export interface UpdateRequest {
   /** Defines an identifier. */
@@ -162,6 +184,7 @@ export interface UpdateRequest {
   /** The status value for Content Scanning. */
   value: UpdateRequestValue | (string & {});
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResponse {
   /** Defines the last modification date (ISO 8601) of the Content Scanning status. */
   modified?: string | null | undefined;
@@ -173,26 +196,46 @@ export interface UpdatePayloadRequest {
   zoneId: string;
   /** Defines the unique ID for this Content Scanning custom expression. */
   expressionId: string;
+  /** Defines the custom content extraction expression used to reach content objects in the request. */
   payload: string;
 }
-export type UpdatePayloadResponseBodyList = Array<WadPublicCustomScan>;
-export type UpdatePayloadResponse = UpdatePayloadResponseBodyList;
+export type UpdatePayloadResultItem = PayloadsCreateResultItem;
+export type UpdatePayloadResultList = Array<PayloadsCreateResultItem>;
+export type UpdatePayloadResponse = UpdatePayloadResultList;
+export type CreateContentScanningError = ContentScanningNotEntitled | Forbidden | CloudflareOpError;
+/** Update the Content Scanning status by setting the status value to `enabled` or `disabled`. This is equivalent to calling the dedicated enable and disable endpoints. */
+export const createContentScanning: API.OperationMethod<
+  CreateContentScanningRequest,
+  CreateContentScanningResponse,
+  CreateContentScanningError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<CreateContentScanningRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<CreateContentScanningResponse>,
+  errors: [ContentScanningNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateContentScanning",
+}));
+
 export type CreatePayloadError =
   | ContentScanningNotEnabled
   | ContentScanningNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create Content Scanning custom expressions for a zone. Create one or more Content Scanning custom expressions, appending them to the existing list of the zone, and return the updated list. Each expression reaches content objects the scanner cannot find automatically, for example `lookup_json_string(http.request.body.raw, "file")`. */
+/** Create one or more Content Scanning custom expressions, appending them to the existing list of the zone, and return the updated list. Each expression reaches content objects the scanner cannot find automatically, for example `lookup_json_string(http.request.body.raw, "file")`. */
 export const createPayload: API.PaginatedOperationMethod<
   CreatePayloadRequest,
   CreatePayloadResponse,
   CreatePayloadError,
   CloudflareOpContext,
-  WadPublicCustomScan
+  PayloadsCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6, __c1, 2) as any as S.Schema<CreatePayloadRequest>,
-    output: __S(8, __c2, 0) as any as S.Schema<CreatePayloadResponse>,
+    input: __S(22, __c5, 2) as any as S.Schema<CreatePayloadRequest>,
+    output: __S(24, __c6, 0) as any as S.Schema<CreatePayloadResponse>,
     errors: [ContentScanningNotEnabled, ContentScanningNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -205,17 +248,17 @@ export const createPayload: API.PaginatedOperationMethod<
 ) as any;
 
 export type DeletePayloadError = ContentScanningNotEnabled | Forbidden | CloudflareOpError;
-/** Delete a Content Scanning custom expression from a zone. Delete the Content Scanning custom expression with the given identifier and return the expressions that remain. Content objects reached only by the deleted expression are no longer scanned. */
+/** Delete the Content Scanning custom expression with the given identifier and return the expressions that remain. Content objects reached only by the deleted expression are no longer scanned. */
 export const deletePayload: API.PaginatedOperationMethod<
   DeletePayloadRequest,
   DeletePayloadResponse,
   DeletePayloadError,
   CloudflareOpContext,
-  WadPublicCustomScan
+  PayloadsCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c4, 0) as any as S.Schema<DeletePayloadRequest>,
-    output: __S(8, __c2, 0) as any as S.Schema<DeletePayloadResponse>,
+    input: __S(32, __c8, 0) as any as S.Schema<DeletePayloadRequest>,
+    output: __S(24, __c6, 0) as any as S.Schema<DeletePayloadResponse>,
     errors: [ContentScanningNotEnabled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -228,15 +271,15 @@ export const deletePayload: API.PaginatedOperationMethod<
 ) as any;
 
 export type DisableContentScanningError = CloudflareOpError;
-/** Disable Content Scanning for a zone. Disable Content Scanning for a zone. The `cf.waf.content_scan.*` fields are no longer populated, so rules that reference them stop matching. */
+/** Disable Content Scanning for a zone. The `cf.waf.content_scan.*` fields are no longer populated, so rules that reference them stop matching. */
 export const disableContentScanning: API.OperationMethod<
   DisableContentScanningRequest,
   DisableContentScanningResponse,
   DisableContentScanningError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DisableContentScanningRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<DisableContentScanningResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<DisableContentScanningRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<DisableContentScanningResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -246,15 +289,15 @@ export const disableContentScanning: API.OperationMethod<
 }));
 
 export type EnableContentScanningError = CloudflareOpError;
-/** Enable Content Scanning for a zone. Enable Content Scanning for a zone, so that Cloudflare inspects content objects uploaded to the zone and checks them for malware. Scan results populate the `cf.waf.content_scan.*` fields, which you can reference in custom rules and rate limiting rules. */
+/** Enable Content Scanning for a zone, so that Cloudflare inspects content objects uploaded to the zone and checks them for malware. Scan results populate the `cf.waf.content_scan.*` fields, which you can reference in custom rules and rate limiting rules. */
 export const enableContentScanning: API.OperationMethod<
   EnableContentScanningRequest,
   EnableContentScanningResponse,
   EnableContentScanningError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<EnableContentScanningRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<EnableContentScanningResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<EnableContentScanningRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<EnableContentScanningResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -263,16 +306,34 @@ export const enableContentScanning: API.OperationMethod<
   span: "EnableContentScanning",
 }));
 
+export type GetContentScanningError = Forbidden | CloudflareOpError;
+/** Get the current Content Scanning status for the zone, together with the date the status was last modified. */
+export const getContentScanning: API.OperationMethod<
+  GetContentScanningRequest,
+  GetContentScanningResponse,
+  GetContentScanningError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<GetContentScanningRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetContentScanningResponse>,
+  errors: [Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetContentScanning",
+}));
+
 export type GetSettingsError = Forbidden | CloudflareOpError;
-/** Get the Content Scanning status for a zone. Get the current Content Scanning status for the zone, together with the date the status was last modified. */
+/** Get the current Content Scanning status for the zone, together with the date the status was last modified. */
 export const getSettings: API.OperationMethod<
   GetSettingsRequest,
   GetSettingsResponse,
   GetSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetSettingsResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -282,17 +343,17 @@ export const getSettings: API.OperationMethod<
 }));
 
 export type ListPayloadsError = ContentScanningNotEnabled | Forbidden | CloudflareOpError;
-/** List the Content Scanning custom expressions of a zone. List the Content Scanning custom expressions configured for the zone, each with its own identifier. A custom expression tells the scanner how to reach content objects in a request it cannot parse on its own, such as files Base64-encoded inside a JSON body. */
+/** List the Content Scanning custom expressions configured for the zone, each with its own identifier. A custom expression tells the scanner how to reach content objects in a request it cannot parse on its own, such as files Base64-encoded inside a JSON body. */
 export const listPayloads: API.PaginatedOperationMethod<
   ListPayloadsRequest,
   ListPayloadsResponse,
   ListPayloadsError,
   CloudflareOpContext,
-  WadPublicCustomScan
+  PayloadsCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListPayloadsRequest>,
-    output: __S(8, __c2, 0) as any as S.Schema<ListPayloadsResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<ListPayloadsRequest>,
+    output: __S(24, __c6, 0) as any as S.Schema<ListPayloadsResponse>,
     errors: [ContentScanningNotEnabled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -305,15 +366,15 @@ export const listPayloads: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateError = ContentScanningNotEntitled | Forbidden | CloudflareOpError;
-/** Update the Content Scanning status for a zone. Update the Content Scanning status by setting the status value to `enabled` or `disabled`. This is equivalent to calling the dedicated enable and disable endpoints. */
+/** Update the Content Scanning status by setting the status value to `enabled` or `disabled`. This is equivalent to calling the dedicated enable and disable endpoints. */
 export const update: API.OperationMethod<
   UpdateRequest,
   UpdateResponse,
   UpdateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<UpdateRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<UpdateResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<UpdateRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<UpdateResponse>,
   errors: [ContentScanningNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -323,15 +384,15 @@ export const update: API.OperationMethod<
 }));
 
 export type UpdatePayloadError = CloudflareOpError;
-/** Update a Content Scanning custom expression for a zone. Update the Content Scanning custom expression with the given identifier and return the updated list of expressions. */
+/** Update the Content Scanning custom expression with the given identifier and return the updated list of expressions. */
 export const updatePayload: API.OperationMethod<
   UpdatePayloadRequest,
   UpdatePayloadResponse,
   UpdatePayloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<UpdatePayloadRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<UpdatePayloadResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<UpdatePayloadRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<UpdatePayloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -340,8 +401,53 @@ export const updatePayload: API.OperationMethod<
   span: "UpdatePayload",
 }));
 
+// Alias of getContentScanning (same route, alternate export name upstream).
+export const getSetting = getContentScanning;
+export type GetSettingRequest = GetContentScanningRequest;
+export type GetSettingResponse = GetContentScanningResponse;
+export type GetSettingError = GetContentScanningError;
+
+// Alias of createContentScanning (same route, alternate export name upstream).
+export const putContentScanning = createContentScanning;
+export type PutContentScanningRequest = CreateContentScanningRequest;
+export type PutContentScanningResponse = CreateContentScanningResponse;
+export type PutContentScanningError = CreateContentScanningError;
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/zones/{zone_id}/content-upload-scan/payloads",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPayloadsRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          value: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/zones/{zone_id}/content-upload-scan/settings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateRequest" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -358,26 +464,54 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "UpdatePayloadRequest" });
     case 1:
-      return S.suspend(() => __S(13, __c3, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(29, __c7, 1).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "UpdatePayloadResponse",
       });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          value: S.String,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/zones/{zone_id}/content-upload-scan/settings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateContentScanningRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          modified: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateContentScanningResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           payload: S.String,
         }),
-      ).annotate({ identifier: "CreatePayloadRequestBodyItem" });
+      ).annotate({ identifier: "PayloadsCreateRequestBodyItem" });
     case 1:
-      return S.Array(__S(4, __c1, 0));
+      return S.Array(__S(20, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(5, __c1, 1).pipe(T.HttpBody()),
+          body: __S(21, __c5, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -388,18 +522,18 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreatePayloadRequest" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(13, __c3, 1).pipe(T.EnvelopePayload()),
+          result: __S(29, __c7, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
       ).annotate({ identifier: "CreatePayloadResponse" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -407,12 +541,12 @@ function __c3(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           payload: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WadPublicCustomScan" });
+      ).annotate({ identifier: "PayloadsCreateResultItem" });
     case 1:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(28, __c7, 0));
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -429,7 +563,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeletePayloadRequest" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -445,19 +579,15 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DisableContentScanningRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.Union([S.Unknown, __S(24, __c6, 0), S.String]);
-    case 2:
-      return S.suspend(() => __S(25, __c6, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => S.Unknown.pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DisableContentScanningResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -469,7 +599,23 @@ function __c7(j: number): any {
       ).annotate({ identifier: "EnableContentScanningRequest" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/zones/{zone_id}/content-upload-scan/settings",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetContentScanningRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -483,50 +629,6 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetSettingsRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          modified: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetSettingsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/zones/{zone_id}/content-upload-scan/payloads",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPayloadsRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          value: S.String,
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/zones/{zone_id}/content-upload-scan/settings",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

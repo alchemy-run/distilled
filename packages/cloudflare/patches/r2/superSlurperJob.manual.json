@@ -7,20 +7,13 @@
       "value": {
         "type": "structure",
         "members": {
-          "code": {
-            "target": "smithy.api#Integer"
-          },
-          "message": {
-            "target": "smithy.api#String"
-          }
+          "code": { "target": "smithy.api#Integer" },
+          "message": { "target": "smithy.api#String" }
         },
         "traits": {
           "smithy.api#error": "server",
           "com.cloudflare.protocols#errorMatchers": [
-            {
-              "status": 500,
-              "message": "Internal Server Error"
-            }
+            { "status": 500, "message": "Internal Server Error" }
           ]
         }
       }
@@ -31,12 +24,8 @@
       "value": {
         "type": "structure",
         "members": {
-          "code": {
-            "target": "smithy.api#Integer"
-          },
-          "message": {
-            "target": "smithy.api#String"
-          }
+          "code": { "target": "smithy.api#Integer" },
+          "message": { "target": "smithy.api#String" }
         },
         "traits": {
           "smithy.api#error": "client",
@@ -52,47 +41,27 @@
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#CreateSuperSlurperJob/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.r2#SuperSlurperPreconnectivityFailed"
-        }
-      ]
+      "value": [{ "target": "com.cloudflare.r2#SuperSlurperPreconnectivityFailed" }]
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetSuperSlurperJob/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed"
-        }
-      ]
+      "value": [{ "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed" }]
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#AbortSuperSlurperJob/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed"
-        }
-      ]
+      "value": [{ "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed" }]
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#PauseSuperSlurperJob/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed"
-        }
-      ]
+      "value": [{ "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed" }]
     },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#ResumeSuperSlurperJob/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed"
-        }
-      ]
+      "value": [{ "target": "com.cloudflare.r2#SuperSlurperJobOperationFailed" }]
     }
   ]
 }

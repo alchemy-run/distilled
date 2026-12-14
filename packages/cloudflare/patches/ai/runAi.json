@@ -28,9 +28,24 @@
       }
     },
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai#Run",
+      "path": "/shapes/com.cloudflare.ai#RunAi"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai#RunRequest",
+      "path": "/shapes/com.cloudflare.ai#RunAiRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai#RunAi/input/target",
       "value": "com.cloudflare.ai#RunAiRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai#RunResponse",
+      "path": "/shapes/com.cloudflare.ai#RunAiResponse"
     },
     {
       "op": "replace",

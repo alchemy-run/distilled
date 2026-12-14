@@ -53,9 +53,7 @@ export class Forbidden
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
-      ),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
@@ -63,7 +61,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: R2DataCatalogApiResponseCommonFailure | string;
+  declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -170,14 +168,14 @@ export class WarehouseNotFound
 }
 
 export interface CreateCredentialRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
   /** Provides the Cloudflare API token for accessing R2. */
   token: string | Redacted.Redacted<string>;
 }
-export type CreateCredentialResponse = unknown | null;
+export type CreateCredentialResponse = unknown;
 export interface DeleteRequest {
   /** Use this to identify the account. */
   accountId: string;
@@ -188,333 +186,546 @@ export interface DeleteRequest {
 }
 export interface DeleteResponse {}
 export interface DisableR2DataCatalogRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
-  /** Specifies the R2 bucket name to disable as catalog. */
+  /** Specifies the R2 bucket name. */
   bucketName: string;
 }
 export interface DisableR2DataCatalogResponse {}
-/** Contains request to store catalog credentials. */
-export interface R2DataCatalogCatalogCredentialRequest {
+export interface EnableRequestCredential {
   /** Provides the Cloudflare API token for accessing R2. */
   token: string | Redacted.Redacted<string>;
 }
 export interface EnableR2DataCatalogRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
-  /** Specifies the R2 bucket name to enable as catalog. */
+  /** Specifies the R2 bucket name. */
   bucketName: string;
-  credential?: R2DataCatalogCatalogCredentialRequest | undefined;
+  /** Contains request to store catalog credentials. */
+  credential?: EnableRequestCredential | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EnableR2DataCatalogResponse {
-  /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
-  catalogUri?: string | null | undefined;
   /** Use this to uniquely identify the activated catalog. */
   id: string;
   /** Specifies the name of the activated catalog. */
   name: string;
+  /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
+  catalogUri?: string | null | undefined;
 }
 export interface GetMaintenanceConfigRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
 }
-/** Shows the credential configuration status. */
-export type R2DataCatalogCredentialStatus = "present" | "absent";
-/** Specifies the state of maintenance operations. */
-export type R2DataCatalogCatalogMaintenanceState = "enabled" | "disabled";
-/** Sets the target file size for compaction in megabytes. Defaults to "128". */
-export type R2DataCatalogCatalogTargetFileSize = "64" | "128" | "256" | "512";
-/** Configures compaction for catalog maintenance. */
-export interface R2DataCatalogCatalogCompactionConfig {
-  state: R2DataCatalogCatalogMaintenanceState;
-  targetSizeMb: R2DataCatalogCatalogTargetFileSize;
+export type MaintenanceConfigsGetResponseCredentialStatus = "present" | "absent";
+export type MaintenanceConfigsGetResponseMaintenanceConfigCompactionState = "enabled" | "disabled";
+export type MaintenanceConfigsGetResponseMaintenanceConfigCompactionTargetSizeMb =
+  | "64"
+  | "128"
+  | "256"
+  | "512";
+export interface MaintenanceConfigsGetResponseMaintenanceConfigCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: MaintenanceConfigsGetResponseMaintenanceConfigCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: MaintenanceConfigsGetResponseMaintenanceConfigCompactionTargetSizeMb;
 }
-/** Configures snapshot expiration settings. */
-export interface R2DataCatalogSnapshotExpirationConfig {
-  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+export type MaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationState =
+  | "enabled"
+  | "disabled";
+export interface MaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration {
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
   maxSnapshotAge: string;
   /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
   minSnapshotsToKeep: number;
-  state: R2DataCatalogCatalogMaintenanceState;
+  /** Specifies the state of maintenance operations. */
+  state: MaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationState;
 }
-/** Configures maintenance for the catalog. */
-export interface R2DataCatalogCatalogMaintenanceConfig {
-  compaction?: R2DataCatalogCatalogCompactionConfig | null | undefined;
+export interface MaintenanceConfigsGetResponseMaintenanceConfig {
+  /** Configures compaction for catalog maintenance. */
+  compaction?: MaintenanceConfigsGetResponseMaintenanceConfigCompaction | null | undefined;
+  /** Scheduling interval between normal table maintenance runs. */
   interval?: string | null | undefined;
-  snapshotExpiration?: R2DataCatalogSnapshotExpirationConfig | null | undefined;
+  /** Configures snapshot expiration settings. */
+  snapshotExpiration?:
+    | MaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration
+    | null
+    | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetMaintenanceConfigResponse {
-  credentialStatus: R2DataCatalogCredentialStatus;
-  maintenanceConfig: R2DataCatalogCatalogMaintenanceConfig;
+  /** Shows the credential configuration status. */
+  credentialStatus: MaintenanceConfigsGetResponseCredentialStatus;
+  /** Configures maintenance for the catalog. */
+  maintenanceConfig: MaintenanceConfigsGetResponseMaintenanceConfig;
 }
 export interface GetNamespaceTableMaintenanceConfigRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
-  /** The namespace identifier (use %1F as separator for nested namespaces). */
   namespace: string;
-  /** The table name. */
   tableName: string;
 }
-/** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires. */
-export type R2DataCatalogNextEligibleReason =
+export type NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionState =
+  | "enabled"
+  | "disabled";
+export type NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionTargetSizeMb =
+  | "64"
+  | "128"
+  | "256"
+  | "512";
+export type NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionNextEligibleReason =
   | "disabled"
   | "held_after_user_error"
   | "running"
   | "no_credential"
   | "scheduled";
-/** Configures compaction settings for table optimization. */
-export interface R2DataCatalogTableCompactionConfig {
+export interface NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionTargetSizeMb;
   /** Earliest time when the scheduler can claim this operation. Null when disabled. */
   nextEligibleAt?: string | null | undefined;
-  nextEligibleReason?: R2DataCatalogNextEligibleReason | null | undefined;
-  state: R2DataCatalogCatalogMaintenanceState;
-  targetSizeMb: R2DataCatalogCatalogTargetFileSize;
+  /** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires. */
+  nextEligibleReason?:
+    | NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompactionNextEligibleReason
+    | null
+    | undefined;
 }
-export interface R2DataCatalogTableSnapshotExpirationConfig {
+export type NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationState =
+  | "enabled"
+  | "disabled";
+export type NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationNextEligibleReason =
+  | "disabled"
+  | "held_after_user_error"
+  | "running"
+  | "no_credential"
+  | "scheduled";
+export interface NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration {
   /** Specifies the maximum age for snapshots. */
   maxSnapshotAge: string;
   /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
   minSnapshotsToKeep: number;
+  /** Specifies the state of maintenance operations. */
+  state: NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationState;
   /** Earliest time when the scheduler can claim this operation. Null when disabled. */
   nextEligibleAt?: string | null | undefined;
-  nextEligibleReason?: R2DataCatalogNextEligibleReason | null | undefined;
-  state: R2DataCatalogCatalogMaintenanceState;
+  /** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires. */
+  nextEligibleReason?:
+    | NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpirationNextEligibleReason
+    | null
+    | undefined;
 }
-/** Configures maintenance for the table. */
-export interface R2DataCatalogTableMaintenanceConfig {
-  compaction?: R2DataCatalogTableCompactionConfig | null | undefined;
+export interface NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfig {
+  /** Configures compaction settings for table optimization. */
+  compaction?:
+    | NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompaction
+    | null
+    | undefined;
   /** Scheduling interval between normal table maintenance runs. */
   interval?: string | null | undefined;
-  snapshotExpiration?: R2DataCatalogTableSnapshotExpirationConfig | null | undefined;
+  snapshotExpiration?:
+    | NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration
+    | null
+    | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetNamespaceTableMaintenanceConfigResponse {
-  maintenanceConfig: R2DataCatalogTableMaintenanceConfig;
+  /** Configures maintenance for the table. */
+  maintenanceConfig: NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfig;
 }
 export interface GetR2DataCatalogRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
 }
-/** Shows the credential configuration status. */
-export type GetR2DataCatalogResponseCredentialStatus = "present" | "absent";
-/** Indicates the status of the catalog. */
-export type R2DataCatalogCatalogStatus = "active" | "inactive";
+export type GetResponseStatus = "active" | "inactive";
+export type GetResponseCredentialStatus = "present" | "absent";
+export type GetResponseMaintenanceConfigCompactionState = "enabled" | "disabled";
+export type GetResponseMaintenanceConfigCompactionTargetSizeMb = "64" | "128" | "256" | "512";
+export interface GetResponseMaintenanceConfigCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: GetResponseMaintenanceConfigCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: GetResponseMaintenanceConfigCompactionTargetSizeMb;
+}
+export type GetResponseMaintenanceConfigSnapshotExpirationState = "enabled" | "disabled";
+export interface GetResponseMaintenanceConfigSnapshotExpiration {
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+  maxSnapshotAge: string;
+  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  minSnapshotsToKeep: number;
+  /** Specifies the state of maintenance operations. */
+  state: GetResponseMaintenanceConfigSnapshotExpirationState;
+}
+export interface GetResponseMaintenanceConfig {
+  /** Configures compaction for catalog maintenance. */
+  compaction?: GetResponseMaintenanceConfigCompaction | null | undefined;
+  /** Scheduling interval between normal table maintenance runs. */
+  interval?: string | null | undefined;
+  /** Configures snapshot expiration settings. */
+  snapshotExpiration?: GetResponseMaintenanceConfigSnapshotExpiration | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetR2DataCatalogResponse {
+  /** Use this to uniquely identify the catalog. */
+  id: string;
   /** Specifies the associated R2 bucket name. */
   bucket: string;
+  /** Specifies the catalog name (generated from account and bucket name). */
+  name: string;
+  /** Indicates the status of the catalog. */
+  status: GetResponseStatus;
   /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
   catalogUri?: string | null | undefined;
   /** Shows the credential configuration status. */
-  credentialStatus?: GetR2DataCatalogResponseCredentialStatus | null | undefined;
-  /** Use this to uniquely identify the catalog. */
-  id: string;
+  credentialStatus?: GetResponseCredentialStatus | null | undefined;
   /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
   jurisdiction?: string | null | undefined;
   /** Configures maintenance for the catalog. */
-  maintenanceConfig?: R2DataCatalogCatalogMaintenanceConfig | null | undefined;
-  /** Specifies the catalog name (generated from account and bucket name). */
-  name: string;
-  status: R2DataCatalogCatalogStatus;
+  maintenanceConfig?: GetResponseMaintenanceConfig | null | undefined;
 }
 export interface ListNamespacesRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
-  /** Opaque pagination token from a previous response. Use this to fetch the next page of results. */
-  pageToken?: string | undefined;
   /** Maximum number of namespaces to return per page. Defaults to 100, maximum 1000. */
   pageSize?: number | undefined;
+  /** Opaque pagination token from a previous response. Use this to fetch the next page of results. */
+  pageToken?: string | undefined;
   /** Parent namespace to filter by. Only returns direct children of this namespace. For nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics"). Omit this parameter to list top-level namespaces. */
   parent?: string | undefined;
-  /** Whether to include namespace UUIDs in the response. Set to true to receive the namespace_uuids array. */
-  returnUuids?: boolean | undefined;
   /** Whether to include additional metadata (timestamps). When true, response includes created_at and updated_at arrays. */
   returnDetails?: boolean | undefined;
+  /** Whether to include namespace UUIDs in the response. Set to true to receive the namespace_uuids array. */
+  returnUuids?: boolean | undefined;
 }
-/** Specifies the hierarchical namespace parts as an array of strings. For example, ["bronze", "analytics"] represents the namespace "bronze.analytics". */
-export type R2DataCatalogNamespaceIdentifier = Array<string>;
-/** Contains namespace with metadata details. */
-export interface R2DataCatalogNamespaceDetails {
-  /** Indicates the creation timestamp in ISO 8601 format. */
-  createdAt?: string | null | undefined;
-  namespace: R2DataCatalogNamespaceIdentifier;
+export type NamespacesListResponseNamespacesItemList = Array<string>;
+export type NamespacesListResponseNamespacesList = Array<NamespacesListResponseNamespacesItemList>;
+export type NamespacesListResponseDetailsItemNamespaceList = Array<string>;
+export interface NamespacesListResponseDetailsItem {
+  /** Specifies the hierarchical namespace parts as an array of strings. For example, ["bronze", "analytics"] represents the namespace "bronze.analytics". */
+  namespace: NamespacesListResponseDetailsItemNamespaceList;
   /** Contains the UUID that persists across renames. */
   namespaceUuid: string;
+  /** Indicates the creation timestamp in ISO 8601 format. */
+  createdAt?: string | null | undefined;
   /** Shows the last update timestamp in ISO 8601 format. Null if never updated. */
   updatedAt?: string | null | undefined;
 }
-/** Contains detailed metadata for each namespace when return_details is true. Each object includes the namespace, UUID, and timestamps. */
-export type ListNamespacesResponseDetailsList = Array<R2DataCatalogNamespaceDetails>;
-/** Contains UUIDs for each namespace when return_uuids is true. The order corresponds to the namespaces array. */
-export type ListNamespacesResponseNamespaceUuidsList = Array<string>;
-/** Lists namespaces in the catalog. */
-export type ListNamespacesResponseNamespacesList = Array<R2DataCatalogNamespaceIdentifier>;
+export type NamespacesListResponseDetailsList = Array<NamespacesListResponseDetailsItem>;
+export type NamespacesListResponseNamespaceUuidsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListNamespacesResponse {
-  /** Contains detailed metadata for each namespace when return_details is true. Each object includes the namespace, UUID, and timestamps. */
-  details?: ListNamespacesResponseDetailsList | null | undefined;
-  /** Contains UUIDs for each namespace when return_uuids is true. The order corresponds to the namespaces array. */
-  namespaceUuids?: ListNamespacesResponseNamespaceUuidsList | null | undefined;
   /** Lists namespaces in the catalog. */
-  namespaces: ListNamespacesResponseNamespacesList;
+  namespaces: NamespacesListResponseNamespacesList;
+  /** Contains detailed metadata for each namespace when return_details is true. Each object includes the namespace, UUID, and timestamps. */
+  details?: NamespacesListResponseDetailsList | null | undefined;
+  /** Contains UUIDs for each namespace when return_uuids is true. The order corresponds to the namespaces array. */
+  namespaceUuids?: NamespacesListResponseNamespaceUuidsList | null | undefined;
   /** Use this opaque token to fetch the next page of results. A null or absent value indicates the last page. */
   nextPageToken?: string | null | undefined;
 }
 export interface ListNamespaceTablesRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
-  /** The namespace identifier. For nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics"). */
   namespace: string;
-  /** Opaque pagination token from a previous response. Use this to fetch the next page of results. */
-  pageToken?: string | undefined;
   /** Maximum number of tables to return per page. Defaults to 100, maximum 1000. */
   pageSize?: number | undefined;
-  /** Whether to include table UUIDs in the response. Set to true to receive the table_uuids array. */
-  returnUuids?: boolean | undefined;
+  /** Opaque pagination token from a previous response. Use this to fetch the next page of results. */
+  pageToken?: string | undefined;
   /** Whether to include additional metadata (timestamps, locations). When true, response includes created_at, updated_at, metadata_locations, and locations arrays. */
   returnDetails?: boolean | undefined;
+  /** Whether to include table UUIDs in the response. Set to true to receive the table_uuids array. */
+  returnUuids?: boolean | undefined;
 }
-/** Specifies a unique table identifier within a catalog. */
-export interface R2DataCatalogTableIdentifier {
+export type NamespacesTablesListResponseIdentifiersItemNamespaceList = Array<string>;
+export interface NamespacesTablesListResponseIdentifiersItem {
   /** Specifies the table name. */
   name: string;
-  namespace: R2DataCatalogNamespaceIdentifier;
+  /** Specifies the hierarchical namespace parts as an array of strings. For example, ["bronze", "analytics"] represents the namespace "bronze.analytics". */
+  namespace: NamespacesTablesListResponseIdentifiersItemNamespaceList;
 }
-/** Contains table with metadata. */
-export interface R2DataCatalogTableDetails {
+export type NamespacesTablesListResponseIdentifiersList =
+  Array<NamespacesTablesListResponseIdentifiersItem>;
+export type NamespacesTablesListResponseDetailsItemIdentifierNamespaceList = Array<string>;
+export interface NamespacesTablesListResponseDetailsItemIdentifier {
+  /** Specifies the table name. */
+  name: string;
+  /** Specifies the hierarchical namespace parts as an array of strings. For example, ["bronze", "analytics"] represents the namespace "bronze.analytics". */
+  namespace: NamespacesTablesListResponseDetailsItemIdentifierNamespaceList;
+}
+export interface NamespacesTablesListResponseDetailsItem {
+  /** Specifies a unique table identifier within a catalog. */
+  identifier: NamespacesTablesListResponseDetailsItemIdentifier;
+  /** Contains the UUID that persists across renames. */
+  tableUuid: string;
   /** Indicates the creation timestamp in ISO 8601 format. */
   createdAt?: string | null | undefined;
-  identifier: R2DataCatalogTableIdentifier;
   /** Specifies the base S3 URI for table storage location. */
   location?: string | null | undefined;
   /** Contains the S3 URI to table metadata file. Null for staged tables. */
   metadataLocation?: string | null | undefined;
-  /** Contains the UUID that persists across renames. */
-  tableUuid: string;
   /** Shows the last update timestamp in ISO 8601 format. Null if never updated. */
   updatedAt?: string | null | undefined;
 }
-/** Contains detailed metadata for each table when return_details is true. Each object includes identifier, UUID, timestamps, and locations. */
-export type ListNamespaceTablesResponseDetailsList = Array<R2DataCatalogTableDetails>;
-/** Lists tables in the namespace. */
-export type ListNamespaceTablesResponseIdentifiersList = Array<R2DataCatalogTableIdentifier>;
-/** Contains UUIDs for each table when return_uuids is true. The order corresponds to the identifiers array. */
-export type ListNamespaceTablesResponseTableUuidsList = Array<string>;
+export type NamespacesTablesListResponseDetailsList =
+  Array<NamespacesTablesListResponseDetailsItem>;
+export type NamespacesTablesListResponseTableUuidsList = Array<string>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListNamespaceTablesResponse {
-  /** Contains detailed metadata for each table when return_details is true. Each object includes identifier, UUID, timestamps, and locations. */
-  details?: ListNamespaceTablesResponseDetailsList | null | undefined;
   /** Lists tables in the namespace. */
-  identifiers: ListNamespaceTablesResponseIdentifiersList;
+  identifiers: NamespacesTablesListResponseIdentifiersList;
+  /** Contains detailed metadata for each table when return_details is true. Each object includes identifier, UUID, timestamps, and locations. */
+  details?: NamespacesTablesListResponseDetailsList | null | undefined;
   /** Use this opaque token to fetch the next page of results. A null or absent value indicates the last page. */
   nextPageToken?: string | null | undefined;
   /** Contains UUIDs for each table when return_uuids is true. The order corresponds to the identifiers array. */
-  tableUuids?: ListNamespaceTablesResponseTableUuidsList | null | undefined;
+  tableUuids?: NamespacesTablesListResponseTableUuidsList | null | undefined;
 }
 export interface ListR2DataCatalogsRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
 }
-/** Shows the credential configuration status. */
-export type R2DataCatalogCatalogCredentialStatus = "present" | "absent";
-/** Contains catalog information. */
-export interface R2DataCatalogCatalog {
+export type ListResponseWarehousesItemStatus = "active" | "inactive";
+export type ListResponseWarehousesItemCredentialStatus = "present" | "absent";
+export type ListResponseWarehousesItemMaintenanceConfigCompactionState = "enabled" | "disabled";
+export type ListResponseWarehousesItemMaintenanceConfigCompactionTargetSizeMb =
+  | "64"
+  | "128"
+  | "256"
+  | "512";
+export interface ListResponseWarehousesItemMaintenanceConfigCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: ListResponseWarehousesItemMaintenanceConfigCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: ListResponseWarehousesItemMaintenanceConfigCompactionTargetSizeMb;
+}
+export type ListResponseWarehousesItemMaintenanceConfigSnapshotExpirationState =
+  | "enabled"
+  | "disabled";
+export interface ListResponseWarehousesItemMaintenanceConfigSnapshotExpiration {
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+  maxSnapshotAge: string;
+  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  minSnapshotsToKeep: number;
+  /** Specifies the state of maintenance operations. */
+  state: ListResponseWarehousesItemMaintenanceConfigSnapshotExpirationState;
+}
+export interface ListResponseWarehousesItemMaintenanceConfig {
+  /** Configures compaction for catalog maintenance. */
+  compaction?: ListResponseWarehousesItemMaintenanceConfigCompaction | null | undefined;
+  /** Scheduling interval between normal table maintenance runs. */
+  interval?: string | null | undefined;
+  /** Configures snapshot expiration settings. */
+  snapshotExpiration?:
+    | ListResponseWarehousesItemMaintenanceConfigSnapshotExpiration
+    | null
+    | undefined;
+}
+export interface ListResponseWarehousesItem {
+  /** Use this to uniquely identify the catalog. */
+  id: string;
   /** Specifies the associated R2 bucket name. */
   bucket: string;
+  /** Specifies the catalog name (generated from account and bucket name). */
+  name: string;
+  /** Indicates the status of the catalog. */
+  status: ListResponseWarehousesItemStatus;
   /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
   catalogUri?: string | null | undefined;
   /** Shows the credential configuration status. */
-  credentialStatus?: R2DataCatalogCatalogCredentialStatus | null | undefined;
-  /** Use this to uniquely identify the catalog. */
-  id: string;
+  credentialStatus?: ListResponseWarehousesItemCredentialStatus | null | undefined;
   /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
   jurisdiction?: string | null | undefined;
   /** Configures maintenance for the catalog. */
-  maintenanceConfig?: R2DataCatalogCatalogMaintenanceConfig | null | undefined;
-  /** Specifies the catalog name (generated from account and bucket name). */
-  name: string;
-  status: R2DataCatalogCatalogStatus;
+  maintenanceConfig?: ListResponseWarehousesItemMaintenanceConfig | null | undefined;
 }
-/** Lists catalogs in the account. */
-export type ListR2DataCatalogsResponseWarehousesList = Array<R2DataCatalogCatalog>;
+export type ListResponseWarehousesList = Array<ListResponseWarehousesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListR2DataCatalogsResponse {
   /** Lists catalogs in the account. */
-  warehouses: ListR2DataCatalogsResponseWarehousesList;
+  warehouses: ListResponseWarehousesList;
 }
-/** Updates compaction configuration (all fields optional). */
-export interface R2DataCatalogCompactionUpdateParams {
-  state?: R2DataCatalogCatalogMaintenanceState | (string & {}) | undefined;
-  targetSizeMb?: R2DataCatalogCatalogTargetFileSize | (string & {}) | undefined;
+export type MaintenanceConfigsUpdateRequestCompactionState = "enabled" | "disabled";
+export type MaintenanceConfigsUpdateRequestCompactionTargetSizeMb = "64" | "128" | "256" | "512";
+export interface MaintenanceConfigsUpdateRequestCompaction {
+  /** Specifies the state of maintenance operations. */
+  state?: MaintenanceConfigsUpdateRequestCompactionState | (string & {}) | undefined;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb?: MaintenanceConfigsUpdateRequestCompactionTargetSizeMb | (string & {}) | undefined;
 }
-/** Updates snapshot expiration configuration (all fields optional). */
-export interface R2DataCatalogSnapshotExpirationUpdateParams {
+export type MaintenanceConfigsUpdateRequestSnapshotExpirationState = "enabled" | "disabled";
+export interface MaintenanceConfigsUpdateRequestSnapshotExpiration {
   /** Updates the maximum age for snapshots optionally. */
   maxSnapshotAge?: string | undefined;
   /** Updates the minimum number of snapshots to retain optionally. */
   minSnapshotsToKeep?: number | undefined;
-  state?: R2DataCatalogCatalogMaintenanceState | (string & {}) | undefined;
+  /** Specifies the state of maintenance operations. */
+  state?: MaintenanceConfigsUpdateRequestSnapshotExpirationState | (string & {}) | undefined;
 }
 export interface UpdateMaintenanceConfigRequest {
-  /** Identifies the account. */
+  /** Use this to identify the account. */
   accountId: string;
   /** Specifies the R2 bucket name. */
   bucketName: string;
-  compaction?: R2DataCatalogCompactionUpdateParams | undefined;
-  snapshotExpiration?: R2DataCatalogSnapshotExpirationUpdateParams | undefined;
+  /** Updates compaction configuration (all fields optional). */
+  compaction?: MaintenanceConfigsUpdateRequestCompaction | undefined;
+  /** Updates snapshot expiration configuration (all fields optional). */
+  snapshotExpiration?: MaintenanceConfigsUpdateRequestSnapshotExpiration | undefined;
 }
+export type MaintenanceConfigsUpdateResponseCompactionState = "enabled" | "disabled";
+export type MaintenanceConfigsUpdateResponseCompactionTargetSizeMb = "64" | "128" | "256" | "512";
+export interface MaintenanceConfigsUpdateResponseCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: MaintenanceConfigsUpdateResponseCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: MaintenanceConfigsUpdateResponseCompactionTargetSizeMb;
+}
+export type MaintenanceConfigsUpdateResponseSnapshotExpirationState = "enabled" | "disabled";
+export interface MaintenanceConfigsUpdateResponseSnapshotExpiration {
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+  maxSnapshotAge: string;
+  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  minSnapshotsToKeep: number;
+  /** Specifies the state of maintenance operations. */
+  state: MaintenanceConfigsUpdateResponseSnapshotExpirationState;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateMaintenanceConfigResponse {
-  compaction?: R2DataCatalogCatalogCompactionConfig | null | undefined;
-  interval?: string | null | undefined;
-  snapshotExpiration?: R2DataCatalogSnapshotExpirationConfig | null | undefined;
-}
-/** Updates table compaction configuration; all fields are optional. */
-export type R2DataCatalogTableCompactionUpdateParams = R2DataCatalogCompactionUpdateParams;
-export interface UpdateNamespaceTableMaintenanceConfigRequest {
-  /** Identifies the account. */
-  accountId: string;
-  /** Specifies the R2 bucket name. */
-  bucketName: string;
-  /** The namespace identifier (use %1F as separator for nested namespaces). */
-  namespace: string;
-  /** The table name. */
-  tableName: string;
-  compaction?: R2DataCatalogCompactionUpdateParams | undefined;
-  snapshotExpiration?: R2DataCatalogSnapshotExpirationUpdateParams | undefined;
-}
-export interface UpdateNamespaceTableMaintenanceConfigResponse {
-  compaction?: R2DataCatalogTableCompactionConfig | null | undefined;
+  /** Configures compaction for catalog maintenance. */
+  compaction?: MaintenanceConfigsUpdateResponseCompaction | null | undefined;
   /** Scheduling interval between normal table maintenance runs. */
   interval?: string | null | undefined;
-  snapshotExpiration?: R2DataCatalogTableSnapshotExpirationConfig | null | undefined;
+  /** Configures snapshot expiration settings. */
+  snapshotExpiration?: MaintenanceConfigsUpdateResponseSnapshotExpiration | null | undefined;
 }
-export interface R2DataCatalogApiResponseCommonFailureErrorsItem {
-  code?: number | undefined;
-  message?: string | undefined;
+export type NamespacesTablesMaintenanceConfigsUpdateRequestCompactionState = "enabled" | "disabled";
+export type NamespacesTablesMaintenanceConfigsUpdateRequestCompactionTargetSizeMb =
+  | "64"
+  | "128"
+  | "256"
+  | "512";
+export interface NamespacesTablesMaintenanceConfigsUpdateRequestCompaction {
+  /** Specifies the state of maintenance operations. */
+  state?:
+    | NamespacesTablesMaintenanceConfigsUpdateRequestCompactionState
+    | (string & {})
+    | undefined;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb?:
+    | NamespacesTablesMaintenanceConfigsUpdateRequestCompactionTargetSizeMb
+    | (string & {})
+    | undefined;
 }
-export type R2DataCatalogApiResponseCommonFailureErrorsList =
-  Array<R2DataCatalogApiResponseCommonFailureErrorsItem>;
-export type R2DataCatalogApiResponseCommonFailureMessagesList = Array<unknown>;
-export interface R2DataCatalogApiResponseCommonFailure {
-  errors?: R2DataCatalogApiResponseCommonFailureErrorsList | undefined;
-  messages?: R2DataCatalogApiResponseCommonFailureMessagesList | undefined;
-  success?: boolean | undefined;
+export type NamespacesTablesMaintenanceConfigsUpdateRequestSnapshotExpirationState =
+  | "enabled"
+  | "disabled";
+export interface NamespacesTablesMaintenanceConfigsUpdateRequestSnapshotExpiration {
+  /** Updates the maximum age for snapshots optionally. */
+  maxSnapshotAge?: string | undefined;
+  /** Updates the minimum number of snapshots to retain optionally. */
+  minSnapshotsToKeep?: number | undefined;
+  /** Specifies the state of maintenance operations. */
+  state?:
+    | NamespacesTablesMaintenanceConfigsUpdateRequestSnapshotExpirationState
+    | (string & {})
+    | undefined;
+}
+export interface UpdateNamespaceTableMaintenanceConfigRequest {
+  /** Use this to identify the account. */
+  accountId: string;
+  /** Specifies the R2 bucket name. */
+  bucketName: string;
+  namespace: string;
+  tableName: string;
+  /** Updates table compaction configuration; all fields are optional. */
+  compaction?: NamespacesTablesMaintenanceConfigsUpdateRequestCompaction | undefined;
+  /** Updates snapshot expiration configuration (all fields optional). */
+  snapshotExpiration?:
+    | NamespacesTablesMaintenanceConfigsUpdateRequestSnapshotExpiration
+    | undefined;
+}
+export type NamespacesTablesMaintenanceConfigsUpdateResponseCompactionState =
+  | "enabled"
+  | "disabled";
+export type NamespacesTablesMaintenanceConfigsUpdateResponseCompactionTargetSizeMb =
+  | "64"
+  | "128"
+  | "256"
+  | "512";
+export type NamespacesTablesMaintenanceConfigsUpdateResponseCompactionNextEligibleReason =
+  | "disabled"
+  | "held_after_user_error"
+  | "running"
+  | "no_credential"
+  | "scheduled";
+export interface NamespacesTablesMaintenanceConfigsUpdateResponseCompaction {
+  /** Specifies the state of maintenance operations. */
+  state: NamespacesTablesMaintenanceConfigsUpdateResponseCompactionState;
+  /** Sets the target file size for compaction in megabytes. Defaults to "128". */
+  targetSizeMb: NamespacesTablesMaintenanceConfigsUpdateResponseCompactionTargetSizeMb;
+  /** Earliest time when the scheduler can claim this operation. Null when disabled. */
+  nextEligibleAt?: string | null | undefined;
+  /** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires. */
+  nextEligibleReason?:
+    | NamespacesTablesMaintenanceConfigsUpdateResponseCompactionNextEligibleReason
+    | null
+    | undefined;
+}
+export type NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpirationState =
+  | "enabled"
+  | "disabled";
+export type NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpirationNextEligibleReason =
+  | "disabled"
+  | "held_after_user_error"
+  | "running"
+  | "no_credential"
+  | "scheduled";
+export interface NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpiration {
+  /** Specifies the maximum age for snapshots. */
+  maxSnapshotAge: string;
+  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  minSnapshotsToKeep: number;
+  /** Specifies the state of maintenance operations. */
+  state: NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpirationState;
+  /** Earliest time when the scheduler can claim this operation. Null when disabled. */
+  nextEligibleAt?: string | null | undefined;
+  /** Why the operation is not eligible to run before next_eligible_at. Returned by the per-table GET only, and absent from the update response. `held_after_user_error` means a customer-caused failure holds the lease until it expires. */
+  nextEligibleReason?:
+    | NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpirationNextEligibleReason
+    | null
+    | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateNamespaceTableMaintenanceConfigResponse {
+  /** Configures compaction settings for table optimization. */
+  compaction?: NamespacesTablesMaintenanceConfigsUpdateResponseCompaction | null | undefined;
+  /** Scheduling interval between normal table maintenance runs. */
+  interval?: string | null | undefined;
+  snapshotExpiration?:
+    | NamespacesTablesMaintenanceConfigsUpdateResponseSnapshotExpiration
+    | null
+    | undefined;
 }
 export type CreateCredentialError = InvalidRoute | InvalidCredential | CloudflareOpError;
-/** Store catalog credentials Store authentication credentials for a catalog. These credentials are used to authenticate with R2 storage when performing catalog operations. */
+/** Store authentication credentials for a catalog. These credentials are used to authenticate with R2 storage when performing catalog operations. */
 export const createCredential: API.OperationMethod<
   CreateCredentialRequest,
   CreateCredentialResponse,
   CreateCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateCredentialRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<CreateCredentialResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<CreateCredentialResponse>,
   errors: [InvalidRoute, InvalidCredential],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -527,15 +738,15 @@ export const createCredential: API.OperationMethod<
 }));
 
 export type DeleteError = CloudflareOpError;
-/** Delete R2 catalog metadata Removes the catalog from the control plane without deleting R2 bucket objects. Set force=true to remove catalog namespaces, tables, views, and maintenance metadata. Force deletion is limited to a configured catalog object count. */
+/** Removes the catalog from the control plane without deleting R2 bucket objects. Set force=true to remove catalog namespaces, tables, views, and maintenance metadata. Force deletion is limited to a configured catalog object count. */
 export const Delete: API.OperationMethod<
   DeleteRequest,
   DeleteResponse,
   DeleteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -553,15 +764,15 @@ export type DisableR2DataCatalogError =
   | WarehouseNotFound
   | Forbidden
   | CloudflareOpError;
-/** Disable R2 catalog Disable an R2 bucket as a catalog. This operation deactivates the catalog but preserves existing metadata and data files. The catalog can be re-enabled later. */
+/** Disable an R2 bucket as a catalog. This operation deactivates the catalog but preserves existing metadata and data files. The catalog can be re-enabled later. */
 export const disableR2DataCatalog: API.OperationMethod<
   DisableR2DataCatalogRequest,
   DisableR2DataCatalogResponse,
   DisableR2DataCatalogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DisableR2DataCatalogRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DisableR2DataCatalogResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<DisableR2DataCatalogRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DisableR2DataCatalogResponse>,
   errors: [NoSuchBucket, InvalidRoute, WarehouseNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -574,15 +785,15 @@ export const disableR2DataCatalog: API.OperationMethod<
 }));
 
 export type EnableR2DataCatalogError = NoSuchBucket | InvalidRoute | CloudflareOpError;
-/** Enable R2 bucket as a catalog Enable an R2 bucket as an Apache Iceberg catalog. This operation creates the necessary catalog infrastructure and activates the bucket for storing Iceberg metadata and data files. */
+/** Enable an R2 bucket as an Apache Iceberg catalog. This operation creates the necessary catalog infrastructure and activates the bucket for storing Iceberg metadata and data files. */
 export const enableR2DataCatalog: API.OperationMethod<
   EnableR2DataCatalogRequest,
   EnableR2DataCatalogResponse,
   EnableR2DataCatalogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<EnableR2DataCatalogRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<EnableR2DataCatalogResponse>,
+  input: __S(1, __c0, 1) as any as S.Schema<EnableR2DataCatalogRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<EnableR2DataCatalogResponse>,
   errors: [NoSuchBucket, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -599,15 +810,15 @@ export type GetMaintenanceConfigError =
   | WarehouseInactive
   | WarehouseNotFound
   | CloudflareOpError;
-/** Get catalog maintenance configuration Retrieve the maintenance configuration for a specific catalog, including compaction settings and credential status. */
+/** Retrieve the maintenance configuration for a specific catalog, including compaction settings and credential status. */
 export const getMaintenanceConfig: API.OperationMethod<
   GetMaintenanceConfigRequest,
   GetMaintenanceConfigResponse,
   GetMaintenanceConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetMaintenanceConfigRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<GetMaintenanceConfigResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<GetMaintenanceConfigRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<GetMaintenanceConfigResponse>,
   errors: [InvalidRoute, WarehouseInactive, WarehouseNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -624,15 +835,15 @@ export type GetNamespaceTableMaintenanceConfigError =
   | InvalidRoute
   | WarehouseInactive
   | CloudflareOpError;
-/** Get table maintenance configuration Retrieve the maintenance configuration for a specific table, including compaction settings. */
+/** Retrieve the maintenance configuration for a specific table, including compaction settings. */
 export const getNamespaceTableMaintenanceConfig: API.OperationMethod<
   GetNamespaceTableMaintenanceConfigRequest,
   GetNamespaceTableMaintenanceConfigResponse,
   GetNamespaceTableMaintenanceConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetNamespaceTableMaintenanceConfigRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<GetNamespaceTableMaintenanceConfigResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetNamespaceTableMaintenanceConfigRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<GetNamespaceTableMaintenanceConfigResponse>,
   errors: [TableNotFound, InvalidRoute, WarehouseInactive],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -650,15 +861,15 @@ export type GetR2DataCatalogError =
   | WarehouseNotFound
   | Forbidden
   | CloudflareOpError;
-/** Get R2 catalog details Retrieve detailed information about a specific R2 catalog by bucket name. Returns catalog status, maintenance configuration, and credential status. */
+/** Retrieve detailed information about a specific R2 catalog by bucket name. Returns catalog status, maintenance configuration, and credential status. */
 export const getR2DataCatalog: API.OperationMethod<
   GetR2DataCatalogRequest,
   GetR2DataCatalogResponse,
   GetR2DataCatalogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetR2DataCatalogRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<GetR2DataCatalogResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetR2DataCatalogRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<GetR2DataCatalogResponse>,
   errors: [NoSuchBucket, InvalidRoute, WarehouseNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -675,15 +886,15 @@ export type ListNamespacesError =
   | WarehouseInactive
   | WarehouseNotFound
   | CloudflareOpError;
-/** List namespaces in catalog Returns a list of namespaces in the specified R2 catalog. Supports hierarchical filtering and pagination for efficient traversal of large namespace hierarchies. */
+/** Returns a list of namespaces in the specified R2 catalog. Supports hierarchical filtering and pagination for efficient traversal of large namespace hierarchies. */
 export const listNamespaces: API.OperationMethod<
   ListNamespacesRequest,
   ListNamespacesResponse,
   ListNamespacesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ListNamespacesRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<ListNamespacesResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListNamespacesRequest>,
+  output: __S(60, __c7, 4) as any as S.Schema<ListNamespacesResponse>,
   errors: [InvalidRoute, WarehouseInactive, WarehouseNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -696,15 +907,15 @@ export const listNamespaces: API.OperationMethod<
 }));
 
 export type ListNamespaceTablesError = InvalidRoute | WarehouseInactive | CloudflareOpError;
-/** List tables in namespace Returns a list of tables in the specified namespace within an R2 catalog. Supports pagination for efficient traversal of large table collections. */
+/** Returns a list of tables in the specified namespace within an R2 catalog. Supports pagination for efficient traversal of large table collections. */
 export const listNamespaceTables: API.OperationMethod<
   ListNamespaceTablesRequest,
   ListNamespaceTablesResponse,
   ListNamespaceTablesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListNamespaceTablesRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<ListNamespaceTablesResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListNamespaceTablesRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<ListNamespaceTablesResponse>,
   errors: [InvalidRoute, WarehouseInactive],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -717,15 +928,15 @@ export const listNamespaceTables: API.OperationMethod<
 }));
 
 export type ListR2DataCatalogsError = InvalidRoute | CloudflareOpError;
-/** List R2 catalogs Returns a list of R2 buckets that have been enabled as Apache Iceberg catalogs for the specified account. Each catalog represents an R2 bucket configured to store Iceberg metadata and data files. */
+/** Returns a list of R2 buckets that have been enabled as Apache Iceberg catalogs for the specified account. Each catalog represents an R2 bucket configured to store Iceberg metadata and data files. */
 export const listR2DataCatalogs: API.OperationMethod<
   ListR2DataCatalogsRequest,
   ListR2DataCatalogsResponse,
   ListR2DataCatalogsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListR2DataCatalogsRequest>,
-  output: __S(91, __c11, 3) as any as S.Schema<ListR2DataCatalogsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListR2DataCatalogsRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<ListR2DataCatalogsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -735,15 +946,15 @@ export const listR2DataCatalogs: API.OperationMethod<
 }));
 
 export type UpdateMaintenanceConfigError = InvalidRoute | WarehouseInactive | CloudflareOpError;
-/** Update catalog maintenance configuration Update the maintenance configuration for a catalog. This allows you to enable or disable compaction and adjust target file sizes for optimization. */
+/** Update the maintenance configuration for a catalog. This allows you to enable or disable compaction and adjust target file sizes for optimization. */
 export const updateMaintenanceConfig: API.OperationMethod<
   UpdateMaintenanceConfigRequest,
   UpdateMaintenanceConfigResponse,
   UpdateMaintenanceConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateMaintenanceConfigRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<UpdateMaintenanceConfigResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateMaintenanceConfigRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<UpdateMaintenanceConfigResponse>,
   errors: [InvalidRoute, WarehouseInactive],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -760,15 +971,15 @@ export type UpdateNamespaceTableMaintenanceConfigError =
   | InvalidRoute
   | WarehouseInactive
   | CloudflareOpError;
-/** Update table maintenance configuration Update the maintenance configuration for a specific table. This allows you to enable or disable compaction and adjust target file sizes for optimization. */
+/** Update the maintenance configuration for a specific table. This allows you to enable or disable compaction and adjust target file sizes for optimization. */
 export const updateNamespaceTableMaintenanceConfig: API.OperationMethod<
   UpdateNamespaceTableMaintenanceConfigRequest,
   UpdateNamespaceTableMaintenanceConfigResponse,
   UpdateNamespaceTableMaintenanceConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateNamespaceTableMaintenanceConfigRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<UpdateNamespaceTableMaintenanceConfigResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateNamespaceTableMaintenanceConfigRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<UpdateNamespaceTableMaintenanceConfigResponse>,
   errors: [TableNotFound, InvalidRoute, WarehouseInactive],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -786,38 +997,15 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "R2DataCatalogApiResponseCommonFailureErrorsItem" });
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(1, __c0, 1)),
-          messages: S.optional(__S(2, __c0, 2)),
-          success: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "R2DataCatalogApiResponseCommonFailure" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
         }),
-      ).annotate({ identifier: "R2DataCatalogCatalogCredentialRequest" });
+      ).annotate({ identifier: "EnableRequestCredential" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          credential: S.optional(__S(8, __c1, 0)),
+          credential: S.optional(__S(0, __c0, 0)),
         })
           .pipe(
             T.Http({
@@ -831,14 +1019,14 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
           id: S.String,
           name: S.String,
+          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EnableR2DataCatalogResponse" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -859,9 +1047,23 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           credentialStatus: S.String.pipe(T.Body("credential_status")),
-          maintenanceConfig: __S(24, __c3, 0).pipe(T.Body("maintenance_config")),
+          maintenanceConfig: __S(16, __c2, 0).pipe(T.Body("maintenance_config")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMaintenanceConfigResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          compaction: S.optional(S.NullOr(__S(24, __c3, 0))),
+          interval: S.optional(S.NullOr(S.String)),
+          snapshotExpiration: S.optional(
+            S.NullOr(__S(25, __c3, 1)).pipe(T.Body("snapshot_expiration")),
+          ),
+        }),
+      ).annotate({ identifier: "MaintenanceConfigsGetResponseMaintenanceConfig" });
   }
 }
 function __c3(j: number): any {
@@ -869,24 +1071,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          compaction: S.optional(S.NullOr(__S(32, __c4, 0))),
-          interval: S.optional(S.NullOr(S.String)),
-          snapshotExpiration: S.optional(
-            S.NullOr(__S(33, __c4, 1)).pipe(T.Body("snapshot_expiration")),
-          ),
-        }),
-      ).annotate({ identifier: "R2DataCatalogCatalogMaintenanceConfig" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           state: S.String,
           targetSizeMb: S.String.pipe(T.Body("target_size_mb")),
         }),
-      ).annotate({ identifier: "R2DataCatalogCatalogCompactionConfig" });
+      ).annotate({ identifier: "MaintenanceConfigsGetResponseMaintenanceConfigCompaction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -894,10 +1082,12 @@ function __c4(j: number): any {
           minSnapshotsToKeep: S.Number.pipe(T.Body("min_snapshots_to_keep")),
           state: S.String,
         }),
-      ).annotate({ identifier: "R2DataCatalogSnapshotExpirationConfig" });
+      ).annotate({
+        identifier: "MaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration",
+      });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -919,45 +1109,50 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compaction: S.optional(S.NullOr(__S(48, __c6, 0))),
+          compaction: S.optional(S.NullOr(__S(40, __c5, 0))),
           interval: S.optional(S.NullOr(S.String)),
           snapshotExpiration: S.optional(
-            S.NullOr(__S(49, __c6, 1)).pipe(T.Body("snapshot_expiration")),
+            S.NullOr(__S(41, __c5, 1)).pipe(T.Body("snapshot_expiration")),
           ),
         }),
-      ).annotate({ identifier: "R2DataCatalogTableMaintenanceConfig" });
+      ).annotate({ identifier: "NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maintenanceConfig: __S(41, __c5, 1).pipe(T.Body("maintenance_config")),
+          maintenanceConfig: __S(33, __c4, 1).pipe(T.Body("maintenance_config")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetNamespaceTableMaintenanceConfigResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextEligibleAt: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_at"))),
-          nextEligibleReason: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_reason"))),
           state: S.String,
           targetSizeMb: S.String.pipe(T.Body("target_size_mb")),
+          nextEligibleAt: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_at"))),
+          nextEligibleReason: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_reason"))),
         }),
-      ).annotate({ identifier: "R2DataCatalogTableCompactionConfig" });
+      ).annotate({
+        identifier: "NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigCompaction",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
           maxSnapshotAge: S.String.pipe(T.Body("max_snapshot_age")),
           minSnapshotsToKeep: S.Number.pipe(T.Body("min_snapshots_to_keep")),
+          state: S.String,
           nextEligibleAt: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_at"))),
           nextEligibleReason: S.optional(S.NullOr(S.String).pipe(T.Body("next_eligible_reason"))),
-          state: S.String,
         }),
-      ).annotate({ identifier: "R2DataCatalogTableSnapshotExpirationConfig" });
+      ).annotate({
+        identifier:
+          "NamespacesTablesMaintenanceConfigsGetResponseMaintenanceConfigSnapshotExpiration",
+      });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -977,32 +1172,32 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.String,
-          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
-          credentialStatus: S.optional(S.NullOr(S.String).pipe(T.Body("credential_status"))),
           id: S.String,
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          maintenanceConfig: S.optional(
-            S.NullOr(__S(24, __c3, 0)).pipe(T.Body("maintenance_config")),
-          ),
+          bucket: S.String,
           name: S.String,
           status: S.String,
+          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
+          credentialStatus: S.optional(S.NullOr(S.String).pipe(T.Body("credential_status"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          maintenanceConfig: S.optional(
+            S.NullOr(__S(16, __c2, 0)).pipe(T.Body("maintenance_config")),
+          ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetR2DataCatalogResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
+          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
           parent: S.optional(S.String.pipe(T.Query())),
-          returnUuids: S.optional(S.Boolean.pipe(T.Query("return_uuids"))),
           returnDetails: S.optional(S.Boolean.pipe(T.Query("return_details"))),
+          returnUuids: S.optional(S.Boolean.pipe(T.Query("return_uuids"))),
         })
           .pipe(
             T.Http({
@@ -1014,36 +1209,36 @@ function __c8(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesRequest" });
     case 1:
+      return S.Array(__S(64, __c8, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          namespace: __S(72, __c9, 0),
+          namespace: __S(64, __c8, 0),
           namespaceUuid: S.String.pipe(T.Body("namespace_uuid")),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "R2DataCatalogNamespaceDetails" });
-    case 2:
-      return S.Array(__S(65, __c8, 1));
+      ).annotate({ identifier: "NamespacesListResponseDetailsItem" });
     case 3:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(58, __c7, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.NullOr(__S(66, __c8, 2))),
-          namespaceUuids: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("namespace_uuids"))),
-          namespaces: __S(67, __c8, 3),
+          namespaces: __S(57, __c7, 1),
+          details: S.optional(S.NullOr(__S(59, __c7, 3))),
+          namespaceUuids: S.optional(S.NullOr(__S(64, __c8, 0)).pipe(T.Body("namespace_uuids"))),
           nextPageToken: S.optional(S.NullOr(S.String).pipe(T.Body("next_page_token"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1051,10 +1246,10 @@ function __c10(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           namespace: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
           pageSize: S.optional(S.Number.pipe(T.Query("page_size"))),
-          returnUuids: S.optional(S.Boolean.pipe(T.Query("return_uuids"))),
+          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
           returnDetails: S.optional(S.Boolean.pipe(T.Query("return_details"))),
+          returnUuids: S.optional(S.Boolean.pipe(T.Query("return_uuids"))),
         })
           .pipe(
             T.Http({
@@ -1069,36 +1264,36 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          namespace: __S(72, __c9, 0),
+          namespace: __S(64, __c8, 0),
         }),
-      ).annotate({ identifier: "R2DataCatalogTableIdentifier" });
+      ).annotate({ identifier: "NamespacesTablesListResponseIdentifiersItem" });
     case 2:
+      return S.Array(__S(73, __c9, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
+          identifier: __S(73, __c9, 1),
+          tableUuid: S.String.pipe(T.Body("table_uuid")),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          identifier: __S(81, __c10, 1),
           location: S.optional(S.NullOr(S.String)),
           metadataLocation: S.optional(S.NullOr(S.String).pipe(T.Body("metadata_location"))),
-          tableUuid: S.String.pipe(T.Body("table_uuid")),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "R2DataCatalogTableDetails" });
-    case 3:
-      return S.Array(__S(82, __c10, 2));
+      ).annotate({ identifier: "NamespacesTablesListResponseDetailsItem" });
     case 4:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(75, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.NullOr(__S(83, __c10, 3))),
-          identifiers: __S(84, __c10, 4),
+          identifiers: __S(74, __c9, 2),
+          details: S.optional(S.NullOr(__S(76, __c9, 4))),
           nextPageToken: S.optional(S.NullOr(S.String).pipe(T.Body("next_page_token"))),
-          tableUuids: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("table_uuids"))),
+          tableUuids: S.optional(S.NullOr(__S(64, __c8, 0)).pipe(T.Body("table_uuids"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespaceTablesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1111,37 +1306,37 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.String,
-          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
-          credentialStatus: S.optional(S.NullOr(S.String).pipe(T.Body("credential_status"))),
           id: S.String,
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          maintenanceConfig: S.optional(
-            S.NullOr(__S(24, __c3, 0)).pipe(T.Body("maintenance_config")),
-          ),
+          bucket: S.String,
           name: S.String,
           status: S.String,
+          catalogUri: S.optional(S.NullOr(S.String).pipe(T.Body("catalog_uri"))),
+          credentialStatus: S.optional(S.NullOr(S.String).pipe(T.Body("credential_status"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          maintenanceConfig: S.optional(
+            S.NullOr(__S(16, __c2, 0)).pipe(T.Body("maintenance_config")),
+          ),
         }),
-      ).annotate({ identifier: "R2DataCatalogCatalog" });
+      ).annotate({ identifier: "ListResponseWarehousesItem" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          warehouses: __S(90, __c11, 2),
+          warehouses: __S(82, __c10, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListR2DataCatalogsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
-          compaction: S.optional(__S(104, __c13, 0)),
-          snapshotExpiration: S.optional(__S(105, __c13, 1).pipe(T.Body("snapshot_expiration"))),
+          compaction: S.optional(__S(96, __c12, 0)),
+          snapshotExpiration: S.optional(__S(97, __c12, 1).pipe(T.Body("snapshot_expiration"))),
         })
           .pipe(
             T.Http({
@@ -1155,16 +1350,16 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compaction: S.optional(S.NullOr(__S(32, __c4, 0))),
+          compaction: S.optional(S.NullOr(__S(24, __c3, 0))),
           interval: S.optional(S.NullOr(S.String)),
           snapshotExpiration: S.optional(
-            S.NullOr(__S(33, __c4, 1)).pipe(T.Body("snapshot_expiration")),
+            S.NullOr(__S(25, __c3, 1)).pipe(T.Body("snapshot_expiration")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateMaintenanceConfigResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1172,7 +1367,7 @@ function __c13(j: number): any {
           state: S.optional(S.String),
           targetSizeMb: S.optional(S.String.pipe(T.Body("target_size_mb"))),
         }),
-      ).annotate({ identifier: "R2DataCatalogCompactionUpdateParams" });
+      ).annotate({ identifier: "MaintenanceConfigsUpdateRequestCompaction" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1180,10 +1375,10 @@ function __c13(j: number): any {
           minSnapshotsToKeep: S.optional(S.Number.pipe(T.Body("min_snapshots_to_keep"))),
           state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "R2DataCatalogSnapshotExpirationUpdateParams" });
+      ).annotate({ identifier: "MaintenanceConfigsUpdateRequestSnapshotExpiration" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1192,8 +1387,8 @@ function __c14(j: number): any {
           bucketName: S.String.pipe(T.Label("bucket_name")),
           namespace: S.String.pipe(T.Label()),
           tableName: S.String.pipe(T.Label("table_name")),
-          compaction: S.optional(__S(104, __c13, 0)),
-          snapshotExpiration: S.optional(__S(105, __c13, 1).pipe(T.Body("snapshot_expiration"))),
+          compaction: S.optional(__S(96, __c12, 0)),
+          snapshotExpiration: S.optional(__S(97, __c12, 1).pipe(T.Body("snapshot_expiration"))),
         })
           .pipe(
             T.Http({
@@ -1207,16 +1402,16 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compaction: S.optional(S.NullOr(__S(48, __c6, 0))),
+          compaction: S.optional(S.NullOr(__S(40, __c5, 0))),
           interval: S.optional(S.NullOr(S.String)),
           snapshotExpiration: S.optional(
-            S.NullOr(__S(49, __c6, 1)).pipe(T.Body("snapshot_expiration")),
+            S.NullOr(__S(41, __c5, 1)).pipe(T.Body("snapshot_expiration")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateNamespaceTableMaintenanceConfigResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1236,11 +1431,11 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateCredentialRequest" });
     case 1:
       return S.suspend(() =>
-        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCredentialResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1260,7 +1455,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -1268,7 +1463,7 @@ function __c17(j: number): any {
       });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

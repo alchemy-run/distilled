@@ -3,17 +3,18 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#PrepareContainerImageResponse/members/status/target",
+      "path": "/shapes/com.cloudflare.containers#ImagesPrepareResponse/members/status/target",
       "value": "com.cloudflare.containers#ContainerImagePreparationStatus"
     },
     {
       "op": "move",
-      "from": "/shapes/com.cloudflare.containers#CcContainerImagePreparationStatus",
+      "from": "/shapes/com.cloudflare.containers#ImagesPrepareResponseStatus",
       "path": "/shapes/com.cloudflare.containers#ContainerImagePreparationStatus"
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#PrepareContainerImage/errors",
+      "path": "/shapes/com.cloudflare.containers#ImagesPrepare/errors",
+      "before": "traits",
       "value": [
         {
           "target": "com.cloudflare.containers#ContainerImagePreparationInvalidImage"
@@ -27,14 +28,29 @@
       ]
     },
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ImagesPrepare",
+      "path": "/shapes/com.cloudflare.containers#PrepareContainerImage"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#PrepareContainerImage/input/target",
       "value": "com.cloudflare.containers#PrepareContainerImageRequest"
     },
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ImagesPrepareRequest",
+      "path": "/shapes/com.cloudflare.containers#PrepareContainerImageRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.containers#PrepareContainerImage/output/target",
       "value": "com.cloudflare.containers#PrepareContainerImageResponse"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ImagesPrepareResponse",
+      "path": "/shapes/com.cloudflare.containers#PrepareContainerImageResponse"
     }
   ]
 }

@@ -105,123 +105,233 @@ export class SpectrumProtocolNotAvailable
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The type of DNS record associated with the application. */
-export type SpectrumConfigDnsType = "CNAME" | "ADDRESS";
-/** The name and type of DNS record for the Spectrum application. */
-export interface SpectrumConfigDns {
-  name?: string | null | undefined;
-  type?: SpectrumConfigDnsType | (string & {}) | null | undefined;
+export type AppsCreateRequestDnsType = "CNAME" | "ADDRESS";
+export interface AppsCreateRequestDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsCreateRequestDnsType | (string & {}) | undefined;
 }
-/** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
-export type SpectrumConfigEdgeAlpnProtocols = Array<string>;
-/** The IP versions supported for inbound connections on Spectrum anycast IPs. */
-export type SpectrumConfigEdgeIpsCase0Connectivity = "all" | "ipv4" | "ipv6";
-/** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
-export type SpectrumConfigEdgeIpsCase0Type = "dynamic";
-export interface SpectrumConfigEdgeIpsCase0 {
+export type AppsCreateRequestTrafficType = "direct" | "http" | "https" | "worker";
+export type AppsCreateRequestEdgeAlpnProtocolsList = Array<string>;
+export type AppsCreateRequestEdgeIpsDynamicConnectivity = "all" | "ipv4" | "ipv6";
+export type AppsCreateRequestEdgeIpsDynamicType = "dynamic";
+export interface AppsCreateRequestEdgeIpsDynamic {
   /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
-  connectivity?: SpectrumConfigEdgeIpsCase0Connectivity | (string & {}) | null | undefined;
+  connectivity?: AppsCreateRequestEdgeIpsDynamicConnectivity | (string & {}) | undefined;
   /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
-  type?: SpectrumConfigEdgeIpsCase0Type | (string & {}) | null | undefined;
+  type?: AppsCreateRequestEdgeIpsDynamicType | (string & {}) | undefined;
 }
-/** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
-export type SpectrumConfigEdgeIpsCase1IpsList = Array<string>;
-/** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
-export type SpectrumConfigEdgeIpsCase1Type = "static";
-export interface SpectrumConfigEdgeIpsCase1 {
+export type AppsCreateRequestEdgeIpsStaticIpsList = Array<string>;
+export type AppsCreateRequestEdgeIpsStaticType = "static";
+export interface AppsCreateRequestEdgeIpsStatic {
   /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
-  ips?: SpectrumConfigEdgeIpsCase1IpsList | null | undefined;
+  ips?: AppsCreateRequestEdgeIpsStaticIpsList | undefined;
   /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
-  type?: SpectrumConfigEdgeIpsCase1Type | (string & {}) | null | undefined;
+  type?: AppsCreateRequestEdgeIpsStaticType | (string & {}) | undefined;
 }
-/** The anycast edge IP configuration for the hostname of this application. */
-export type SpectrumConfigEdgeIps = SpectrumConfigEdgeIpsCase0 | SpectrumConfigEdgeIpsCase1;
-/** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
-export type SpectrumConfigOriginDirect = Array<string>;
-/** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
-export type SpectrumConfigOriginDnsType = "" | "A" | "AAAA" | "SRV";
-/** The name and type of DNS record for the Spectrum application. */
-export interface SpectrumConfigOriginDns {
-  name?: string | null | undefined;
-  ttl?: number | null | undefined;
-  type?: SpectrumConfigOriginDnsType | (string & {}) | null | undefined;
+export type AppsCreateRequestEdgeIps =
+  | AppsCreateRequestEdgeIpsDynamic
+  | AppsCreateRequestEdgeIpsStatic;
+export type AppsCreateRequestOriginDirectList = Array<string>;
+export type AppsCreateRequestOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsCreateRequestOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsCreateRequestOriginDnsType | (string & {}) | undefined;
 }
-/** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
-export type SpectrumConfigOriginPort = number | string;
-/** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
-export type SpectrumConfigProxyProtocol = "off" | "v1" | "v2" | "simple";
-/** The type of TLS termination associated with the application. */
-export type SpectrumConfigTls = "off" | "flexible" | "full" | "strict";
-/** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-export type CreateAppRequestTrafficType = "direct" | "http" | "https" | "worker";
+export type AppsCreateRequestOriginPort = string | number;
+export type AppsCreateRequestOriginWorkerStatus = "available" | "not_found" | "unknown";
+export type AppsCreateRequestProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsCreateRequestTls = "off" | "flexible" | "full" | "strict";
 export interface CreateAppRequest {
   /** Zone identifier. */
   zoneId: string;
-  argoSmartRouting?: boolean | undefined;
-  dns?: SpectrumConfigDns | undefined;
-  edgeAlpnProtocols?: SpectrumConfigEdgeAlpnProtocols | undefined;
-  edgeIps?: SpectrumConfigEdgeIps | undefined;
-  ipFirewall?: boolean | undefined;
-  originDirect?: SpectrumConfigOriginDirect | undefined;
-  originDns?: SpectrumConfigOriginDns | undefined;
-  originPort?: SpectrumConfigOriginPort | undefined;
-  originWorkerId?: string | undefined;
-  protocol?: string | undefined;
-  proxyProtocol?: SpectrumConfigProxyProtocol | (string & {}) | undefined;
-  tls?: SpectrumConfigTls | (string & {}) | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsCreateRequestDns;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
   /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-  trafficType?: CreateAppRequestTrafficType | (string & {}) | undefined;
+  trafficType?: AppsCreateRequestTrafficType | (string & {}) | undefined;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?: AppsCreateRequestEdgeAlpnProtocolsList | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsCreateRequestEdgeIps | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsCreateRequestOriginDirectList | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsCreateRequestOriginDns | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsCreateRequestOriginPort | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsCreateRequestOriginWorkerStatus | (string & {}) | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsCreateRequestProxyProtocol | (string & {}) | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsCreateRequestTls | (string & {}) | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
   virtualNetworkId?: string | undefined;
 }
-/** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
-export type SpectrumConfigOriginWorkerStatus = "available" | "not_found" | "unknown";
-/** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-export type SpectrumConfigTrafficType = "direct" | "http" | "https" | "worker";
-export interface SpectrumConfigAppConfig {
-  createdOn: string;
+export type AppsCreateResultSpectrumConfigAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsCreateResultSpectrumConfigAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsCreateResultSpectrumConfigAppConfigDnsType | null | undefined;
+}
+export type AppsCreateResultSpectrumConfigAppConfigTrafficType =
+  | "direct"
+  | "http"
+  | "https"
+  | "worker";
+export type AppsCreateResultSpectrumConfigAppConfigEdgeAlpnProtocolsList = Array<string>;
+export type AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity =
+  | "all"
+  | "ipv4"
+  | "ipv6";
+export type AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamicType = "dynamic";
+export interface AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamic {
+  /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
+  connectivity?:
+    | AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity
+    | null
+    | undefined;
+  /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
+  type?: AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamicType | null | undefined;
+}
+export type AppsCreateResultSpectrumConfigAppConfigEdgeIpsStaticIpsList = Array<string>;
+export type AppsCreateResultSpectrumConfigAppConfigEdgeIpsStaticType = "static";
+export interface AppsCreateResultSpectrumConfigAppConfigEdgeIpsStatic {
+  /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
+  ips?: AppsCreateResultSpectrumConfigAppConfigEdgeIpsStaticIpsList | null | undefined;
+  /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
+  type?: AppsCreateResultSpectrumConfigAppConfigEdgeIpsStaticType | null | undefined;
+}
+export type AppsCreateResultSpectrumConfigAppConfigEdgeIps =
+  | AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamic
+  | AppsCreateResultSpectrumConfigAppConfigEdgeIpsStatic;
+export type AppsCreateResultSpectrumConfigAppConfigOriginDirectList = Array<string>;
+export type AppsCreateResultSpectrumConfigAppConfigOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsCreateResultSpectrumConfigAppConfigOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | null | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | null | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsCreateResultSpectrumConfigAppConfigOriginDnsType | null | undefined;
+}
+export type AppsCreateResultSpectrumConfigAppConfigOriginPort = string | number;
+export type AppsCreateResultSpectrumConfigAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsCreateResultSpectrumConfigAppConfigProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsCreateResultSpectrumConfigAppConfigTls = "off" | "flexible" | "full" | "strict";
+export interface AppsCreateResultSpectrumConfigAppConfig {
+  /** App identifier. */
   id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsCreateResultSpectrumConfigAppConfigDns;
+  /** When the Application was last modified. */
   modifiedOn: string;
-  argoSmartRouting?: boolean | null | undefined;
-  dns: SpectrumConfigDns;
-  edgeAlpnProtocols?: SpectrumConfigEdgeAlpnProtocols | null | undefined;
-  edgeIps?: SpectrumConfigEdgeIps | null | undefined;
-  ipFirewall?: boolean | null | undefined;
-  originDirect?: SpectrumConfigOriginDirect | null | undefined;
-  originDns?: SpectrumConfigOriginDns | null | undefined;
-  originPort?: SpectrumConfigOriginPort | null | undefined;
-  originWorkerId?: string | null | undefined;
-  originWorkerName?: string | null | undefined;
-  originWorkerStatus?: SpectrumConfigOriginWorkerStatus | null | undefined;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
   protocol: string;
-  proxyProtocol?: SpectrumConfigProxyProtocol | null | undefined;
-  tls?: SpectrumConfigTls | null | undefined;
-  trafficType: SpectrumConfigTrafficType;
+  /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
+  trafficType: AppsCreateResultSpectrumConfigAppConfigTrafficType;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | null | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?:
+    | AppsCreateResultSpectrumConfigAppConfigEdgeAlpnProtocolsList
+    | null
+    | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsCreateResultSpectrumConfigAppConfigEdgeIps | null | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | null | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsCreateResultSpectrumConfigAppConfigOriginDirectList | null | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsCreateResultSpectrumConfigAppConfigOriginDns | null | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsCreateResultSpectrumConfigAppConfigOriginPort | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsCreateResultSpectrumConfigAppConfigOriginWorkerStatus | null | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsCreateResultSpectrumConfigAppConfigProxyProtocol | null | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsCreateResultSpectrumConfigAppConfigTls | null | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
   virtualNetworkId?: string | null | undefined;
 }
-/** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
-export type SpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
-export interface SpectrumConfigPaygoAppConfig {
-  createdOn: string;
-  id: string;
-  modifiedOn: string;
-  dns: SpectrumConfigDns;
-  originDirect?: SpectrumConfigOriginDirect | null | undefined;
-  originWorkerId?: string | null | undefined;
-  originWorkerName?: string | null | undefined;
-  originWorkerStatus?: SpectrumConfigOriginWorkerStatus | null | undefined;
-  protocol: string;
-  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
-  trafficType?: SpectrumConfigPaygoAppConfigTrafficType | null | undefined;
+export type AppsCreateResultSpectrumConfigPaygoAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsCreateResultSpectrumConfigPaygoAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsCreateResultSpectrumConfigPaygoAppConfigDnsType | null | undefined;
 }
-export type CreateAppResponseBody = SpectrumConfigAppConfig | SpectrumConfigPaygoAppConfig;
-export type CreateAppResponse = CreateAppResponseBody;
+export type AppsCreateResultSpectrumConfigPaygoAppConfigOriginDirectList = Array<string>;
+export type AppsCreateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsCreateResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
+export interface AppsCreateResultSpectrumConfigPaygoAppConfig {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsCreateResultSpectrumConfigPaygoAppConfigDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsCreateResultSpectrumConfigPaygoAppConfigOriginDirectList | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?:
+    | AppsCreateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
+    | null
+    | undefined;
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  trafficType?: AppsCreateResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
+}
+export type AppsCreateResult =
+  | AppsCreateResultSpectrumConfigAppConfig
+  | AppsCreateResultSpectrumConfigPaygoAppConfig;
+export type CreateAppResponse = AppsCreateResult;
 export interface DeleteAppRequest {
   /** Zone identifier. */
   zoneId: string;
   /** App identifier. */
   appId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteAppResponse {
+  /** Identifier. */
   id: string;
 }
 export interface GetAnalyticAggregateCurrentRequest {
@@ -232,8 +342,8 @@ export interface GetAnalyticAggregateCurrentRequest {
   /** Co-location identifier. */
   coloName?: string | undefined;
 }
-export interface GetAnalyticAggregateCurrentResponseBodyItem {
-  /** Identifier. */
+export interface AnalyticsAggregatesCurrentsGetResultItem {
+  /** Application identifier. */
   appID: string;
   /** Number of bytes sent. */
   bytesEgress: number;
@@ -244,26 +354,10 @@ export interface GetAnalyticAggregateCurrentResponseBodyItem {
   /** Average duration of connections. */
   durationAvg: number;
 }
-export type GetAnalyticAggregateCurrentResponseBodyList =
-  Array<GetAnalyticAggregateCurrentResponseBodyItem>;
-export type GetAnalyticAggregateCurrentResponse = GetAnalyticAggregateCurrentResponseBodyList;
-export type SpectrumAnalyticsDimensionsItem = "event" | "appID" | "coloName" | "ipVersion";
-/** Can be used to break down the data by given attributes. Options are: Dimension | Name | Example --------------------------|---------------------------------|-------------------------- event | Connection Event | connect, progress, disconnect, originError, clientFiltered appID | Application ID | 40d67c87c6cd4b889a4fd57805225e85 coloName | Colo Name | SFO ipVersion | IP version used by the client | 4, 6. */
-export type SpectrumAnalyticsDimensions = Array<SpectrumAnalyticsDimensionsItem | (string & {})>;
-/** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
-export type SpectrumAnalyticsSort = Array<string>;
-export type SpectrumAnalyticsMetricsItem =
-  | "count"
-  | "bytesIngress"
-  | "bytesEgress"
-  | "durationAvg"
-  | "durationMedian"
-  | "duration90th"
-  | "duration99th";
-/** One or more metrics to compute. Options are: Metric | Name | Example | Unit --------------------------|-------------------------------------|--------------------------|-------------------------- count | Count of total events | 1000 | Count bytesIngress | Sum of ingress bytes | 1000 | Sum bytesEgress | Sum of egress bytes | 1000 | Sum durationAvg | Average connection duration | 1.0 | Time in milliseconds durationMedian | Median connection duration | 1.0 | Time in milliseconds duration90th | 90th percentile connection duration | 1.0 | Time in milliseconds duration99th | 99th percentile connection duration | 1.0 | Time in milliseconds. */
-export type SpectrumAnalyticsMetrics = Array<SpectrumAnalyticsMetricsItem | (string & {})>;
-/** Used to select time series resolution. */
-export type GetAnalyticEventBytimeRequestTimeDelta =
+export type AnalyticsAggregatesCurrentsGetResultList =
+  Array<AnalyticsAggregatesCurrentsGetResultItem>;
+export type GetAnalyticAggregateCurrentResponse = AnalyticsAggregatesCurrentsGetResultList;
+export type AnalyticsEventsBytimesGetRequestTimeDelta =
   | "year"
   | "quarter"
   | "month"
@@ -272,108 +366,209 @@ export type GetAnalyticEventBytimeRequestTimeDelta =
   | "hour"
   | "dekaminute"
   | "minute";
+export type AnalyticsEventsBytimesGetRequestDimensionsList = Array<string>;
+export type AnalyticsEventsBytimesGetRequestMetrics =
+  | "count"
+  | "bytesIngress"
+  | "bytesEgress"
+  | "durationAvg"
+  | "durationMedian"
+  | "duration90th"
+  | "duration99th";
+export type AnalyticsEventsBytimesGetRequestMetricsList = Array<
+  AnalyticsEventsBytimesGetRequestMetrics | (string & {})
+>;
+export type AnalyticsEventsBytimesGetRequestSortList = Array<string>;
 export interface GetAnalyticEventBytimeRequest {
   /** Identifier. */
   zoneId: string;
-  /** Can be used to break down the data by given attributes. Options are: Dimension | Name | Example --------------------------|---------------------------------|-------------------------- event | Connection Event | connect, progress, disconnect, originError, clientFiltered appID | Application ID | 40d67c87c6cd4b889a4fd57805225e85 coloName | Colo Name | SFO ipVersion | IP version used by the client | 4, 6. */
-  dimensions?: SpectrumAnalyticsDimensions | undefined;
-  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
-  sort?: SpectrumAnalyticsSort | undefined;
-  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
-  until?: string | undefined;
-  /** One or more metrics to compute. Options are: Metric | Name | Example | Unit --------------------------|-------------------------------------|--------------------------|-------------------------- count | Count of total events | 1000 | Count bytesIngress | Sum of ingress bytes | 1000 | Sum bytesEgress | Sum of egress bytes | 1000 | Sum durationAvg | Average connection duration | 1.0 | Time in milliseconds durationMedian | Median connection duration | 1.0 | Time in milliseconds duration90th | 90th percentile connection duration | 1.0 | Time in milliseconds duration99th | 99th percentile connection duration | 1.0 | Time in milliseconds. */
-  metrics?: SpectrumAnalyticsMetrics | undefined;
-  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: Operator | Name | URL Encoded --------------------------|---------------------------------|-------------------------- == | Equals | %3D%3D != | Does not equals | !%3D \> | Greater Than | %3E \< | Less Than | %3C \>= | Greater than or equal to | %3E%3D \<= | Less than or equal to | %3C%3D Use the above to construct filters. */
+  /** Used to select time series resolution. */
+  timeDelta: AnalyticsEventsBytimesGetRequestTimeDelta | (string & {});
+  /** Can be used to break down the data by given attributes. Options are: */
+  dimensions?: AnalyticsEventsBytimesGetRequestDimensionsList | undefined;
+  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: */
   filters?: string | undefined;
+  /** One or more metrics to compute. Options are: */
+  metrics?: AnalyticsEventsBytimesGetRequestMetricsList | undefined;
   /** Start of time interval to query, defaults to `until` - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
   since?: string | undefined;
-  /** Used to select time series resolution. */
-  timeDelta: GetAnalyticEventBytimeRequestTimeDelta | (string & {});
+  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
+  sort?: AnalyticsEventsBytimesGetRequestSortList | undefined;
+  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
+  until?: string | undefined;
 }
-export type SpectrumAnalyticsColumnDimensionsList = Array<string>;
-export type SpectrumAnalyticsColumnMetricsCase0List = Array<number>;
-export type SpectrumAnalyticsColumnMetricsCase1ItemList = Array<number>;
-export type SpectrumAnalyticsColumnMetricsCase1List =
-  Array<SpectrumAnalyticsColumnMetricsCase1ItemList>;
-export type SpectrumAnalyticsColumnMetrics =
-  | SpectrumAnalyticsColumnMetricsCase0List
-  | SpectrumAnalyticsColumnMetricsCase1List;
-export interface SpectrumAnalyticsColumn {
-  dimensions?: SpectrumAnalyticsColumnDimensionsList | null | undefined;
-  metrics?: SpectrumAnalyticsColumnMetrics | null | undefined;
+export type AnalyticsEventsBytimesGetResponseDataItemDimensionsList = Array<string>;
+export type AnalyticsEventsBytimesGetResponseDataItemMetricsCase0List = Array<number>;
+export type AnalyticsEventsBytimesGetResponseDataItemMetricsCase1ItemList = Array<number>;
+export type AnalyticsEventsBytimesGetResponseDataItemMetricsCase1List =
+  Array<AnalyticsEventsBytimesGetResponseDataItemMetricsCase1ItemList>;
+export type AnalyticsEventsBytimesGetResponseDataItemMetrics =
+  | AnalyticsEventsBytimesGetResponseDataItemMetricsCase0List
+  | AnalyticsEventsBytimesGetResponseDataItemMetricsCase1List;
+export interface AnalyticsEventsBytimesGetResponseDataItem {
+  dimensions?: AnalyticsEventsBytimesGetResponseDataItemDimensionsList | null | undefined;
+  metrics?: AnalyticsEventsBytimesGetResponseDataItemMetrics | null | undefined;
 }
-/** List of columns returned by the analytics query. */
-export type GetAnalyticEventBytimeResponseDataList = Array<SpectrumAnalyticsColumn>;
-export type SpectrumAnalyticsStat = { [key: string]: number | undefined };
-export interface SpectrumAnalyticsQuery {
-  dimensions?: SpectrumAnalyticsDimensions | null | undefined;
+export type AnalyticsEventsBytimesGetResponseDataList =
+  Array<AnalyticsEventsBytimesGetResponseDataItem>;
+export type AnalyticsEventsBytimesGetResponseMaxMap = { [key: string]: number | undefined };
+export type AnalyticsEventsBytimesGetResponseMinMap = { [key: string]: number | undefined };
+export type AnalyticsEventsBytimesGetResponseQueryDimensionsItem =
+  | "event"
+  | "appID"
+  | "coloName"
+  | "ipVersion";
+export type AnalyticsEventsBytimesGetResponseQueryDimensionsList =
+  Array<AnalyticsEventsBytimesGetResponseQueryDimensionsItem>;
+export type AnalyticsEventsBytimesGetResponseQueryMetricsItem =
+  | "count"
+  | "bytesIngress"
+  | "bytesEgress"
+  | "durationAvg"
+  | "durationMedian"
+  | "duration90th"
+  | "duration99th";
+export type AnalyticsEventsBytimesGetResponseQueryMetricsList =
+  Array<AnalyticsEventsBytimesGetResponseQueryMetricsItem>;
+export type AnalyticsEventsBytimesGetResponseQuerySortList = Array<string>;
+export interface AnalyticsEventsBytimesGetResponseQuery {
+  /** Can be used to break down the data by given attributes. Options are: */
+  dimensions?: AnalyticsEventsBytimesGetResponseQueryDimensionsList | null | undefined;
+  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: */
   filters?: string | null | undefined;
   /** Limit number of returned metrics. */
   limit?: number | null | undefined;
-  metrics?: SpectrumAnalyticsMetrics | null | undefined;
+  /** One or more metrics to compute. Options are: */
+  metrics?: AnalyticsEventsBytimesGetResponseQueryMetricsList | null | undefined;
+  /** Start of time interval to query, defaults to `until` - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
   since?: string | null | undefined;
-  sort?: SpectrumAnalyticsSort | null | undefined;
+  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
+  sort?: AnalyticsEventsBytimesGetResponseQuerySortList | null | undefined;
+  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
   until?: string | null | undefined;
 }
-export type GetAnalyticEventBytimeResponseTimeIntervalsItemList = Array<string>;
-/** List of time interval buckets: [start, end]. */
-export type GetAnalyticEventBytimeResponseTimeIntervalsList =
-  Array<GetAnalyticEventBytimeResponseTimeIntervalsItemList>;
+export type AnalyticsEventsBytimesGetResponseTotalsMap = { [key: string]: number | undefined };
+export type AnalyticsEventsBytimesGetResponseTimeIntervalsItemList = Array<string>;
+export type AnalyticsEventsBytimesGetResponseTimeIntervalsList =
+  Array<AnalyticsEventsBytimesGetResponseTimeIntervalsItemList>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAnalyticEventBytimeResponse {
   /** List of columns returned by the analytics query. */
-  data: GetAnalyticEventBytimeResponseDataList;
+  data: AnalyticsEventsBytimesGetResponseDataList;
   /** Number of seconds between current time and last processed event, i.e. how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum result for each selected metrics across all data. */
-  max: SpectrumAnalyticsStat;
+  max: AnalyticsEventsBytimesGetResponseMaxMap;
   /** Minimum result for each selected metrics across all data. */
-  min: SpectrumAnalyticsStat;
-  query: SpectrumAnalyticsQuery;
+  min: AnalyticsEventsBytimesGetResponseMinMap;
+  query: AnalyticsEventsBytimesGetResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
-  /** List of time interval buckets: [start, end]. */
-  timeIntervals?: GetAnalyticEventBytimeResponseTimeIntervalsList | null | undefined;
   /** Total result for each selected metrics across all data. */
-  totals: SpectrumAnalyticsStat;
+  totals: AnalyticsEventsBytimesGetResponseTotalsMap;
+  /** List of time interval buckets: [start, end]. */
+  timeIntervals?: AnalyticsEventsBytimesGetResponseTimeIntervalsList | null | undefined;
 }
+export type AnalyticsEventsSummariesGetRequestDimensionsList = Array<string>;
+export type AnalyticsEventsSummariesGetRequestMetrics =
+  | "count"
+  | "bytesIngress"
+  | "bytesEgress"
+  | "durationAvg"
+  | "durationMedian"
+  | "duration90th"
+  | "duration99th";
+export type AnalyticsEventsSummariesGetRequestMetricsList = Array<
+  AnalyticsEventsSummariesGetRequestMetrics | (string & {})
+>;
+export type AnalyticsEventsSummariesGetRequestSortList = Array<string>;
 export interface GetAnalyticEventSummaryRequest {
   /** Identifier. */
   zoneId: string;
-  /** Can be used to break down the data by given attributes. Options are: Dimension | Name | Example --------------------------|---------------------------------|-------------------------- event | Connection Event | connect, progress, disconnect, originError, clientFiltered appID | Application ID | 40d67c87c6cd4b889a4fd57805225e85 coloName | Colo Name | SFO ipVersion | IP version used by the client | 4, 6. */
-  dimensions?: SpectrumAnalyticsDimensions | undefined;
-  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
-  sort?: SpectrumAnalyticsSort | undefined;
-  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
-  until?: string | undefined;
-  /** One or more metrics to compute. Options are: Metric | Name | Example | Unit --------------------------|-------------------------------------|--------------------------|-------------------------- count | Count of total events | 1000 | Count bytesIngress | Sum of ingress bytes | 1000 | Sum bytesEgress | Sum of egress bytes | 1000 | Sum durationAvg | Average connection duration | 1.0 | Time in milliseconds durationMedian | Median connection duration | 1.0 | Time in milliseconds duration90th | 90th percentile connection duration | 1.0 | Time in milliseconds duration99th | 99th percentile connection duration | 1.0 | Time in milliseconds. */
-  metrics?: SpectrumAnalyticsMetrics | undefined;
-  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: Operator | Name | URL Encoded --------------------------|---------------------------------|-------------------------- == | Equals | %3D%3D != | Does not equals | !%3D \> | Greater Than | %3E \< | Less Than | %3C \>= | Greater than or equal to | %3E%3D \<= | Less than or equal to | %3C%3D Use the above to construct filters. */
+  /** Can be used to break down the data by given attributes. Options are: */
+  dimensions?: AnalyticsEventsSummariesGetRequestDimensionsList | undefined;
+  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: */
   filters?: string | undefined;
+  /** One or more metrics to compute. Options are: */
+  metrics?: AnalyticsEventsSummariesGetRequestMetricsList | undefined;
   /** Start of time interval to query, defaults to `until` - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
   since?: string | undefined;
+  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
+  sort?: AnalyticsEventsSummariesGetRequestSortList | undefined;
+  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
+  until?: string | undefined;
 }
-/** List of columns returned by the analytics query. */
-export type GetAnalyticEventSummaryResponseDataList = Array<SpectrumAnalyticsColumn>;
-export type GetAnalyticEventSummaryResponseTimeIntervalsItemList = Array<string>;
-/** List of time interval buckets: [start, end]. */
-export type GetAnalyticEventSummaryResponseTimeIntervalsList =
-  Array<GetAnalyticEventSummaryResponseTimeIntervalsItemList>;
+export type AnalyticsEventsSummariesGetResponseDataItemDimensionsList = Array<string>;
+export type AnalyticsEventsSummariesGetResponseDataItemMetricsCase0List = Array<number>;
+export type AnalyticsEventsSummariesGetResponseDataItemMetricsCase1ItemList = Array<number>;
+export type AnalyticsEventsSummariesGetResponseDataItemMetricsCase1List =
+  Array<AnalyticsEventsSummariesGetResponseDataItemMetricsCase1ItemList>;
+export type AnalyticsEventsSummariesGetResponseDataItemMetrics =
+  | AnalyticsEventsSummariesGetResponseDataItemMetricsCase0List
+  | AnalyticsEventsSummariesGetResponseDataItemMetricsCase1List;
+export interface AnalyticsEventsSummariesGetResponseDataItem {
+  dimensions?: AnalyticsEventsSummariesGetResponseDataItemDimensionsList | null | undefined;
+  metrics?: AnalyticsEventsSummariesGetResponseDataItemMetrics | null | undefined;
+}
+export type AnalyticsEventsSummariesGetResponseDataList =
+  Array<AnalyticsEventsSummariesGetResponseDataItem>;
+export type AnalyticsEventsSummariesGetResponseMaxMap = { [key: string]: number | undefined };
+export type AnalyticsEventsSummariesGetResponseMinMap = { [key: string]: number | undefined };
+export type AnalyticsEventsSummariesGetResponseQueryDimensionsItem =
+  | "event"
+  | "appID"
+  | "coloName"
+  | "ipVersion";
+export type AnalyticsEventsSummariesGetResponseQueryDimensionsList =
+  Array<AnalyticsEventsSummariesGetResponseQueryDimensionsItem>;
+export type AnalyticsEventsSummariesGetResponseQueryMetricsItem =
+  | "count"
+  | "bytesIngress"
+  | "bytesEgress"
+  | "durationAvg"
+  | "durationMedian"
+  | "duration90th"
+  | "duration99th";
+export type AnalyticsEventsSummariesGetResponseQueryMetricsList =
+  Array<AnalyticsEventsSummariesGetResponseQueryMetricsItem>;
+export type AnalyticsEventsSummariesGetResponseQuerySortList = Array<string>;
+export interface AnalyticsEventsSummariesGetResponseQuery {
+  /** Can be used to break down the data by given attributes. Options are: */
+  dimensions?: AnalyticsEventsSummariesGetResponseQueryDimensionsList | null | undefined;
+  /** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are: */
+  filters?: string | null | undefined;
+  /** Limit number of returned metrics. */
+  limit?: number | null | undefined;
+  /** One or more metrics to compute. Options are: */
+  metrics?: AnalyticsEventsSummariesGetResponseQueryMetricsList | null | undefined;
+  /** Start of time interval to query, defaults to `until` - 6 hours. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
+  since?: string | null | undefined;
+  /** The sort order for the result set; sort fields must be included in `metrics` or `dimensions`. */
+  sort?: AnalyticsEventsSummariesGetResponseQuerySortList | null | undefined;
+  /** End of time interval to query, defaults to current time. Timestamp must be in RFC3339 format and uses UTC unless otherwise specified. */
+  until?: string | null | undefined;
+}
+export type AnalyticsEventsSummariesGetResponseTotalsMap = { [key: string]: number | undefined };
+export type AnalyticsEventsSummariesGetResponseTimeIntervalsItemList = Array<string>;
+export type AnalyticsEventsSummariesGetResponseTimeIntervalsList =
+  Array<AnalyticsEventsSummariesGetResponseTimeIntervalsItemList>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAnalyticEventSummaryResponse {
   /** List of columns returned by the analytics query. */
-  data: GetAnalyticEventSummaryResponseDataList;
+  data: AnalyticsEventsSummariesGetResponseDataList;
   /** Number of seconds between current time and last processed event, i.e. how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum result for each selected metrics across all data. */
-  max: SpectrumAnalyticsStat;
+  max: AnalyticsEventsSummariesGetResponseMaxMap;
   /** Minimum result for each selected metrics across all data. */
-  min: SpectrumAnalyticsStat;
-  query: SpectrumAnalyticsQuery;
+  min: AnalyticsEventsSummariesGetResponseMinMap;
+  query: AnalyticsEventsSummariesGetResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
-  /** List of time interval buckets: [start, end]. */
-  timeIntervals?: GetAnalyticEventSummaryResponseTimeIntervalsList | null | undefined;
   /** Total result for each selected metrics across all data. */
-  totals: SpectrumAnalyticsStat;
+  totals: AnalyticsEventsSummariesGetResponseTotalsMap;
+  /** List of time interval buckets: [start, end]. */
+  timeIntervals?: AnalyticsEventsSummariesGetResponseTimeIntervalsList | null | undefined;
 }
 export interface GetAppRequest {
   /** Zone identifier. */
@@ -381,29 +576,274 @@ export interface GetAppRequest {
   /** App identifier. */
   appId: string;
 }
-export type GetAppResponseBody = SpectrumConfigAppConfig | SpectrumConfigPaygoAppConfig;
-export type GetAppResponse = GetAppResponseBody;
-/** Sets the direction by which results are ordered. */
-export type ListAppsRequestDirection = "asc" | "desc";
-/** Application field by which results are ordered. */
-export type ListAppsRequestOrder = "protocol" | "app_id" | "created_on" | "modified_on" | "dns";
+export type AppsGetResultSpectrumConfigAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsGetResultSpectrumConfigAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsGetResultSpectrumConfigAppConfigDnsType | null | undefined;
+}
+export type AppsGetResultSpectrumConfigAppConfigTrafficType =
+  | "direct"
+  | "http"
+  | "https"
+  | "worker";
+export type AppsGetResultSpectrumConfigAppConfigEdgeAlpnProtocolsList = Array<string>;
+export type AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity =
+  | "all"
+  | "ipv4"
+  | "ipv6";
+export type AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamicType = "dynamic";
+export interface AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamic {
+  /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
+  connectivity?: AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity | null | undefined;
+  /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
+  type?: AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamicType | null | undefined;
+}
+export type AppsGetResultSpectrumConfigAppConfigEdgeIpsStaticIpsList = Array<string>;
+export type AppsGetResultSpectrumConfigAppConfigEdgeIpsStaticType = "static";
+export interface AppsGetResultSpectrumConfigAppConfigEdgeIpsStatic {
+  /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
+  ips?: AppsGetResultSpectrumConfigAppConfigEdgeIpsStaticIpsList | null | undefined;
+  /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
+  type?: AppsGetResultSpectrumConfigAppConfigEdgeIpsStaticType | null | undefined;
+}
+export type AppsGetResultSpectrumConfigAppConfigEdgeIps =
+  | AppsGetResultSpectrumConfigAppConfigEdgeIpsDynamic
+  | AppsGetResultSpectrumConfigAppConfigEdgeIpsStatic;
+export type AppsGetResultSpectrumConfigAppConfigOriginDirectList = Array<string>;
+export type AppsGetResultSpectrumConfigAppConfigOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsGetResultSpectrumConfigAppConfigOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | null | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | null | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsGetResultSpectrumConfigAppConfigOriginDnsType | null | undefined;
+}
+export type AppsGetResultSpectrumConfigAppConfigOriginPort = string | number;
+export type AppsGetResultSpectrumConfigAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsGetResultSpectrumConfigAppConfigProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsGetResultSpectrumConfigAppConfigTls = "off" | "flexible" | "full" | "strict";
+export interface AppsGetResultSpectrumConfigAppConfig {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsGetResultSpectrumConfigAppConfigDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
+  trafficType: AppsGetResultSpectrumConfigAppConfigTrafficType;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | null | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?: AppsGetResultSpectrumConfigAppConfigEdgeAlpnProtocolsList | null | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsGetResultSpectrumConfigAppConfigEdgeIps | null | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | null | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsGetResultSpectrumConfigAppConfigOriginDirectList | null | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsGetResultSpectrumConfigAppConfigOriginDns | null | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsGetResultSpectrumConfigAppConfigOriginPort | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsGetResultSpectrumConfigAppConfigOriginWorkerStatus | null | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsGetResultSpectrumConfigAppConfigProxyProtocol | null | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsGetResultSpectrumConfigAppConfigTls | null | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
+  virtualNetworkId?: string | null | undefined;
+}
+export type AppsGetResultSpectrumConfigPaygoAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsGetResultSpectrumConfigPaygoAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsGetResultSpectrumConfigPaygoAppConfigDnsType | null | undefined;
+}
+export type AppsGetResultSpectrumConfigPaygoAppConfigOriginDirectList = Array<string>;
+export type AppsGetResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsGetResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
+export interface AppsGetResultSpectrumConfigPaygoAppConfig {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsGetResultSpectrumConfigPaygoAppConfigDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsGetResultSpectrumConfigPaygoAppConfigOriginDirectList | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?:
+    | AppsGetResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
+    | null
+    | undefined;
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  trafficType?: AppsGetResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
+}
+export type AppsGetResult =
+  | AppsGetResultSpectrumConfigAppConfig
+  | AppsGetResultSpectrumConfigPaygoAppConfig;
+export type GetAppResponse = AppsGetResult;
+export type AppsListRequestDirection = "asc" | "desc";
+export type AppsListRequestOrder = "protocol" | "app_id" | "created_on" | "modified_on" | "dns";
 export interface ListAppsRequest {
   /** Zone identifier. */
   zoneId: string;
+  /** Sets the direction by which results are ordered. */
+  direction?: AppsListRequestDirection | (string & {}) | undefined;
+  /** Application field by which results are ordered. */
+  order?: AppsListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. This parameter is required in order to use other pagination parameters. If included in the query, `result_info` will be present in the response. */
   page?: number | undefined;
   /** Sets the maximum number of results per page. */
   perPage?: number | undefined;
-  /** Sets the direction by which results are ordered. */
-  direction?: ListAppsRequestDirection | (string & {}) | undefined;
-  /** Application field by which results are ordered. */
-  order?: ListAppsRequestOrder | (string & {}) | undefined;
 }
-export type ListAppsResponseBodyCase0List = Array<SpectrumConfigAppConfig>;
-export type ListAppsResponseBodyCase1List = Array<SpectrumConfigPaygoAppConfig>;
-export type ListAppsResponseBody = ListAppsResponseBodyCase0List | ListAppsResponseBodyCase1List;
+export type AppsListResultCase0ItemDnsType = "CNAME" | "ADDRESS";
+export interface AppsListResultCase0ItemDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsListResultCase0ItemDnsType | null | undefined;
+}
+export type AppsListResultCase0ItemTrafficType = "direct" | "http" | "https" | "worker";
+export type AppsListResultCase0ItemEdgeAlpnProtocolsList = Array<string>;
+export type AppsListResultCase0ItemEdgeIpsDynamicConnectivity = "all" | "ipv4" | "ipv6";
+export type AppsListResultCase0ItemEdgeIpsDynamicType = "dynamic";
+export interface AppsListResultCase0ItemEdgeIpsDynamic {
+  /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
+  connectivity?: AppsListResultCase0ItemEdgeIpsDynamicConnectivity | null | undefined;
+  /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
+  type?: AppsListResultCase0ItemEdgeIpsDynamicType | null | undefined;
+}
+export type AppsListResultCase0ItemEdgeIpsStaticIpsList = Array<string>;
+export type AppsListResultCase0ItemEdgeIpsStaticType = "static";
+export interface AppsListResultCase0ItemEdgeIpsStatic {
+  /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
+  ips?: AppsListResultCase0ItemEdgeIpsStaticIpsList | null | undefined;
+  /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
+  type?: AppsListResultCase0ItemEdgeIpsStaticType | null | undefined;
+}
+export type AppsListResultCase0ItemEdgeIps =
+  | AppsListResultCase0ItemEdgeIpsDynamic
+  | AppsListResultCase0ItemEdgeIpsStatic;
+export type AppsListResultCase0ItemOriginDirectList = Array<string>;
+export type AppsListResultCase0ItemOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsListResultCase0ItemOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | null | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | null | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsListResultCase0ItemOriginDnsType | null | undefined;
+}
+export type AppsListResultCase0ItemOriginPort = string | number;
+export type AppsListResultCase0ItemOriginWorkerStatus = "available" | "not_found" | "unknown";
+export type AppsListResultCase0ItemProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsListResultCase0ItemTls = "off" | "flexible" | "full" | "strict";
+export interface AppsListResultCase0Item {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsListResultCase0ItemDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
+  trafficType: AppsListResultCase0ItemTrafficType;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | null | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?: AppsListResultCase0ItemEdgeAlpnProtocolsList | null | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsListResultCase0ItemEdgeIps | null | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | null | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsListResultCase0ItemOriginDirectList | null | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsListResultCase0ItemOriginDns | null | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsListResultCase0ItemOriginPort | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsListResultCase0ItemOriginWorkerStatus | null | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsListResultCase0ItemProxyProtocol | null | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsListResultCase0ItemTls | null | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
+  virtualNetworkId?: string | null | undefined;
+}
+export type AppsListResultCase0List = Array<AppsListResultCase0Item>;
+export type AppsListResultCase1ItemDnsType = "CNAME" | "ADDRESS";
+export interface AppsListResultCase1ItemDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsListResultCase1ItemDnsType | null | undefined;
+}
+export type AppsListResultCase1ItemOriginDirectList = Array<string>;
+export type AppsListResultCase1ItemOriginWorkerStatus = "available" | "not_found" | "unknown";
+export type AppsListResultCase1ItemTrafficType = "direct" | "worker";
+export interface AppsListResultCase1Item {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsListResultCase1ItemDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsListResultCase1ItemOriginDirectList | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsListResultCase1ItemOriginWorkerStatus | null | undefined;
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  trafficType?: AppsListResultCase1ItemTrafficType | null | undefined;
+}
+export type AppsListResultCase1List = Array<AppsListResultCase1Item>;
+export type AppsListResult = AppsListResultCase0List | AppsListResultCase1List;
 export interface ListAppsResponse {
-  result: ListAppsResponseBody;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AppsListResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -411,47 +851,241 @@ export interface ListProtocolsRequest {
   /** Zone identifier. */
   zoneId: string;
 }
-/** The available listening ports for the given protocol. */
-export type SpectrumConfigAppProtocolPortsList = Array<number>;
-export interface SpectrumConfigAppProtocol {
+export type ListProtocolsResultItemPortsList = Array<number>;
+export interface ListProtocolsResultItem {
   /** The full name of the application protocol. */
   description: string;
   /** The short name of the application protocol. */
   name: string;
   /** The available listening ports for the given protocol. */
-  ports: SpectrumConfigAppProtocolPortsList;
+  ports: ListProtocolsResultItemPortsList;
   /** The transport layer protocol used by the application protocol */
   transport: string;
 }
-export type ListProtocolsResponseBodyList = Array<SpectrumConfigAppProtocol>;
-export type ListProtocolsResponse = ListProtocolsResponseBodyList;
-/** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-export type UpdateAppRequestTrafficType = "direct" | "http" | "https" | "worker";
+export type ListProtocolsResultList = Array<ListProtocolsResultItem>;
+export type ListProtocolsResponse = ListProtocolsResultList;
+export type AppsUpdateRequestDnsType = "CNAME" | "ADDRESS";
+export interface AppsUpdateRequestDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsUpdateRequestDnsType | (string & {}) | undefined;
+}
+export type AppsUpdateRequestTrafficType = "direct" | "http" | "https" | "worker";
+export type AppsUpdateRequestEdgeAlpnProtocolsList = Array<string>;
+export type AppsUpdateRequestEdgeIpsDynamicConnectivity = "all" | "ipv4" | "ipv6";
+export type AppsUpdateRequestEdgeIpsDynamicType = "dynamic";
+export interface AppsUpdateRequestEdgeIpsDynamic {
+  /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
+  connectivity?: AppsUpdateRequestEdgeIpsDynamicConnectivity | (string & {}) | undefined;
+  /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
+  type?: AppsUpdateRequestEdgeIpsDynamicType | (string & {}) | undefined;
+}
+export type AppsUpdateRequestEdgeIpsStaticIpsList = Array<string>;
+export type AppsUpdateRequestEdgeIpsStaticType = "static";
+export interface AppsUpdateRequestEdgeIpsStatic {
+  /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
+  ips?: AppsUpdateRequestEdgeIpsStaticIpsList | undefined;
+  /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
+  type?: AppsUpdateRequestEdgeIpsStaticType | (string & {}) | undefined;
+}
+export type AppsUpdateRequestEdgeIps =
+  | AppsUpdateRequestEdgeIpsDynamic
+  | AppsUpdateRequestEdgeIpsStatic;
+export type AppsUpdateRequestOriginDirectList = Array<string>;
+export type AppsUpdateRequestOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsUpdateRequestOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsUpdateRequestOriginDnsType | (string & {}) | undefined;
+}
+export type AppsUpdateRequestOriginPort = string | number;
+export type AppsUpdateRequestOriginWorkerStatus = "available" | "not_found" | "unknown";
+export type AppsUpdateRequestProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsUpdateRequestTls = "off" | "flexible" | "full" | "strict";
 export interface UpdateAppRequest {
   /** Zone identifier. */
   zoneId: string;
   /** App identifier. */
   appId: string;
-  argoSmartRouting?: boolean | undefined;
-  dns?: SpectrumConfigDns | undefined;
-  edgeAlpnProtocols?: SpectrumConfigEdgeAlpnProtocols | undefined;
-  edgeIps?: SpectrumConfigEdgeIps | undefined;
-  ipFirewall?: boolean | undefined;
-  originDirect?: SpectrumConfigOriginDirect | undefined;
-  originDns?: SpectrumConfigOriginDns | undefined;
-  originPort?: SpectrumConfigOriginPort | undefined;
-  originWorkerId?: string | undefined;
-  protocol?: string | undefined;
-  proxyProtocol?: SpectrumConfigProxyProtocol | (string & {}) | undefined;
-  tls?: SpectrumConfigTls | (string & {}) | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsUpdateRequestDns;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
   /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
-  trafficType?: UpdateAppRequestTrafficType | (string & {}) | undefined;
+  trafficType?: AppsUpdateRequestTrafficType | (string & {}) | undefined;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?: AppsUpdateRequestEdgeAlpnProtocolsList | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsUpdateRequestEdgeIps | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsUpdateRequestOriginDirectList | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsUpdateRequestOriginDns | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsUpdateRequestOriginPort | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsUpdateRequestOriginWorkerStatus | (string & {}) | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsUpdateRequestProxyProtocol | (string & {}) | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsUpdateRequestTls | (string & {}) | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
   virtualNetworkId?: string | undefined;
 }
-export type UpdateAppResponseBody = SpectrumConfigAppConfig | SpectrumConfigPaygoAppConfig;
-export type UpdateAppResponse = UpdateAppResponseBody;
+export type AppsUpdateResultSpectrumConfigAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsUpdateResultSpectrumConfigAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsUpdateResultSpectrumConfigAppConfigDnsType | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigAppConfigTrafficType =
+  | "direct"
+  | "http"
+  | "https"
+  | "worker";
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeAlpnProtocolsList = Array<string>;
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity =
+  | "all"
+  | "ipv4"
+  | "ipv6";
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamicType = "dynamic";
+export interface AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamic {
+  /** The IP versions supported for inbound connections on Spectrum anycast IPs. */
+  connectivity?:
+    | AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamicConnectivity
+    | null
+    | undefined;
+  /** The type of edge IP configuration specified. Dynamically allocated edge IPs use Spectrum anycast IPs in accordance with the connectivity you specify. Only valid with CNAME DNS names. */
+  type?: AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamicType | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStaticIpsList = Array<string>;
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStaticType = "static";
+export interface AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStatic {
+  /** The array of customer owned IPs we broadcast via anycast for this hostname and application. */
+  ips?: AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStaticIpsList | null | undefined;
+  /** The type of edge IP configuration specified. Statically allocated edge IPs use customer IPs in accordance with the ips array you specify. Only valid with ADDRESS DNS names. */
+  type?: AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStaticType | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigAppConfigEdgeIps =
+  | AppsUpdateResultSpectrumConfigAppConfigEdgeIpsDynamic
+  | AppsUpdateResultSpectrumConfigAppConfigEdgeIpsStatic;
+export type AppsUpdateResultSpectrumConfigAppConfigOriginDirectList = Array<string>;
+export type AppsUpdateResultSpectrumConfigAppConfigOriginDnsType = "" | "A" | "AAAA" | "SRV";
+export interface AppsUpdateResultSpectrumConfigAppConfigOriginDns {
+  /** The name of the DNS record associated with the origin. */
+  name?: string | null | undefined;
+  /** The TTL of our resolution of your DNS record in seconds. */
+  ttl?: number | null | undefined;
+  /** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. */
+  type?: AppsUpdateResultSpectrumConfigAppConfigOriginDnsType | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigAppConfigOriginPort = string | number;
+export type AppsUpdateResultSpectrumConfigAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsUpdateResultSpectrumConfigAppConfigProxyProtocol = "off" | "v1" | "v2" | "simple";
+export type AppsUpdateResultSpectrumConfigAppConfigTls = "off" | "flexible" | "full" | "strict";
+export interface AppsUpdateResultSpectrumConfigAppConfig {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsUpdateResultSpectrumConfigAppConfigDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `origin_worker_id`. */
+  trafficType: AppsUpdateResultSpectrumConfigAppConfigTrafficType;
+  /** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct". */
+  argoSmartRouting?: boolean | null | undefined;
+  /** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte. */
+  edgeAlpnProtocols?:
+    | AppsUpdateResultSpectrumConfigAppConfigEdgeAlpnProtocolsList
+    | null
+    | undefined;
+  /** The anycast edge IP configuration for the hostname of this application. */
+  edgeIps?: AppsUpdateResultSpectrumConfigAppConfigEdgeIps | null | undefined;
+  /** Enables IP Access Rules for this application. Notes: Only available for TCP applications. */
+  ipFirewall?: boolean | null | undefined;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsUpdateResultSpectrumConfigAppConfigOriginDirectList | null | undefined;
+  /** The name and type of DNS record for the Spectrum application. */
+  originDns?: AppsUpdateResultSpectrumConfigAppConfigOriginDns | null | undefined;
+  /** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. */
+  originPort?: AppsUpdateResultSpectrumConfigAppConfigOriginPort | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?: AppsUpdateResultSpectrumConfigAppConfigOriginWorkerStatus | null | undefined;
+  /** Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol. */
+  proxyProtocol?: AppsUpdateResultSpectrumConfigAppConfigProxyProtocol | null | undefined;
+  /** The type of TLS termination associated with the application. */
+  tls?: AppsUpdateResultSpectrumConfigAppConfigTls | null | undefined;
+  /** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks. */
+  virtualNetworkId?: string | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigPaygoAppConfigDnsType = "CNAME" | "ADDRESS";
+export interface AppsUpdateResultSpectrumConfigPaygoAppConfigDns {
+  /** The name of the DNS record associated with the application. */
+  name?: string | null | undefined;
+  /** The type of DNS record associated with the application. */
+  type?: AppsUpdateResultSpectrumConfigPaygoAppConfigDnsType | null | undefined;
+}
+export type AppsUpdateResultSpectrumConfigPaygoAppConfigOriginDirectList = Array<string>;
+export type AppsUpdateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus =
+  | "available"
+  | "not_found"
+  | "unknown";
+export type AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficType = "direct" | "worker";
+export interface AppsUpdateResultSpectrumConfigPaygoAppConfig {
+  /** App identifier. */
+  id: string;
+  /** When the Application was created. */
+  createdOn: string;
+  /** The name and type of DNS record for the Spectrum application. */
+  dns: AppsUpdateResultSpectrumConfigPaygoAppConfigDns;
+  /** When the Application was last modified. */
+  modifiedOn: string;
+  /** The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`. */
+  protocol: string;
+  /** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. */
+  originDirect?: AppsUpdateResultSpectrumConfigPaygoAppConfigOriginDirectList | null | undefined;
+  /** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off". */
+  originWorkerId?: string | null | undefined;
+  /** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. */
+  originWorkerName?: string | null | undefined;
+  /** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. */
+  originWorkerStatus?:
+    | AppsUpdateResultSpectrumConfigPaygoAppConfigOriginWorkerStatus
+    | null
+    | undefined;
+  /** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. */
+  trafficType?: AppsUpdateResultSpectrumConfigPaygoAppConfigTrafficType | null | undefined;
+}
+export type AppsUpdateResult =
+  | AppsUpdateResultSpectrumConfigAppConfig
+  | AppsUpdateResultSpectrumConfigPaygoAppConfig;
+export type UpdateAppResponse = AppsUpdateResult;
 export type CreateAppError = SpectrumProtocolNotAvailable | Forbidden | CloudflareOpError;
-/** Create Spectrum application using a name for the origin Creates a new Spectrum application from a configuration using a name for the origin. */
+/** Creates a new Spectrum application from a configuration using a name for the origin. */
 export const createApp: API.OperationMethod<
   CreateAppRequest,
   CreateAppResponse,
@@ -459,7 +1093,7 @@ export const createApp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<CreateAppResponse>,
+  output: __S(81, __c5, 1) as any as S.Schema<CreateAppResponse>,
   errors: [SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -469,15 +1103,15 @@ export const createApp: API.OperationMethod<
 }));
 
 export type DeleteAppError = SpectrumAppNotFound | Forbidden | CloudflareOpError;
-/** Delete Spectrum application Deletes a previously existing application. */
+/** Deletes a previously existing application. */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,
   DeleteAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<DeleteAppResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [SpectrumAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -487,15 +1121,15 @@ export const deleteApp: API.OperationMethod<
 }));
 
 export type GetAnalyticAggregateCurrentError = CloudflareOpError;
-/** Get current aggregated analytics Retrieves analytics aggregated from the last minute of usage on Spectrum applications underneath a given zone. */
+/** Retrieves analytics aggregated from the last minute of usage on Spectrum applications underneath a given zone. */
 export const getAnalyticAggregateCurrent: API.OperationMethod<
   GetAnalyticAggregateCurrentRequest,
   GetAnalyticAggregateCurrentResponse,
   GetAnalyticAggregateCurrentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetAnalyticAggregateCurrentRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<GetAnalyticAggregateCurrentResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetAnalyticAggregateCurrentRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<GetAnalyticAggregateCurrentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -505,15 +1139,15 @@ export const getAnalyticAggregateCurrent: API.OperationMethod<
 }));
 
 export type GetAnalyticEventBytimeError = CloudflareOpError;
-/** Get analytics by time Retrieves a list of aggregate metrics grouped by time interval. */
+/** Retrieves a list of aggregate metrics grouped by time interval. */
 export const getAnalyticEventBytime: API.OperationMethod<
   GetAnalyticEventBytimeRequest,
   GetAnalyticEventBytimeResponse,
   GetAnalyticEventBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetAnalyticEventBytimeRequest>,
-  output: __S(152, __c9, 8) as any as S.Schema<GetAnalyticEventBytimeResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetAnalyticEventBytimeRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<GetAnalyticEventBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -523,15 +1157,15 @@ export const getAnalyticEventBytime: API.OperationMethod<
 }));
 
 export type GetAnalyticEventSummaryError = CloudflareOpError;
-/** Get analytics summary Retrieves a list of summarised aggregate metrics over a given time period. */
+/** Retrieves a list of summarised aggregate metrics over a given time period. */
 export const getAnalyticEventSummary: API.OperationMethod<
   GetAnalyticEventSummaryRequest,
   GetAnalyticEventSummaryResponse,
   GetAnalyticEventSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetAnalyticEventSummaryRequest>,
-  output: __S(152, __c9, 8) as any as S.Schema<GetAnalyticEventSummaryResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetAnalyticEventSummaryRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<GetAnalyticEventSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -541,15 +1175,15 @@ export const getAnalyticEventSummary: API.OperationMethod<
 }));
 
 export type GetAppError = SpectrumAppNotFound | Forbidden | CloudflareOpError;
-/** Get Spectrum application configuration Gets the application configuration of a specific application inside a zone. */
+/** Gets the application configuration of a specific application inside a zone. */
 export const getApp: API.OperationMethod<
   GetAppRequest,
   GetAppResponse,
   GetAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetAppResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<GetAppResponse>,
   errors: [SpectrumAppNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -559,7 +1193,7 @@ export const getApp: API.OperationMethod<
 }));
 
 export type ListAppsError = Forbidden | CloudflareOpError;
-/** List Spectrum applications Retrieves a list of currently existing Spectrum applications inside a zone. */
+/** Retrieves a list of currently existing Spectrum applications inside a zone. */
 export const listApps: API.PaginatedOperationMethod<
   ListAppsRequest,
   ListAppsResponse,
@@ -567,8 +1201,8 @@ export const listApps: API.PaginatedOperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(212, __c13, 4) as any as S.Schema<ListAppsResponse>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(228, __c14, 4) as any as S.Schema<ListAppsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -587,7 +1221,7 @@ export const listApps: API.PaginatedOperationMethod<
 );
 
 export type ListProtocolsError = CloudflareOpError;
-/** List Spectrum application protocols Retrieves a list of Spectrum application protocols available for a zone. */
+/** Retrieves a list of Spectrum application protocols available for a zone. */
 export const listProtocols: API.OperationMethod<
   ListProtocolsRequest,
   ListProtocolsResponse,
@@ -609,7 +1243,7 @@ export type UpdateAppError =
   | SpectrumProtocolNotAvailable
   | Forbidden
   | CloudflareOpError;
-/** Update Spectrum application configuration using a name for the origin Updates a previously existing application's configuration that uses a name for the origin. */
+/** Updates a previously existing application's configuration that uses a name for the origin. */
 export const updateApp: API.OperationMethod<
   UpdateAppRequest,
   UpdateAppResponse,
@@ -617,7 +1251,7 @@ export const updateApp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<UpdateAppResponse>,
+  output: __S(81, __c5, 1) as any as S.Schema<UpdateAppResponse>,
   errors: [SpectrumAppNotFound, SpectrumProtocolNotAvailable, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -642,10 +1276,10 @@ function __c0(j: number): any {
         S.Struct({
           description: S.String,
           name: S.String,
-          ports: __S(160, __c10, 0),
+          ports: __S(176, __c11, 0),
           transport: S.String,
         }),
-      ).annotate({ identifier: "SpectrumConfigAppProtocol" });
+      ).annotate({ identifier: "ListProtocolsResultItem" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -661,19 +1295,21 @@ function __c1(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           appId: S.String.pipe(T.Label("app_id")),
+          dns: __S(48, __c3, 0),
+          protocol: S.String,
+          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
-          dns: S.optional(__S(80, __c5, 0)),
-          edgeAlpnProtocols: S.optional(__S(48, __c3, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(83, __c5, 3).pipe(T.Body("edge_ips"))),
+          edgeAlpnProtocols: S.optional(__S(64, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
+          edgeIps: S.optional(__S(51, __c3, 3).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
-          originDirect: S.optional(__S(48, __c3, 0).pipe(T.Body("origin_direct"))),
-          originDns: S.optional(__S(84, __c5, 4).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(85, __c5, 5).pipe(T.Body("origin_port"))),
+          originDirect: S.optional(__S(64, __c4, 0).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(__S(52, __c3, 4).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(__S(96, __c6, 0).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
-          protocol: S.optional(S.String),
+          originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
+          originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
           proxyProtocol: S.optional(S.String.pipe(T.Body("proxy_protocol"))),
           tls: S.optional(S.String),
-          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           virtualNetworkId: S.optional(S.String.pipe(T.Body("virtual_network_id"))),
         })
           .pipe(
@@ -689,19 +1325,21 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          dns: __S(48, __c3, 0),
+          protocol: S.String,
+          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           argoSmartRouting: S.optional(S.Boolean.pipe(T.Body("argo_smart_routing"))),
-          dns: S.optional(__S(80, __c5, 0)),
-          edgeAlpnProtocols: S.optional(__S(48, __c3, 0).pipe(T.Body("edge_alpn_protocols"))),
-          edgeIps: S.optional(__S(83, __c5, 3).pipe(T.Body("edge_ips"))),
+          edgeAlpnProtocols: S.optional(__S(64, __c4, 0).pipe(T.Body("edge_alpn_protocols"))),
+          edgeIps: S.optional(__S(51, __c3, 3).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.Boolean.pipe(T.Body("ip_firewall"))),
-          originDirect: S.optional(__S(48, __c3, 0).pipe(T.Body("origin_direct"))),
-          originDns: S.optional(__S(84, __c5, 4).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(__S(85, __c5, 5).pipe(T.Body("origin_port"))),
+          originDirect: S.optional(__S(64, __c4, 0).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(__S(52, __c3, 4).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(__S(96, __c6, 0).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.String.pipe(T.Body("origin_worker_id"))),
-          protocol: S.optional(S.String),
+          originWorkerName: S.optional(S.String.pipe(T.Body("origin_worker_name"))),
+          originWorkerStatus: S.optional(S.String.pipe(T.Body("origin_worker_status"))),
           proxyProtocol: S.optional(S.String.pipe(T.Body("proxy_protocol"))),
           tls: S.optional(S.String),
-          trafficType: S.optional(S.String.pipe(T.Body("traffic_type"))),
           virtualNetworkId: S.optional(S.String.pipe(T.Body("virtual_network_id"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/spectrum/apps", code: 200 }))
@@ -712,98 +1350,133 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestDns" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          connectivity: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestEdgeIpsDynamic" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ips: S.optional(__S(64, __c4, 0)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestEdgeIpsStatic" });
+    case 3:
+      return S.Union([__S(49, __c3, 1), __S(50, __c3, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          ttl: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppsCreateRequestOriginDns" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(86, __c5, 6), __S(87, __c5, 7)]);
-    case 1:
-      return S.suspend(() =>
-        __S(64, __c4, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAppResponse" });
+      return S.Array(S.String);
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(102, __c6, 6), __S(103, __c6, 7)]);
+    case 1:
+      return S.suspend(() =>
+        __S(80, __c5, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpectrumConfigDns" });
-    case 1:
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigDns" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           connectivity: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpectrumConfigEdgeIpsCase0" });
-    case 2:
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigEdgeIpsDynamic" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          ips: S.optional(S.NullOr(__S(48, __c3, 0))),
+          ips: S.optional(S.NullOr(__S(64, __c4, 0))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpectrumConfigEdgeIpsCase1" });
-    case 3:
-      return S.Union([__S(81, __c5, 1), __S(82, __c5, 2)]);
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigEdgeIpsStatic" });
     case 4:
+      return S.Union([__S(98, __c6, 2), __S(99, __c6, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           ttl: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpectrumConfigOriginDns" });
-    case 5:
-      return S.Union([S.Number, S.String]);
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfigOriginDns" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          dns: __S(97, __c6, 1),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
+          protocol: S.String,
+          trafficType: S.String.pipe(T.Body("traffic_type")),
           argoSmartRouting: S.optional(S.NullOr(S.Boolean).pipe(T.Body("argo_smart_routing"))),
-          dns: __S(80, __c5, 0),
           edgeAlpnProtocols: S.optional(
-            S.NullOr(__S(48, __c3, 0)).pipe(T.Body("edge_alpn_protocols")),
+            S.NullOr(__S(64, __c4, 0)).pipe(T.Body("edge_alpn_protocols")),
           ),
-          edgeIps: S.optional(S.NullOr(__S(83, __c5, 3)).pipe(T.Body("edge_ips"))),
+          edgeIps: S.optional(S.NullOr(__S(100, __c6, 4)).pipe(T.Body("edge_ips"))),
           ipFirewall: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ip_firewall"))),
-          originDirect: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("origin_direct"))),
-          originDns: S.optional(S.NullOr(__S(84, __c5, 4)).pipe(T.Body("origin_dns"))),
-          originPort: S.optional(S.NullOr(__S(85, __c5, 5)).pipe(T.Body("origin_port"))),
+          originDirect: S.optional(S.NullOr(__S(64, __c4, 0)).pipe(T.Body("origin_direct"))),
+          originDns: S.optional(S.NullOr(__S(101, __c6, 5)).pipe(T.Body("origin_dns"))),
+          originPort: S.optional(S.NullOr(__S(96, __c6, 0)).pipe(T.Body("origin_port"))),
           originWorkerId: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_status"))),
-          protocol: S.String,
           proxyProtocol: S.optional(S.NullOr(S.String).pipe(T.Body("proxy_protocol"))),
           tls: S.optional(S.NullOr(S.String)),
-          trafficType: S.String.pipe(T.Body("traffic_type")),
           virtualNetworkId: S.optional(S.NullOr(S.String).pipe(T.Body("virtual_network_id"))),
         }),
-      ).annotate({ identifier: "SpectrumConfigAppConfig" });
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigAppConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          dns: __S(97, __c6, 1),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
-          dns: __S(80, __c5, 0),
-          originDirect: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("origin_direct"))),
+          protocol: S.String,
+          originDirect: S.optional(S.NullOr(__S(64, __c4, 0)).pipe(T.Body("origin_direct"))),
           originWorkerId: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_id"))),
           originWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_name"))),
           originWorkerStatus: S.optional(S.NullOr(S.String).pipe(T.Body("origin_worker_status"))),
-          protocol: S.String,
           trafficType: S.optional(S.NullOr(S.String).pipe(T.Body("traffic_type"))),
         }),
-      ).annotate({ identifier: "SpectrumConfigPaygoAppConfig" });
+      ).annotate({ identifier: "AppsCreateResultSpectrumConfigPaygoAppConfig" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -824,7 +1497,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteAppResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -851,28 +1524,28 @@ function __c7(j: number): any {
           connections: S.Number,
           durationAvg: S.Number,
         }),
-      ).annotate({ identifier: "GetAnalyticAggregateCurrentResponseBodyItem" });
+      ).annotate({ identifier: "AnalyticsAggregatesCurrentsGetResultItem" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
-        __S(114, __c7, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(130, __c8, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticAggregateCurrentResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          dimensions: S.optional(__S(144, __c9, 0).pipe(T.Query())),
-          sort: S.optional(__S(48, __c3, 0).pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(144, __c9, 0).pipe(T.Query())),
-          filters: S.optional(S.String.pipe(T.Query())),
-          since: S.optional(S.String.pipe(T.Query())),
           timeDelta: S.String.pipe(T.Query("time_delta")),
+          dimensions: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          filters: S.optional(S.String.pipe(T.Query())),
+          metrics: S.optional(__S(160, __c10, 0).pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -885,72 +1558,72 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetAnalyticEventBytimeRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Array(__S(160, __c10, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
-      return S.Union([__S(160, __c10, 0), __S(145, __c9, 1)]);
+      return S.Union([__S(176, __c11, 0), __S(161, __c10, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(S.NullOr(__S(48, __c3, 0))),
-          metrics: S.optional(S.NullOr(__S(146, __c9, 2))),
+          dimensions: S.optional(S.NullOr(__S(64, __c4, 0))),
+          metrics: S.optional(S.NullOr(__S(162, __c10, 2))),
         }),
-      ).annotate({ identifier: "SpectrumAnalyticsColumn" });
+      ).annotate({ identifier: "AnalyticsEventsBytimesGetResponseDataItem" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(163, __c10, 3));
     case 5:
       return S.Record(S.String, S.Number);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(S.NullOr(__S(144, __c9, 0))),
+          dimensions: S.optional(S.NullOr(__S(160, __c10, 0))),
           filters: S.optional(S.NullOr(S.String)),
           limit: S.optional(S.NullOr(S.Number)),
-          metrics: S.optional(S.NullOr(__S(144, __c9, 0))),
+          metrics: S.optional(S.NullOr(__S(160, __c10, 0))),
           since: S.optional(S.NullOr(S.String)),
-          sort: S.optional(S.NullOr(__S(48, __c3, 0))),
+          sort: S.optional(S.NullOr(__S(64, __c4, 0))),
           until: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpectrumAnalyticsQuery" });
+      ).annotate({ identifier: "AnalyticsEventsBytimesGetResponseQuery" });
     case 7:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(64, __c4, 0));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(148, __c9, 4),
+          data: __S(164, __c10, 4),
           dataLag: S.Number.pipe(T.Body("data_lag")),
-          max: __S(149, __c9, 5),
-          min: __S(149, __c9, 5),
-          query: __S(150, __c9, 6),
+          max: __S(165, __c10, 5),
+          min: __S(165, __c10, 5),
+          query: __S(166, __c10, 6),
           rows: S.Number,
-          timeIntervals: S.optional(S.NullOr(__S(151, __c9, 7)).pipe(T.Body("time_intervals"))),
-          totals: __S(149, __c9, 5),
+          totals: __S(165, __c10, 5),
+          timeIntervals: S.optional(S.NullOr(__S(167, __c10, 7)).pipe(T.Body("time_intervals"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticEventBytimeResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          dimensions: S.optional(__S(144, __c9, 0).pipe(T.Query())),
-          sort: S.optional(__S(48, __c3, 0).pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          metrics: S.optional(__S(144, __c9, 0).pipe(T.Query())),
+          dimensions: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           filters: S.optional(S.String.pipe(T.Query())),
+          metrics: S.optional(__S(160, __c10, 0).pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(__S(64, __c4, 0).pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -963,7 +1636,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetAnalyticEventSummaryRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -978,30 +1651,30 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           direction: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/spectrum/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsRequest" });
     case 1:
-      return S.Array(__S(86, __c5, 6));
+      return S.Array(__S(102, __c6, 6));
     case 2:
-      return S.Array(__S(87, __c5, 7));
+      return S.Array(__S(103, __c6, 7));
     case 3:
-      return S.Union([__S(209, __c13, 1), __S(210, __c13, 2)]);
+      return S.Union([__S(225, __c14, 1), __S(226, __c14, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(211, __c13, 3).pipe(T.EnvelopePayload()),
+          result: __S(227, __c14, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAppsResponse" });

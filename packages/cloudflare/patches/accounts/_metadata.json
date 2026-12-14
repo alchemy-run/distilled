@@ -43,6 +43,16 @@
         "userAgent": "user_agent",
         "zoneSettings": "zone_settings"
       }
+    },
+    {
+      "op": "add",
+      "path": "/metadata/opAliases",
+      "value": [
+        {
+          "alias": "listTokenPermissionGroups",
+          "target": "getTokenPermissionGroup"
+        }
+      ]
     }
   ]
 }

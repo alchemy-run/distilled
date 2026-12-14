@@ -2,9 +2,24 @@
   "description": "Align ai_search#NamespacesInstancesCreate with distilled cloudflare/aisearch createNamespaceInstance",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#NamespacesInstancesCreate",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstance"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#NamespacesInstancesCreateRequest",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstance/input/target",
       "value": "com.cloudflare.ai_search#CreateNamespaceInstanceRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.ai_search#NamespacesInstancesCreateResponse",
+      "path": "/shapes/com.cloudflare.ai_search#CreateNamespaceInstanceResponse"
     },
     {
       "op": "replace",

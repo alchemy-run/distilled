@@ -7,12 +7,8 @@
       "value": {
         "type": "structure",
         "members": {
-          "code": {
-            "target": "smithy.api#Integer"
-          },
-          "message": {
-            "target": "smithy.api#String"
-          }
+          "code": { "target": "smithy.api#Integer" },
+          "message": { "target": "smithy.api#String" }
         },
         "traits": {
           "smithy.api#error": "client",
@@ -20,9 +16,7 @@
           "com.cloudflare.protocols#errorMatchers": [
             {
               "status": 400,
-              "message": {
-                "includes": "catalog-level snapshot expiration must be enabled"
-              }
+              "message": { "includes": "catalog-level snapshot expiration must be enabled" }
             }
           ],
           "smithy.api#documentation": "Per-table snapshot expiration needs snapshot expiration enabled on the catalog first."
@@ -31,12 +25,8 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.basin_catalog#UpdateNamespacesTablesMaintenanceConfig/errors",
-      "value": [
-        {
-          "target": "com.cloudflare.basin_catalog#CatalogSnapshotExpirationDisabled"
-        }
-      ]
+      "path": "/shapes/com.cloudflare.basin_catalog#NamespacesTablesMaintenanceConfigsUpdate/errors",
+      "value": [{ "target": "com.cloudflare.basin_catalog#CatalogSnapshotExpirationDisabled" }]
     }
   ]
 }

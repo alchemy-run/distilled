@@ -50,17 +50,18 @@ export interface GetConfigRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigResponse {
   /** Enables or disables Google Tag Gateway for this zone. */
   enabled: boolean;
   /** Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics). */
   endpoint: string;
+  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
+  measurementId: string;
   /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
   forwardClientIpHeaders?: boolean | null | undefined;
   /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
-  hideOriginalIp: boolean;
-  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
-  measurementId: string;
+  hideOriginalIp?: boolean | null | undefined;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
 }
@@ -71,31 +72,32 @@ export interface PutConfigRequest {
   enabled: boolean;
   /** Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics). */
   endpoint: string;
+  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
+  measurementId: string;
   /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
   forwardClientIpHeaders?: boolean | undefined;
   /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
   hideOriginalIp?: boolean | undefined;
-  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
-  measurementId: string;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
-  setUpTag?: boolean | null | undefined;
+  setUpTag?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PutConfigResponse {
   /** Enables or disables Google Tag Gateway for this zone. */
   enabled: boolean;
   /** Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics). */
   endpoint: string;
+  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
+  measurementId: string;
   /** Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true. */
   forwardClientIpHeaders?: boolean | null | undefined;
   /** Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it. */
-  hideOriginalIp: boolean;
-  /** Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX). */
-  measurementId: string;
+  hideOriginalIp?: boolean | null | undefined;
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
 }
 export type GetConfigError = Forbidden | CloudflareOpError;
-/** Get Google Tag Gateway configuration Gets the Google Tag Gateway configuration for a zone. */
+/** Gets the Google Tag Gateway configuration for a zone. */
 export const getConfig: API.OperationMethod<
   GetConfigRequest,
   GetConfigResponse,
@@ -113,7 +115,7 @@ export const getConfig: API.OperationMethod<
 }));
 
 export type PutConfigError = Forbidden | CloudflareOpError;
-/** Update Google Tag Gateway configuration Updates the Google Tag Gateway configuration for a zone. */
+/** Updates the Google Tag Gateway configuration for a zone. */
 export const putConfig: API.OperationMethod<
   PutConfigRequest,
   PutConfigResponse,
@@ -154,9 +156,9 @@ function __c1(j: number): any {
         S.Struct({
           enabled: S.Boolean,
           endpoint: S.String,
-          forwardClientIpHeaders: S.optional(S.NullOr(S.Boolean)),
-          hideOriginalIp: S.Boolean,
           measurementId: S.String,
+          forwardClientIpHeaders: S.optional(S.NullOr(S.Boolean)),
+          hideOriginalIp: S.optional(S.NullOr(S.Boolean)),
           setUpTag: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "GetConfigResponse" });
@@ -170,10 +172,10 @@ function __c2(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           enabled: S.Boolean,
           endpoint: S.String,
+          measurementId: S.String,
           forwardClientIpHeaders: S.optional(S.Boolean),
           hideOriginalIp: S.optional(S.Boolean),
-          measurementId: S.String,
-          setUpTag: S.optional(S.NullOr(S.Boolean)),
+          setUpTag: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PUT",

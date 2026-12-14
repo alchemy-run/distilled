@@ -2,9 +2,24 @@
   "description": "Align accounts#TokensVerify with distilled cloudflare/accounts verifyToken",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensVerify",
+      "path": "/shapes/com.cloudflare.accounts#VerifyToken"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensVerifyRequest",
+      "path": "/shapes/com.cloudflare.accounts#VerifyTokenRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.accounts#VerifyToken/input/target",
       "value": "com.cloudflare.accounts#VerifyTokenRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.accounts#TokensVerifyResponse",
+      "path": "/shapes/com.cloudflare.accounts#VerifyTokenResponse"
     },
     {
       "op": "replace",

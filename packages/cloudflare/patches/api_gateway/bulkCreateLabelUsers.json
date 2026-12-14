@@ -2,9 +2,24 @@
   "description": "Align api_gateway#LabelsUserBulkCreate with distilled cloudflare/api-gateway bulkCreateLabelUsers",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.api_gateway#LabelsUserBulkCreate",
+      "path": "/shapes/com.cloudflare.api_gateway#BulkCreateLabelUsers"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.api_gateway#LabelsUserBulkCreateRequest",
+      "path": "/shapes/com.cloudflare.api_gateway#BulkCreateLabelUsersRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.api_gateway#BulkCreateLabelUsers/input/target",
       "value": "com.cloudflare.api_gateway#BulkCreateLabelUsersRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.api_gateway#LabelsUserBulkCreateResponse",
+      "path": "/shapes/com.cloudflare.api_gateway#BulkCreateLabelUsersResponse"
     },
     {
       "op": "replace",

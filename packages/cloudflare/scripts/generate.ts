@@ -9,7 +9,7 @@
  * `@distilled.cloud/dev/codegen`; this script is Cloudflare's provider
  * spec: the envelope / form-data / nullable / key-dictionary trait
  * vocabulary and pipes, opaque union-cases, error matchers, resultInfo
- * injection, protocol/retry names and the import header.
+ * injection, protocol/retry names, the import header, and route aliases.
  */
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
@@ -30,7 +30,10 @@ const VERBATIM_PAYLOAD_TRAIT = "com.cloudflare.protocols#verbatimPayload";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /** Cloudflare's provider spec for the shared smithy→SDK compiler. */
-const makeCfSpec = (keyDictionary?: Record<string, string | ReadonlyArray<string>>): SdkSpec => ({
+const makeCfSpec = (
+  keyDictionary?: Record<string, string | ReadonlyArray<string>>,
+  opAliases?: Array<{ alias: string; target: string }>,
+): SdkSpec => ({
   // Docs wire names are snake_case; the TS surface is camelCase.
   // Verbatim (emitted quoted) when camelizing would mangle the v0 surface:
   // dashed keys ("cve-2021-44228"), digit segments ("lan_1", "tls_1_3"),
@@ -173,17 +176,22 @@ const makeCfSpec = (keyDictionary?: Record<string, string | ReadonlyArray<string
     protocol: "CloudflareProtocol",
     retry: "Retry.Retry",
   },
+
+  // Some routes exist under several distilled export names upstream.
+  opAliases,
 });
 
 runGeneratorCli({
   description: "Generate the Cloudflare Effect SDK from the Smithy models",
   convert: ({ resource }) =>
-    import("./convert.ts").then(({ convert }) => convert({ resource: resource || undefined })),
+    import("./spec-to-smithy.ts").then(({ convert }) => convert({ resource })),
   root: `${import.meta.dirname}/..`,
+  excludeModel: (f) => f === "cloudflare.protocols.json",
+  manualSpecsDir: "manual-specs",
   unstableOutDir: "src/unstable-services",
-  // The per-service fallback key dictionary arrives via the model's metadata
-  // (patches, baked into .generated-specs by scripts/convert.ts).
-  spec: (model) => makeCfSpec(model.metadata?.keyDictionary),
+  // Per-service fallback key dictionary and route aliases arrive via the
+  // model's metadata (baked into .generated-specs by spec-to-smithy).
+  spec: (model) => makeCfSpec(model.metadata?.keyDictionary, model.metadata?.opAliases),
   // R2's S3 API, under the R2 import path; the layer is hand-written.
   append: (resource) =>
     resource === "r2" ? 'export { layerS3, S3CredentialsError } from "../layer-s3.ts";' : undefined,

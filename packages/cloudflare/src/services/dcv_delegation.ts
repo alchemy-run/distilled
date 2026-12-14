@@ -33,11 +33,13 @@ export interface GetDcvDelegationRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDcvDelegationResponse {
+  /** The DCV Delegation unique identifier. */
   uuid?: string | null | undefined;
 }
 export type GetDcvDelegationError = CloudflareOpError;
-/** Retrieve the DCV Delegation unique identifier. Retrieve the account and zone specific unique identifier used as part of the CNAME target for DCV Delegation. */
+/** Retrieve the account and zone specific unique identifier used as part of the CNAME target for DCV Delegation. */
 export const getDcvDelegation: API.OperationMethod<
   GetDcvDelegationRequest,
   GetDcvDelegationResponse,

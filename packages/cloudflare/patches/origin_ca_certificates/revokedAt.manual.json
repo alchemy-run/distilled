@@ -23,7 +23,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.origin_ca_certificates#TlsCertificatesAndHostnamesCertificates/members/revoked_at",
+      "path": "/shapes/com.cloudflare.origin_ca_certificates#ListResultItem/members/revoked_at",
       "value": {
         "target": "smithy.api#String",
         "traits": {

@@ -45,79 +45,76 @@ const TELEMETRY = {
 } as const;
 
 export interface CreateAssetForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
+  /** A short description of the custom asset. */
   description: string;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name: string;
+  /** The URL where the asset content is fetched from. */
   url: string;
 }
-export interface CreateAssetForAccountResponse {
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CreateAssetResponse {
+  /** A short description of the custom asset. */
   description?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name?: string | null | undefined;
   /** The size of the asset content in bytes. */
   sizeBytes?: number | null | undefined;
+  /** The URL where the asset content is fetched from. */
   url?: string | null | undefined;
 }
 export interface CreateAssetForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
+  /** A short description of the custom asset. */
   description: string;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name: string;
+  /** The URL where the asset content is fetched from. */
   url: string;
 }
-export interface CreateAssetForZoneResponse {
-  description?: string | null | undefined;
-  lastUpdated?: string | null | undefined;
-  name?: string | null | undefined;
-  /** The size of the asset content in bytes. */
-  sizeBytes?: number | null | undefined;
-  url?: string | null | undefined;
-}
 export interface DeleteAssetForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
 }
 export interface DeleteAssetForAccountResponse {}
 export interface DeleteAssetForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
 }
 export interface DeleteAssetForZoneResponse {}
 export interface GetAssetForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
 }
-export interface GetAssetForAccountResponse {
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetAssetResponse {
+  /** A short description of the custom asset. */
   description?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name?: string | null | undefined;
   /** The size of the asset content in bytes. */
   sizeBytes?: number | null | undefined;
+  /** The URL where the asset content is fetched from. */
   url?: string | null | undefined;
 }
 export interface GetAssetForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
 }
-export interface GetAssetForZoneResponse {
-  description?: string | null | undefined;
-  lastUpdated?: string | null | undefined;
-  name?: string | null | undefined;
-  /** The size of the asset content in bytes. */
-  sizeBytes?: number | null | undefined;
-  url?: string | null | undefined;
-}
-/** Custom page type. */
-export type GetCustomPageForAccountRequestIdentifier =
+export type GetRequestIdentifier =
   | "1000_errors"
   | "500_errors"
   | "basic_challenge"
@@ -129,111 +126,97 @@ export type GetCustomPageForAccountRequestIdentifier =
   | "waf_block"
   | "waf_challenge";
 export interface GetCustomPageForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** Custom page type. */
-  identifier: GetCustomPageForAccountRequestIdentifier | (string & {});
+  identifier: GetRequestIdentifier | (string & {});
 }
-export type GetCustomPageForAccountResponseRequiredTokensList = Array<string>;
-/** The custom page state. */
-export type CustomPagesState = "default" | "customized";
-export interface GetCustomPageForAccountResponse {
+export type GetResponseRequiredTokensList = Array<string>;
+export type GetResponseState = "default" | "customized";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetCustomPageResponse {
+  id?: string | null | undefined;
   createdOn?: string | null | undefined;
   description?: string | null | undefined;
-  id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
   previewTarget?: string | null | undefined;
-  requiredTokens?: GetCustomPageForAccountResponseRequiredTokensList | null | undefined;
-  state?: CustomPagesState | null | undefined;
+  requiredTokens?: GetResponseRequiredTokensList | null | undefined;
+  /** The custom page state. */
+  state?: GetResponseState | null | undefined;
+  /** The URL associated with the custom page. */
   url?: string | null | undefined;
 }
-/** Custom page type. */
-export type GetCustomPageForZoneRequestIdentifier =
-  | "1000_errors"
-  | "500_errors"
-  | "basic_challenge"
-  | "country_challenge"
-  | "ip_block"
-  | "managed_challenge"
-  | "ratelimit_block"
-  | "under_attack"
-  | "waf_block"
-  | "waf_challenge";
 export interface GetCustomPageForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** Custom page type. */
-  identifier: GetCustomPageForZoneRequestIdentifier | (string & {});
-}
-export type CustomPagesCustomPageRequiredTokensList = Array<string>;
-export interface CustomPagesCustomPage {
-  createdOn?: string | null | undefined;
-  description?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  previewTarget?: string | null | undefined;
-  requiredTokens?: CustomPagesCustomPageRequiredTokensList | null | undefined;
-  state?: CustomPagesState | null | undefined;
-  url?: string | null | undefined;
+  identifier: GetRequestIdentifier | (string & {});
 }
 export interface ListAssetsForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of custom assets per page. */
   perPage?: number | undefined;
 }
-export interface CustomPagesCustomAsset {
+export interface AssetsListResultItem {
+  /** A short description of the custom asset. */
   description?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name?: string | null | undefined;
   /** The size of the asset content in bytes. */
   sizeBytes?: number | null | undefined;
+  /** The URL where the asset content is fetched from. */
   url?: string | null | undefined;
 }
-export type ListAssetsForAccountResponseBodyList = Array<CustomPagesCustomAsset>;
-export interface ListAssetsForAccountResponse {
-  result: ListAssetsForAccountResponseBodyList;
+export type AssetsListResultList = Array<AssetsListResultItem>;
+export interface ListAssetsResponse {
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AssetsListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAssetsForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of custom assets per page. */
   perPage?: number | undefined;
 }
-export type ListAssetsForZoneResponseBodyList = Array<CustomPagesCustomAsset>;
-export interface ListAssetsForZoneResponse {
-  result: ListAssetsForZoneResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface ListCustomPagesForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
 }
-export type ListCustomPagesForAccountResponseBodyList = Array<CustomPagesCustomPage>;
-export interface ListCustomPagesForAccountResponse {
-  result: ListCustomPagesForAccountResponseBodyList;
+export type ListResultItemRequiredTokensList = Array<string>;
+export type ListResultItemState = "default" | "customized";
+export interface ListResultItem {
+  id?: string | null | undefined;
+  createdOn?: string | null | undefined;
+  description?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  previewTarget?: string | null | undefined;
+  requiredTokens?: ListResultItemRequiredTokensList | null | undefined;
+  /** The custom page state. */
+  state?: ListResultItemState | null | undefined;
+  /** The URL associated with the custom page. */
+  url?: string | null | undefined;
+}
+export type ListResultList = Array<ListResultItem>;
+export interface ListCustomPagesResponse {
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListCustomPagesForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
 }
-export type ListCustomPagesForZoneResponseBodyList = Array<CustomPagesCustomPage>;
-export interface ListCustomPagesForZoneResponse {
-  result: ListCustomPagesForZoneResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface PreviewTokensCreateForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** The preview action type. Required for request parsing but not used in token generation. Typically set to "preview". */
   act: string;
@@ -242,12 +225,13 @@ export interface PreviewTokensCreateForAccountRequest {
   /** The URL of the custom page content to preview. Encoded as the "zone" claim in the resulting JWT. */
   url: string;
 }
-export interface PreviewTokensCreateForAccountResponse {
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PreviewTokensCreateResponse {
   /** A signed JWT token used to authenticate the preview request. */
   cepJwt: string;
 }
 export interface PreviewTokensCreateForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** The preview action type. Required for request parsing but not used in token generation. Typically set to "preview". */
   act: string;
@@ -256,12 +240,7 @@ export interface PreviewTokensCreateForZoneRequest {
   /** The URL of the custom page content to preview. Encoded as the "zone" claim in the resulting JWT. */
   url: string;
 }
-export interface PreviewTokensCreateForZoneResponse {
-  /** A signed JWT token used to authenticate the preview request. */
-  cepJwt: string;
-}
-/** Custom page type. */
-export type PutCustomPageForAccountRequestIdentifier =
+export type UpdateRequestIdentifier =
   | "1000_errors"
   | "500_errors"
   | "basic_challenge"
@@ -272,98 +251,84 @@ export type PutCustomPageForAccountRequestIdentifier =
   | "under_attack"
   | "waf_block"
   | "waf_challenge";
+export type UpdateRequestState = "default" | "customized";
 export interface PutCustomPageForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** Custom page type. */
-  identifier: PutCustomPageForAccountRequestIdentifier | (string & {});
-  state: CustomPagesState | (string & {});
+  identifier: UpdateRequestIdentifier | (string & {});
+  /** The custom page state. */
+  state: UpdateRequestState | (string & {});
+  /** The URL associated with the custom page. */
   url: string;
 }
-export type PutCustomPageForAccountResponseRequiredTokensList = Array<string>;
-export interface PutCustomPageForAccountResponse {
+export type UpdateResponseRequiredTokensList = Array<string>;
+export type UpdateResponseState = "default" | "customized";
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface PutCustomPageResponse {
+  id?: string | null | undefined;
   createdOn?: string | null | undefined;
   description?: string | null | undefined;
-  id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
   previewTarget?: string | null | undefined;
-  requiredTokens?: PutCustomPageForAccountResponseRequiredTokensList | null | undefined;
-  state?: CustomPagesState | null | undefined;
+  requiredTokens?: UpdateResponseRequiredTokensList | null | undefined;
+  /** The custom page state. */
+  state?: UpdateResponseState | null | undefined;
+  /** The URL associated with the custom page. */
   url?: string | null | undefined;
 }
-/** Custom page type. */
-export type PutCustomPageForZoneRequestIdentifier =
-  | "1000_errors"
-  | "500_errors"
-  | "basic_challenge"
-  | "country_challenge"
-  | "ip_block"
-  | "managed_challenge"
-  | "ratelimit_block"
-  | "under_attack"
-  | "waf_block"
-  | "waf_challenge";
 export interface PutCustomPageForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** Custom page type. */
-  identifier: PutCustomPageForZoneRequestIdentifier | (string & {});
-  state: CustomPagesState | (string & {});
+  identifier: UpdateRequestIdentifier | (string & {});
+  /** The custom page state. */
+  state: UpdateRequestState | (string & {});
+  /** The URL associated with the custom page. */
   url: string;
 }
-export type PutCustomPageForZoneResponseRequiredTokensList = Array<string>;
-export interface PutCustomPageForZoneResponse {
-  createdOn?: string | null | undefined;
-  description?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  previewTarget?: string | null | undefined;
-  requiredTokens?: PutCustomPageForZoneResponseRequiredTokensList | null | undefined;
-  state?: CustomPagesState | null | undefined;
-  url?: string | null | undefined;
-}
 export interface UpdateAssetForAccountRequest {
-  /** Identifier of the Cloudflare account. */
+  /** The Account ID to use for this endpoint. Mutually exclusive with the Zone ID. */
   accountId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
+  /** A short description of the custom asset. */
   description: string;
+  /** The URL where the asset content is fetched from. */
   url: string;
 }
-export interface UpdateAssetForAccountResponse {
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface UpdateAssetResponse {
+  /** A short description of the custom asset. */
   description?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   name?: string | null | undefined;
   /** The size of the asset content in bytes. */
   sizeBytes?: number | null | undefined;
+  /** The URL where the asset content is fetched from. */
   url?: string | null | undefined;
 }
 export interface UpdateAssetForZoneRequest {
-  /** Identifier of the Cloudflare zone. */
+  /** The Zone ID to use for this endpoint. Mutually exclusive with the Account ID. */
   zoneId: string;
   /** The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). */
   assetName: string;
+  /** A short description of the custom asset. */
   description: string;
+  /** The URL where the asset content is fetched from. */
   url: string;
 }
-export interface UpdateAssetForZoneResponse {
-  description?: string | null | undefined;
-  lastUpdated?: string | null | undefined;
-  name?: string | null | undefined;
-  /** The size of the asset content in bytes. */
-  sizeBytes?: number | null | undefined;
-  url?: string | null | undefined;
-}
 export type CreateAssetForAccountError = CloudflareOpError;
-/** Create a custom asset Creates a custom asset for an account. */
+/** Creates a custom asset for an account or zone. */
 export const createAssetForAccount: API.OperationMethod<
   CreateAssetForAccountRequest,
-  CreateAssetForAccountResponse,
+  CreateAssetResponse,
   CreateAssetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateAssetForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateAssetForAccountResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -373,15 +338,15 @@ export const createAssetForAccount: API.OperationMethod<
 }));
 
 export type CreateAssetForZoneError = CloudflareOpError;
-/** Create a custom asset Creates a custom asset for a zone. */
+/** Creates a custom asset for an account or zone. */
 export const createAssetForZone: API.OperationMethod<
   CreateAssetForZoneRequest,
-  CreateAssetForZoneResponse,
+  CreateAssetResponse,
   CreateAssetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<CreateAssetForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateAssetForZoneResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -391,7 +356,7 @@ export const createAssetForZone: API.OperationMethod<
 }));
 
 export type DeleteAssetForAccountError = CloudflareOpError;
-/** Delete a custom asset Deletes a custom asset from an account. */
+/** Deletes a custom asset from an account or zone. */
 export const deleteAssetForAccount: API.OperationMethod<
   DeleteAssetForAccountRequest,
   DeleteAssetForAccountResponse,
@@ -409,7 +374,7 @@ export const deleteAssetForAccount: API.OperationMethod<
 }));
 
 export type DeleteAssetForZoneError = CloudflareOpError;
-/** Delete a custom asset Deletes a custom asset from a zone. */
+/** Deletes a custom asset from an account or zone. */
 export const deleteAssetForZone: API.OperationMethod<
   DeleteAssetForZoneRequest,
   DeleteAssetForZoneResponse,
@@ -427,15 +392,15 @@ export const deleteAssetForZone: API.OperationMethod<
 }));
 
 export type GetAssetForAccountError = CloudflareOpError;
-/** Get a custom asset Returns a custom asset for an account. */
+/** Returns a custom asset for an account or zone. */
 export const getAssetForAccount: API.OperationMethod<
   GetAssetForAccountRequest,
-  GetAssetForAccountResponse,
+  GetAssetResponse,
   GetAssetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c16, 0) as any as S.Schema<GetAssetForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetAssetForAccountResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<GetAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -445,15 +410,15 @@ export const getAssetForAccount: API.OperationMethod<
 }));
 
 export type GetAssetForZoneError = CloudflareOpError;
-/** Get a custom asset Returns a custom asset for a zone. */
+/** Returns a custom asset for an account or zone. */
 export const getAssetForZone: API.OperationMethod<
   GetAssetForZoneRequest,
-  GetAssetForZoneResponse,
+  GetAssetResponse,
   GetAssetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(68, __c17, 0) as any as S.Schema<GetAssetForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetAssetForZoneResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<GetAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -463,15 +428,15 @@ export const getAssetForZone: API.OperationMethod<
 }));
 
 export type GetCustomPageForAccountError = CloudflareOpError;
-/** Get a custom page Returns the configuration for a custom page type at the account level. */
+/** Returns the configuration for a custom page type. */
 export const getCustomPageForAccount: API.OperationMethod<
   GetCustomPageForAccountRequest,
-  GetCustomPageForAccountResponse,
+  GetCustomPageResponse,
   GetCustomPageForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c18, 0) as any as S.Schema<GetCustomPageForAccountRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<GetCustomPageForAccountResponse>,
+  output: __S(80, __c20, 0) as any as S.Schema<GetCustomPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -481,15 +446,15 @@ export const getCustomPageForAccount: API.OperationMethod<
 }));
 
 export type GetCustomPageForZoneError = CloudflareOpError;
-/** Get a custom page Returns the configuration for a custom page type at the zone level. */
+/** Returns the configuration for a custom page type. */
 export const getCustomPageForZone: API.OperationMethod<
   GetCustomPageForZoneRequest,
-  CustomPagesCustomPage,
+  GetCustomPageResponse,
   GetCustomPageForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetCustomPageForZoneRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<CustomPagesCustomPage>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetCustomPageForZoneRequest>,
+  output: __S(80, __c20, 0) as any as S.Schema<GetCustomPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -499,17 +464,17 @@ export const getCustomPageForZone: API.OperationMethod<
 }));
 
 export type ListAssetsForAccountError = CloudflareOpError;
-/** List custom assets Lists custom assets for an account. */
+/** Lists custom assets for an account or zone. */
 export const listAssetsForAccount: API.PaginatedOperationMethod<
   ListAssetsForAccountRequest,
-  ListAssetsForAccountResponse,
+  ListAssetsResponse,
   ListAssetsForAccountError,
   CloudflareOpContext,
-  CustomPagesCustomAsset
+  AssetsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(84, __c21, 0) as any as S.Schema<ListAssetsForAccountRequest>,
-    output: __S(90, __c22, 2) as any as S.Schema<ListAssetsForAccountResponse>,
+    input: __S(88, __c22, 0) as any as S.Schema<ListAssetsForAccountRequest>,
+    output: __S(94, __c23, 2) as any as S.Schema<ListAssetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -528,17 +493,17 @@ export const listAssetsForAccount: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListAssetsForZoneError = CloudflareOpError;
-/** List custom assets Lists custom assets for a zone. */
+/** Lists custom assets for an account or zone. */
 export const listAssetsForZone: API.PaginatedOperationMethod<
   ListAssetsForZoneRequest,
-  ListAssetsForZoneResponse,
+  ListAssetsResponse,
   ListAssetsForZoneError,
   CloudflareOpContext,
-  CustomPagesCustomAsset
+  AssetsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c23, 0) as any as S.Schema<ListAssetsForZoneRequest>,
-    output: __S(90, __c22, 2) as any as S.Schema<ListAssetsForZoneResponse>,
+    input: __S(96, __c24, 0) as any as S.Schema<ListAssetsForZoneRequest>,
+    output: __S(94, __c23, 2) as any as S.Schema<ListAssetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -557,17 +522,17 @@ export const listAssetsForZone: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCustomPagesForAccountError = CloudflareOpError;
-/** List custom pages Lists all custom page configurations for an account. */
+/** Lists all custom page configurations for an account or zone. */
 export const listCustomPagesForAccount: API.PaginatedOperationMethod<
   ListCustomPagesForAccountRequest,
-  ListCustomPagesForAccountResponse,
+  ListCustomPagesResponse,
   ListCustomPagesForAccountError,
   CloudflareOpContext,
-  CustomPagesCustomPage
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(12, __c3, 0) as any as S.Schema<ListCustomPagesForAccountRequest>,
-    output: __S(17, __c4, 1) as any as S.Schema<ListCustomPagesForAccountResponse>,
+    output: __S(18, __c4, 2) as any as S.Schema<ListCustomPagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -580,17 +545,17 @@ export const listCustomPagesForAccount: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCustomPagesForZoneError = CloudflareOpError;
-/** List custom pages Lists all custom page configurations for a zone. */
+/** Lists all custom page configurations for an account or zone. */
 export const listCustomPagesForZone: API.PaginatedOperationMethod<
   ListCustomPagesForZoneRequest,
-  ListCustomPagesForZoneResponse,
+  ListCustomPagesResponse,
   ListCustomPagesForZoneError,
   CloudflareOpContext,
-  CustomPagesCustomPage
+  ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListCustomPagesForZoneRequest>,
-    output: __S(17, __c4, 1) as any as S.Schema<ListCustomPagesForZoneResponse>,
+    output: __S(18, __c4, 2) as any as S.Schema<ListCustomPagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -603,15 +568,15 @@ export const listCustomPagesForZone: API.PaginatedOperationMethod<
 ) as any;
 
 export type PreviewTokensCreateForAccountError = CloudflareOpError;
-/** Create a preview token Creates a signed JWT for previewing an account-level custom page before it is published. */
+/** Creates a signed JWT for previewing an account or zone-level custom page before it is published. */
 export const previewTokensCreateForAccount: API.OperationMethod<
   PreviewTokensCreateForAccountRequest,
-  PreviewTokensCreateForAccountResponse,
+  PreviewTokensCreateResponse,
   PreviewTokensCreateForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<PreviewTokensCreateForAccountRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<PreviewTokensCreateForAccountResponse>,
+  output: __S(28, __c7, 0) as any as S.Schema<PreviewTokensCreateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -621,15 +586,15 @@ export const previewTokensCreateForAccount: API.OperationMethod<
 }));
 
 export type PreviewTokensCreateForZoneError = CloudflareOpError;
-/** Create a preview token Creates a signed JWT for previewing a zone-level custom page before it is published. */
+/** Creates a signed JWT for previewing an account or zone-level custom page before it is published. */
 export const previewTokensCreateForZone: API.OperationMethod<
   PreviewTokensCreateForZoneRequest,
-  PreviewTokensCreateForZoneResponse,
+  PreviewTokensCreateResponse,
   PreviewTokensCreateForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<PreviewTokensCreateForZoneRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<PreviewTokensCreateForZoneResponse>,
+  output: __S(28, __c7, 0) as any as S.Schema<PreviewTokensCreateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -639,15 +604,15 @@ export const previewTokensCreateForZone: API.OperationMethod<
 }));
 
 export type PutCustomPageForAccountError = CloudflareOpError;
-/** Update a custom page Updates the configuration for a custom page type at the account level. */
+/** Updates the configuration for a custom page type. */
 export const putCustomPageForAccount: API.OperationMethod<
   PutCustomPageForAccountRequest,
-  PutCustomPageForAccountResponse,
+  PutCustomPageResponse,
   PutCustomPageForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<PutCustomPageForAccountRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<PutCustomPageForAccountResponse>,
+  output: __S(80, __c20, 0) as any as S.Schema<PutCustomPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -657,15 +622,15 @@ export const putCustomPageForAccount: API.OperationMethod<
 }));
 
 export type PutCustomPageForZoneError = CloudflareOpError;
-/** Update a custom page Updates the configuration for a custom page type at the zone level. */
+/** Updates the configuration for a custom page type. */
 export const putCustomPageForZone: API.OperationMethod<
   PutCustomPageForZoneRequest,
-  PutCustomPageForZoneResponse,
+  PutCustomPageResponse,
   PutCustomPageForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<PutCustomPageForZoneRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<PutCustomPageForZoneResponse>,
+  output: __S(80, __c20, 0) as any as S.Schema<PutCustomPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -675,15 +640,15 @@ export const putCustomPageForZone: API.OperationMethod<
 }));
 
 export type UpdateAssetForAccountError = CloudflareOpError;
-/** Update a custom asset Updates a custom asset for an account. */
+/** Updates a custom asset for an account or zone. */
 export const updateAssetForAccount: API.OperationMethod<
   UpdateAssetForAccountRequest,
-  UpdateAssetForAccountResponse,
+  UpdateAssetResponse,
   UpdateAssetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(44, __c11, 0) as any as S.Schema<UpdateAssetForAccountRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<UpdateAssetForAccountResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<UpdateAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -693,15 +658,15 @@ export const updateAssetForAccount: API.OperationMethod<
 }));
 
 export type UpdateAssetForZoneError = CloudflareOpError;
-/** Update a custom asset Updates a custom asset for a zone. */
+/** Updates a custom asset for an account or zone. */
 export const updateAssetForZone: API.OperationMethod<
   UpdateAssetForZoneRequest,
-  UpdateAssetForZoneResponse,
+  UpdateAssetResponse,
   UpdateAssetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<UpdateAssetForZoneRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<UpdateAssetForZoneResponse>,
+  output: __S(4, __c1, 0) as any as S.Schema<UpdateAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -743,7 +708,7 @@ function __c1(j: number): any {
           sizeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("size_bytes"))),
           url: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAssetForAccountResponse" });
+      ).annotate({ identifier: "CreateAssetResponse" });
   }
 }
 function __c2(j: number): any {
@@ -776,14 +741,27 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(77, __c19, 1));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(16, __c4, 0).pipe(T.EnvelopePayload()),
+          id: S.optional(S.NullOr(S.String)),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          previewTarget: S.optional(S.NullOr(S.String).pipe(T.Body("preview_target"))),
+          requiredTokens: S.optional(S.NullOr(__S(76, __c19, 0)).pipe(T.Body("required_tokens"))),
+          state: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListResultItem" });
+    case 1:
+      return S.Array(__S(16, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(17, __c4, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCustomPagesForAccountResponse" });
+      ).annotate({ identifier: "ListCustomPagesResponse" });
   }
 }
 function __c5(j: number): any {
@@ -826,7 +804,7 @@ function __c7(j: number): any {
         S.Struct({
           cepJwt: S.String.pipe(T.Body("cep_jwt")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PreviewTokensCreateForAccountResponse" });
+      ).annotate({ identifier: "PreviewTokensCreateResponse" });
   }
 }
 function __c8(j: number): any {
@@ -1037,22 +1015,26 @@ function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           previewTarget: S.optional(S.NullOr(S.String).pipe(T.Body("preview_target"))),
           requiredTokens: S.optional(S.NullOr(__S(76, __c19, 0)).pipe(T.Body("required_tokens"))),
           state: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomPageForAccountResponse" });
+      ).annotate({ identifier: "GetCustomPageResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1067,7 +1049,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetCustomPageForZoneRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1083,7 +1065,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListAssetsForAccountRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1094,19 +1076,19 @@ function __c22(j: number): any {
           sizeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("size_bytes"))),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CustomPagesCustomAsset" });
+      ).annotate({ identifier: "AssetsListResultItem" });
     case 1:
-      return S.Array(__S(88, __c22, 0));
+      return S.Array(__S(92, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(89, __c22, 1).pipe(T.EnvelopePayload()),
+          result: __S(93, __c23, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAssetsForAccountResponse" });
+      ).annotate({ identifier: "ListAssetsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

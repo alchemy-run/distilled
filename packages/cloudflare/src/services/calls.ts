@@ -89,25 +89,39 @@ export class TurnKeyNotFound
 export interface CreateSfuRequest {
   /** The account identifier tag. */
   accountId: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateSfuResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** Bearer token */
   secret: string | Redacted.Redacted<string>;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface CreateTurnRequest {
   /** The account identifier tag. */
   accountId: string;
+  /** A short description of a TURN key, not shown to end users. */
   name?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateTurnResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a TURN key, not shown to end users. */
   name: string;
+  /** Bearer token */
   secret: string | Redacted.Redacted<string>;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface DeleteSfuRequest {
@@ -116,10 +130,15 @@ export interface DeleteSfuRequest {
   /** A Cloudflare-generated unique identifier for a item. */
   appId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteSfuResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface DeleteTurnRequest {
@@ -128,10 +147,15 @@ export interface DeleteTurnRequest {
   /** A Cloudflare-generated unique identifier for a item. */
   keyId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteTurnResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface GetSfuRequest {
@@ -140,10 +164,15 @@ export interface GetSfuRequest {
   /** A Cloudflare-generated unique identifier for a item. */
   appId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSfuResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface GetTurnRequest {
@@ -152,25 +181,35 @@ export interface GetTurnRequest {
   /** A Cloudflare-generated unique identifier for a item. */
   keyId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetTurnResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface ListSfusRequest {
   /** The account identifier tag. */
   accountId: string;
 }
-export interface CallsApp {
+export interface SfuListResultItem {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
-export type ListSfusResponseBodyList = Array<CallsApp>;
+export type SfuListResultList = Array<SfuListResultItem>;
 export interface ListSfusResponse {
-  result: ListSfusResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: SfuListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -178,10 +217,11 @@ export interface ListTurnsRequest {
   /** The account identifier tag. */
   accountId: string;
 }
-export type CallsTurnKeyObject = CallsApp;
-export type ListTurnsResponseBodyList = Array<CallsApp>;
+export type TurnListResultItem = SfuListResultItem;
+export type TurnListResultList = Array<SfuListResultItem>;
 export interface ListTurnsResponse {
-  result: ListTurnsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: TurnListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -190,12 +230,18 @@ export interface UpdateSfuRequest {
   accountId: string;
   /** A Cloudflare-generated unique identifier for a item. */
   appId: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateSfuResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export interface UpdateTurnRequest {
@@ -203,16 +249,22 @@ export interface UpdateTurnRequest {
   accountId: string;
   /** A Cloudflare-generated unique identifier for a item. */
   keyId: string;
+  /** A short description of a TURN key, not shown to end users. */
   name?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateTurnResponse {
+  /** The date and time the item was created. */
   created: string;
+  /** The date and time the item was last modified. */
   modified: string;
+  /** A short description of a Realtime SFU app, not shown to end users. */
   name: string;
+  /** A Cloudflare-generated unique identifier for a item. */
   uid: string;
 }
 export type CreateSfuError = Forbidden | CloudflareOpError;
-/** Create an SFU app Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks. */
+/** Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks. */
 export const createSfu: API.OperationMethod<
   CreateSfuRequest,
   CreateSfuResponse,
@@ -230,7 +282,7 @@ export const createSfu: API.OperationMethod<
 }));
 
 export type CreateTurnError = Forbidden | CloudflareOpError;
-/** Create a TURN key Creates a new Realtime TURN key. */
+/** Creates a new Realtime TURN key. */
 export const createTurn: API.OperationMethod<
   CreateTurnRequest,
   CreateTurnResponse,
@@ -248,7 +300,7 @@ export const createTurn: API.OperationMethod<
 }));
 
 export type DeleteSfuError = CallsAppNotFound | Forbidden | CloudflareOpError;
-/** Delete an SFU app Deletes a Realtime SFU app. */
+/** Deletes a Realtime SFU app. */
 export const deleteSfu: API.OperationMethod<
   DeleteSfuRequest,
   DeleteSfuResponse,
@@ -266,7 +318,7 @@ export const deleteSfu: API.OperationMethod<
 }));
 
 export type DeleteTurnError = TurnKeyNotFound | Forbidden | CloudflareOpError;
-/** Delete TURN key Deletes a Realtime TURN key. */
+/** Deletes a Realtime TURN key. */
 export const deleteTurn: API.OperationMethod<
   DeleteTurnRequest,
   DeleteTurnResponse,
@@ -284,7 +336,7 @@ export const deleteTurn: API.OperationMethod<
 }));
 
 export type GetSfuError = CallsAppNotFound | Forbidden | CloudflareOpError;
-/** Retrieve SFU app details Fetches details for a single Realtime SFU app. */
+/** Fetches details for a single Realtime SFU app. */
 export const getSfu: API.OperationMethod<
   GetSfuRequest,
   GetSfuResponse,
@@ -302,7 +354,7 @@ export const getSfu: API.OperationMethod<
 }));
 
 export type GetTurnError = TurnKeyNotFound | Forbidden | CloudflareOpError;
-/** Retrieve TURN key details Fetches details for a single TURN key. */
+/** Fetches details for a single TURN key. */
 export const getTurn: API.OperationMethod<
   GetTurnRequest,
   GetTurnResponse,
@@ -320,13 +372,13 @@ export const getTurn: API.OperationMethod<
 }));
 
 export type ListSfusError = CloudflareOpError;
-/** List apps Lists all apps in the Cloudflare account */
+/** Lists all apps in the Cloudflare account */
 export const listSfus: API.PaginatedOperationMethod<
   ListSfusRequest,
   ListSfusResponse,
   ListSfusError,
   CloudflareOpContext,
-  CallsApp
+  SfuListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(44, __c11, 0) as any as S.Schema<ListSfusRequest>,
@@ -343,13 +395,13 @@ export const listSfus: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTurnsError = CloudflareOpError;
-/** List TURN keys Lists all TURN keys in the Cloudflare account. */
+/** Lists all TURN keys in the Cloudflare account. */
 export const listTurns: API.PaginatedOperationMethod<
   ListTurnsRequest,
   ListTurnsResponse,
   ListTurnsError,
   CloudflareOpContext,
-  CallsApp
+  SfuListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(0, __c0, 0) as any as S.Schema<ListTurnsRequest>,
@@ -366,7 +418,7 @@ export const listTurns: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateSfuError = CallsAppNotFound | Forbidden | CloudflareOpError;
-/** Update SFU app details Updates details for a single Realtime SFU app. */
+/** Updates details for a single Realtime SFU app. */
 export const updateSfu: API.OperationMethod<
   UpdateSfuRequest,
   UpdateSfuResponse,
@@ -384,7 +436,7 @@ export const updateSfu: API.OperationMethod<
 }));
 
 export type UpdateTurnError = TurnKeyNotFound | Forbidden | CloudflareOpError;
-/** Update TURN key details Updates details for a single TURN key. */
+/** Updates details for a single TURN key. */
 export const updateTurn: API.OperationMethod<
   UpdateTurnRequest,
   UpdateTurnResponse,
@@ -599,7 +651,7 @@ function __c12(j: number): any {
           name: S.String,
           uid: S.String,
         }),
-      ).annotate({ identifier: "CallsApp" });
+      ).annotate({ identifier: "SfuListResultItem" });
     case 1:
       return S.Array(__S(48, __c12, 0));
     case 2:

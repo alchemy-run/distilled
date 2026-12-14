@@ -38,52 +38,67 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type BulkDeleteFiltersRequestIdList = Array<string>;
+export type BulkDeleteRequestIdList = Array<string>;
 export interface BulkDeleteFiltersRequest {
   /** Defines an identifier. */
   zoneId: string;
-  id: BulkDeleteFiltersRequestIdList;
+  id: BulkDeleteRequestIdList;
 }
-export interface BulkDeleteFiltersResponseBodyItem {
+export interface BulkDeleteResultItem {
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
 }
-export type BulkDeleteFiltersResponseBodyList = Array<BulkDeleteFiltersResponseBodyItem>;
-export type BulkDeleteFiltersResponse = BulkDeleteFiltersResponseBodyList;
-export interface FirewallFilterRuleUpdateRequestInput {
+export type BulkDeleteResultList = Array<BulkDeleteResultItem>;
+export type BulkDeleteFiltersResponse = BulkDeleteResultList;
+export interface BulkUpdateRequestBodyItem {
+  /** The unique identifier of the filter. */
+  id?: string | undefined;
+  /** An informative summary of the filter. */
   description?: string | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
   expression?: string | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | undefined;
 }
-export type BulkPutFiltersRequestBodyList = Array<FirewallFilterRuleUpdateRequestInput>;
+export type BulkUpdateRequestBodyList = Array<BulkUpdateRequestBodyItem>;
 export interface BulkPutFiltersRequest {
   /** Defines an identifier. */
   zoneId: string;
-  body: BulkPutFiltersRequestBodyList;
+  body: BulkUpdateRequestBodyList;
 }
-export interface FirewallFilter {
-  description?: string | null | undefined;
-  expression?: string | null | undefined;
+export interface BulkUpdateResultItem {
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
+  /** An informative summary of the filter. */
+  description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | null | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | null | undefined;
 }
-export type BulkPutFiltersResponseBodyList = Array<FirewallFilter>;
+export type BulkUpdateResultList = Array<BulkUpdateResultItem>;
 export interface BulkPutFiltersResponse {
-  result: BulkPutFiltersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: BulkUpdateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type FirewallFilterInput = FirewallFilterRuleUpdateRequestInput;
-export type CreateFilterRequestBodyList = Array<FirewallFilterRuleUpdateRequestInput>;
+export type CreateRequestBodyItem = BulkUpdateRequestBodyItem;
+export type CreateRequestBodyList = Array<BulkUpdateRequestBodyItem>;
 export interface CreateFilterRequest {
   /** Defines an identifier. */
   zoneId: string;
-  body: CreateFilterRequestBodyList;
+  body: CreateRequestBodyList;
 }
-export type CreateFilterResponseBodyList = Array<FirewallFilter>;
+export type CreateResultItem = BulkUpdateResultItem;
+export type CreateResultList = Array<BulkUpdateResultItem>;
 export interface CreateFilterResponse {
-  result: CreateFilterResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: CreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -93,7 +108,9 @@ export interface DeleteFilterRequest {
   /** The unique identifier of the filter. */
   filterId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteFilterResponse {
+  /** The unique identifier of the filter. */
   id: string;
 }
 export interface GetFilterRequest {
@@ -102,33 +119,42 @@ export interface GetFilterRequest {
   /** The unique identifier of the filter. */
   filterId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetFilterResponse {
-  description?: string | null | undefined;
-  expression?: string | null | undefined;
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
+  /** An informative summary of the filter. */
+  description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | null | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | null | undefined;
 }
 export interface ListFiltersRequest {
   /** Defines an identifier. */
   zoneId: string;
-  paused?: boolean | undefined;
-  /** A case-insensitive string to find in the expression. */
-  expression?: string | undefined;
-  /** A case-insensitive string to find in the description. */
-  description?: string | undefined;
-  /** The filter ref (a short reference tag) to search for. Must be an exact match. */
-  ref?: string | undefined;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Number of filters per page. */
-  perPage?: number | undefined;
   /** The unique identifier of the filter. */
   id?: string | undefined;
+  /** A case-insensitive string to find in the description. */
+  description?: string | undefined;
+  /** A case-insensitive string to find in the expression. */
+  expression?: string | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** When true, indicates that the filter is currently paused. */
+  paused?: boolean | undefined;
+  /** Number of filters per page. */
+  perPage?: number | undefined;
+  /** The filter ref (a short reference tag) to search for. Must be an exact match. */
+  ref?: string | undefined;
 }
-export type ListFiltersResponseBodyList = Array<FirewallFilter>;
+export type ListResultItem = BulkUpdateResultItem;
+export type ListResultList = Array<BulkUpdateResultItem>;
 export interface ListFiltersResponse {
-  result: ListFiltersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: ListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -137,20 +163,30 @@ export interface UpdateFilterRequest {
   zoneId: string;
   /** The unique identifier of the filter. */
   filterId: string;
+  /** An informative summary of the filter. */
   description?: string | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
   expression?: string | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateFilterResponse {
-  description?: string | null | undefined;
-  expression?: string | null | undefined;
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
+  /** An informative summary of the filter. */
+  description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | null | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | null | undefined;
 }
 export type BulkDeleteFiltersError = CloudflareOpError;
-/** Delete filters Deletes one or more existing filters. */
+/** Deletes one or more existing filters. */
 export const bulkDeleteFilters: API.OperationMethod<
   BulkDeleteFiltersRequest,
   BulkDeleteFiltersResponse,
@@ -168,13 +204,13 @@ export const bulkDeleteFilters: API.OperationMethod<
 }));
 
 export type BulkPutFiltersError = CloudflareOpError;
-/** Update filters Updates one or more existing filters. */
+/** Updates one or more existing filters. */
 export const bulkPutFilters: API.PaginatedOperationMethod<
   BulkPutFiltersRequest,
   BulkPutFiltersResponse,
   BulkPutFiltersError,
   CloudflareOpContext,
-  FirewallFilter
+  BulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c1, 0) as any as S.Schema<BulkPutFiltersRequest>,
@@ -191,13 +227,13 @@ export const bulkPutFilters: API.PaginatedOperationMethod<
 ) as any;
 
 export type CreateFilterError = CloudflareOpError;
-/** Create filters Creates one or more filters. */
+/** Creates one or more filters. */
 export const createFilter: API.PaginatedOperationMethod<
   CreateFilterRequest,
   CreateFilterResponse,
   CreateFilterError,
   CloudflareOpContext,
-  FirewallFilter
+  BulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(32, __c4, 0) as any as S.Schema<CreateFilterRequest>,
@@ -214,7 +250,7 @@ export const createFilter: API.PaginatedOperationMethod<
 ) as any;
 
 export type DeleteFilterError = CloudflareOpError;
-/** Delete a filter Deletes an existing filter. */
+/** Deletes an existing filter. */
 export const deleteFilter: API.OperationMethod<
   DeleteFilterRequest,
   DeleteFilterResponse,
@@ -232,7 +268,7 @@ export const deleteFilter: API.OperationMethod<
 }));
 
 export type GetFilterError = CloudflareOpError;
-/** Get a filter Fetches the details of a filter. */
+/** Fetches the details of a filter. */
 export const getFilter: API.OperationMethod<
   GetFilterRequest,
   GetFilterResponse,
@@ -250,13 +286,13 @@ export const getFilter: API.OperationMethod<
 }));
 
 export type ListFiltersError = CloudflareOpError;
-/** List filters Fetches filters in a zone. You can filter the results using several optional parameters. */
+/** Fetches filters in a zone. You can filter the results using several optional parameters. */
 export const listFilters: API.PaginatedOperationMethod<
   ListFiltersRequest,
   ListFiltersResponse,
   ListFiltersError,
   CloudflareOpContext,
-  FirewallFilter
+  BulkUpdateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c8, 0) as any as S.Schema<ListFiltersRequest>,
@@ -279,7 +315,7 @@ export const listFilters: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateFilterError = CloudflareOpError;
-/** Update a filter Updates an existing filter. */
+/** Updates an existing filter. */
 export const updateFilter: API.OperationMethod<
   UpdateFilterRequest,
   UpdateFilterResponse,
@@ -315,7 +351,7 @@ function __c0(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "BulkDeleteFiltersResponseBodyItem" });
+      ).annotate({ identifier: "BulkDeleteResultItem" });
     case 3:
       return S.Array(__S(2, __c0, 2));
     case 4:
@@ -342,12 +378,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           description: S.optional(S.String),
           expression: S.optional(S.String),
           paused: S.optional(S.Boolean),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FirewallFilterRuleUpdateRequestInput" });
+      ).annotate({ identifier: "BulkUpdateRequestBodyItem" });
     case 1:
       return S.Array(__S(16, __c2, 0));
   }
@@ -357,13 +394,13 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           expression: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           ref: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "FirewallFilter" });
+      ).annotate({ identifier: "BulkUpdateResultItem" });
     case 1:
       return S.Array(__S(24, __c3, 0));
     case 2:
@@ -427,9 +464,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           expression: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           ref: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -442,13 +479,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          paused: S.optional(S.Boolean.pipe(T.Query())),
-          expression: S.optional(S.String.pipe(T.Query())),
-          description: S.optional(S.String.pipe(T.Query())),
-          ref: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           id: S.optional(S.String.pipe(T.Query())),
+          description: S.optional(S.String.pipe(T.Query())),
+          expression: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          paused: S.optional(S.Boolean.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          ref: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/filters", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),

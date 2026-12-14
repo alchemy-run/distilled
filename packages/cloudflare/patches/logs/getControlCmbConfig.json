@@ -2,9 +2,24 @@
   "description": "Align logs#ControlCmbConfigGet with distilled cloudflare/logs getControlCmbConfig",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ControlCmbConfigGet",
+      "path": "/shapes/com.cloudflare.logs#GetControlCmbConfig"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ControlCmbConfigGetRequest",
+      "path": "/shapes/com.cloudflare.logs#GetControlCmbConfigRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.logs#GetControlCmbConfig/input/target",
       "value": "com.cloudflare.logs#GetControlCmbConfigRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ControlCmbConfigGetResponse",
+      "path": "/shapes/com.cloudflare.logs#GetControlCmbConfigResponse"
     },
     {
       "op": "replace",

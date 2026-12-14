@@ -35,28 +35,29 @@ export interface DeleteRequest {
   /** Extractor type. */
   extractor: string;
 }
-export type DeleteResponse = unknown | null;
+export type DeleteResponse = unknown;
 export interface GetRequest {
   /** Cloudflare account ID. */
   accountId: string;
   /** Extractor type. */
   extractor: string;
 }
-export interface FieldExtractorsFieldOutput {
+export interface GetResponseRulesItemFieldsItem {
   /** Wirefilter value expression. */
   expression: string;
   /** Field name. */
   name: string;
 }
-export type FieldExtractorsRuleOutputFieldsList = Array<FieldExtractorsFieldOutput>;
-export interface FieldExtractorsRuleOutput {
-  /** Human-readable rule description. */
-  description?: string | null | undefined;
-  fields: FieldExtractorsRuleOutputFieldsList;
+export type GetResponseRulesItemFieldsList = Array<GetResponseRulesItemFieldsItem>;
+export interface GetResponseRulesItem {
+  fields: GetResponseRulesItemFieldsList;
   /** Stable rule identifier. */
   ref: string;
+  /** Human-readable rule description. */
+  description?: string | null | undefined;
 }
-export type GetResponseRulesList = Array<FieldExtractorsRuleOutput>;
+export type GetResponseRulesList = Array<GetResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetResponse {
   /** Extractor type. */
   extractor: string;
@@ -68,9 +69,9 @@ export interface UpdateRequestRulesItemFieldsItem {
 }
 export type UpdateRequestRulesItemFieldsList = Array<UpdateRequestRulesItemFieldsItem>;
 export interface UpdateRequestRulesItem {
-  description?: string | undefined;
   fields: UpdateRequestRulesItemFieldsList;
   ref: string;
+  description?: string | undefined;
 }
 export type UpdateRequestRulesList = Array<UpdateRequestRulesItem>;
 export interface UpdateRequest {
@@ -80,14 +81,24 @@ export interface UpdateRequest {
   extractor: string;
   rules: UpdateRequestRulesList;
 }
-export type UpdateResponseRulesList = Array<FieldExtractorsRuleOutput>;
+export type UpdateResponseRulesItemFieldsItem = GetResponseRulesItemFieldsItem;
+export type UpdateResponseRulesItemFieldsList = Array<GetResponseRulesItemFieldsItem>;
+export interface UpdateResponseRulesItem {
+  fields: UpdateResponseRulesItemFieldsList;
+  /** Stable rule identifier. */
+  ref: string;
+  /** Human-readable rule description. */
+  description?: string | null | undefined;
+}
+export type UpdateResponseRulesList = Array<UpdateResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateResponse {
   /** Extractor type. */
   extractor: string;
   rules: UpdateResponseRulesList;
 }
 export type DeleteError = CloudflareOpError;
-/** Delete Field Extractor Deletes all custom extraction rules for an extractor type. */
+/** Deletes all custom extraction rules for an extractor type. */
 export const Delete: API.OperationMethod<
   DeleteRequest,
   DeleteResponse,
@@ -105,7 +116,7 @@ export const Delete: API.OperationMethod<
 }));
 
 export type GetError = CloudflareOpError;
-/** Get Field Extractor Retrieves the custom extraction rules configured for a given extractor type. */
+/** Retrieves the custom extraction rules configured for a given extractor type. */
 export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(8, __c1, 0) as any as S.Schema<GetRequest>,
@@ -119,7 +130,7 @@ export const get: API.OperationMethod<GetRequest, GetResponse, GetError, Cloudfl
   }));
 
 export type UpdateError = CloudflareOpError;
-/** Update Field Extractor Replaces all custom extraction rules for an extractor type. Omitted rules are deleted. */
+/** Replaces all custom extraction rules for an extractor type. Omitted rules are deleted. */
 export const update: API.OperationMethod<
   UpdateRequest,
   UpdateResponse,
@@ -153,7 +164,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "DeleteRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => S.Unknown.pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DeleteResponse",
       });
   }
@@ -183,17 +194,17 @@ function __c2(j: number): any {
           expression: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "FieldExtractorsFieldOutput" });
+      ).annotate({ identifier: "GetResponseRulesItemFieldsItem" });
     case 1:
       return S.Array(__S(16, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.NullOr(S.String)),
           fields: __S(17, __c2, 1),
           ref: S.String,
+          description: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "FieldExtractorsRuleOutput" });
+      ).annotate({ identifier: "GetResponseRulesItem" });
     case 3:
       return S.Array(__S(18, __c2, 2));
     case 4:
@@ -210,9 +221,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           fields: __S(17, __c2, 1),
           ref: S.String,
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateRequestRulesItem" });
     case 1:

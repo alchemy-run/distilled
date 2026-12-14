@@ -2,9 +2,24 @@
   "description": "Align content_scanning#PayloadsDelete with distilled cloudflare/content-scanning deletePayload",
   "patches": [
     {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.content_scanning#PayloadsDelete",
+      "path": "/shapes/com.cloudflare.content_scanning#DeletePayload"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.content_scanning#PayloadsDeleteRequest",
+      "path": "/shapes/com.cloudflare.content_scanning#DeletePayloadRequest"
+    },
+    {
       "op": "replace",
       "path": "/shapes/com.cloudflare.content_scanning#DeletePayload/input/target",
       "value": "com.cloudflare.content_scanning#DeletePayloadRequest"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.content_scanning#PayloadsDeleteResponse",
+      "path": "/shapes/com.cloudflare.content_scanning#DeletePayloadResponse"
     },
     {
       "op": "replace",

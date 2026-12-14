@@ -29,22 +29,20 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ArtFilterValuesItem = string | boolean | number | number;
-/** Values to match against. Type depends on the column. */
-export type ArtFilterValuesList = Array<ArtFilterValuesItem>;
-/** A filter to apply to the query. */
-export interface ArtFilter {
+export type DataSecurityContentFindingsTopNRequestFiltersItemValuesItem = string | number | boolean;
+export type DataSecurityContentFindingsTopNRequestFiltersItemValuesList =
+  Array<DataSecurityContentFindingsTopNRequestFiltersItemValuesItem>;
+export interface DataSecurityContentFindingsTopNRequestFiltersItem {
   /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
   name: string;
   /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
   op: string;
   /** Values to match against. Type depends on the column. */
-  values: ArtFilterValuesList;
+  values: DataSecurityContentFindingsTopNRequestFiltersItemValuesList;
 }
-/** Filters to apply. `findingType = content` is applied automatically for CASB data. */
-export type DataSecurityContentFindingsTopNRequestFiltersList = Array<ArtFilter>;
+export type DataSecurityContentFindingsTopNRequestFiltersList =
+  Array<DataSecurityContentFindingsTopNRequestFiltersItem>;
 export interface DataSecurityContentFindingsTopNRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
   /** Filters to apply. `findingType = content` is applied automatically for CASB data. */
   filters: DataSecurityContentFindingsTopNRequestFiltersList;
@@ -55,15 +53,24 @@ export interface DataSecurityContentFindingsTopNRequest {
   /** End of the query time range (exclusive). RFC3339. */
   to: string;
 }
-/** Maps field names to values. Keys represent stat names and group-by column names. Values depend on the dataset (strings, numbers, booleans). */
-export type ArtResultValues = { [key: string]: unknown | undefined };
-export type DataSecurityContentFindingsTopNResponseBodyList = Array<ArtResultValues>;
-export type DataSecurityContentFindingsTopNResponse =
-  DataSecurityContentFindingsTopNResponseBodyList;
-/** Filters to apply. */
-export type DataSecurityFindingsSummaryRequestFiltersList = Array<ArtFilter>;
+export type DataSecurityContentFindingsTopNResultItemMap = { [key: string]: unknown | undefined };
+export type DataSecurityContentFindingsTopNResultList =
+  Array<DataSecurityContentFindingsTopNResultItemMap>;
+export type DataSecurityContentFindingsTopNResponse = DataSecurityContentFindingsTopNResultList;
+export type DataSecurityFindingsSummaryRequestFiltersItemValuesItem = string | number | boolean;
+export type DataSecurityFindingsSummaryRequestFiltersItemValuesList =
+  Array<DataSecurityFindingsSummaryRequestFiltersItemValuesItem>;
+export interface DataSecurityFindingsSummaryRequestFiltersItem {
+  /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
+  name: string;
+  /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
+  op: string;
+  /** Values to match against. Type depends on the column. */
+  values: DataSecurityFindingsSummaryRequestFiltersItemValuesList;
+}
+export type DataSecurityFindingsSummaryRequestFiltersList =
+  Array<DataSecurityFindingsSummaryRequestFiltersItem>;
 export interface DataSecurityFindingsSummaryRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
   /** Filters to apply. */
   filters: DataSecurityFindingsSummaryRequestFiltersList;
@@ -72,20 +79,37 @@ export interface DataSecurityFindingsSummaryRequest {
   /** End of the query time range (exclusive). RFC3339. */
   to: string;
 }
-/** Aggregated stats for the requested time range. */
-export type DataSecurityFindingsSummaryResponseCurrentTotalList = Array<ArtResultValues>;
-/** Aggregated stats for the equivalent preceding time range, for trend comparison. */
-export type DataSecurityFindingsSummaryResponsePreviousTotalList = Array<ArtResultValues>;
+export type DataSecurityFindingsSummaryResponseCurrentTotalItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type DataSecurityFindingsSummaryResponseCurrentTotalList =
+  Array<DataSecurityFindingsSummaryResponseCurrentTotalItemMap>;
+export type DataSecurityFindingsSummaryResponsePreviousTotalItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type DataSecurityFindingsSummaryResponsePreviousTotalList =
+  Array<DataSecurityFindingsSummaryResponsePreviousTotalItemMap>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DataSecurityFindingsSummaryResponse {
   /** Aggregated stats for the requested time range. */
   currentTotal: DataSecurityFindingsSummaryResponseCurrentTotalList;
   /** Aggregated stats for the equivalent preceding time range, for trend comparison. */
   previousTotal: DataSecurityFindingsSummaryResponsePreviousTotalList;
 }
-/** Filters to apply. */
-export type DataSecurityFindingsTimeseriesRequestFiltersList = Array<ArtFilter>;
+export type DataSecurityFindingsTimeseriesRequestFiltersItemValuesItem = string | number | boolean;
+export type DataSecurityFindingsTimeseriesRequestFiltersItemValuesList =
+  Array<DataSecurityFindingsTimeseriesRequestFiltersItemValuesItem>;
+export interface DataSecurityFindingsTimeseriesRequestFiltersItem {
+  /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
+  name: string;
+  /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
+  op: string;
+  /** Values to match against. Type depends on the column. */
+  values: DataSecurityFindingsTimeseriesRequestFiltersItemValuesList;
+}
+export type DataSecurityFindingsTimeseriesRequestFiltersList =
+  Array<DataSecurityFindingsTimeseriesRequestFiltersItem>;
 export interface DataSecurityFindingsTimeseriesRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
   /** Filters to apply. */
   filters: DataSecurityFindingsTimeseriesRequestFiltersList;
@@ -94,96 +118,33 @@ export interface DataSecurityFindingsTimeseriesRequest {
   /** End of the query time range (exclusive). RFC3339. */
   to: string;
 }
-/** Contains time-bucketed result rows. Each slot includes a `timestamp` plus `content` and `posture` maps with `cloud` and `saas` keys. */
-export type DataSecurityFindingsTimeseriesResponseSlotsList = Array<ArtResultValues>;
+export type DataSecurityFindingsTimeseriesResponseSlotsItemMap = {
+  [key: string]: unknown | undefined;
+};
+export type DataSecurityFindingsTimeseriesResponseSlotsList =
+  Array<DataSecurityFindingsTimeseriesResponseSlotsItemMap>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DataSecurityFindingsTimeseriesResponse {
-  /** Always null for this endpoint. */
-  resolution?: string | null | undefined;
   /** Contains time-bucketed result rows. Each slot includes a `timestamp` plus `content` and `posture` maps with `cloud` and `saas` keys. */
   slots: DataSecurityFindingsTimeseriesResponseSlotsList;
+  /** Always null for this endpoint. */
+  resolution?: string | null | undefined;
 }
-export interface GetLatencyRequest {
-  /** Identifier */
-  zoneId: string;
-  bins?: string | undefined;
-}
-export type GetLatencyResponse = unknown;
-export interface GetLatencyColosRequest {
-  /** Identifier */
-  zoneId: string;
-}
-export type GetLatencyColosResponse = unknown;
-export interface GetSqlRequest {
-  /** SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. */
-  query: string;
-}
-export type AnalyticsSqlSqlQueryResponseDataItemMap = { [key: string]: unknown | undefined };
-/** Query result rows keyed by the selected column names. */
-export type AnalyticsSqlSqlQueryResponseDataList = Array<AnalyticsSqlSqlQueryResponseDataItemMap>;
-/** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
-export interface AnalyticsSqlSqlQueryStatistics {
-  /** Sampling interval of the ABR tier that answered the query on the ClickHouse backend -- the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution -- an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope. */
-  abrMultiplier: number;
-  /** Number of source bytes read while executing the query. */
-  bytesRead: number;
-  /** Backend execution time in milliseconds. */
-  elapsedMs: number;
-  /** Number of source rows read while executing the query. */
-  rowsRead: number;
-}
-export interface AnalyticsSqlSqlQueryResponse {
-  /** Query result rows keyed by the selected column names. */
-  data: AnalyticsSqlSqlQueryResponseDataList;
-  /** Number of rows in `data`. */
-  rows: number;
-  statistics: AnalyticsSqlSqlQueryStatistics;
-}
-export type AnalyticsSqlClickHouseJsonQueryResponseDataItemMap = {
-  [key: string]: unknown | undefined;
-};
-export type AnalyticsSqlClickHouseJsonQueryResponseDataList =
-  Array<AnalyticsSqlClickHouseJsonQueryResponseDataItemMap>;
-export interface AnalyticsSqlClickHouseJsonQueryResponseMetaItem {
+export type SummaryRequestFiltersItemValuesItem = string | number | boolean;
+export type SummaryRequestFiltersItemValuesList = Array<SummaryRequestFiltersItemValuesItem>;
+export interface SummaryRequestFiltersItem {
+  /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
   name: string;
-  type: string;
+  /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
+  op: string;
+  /** Values to match against. Type depends on the column. */
+  values: SummaryRequestFiltersItemValuesList;
 }
-export type AnalyticsSqlClickHouseJsonQueryResponseMetaList =
-  Array<AnalyticsSqlClickHouseJsonQueryResponseMetaItem>;
-export interface AnalyticsSqlClickHouseJsonQueryResponse {
-  data: AnalyticsSqlClickHouseJsonQueryResponseDataList;
-  meta: AnalyticsSqlClickHouseJsonQueryResponseMetaList;
-  rows: number;
-  /** ClickHouse pre-limit count, or rows when unavailable. */
-  rowsBeforeLimitAtLeast: number;
-  statistics: AnalyticsSqlSqlQueryStatistics;
-}
-export type AnalyticsSqlLogExplorerQueryResponseDataItemMap = {
-  [key: string]: unknown | undefined;
-};
-/** Log Explorer query rows keyed by selected column names. */
-export type AnalyticsSqlLogExplorerQueryResponseDataList =
-  Array<AnalyticsSqlLogExplorerQueryResponseDataItemMap>;
-export interface AnalyticsSqlLogExplorerQueryResponse {
-  /** Log Explorer query rows keyed by selected column names. */
-  data: AnalyticsSqlLogExplorerQueryResponseDataList;
-  /** Number of rows in data. */
-  rows: number;
-}
-export type GetSqlResponseBody =
-  | AnalyticsSqlSqlQueryResponse
-  | AnalyticsSqlClickHouseJsonQueryResponse
-  | AnalyticsSqlLogExplorerQueryResponse;
-export type GetSqlResponse = GetSqlResponseBody;
-/** Filters to apply before aggregating results. */
-export type SummaryRequestFiltersList = Array<ArtFilter>;
-/** Specifies the column names to group results by. Requires valid columns for the target dataset. */
+export type SummaryRequestFiltersList = Array<SummaryRequestFiltersItem>;
 export type SummaryRequestGroupByList = Array<string>;
-/** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
 export type SummaryRequestStatsList = Array<string>;
 export interface SummaryRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
-  /** Dataset name to query. Examples: `access-logins`, `gateway-http`, `gateway-dns`, `gateway-http`, `shadow-it`. */
   dataset: string;
   /** Filters to apply before aggregating results. */
   filters: SummaryRequestFiltersList;
@@ -196,26 +157,32 @@ export interface SummaryRequest {
   /** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone. */
   to: string;
 }
-/** Aggregated stats for the requested time range. */
-export type SummaryResponseCurrentTotalList = Array<ArtResultValues>;
-/** Aggregated stats for the equivalent preceding time range, for trend comparison. */
-export type SummaryResponsePreviousTotalList = Array<ArtResultValues>;
+export type SummaryResponseCurrentTotalItemMap = { [key: string]: unknown | undefined };
+export type SummaryResponseCurrentTotalList = Array<SummaryResponseCurrentTotalItemMap>;
+export type SummaryResponsePreviousTotalItemMap = { [key: string]: unknown | undefined };
+export type SummaryResponsePreviousTotalList = Array<SummaryResponsePreviousTotalItemMap>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface SummaryResponse {
   /** Aggregated stats for the requested time range. */
   currentTotal: SummaryResponseCurrentTotalList;
   /** Aggregated stats for the equivalent preceding time range, for trend comparison. */
   previousTotal: SummaryResponsePreviousTotalList;
 }
-/** Filters to apply before aggregating results. */
-export type TimeseriesRequestFiltersList = Array<ArtFilter>;
-/** Specifies the column names to group results by. Requires valid columns for the target dataset. */
+export type TimeseriesRequestFiltersItemValuesItem = string | number | boolean;
+export type TimeseriesRequestFiltersItemValuesList = Array<TimeseriesRequestFiltersItemValuesItem>;
+export interface TimeseriesRequestFiltersItem {
+  /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
+  name: string;
+  /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
+  op: string;
+  /** Values to match against. Type depends on the column. */
+  values: TimeseriesRequestFiltersItemValuesList;
+}
+export type TimeseriesRequestFiltersList = Array<TimeseriesRequestFiltersItem>;
 export type TimeseriesRequestGroupByList = Array<string>;
-/** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
 export type TimeseriesRequestStatsList = Array<string>;
 export interface TimeseriesRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
-  /** Dataset name to query. Examples: `access-logins`, `gateway-http`, `gateway-dns`, `gateway-http`, `shadow-it`. */
   dataset: string;
   /** Filters to apply before aggregating results. */
   filters: TimeseriesRequestFiltersList;
@@ -223,31 +190,37 @@ export interface TimeseriesRequest {
   from: string;
   /** Specifies the column names to group results by. Requires valid columns for the target dataset. */
   groupBy: TimeseriesRequestGroupByList;
+  /** Time bucket size for grouping results. Controls the granularity of the returned time slots. */
+  resolution: string;
   /** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
   stats: TimeseriesRequestStatsList;
   /** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone. */
   to: string;
-  /** Time bucket size for grouping results. Controls the granularity of the returned time slots. */
-  resolution: string;
 }
-/** Time-bucketed result rows. Each slot contains a `time_bucket` field plus the requested stats and group-by dimensions. */
-export type TimeseriesResponseSlotsList = Array<ArtResultValues>;
+export type TimeseriesResponseSlotsItemMap = { [key: string]: unknown | undefined };
+export type TimeseriesResponseSlotsList = Array<TimeseriesResponseSlotsItemMap>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface TimeseriesResponse {
   /** The resolution used for time bucketing. */
   resolution: string;
   /** Time-bucketed result rows. Each slot contains a `time_bucket` field plus the requested stats and group-by dimensions. */
   slots: TimeseriesResponseSlotsList;
 }
-/** Filters to apply before aggregating results. */
-export type TopNRequestFiltersList = Array<ArtFilter>;
-/** Specifies the column names to group results by. Requires valid columns for the target dataset. */
+export type TopNRequestFiltersItemValuesItem = string | number | boolean;
+export type TopNRequestFiltersItemValuesList = Array<TopNRequestFiltersItemValuesItem>;
+export interface TopNRequestFiltersItem {
+  /** Specifies the column name to filter on. Requires a valid column for the target dataset (e.g. `country`, `allowed`, `appId`). */
+  name: string;
+  /** Filter operator. Common values: `eq`, `neq`, `in`, `not_in`, `gt`, `lt`, `gte`, `lte`. */
+  op: string;
+  /** Values to match against. Type depends on the column. */
+  values: TopNRequestFiltersItemValuesList;
+}
+export type TopNRequestFiltersList = Array<TopNRequestFiltersItem>;
 export type TopNRequestGroupByList = Array<string>;
-/** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
 export type TopNRequestStatsList = Array<string>;
 export interface TopNRequest {
-  /** Cloudflare account identifier. */
   accountId: string;
-  /** Dataset name to query. Examples: `access-logins`, `gateway-http`, `gateway-dns`, `gateway-http`, `shadow-it`. */
   dataset: string;
   /** Filters to apply before aggregating results. */
   filters: TopNRequestFiltersList;
@@ -255,19 +228,20 @@ export interface TopNRequest {
   from: string;
   /** Specifies the column names to group results by. Requires valid columns for the target dataset. */
   groupBy: TopNRequestGroupByList;
-  /** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
-  stats: TopNRequestStatsList;
-  /** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone. */
-  to: string;
   /** Maximum number of results to return. */
   n: number;
   /** Specifies the stat name for sorting results in descending order. Requires a valid stat for the target dataset. */
   orderBy: string;
+  /** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. `attemptsTotal`, `bytesTotal`). */
+  stats: TopNRequestStatsList;
+  /** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone. */
+  to: string;
 }
-export type TopNResponseBodyList = Array<ArtResultValues>;
-export type TopNResponse = TopNResponseBodyList;
+export type TopNResultItemMap = { [key: string]: unknown | undefined };
+export type TopNResultList = Array<TopNResultItemMap>;
+export type TopNResponse = TopNResultList;
 export type DataSecurityContentFindingsTopNError = CloudflareOpError;
-/** Top integrations by content findings Returns the top N integrations ranked by total content findings. */
+/** Returns the top N integrations ranked by total content findings. */
 export const dataSecurityContentFindingsTopN: API.OperationMethod<
   DataSecurityContentFindingsTopNRequest,
   DataSecurityContentFindingsTopNResponse,
@@ -275,7 +249,7 @@ export const dataSecurityContentFindingsTopN: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DataSecurityContentFindingsTopNRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<DataSecurityContentFindingsTopNResponse>,
+  output: __S(16, __c2, 0) as any as S.Schema<DataSecurityContentFindingsTopNResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -285,15 +259,15 @@ export const dataSecurityContentFindingsTopN: API.OperationMethod<
 }));
 
 export type DataSecurityFindingsSummaryError = CloudflareOpError;
-/** Data security findings summary Returns aggregate current-period and previous-period totals for CASB findings. */
+/** Returns aggregate current-period and previous-period totals for CASB findings. */
 export const dataSecurityFindingsSummary: API.OperationMethod<
   DataSecurityFindingsSummaryRequest,
   DataSecurityFindingsSummaryResponse,
   DataSecurityFindingsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DataSecurityFindingsSummaryRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<DataSecurityFindingsSummaryResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DataSecurityFindingsSummaryRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DataSecurityFindingsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -303,15 +277,15 @@ export const dataSecurityFindingsSummary: API.OperationMethod<
 }));
 
 export type DataSecurityFindingsTimeseriesError = CloudflareOpError;
-/** Data security findings timeseries Returns merged time-bucketed CASB findings. */
+/** Returns merged time-bucketed CASB findings. */
 export const dataSecurityFindingsTimeseries: API.OperationMethod<
   DataSecurityFindingsTimeseriesRequest,
   DataSecurityFindingsTimeseriesResponse,
   DataSecurityFindingsTimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DataSecurityFindingsTimeseriesRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<DataSecurityFindingsTimeseriesResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DataSecurityFindingsTimeseriesRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<DataSecurityFindingsTimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -320,70 +294,16 @@ export const dataSecurityFindingsTimeseries: API.OperationMethod<
   span: "DataSecurityFindingsTimeseries",
 }));
 
-export type GetLatencyError = CloudflareOpError;
-/** Argo Analytics for a zone Retrieves aggregate Argo Smart Routing analytics for a zone, including latency improvements, bandwidth savings, and routing statistics. */
-export const getLatency: API.OperationMethod<
-  GetLatencyRequest,
-  GetLatencyResponse,
-  GetLatencyError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetLatencyRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetLatencyResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetLatency",
-}));
-
-export type GetLatencyColosError = CloudflareOpError;
-/** Argo Analytics for a zone at different PoPs Retrieves Argo Smart Routing analytics broken down by geographic points of presence (PoPs). Shows latency improvements and routing efficiency per location. */
-export const getLatencyColos: API.OperationMethod<
-  GetLatencyColosRequest,
-  GetLatencyColosResponse,
-  GetLatencyColosError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetLatencyColosRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetLatencyColosResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetLatencyColos",
-}));
-
-export type GetSqlError = CloudflareOpError;
-/** Query analytics datasets Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named `param_<name>`, such as `param_status=404` for `$status`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response. */
-export const getSql: API.OperationMethod<
-  GetSqlRequest,
-  GetSqlResponse,
-  GetSqlError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetSqlRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<GetSqlResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSql",
-}));
-
 export type SummaryError = CloudflareOpError;
-/** Query analytics summary Returns aggregate summary stats for a dataset. Includes current-period and previous-period totals for trend comparison. */
+/** Returns aggregate summary stats for a dataset. Includes current-period and previous-period totals for trend comparison. */
 export const summary: API.OperationMethod<
   SummaryRequest,
   SummaryResponse,
   SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<SummaryRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<SummaryResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<SummaryRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -393,15 +313,15 @@ export const summary: API.OperationMethod<
 }));
 
 export type TimeseriesError = CloudflareOpError;
-/** Query analytics timeseries Returns time-bucketed analytics data for a dataset. Includes time slots, each containing the requested stats, group-by dimensions, and resolution-controlled bucket size (e.g. `hour`, `day`). */
+/** Returns time-bucketed analytics data for a dataset. Includes time slots, each containing the requested stats, group-by dimensions, and resolution-controlled bucket size (e.g. `hour`, `day`). */
 export const timeseries: API.OperationMethod<
   TimeseriesRequest,
   TimeseriesResponse,
   TimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<TimeseriesRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<TimeseriesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<TimeseriesRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<TimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -411,11 +331,11 @@ export const timeseries: API.OperationMethod<
 }));
 
 export type TopNError = CloudflareOpError;
-/** Query analytics top-N Returns the top N results for a dataset by a specified stat. Includes an array of result rows, each containing the requested stats and group-by dimensions. */
+/** Returns the top N results for a dataset by a specified stat. Includes an array of result rows, each containing the requested stats and group-by dimensions. */
 export const topN: API.OperationMethod<TopNRequest, TopNResponse, TopNError, CloudflareOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(224, __c14, 0) as any as S.Schema<TopNRequest>,
-    output: __S(48, __c3, 0) as any as S.Schema<TopNResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<TopNRequest>,
+    output: __S(16, __c2, 0) as any as S.Schema<TopNResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflareProtocol,
@@ -431,7 +351,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           n: S.Number,
           to: S.String,
@@ -448,44 +368,40 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([S.String, S.Number, S.Boolean]);
     case 1:
-      return S.Array(__S(16, __c1, 0));
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.String, S.Boolean, S.Number, S.Number]);
-    case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(8, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           op: S.String,
-          values: __S(33, __c2, 1),
+          values: __S(9, __c1, 1),
         }),
-      ).annotate({ identifier: "ArtFilter" });
+      ).annotate({ identifier: "DataSecurityContentFindingsTopNRequestFiltersItem" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(10, __c1, 2));
+    case 4:
+      return S.Record(S.String, S.Unknown);
+    case 5:
+      return S.Array(__S(12, __c1, 4));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(13, __c1, 5).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "DataSecurityContentFindingsTopNResponse",
+      });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(17, __c1, 1).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "DataSecurityContentFindingsTopNResponse",
-      });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           to: S.String,
         }).pipe(
@@ -498,24 +414,24 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DataSecurityFindingsSummaryRequest" });
   }
 }
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          currentTotal: __S(13, __c1, 5),
+          previousTotal: __S(13, __c1, 5),
+        }),
+      ).annotate({ identifier: "DataSecurityFindingsSummaryResponse" });
+  }
+}
 function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currentTotal: __S(17, __c1, 1),
-          previousTotal: __S(17, __c1, 1),
-        }),
-      ).annotate({ identifier: "DataSecurityFindingsSummaryResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
           to: S.String,
         }).pipe(
@@ -529,113 +445,23 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          slots: __S(13, __c1, 5),
           resolution: S.optional(S.NullOr(S.String)),
-          slots: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "DataSecurityFindingsTimeseriesResponse" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          bins: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/analytics/latency", code: 200 })),
-      ).annotate({ identifier: "GetLatencyRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "GetLatencyResponse",
-      });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/zones/{zone_id}/analytics/latency/colos", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetLatencyColosRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/analytics/sql", code: 200 })),
-      ).annotate({ identifier: "GetSqlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          abrMultiplier: S.Number.pipe(T.Body("abr_multiplier")),
-          bytesRead: S.Number.pipe(T.Body("bytes_read")),
-          elapsedMs: S.Number.pipe(T.Body("elapsed_ms")),
-          rowsRead: S.Number.pipe(T.Body("rows_read")),
-        }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryStatistics" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(17, __c1, 1),
-          rows: S.Number,
-          statistics: __S(161, __c10, 1),
-        }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryResponse" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AnalyticsSqlClickHouseJsonQueryResponseMetaItem" });
-    case 4:
-      return S.Array(__S(163, __c10, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(17, __c1, 1),
-          meta: __S(164, __c10, 4),
-          rows: S.Number,
-          rowsBeforeLimitAtLeast: S.Number.pipe(T.Body("rows_before_limit_at_least")),
-          statistics: __S(161, __c10, 1),
-        }),
-      ).annotate({ identifier: "AnalyticsSqlClickHouseJsonQueryResponse" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(17, __c1, 1),
-          rows: S.Number,
-        }),
-      ).annotate({ identifier: "AnalyticsSqlLogExplorerQueryResponse" });
-    case 7:
-      return S.Union([__S(162, __c10, 2), __S(165, __c10, 5), __S(166, __c10, 6)]);
-    case 8:
-      return S.suspend(() => __S(167, __c10, 7).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "GetSqlResponse",
-      });
-  }
-}
-function __c11(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
-          groupBy: __S(192, __c12, 0),
-          stats: __S(192, __c12, 0),
+          groupBy: __S(56, __c7, 0),
+          stats: __S(56, __c7, 0),
           to: S.String,
         }).pipe(
           T.Http({
@@ -647,25 +473,25 @@ function __c11(j: number): any {
       ).annotate({ identifier: "SummaryRequest" });
   }
 }
-function __c12(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c13(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
-          groupBy: __S(192, __c12, 0),
-          stats: __S(192, __c12, 0),
-          to: S.String,
+          groupBy: __S(56, __c7, 0),
           resolution: S.String,
+          stats: __S(56, __c7, 0),
+          to: S.String,
         }).pipe(
           T.Http({
             method: "POST",
@@ -678,25 +504,25 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resolution: S.String,
-          slots: __S(17, __c1, 1),
+          slots: __S(13, __c1, 5),
         }),
       ).annotate({ identifier: "TimeseriesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dataset: S.String.pipe(T.Label()),
-          filters: __S(35, __c2, 3),
+          filters: __S(11, __c1, 3),
           from: S.String,
-          groupBy: __S(192, __c12, 0),
-          stats: __S(192, __c12, 0),
-          to: S.String,
+          groupBy: __S(56, __c7, 0),
           n: S.Number,
           orderBy: S.String,
+          stats: __S(56, __c7, 0),
+          to: S.String,
         }).pipe(
           T.Http({
             method: "POST",

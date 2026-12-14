@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.durable_objects#WorkersNamespace/members/dispatch_namespace",
+      "path": "/shapes/com.cloudflare.durable_objects#NamespacesListResultItem/members/dispatch_namespace",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -41,7 +41,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.durable_objects#WorkersNamespace/members/preview",
+      "path": "/shapes/com.cloudflare.durable_objects#NamespacesListResultItem/members/preview",
       "value": {
         "target": "com.cloudflare.durable_objects#NamespacesListResultItemPreview",
         "traits": {

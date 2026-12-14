@@ -33,50 +33,50 @@ export interface DeleteRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
 }
-/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
-export type MonetizationMonetizationRuleCase0Scheme = "exact" | "upto";
-export interface MonetizationMonetizationRuleCase0 {
+export type DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice {
   /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
   address: string;
-  description?: string | null | undefined;
-  enabled: boolean;
   /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
   expression: string;
-  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
-  id: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
   price: string;
   /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
-  scheme: MonetizationMonetizationRuleCase0Scheme;
+  scheme: DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
 }
-/** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
-export type MonetizationMonetizationRuleCase1Scheme = "origin_controlled";
-export interface MonetizationMonetizationRuleCase1 {
+export type DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled {
   /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
   address: string;
-  description?: string | null | undefined;
-  enabled: boolean;
   /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
   expression: string;
-  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
-  id: string;
   /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
-  scheme: MonetizationMonetizationRuleCase1Scheme;
+  scheme: DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
 }
-export type MonetizationMonetizationRule =
-  | MonetizationMonetizationRuleCase0
-  | MonetizationMonetizationRuleCase1;
-/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
-export type DeleteRuleResponseRulesList = Array<MonetizationMonetizationRule>;
+export type DeleteRuleResponseRulesItem =
+  | DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice
+  | DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled;
+export type DeleteRuleResponseRulesList = Array<DeleteRuleResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteRuleResponse {
   /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
   rules: DeleteRuleResponseRulesList;
 }
-/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted. */
-export type MonetizationMonetizationScheme = "exact" | "upto" | "origin_controlled";
+export type EditRuleRequestScheme = "exact" | "upto" | "origin_controlled";
 export interface EditRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
-  /** The unique ID of the payment rule. */
   ruleId: string;
   /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The effective address must pass wallet screening whenever the rule is patched. */
   address?: string | undefined;
@@ -84,11 +84,47 @@ export interface EditRuleRequest {
   enabled?: boolean | undefined;
   /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
   expression?: string | undefined;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
   price?: string | undefined;
-  scheme?: MonetizationMonetizationScheme | (string & {}) | undefined;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted. */
+  scheme?: EditRuleRequestScheme | (string & {}) | undefined;
 }
-/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
-export type EditRuleResponseRulesList = Array<MonetizationMonetizationRule>;
+export type EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type EditRuleResponseRulesItem =
+  | EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice
+  | EditRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled;
+export type EditRuleResponseRulesList = Array<EditRuleResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface EditRuleResponse {
   /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
   rules: EditRuleResponseRulesList;
@@ -97,8 +133,42 @@ export interface GetRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
 }
-/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
-export type GetRuleResponseRulesList = Array<MonetizationMonetizationRule>;
+export type GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type GetRuleResponseRulesItem =
+  | GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice
+  | GetRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled;
+export type GetRuleResponseRulesList = Array<GetRuleResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetRuleResponse {
   /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
   rules: GetRuleResponseRulesList;
@@ -106,11 +176,44 @@ export interface GetRuleResponse {
 export interface RulesDeleteRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
-  /** The unique ID of the payment rule. */
   ruleId: string;
 }
-/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
-export type RulesDeleteRuleResponseRulesList = Array<MonetizationMonetizationRule>;
+export type RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type RulesDeleteRuleResponseRulesItem =
+  | RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice
+  | RulesDeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled;
+export type RulesDeleteRuleResponseRulesList = Array<RulesDeleteRuleResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface RulesDeleteRuleResponse {
   /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
   rules: RulesDeleteRuleResponseRulesList;
@@ -118,60 +221,124 @@ export interface RulesDeleteRuleResponse {
 export interface RulesGetRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
-  /** The unique ID of the payment rule. */
   ruleId: string;
 }
-export type RulesGetRuleResponse = MonetizationMonetizationRule;
-/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
-export type MonetizationMonetizationRuleInputFixedPriceScheme = "exact" | "upto";
-/** Payment rule with a fixed price set at configuration time. */
-export interface MonetizationMonetizationRuleInputFixedPrice {
+export type RulesGetRuleResultMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface RulesGetRuleResultMonetizationRulesMonetizationRuleInputFixedPrice {
   /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
   address: string;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
   /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
   expression: string;
-  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
-  id?: string | undefined;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
   price: string;
   /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
-  scheme: MonetizationMonetizationRuleInputFixedPriceScheme | (string & {});
+  scheme: RulesGetRuleResultMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
 }
-/** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
-export type MonetizationMonetizationRuleInputOriginControlledScheme = "origin_controlled";
-/** Payment rule whose price the origin server sets dynamically. The rule carries no price and the price field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. */
-export interface MonetizationMonetizationRuleInputOriginControlled {
+export type RulesGetRuleResultMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface RulesGetRuleResultMonetizationRulesMonetizationRuleInputOriginControlled {
   /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
   address: string;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
   /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
   expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: RulesGetRuleResultMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type RulesGetRuleResult =
+  | RulesGetRuleResultMonetizationRulesMonetizationRuleInputFixedPrice
+  | RulesGetRuleResultMonetizationRulesMonetizationRuleInputOriginControlled;
+export type RulesGetRuleResponse = RulesGetRuleResult;
+export type UpdateRuleRequestRulesItemMonetizationRuleInputFixedPriceScheme = "exact" | "upto";
+export interface UpdateRuleRequestRulesItemMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: UpdateRuleRequestRulesItemMonetizationRuleInputFixedPriceScheme | (string & {});
   /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
   id?: string | undefined;
-  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
-  scheme: MonetizationMonetizationRuleInputOriginControlledScheme;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
 }
-export type MonetizationMonetizationRuleInput =
-  | MonetizationMonetizationRuleInputFixedPrice
-  | MonetizationMonetizationRuleInputOriginControlled;
-/** Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment. */
-export type UpdateRuleRequestRulesList = Array<MonetizationMonetizationRuleInput>;
+export type UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | undefined;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
+}
+export type UpdateRuleRequestRulesItem =
+  | UpdateRuleRequestRulesItemMonetizationRuleInputFixedPrice
+  | UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlled;
+export type UpdateRuleRequestRulesList = Array<UpdateRuleRequestRulesItem>;
 export interface UpdateRuleRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment. */
   rules: UpdateRuleRequestRulesList;
 }
-/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
-export type UpdateRuleResponseRulesList = Array<MonetizationMonetizationRule>;
+export type UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme =
+  | "exact"
+  | "upto";
+export interface UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPriceScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme =
+  "origin_controlled";
+export interface UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlledScheme;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | null | undefined;
+  description?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+}
+export type UpdateRuleResponseRulesItem =
+  | UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice
+  | UpdateRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled;
+export type UpdateRuleResponseRulesList = Array<UpdateRuleResponseRulesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateRuleResponse {
   /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
   rules: UpdateRuleResponseRulesList;
 }
 export type DeleteRuleError = CloudflareOpError;
-/** Delete all payment rules Removes every Payment Required rule from the zone. Any rules the service does not own are preserved. Deleting a zone with no payment rules is a no-op. Returns the resulting (empty) rule collection. */
+/** Removes every Payment Required rule from the zone. Any rules the service does not own are preserved. Deleting a zone with no payment rules is a no-op. Returns the resulting (empty) rule collection. */
 export const deleteRule: API.OperationMethod<
   DeleteRuleRequest,
   DeleteRuleResponse,
@@ -189,7 +356,7 @@ export const deleteRule: API.OperationMethod<
 }));
 
 export type EditRuleError = CloudflareOpError;
-/** Update a payment rule Applies a partial update to a single Payment Required rule. Only the fields present in the request body are changed; omitted fields keep their current values. Returns the full resulting rule collection. */
+/** Applies a partial update to a single Payment Required rule. Only the fields present in the request body are changed; omitted fields keep their current values. Returns the full resulting rule collection. */
 export const editRule: API.OperationMethod<
   EditRuleRequest,
   EditRuleResponse,
@@ -207,7 +374,7 @@ export const editRule: API.OperationMethod<
 }));
 
 export type GetRuleError = CloudflareOpError;
-/** List payment rules Returns the currently deployed Payment Required rules for a zone. A zone with no Payment Required ruleset returns 404. */
+/** Returns the currently deployed Payment Required rules for a zone. A zone with no Payment Required ruleset returns 404. */
 export const getRule: API.OperationMethod<
   GetRuleRequest,
   GetRuleResponse,
@@ -225,7 +392,7 @@ export const getRule: API.OperationMethod<
 }));
 
 export type RulesDeleteRuleError = CloudflareOpError;
-/** Delete a payment rule Removes a single Payment Required rule identified by its ID. Every other rule is preserved. Returns the resulting rule collection. */
+/** Removes a single Payment Required rule identified by its ID. Every other rule is preserved. Returns the resulting rule collection. */
 export const rulesDeleteRule: API.OperationMethod<
   RulesDeleteRuleRequest,
   RulesDeleteRuleResponse,
@@ -243,7 +410,7 @@ export const rulesDeleteRule: API.OperationMethod<
 }));
 
 export type RulesGetRuleError = CloudflareOpError;
-/** Get a payment rule Returns a single Payment Required rule identified by its ID. */
+/** Returns a single Payment Required rule identified by its ID. */
 export const rulesGetRule: API.OperationMethod<
   RulesGetRuleRequest,
   RulesGetRuleResponse,
@@ -261,7 +428,7 @@ export const rulesGetRule: API.OperationMethod<
 }));
 
 export type UpdateRuleError = CloudflareOpError;
-/** Deploy payment ruleset Replaces the zone's Payment Required ruleset with the submitted desired state. Submit an empty rules array to clear all payment rules. */
+/** Replaces the zone's Payment Required ruleset with the submitted desired state. Submit an empty rules array to clear all payment rules. */
 export const updateRule: API.OperationMethod<
   UpdateRuleRequest,
   UpdateRuleResponse,
@@ -297,25 +464,30 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
           expression: S.String,
-          id: S.String,
           price: S.String,
           scheme: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "MonetizationMonetizationRuleCase0" });
+      ).annotate({
+        identifier: "DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputFixedPrice",
+      });
     case 1:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
           expression: S.String,
-          id: S.String,
           scheme: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "MonetizationMonetizationRuleCase1" });
+      ).annotate({
+        identifier:
+          "DeleteRuleResponseRulesItemMonetizationRulesMonetizationRuleInputOriginControlled",
+      });
     case 2:
       return S.Union([__S(8, __c1, 0), __S(9, __c1, 1)]);
   }
@@ -409,25 +581,25 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
           expression: S.String,
-          id: S.optional(S.String),
           price: S.String,
           scheme: S.String,
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "MonetizationMonetizationRuleInputFixedPrice" });
+      ).annotate({ identifier: "UpdateRuleRequestRulesItemMonetizationRuleInputFixedPrice" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
+          expression: S.String,
+          scheme: S.String,
+          id: S.optional(S.String),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          expression: S.String,
-          id: S.optional(S.String),
-          scheme: S.String,
         }),
-      ).annotate({ identifier: "MonetizationMonetizationRuleInputOriginControlled" });
+      ).annotate({ identifier: "UpdateRuleRequestRulesItemMonetizationRuleInputOriginControlled" });
     case 2:
       return S.Union([__S(56, __c7, 0), __S(57, __c7, 1)]);
     case 3:

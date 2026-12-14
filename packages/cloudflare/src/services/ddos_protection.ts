@@ -169,7 +169,7 @@ export class TcpFlowProtectionRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface AdvancedDdosProtectionNewPrefix {
+export interface AdvancedTcpProtectionPrefixesBulkCreateRequestBodyItem {
   /** A comment describing the prefix. */
   comment: string;
   /** Whether to exclude the prefix from protection. */
@@ -177,76 +177,67 @@ export interface AdvancedDdosProtectionNewPrefix {
   /** The prefix to add in CIDR format. */
   prefix: string;
 }
-export type BulkCreateAdvancedTcpProtectionPrefixesRequestBodyList =
-  Array<AdvancedDdosProtectionNewPrefix>;
+export type AdvancedTcpProtectionPrefixesBulkCreateRequestBodyList =
+  Array<AdvancedTcpProtectionPrefixesBulkCreateRequestBodyItem>;
 export interface BulkCreateAdvancedTcpProtectionPrefixesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  body: BulkCreateAdvancedTcpProtectionPrefixesRequestBodyList;
+  body: AdvancedTcpProtectionPrefixesBulkCreateRequestBodyList;
 }
-export interface AdvancedDdosProtectionPrefix {
+export interface AdvancedTcpProtectionPrefixesBulkCreateResultItem {
+  /** The unique ID of the prefix. */
+  id: string;
   /** A comment describing the prefix. */
   comment: string;
   /** The creation timestamp of the prefix. */
   createdOn: string;
   /** Whether to exclude the prefix from protection. */
   excluded: boolean;
-  /** The unique ID of the prefix. */
-  id: string;
   /** The last modification timestamp of the prefix. */
   modifiedOn: string;
   /** The prefix in CIDR format. */
   prefix: string;
 }
-export type BulkCreateAdvancedTcpProtectionPrefixesResponseBodyList =
-  Array<AdvancedDdosProtectionPrefix>;
+export type AdvancedTcpProtectionPrefixesBulkCreateResultList =
+  Array<AdvancedTcpProtectionPrefixesBulkCreateResultItem>;
 export interface BulkCreateAdvancedTcpProtectionPrefixesResponse {
-  result: BulkCreateAdvancedTcpProtectionPrefixesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionPrefixesBulkCreateResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface BulkDeleteAdvancedTcpProtectionAllowlistsRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
-export interface AdvancedDdosProtectionMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface AdvancedDdosProtectionMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: AdvancedDdosProtectionMessagesItemSource | null | undefined;
-}
-export type AdvancedDdosProtectionMessages = Array<AdvancedDdosProtectionMessagesItem>;
-export interface AdvancedDdosProtectionApiResponseCommon {
-  errors: AdvancedDdosProtectionMessages;
-  messages: AdvancedDdosProtectionMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
+export interface BulkDeleteAdvancedTcpProtectionAllowlistsResponse {}
 export interface BulkDeleteAdvancedTcpProtectionPrefixesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
+export interface BulkDeleteAdvancedTcpProtectionPrefixesResponse {}
 export interface BulkDeleteAdvancedTcpProtectionSynProtectionFiltersRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
+export interface BulkDeleteAdvancedTcpProtectionSynProtectionFiltersResponse {}
 export interface BulkDeleteAdvancedTcpProtectionSynProtectionRulesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
+export interface BulkDeleteAdvancedTcpProtectionSynProtectionRulesResponse {}
 export interface BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
+export interface BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersResponse {}
 export interface BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
 }
+export interface BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesResponse {}
 export interface CreateAdvancedTcpProtectionAllowlistRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** An comment describing the allowlist prefix. */
   comment: string;
@@ -255,22 +246,23 @@ export interface CreateAdvancedTcpProtectionAllowlistRequest {
   /** The allowlist prefix to add in CIDR format. */
   prefix: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionAllowlistResponse {
+  /** The unique ID of the allowlist prefix. */
+  id: string;
   /** An optional comment describing the allowlist prefix. */
   comment: string;
   /** The creation timestamp of the allowlist prefix. */
   createdOn: string;
   /** Whether to enable the allowlist prefix into effect. Defaults to false. */
   enabled: boolean;
-  /** The unique ID of the allowlist prefix. */
-  id: string;
   /** The last modification timestamp of the allowlist prefix. */
   modifiedOn: string;
   /** The allowlist prefix in CIDR format. */
   prefix: string;
 }
 export interface CreateAdvancedTcpProtectionPrefixRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** A comment describing the prefix. */
   comment: string;
@@ -279,47 +271,47 @@ export interface CreateAdvancedTcpProtectionPrefixRequest {
   /** The prefix to add in CIDR format. */
   prefix: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionPrefixResponse {
+  /** The unique ID of the prefix. */
+  id: string;
   /** A comment describing the prefix. */
   comment: string;
   /** The creation timestamp of the prefix. */
   createdOn: string;
   /** Whether to exclude the prefix from protection. */
   excluded: boolean;
-  /** The unique ID of the prefix. */
-  id: string;
   /** The last modification timestamp of the prefix. */
   modifiedOn: string;
   /** The prefix in CIDR format. */
   prefix: string;
 }
 export interface CreateAdvancedTcpProtectionSynProtectionFilterRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** The filter expression. */
   expression: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionSynProtectionFilterResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface CreateAdvancedTcpProtectionSynProtectionRuleRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
-  /** The type of mitigation. Must be one of 'challenge' or 'retransmit'. Optional. Defaults to 'challenge'. */
-  mitigationType?: string | undefined;
   /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
@@ -328,14 +320,17 @@ export interface CreateAdvancedTcpProtectionSynProtectionRuleRequest {
   rateSensitivity: string;
   /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
+  /** The type of mitigation. Must be one of 'challenge' or 'retransmit'. Optional. Defaults to 'challenge'. */
+  mitigationType?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionSynProtectionRuleResponse {
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the SYN Protection rule. */
   createdOn: string;
-  /** The unique ID of the SYN Protection rule. */
-  id: string;
   /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
   mitigationType: string;
   /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
@@ -350,27 +345,28 @@ export interface CreateAdvancedTcpProtectionSynProtectionRuleResponse {
   scope: string;
 }
 export interface CreateAdvancedTcpProtectionTcpFlowProtectionFilterRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** The filter expression. */
   expression: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionTcpFlowProtectionFilterResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface CreateAdvancedTcpProtectionTcpFlowProtectionRuleRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
@@ -383,13 +379,14 @@ export interface CreateAdvancedTcpProtectionTcpFlowProtectionRuleRequest {
   /** The scope for the TCP Flow Protection rule. */
   scope: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateAdvancedTcpProtectionTcpFlowProtectionRuleResponse {
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the TCP Flow Protection rule. */
   createdOn: string;
-  /** The unique ID of the TCP Flow Protection rule. */
-  id: string;
   /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the TCP Flow Protection rule. */
@@ -402,119 +399,130 @@ export interface CreateAdvancedTcpProtectionTcpFlowProtectionRuleResponse {
   scope: string;
 }
 export interface DeleteAdvancedTcpProtectionAllowlistItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the allowlist prefix to delete. */
+  /** UUID. */
   prefixId: string;
 }
+export interface DeleteAdvancedTcpProtectionAllowlistItemResponse {}
 export interface DeleteAdvancedTcpProtectionPrefixItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the prefix to delete. */
+  /** UUID. */
   prefixId: string;
 }
+export interface DeleteAdvancedTcpProtectionPrefixItemResponse {}
 export interface DeleteAdvancedTcpProtectionSynProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to delete. */
+  /** UUID. */
   filterId: string;
 }
+export interface DeleteAdvancedTcpProtectionSynProtectionFilterItemResponse {}
 export interface DeleteAdvancedTcpProtectionSynProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the SYN Protection rule to delete. */
+  /** UUID. */
   ruleId: string;
 }
+export interface DeleteAdvancedTcpProtectionSynProtectionRuleItemResponse {}
 export interface DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to delete. */
+  /** UUID. */
   filterId: string;
 }
+export interface DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse {}
 export interface DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the TCP Flow Protection rule to delete. */
+  /** UUID. */
   ruleId: string;
 }
+export interface DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse {}
 export interface GetAdvancedTcpProtectionAllowlistItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the allowlist prefix. */
+  /** UUID. */
   prefixId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionAllowlistItemResponse {
+  /** The unique ID of the allowlist prefix. */
+  id: string;
   /** An optional comment describing the allowlist prefix. */
   comment: string;
   /** The creation timestamp of the allowlist prefix. */
   createdOn: string;
   /** Whether to enable the allowlist prefix into effect. Defaults to false. */
   enabled: boolean;
-  /** The unique ID of the allowlist prefix. */
-  id: string;
   /** The last modification timestamp of the allowlist prefix. */
   modifiedOn: string;
   /** The allowlist prefix in CIDR format. */
   prefix: string;
 }
 export interface GetAdvancedTcpProtectionPrefixItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the prefix. */
+  /** UUID. */
   prefixId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionPrefixItemResponse {
+  /** The unique ID of the prefix. */
+  id: string;
   /** A comment describing the prefix. */
   comment: string;
   /** The creation timestamp of the prefix. */
   createdOn: string;
   /** Whether to exclude the prefix from protection. */
   excluded: boolean;
-  /** The unique ID of the prefix. */
-  id: string;
   /** The last modification timestamp of the prefix. */
   modifiedOn: string;
   /** The prefix in CIDR format. */
   prefix: string;
 }
 export interface GetAdvancedTcpProtectionStatusRequest {
-  /** The account ID. */
+  /** Identifier. */
   accountId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionStatusResponse {
   enabled: boolean;
 }
 export interface GetAdvancedTcpProtectionSynProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to retrieve. */
+  /** UUID. */
   filterId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionSynProtectionFilterItemResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface GetAdvancedTcpProtectionSynProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the SYN Protection rule. */
+  /** UUID. */
   ruleId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionSynProtectionRuleItemResponse {
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the SYN Protection rule. */
   createdOn: string;
-  /** The unique ID of the SYN Protection rule. */
-  id: string;
   /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
   mitigationType: string;
   /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
@@ -529,36 +537,38 @@ export interface GetAdvancedTcpProtectionSynProtectionRuleItemResponse {
   scope: string;
 }
 export interface GetAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to retrieve. */
+  /** UUID. */
   filterId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface GetAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the TCP Flow Protection rule. */
+  /** UUID. */
   ruleId: string;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse {
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the TCP Flow Protection rule. */
   createdOn: string;
-  /** The unique ID of the TCP Flow Protection rule. */
-  id: string;
   /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the TCP Flow Protection rule. */
@@ -571,108 +581,114 @@ export interface GetAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse {
   scope: string;
 }
 export interface ListAdvancedTcpProtectionAllowlistsRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export interface AdvancedDdosProtectionInfraPrefix {
+export interface AdvancedTcpProtectionAllowlistListResultItem {
+  /** The unique ID of the allowlist prefix. */
+  id: string;
   /** An optional comment describing the allowlist prefix. */
   comment: string;
   /** The creation timestamp of the allowlist prefix. */
   createdOn: string;
   /** Whether to enable the allowlist prefix into effect. Defaults to false. */
   enabled: boolean;
-  /** The unique ID of the allowlist prefix. */
-  id: string;
   /** The last modification timestamp of the allowlist prefix. */
   modifiedOn: string;
   /** The allowlist prefix in CIDR format. */
   prefix: string;
 }
-export type ListAdvancedTcpProtectionAllowlistsResponseBodyList =
-  Array<AdvancedDdosProtectionInfraPrefix>;
+export type AdvancedTcpProtectionAllowlistListResultList =
+  Array<AdvancedTcpProtectionAllowlistListResultItem>;
 export interface ListAdvancedTcpProtectionAllowlistsResponse {
-  result: ListAdvancedTcpProtectionAllowlistsResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionAllowlistListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAdvancedTcpProtectionPrefixesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export type ListAdvancedTcpProtectionPrefixesResponseBodyList = Array<AdvancedDdosProtectionPrefix>;
+export type AdvancedTcpProtectionPrefixesListResultItem =
+  AdvancedTcpProtectionPrefixesBulkCreateResultItem;
+export type AdvancedTcpProtectionPrefixesListResultList =
+  Array<AdvancedTcpProtectionPrefixesBulkCreateResultItem>;
 export interface ListAdvancedTcpProtectionPrefixesResponse {
-  result: ListAdvancedTcpProtectionPrefixesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionPrefixesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAdvancedTcpProtectionSynProtectionFiltersRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
   /** The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'. */
   mode?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export interface AdvancedDdosProtectionExpressionFilter {
+export interface AdvancedTcpProtectionSynProtectionFiltersListResultItem {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
-export type ListAdvancedTcpProtectionSynProtectionFiltersResponseBodyList =
-  Array<AdvancedDdosProtectionExpressionFilter>;
+export type AdvancedTcpProtectionSynProtectionFiltersListResultList =
+  Array<AdvancedTcpProtectionSynProtectionFiltersListResultItem>;
 export interface ListAdvancedTcpProtectionSynProtectionFiltersResponse {
-  result: ListAdvancedTcpProtectionSynProtectionFiltersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionSynProtectionFiltersListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAdvancedTcpProtectionSynProtectionRulesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export interface AdvancedDdosProtectionSynProtectionRule {
+export interface AdvancedTcpProtectionSynProtectionRulesListResultItem {
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the SYN Protection rule. */
   createdOn: string;
-  /** The unique ID of the SYN Protection rule. */
-  id: string;
   /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
   mitigationType: string;
   /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
@@ -686,53 +702,57 @@ export interface AdvancedDdosProtectionSynProtectionRule {
   /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
-export type ListAdvancedTcpProtectionSynProtectionRulesResponseBodyList =
-  Array<AdvancedDdosProtectionSynProtectionRule>;
+export type AdvancedTcpProtectionSynProtectionRulesListResultList =
+  Array<AdvancedTcpProtectionSynProtectionRulesListResultItem>;
 export interface ListAdvancedTcpProtectionSynProtectionRulesResponse {
-  result: ListAdvancedTcpProtectionSynProtectionRulesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionSynProtectionRulesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAdvancedTcpProtectionTcpFlowProtectionFiltersRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
   /** The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'. */
   mode?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export type ListAdvancedTcpProtectionTcpFlowProtectionFiltersResponseBodyList =
-  Array<AdvancedDdosProtectionExpressionFilter>;
+export type AdvancedTcpProtectionTcpFlowProtectionFiltersListResultItem =
+  AdvancedTcpProtectionSynProtectionFiltersListResultItem;
+export type AdvancedTcpProtectionTcpFlowProtectionFiltersListResultList =
+  Array<AdvancedTcpProtectionSynProtectionFiltersListResultItem>;
 export interface ListAdvancedTcpProtectionTcpFlowProtectionFiltersResponse {
-  result: ListAdvancedTcpProtectionTcpFlowProtectionFiltersResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionTcpFlowProtectionFiltersListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListAdvancedTcpProtectionTcpFlowProtectionRulesRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
   /** The page number for pagination. Defaults to 1. */
   page?: number | undefined;
   /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
   perPage?: number | undefined;
-  /** The field to order by. Defaults to 'prefix'. */
-  order?: string | undefined;
-  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
-  direction?: string | undefined;
 }
-export interface AdvancedDdosProtectionTcpFlowProtectionRule {
+export interface AdvancedTcpProtectionTcpFlowProtectionRulesListResultItem {
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the TCP Flow Protection rule. */
   createdOn: string;
-  /** The unique ID of the TCP Flow Protection rule. */
-  id: string;
   /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the TCP Flow Protection rule. */
@@ -744,96 +764,101 @@ export interface AdvancedDdosProtectionTcpFlowProtectionRule {
   /** The scope for the TCP Flow Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
-export type ListAdvancedTcpProtectionTcpFlowProtectionRulesResponseBodyList =
-  Array<AdvancedDdosProtectionTcpFlowProtectionRule>;
+export type AdvancedTcpProtectionTcpFlowProtectionRulesListResultList =
+  Array<AdvancedTcpProtectionTcpFlowProtectionRulesListResultItem>;
 export interface ListAdvancedTcpProtectionTcpFlowProtectionRulesResponse {
-  result: ListAdvancedTcpProtectionTcpFlowProtectionRulesResponseBodyList;
+  /** The unwrapped `result` payload of the v4 response envelope. */
+  result: AdvancedTcpProtectionTcpFlowProtectionRulesListResultList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface PatchAdvancedTcpProtectionAllowlistItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the allowlist prefix to update. */
+  /** UUID. */
   prefixId: string;
   /** A comment describing the allowlist prefix. Optional. */
   comment?: string | undefined;
   /** Whether to enable the allowlist prefix into effect. Optional. */
   enabled?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionAllowlistItemResponse {
+  /** The unique ID of the allowlist prefix. */
+  id: string;
   /** An optional comment describing the allowlist prefix. */
   comment: string;
   /** The creation timestamp of the allowlist prefix. */
   createdOn: string;
   /** Whether to enable the allowlist prefix into effect. Defaults to false. */
   enabled: boolean;
-  /** The unique ID of the allowlist prefix. */
-  id: string;
   /** The last modification timestamp of the allowlist prefix. */
   modifiedOn: string;
   /** The allowlist prefix in CIDR format. */
   prefix: string;
 }
 export interface PatchAdvancedTcpProtectionPrefixItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the prefix to update. */
+  /** UUID. */
   prefixId: string;
   /** A new comment for the prefix. Optional. */
   comment?: string | undefined;
   /** Whether to exclude the prefix from protection. Optional. */
   excluded?: boolean | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionPrefixItemResponse {
+  /** The unique ID of the prefix. */
+  id: string;
   /** A comment describing the prefix. */
   comment: string;
   /** The creation timestamp of the prefix. */
   createdOn: string;
   /** Whether to exclude the prefix from protection. */
   excluded: boolean;
-  /** The unique ID of the prefix. */
-  id: string;
   /** The last modification timestamp of the prefix. */
   modifiedOn: string;
   /** The prefix in CIDR format. */
   prefix: string;
 }
 export interface PatchAdvancedTcpProtectionStatusRequest {
-  /** The account ID. */
+  /** Identifier. */
   accountId: string;
   /** Enables or disables protection. */
   enabled: boolean;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionStatusResponse {
   enabled: boolean;
 }
 export interface PatchAdvancedTcpProtectionSynProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to update. */
+  /** UUID. */
   filterId: string;
   /** The new filter expression. Optional. */
   expression?: string | undefined;
   /** The new mode for the filter. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionSynProtectionFilterItemResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface PatchAdvancedTcpProtectionSynProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the SYN Protection rule to update. */
+  /** UUID. */
   ruleId: string;
   /** The new burst sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity?: string | undefined;
@@ -844,13 +869,14 @@ export interface PatchAdvancedTcpProtectionSynProtectionRuleItemRequest {
   /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
   rateSensitivity?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionSynProtectionRuleItemResponse {
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the SYN Protection rule. */
   createdOn: string;
-  /** The unique ID of the SYN Protection rule. */
-  id: string;
   /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
   mitigationType: string;
   /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
@@ -865,31 +891,32 @@ export interface PatchAdvancedTcpProtectionSynProtectionRuleItemResponse {
   scope: string;
 }
 export interface PatchAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the filter to update. */
+  /** UUID. */
   filterId: string;
   /** The new filter expression. Optional. */
   expression?: string | undefined;
   /** The new mode for the filter. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse {
+  /** The unique ID of the expression filter. */
+  id: string;
   /** The creation timestamp of the expression filter. */
   createdOn: string;
   /** The filter expression. */
   expression: string;
-  /** The unique ID of the expression filter. */
-  id: string;
   /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the expression filter. */
   modifiedOn: string;
 }
 export interface PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest {
-  /** The ID of the account. */
+  /** Identifier. */
   accountId: string;
-  /** The UUID of the TCP Flow Protection rule to update. */
+  /** UUID. */
   ruleId: string;
   /** The new burst sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity?: string | undefined;
@@ -898,13 +925,14 @@ export interface PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest {
   /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
   rateSensitivity?: string | undefined;
 }
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse {
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
   burstSensitivity: string;
   /** The creation timestamp of the TCP Flow Protection rule. */
   createdOn: string;
-  /** The unique ID of the TCP Flow Protection rule. */
-  id: string;
   /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
   mode: string;
   /** The last modification timestamp of the TCP Flow Protection rule. */
@@ -917,13 +945,13 @@ export interface PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse {
   scope: string;
 }
 export type BulkCreateAdvancedTcpProtectionPrefixesError = CloudflareOpError;
-/** Create multiple prefixes. Create multiple prefixes for an account. */
+/** Create multiple prefixes for an account. */
 export const bulkCreateAdvancedTcpProtectionPrefixes: API.PaginatedOperationMethod<
   BulkCreateAdvancedTcpProtectionPrefixesRequest,
   BulkCreateAdvancedTcpProtectionPrefixesResponse,
   BulkCreateAdvancedTcpProtectionPrefixesError,
   CloudflareOpContext,
-  AdvancedDdosProtectionPrefix
+  AdvancedTcpProtectionPrefixesBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(174, __c43, 2) as any as S.Schema<BulkCreateAdvancedTcpProtectionPrefixesRequest>,
@@ -940,15 +968,15 @@ export const bulkCreateAdvancedTcpProtectionPrefixes: API.PaginatedOperationMeth
 ) as any;
 
 export type BulkDeleteAdvancedTcpProtectionAllowlistsError = CloudflareOpError;
-/** Delete all allowlist prefixes. Delete all allowlist prefixes for an account. */
+/** Delete all allowlist prefixes for an account. */
 export const bulkDeleteAdvancedTcpProtectionAllowlists: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionAllowlistsRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionAllowlistsResponse,
   BulkDeleteAdvancedTcpProtectionAllowlistsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(180, __c45, 0) as any as S.Schema<BulkDeleteAdvancedTcpProtectionAllowlistsRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(184, __c46, 0) as any as S.Schema<BulkDeleteAdvancedTcpProtectionAllowlistsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -958,15 +986,15 @@ export const bulkDeleteAdvancedTcpProtectionAllowlists: API.OperationMethod<
 }));
 
 export type BulkDeleteAdvancedTcpProtectionPrefixesError = CloudflareOpError;
-/** Delete all prefixes. Delete all prefixes for an account. */
+/** Delete all prefixes for an account. */
 export const bulkDeleteAdvancedTcpProtectionPrefixes: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionPrefixesRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionPrefixesResponse,
   BulkDeleteAdvancedTcpProtectionPrefixesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(188, __c47, 0) as any as S.Schema<BulkDeleteAdvancedTcpProtectionPrefixesRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(184, __c46, 0) as any as S.Schema<BulkDeleteAdvancedTcpProtectionPrefixesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -976,10 +1004,10 @@ export const bulkDeleteAdvancedTcpProtectionPrefixes: API.OperationMethod<
 }));
 
 export type BulkDeleteAdvancedTcpProtectionSynProtectionFiltersError = CloudflareOpError;
-/** Delete all SYN Protection filters. Delete all SYN Protection filters for an account. */
+/** Delete all SYN Protection filters for an account. */
 export const bulkDeleteAdvancedTcpProtectionSynProtectionFilters: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionSynProtectionFiltersRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionSynProtectionFiltersResponse,
   BulkDeleteAdvancedTcpProtectionSynProtectionFiltersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -988,7 +1016,11 @@ export const bulkDeleteAdvancedTcpProtectionSynProtectionFilters: API.OperationM
     __c0,
     0,
   ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionSynProtectionFiltersRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionSynProtectionFiltersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -998,10 +1030,10 @@ export const bulkDeleteAdvancedTcpProtectionSynProtectionFilters: API.OperationM
 }));
 
 export type BulkDeleteAdvancedTcpProtectionSynProtectionRulesError = CloudflareOpError;
-/** Delete all SYN Protection rules. Delete all SYN Protection rules for an account. */
+/** Delete all SYN Protection rules for an account. */
 export const bulkDeleteAdvancedTcpProtectionSynProtectionRules: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionSynProtectionRulesRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionSynProtectionRulesResponse,
   BulkDeleteAdvancedTcpProtectionSynProtectionRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1010,7 +1042,11 @@ export const bulkDeleteAdvancedTcpProtectionSynProtectionRules: API.OperationMet
     __c1,
     0,
   ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionSynProtectionRulesRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionSynProtectionRulesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1020,10 +1056,10 @@ export const bulkDeleteAdvancedTcpProtectionSynProtectionRules: API.OperationMet
 }));
 
 export type BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersError = CloudflareOpError;
-/** Delete all TCP Flow Protection filters. Delete all TCP Flow Protection filters for an account. */
+/** Delete all TCP Flow Protection filters for an account. */
 export const bulkDeleteAdvancedTcpProtectionTcpFlowProtectionFilters: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersResponse,
   BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1032,7 +1068,11 @@ export const bulkDeleteAdvancedTcpProtectionTcpFlowProtectionFilters: API.Operat
     __c2,
     0,
   ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionTcpFlowProtectionFiltersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1042,10 +1082,10 @@ export const bulkDeleteAdvancedTcpProtectionTcpFlowProtectionFilters: API.Operat
 }));
 
 export type BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesError = CloudflareOpError;
-/** Delete all TCP Flow Protection rules. Delete all TCP Flow Protection rules for an account. */
+/** Delete all TCP Flow Protection rules for an account. */
 export const bulkDeleteAdvancedTcpProtectionTcpFlowProtectionRules: API.OperationMethod<
   BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesResponse,
   BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1054,7 +1094,11 @@ export const bulkDeleteAdvancedTcpProtectionTcpFlowProtectionRules: API.Operatio
     __c3,
     0,
   ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionTcpFlowProtectionRulesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1067,7 +1111,7 @@ export type CreateAdvancedTcpProtectionAllowlistError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create allowlist prefix. Create an allowlist prefix for an account. */
+/** Create an allowlist prefix for an account. */
 export const createAdvancedTcpProtectionAllowlist: API.OperationMethod<
   CreateAdvancedTcpProtectionAllowlistRequest,
   CreateAdvancedTcpProtectionAllowlistResponse,
@@ -1085,7 +1129,7 @@ export const createAdvancedTcpProtectionAllowlist: API.OperationMethod<
 }));
 
 export type CreateAdvancedTcpProtectionPrefixError = CloudflareOpError;
-/** Create prefix. Create a prefix for an account. */
+/** Create a prefix for an account. */
 export const createAdvancedTcpProtectionPrefix: API.OperationMethod<
   CreateAdvancedTcpProtectionPrefixRequest,
   CreateAdvancedTcpProtectionPrefixResponse,
@@ -1106,7 +1150,7 @@ export type CreateAdvancedTcpProtectionSynProtectionFilterError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create a SYN Protection filter. Create a SYN Protection filter for an account. */
+/** Create a SYN Protection filter for an account. */
 export const createAdvancedTcpProtectionSynProtectionFilter: API.OperationMethod<
   CreateAdvancedTcpProtectionSynProtectionFilterRequest,
   CreateAdvancedTcpProtectionSynProtectionFilterResponse,
@@ -1131,7 +1175,7 @@ export type CreateAdvancedTcpProtectionSynProtectionRuleError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create SYN Protection rule. Create a SYN Protection rule for an account. */
+/** Create a SYN Protection rule for an account. */
 export const createAdvancedTcpProtectionSynProtectionRule: API.OperationMethod<
   CreateAdvancedTcpProtectionSynProtectionRuleRequest,
   CreateAdvancedTcpProtectionSynProtectionRuleResponse,
@@ -1156,7 +1200,7 @@ export type CreateAdvancedTcpProtectionTcpFlowProtectionFilterError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create a TCP Flow Protection filter. Create a TCP Flow Protection filter for an account. */
+/** Create a TCP Flow Protection filter for an account. */
 export const createAdvancedTcpProtectionTcpFlowProtectionFilter: API.OperationMethod<
   CreateAdvancedTcpProtectionTcpFlowProtectionFilterRequest,
   CreateAdvancedTcpProtectionTcpFlowProtectionFilterResponse,
@@ -1185,7 +1229,7 @@ export type CreateAdvancedTcpProtectionTcpFlowProtectionRuleError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Create TCP Flow Protection rule. Create a TCP Flow Protection rule for an account. */
+/** Create a TCP Flow Protection rule for an account. */
 export const createAdvancedTcpProtectionTcpFlowProtectionRule: API.OperationMethod<
   CreateAdvancedTcpProtectionTcpFlowProtectionRuleRequest,
   CreateAdvancedTcpProtectionTcpFlowProtectionRuleResponse,
@@ -1215,15 +1259,15 @@ export type DeleteAdvancedTcpProtectionAllowlistItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Delete allowlist prefix. Delete the allowlist prefix for an account given a UUID. */
+/** Delete the allowlist prefix for an account given a UUID. */
 export const deleteAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionAllowlistItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionAllowlistItemResponse,
   DeleteAdvancedTcpProtectionAllowlistItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(60, __c15, 0) as any as S.Schema<DeleteAdvancedTcpProtectionAllowlistItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(184, __c46, 0) as any as S.Schema<DeleteAdvancedTcpProtectionAllowlistItemResponse>,
   errors: [AllowlistEntryNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1233,15 +1277,15 @@ export const deleteAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
 }));
 
 export type DeleteAdvancedTcpProtectionPrefixItemError = CloudflareOpError;
-/** Delete prefix. Delete the prefix for an account given a UUID. */
+/** Delete the prefix for an account given a UUID. */
 export const deleteAdvancedTcpProtectionPrefixItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionPrefixItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionPrefixItemResponse,
   DeleteAdvancedTcpProtectionPrefixItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c16, 0) as any as S.Schema<DeleteAdvancedTcpProtectionPrefixItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(184, __c46, 0) as any as S.Schema<DeleteAdvancedTcpProtectionPrefixItemResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1255,10 +1299,10 @@ export type DeleteAdvancedTcpProtectionSynProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Delete SYN Protection filter. Delete a SYN Protection filter specified by the given UUID. */
+/** Delete a SYN Protection filter specified by the given UUID. */
 export const deleteAdvancedTcpProtectionSynProtectionFilterItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionSynProtectionFilterItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionSynProtectionFilterItemResponse,
   DeleteAdvancedTcpProtectionSynProtectionFilterItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1267,7 +1311,11 @@ export const deleteAdvancedTcpProtectionSynProtectionFilterItem: API.OperationMe
     __c17,
     0,
   ) as any as S.Schema<DeleteAdvancedTcpProtectionSynProtectionFilterItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionSynProtectionFilterItemResponse>,
   errors: [SynProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1281,10 +1329,10 @@ export type DeleteAdvancedTcpProtectionSynProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Delete SYN Protection rule. Delete a SYN Protection rule specified by the given UUID. */
+/** Delete a SYN Protection rule specified by the given UUID. */
 export const deleteAdvancedTcpProtectionSynProtectionRuleItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionSynProtectionRuleItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionSynProtectionRuleItemResponse,
   DeleteAdvancedTcpProtectionSynProtectionRuleItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1293,7 +1341,11 @@ export const deleteAdvancedTcpProtectionSynProtectionRuleItem: API.OperationMeth
     __c18,
     0,
   ) as any as S.Schema<DeleteAdvancedTcpProtectionSynProtectionRuleItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionSynProtectionRuleItemResponse>,
   errors: [SynProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1307,10 +1359,10 @@ export type DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Delete TCP Flow Protection filter. Delete a TCP Flow Protection filter specified by the given UUID. */
+/** Delete a TCP Flow Protection filter specified by the given UUID. */
 export const deleteAdvancedTcpProtectionTcpFlowProtectionFilterItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse,
   DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1319,7 +1371,11 @@ export const deleteAdvancedTcpProtectionTcpFlowProtectionFilterItem: API.Operati
     __c19,
     0,
   ) as any as S.Schema<DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse>,
   errors: [TcpFlowProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1333,10 +1389,10 @@ export type DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Delete TCP Flow Protection rule. Delete a TCP Flow Protection rule specified by the given UUID. */
+/** Delete a TCP Flow Protection rule specified by the given UUID. */
 export const deleteAdvancedTcpProtectionTcpFlowProtectionRuleItem: API.OperationMethod<
   DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest,
-  AdvancedDdosProtectionApiResponseCommon,
+  DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse,
   DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -1345,7 +1401,11 @@ export const deleteAdvancedTcpProtectionTcpFlowProtectionRuleItem: API.Operation
     __c20,
     0,
   ) as any as S.Schema<DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest>,
-  output: __S(187, __c46, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  output: __S(
+    184,
+    __c46,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse>,
   errors: [TcpFlowProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1359,7 +1419,7 @@ export type GetAdvancedTcpProtectionAllowlistItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get allowlist prefix. Get an allowlist prefix specified by the given UUID. */
+/** Get an allowlist prefix specified by the given UUID. */
 export const getAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
   GetAdvancedTcpProtectionAllowlistItemRequest,
   GetAdvancedTcpProtectionAllowlistItemResponse,
@@ -1377,7 +1437,7 @@ export const getAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
 }));
 
 export type GetAdvancedTcpProtectionPrefixItemError = CloudflareOpError;
-/** Get prefix. Get a prefix specified by the given UUID. */
+/** Get a prefix specified by the given UUID. */
 export const getAdvancedTcpProtectionPrefixItem: API.OperationMethod<
   GetAdvancedTcpProtectionPrefixItemRequest,
   GetAdvancedTcpProtectionPrefixItemResponse,
@@ -1395,7 +1455,7 @@ export const getAdvancedTcpProtectionPrefixItem: API.OperationMethod<
 }));
 
 export type GetAdvancedTcpProtectionStatusError = CloudflareOpError;
-/** Get protection status. Get the protection status of the account. */
+/** Get the protection status of the account. */
 export const getAdvancedTcpProtectionStatus: API.OperationMethod<
   GetAdvancedTcpProtectionStatusRequest,
   GetAdvancedTcpProtectionStatusResponse,
@@ -1417,7 +1477,7 @@ export type GetAdvancedTcpProtectionSynProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get SYN Protection filter. Get a SYN Protection filter specified by the given UUID. */
+/** Get a SYN Protection filter specified by the given UUID. */
 export const getAdvancedTcpProtectionSynProtectionFilterItem: API.OperationMethod<
   GetAdvancedTcpProtectionSynProtectionFilterItemRequest,
   GetAdvancedTcpProtectionSynProtectionFilterItemResponse,
@@ -1447,7 +1507,7 @@ export type GetAdvancedTcpProtectionSynProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get SYN Protection rule. Get a SYN Protection rule specified by the given UUID. */
+/** Get a SYN Protection rule specified by the given UUID. */
 export const getAdvancedTcpProtectionSynProtectionRuleItem: API.OperationMethod<
   GetAdvancedTcpProtectionSynProtectionRuleItemRequest,
   GetAdvancedTcpProtectionSynProtectionRuleItemResponse,
@@ -1477,7 +1537,7 @@ export type GetAdvancedTcpProtectionTcpFlowProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get TCP Flow Protection filter. Get a TCP Flow Protection filter specified by the given UUID. */
+/** Get a TCP Flow Protection filter specified by the given UUID. */
 export const getAdvancedTcpProtectionTcpFlowProtectionFilterItem: API.OperationMethod<
   GetAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest,
   GetAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse,
@@ -1507,7 +1567,7 @@ export type GetAdvancedTcpProtectionTcpFlowProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Get TCP Flow Protection rule. Get a TCP Flow Protection rule specified by the given UUID. */
+/** Get a TCP Flow Protection rule specified by the given UUID. */
 export const getAdvancedTcpProtectionTcpFlowProtectionRuleItem: API.OperationMethod<
   GetAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest,
   GetAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse,
@@ -1536,13 +1596,13 @@ export type ListAdvancedTcpProtectionAllowlistsError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** List all allowlist prefixes. List all allowlist prefixes for an account. */
+/** List all allowlist prefixes for an account. */
 export const listAdvancedTcpProtectionAllowlists: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionAllowlistsRequest,
   ListAdvancedTcpProtectionAllowlistsResponse,
   ListAdvancedTcpProtectionAllowlistsError,
   CloudflareOpContext,
-  AdvancedDdosProtectionInfraPrefix
+  AdvancedTcpProtectionAllowlistListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(116, __c29, 0) as any as S.Schema<ListAdvancedTcpProtectionAllowlistsRequest>,
@@ -1565,13 +1625,13 @@ export const listAdvancedTcpProtectionAllowlists: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListAdvancedTcpProtectionPrefixesError = CloudflareOpError;
-/** List all prefixes. List all prefixes for an account. */
+/** List all prefixes for an account. */
 export const listAdvancedTcpProtectionPrefixes: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionPrefixesRequest,
   ListAdvancedTcpProtectionPrefixesResponse,
   ListAdvancedTcpProtectionPrefixesError,
   CloudflareOpContext,
-  AdvancedDdosProtectionPrefix
+  AdvancedTcpProtectionPrefixesBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(120, __c30, 0) as any as S.Schema<ListAdvancedTcpProtectionPrefixesRequest>,
@@ -1597,13 +1657,13 @@ export type ListAdvancedTcpProtectionSynProtectionFiltersError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** List all SYN Protection filters. List all SYN Protection filters for an account. */
+/** List all SYN Protection filters for an account. */
 export const listAdvancedTcpProtectionSynProtectionFilters: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionSynProtectionFiltersRequest,
   ListAdvancedTcpProtectionSynProtectionFiltersResponse,
   ListAdvancedTcpProtectionSynProtectionFiltersError,
   CloudflareOpContext,
-  AdvancedDdosProtectionExpressionFilter
+  AdvancedTcpProtectionSynProtectionFiltersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
@@ -1637,13 +1697,13 @@ export type ListAdvancedTcpProtectionSynProtectionRulesError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** List all SYN Protection rules. List all SYN Protection rules for an account. */
+/** List all SYN Protection rules for an account. */
 export const listAdvancedTcpProtectionSynProtectionRules: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionSynProtectionRulesRequest,
   ListAdvancedTcpProtectionSynProtectionRulesResponse,
   ListAdvancedTcpProtectionSynProtectionRulesError,
   CloudflareOpContext,
-  AdvancedDdosProtectionSynProtectionRule
+  AdvancedTcpProtectionSynProtectionRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
@@ -1677,13 +1737,13 @@ export type ListAdvancedTcpProtectionTcpFlowProtectionFiltersError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** List all TCP Flow Protection filters. List all TCP Flow Protection filters for an account. */
+/** List all TCP Flow Protection filters for an account. */
 export const listAdvancedTcpProtectionTcpFlowProtectionFilters: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionTcpFlowProtectionFiltersRequest,
   ListAdvancedTcpProtectionTcpFlowProtectionFiltersResponse,
   ListAdvancedTcpProtectionTcpFlowProtectionFiltersError,
   CloudflareOpContext,
-  AdvancedDdosProtectionExpressionFilter
+  AdvancedTcpProtectionSynProtectionFiltersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
@@ -1717,13 +1777,13 @@ export type ListAdvancedTcpProtectionTcpFlowProtectionRulesError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** List all TCP Flow Protection rules. List all TCP Flow Protection rules for an account. */
+/** List all TCP Flow Protection rules for an account. */
 export const listAdvancedTcpProtectionTcpFlowProtectionRules: API.PaginatedOperationMethod<
   ListAdvancedTcpProtectionTcpFlowProtectionRulesRequest,
   ListAdvancedTcpProtectionTcpFlowProtectionRulesResponse,
   ListAdvancedTcpProtectionTcpFlowProtectionRulesError,
   CloudflareOpContext,
-  AdvancedDdosProtectionTcpFlowProtectionRule
+  AdvancedTcpProtectionTcpFlowProtectionRulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
@@ -1758,7 +1818,7 @@ export type PatchAdvancedTcpProtectionAllowlistItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update allowlist prefix. Update an allowlist prefix specified by the given UUID. */
+/** Update an allowlist prefix specified by the given UUID. */
 export const patchAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
   PatchAdvancedTcpProtectionAllowlistItemRequest,
   PatchAdvancedTcpProtectionAllowlistItemResponse,
@@ -1776,7 +1836,7 @@ export const patchAdvancedTcpProtectionAllowlistItem: API.OperationMethod<
 }));
 
 export type PatchAdvancedTcpProtectionPrefixItemError = CloudflareOpError;
-/** Update prefix. Update a prefix specified by the given UUID. */
+/** Update a prefix specified by the given UUID. */
 export const patchAdvancedTcpProtectionPrefixItem: API.OperationMethod<
   PatchAdvancedTcpProtectionPrefixItemRequest,
   PatchAdvancedTcpProtectionPrefixItemResponse,
@@ -1794,7 +1854,7 @@ export const patchAdvancedTcpProtectionPrefixItem: API.OperationMethod<
 }));
 
 export type PatchAdvancedTcpProtectionStatusError = CloudflareOpError;
-/** Update protection status. Update the protection status of the account. */
+/** Update the protection status of the account. */
 export const patchAdvancedTcpProtectionStatus: API.OperationMethod<
   PatchAdvancedTcpProtectionStatusRequest,
   PatchAdvancedTcpProtectionStatusResponse,
@@ -1816,7 +1876,7 @@ export type PatchAdvancedTcpProtectionSynProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update SYN Protection filter. Update a SYN Protection filter specified by the given UUID. */
+/** Update a SYN Protection filter specified by the given UUID. */
 export const patchAdvancedTcpProtectionSynProtectionFilterItem: API.OperationMethod<
   PatchAdvancedTcpProtectionSynProtectionFilterItemRequest,
   PatchAdvancedTcpProtectionSynProtectionFilterItemResponse,
@@ -1846,7 +1906,7 @@ export type PatchAdvancedTcpProtectionSynProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update SYN Protection rule. Update a SYN Protection rule specified by the given UUID. */
+/** Update a SYN Protection rule specified by the given UUID. */
 export const patchAdvancedTcpProtectionSynProtectionRuleItem: API.OperationMethod<
   PatchAdvancedTcpProtectionSynProtectionRuleItemRequest,
   PatchAdvancedTcpProtectionSynProtectionRuleItemResponse,
@@ -1876,7 +1936,7 @@ export type PatchAdvancedTcpProtectionTcpFlowProtectionFilterItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update TCP Flow Protection filter. Update a TCP Flow Protection filter specified by the given UUID. */
+/** Update a TCP Flow Protection filter specified by the given UUID. */
 export const patchAdvancedTcpProtectionTcpFlowProtectionFilterItem: API.OperationMethod<
   PatchAdvancedTcpProtectionTcpFlowProtectionFilterItemRequest,
   PatchAdvancedTcpProtectionTcpFlowProtectionFilterItemResponse,
@@ -1906,7 +1966,7 @@ export type PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemError =
   | AdvancedTcpProtectionNotEntitled
   | Forbidden
   | CloudflareOpError;
-/** Update TCP Flow Protection rule. Update a TCP Flow Protection rule specified by the given UUID. */
+/** Update a TCP Flow Protection rule specified by the given UUID. */
 export const patchAdvancedTcpProtectionTcpFlowProtectionRuleItem: API.OperationMethod<
   PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemRequest,
   PatchAdvancedTcpProtectionTcpFlowProtectionRuleItemResponse,
@@ -2030,10 +2090,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           comment: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           enabled: S.Boolean,
-          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           prefix: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2066,10 +2126,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           comment: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           excluded: S.Boolean,
-          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           prefix: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2101,9 +2161,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           expression: S.String,
-          id: S.String,
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -2117,11 +2177,11 @@ function __c10(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
-          mitigationType: S.optional(S.String.pipe(T.Body("mitigation_type"))),
           mode: S.String,
           name: S.String,
           rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
           scope: S.String,
+          mitigationType: S.optional(S.String.pipe(T.Body("mitigation_type"))),
         })
           .pipe(
             T.Http({
@@ -2139,9 +2199,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
           mitigationType: S.String.pipe(T.Body("mitigation_type")),
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
@@ -2200,9 +2260,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
@@ -2474,10 +2534,10 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2491,14 +2551,14 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           comment: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           enabled: S.Boolean,
-          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           prefix: S.String,
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionInfraPrefix" });
+      ).annotate({ identifier: "AdvancedTcpProtectionAllowlistListResultItem" });
     case 2:
       return S.Array(__S(117, __c29, 1));
     case 3:
@@ -2516,10 +2576,10 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2538,11 +2598,11 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2560,13 +2620,13 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           expression: S.String,
-          id: S.String,
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionExpressionFilter" });
+      ).annotate({ identifier: "AdvancedTcpProtectionSynProtectionFiltersListResultItem" });
     case 1:
       return S.Array(__S(128, __c32, 0));
     case 2:
@@ -2584,10 +2644,10 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2601,9 +2661,9 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
           mitigationType: S.String.pipe(T.Body("mitigation_type")),
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
@@ -2611,7 +2671,7 @@ function __c33(j: number): any {
           rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
           scope: S.String,
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionSynProtectionRule" });
+      ).annotate({ identifier: "AdvancedTcpProtectionSynProtectionRulesListResultItem" });
     case 2:
       return S.Array(__S(133, __c33, 1));
     case 3:
@@ -2629,11 +2689,11 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2652,10 +2712,10 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          direction: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -2669,16 +2729,16 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
           mode: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
           rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
           scope: S.String,
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionTcpFlowProtectionRule" });
+      ).annotate({ identifier: "AdvancedTcpProtectionTcpFlowProtectionRulesListResultItem" });
     case 2:
       return S.Array(__S(141, __c35, 1));
     case 3:
@@ -2847,7 +2907,7 @@ function __c43(j: number): any {
           excluded: S.Boolean,
           prefix: S.String,
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionNewPrefix" });
+      ).annotate({ identifier: "AdvancedTcpProtectionPrefixesBulkCreateRequestBodyItem" });
     case 1:
       return S.Array(__S(172, __c43, 0));
     case 2:
@@ -2872,14 +2932,14 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
           comment: S.String,
           createdOn: S.String.pipe(T.Body("created_on")),
           excluded: S.Boolean,
-          id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           prefix: S.String,
         }),
-      ).annotate({ identifier: "AdvancedDdosProtectionPrefix" });
+      ).annotate({ identifier: "AdvancedTcpProtectionPrefixesBulkCreateResultItem" });
     case 1:
       return S.Array(__S(176, __c44, 0));
     case 2:
@@ -2912,30 +2972,9 @@ function __c45(j: number): any {
 function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItemSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(184, __c46, 0))),
-        }),
-      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItem" });
-    case 2:
-      return S.Array(__S(185, __c46, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(186, __c46, 2),
-          messages: __S(186, __c46, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AdvancedDdosProtectionApiResponseCommon" });
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "BulkDeleteAdvancedTcpProtectionAllowlistsResponse",
+      });
   }
 }
 function __c47(j: number): any {
