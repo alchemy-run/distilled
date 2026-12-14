@@ -1086,8 +1086,6 @@ export interface SandboxListPageRequest {
   appId?: string | undefined;
   /** Only Sandboxes that have at least these tags. */
   tags?: SandboxTagList | undefined;
-  /** Also list terminated Sandboxes. */
-  includeTerminated?: boolean | undefined;
   /** A previous response's next_page_token; empty for the first page. */
   pageToken?: string | undefined;
 }
@@ -1723,7 +1721,7 @@ export const sandboxGetTunnelsV2: API.OperationMethod<
 }));
 
 export type SandboxListPageError = ModalOpError;
-/** Lists an App's Sandboxes, including persistent Sandboxes. Use it instead of SandboxListV2. */
+/** Lists an App's running Sandboxes, including persistent Sandboxes. Use it instead of SandboxListV2. */
 export const sandboxListPage: API.OperationMethod<
   SandboxListPageRequest & MaxMessageBytesInput,
   SandboxListPageResponse,
@@ -3150,7 +3148,6 @@ function __c41(j: number): any {
         S.Struct({
           appId: S.optional(S.String),
           tags: S.optional(__S(673, __c21, 1)),
-          includeTerminated: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SandboxListPage", code: 200 }),
