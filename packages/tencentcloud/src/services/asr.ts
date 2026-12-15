@@ -236,6 +236,8 @@ export interface TaskStatus {
   AudioDuration?: number | null | undefined;
   LlmResults?: LlmResultList | undefined;
   SpeakerContextId?: string | undefined;
+  LangType?: string | undefined;
+  EngineModelType?: string | undefined;
 }
 export interface DescribeTaskStatusResponse {
   Data?: TaskStatus | undefined;
@@ -1274,6 +1276,8 @@ function __c4(j: number): any {
           AudioDuration: S.optional(S.NullOr(S.Number)),
           LlmResults: S.optional(__S(72, __c4, 8)),
           SpeakerContextId: S.optional(S.String),
+          LangType: S.optional(S.String),
+          EngineModelType: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskStatus" });
     case 10:

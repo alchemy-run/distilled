@@ -30,8 +30,10 @@ const TELEMETRY = {
 
 export type StringList = Array<string>;
 export interface AddConsoleUsersRequest {
-  UserUins: StringList;
   RoleIds: StringList;
+  UserUins?: StringList | undefined;
+  UserNames?: StringList | undefined;
+  CamRoleId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2904,7 +2906,6 @@ export interface ListTagsRequest {
   TagNames?: StringList | undefined;
   Control?: number | undefined;
   Types?: LongList | undefined;
-  KeyWord?: string | undefined;
   OrderBy?: StringList | undefined;
   SourceTypes?: LongList | undefined;
   SecurityTypes?: StringList | undefined;
@@ -6484,8 +6485,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          UserUins: __S(32, __c1, 0),
           RoleIds: __S(32, __c1, 0),
+          UserUins: S.optional(__S(32, __c1, 0)),
+          UserNames: S.optional(__S(32, __c1, 0)),
+          CamRoleId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "AddConsoleUsers" }),
@@ -12325,7 +12328,6 @@ function __c198(j: number): any {
           TagNames: S.optional(__S(32, __c1, 0)),
           Control: S.optional(S.Number),
           Types: S.optional(__S(4128, __c129, 0)),
-          KeyWord: S.optional(S.String),
           OrderBy: S.optional(__S(32, __c1, 0)),
           SourceTypes: S.optional(__S(4128, __c129, 0)),
           SecurityTypes: S.optional(__S(32, __c1, 0)),
