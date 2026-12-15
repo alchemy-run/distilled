@@ -1380,6 +1380,8 @@ export interface TransactionAccountingStatus {
   markReadyBlockers?: TransactionAccountingStatusMarkReadyBlockersList | null | undefined;
   /** True when a missing GL account mapping on the Mercury account stops this transaction from being coded. False for rows that are already synced, excluded, or not categorizable, even on an unmapped account. Null unless the caller can read accounting fields. */
   missingGlAccountMapping?: boolean | null | undefined;
+  /** Link to this transaction in the accounting integration, when it has synced and the integration sent one. Null unless the caller can read accounting fields. */
+  platformUrl?: string | null | undefined;
   reviewedAt?: unknown | null | undefined;
   status: unknown;
   syncStartedAt?: unknown | null | undefined;
@@ -10359,6 +10361,7 @@ function __c104(j: number): any {
           excludedAt: S.optional(S.NullOr(S.Unknown)),
           markReadyBlockers: S.optional(S.NullOr(__S(1248, __c39, 0))),
           missingGlAccountMapping: S.optional(S.NullOr(S.Boolean)),
+          platformUrl: S.optional(S.NullOr(S.String)),
           reviewedAt: S.optional(S.NullOr(S.Unknown)),
           status: S.Unknown,
           syncStartedAt: S.optional(S.NullOr(S.Unknown)),
