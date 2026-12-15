@@ -1205,7 +1205,10 @@ const convertSchema = (
     const entry: Converted = { target: id, nullable: false };
     ctx.refs.set(cacheKey, entry);
     ctx.shapes[id] = { type: "structure", members: {} }; // placeholder
-    const r = inRef(ctx, () => convertSchema(ctx, resolved, pascal(refName), depth + 1, dir, id));
+    // The depth limit counts inline nesting inside one component. The cache
+    // entry above already breaks cycles, and the result is cached for every
+    // later use, so a component first reached deep must not become a Document.
+    const r = inRef(ctx, () => convertSchema(ctx, resolved, pascal(refName), 0, dir, id));
     entry.target = r.target;
     entry.nullable = r.nullable;
     return inline(r.target, r.nullable || siteNullable);
