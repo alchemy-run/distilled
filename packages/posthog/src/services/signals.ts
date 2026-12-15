@@ -2529,6 +2529,14 @@ export type SignalScoutConfigReportActionsList = Array<string>;
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
+export interface ScoutExperimentArm {
+  /** The feature flag key of the scout experiment. */
+  flag_key: string;
+  /** The arm this project is in. Every environment of the project is in the same arm. */
+  variant: string;
+}
+/** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+export type SignalScoutConfigExperimentArmsList = Array<ScoutExperimentArm>;
 /** * `run` - Run * `skip` - Skip * `error` - Error */
 export type SignalScoutConfigPrecheckOutcomeEnum = "run" | "skip" | "error";
 /** Free-form labels for grouping the fleet, e.g. `["revenue", "on-call"]`. Normalized to lowercase kebab-case (`On Call` and `on_call` both become `on-call`), deduped, and stored sorted; at most 10 tags, each at most 50 characters once normalized. Pass the full desired set -- a write replaces the existing tags rather than merging into them. Filter the config list with the `tags` query parameter. */
@@ -2622,6 +2630,8 @@ export interface SignalScoutConfig {
   effective_precheck_query: string | null;
   /** Where `effective_precheck_query` comes from: `config` (this scout's `precheck_query`), `skill_default` (the default its skill ships), or `off` (no pre-check runs). `skill_default` with a null `effective_precheck_query` means the scout runs a built-in check in code. */
   precheck_query_source: ScoutPrecheckQuerySourceEnum;
+  /** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+  experiment_arms: SignalScoutConfigExperimentArmsList;
   /** When a scheduled run last evaluated this scout's pre-check. A skipped run writes no run row, so this stays recent while `last_run_at` ages. Null if no pre-check has run. */
   last_precheck_at: string | null;
   /** The outcome of the latest scheduled pre-check: `run` (the query found something new), `skip` (nothing new, so the run did not start), or `error` (the query failed and the run started). Null if no pre-check has run. * `run` - Run * `skip` - Skip * `error` - Error */
@@ -3930,6 +3940,10 @@ export interface PersonalRankingFold {
 /** Reports the list leaves out because another report in it covers the same work. */
 export type PersonalRankingFoldedList = Array<PersonalRankingFold>;
 export interface PersonalRanking {
+  /** A new opaque id for this response, different on every request. The server records the order `results` returned under it. Send it with later events about these reports, so they join to that order. */
+  list_id: string;
+  /** The stored personal ranking `results` comes from. Null when the list is in inbox order because no ranking is stored yet, and when personal ranking is off. */
+  ranking_id: string | null;
   /** ready: the list is in `results`. unavailable: personal ranking is off now, and `results` is empty. * `ready` - ready * `unavailable` - unavailable */
   status: PersonalRankingStatusEnum;
   /** True when the language model ranked the list with your activity summary. False when you have no summary yet or the build fell back to the inbox order. */
@@ -7322,6 +7336,8 @@ export interface PaginatedSignalReportListList {
   ranker?: string | null | undefined;
   /** The stored personal ranking that ordered the page, when the ranker is personal. Pass it back as ranking_id on later pages, so a new ranking does not reorder them. Null when no personal ranking applied, and for every other sort. */
   ranking_id?: string | null | undefined;
+  /** A new opaque id for this response, different on every request and every page. The server records the order the page returned under it. Send it with later events about the rows of this page, so they join to that order. Count-only responses have no list_id. */
+  list_id?: string | undefined;
   /** Your own stored personal ranking, for every sort and also with scope=teammate. Read on the first page only. Null on later pages and when personal ranking is off for you. */
   personal_ranking_status?: PaginatedSignalReportListListPersonalRankingStatus | null | undefined;
   /** True when `count` stopped at a cap, so it is a lower bound and `next` keeps paging past it. Only a search with a full page can cap the count. */
@@ -8884,13 +8900,9 @@ export interface ScoutToolCatalogueEntry {
   holdable: boolean;
   /** Required scopes the baseline `signals_scout` preset does not carry. On a holdable tool these are what the scout has to be granted, or the preset it has to opt into. On a tool that is not holdable they include every scope no scout can reach, and can also include scopes a person can grant. Compare them with `grantable_write_scopes` and `presets` to tell the two apart. */
   missing_scopes: ScoutToolCatalogueEntryMissingScopesList;
-  /** Feature flag key that gates the tool, or null when the tool is always served. The flag resolves per project, so evaluate it for the project you are configuring before you offer the tool. */
+  /** Feature flag keys that gate the tool, separated by commas, or null when the tool is always served. The tool is served only while every listed flag is on. The flags resolve per project, so evaluate them for the project you are configuring before you offer the tool. */
   feature_flag: string | null;
-  /** How `feature_flag` gates the tool: `enable` (served only while the flag is on) or `disable` (served only while the flag is off). Null means the default, `enable`. */
-  feature_flag_behavior: string | null;
-  /** Variant of `feature_flag` the tool needs, or null when any truthy value serves it. */
-  feature_flag_variant: string | null;
-  /** A second flag key that hides the tool while it is on, independent of `feature_flag`. Usually null. */
+  /** Flag keys, separated by commas, that hide the tool while every one is on, independent of `feature_flag`. Usually null. */
   hidden_when_flag_on: string | null;
   /** Plan feature the organization must have for the tool to be served, or null when the tool is free. */
   feature_entitlement: string | null;
@@ -10542,7 +10554,7 @@ export const createSignalsScoutConfig: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<CreateSignalsScoutConfigRequest>,
-  output: __S(3721, __c116, 9) as any as S.Schema<SignalScoutConfig>,
+  output: __S(3723, __c116, 11) as any as S.Schema<SignalScoutConfig>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11049,7 +11061,7 @@ export const getSignalsScoutConfig: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5248, __c164, 0) as any as S.Schema<GetSignalsScoutConfigRequest>,
-  output: __S(3721, __c116, 9) as any as S.Schema<SignalScoutConfig>,
+  output: __S(3723, __c116, 11) as any as S.Schema<SignalScoutConfig>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12945,7 +12957,7 @@ export const updateSignalsScoutConfig: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<UpdateSignalsScoutConfigRequest>,
-  output: __S(3721, __c116, 9) as any as S.Schema<SignalScoutConfig>,
+  output: __S(3723, __c116, 11) as any as S.Schema<SignalScoutConfig>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -14343,8 +14355,6 @@ function __c40(j: number): any {
           holdable: S.Boolean,
           missing_scopes: __S(4128, __c129, 0),
           feature_flag: S.NullOr(S.String),
-          feature_flag_behavior: S.NullOr(S.String),
-          feature_flag_variant: S.NullOr(S.String),
           hidden_when_flag_on: S.NullOr(S.String),
           feature_entitlement: S.NullOr(S.String),
         }),
@@ -16281,7 +16291,7 @@ function __c113(j: number): any {
         S.Struct({
           created: S.Boolean,
           skill: __S(3621, __c113, 5),
-          config: __S(3721, __c116, 9),
+          config: __S(3723, __c116, 11),
         }),
       ).annotate({ identifier: "SignalScoutCreateResponse" });
   }
@@ -16371,6 +16381,15 @@ function __c116(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          flag_key: S.String,
+          variant: S.String,
+        }),
+      ).annotate({ identifier: "ScoutExperimentArm" });
+    case 10:
+      return S.Array(__S(3721, __c116, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           skill_name: S.String,
           description: S.String,
@@ -16415,6 +16434,7 @@ function __c116(j: number): any {
           precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
+          experiment_arms: __S(3722, __c116, 10),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
@@ -17777,6 +17797,8 @@ function __c155(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          list_id: S.String,
+          ranking_id: S.NullOr(S.String),
           status: S.String,
           personalized: S.Boolean,
           cached: S.Boolean,
@@ -19791,6 +19813,7 @@ function __c197(j: number): any {
           results: __S(6324, __c197, 20),
           ranker: S.optional(S.NullOr(S.String)),
           ranking_id: S.optional(S.NullOr(S.String)),
+          list_id: S.optional(S.String),
           personal_ranking_status: S.optional(S.NullOr(__S(6325, __c197, 21))),
           count_is_capped: S.optional(S.Boolean),
           ranking_pill: S.optional(S.NullOr(S.Boolean)),
@@ -19972,7 +19995,7 @@ function __c203(j: number): any {
 function __c204(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3721, __c116, 9));
+      return S.Array(__S(3723, __c116, 11));
     case 1:
       return S.suspend(() => __S(6528, __c204, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutConfigResponse",

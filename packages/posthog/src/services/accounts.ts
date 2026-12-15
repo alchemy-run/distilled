@@ -1060,6 +1060,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -1323,7 +1325,7 @@ export interface ListAccountsAutomationsRequest {
 export interface AccountAutomation {
   /** ID of the workflow the caller can read. */
   workflow_id: string;
-  /** Name of the workflow. */
+  /** Name captured when the run was first recorded in account history. */
   workflow_name: string;
   /** ID of this execution, including repeated workflow runs. */
   invocation_id: string;
@@ -1331,9 +1333,19 @@ export interface AccountAutomation {
   status: string;
   /** Original trigger or scheduling time. */
   triggered_at: string;
+  /** When the workflow began executing, if known. */
+  started_at: string | null;
+  /** When the workflow stopped executing, if known. */
+  finished_at: string | null;
+  /** Error recorded for the run, if any. */
+  error_message: string | null;
+  /** Batch run ID for a run started by a batch. */
+  parent_run_id: string | null;
+  /** Whether the workflow still has a log view for this run. */
+  logs_available: boolean;
   /** Last successfully completed step time, or null when evidence is unavailable. */
   last_completed_step_at: string | null;
-  /** Current name of the last completed step, or null when unavailable. */
+  /** Recorded name of the last completed step, or null when unavailable. */
   last_completed_step_name: string | null;
   /** Future pause time from retained logs, or null. This does not guarantee an action. */
   expected_resume_at: string | null;
@@ -3143,6 +3155,11 @@ function __c24(j: number): any {
           invocation_id: S.String,
           status: S.String,
           triggered_at: S.String,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          error_message: S.NullOr(S.String),
+          parent_run_id: S.NullOr(S.String),
+          logs_available: S.Boolean,
           last_completed_step_at: S.NullOr(S.String),
           last_completed_step_name: S.NullOr(S.String),
           expected_resume_at: S.NullOr(S.String),
