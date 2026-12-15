@@ -1010,11 +1010,11 @@ export interface CancelAutomationRunRequest {
 }
 export interface CancelAutomationRunResponse {
   /** Type of the response object. */
-  object?: string | undefined;
+  object: string;
   /** The ID of the cancelled automation run. */
-  id?: string | undefined;
+  id: string;
   /** The status of the automation run after cancelling. */
-  status?: string | undefined;
+  status: string;
 }
 export interface CancelBroadcastRequest {
   /** The Broadcast ID. */
@@ -1656,11 +1656,11 @@ export interface CreateEmailRequest {
   /** A unique identifier for the request to ensure emails are only sent once. [Learn more](https://resend.com/docs/dashboard/emails/idempotency-keys) */
   idempotencyKey?: string | undefined;
   /** Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>". */
-  from: string;
+  from?: string | undefined;
   /** Recipient email address. For multiple addresses, send as an array of strings. Max 50. */
   to: CreateEmailRequestTo;
   /** Email subject. */
-  subject: string;
+  subject?: string | undefined;
   /** Bcc recipient email address. For multiple addresses, send as an array of strings. */
   bcc?: CreateEmailRequestBcc | undefined;
   /** Cc recipient email address. For multiple addresses, send as an array of strings. */
@@ -1712,11 +1712,11 @@ export type SendEmailRequestAttachmentsList = Array<Attachment>;
 export type SendEmailRequestTagsList = Array<Tag>;
 export interface SendEmailRequest {
   /** Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>". */
-  from: string;
+  from?: string | undefined;
   /** Recipient email address. For multiple addresses, send as an array of strings. Max 50. */
   to: SendEmailRequestTo;
   /** Email subject. */
-  subject: string;
+  subject?: string | undefined;
   /** Bcc recipient email address. For multiple addresses, send as an array of strings. */
   bcc?: SendEmailRequestBcc | undefined;
   /** Cc recipient email address. For multiple addresses, send as an array of strings. */
@@ -5313,7 +5313,7 @@ export const cancelAutomationRun: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1648, __c103, 0) as any as S.Schema<CancelAutomationRunRequest>,
-  output: __S(1649, __c103, 1) as any as S.Schema<CancelAutomationRunResponse>,
+  output: __S(1664, __c104, 0) as any as S.Schema<CancelAutomationRunResponse>,
   errors: [],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5330,8 +5330,8 @@ export const cancelBroadcast: API.OperationMethod<
   CancelBroadcastError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<CancelBroadcastRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<CancelBroadcastResponseSuccess>,
+  input: __S(1680, __c105, 0) as any as S.Schema<CancelBroadcastRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<CancelBroadcastResponseSuccess>,
   errors: [BroadcastNotFound, BroadcastNotCancelable],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5348,7 +5348,7 @@ export const cancelEmail: API.OperationMethod<
   CancelEmailError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<CancelEmailRequest>,
+  input: __S(1712, __c107, 0) as any as S.Schema<CancelEmailRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<UpdateEmailResponse>,
   errors: [EmailNotFound, EmailNotScheduled],
   serviceErrors: ResendServiceErrors,
@@ -5366,8 +5366,8 @@ export const createApiKey: API.OperationMethod<
   CreateApiKeyError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<CreateApiKeyRequest>,
-  output: __S(1713, __c107, 1) as any as S.Schema<CreateApiKeyResponse>,
+  input: __S(1728, __c108, 0) as any as S.Schema<CreateApiKeyRequest>,
+  output: __S(1729, __c108, 1) as any as S.Schema<CreateApiKeyResponse>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5384,7 +5384,7 @@ export const createAutomation: API.OperationMethod<
   CreateAutomationError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<CreateAutomationRequest>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CreateAutomationRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateAutomationResponse>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
@@ -5407,8 +5407,8 @@ export const createBroadcast: API.OperationMethod<
   CreateBroadcastError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<CreateBroadcastRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<CreateBroadcastResponseSuccess>,
+  input: __S(1792, __c112, 0) as any as S.Schema<CreateBroadcastRequest>,
+  output: __S(1808, __c113, 0) as any as S.Schema<CreateBroadcastResponseSuccess>,
   errors: [DailyQuotaExceeded, MonthlyQuotaExceeded, UnverifiedSender, TestingRecipientOnly],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5425,7 +5425,7 @@ export const createContact: API.OperationMethod<
   CreateContactError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1812, __c113, 4) as any as S.Schema<CreateContactRequest>,
+  input: __S(1828, __c114, 4) as any as S.Schema<CreateContactRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateContactResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
@@ -5443,7 +5443,7 @@ export const createContactImport: API.OperationMethod<
   CreateContactImportError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<CreateContactImportRequest>,
+  input: __S(1856, __c116, 0) as any as S.Schema<CreateContactImportRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateContactImportResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
@@ -5461,8 +5461,8 @@ export const createContactProperty: API.OperationMethod<
   CreateContactPropertyError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<CreateContactPropertyRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<CreateContactPropertyResponseSuccess>,
+  input: __S(1872, __c117, 0) as any as S.Schema<CreateContactPropertyRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<CreateContactPropertyResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5483,8 +5483,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(1873, __c117, 1) as any as S.Schema<CreateDomainResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(1889, __c118, 1) as any as S.Schema<CreateDomainResponse>,
   errors: [AlreadyExists, DomainAlreadyRegistered, FreePublicDomain],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5505,8 +5505,8 @@ export const createDomainClaim: API.OperationMethod<
   CreateDomainClaimError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<CreateDomainClaimRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<DomainClaim>,
+  input: __S(1936, __c121, 0) as any as S.Schema<CreateDomainClaimRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<DomainClaim>,
   errors: [AlreadyExists, DomainAlreadyRegistered, FreePublicDomain],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5532,8 +5532,8 @@ export const createEmail: API.OperationMethod<
   CreateEmailError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1954, __c122, 2) as any as S.Schema<CreateEmailRequest>,
-  output: __S(2016, __c126, 0) as any as S.Schema<SendEmailResponse>,
+  input: __S(1970, __c123, 2) as any as S.Schema<CreateEmailRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<SendEmailResponse>,
   errors: [
     DailyQuotaExceeded,
     MonthlyQuotaExceeded,
@@ -5568,8 +5568,8 @@ export const createEmailBatch: API.OperationMethod<
   CreateEmailBatchError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2036, __c127, 4) as any as S.Schema<CreateEmailBatchRequest>,
-  output: __S(2040, __c127, 8) as any as S.Schema<CreateBatchEmailsResponse>,
+  input: __S(2052, __c128, 4) as any as S.Schema<CreateEmailBatchRequest>,
+  output: __S(2056, __c128, 8) as any as S.Schema<CreateBatchEmailsResponse>,
   errors: [
     DailyQuotaExceeded,
     MonthlyQuotaExceeded,
@@ -5595,7 +5595,7 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<CreateEventRequest>,
+  input: __S(2064, __c129, 0) as any as S.Schema<CreateEventRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateEventResponse>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
@@ -5613,7 +5613,7 @@ export const createInbox: API.OperationMethod<
   CreateInboxError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<CreateInboxRequest>,
+  input: __S(2096, __c131, 0) as any as S.Schema<CreateInboxRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateInboxResponseSuccess>,
   errors: [AlreadyExists, InboxLimitReached, DomainNotInTeam],
   serviceErrors: ResendServiceErrors,
@@ -5641,7 +5641,7 @@ export const createInboxDraft: API.OperationMethod<
   CreateInboxDraftError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<CreateInboxDraftRequest>,
+  input: __S(2112, __c132, 0) as any as S.Schema<CreateInboxDraftRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateInboxDraftResponseSuccess>,
   errors: [
     InboxNotFound,
@@ -5669,7 +5669,7 @@ export const createInboxLabel: API.OperationMethod<
   CreateInboxLabelError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<CreateInboxLabelRequest>,
+  input: __S(2144, __c134, 0) as any as S.Schema<CreateInboxLabelRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<CreateInboxLabelResponseSuccess>,
   errors: [InboxNotFound, AlreadyExists],
   serviceErrors: ResendServiceErrors,
@@ -5687,8 +5687,8 @@ export const createSegment: API.OperationMethod<
   CreateSegmentError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<CreateSegmentRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<CreateSegmentResponseSuccess>,
+  input: __S(2160, __c135, 0) as any as S.Schema<CreateSegmentRequest>,
+  output: __S(2161, __c135, 1) as any as S.Schema<CreateSegmentResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5705,8 +5705,8 @@ export const createTemplate: API.OperationMethod<
   CreateTemplateError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<CreateTemplateRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<CreateTemplateResponseSuccess>,
+  input: __S(2176, __c136, 0) as any as S.Schema<CreateTemplateRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<CreateTemplateResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5723,8 +5723,8 @@ export const createTopic: API.OperationMethod<
   CreateTopicError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<CreateTopicRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<CreateTopicResponseSuccess>,
+  input: __S(2208, __c138, 0) as any as S.Schema<CreateTopicRequest>,
+  output: __S(1808, __c113, 0) as any as S.Schema<CreateTopicResponseSuccess>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5741,8 +5741,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(2224, __c139, 0) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<CreateWebhookResponse>,
   errors: [AlreadyExists],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5759,7 +5759,7 @@ export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<DeleteApiKeyRequest>,
+  input: __S(2256, __c141, 0) as any as S.Schema<DeleteApiKeyRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<DeleteApiKeyResponse>,
   errors: [ApiKeyNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5777,7 +5777,7 @@ export const deleteAutomation: API.OperationMethod<
   DeleteAutomationError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<DeleteAutomationRequest>,
+  input: __S(2272, __c142, 0) as any as S.Schema<DeleteAutomationRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<DeleteAutomationResponse>,
   errors: [AutomationNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5795,8 +5795,8 @@ export const deleteBroadcast: API.OperationMethod<
   DeleteBroadcastError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<DeleteBroadcastRequest>,
-  output: __S(2288, __c143, 0) as any as S.Schema<RemoveBroadcastResponseSuccess>,
+  input: __S(2288, __c143, 0) as any as S.Schema<DeleteBroadcastRequest>,
+  output: __S(2304, __c144, 0) as any as S.Schema<RemoveBroadcastResponseSuccess>,
   errors: [BroadcastNotFound, BroadcastNotDeletable],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5813,8 +5813,8 @@ export const deleteContact: API.OperationMethod<
   DeleteContactError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<DeleteContactRequest>,
-  output: __S(2305, __c144, 1) as any as S.Schema<RemoveContactResponseSuccess>,
+  input: __S(2320, __c145, 0) as any as S.Schema<DeleteContactRequest>,
+  output: __S(2321, __c145, 1) as any as S.Schema<RemoveContactResponseSuccess>,
   errors: [ContactNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5831,8 +5831,8 @@ export const deleteContactProperty: API.OperationMethod<
   DeleteContactPropertyError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<DeleteContactPropertyRequest>,
-  output: __S(2288, __c143, 0) as any as S.Schema<RemoveContactPropertyResponseSuccess>,
+  input: __S(2336, __c146, 0) as any as S.Schema<DeleteContactPropertyRequest>,
+  output: __S(2304, __c144, 0) as any as S.Schema<RemoveContactPropertyResponseSuccess>,
   errors: [ContactPropertyNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5849,8 +5849,8 @@ export const deleteContactSegment: API.OperationMethod<
   DeleteContactSegmentError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<DeleteContactSegmentRequest>,
-  output: __S(2337, __c146, 1) as any as S.Schema<RemoveContactFromSegmentResponseSuccess>,
+  input: __S(2352, __c147, 0) as any as S.Schema<DeleteContactSegmentRequest>,
+  output: __S(2353, __c147, 1) as any as S.Schema<RemoveContactFromSegmentResponseSuccess>,
   errors: [SegmentNotFound, ContactNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -5867,7 +5867,7 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<DeleteDomainRequest>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DeleteDomainRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [DomainNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5885,7 +5885,7 @@ export const deleteEvent: API.OperationMethod<
   DeleteEventError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<DeleteEventRequest>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DeleteEventRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveEventResponse>,
   errors: [EventNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5903,7 +5903,7 @@ export const deleteInbox: API.OperationMethod<
   DeleteInboxError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<DeleteInboxRequest>,
+  input: __S(2400, __c150, 0) as any as S.Schema<DeleteInboxRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveInboxResponseSuccess>,
   errors: [InboxNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5921,7 +5921,7 @@ export const deleteInboxDraft: API.OperationMethod<
   DeleteInboxDraftError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<DeleteInboxDraftRequest>,
+  input: __S(2416, __c151, 0) as any as S.Schema<DeleteInboxDraftRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveInboxDraftResponseSuccess>,
   errors: [InboxDraftNotFound, InvalidAttachment],
   serviceErrors: ResendServiceErrors,
@@ -5939,7 +5939,7 @@ export const deleteInboxLabel: API.OperationMethod<
   DeleteInboxLabelError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<DeleteInboxLabelRequest>,
+  input: __S(2432, __c152, 0) as any as S.Schema<DeleteInboxLabelRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveInboxLabelResponseSuccess>,
   errors: [InboxLabelNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5957,7 +5957,7 @@ export const deleteInboxThread: API.OperationMethod<
   DeleteInboxThreadError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<DeleteInboxThreadRequest>,
+  input: __S(2448, __c153, 0) as any as S.Schema<DeleteInboxThreadRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveInboxThreadResponseSuccess>,
   errors: [InboxThreadNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5975,7 +5975,7 @@ export const deleteInboxThreadLabel: API.OperationMethod<
   DeleteInboxThreadLabelError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<DeleteInboxThreadLabelRequest>,
+  input: __S(2464, __c154, 0) as any as S.Schema<DeleteInboxThreadLabelRequest>,
   output: __S(1552, __c97, 0) as any as S.Schema<InboxThreadLabelList>,
   errors: [InboxLabelNotFound],
   serviceErrors: ResendServiceErrors,
@@ -5993,8 +5993,8 @@ export const deleteSegment: API.OperationMethod<
   DeleteSegmentError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<DeleteSegmentRequest>,
-  output: __S(2288, __c143, 0) as any as S.Schema<RemoveSegmentResponseSuccess>,
+  input: __S(2480, __c155, 0) as any as S.Schema<DeleteSegmentRequest>,
+  output: __S(2304, __c144, 0) as any as S.Schema<RemoveSegmentResponseSuccess>,
   errors: [SegmentNotFound, CannotDeleteLastSegment],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6011,7 +6011,7 @@ export const deleteSuppression: API.OperationMethod<
   DeleteSuppressionError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<DeleteSuppressionRequest>,
+  input: __S(2496, __c156, 0) as any as S.Schema<DeleteSuppressionRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveSuppressionResponseSuccess>,
   errors: [SuppressionNotFound],
   serviceErrors: ResendServiceErrors,
@@ -6029,7 +6029,7 @@ export const deleteTemplate: API.OperationMethod<
   DeleteTemplateError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<DeleteTemplateRequest>,
+  input: __S(2512, __c157, 0) as any as S.Schema<DeleteTemplateRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<RemoveTemplateResponseSuccess>,
   errors: [TemplateNotFound],
   serviceErrors: ResendServiceErrors,
@@ -6047,8 +6047,8 @@ export const deleteTopic: API.OperationMethod<
   DeleteTopicError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<DeleteTopicRequest>,
-  output: __S(2288, __c143, 0) as any as S.Schema<RemoveTopicResponseSuccess>,
+  input: __S(2528, __c158, 0) as any as S.Schema<DeleteTopicRequest>,
+  output: __S(2304, __c144, 0) as any as S.Schema<RemoveTopicResponseSuccess>,
   errors: [TopicNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6065,7 +6065,7 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<DeleteWebhookRequest>,
+  input: __S(2544, __c159, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(1632, __c102, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [WebhookNotFound],
   serviceErrors: ResendServiceErrors,
@@ -6083,8 +6083,8 @@ export const domainsGetConnectLink: API.OperationMethod<
   DomainsGetConnectLinkError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<DomainsGetConnectLinkRequest>,
-  output: __S(2547, __c159, 3) as any as S.Schema<DomainConnectLinkResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<DomainsGetConnectLinkRequest>,
+  output: __S(2563, __c160, 3) as any as S.Schema<DomainConnectLinkResponse>,
   errors: [],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6101,7 +6101,7 @@ export const duplicateAutomation: API.OperationMethod<
   DuplicateAutomationError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<DuplicateAutomationRequest>,
+  input: __S(2576, __c161, 0) as any as S.Schema<DuplicateAutomationRequest>,
   output: __S(1584, __c99, 0) as any as S.Schema<DuplicateAutomationResponse>,
   errors: [AutomationNotFound],
   serviceErrors: ResendServiceErrors,
@@ -6119,8 +6119,8 @@ export const duplicateBroadcast: API.OperationMethod<
   DuplicateBroadcastError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<DuplicateBroadcastRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<DuplicateBroadcastResponseSuccess>,
+  input: __S(2592, __c162, 0) as any as S.Schema<DuplicateBroadcastRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<DuplicateBroadcastResponseSuccess>,
   errors: [BroadcastNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6137,8 +6137,8 @@ export const duplicateTemplate: API.OperationMethod<
   DuplicateTemplateError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<DuplicateTemplateRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<DuplicateTemplateResponseSuccess>,
+  input: __S(2608, __c163, 0) as any as S.Schema<DuplicateTemplateRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<DuplicateTemplateResponseSuccess>,
   errors: [TemplateNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6155,8 +6155,8 @@ export const enableDomainForge: API.OperationMethod<
   EnableDomainForgeError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<EnableDomainForgeRequest>,
-  output: __S(2624, __c164, 0) as any as S.Schema<Domain>,
+  input: __S(2624, __c164, 0) as any as S.Schema<EnableDomainForgeRequest>,
+  output: __S(2640, __c165, 0) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6183,8 +6183,8 @@ export const forwardInboxThreadEmail: API.OperationMethod<
   ForwardInboxThreadEmailError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<ForwardInboxThreadEmailRequest>,
-  output: __S(2016, __c126, 0) as any as S.Schema<ForwardInboxThreadEmailResponseSuccess>,
+  input: __S(2656, __c166, 0) as any as S.Schema<ForwardInboxThreadEmailRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<ForwardInboxThreadEmailResponseSuccess>,
   errors: [
     EmailNotFound,
     DailyQuotaExceeded,
@@ -6211,8 +6211,8 @@ export const getAutomation: API.OperationMethod<
   GetAutomationError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<GetAutomationRequest>,
-  output: __S(2659, __c166, 3) as any as S.Schema<Automation>,
+  input: __S(2672, __c167, 0) as any as S.Schema<GetAutomationRequest>,
+  output: __S(2675, __c167, 3) as any as S.Schema<Automation>,
   errors: [AutomationNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6229,8 +6229,8 @@ export const getAutomationRun: API.OperationMethod<
   GetAutomationRunError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<GetAutomationRunRequest>,
-  output: __S(2675, __c167, 3) as any as S.Schema<AutomationRun>,
+  input: __S(2688, __c168, 0) as any as S.Schema<GetAutomationRunRequest>,
+  output: __S(2691, __c168, 3) as any as S.Schema<AutomationRun>,
   errors: [AutomationRunNotFound, AutomationNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6247,8 +6247,8 @@ export const getBroadcast: API.OperationMethod<
   GetBroadcastError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<GetBroadcastRequest>,
-  output: __S(2689, __c168, 1) as any as S.Schema<GetBroadcastResponseSuccess>,
+  input: __S(2704, __c169, 0) as any as S.Schema<GetBroadcastRequest>,
+  output: __S(2705, __c169, 1) as any as S.Schema<GetBroadcastResponseSuccess>,
   errors: [BroadcastNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6265,8 +6265,8 @@ export const getContact: API.OperationMethod<
   GetContactError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<GetContactRequest>,
-  output: __S(2705, __c169, 1) as any as S.Schema<GetContactResponseSuccess>,
+  input: __S(2720, __c170, 0) as any as S.Schema<GetContactRequest>,
+  output: __S(2721, __c170, 1) as any as S.Schema<GetContactResponseSuccess>,
   errors: [ContactNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6283,8 +6283,8 @@ export const getContactImport: API.OperationMethod<
   GetContactImportError,
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<GetContactImportRequest>,
-  output: __S(2753, __c172, 1) as any as S.Schema<GetContactImportResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<GetContactImportRequest>,
+  output: __S(2769, __c173, 1) as any as S.Schema<GetContactImportResponse>,
   errors: [ContactImportNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6320,7 +6320,7 @@ export const getDomain: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(2624, __c164, 0) as any as S.Schema<Domain>,
+  output: __S(2640, __c165, 0) as any as S.Schema<Domain>,
   errors: [DomainNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -6338,7 +6338,7 @@ export const getDomainClaim: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetDomainClaimRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<DomainClaim>,
+  output: __S(1953, __c122, 1) as any as S.Schema<DomainClaim>,
   errors: [DomainNotFound, DomainClaimNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -7643,7 +7643,7 @@ export const publishTemplate: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(976, __c61, 0) as any as S.Schema<PublishTemplateRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<PublishTemplateResponseSuccess>,
+  output: __S(1696, __c106, 0) as any as S.Schema<PublishTemplateResponseSuccess>,
   errors: [TemplateNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -7693,7 +7693,7 @@ export const replyInboxThreadEmail: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1008, __c63, 0) as any as S.Schema<ReplyInboxThreadEmailRequest>,
-  output: __S(2016, __c126, 0) as any as S.Schema<ReplyInboxThreadEmailResponseSuccess>,
+  output: __S(2032, __c127, 0) as any as S.Schema<ReplyInboxThreadEmailResponseSuccess>,
   errors: [
     EmailNotFound,
     DailyQuotaExceeded,
@@ -7739,7 +7739,7 @@ export const rotateWebhookSigningSecret: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1040, __c65, 0) as any as S.Schema<RotateWebhookSigningSecretRequest>,
-  output: __S(2224, __c139, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
+  output: __S(2240, __c140, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
   errors: [WebhookNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -7852,7 +7852,7 @@ export const sendInboxDraft: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<SendInboxDraftRequest>,
-  output: __S(2016, __c126, 0) as any as S.Schema<SendInboxDraftResponseSuccess>,
+  output: __S(2032, __c127, 0) as any as S.Schema<SendInboxDraftResponseSuccess>,
   errors: [
     InboxDraftNotFound,
     DailyQuotaExceeded,
@@ -7917,7 +7917,7 @@ export const stopAutomation: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c72, 0) as any as S.Schema<StopAutomationRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<StopAutomationResponse>,
+  output: __S(1664, __c104, 0) as any as S.Schema<StopAutomationResponse>,
   errors: [AutomationNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -7971,7 +7971,7 @@ export const updateBroadcast: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1200, __c75, 0) as any as S.Schema<UpdateBroadcastRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<UpdateBroadcastResponseSuccess>,
+  output: __S(1808, __c113, 0) as any as S.Schema<UpdateBroadcastResponseSuccess>,
   errors: [BroadcastNotFound, BroadcastNotDraft],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8007,7 +8007,7 @@ export const updateContactProperty: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1232, __c77, 0) as any as S.Schema<UpdateContactPropertyRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateContactPropertyResponseSuccess>,
+  output: __S(1696, __c106, 0) as any as S.Schema<UpdateContactPropertyResponseSuccess>,
   errors: [ContactPropertyNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8065,7 +8065,7 @@ export const updateDomain: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c80, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateDomainResponseSuccess>,
+  output: __S(1696, __c106, 0) as any as S.Schema<UpdateDomainResponseSuccess>,
   errors: [DomainNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8209,7 +8209,7 @@ export const updateSegment: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c88, 0) as any as S.Schema<UpdateSegmentRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateSegmentResponseSuccess>,
+  output: __S(1696, __c106, 0) as any as S.Schema<UpdateSegmentResponseSuccess>,
   errors: [SegmentNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8227,7 +8227,7 @@ export const updateTemplate: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1424, __c89, 0) as any as S.Schema<UpdateTemplateRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateTemplateResponseSuccess>,
+  output: __S(1696, __c106, 0) as any as S.Schema<UpdateTemplateResponseSuccess>,
   errors: [TemplateNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8245,7 +8245,7 @@ export const updateTopic: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c90, 0) as any as S.Schema<UpdateTopicRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<UpdateTopicResponseSuccess>,
+  output: __S(1808, __c113, 0) as any as S.Schema<UpdateTopicResponseSuccess>,
   errors: [TopicNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8299,7 +8299,7 @@ export const verifyDomainClaim: API.OperationMethod<
   ResendOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1488, __c93, 0) as any as S.Schema<VerifyDomainClaimRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<DomainClaim>,
+  output: __S(1953, __c122, 1) as any as S.Schema<DomainClaim>,
   errors: [DomainNotFound, DomainClaimNotFound],
   serviceErrors: ResendServiceErrors,
   protocol: ResendProtocol,
@@ -8375,7 +8375,7 @@ function __c3(j: number): any {
           reply_to: S.NullOr(__S(1520, __c95, 0)),
           last_event: S.NullOr(S.String),
           scheduled_at: S.NullOr(S.String),
-          tags: S.optional(__S(1969, __c123, 1)),
+          tags: S.optional(__S(1985, __c124, 1)),
           topic_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Email" });
@@ -8548,7 +8548,7 @@ function __c8(j: number): any {
           html: S.NullOr(S.String),
           html_format: S.optional(S.String),
           text: S.NullOr(S.String),
-          headers: S.NullOr(__S(1984, __c124, 0)),
+          headers: S.NullOr(__S(2000, __c125, 0)),
           created_at: S.String,
           attachments: __S(132, __c8, 4),
         }),
@@ -8586,7 +8586,7 @@ function __c10(j: number): any {
           object: S.String,
           id: S.String,
           name: S.String,
-          schema: S.NullOr(__S(2064, __c129, 0)),
+          schema: S.NullOr(__S(2080, __c130, 0)),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
         }),
@@ -9260,7 +9260,7 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/contacts/imports", code: 200 })),
       ).annotate({ identifier: "ListContactImportsRequest" });
     case 1:
-      return S.Array(__S(2753, __c172, 1));
+      return S.Array(__S(2769, __c173, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9424,7 +9424,7 @@ function __c39(j: number): any {
           region: S.String,
           open_tracking: S.optional(S.Boolean),
           click_tracking: S.optional(S.Boolean),
-          capabilities: __S(1904, __c119, 0),
+          capabilities: __S(1920, __c120, 0),
         }),
       ).annotate({ identifier: "ListDomainsItem" });
     case 2:
@@ -9600,7 +9600,7 @@ function __c45(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          schema: S.NullOr(__S(2064, __c129, 0)),
+          schema: S.NullOr(__S(2080, __c130, 0)),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
         }),
@@ -10156,8 +10156,8 @@ function __c63(j: number): any {
           text: S.optional(S.String),
           subject: S.optional(S.String),
           reply_all: S.optional(S.Boolean),
-          attachments: S.optional(S.NullOr(__S(2001, __c125, 1))),
-          headers: S.optional(S.NullOr(__S(1984, __c124, 0))),
+          attachments: S.optional(S.NullOr(__S(2017, __c126, 1))),
+          headers: S.optional(S.NullOr(__S(2000, __c125, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10278,7 +10278,7 @@ function __c68(j: number): any {
           event: S.String,
           contact_id: S.optional(S.String),
           email: S.optional(S.String),
-          payload: S.optional(__S(2720, __c170, 0)),
+          payload: S.optional(__S(2736, __c171, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/events/send", code: 200 })),
       ).annotate({ identifier: "SendEventRequest" });
     case 1:
@@ -10300,7 +10300,7 @@ function __c69(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          headers: S.optional(S.NullOr(__S(1984, __c124, 0))),
+          headers: S.optional(S.NullOr(__S(2000, __c125, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/inboxes/{inbox_id}/drafts/{draft_id}/send", code: 200 }),
         ),
@@ -10352,14 +10352,6 @@ function __c72(j: number): any {
           automation_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "POST", uri: "/automations/{automation_id}/stop", code: 200 })),
       ).annotate({ identifier: "StopAutomationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "StopAutomationResponse" });
   }
 }
 function __c73(j: number): any {
@@ -10381,8 +10373,8 @@ function __c74(j: number): any {
           automation_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(1744, __c109, 0)),
-          connections: S.optional(__S(1761, __c110, 1)),
+          steps: S.optional(__S(1760, __c110, 0)),
+          connections: S.optional(__S(1777, __c111, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/automations/{automation_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAutomationRequest" });
   }
@@ -10416,7 +10408,7 @@ function __c76(j: number): any {
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           unsubscribed: S.optional(S.Boolean),
-          properties: S.optional(__S(1824, __c114, 0)),
+          properties: S.optional(__S(1840, __c115, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/contacts/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateContactRequest" });
   }
@@ -10485,7 +10477,7 @@ function __c80(j: number): any {
           open_tracking: S.optional(S.Boolean),
           click_tracking: S.optional(S.Boolean),
           tls: S.optional(S.String),
-          capabilities: S.optional(__S(1904, __c119, 0)),
+          capabilities: S.optional(__S(1920, __c120, 0)),
           tracking_subdomain: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/domains/{domain_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDomainRequest" });
@@ -10508,7 +10500,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identifier: S.String.pipe(T.Label()),
-          schema: S.NullOr(__S(2064, __c129, 0)),
+          schema: S.NullOr(__S(2080, __c130, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/events/{identifier}", code: 200 })),
       ).annotate({ identifier: "UpdateEventRequest" });
   }
@@ -10551,7 +10543,7 @@ function __c85(j: number): any {
           subject: S.optional(S.NullOr(S.String)),
           html: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
-          attachments: S.optional(S.NullOr(__S(2113, __c132, 1))),
+          attachments: S.optional(S.NullOr(__S(2129, __c133, 1))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/inboxes/{inbox_id}/drafts/{draft_id}", code: 200 }),
         ),
@@ -10612,7 +10604,7 @@ function __c89(j: number): any {
           reply_to: S.optional(__S(1520, __c95, 0)),
           html: S.optional(S.String),
           text: S.optional(S.String),
-          variables: S.optional(__S(2177, __c136, 1)),
+          variables: S.optional(__S(2193, __c137, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/templates/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateTemplateRequest" });
   }
@@ -10798,17 +10790,21 @@ function __c103(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CancelAutomationRunRequest" });
-    case 1:
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          object: S.optional(S.String),
-          id: S.optional(S.String),
-          status: S.optional(S.String),
+          object: S.String,
+          id: S.String,
+          status: S.String,
         }),
       ).annotate({ identifier: "CancelAutomationRunResponse" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10818,7 +10814,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CancelBroadcastRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10829,7 +10825,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CancelBroadcastResponseSuccess" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10839,7 +10835,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "CancelEmailRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10859,26 +10855,26 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateApiKeyResponse" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           status: S.optional(S.String),
-          steps: __S(1744, __c109, 0),
-          connections: __S(1761, __c110, 1),
+          steps: __S(1760, __c110, 0),
+          connections: __S(1777, __c111, 1),
         }).pipe(T.Http({ method: "POST", uri: "/automations", code: 200 })),
       ).annotate({ identifier: "CreateAutomationRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10889,10 +10885,10 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "AutomationConnection" });
     case 1:
-      return S.Array(__S(1760, __c110, 0));
+      return S.Array(__S(1776, __c111, 0));
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10912,7 +10908,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateBroadcastRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10923,7 +10919,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CreateBroadcastResponseSuccess" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10932,7 +10928,7 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "CreateContactRequestSegmentsItem" });
     case 1:
-      return S.Array(__S(1808, __c113, 0));
+      return S.Array(__S(1824, __c114, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10941,7 +10937,7 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "CreateContactRequestTopicsItem" });
     case 3:
-      return S.Array(__S(1810, __c113, 2));
+      return S.Array(__S(1826, __c114, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10949,20 +10945,20 @@ function __c113(j: number): any {
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           unsubscribed: S.optional(S.Boolean),
-          properties: S.optional(__S(1824, __c114, 0)),
-          segments: S.optional(__S(1809, __c113, 1)),
-          topics: S.optional(__S(1811, __c113, 3)),
+          properties: S.optional(__S(1840, __c115, 0)),
+          segments: S.optional(__S(1825, __c114, 1)),
+          topics: S.optional(__S(1827, __c114, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/contacts", code: 200 })),
       ).annotate({ identifier: "CreateContactRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10978,7 +10974,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "CreateContactImportRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10990,7 +10986,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "CreateContactPropertyRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11001,7 +10997,7 @@ function __c117(j: number): any {
           open_tracking: S.optional(S.Boolean),
           click_tracking: S.optional(S.Boolean),
           tls: S.optional(S.String),
-          capabilities: S.optional(__S(1904, __c119, 0)),
+          capabilities: S.optional(__S(1920, __c120, 0)),
           tracking_subdomain: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/domains", code: 200 })),
       ).annotate({ identifier: "CreateDomainRequest" });
@@ -11013,8 +11009,8 @@ function __c117(j: number): any {
           name: S.String,
           created_at: S.String,
           status: S.String,
-          capabilities: __S(1904, __c119, 0),
-          records: __S(1889, __c118, 1),
+          capabilities: __S(1920, __c120, 0),
+          records: __S(1905, __c119, 1),
           region: S.String,
           open_tracking: S.optional(S.Boolean),
           click_tracking: S.optional(S.Boolean),
@@ -11023,7 +11019,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CreateDomainResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11038,10 +11034,10 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "DomainRecord" });
     case 1:
-      return S.Array(__S(1888, __c118, 0));
+      return S.Array(__S(1904, __c119, 0));
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11052,7 +11048,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "DomainCapabilities" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11067,7 +11063,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateDomainClaimRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11087,7 +11083,7 @@ function __c121(j: number): any {
           status: S.String,
           domain_id: S.NullOr(S.String),
           region: S.NullOr(S.String),
-          record: __S(1936, __c121, 0),
+          record: __S(1952, __c122, 0),
           blocked_reason: S.NullOr(S.String),
           failure_reason: S.NullOr(S.String),
           created_at: S.String,
@@ -11096,7 +11092,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DomainClaim" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -11104,7 +11100,7 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          variables: S.optional(__S(1952, __c122, 0)),
+          variables: S.optional(__S(1968, __c123, 0)),
         }),
       ).annotate({ identifier: "CreateEmailRequestTemplate" });
     case 2:
@@ -11113,25 +11109,25 @@ function __c122(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          from: S.String,
+          from: S.optional(S.String),
           to: S.Unknown,
-          subject: S.String,
+          subject: S.optional(S.String),
           bcc: S.optional(S.Unknown),
           cc: S.optional(S.Unknown),
           reply_to: S.optional(S.Unknown),
           html: S.optional(S.String),
           text: S.optional(S.String),
-          template: S.optional(__S(1953, __c122, 1)),
-          headers: S.optional(__S(1984, __c124, 0)),
+          template: S.optional(__S(1969, __c123, 1)),
+          headers: S.optional(__S(2000, __c125, 0)),
           scheduled_at: S.optional(S.String),
-          attachments: S.optional(__S(2001, __c125, 1)),
-          tags: S.optional(__S(1969, __c123, 1)),
+          attachments: S.optional(__S(2017, __c126, 1)),
+          tags: S.optional(__S(1985, __c124, 1)),
           topic_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/emails", code: 200 })),
       ).annotate({ identifier: "CreateEmailRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11141,16 +11137,16 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
-      return S.Array(__S(1968, __c123, 0));
+      return S.Array(__S(1984, __c124, 0));
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11163,10 +11159,10 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "Attachment" });
     case 1:
-      return S.Array(__S(2000, __c125, 0));
+      return S.Array(__S(2016, __c126, 0));
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11176,7 +11172,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "SendEmailResponse" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -11184,42 +11180,42 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          variables: S.optional(__S(2032, __c127, 0)),
+          variables: S.optional(__S(2048, __c128, 0)),
         }),
       ).annotate({ identifier: "SendEmailRequestTemplate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          from: S.String,
+          from: S.optional(S.String),
           to: S.Unknown,
-          subject: S.String,
+          subject: S.optional(S.String),
           bcc: S.optional(S.Unknown),
           cc: S.optional(S.Unknown),
           reply_to: S.optional(S.Unknown),
           html: S.optional(S.String),
           text: S.optional(S.String),
-          template: S.optional(__S(2033, __c127, 1)),
-          headers: S.optional(__S(1984, __c124, 0)),
+          template: S.optional(__S(2049, __c128, 1)),
+          headers: S.optional(__S(2000, __c125, 0)),
           scheduled_at: S.optional(S.String),
-          attachments: S.optional(__S(2001, __c125, 1)),
-          tags: S.optional(__S(1969, __c123, 1)),
+          attachments: S.optional(__S(2017, __c126, 1)),
+          tags: S.optional(__S(1985, __c124, 1)),
           topic_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SendEmailRequest" });
     case 3:
-      return S.Array(__S(2034, __c127, 2));
+      return S.Array(__S(2050, __c128, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          body: S.optional(__S(2035, __c127, 3).pipe(T.HttpBody())),
+          body: S.optional(__S(2051, __c128, 3).pipe(T.HttpBody())),
           batchValidation: S.optional(S.String.pipe(T.Header("x-batch-validation"))),
         }).pipe(T.Http({ method: "POST", uri: "/emails/batch", code: 200 })),
       ).annotate({ identifier: "CreateEmailBatchRequest" });
     case 5:
-      return S.Array(__S(2016, __c126, 0));
+      return S.Array(__S(2032, __c127, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11228,34 +11224,34 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "CreateBatchEmailsResponseError" });
     case 7:
-      return S.Array(__S(2038, __c127, 6));
+      return S.Array(__S(2054, __c128, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2037, __c127, 5),
-          errors: S.optional(__S(2039, __c127, 7)),
+          data: __S(2053, __c128, 5),
+          errors: S.optional(__S(2055, __c128, 7)),
         }),
       ).annotate({ identifier: "CreateBatchEmailsResponse" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          schema: S.optional(S.NullOr(__S(2064, __c129, 0))),
-        }).pipe(T.Http({ method: "POST", uri: "/events", code: 200 })),
-      ).annotate({ identifier: "CreateEventRequest" });
   }
 }
 function __c129(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          schema: S.optional(S.NullOr(__S(2080, __c130, 0))),
+        }).pipe(T.Http({ method: "POST", uri: "/events", code: 200 })),
+      ).annotate({ identifier: "CreateEventRequest" });
   }
 }
 function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11268,7 +11264,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateInboxRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11283,14 +11279,14 @@ function __c131(j: number): any {
           subject: S.optional(S.NullOr(S.String)),
           html: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
-          attachments: S.optional(S.NullOr(__S(2113, __c132, 1))),
+          attachments: S.optional(S.NullOr(__S(2129, __c133, 1))),
           thread_id: S.optional(S.String),
           reply_to_email_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/inboxes/{inbox_id}/drafts", code: 200 })),
       ).annotate({ identifier: "CreateInboxDraftRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11302,10 +11298,10 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "InboxDraftAttachmentInput" });
     case 1:
-      return S.Array(__S(2112, __c132, 0));
+      return S.Array(__S(2128, __c133, 0));
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11317,7 +11313,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "CreateInboxLabelRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11336,7 +11332,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "CreateSegmentResponseSuccess" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11348,12 +11344,12 @@ function __c135(j: number): any {
           reply_to: S.optional(__S(1520, __c95, 0)),
           html: S.String,
           text: S.optional(S.String),
-          variables: S.optional(__S(2177, __c136, 1)),
+          variables: S.optional(__S(2193, __c137, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/templates", code: 200 })),
       ).annotate({ identifier: "CreateTemplateRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11364,10 +11360,10 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "TemplateVariableInput" });
     case 1:
-      return S.Array(__S(2176, __c136, 0));
+      return S.Array(__S(2192, __c137, 0));
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11380,7 +11376,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "CreateTopicRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11391,7 +11387,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11403,7 +11399,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11413,7 +11409,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteApiKeyRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11423,7 +11419,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeleteAutomationRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11433,7 +11429,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeleteBroadcastRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11445,7 +11441,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "RemoveBroadcastResponseSuccess" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11463,7 +11459,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "RemoveContactResponseSuccess" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11473,7 +11469,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "DeleteContactPropertyRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11499,7 +11495,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "RemoveContactFromSegmentResponseSuccess" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11509,7 +11505,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteDomainRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11519,7 +11515,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DeleteEventRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11529,7 +11525,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DeleteInboxRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11542,7 +11538,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "DeleteInboxDraftRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11555,7 +11551,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "DeleteInboxLabelRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11568,7 +11564,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeleteInboxThreadRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11586,7 +11582,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteInboxThreadLabelRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11596,7 +11592,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteSegmentRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11606,7 +11602,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "DeleteSuppressionRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11616,7 +11612,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "DeleteTemplateRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11626,7 +11622,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "DeleteTopicRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11636,7 +11632,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11652,19 +11648,19 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "DomainConnectLink" });
     case 2:
-      return S.Array(__S(2545, __c159, 1));
+      return S.Array(__S(2561, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           supported: S.Boolean,
           dns_provider: S.optional(S.String),
-          links: S.optional(__S(2546, __c159, 2)),
+          links: S.optional(__S(2562, __c160, 2)),
         }),
       ).annotate({ identifier: "DomainConnectLinkResponse" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11676,7 +11672,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "DuplicateAutomationRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11686,7 +11682,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "DuplicateBroadcastRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11696,7 +11692,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "DuplicateTemplateRequest" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11707,7 +11703,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "EnableDomainForgeRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11721,13 +11717,13 @@ function __c164(j: number): any {
           open_tracking: S.optional(S.Boolean),
           click_tracking: S.optional(S.Boolean),
           tracking_subdomain: S.optional(S.String),
-          capabilities: __S(1904, __c119, 0),
-          records: __S(1889, __c118, 1),
+          capabilities: __S(1920, __c120, 0),
+          records: __S(1905, __c119, 1),
         }),
       ).annotate({ identifier: "Domain" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11744,8 +11740,8 @@ function __c165(j: number): any {
           html: S.optional(S.String),
           text: S.optional(S.String),
           subject: S.optional(S.String),
-          attachments: S.optional(S.NullOr(__S(2001, __c125, 1))),
-          headers: S.optional(S.NullOr(__S(1984, __c124, 0))),
+          attachments: S.optional(S.NullOr(__S(2017, __c126, 1))),
+          headers: S.optional(S.NullOr(__S(2000, __c125, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11756,7 +11752,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "ForwardInboxThreadEmailRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11773,7 +11769,7 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "AutomationStepResponse" });
     case 2:
-      return S.Array(__S(2657, __c166, 1));
+      return S.Array(__S(2673, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11783,13 +11779,13 @@ function __c166(j: number): any {
           status: S.String,
           created_at: S.String,
           updated_at: S.NullOr(S.String),
-          steps: __S(2658, __c166, 2),
-          connections: __S(1761, __c110, 1),
+          steps: __S(2674, __c167, 2),
+          connections: __S(1777, __c111, 1),
         }),
       ).annotate({ identifier: "Automation" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11814,7 +11810,7 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "AutomationRunStep" });
     case 2:
-      return S.Array(__S(2673, __c167, 1));
+      return S.Array(__S(2689, __c168, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11825,12 +11821,12 @@ function __c167(j: number): any {
           started_at: S.NullOr(S.String),
           completed_at: S.NullOr(S.String),
           created_at: S.String,
-          steps: __S(2674, __c167, 2),
+          steps: __S(2690, __c168, 2),
         }),
       ).annotate({ identifier: "AutomationRun" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11861,7 +11857,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "GetBroadcastResponseSuccess" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11879,18 +11875,18 @@ function __c169(j: number): any {
           last_name: S.NullOr(S.String),
           created_at: S.String,
           unsubscribed: S.Boolean,
-          properties: __S(2720, __c170, 0),
+          properties: __S(2736, __c171, 0),
         }),
       ).annotate({ identifier: "GetContactResponseSuccess" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11900,7 +11896,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetContactImportRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11920,7 +11916,7 @@ function __c172(j: number): any {
           status: S.String,
           created_at: S.String,
           completed_at: S.NullOr(S.String),
-          counts: __S(2752, __c172, 0),
+          counts: __S(2768, __c173, 0),
         }),
       ).annotate({ identifier: "GetContactImportResponse" });
   }
