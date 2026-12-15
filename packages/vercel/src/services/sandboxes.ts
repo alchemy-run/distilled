@@ -129,14 +129,14 @@ export class UnprocessableEntity
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -214,11 +214,11 @@ export interface CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRu
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesByNameForkV2RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesByNameForkV2RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesByNameForkV2RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?:
     | CreateSandboxesByNameForkV2RequestNetworkPolicyCase0AllowedDomainsList
     | undefined;
@@ -760,14 +760,14 @@ export interface CreateSandboxesByNameForkV2Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -835,11 +835,11 @@ export interface CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRu
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesByNameForkV3RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesByNameForkV3RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesByNameForkV3RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?:
     | CreateSandboxesByNameForkV3RequestNetworkPolicyCase0AllowedDomainsList
     | undefined;
@@ -1164,14 +1164,14 @@ export interface CreateSandboxesSessionsBySessionIdSnapshotV3Response {
   session: Session;
   snapshot: Snapshot;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV2RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1237,11 +1237,11 @@ export interface CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV2RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV2RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV2RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV2RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV2RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -1532,14 +1532,14 @@ export interface CreateSandboxesV2Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV3RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1605,11 +1605,11 @@ export interface CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV3RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV3RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV3RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV3RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV3RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -1868,14 +1868,14 @@ export interface CreateSandboxesV3Response {
   sandbox: NamedSandbox;
   session: Session;
 }
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type CreateSandboxesV4RequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -1941,11 +1941,11 @@ export interface CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesList =
   Array<CreateSandboxesV4RequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface CreateSandboxesV4RequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: CreateSandboxesV4RequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: CreateSandboxesV4RequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: CreateSandboxesV4RequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -2377,7 +2377,7 @@ export type ListNamedSandboxesRequestSortOrder = "asc" | "desc";
 /** Filter named sandboxes by status. Only valid when sortBy is createdAt. */
 export type ListNamedSandboxesRequestStatus = "running" | "stopping" | "stopped";
 export type ListNamedSandboxesRequestTagsCase1List = Array<string>;
-/** Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time. */
+/** Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time. */
 export type ListNamedSandboxesRequestTags = string | ListNamedSandboxesRequestTagsCase1List;
 export interface ListNamedSandboxesRequest {
   /** The unique identifier or name of the project to list named sandboxes for. */
@@ -2394,7 +2394,7 @@ export interface ListNamedSandboxesRequest {
   sortOrder?: ListNamedSandboxesRequestSortOrder | (string & {}) | undefined;
   /** Filter named sandboxes by status. Only valid when sortBy is createdAt. */
   status?: ListNamedSandboxesRequestStatus | (string & {}) | undefined;
-  /** Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time. */
+  /** Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time. */
   tags?: ListNamedSandboxesRequestTags | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -2558,14 +2558,14 @@ export interface UpdateSandboxRequestKeepLastSnapshotsCase1 {
 export type UpdateSandboxRequestKeepLastSnapshots =
   | string
   | UpdateSandboxRequestKeepLastSnapshotsCase1;
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type UpdateSandboxRequestNetworkPolicyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type UpdateSandboxRequestNetworkPolicyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type UpdateSandboxRequestNetworkPolicyCase0AllowedCIDRsList = Array<string>;
@@ -2628,11 +2628,11 @@ export interface UpdateSandboxRequestNetworkPolicyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type UpdateSandboxRequestNetworkPolicyCase0InjectionRulesList =
   Array<UpdateSandboxRequestNetworkPolicyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface UpdateSandboxRequestNetworkPolicyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: UpdateSandboxRequestNetworkPolicyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: UpdateSandboxRequestNetworkPolicyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: UpdateSandboxRequestNetworkPolicyCase0AllowedCIDRsList | undefined;
@@ -2865,14 +2865,14 @@ export type UpdateSandboxResponseBody =
   | UpdateSandboxResponseBodyCase0
   | UpdateSandboxResponseBodyCase1;
 export type UpdateSandboxResponse = UpdateSandboxResponseBody;
-/** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+/** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0Mode =
   | "allow-all"
   | "deny-all"
   | "custom"
   | "default-allow"
   | "default-deny";
-/** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+/** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
 export type UpdateSessionNetworkPolicyRequestBodyCase0AllowedDomainsList = Array<string>;
 /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0AllowedCIDRsList = Array<string>;
@@ -2938,11 +2938,11 @@ export interface UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesItem {
 /** HTTP header injection rules for outgoing requests matching specific domains. Traffic to matching domains will be intercepted instead of proxied through encrypted connections. */
 export type UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesList =
   Array<UpdateSessionNetworkPolicyRequestBodyCase0InjectionRulesItem>;
-/** Network access policy for the sandbox.\n Controls which external hosts the sandbox can communicate with.\n Use \"allow-all\" mode to allow all traffic, \"deny-all\" to block all traffic or \"custom\" to provide specific rules. */
+/** Network access policy for the sandbox. Controls which external hosts the sandbox can communicate with. Use "allow-all" mode to allow all traffic, "deny-all" to block all traffic or "custom" to provide specific rules. */
 export interface UpdateSessionNetworkPolicyRequestBodyCase0 {
-  /** The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules. */
+  /** The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules. */
   mode: UpdateSessionNetworkPolicyRequestBodyCase0Mode | (string & {});
-  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains). */
+  /** List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains). */
   allowedDomains?: UpdateSessionNetworkPolicyRequestBodyCase0AllowedDomainsList | undefined;
   /** List of IP address ranges (in CIDR notation) the sandbox is allowed to connect to. Traffic to these addresses bypasses domain-based restrictions. */
   allowedCIDRs?: UpdateSessionNetworkPolicyRequestBodyCase0AllowedCIDRsList | undefined;
@@ -3105,7 +3105,6 @@ export type CreateSandboxesByNameForkV2Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. */
@@ -3117,7 +3116,7 @@ export const createSandboxesByNameForkV2: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(497, __c31, 1) as any as S.Schema<CreateSandboxesByNameForkV2Request>,
   output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesByNameForkV2Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -3130,7 +3129,6 @@ export type CreateSandboxesByNameForkV3Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Fork a named sandbox Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and -- unlike the SDK-side fork -- environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit). */
@@ -3142,7 +3140,7 @@ export const createSandboxesByNameForkV3: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c40, 0) as any as S.Schema<CreateSandboxesByNameForkV3Request>,
   output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesByNameForkV3Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -3211,7 +3209,6 @@ export type CreateSandboxesV2Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. */
@@ -3223,7 +3220,7 @@ export const createSandboxesV2: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<CreateSandboxesV2Request>,
   output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV2Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -3236,7 +3233,6 @@ export type CreateSandboxesV3Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. */
@@ -3248,7 +3244,7 @@ export const createSandboxesV3: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(33, __c2, 1) as any as S.Schema<CreateSandboxesV3Request>,
   output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV3Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -3261,7 +3257,6 @@ export type CreateSandboxesV4Error =
   | PaymentRequired
   | Forbidden
   | NotFound
-  | Conflict
   | UnprocessableEntity
   | VercelOpError;
 /** Create a named sandbox Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit). */
@@ -3273,7 +3268,7 @@ export const createSandboxesV4: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CreateSandboxesV4Request>,
   output: __S(512, __c32, 0) as any as S.Schema<CreateSandboxesV4Response>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
