@@ -2997,6 +2997,8 @@ export interface DeleteMessageBatchRequest {
 export interface BetaDeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
+  /** ID of the Message Batch. */
+  message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: string;
 }
@@ -3625,6 +3627,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          message_batch_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaDeleteMessageBatchResponse" });
