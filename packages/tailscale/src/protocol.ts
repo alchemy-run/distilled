@@ -41,6 +41,16 @@ const isStringAst = (ast: AST.AST): boolean => resolveNode(ast)._tag === "String
 const isRawRoot = (outputAst: AST.AST): boolean =>
   getAnn(outputAst, rawResponseRootSymbol) !== undefined;
 
+const isEmptyObject = (outputAst: AST.AST): boolean => {
+  if (isRawRoot(outputAst)) return false;
+  const node = resolveNode(outputAst);
+  return (
+    node._tag === "Objects" &&
+    node.propertySignatures.length === 0 &&
+    node.indexSignatures.length === 0
+  );
+};
+
 /** The output member that receives the whole body as text (a policy file's HuJSON). */
 const rawStringMember = (outputAst: AST.AST): AST.PropertySignature | undefined =>
   getProps(outputAst).find((prop) => hasPropAnn(prop, rawResponseSymbol) && isStringAst(prop.type));
@@ -100,14 +110,26 @@ const tailscaleProtocolMethods = {
         text.trim() === "null" ? Effect.succeed([]) : TailscaleProtocolRest.decode(args),
       );
     }
+    if (isEmptyObject(outputAst)) {
+      return Effect.flatMap(args.response.text, (text) =>
+        text.trim() === "null"
+          ? validateSuccess(
+              outputAst,
+              { value: {}, body: null, nonJson: false },
+              (info) => new TailscaleParseError(info),
+            )
+          : TailscaleProtocolRest.decode(args),
+      );
+    }
     return TailscaleProtocolRest.decode(args);
   },
 } satisfies Protocol<unknown, unknown>;
 
 /**
- * Core's REST protocol, plus two things the Tailscale API does differently on
- * a 2xx: policy files are HuJSON text, and an empty list can arrive as the
- * JSON `null` (a Go nil slice), which decodes as `[]`.
+ * Core's REST protocol, plus Tailscale's 2xx quirks: policy files are HuJSON
+ * text, an empty list can arrive as the JSON `null` (a Go nil slice, decoded
+ * as `[]`), and empty-object endpoints can return HTTP 200 with a JSON `null`
+ * body (decoded as `{}`).
  */
 export const TailscaleProtocol: ProtocolOf<typeof tailscaleProtocolMethods> =
   tailscaleProtocolMethods;
