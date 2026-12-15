@@ -1106,7 +1106,7 @@ export const removeSkillSetsItem: API.OperationMethod<
 }));
 
 export type RemoveSkillSetsLibraryError = SlackOpError;
-/** Removes a Slackbot skill set from the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets. - `internal_error` -- The library couldn't be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove */
+/** Removes a Slackbot skill set from the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets. - `internal_error` -- The library couldn't be updated. Retry the request. - `cant_remove_org_skill_set` -- The set isn't in the caller's library, and an org admin auto-enabled it for them. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove */
 export const removeSkillSetsLibrary: API.OperationMethod<
   RemoveSkillSetsLibraryRequest,
   RemoveSkillSetsLibraryResponse,
