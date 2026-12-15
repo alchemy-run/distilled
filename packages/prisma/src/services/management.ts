@@ -2190,7 +2190,7 @@ export const getDatabase: API.OperationMethod<
 }));
 
 export type GetDatabaseBackupsError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
-/** Get list of backups Returns backups for the specified database. */
+/** Get list of backups Returns backups for the specified database. The list is empty when the workspace's plan does not include daily backups (`meta.backupRetentionDays` is 0). An empty list does not mean the database cannot be restored: `GET /v1/databases/{databaseId}/backups/pitr` returns the times it can be restored to. */
 export const getDatabaseBackups: API.OperationMethod<
   GetDatabaseBackupsRequest,
   GetDatabaseBackupsResponse,
