@@ -10840,7 +10840,7 @@ export interface CatShardsShardsRecord {
   node?: string | undefined;
   /** The sync identifier. */
   sync_id?: string | undefined;
-  /** The reason for the last change to the state of an unassigned shard. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
+  /** The reason the shard became unassigned. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
   unassigned_reason?: string | undefined;
   /** The time at which the shard became unassigned in Coordinated Universal Time (UTC). */
   unassigned_at?: string | undefined;
@@ -23091,7 +23091,7 @@ export interface IndicesValidateQueryRequest {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export interface IndicesValidateQueryIndicesValidationExplanation {
@@ -23136,7 +23136,7 @@ export interface IndicesValidateQuery1Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery1ResponseExplanationsList =
@@ -23176,7 +23176,7 @@ export interface IndicesValidateQuery2Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery2ResponseExplanationsList =
@@ -23216,7 +23216,7 @@ export interface IndicesValidateQuery3Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery3ResponseExplanationsList =
