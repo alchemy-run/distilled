@@ -1242,6 +1242,7 @@ export interface DescribeCloudAppInfoResponse {
 }
 export interface CloudAppFilter {
   ServiceNameList?: StringList | undefined;
+  DeployTypes?: StringList | undefined;
 }
 export interface DescribeCloudAppListRequest {
   EnvId: string;
@@ -8654,6 +8655,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ServiceNameList: S.optional(__S(4288, __c134, 0)),
+          DeployTypes: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "CloudAppFilter" });
     case 1:

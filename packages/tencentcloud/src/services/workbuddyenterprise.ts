@@ -45,6 +45,18 @@ export interface ConnectorRefInput {
   ConnectorId?: string | undefined;
 }
 export type ConnectorRefInputList = Array<ConnectorRefInput>;
+export interface CapabilityBlock {
+  Type: string;
+  Text?: string | undefined;
+  Url?: string | undefined;
+  Alt?: string | undefined;
+  Poster?: string | undefined;
+  DurationSeconds?: number | undefined;
+}
+export type CapabilityBlockList = Array<CapabilityBlock>;
+export interface CapabilityIntro {
+  Blocks?: CapabilityBlockList | undefined;
+}
 export interface CreateAgentRequest {
   AgentName: string;
   Description?: string | undefined;
@@ -54,6 +66,7 @@ export interface CreateAgentRequest {
   ConnectorSet?: ConnectorRefInputList | undefined;
   AccountId?: string | undefined;
   MemoryEnabled?: boolean | undefined;
+  CapabilityIntro?: CapabilityIntro | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -980,6 +993,8 @@ export interface SkillItem {
   SkillVersion?: string | null | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
+  Status?: string | undefined;
+  ScanStatus?: string | undefined;
 }
 export type SkillItemList = Array<SkillItem>;
 export type SkillCounts = ExpertCounts;
@@ -1213,7 +1228,7 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CreateAgentRequest>,
+  input: __S(19, __c1, 3) as any as S.Schema<CreateAgentRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<CreateAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2004,6 +2019,25 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Type: S.String,
+          Text: S.optional(S.String),
+          Url: S.optional(S.String),
+          Alt: S.optional(S.String),
+          Poster: S.optional(S.String),
+          DurationSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CapabilityBlock" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Blocks: S.optional(__S(17, __c1, 1)),
+        }),
+      ).annotate({ identifier: "CapabilityIntro" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           AgentName: S.String,
           Description: S.optional(S.String),
           AvatarUrl: S.optional(S.String),
@@ -2012,6 +2046,7 @@ function __c1(j: number): any {
           ConnectorSet: S.optional(__S(65, __c4, 1)),
           AccountId: S.optional(S.String),
           MemoryEnabled: S.optional(S.Boolean),
+          CapabilityIntro: S.optional(__S(18, __c1, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -3370,6 +3405,8 @@ function __c36(j: number): any {
           SkillVersion: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
+          Status: S.optional(S.String),
+          ScanStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkillItem" });
     case 2:
