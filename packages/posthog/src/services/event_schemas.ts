@@ -94,17 +94,22 @@ export interface SchemaPropertyGroupProperty {
   id?: string | undefined;
   name?: string | undefined;
   property_type?: SchemaPropertyTypeEnum | undefined;
+  /** Whether every event using this group must send the property. */
   is_required?: boolean | undefined;
+  /** Whether generated TypeScript, Python and Go types mark the property as optional, even when it is required. */
   is_optional_in_types?: boolean | undefined;
+  /** What the property means. At most 2,000 characters. */
   description?: string | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
+/** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
 export type SchemaPropertyGroupPropertiesList = Array<SchemaPropertyGroupProperty>;
 export interface EventDefinitionBasic {
   id?: string | undefined;
   name?: string | undefined;
 }
+/** Events that use this property group, sorted by name. */
 export type SchemaPropertyGroupEventsList = Array<EventDefinitionBasic>;
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
@@ -138,11 +143,14 @@ export interface UserBasic {
 export interface SchemaPropertyGroup {
   id?: string | undefined;
   name?: string | undefined;
+  /** What the property group represents. At most 10,000 characters. */
   description?: string | undefined;
+  /** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
   properties?: SchemaPropertyGroupPropertiesList | undefined;
   events?: SchemaPropertyGroupEventsList | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
+  /** User who created the group. */
   created_by?: UserBasic | null | undefined;
 }
 export interface EventSchemaOutput {
