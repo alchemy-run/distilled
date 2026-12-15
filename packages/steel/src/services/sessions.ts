@@ -2512,7 +2512,7 @@ export interface CreateSessionRequest {
   region?: unknown | undefined;
   /** Session context data to be used in the created session. Sessions will start with an empty context by default. */
   sessionContext?: CreateSessionRequestSessionContext | undefined;
-  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it, use the `id` in the response, and put your own ID in `metadata`. */
+  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it and use the `id` in the response. To map sessions to your own records, put your ID in `metadata`. To retry a create without making a duplicate session, send an Idempotency-Key header instead. */
   sessionId?: string | undefined;
   /** Enable automatic captcha solving. Default is false. */
   solveCaptcha?: boolean | undefined;
@@ -3838,7 +3838,7 @@ export type CreateSessionError =
   | NotFound
   | ProfileNotFound
   | SteelOpError;
-/** Create a session Creates a new session with the provided configuration. */
+/** Create a session Creates a new session with the provided configuration. Send an Idempotency-Key header to make retries safe. */
 export const createSession: API.OperationMethod<
   CreateSessionRequest,
   SessionResponse,
