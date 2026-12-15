@@ -52,6 +52,8 @@ export interface QueryAdvisorRecommendation {
   message: string;
   /** Normalized hash of the query this recommendation applies to. */
   normalizedQueryHash: string;
+  /** When this recommendation was created. */
+  createdAt: string;
   /** `dismissed` once the recommendation was dismissed; it then no longer appears in the list, so list items are always `active`. One of `active`, `dismissed`. */
   status: string;
 }
@@ -192,6 +194,7 @@ function __c1(j: number): any {
           metadata: __S(4, __c1, 0),
           message: S.String,
           normalizedQueryHash: S.String,
+          createdAt: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "QueryAdvisorRecommendation" });
