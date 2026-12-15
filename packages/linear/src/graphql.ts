@@ -555,6 +555,8 @@ export type UserFlagType =
   | "pinnedDocumentsEmptyStateDismissed"
   | "homeCardsEmptyStateDismissed"
   | "privateDocumentMentionToastDismissed"
+  | "addToChatShortcutUsed"
+  | "workbenchConnectDeviceDismissed"
   | "all";
 
 /** Operations that can be applied to UserFlagType. */
@@ -26665,6 +26667,8 @@ export const Linear = {
       | "pinnedDocumentsEmptyStateDismissed"
       | "homeCardsEmptyStateDismissed"
       | "privateDocumentMentionToastDismissed"
+      | "addToChatShortcutUsed"
+      | "workbenchConnectDeviceDismissed"
       | "all";
   }): Query<UserSettingsFlagPayload, LinearGlobalError> =>
     root(
@@ -26766,6 +26770,8 @@ export const Linear = {
           | "pinnedDocumentsEmptyStateDismissed"
           | "homeCardsEmptyStateDismissed"
           | "privateDocumentMentionToastDismissed"
+          | "addToChatShortcutUsed"
+          | "workbenchConnectDeviceDismissed"
           | "all"
         >
       | null
