@@ -332,6 +332,8 @@ export interface DeleteEnvironmentRequest {
 /** Response after deleting an environment. */
 export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
+  environment_id: string;
+  /** Environment identifier */
   id: string;
   /** The type of response */
   type: string;
@@ -549,7 +551,7 @@ export const acknowledgeWork: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AcknowledgeWorkRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<BetaSelfHostedWork>,
+  output: __S(13, __c3, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -566,8 +568,8 @@ export const archiveEnvironment: API.OperationMethod<
   ArchiveEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(16, __c4, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -584,8 +586,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(44, __c11, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -602,8 +604,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<BetaEnvironmentDeleteResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<BetaEnvironmentDeleteResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -620,8 +622,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -638,8 +640,8 @@ export const getEnvironmentStats: API.OperationMethod<
   GetEnvironmentStatsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -656,8 +658,8 @@ export const getWork: API.OperationMethod<
   GetWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetWorkRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetWorkRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -676,8 +678,8 @@ export const listEnvironments: API.PaginatedOperationMethod<
   BetaEnvironment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(68, __c17, 0) as any as S.Schema<ListEnvironmentsRequest>,
-    output: __S(70, __c17, 2) as any as S.Schema<BetaEnvironmentListResponse>,
+    input: __S(64, __c16, 0) as any as S.Schema<ListEnvironmentsRequest>,
+    output: __S(66, __c16, 2) as any as S.Schema<BetaEnvironmentListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -705,8 +707,8 @@ export const listWork: API.PaginatedOperationMethod<
   BetaSelfHostedWork
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c18, 0) as any as S.Schema<ListWorkRequest>,
-    output: __S(74, __c18, 2) as any as S.Schema<BetaSelfHostedWorkListResponse>,
+    input: __S(68, __c17, 0) as any as S.Schema<ListWorkRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<BetaSelfHostedWorkListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -732,8 +734,8 @@ export const pollWork: API.OperationMethod<
   PollWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<PollWorkRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<PollWorkResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<PollWorkRequest>,
+  output: __S(73, __c18, 1) as any as S.Schema<PollWorkResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -750,8 +752,8 @@ export const recordHeartbeat: API.OperationMethod<
   RecordHeartbeatError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<RecordHeartbeatRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<BetaSelfHostedWorkHeartbeatResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<RecordHeartbeatRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<BetaSelfHostedWorkHeartbeatResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -768,8 +770,8 @@ export const stopWork: API.OperationMethod<
   StopWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<StopWorkRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(28, __c7, 0) as any as S.Schema<StopWorkRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -786,8 +788,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -804,8 +806,8 @@ export const updateWork: API.OperationMethod<
   UpdateWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<UpdateWorkRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(40, __c10, 0) as any as S.Schema<UpdateWorkRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -856,11 +858,7 @@ function __c3(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaSessionWorkData" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           acknowledged_at: S.NullOr(S.String),
@@ -880,7 +878,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWork" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -895,7 +893,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ArchiveEnvironmentRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -914,7 +912,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "BetaEnvironment" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -946,7 +944,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWorkHeartbeatResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -968,7 +966,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "StopWorkRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -979,20 +977,20 @@ function __c9(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           config: S.optional(S.NullOr(S.Unknown)),
           description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(40, __c10, 0)),
+          metadata: S.optional(__S(36, __c9, 0)),
           name: S.optional(S.NullOr(S.String)),
           scope: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/environments/{environment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1002,7 +1000,7 @@ function __c11(j: number): any {
           anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          metadata: __S(40, __c10, 0),
+          metadata: __S(36, __c9, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1013,7 +1011,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateWorkRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1030,7 +1028,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1041,9 +1039,17 @@ function __c13(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/environments/{environment_id}", code: 200 })),
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          environment_id: S.String,
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaEnvironmentDeleteResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1056,7 +1062,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1082,7 +1088,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWorkQueueStats" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1102,7 +1108,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetWorkRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1116,17 +1122,17 @@ function __c17(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(20, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(69, __c17, 1),
+          data: __S(65, __c16, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaEnvironmentListResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1142,17 +1148,17 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkRequest" });
     case 1:
-      return S.Array(__S(16, __c4, 0));
+      return S.Array(__S(13, __c3, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(73, __c18, 1),
+          data: __S(69, __c17, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaSelfHostedWorkListResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1169,7 +1175,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "PollWorkRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(16, __c4, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(13, __c3, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "PollWorkResponse",
       });
   }
