@@ -1151,17 +1151,14 @@ export type BetaWebFetchUrlSourceAll = BetaComplianceReviewCaseOpen;
 /** The ``url_sources`` variant under which a source contributes nothing: no result of the tool filter's source, or no user input. */
 export type BetaWebFetchUrlSourceNone = BetaComplianceReviewCaseOpen;
 /** One entry of a tool filter's ``tools``: it must name a tool declared in this request's ``tools[]``. */
-export interface BetaWebFetchUrlSourceToolReference {
-  name: unknown;
-  type: unknown;
-}
-export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceToolReference = BetaResponseToolChangeToolReference;
+export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which only the named tools' results contribute. */
 export interface BetaWebFetchUrlSourceOnly {
   tools: BetaWebFetchUrlSourceOnlyToolsList;
   type: string;
 }
-export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which every result but the named tools' contributes. */
 export interface BetaWebFetchUrlSourceExcept {
   tools: BetaWebFetchUrlSourceExceptToolsList;
