@@ -500,6 +500,53 @@ export interface PullRequest {
   deletions: number;
   changed_files: number;
 }
+/** The immutable artifact type. Omission defaults to generic on both creation and update. HTML artifacts require embedded_html on every create or update request. */
+export type CreateOrUpdatePullRequestArtifactRequestType = "generic" | "embedded_html";
+export interface CreateOrUpdatePullRequestArtifactRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The number that identifies the pull request. */
+  pull_number: number;
+  /** The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts. Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. */
+  identifier: string;
+  /** The immutable artifact type. Omission defaults to generic on both creation and update. HTML artifacts require embedded_html on every create or update request. */
+  type?: CreateOrUpdatePullRequestArtifactRequestType | (string & {}) | undefined;
+  /** The artifact content in Markdown, or HTML source for embedded_html artifacts. */
+  body: string;
+  /** An optional commit association for the written version. */
+  commit_oid?: string | undefined;
+}
+/** The user or integration that created the artifact. */
+export interface PullRequestArtifactCreator {
+  login: string;
+  id: number;
+}
+/** The user or integration that wrote the returned version of the artifact. */
+export type PullRequestArtifactUpdatedByActor = PullRequestArtifactCreator;
+export interface PullRequestArtifact {
+  /** The globally unique identifier of the artifact. */
+  id: number;
+  /** The artifact number within the pull request. */
+  number: number;
+  /** The immutable artifact name. */
+  name: string;
+  /** The artifact type. HTML artifacts use embedded_html; Markdown artifacts use generic. */
+  type: string;
+  /** The artifact content. */
+  body: string;
+  /** The user or integration that created the artifact. */
+  creator: PullRequestArtifactCreator;
+  /** The user or integration that wrote the returned version of the artifact. */
+  updated_by_actor: PullRequestArtifactCreator | null;
+  /** The commit object ID associated with the returned version, or null if the version has no commit association. */
+  commit_oid: string | null;
+  /** The time the artifact was created. */
+  created_at: string | null;
+  /** The time the artifact was last updated. */
+  updated_at: string | null;
+}
 /** An ordered list of pull request numbers forming the stack from bottom to top. */
 export type CreatePullRequestStackRequestPullRequestsList = Array<number>;
 export interface CreatePullRequestStackRequest {
@@ -759,6 +806,17 @@ export interface DeletePendingReviewRequest {
   /** The unique identifier of the review. */
   review_id: number;
 }
+export interface DeletePullRequestArtifactRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The number that identifies the pull request. */
+  pull_number: number;
+  /** The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts. Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. */
+  identifier: string;
+}
+export interface DeletePullRequestArtifactResponse {}
 export interface DeleteReviewCommentRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
@@ -849,6 +907,45 @@ export type PullRequestMergeAsyncResultDetails =
 export interface PullRequestMergeAsyncResult {
   status: PullRequestMergeAsyncResultStatus;
   details: PullRequestMergeAsyncResultDetails;
+}
+export interface GetPullRequestArtifactRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The number that identifies the pull request. */
+  pull_number: number;
+  /** The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts. Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. */
+  identifier: string;
+  /** The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
+  page?: number | undefined;
+  /** The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
+  per_page?: number | undefined;
+}
+/** The user or integration that wrote this version. */
+export type PullRequestArtifactVersionActor = PullRequestArtifactCreator;
+export interface PullRequestArtifactVersion {
+  /** The sequential version number. */
+  version: number;
+  /** The artifact name at this version. */
+  name: string;
+  /** The artifact content at this version. */
+  body: string;
+  /** The commit object ID associated with this version, or null if the version has no commit association. */
+  commit_oid: string | null;
+  /** The user or integration that wrote this version. */
+  actor: PullRequestArtifactCreator | null;
+  /** The time this version was created. */
+  created_at: string | null;
+}
+/** The artifact's retained versions, ordered from newest to oldest. */
+export type GetPullRequestArtifactResponseVersionsList = Array<PullRequestArtifactVersion>;
+export interface GetPullRequestArtifactResponse {
+  artifact: PullRequestArtifact;
+  /** The artifact's retained versions, ordered from newest to oldest. */
+  versions: GetPullRequestArtifactResponseVersionsList;
+  /** Whether another page of retained versions is available. */
+  has_next_page: boolean;
 }
 export interface GetPullRequestStackRequest {
   /** The account owner of the repository. The name is not case sensitive. */
@@ -1250,6 +1347,22 @@ export interface ListFilesRequest {
 }
 export type ListFilesResponseBodyList = Array<DiffEntry>;
 export type ListFilesResponse = ListFilesResponseBodyList;
+export interface ListPullRequestArtifactsRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The number that identifies the pull request. */
+  pull_number: number;
+  /** `current` (the default) selects the pull request's current head commit. A full commit object ID selects that commit's newest retained version of each artifact, falling back to its newest retained version without a commit association when there is no match. Artifacts with neither are omitted. `all` disables filtering, including artifacts without a commit association. */
+  commit_oid?: string | undefined;
+  /** The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
+  page?: number | undefined;
+  /** The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
+  per_page?: number | undefined;
+}
+export type ListPullRequestArtifactsResponseBodyList = Array<PullRequestArtifact>;
+export type ListPullRequestArtifactsResponse = ListPullRequestArtifactsResponseBodyList;
 export interface ListPullRequestStacksRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
@@ -1543,6 +1656,20 @@ export interface UpdateBranchRequest {
   expected_head_sha?: string | undefined;
 }
 export interface UpdateBranchResponse {}
+export interface UpdatePullRequestArtifactRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The number that identifies the pull request. */
+  pull_number: number;
+  /** The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts. Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. */
+  identifier: string;
+  /** The new artifact content in Markdown, or HTML source for embedded_html artifacts. */
+  body?: string | undefined;
+  /** A commit association for the new version. When omitted, the new version keeps the previous version's commit association. */
+  commit_oid?: string | undefined;
+}
 export interface UpdateReviewRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
@@ -1605,8 +1732,8 @@ export type CreateError = GithubOpError;
 /** Create a pull request Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help documentation. To open or update a pull request in a public repository, you must have write access to the head or the source branch. For organization-owned repositories, you must be a member of the organization that owns the repository to open or update a pull request. This endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)" and "[Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)." This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`. */
 export const create: API.OperationMethod<CreateRequest, PullRequest, CreateError, GithubOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(336, __c21, 0) as any as S.Schema<CreateRequest>,
-    output: __S(404, __c25, 4) as any as S.Schema<PullRequest>,
+    input: __S(320, __c20, 0) as any as S.Schema<CreateRequest>,
+    output: __S(388, __c24, 4) as any as S.Schema<PullRequest>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1614,6 +1741,24 @@ export const create: API.OperationMethod<CreateRequest, PullRequest, CreateError
     telemetry: TELEMETRY,
     span: "Create",
   }));
+
+export type CreateOrUpdatePullRequestArtifactError = GithubOpError;
+/** Create or update a pull request artifact > [!NOTE] > This endpoint is in public preview and is subject to change. Creates or updates the authenticated caller's artifact with the given name on a pull request. Authentication and permission to write pull request artifacts are required. Artifacts can only be created or replaced by name: a value made up only of digits returns `422`. Set `type` to `embedded_html` and provide HTML source in `body` to create or update an HTML artifact. An omitted type defaults to `generic` on both creation and update. The type cannot be changed; omitting it when updating an HTML artifact returns a conflict. */
+export const createOrUpdatePullRequestArtifact: API.OperationMethod<
+  CreateOrUpdatePullRequestArtifactRequest,
+  PullRequestArtifact,
+  CreateOrUpdatePullRequestArtifactError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c38, 0) as any as S.Schema<CreateOrUpdatePullRequestArtifactRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<PullRequestArtifact>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOrUpdatePullRequestArtifact",
+}));
 
 export type CreatePullRequestStackError = GithubOpError;
 /** Create a pull request stack Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of the stack to the top. Each pull request's base ref must match the previous pull request's head ref. */
@@ -1623,7 +1768,7 @@ export const createPullRequestStack: API.OperationMethod<
   CreatePullRequestStackError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreatePullRequestStackRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<CreatePullRequestStackRequest>,
   output: __S(68, __c4, 4) as any as S.Schema<CreatePullRequestStackResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1641,8 +1786,8 @@ export const createReplyForReviewComment: API.OperationMethod<
   CreateReplyForReviewCommentError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CreateReplyForReviewCommentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<PullRequestReviewComment>,
+  input: __S(832, __c52, 0) as any as S.Schema<CreateReplyForReviewCommentRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<PullRequestReviewComment>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1659,8 +1804,8 @@ export const createReview: API.OperationMethod<
   CreateReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(770, __c48, 2) as any as S.Schema<CreateReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(882, __c55, 2) as any as S.Schema<CreateReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1677,8 +1822,8 @@ export const createReviewComment: API.OperationMethod<
   CreateReviewCommentError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<CreateReviewCommentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<PullRequestReviewComment>,
+  input: __S(912, __c57, 0) as any as S.Schema<CreateReviewCommentRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<PullRequestReviewComment>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1695,14 +1840,32 @@ export const deletePendingReview: API.OperationMethod<
   DeletePendingReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DeletePendingReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(928, __c58, 0) as any as S.Schema<DeletePendingReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePendingReview",
+}));
+
+export type DeletePullRequestArtifactError = GithubOpError;
+/** Delete a pull request artifact > [!NOTE] > This endpoint is in public preview and is subject to change. Deletes any artifact on a pull request by its number, or the authenticated caller's own artifact by its exact name. The caller must have write access. When deleting by name, returns `404` if no artifact matches both the name and creator, or `409` without deleting anything if multiple artifacts match. */
+export const deletePullRequestArtifact: API.OperationMethod<
+  DeletePullRequestArtifactRequest,
+  DeletePullRequestArtifactResponse,
+  DeletePullRequestArtifactError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(944, __c59, 0) as any as S.Schema<DeletePullRequestArtifactRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<DeletePullRequestArtifactResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePullRequestArtifact",
 }));
 
 export type DeleteReviewCommentError = GithubOpError;
@@ -1713,7 +1876,7 @@ export const deleteReviewComment: API.OperationMethod<
   DeleteReviewCommentError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<DeleteReviewCommentRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteReviewCommentRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<DeleteReviewCommentResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1731,8 +1894,8 @@ export const dismissReview: API.OperationMethod<
   DismissReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DismissReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(128, __c8, 0) as any as S.Schema<DismissReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1757,8 +1920,8 @@ export const get: API.OperationMethod<
     GetError,
     GithubOpContext
   > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<GetResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1775,8 +1938,8 @@ export const getMergeAsyncResult: API.OperationMethod<
   GetMergeAsyncResultError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetMergeAsyncResultRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<PullRequestMergeAsyncResult>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetMergeAsyncResultRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<PullRequestMergeAsyncResult>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1784,6 +1947,34 @@ export const getMergeAsyncResult: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetMergeAsyncResult",
 }));
+
+export type GetPullRequestArtifactError = GithubOpError;
+/** Get a pull request artifact > [!NOTE] > This endpoint is in public preview and is subject to change. Gets any artifact on a pull request by its number, along with a page of its retained versions ordered from newest to oldest. Authentication is required, including for public repositories. Artifacts can only be fetched by number: a value that is not made up only of digits returns `404`. */
+export const getPullRequestArtifact: API.PaginatedOperationMethod<
+  GetPullRequestArtifactRequest,
+  GetPullRequestArtifactResponse,
+  GetPullRequestArtifactError,
+  GithubOpContext,
+  PullRequestArtifactVersion
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(192, __c12, 0) as any as S.Schema<GetPullRequestArtifactRequest>,
+    output: __S(195, __c12, 3) as any as S.Schema<GetPullRequestArtifactResponse>,
+    errors: [],
+    serviceErrors: GithubServiceErrors,
+    protocol: GithubProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetPullRequestArtifact",
+    pagination: {
+      mode: "link",
+      inputToken: "page",
+      pageSize: "per_page",
+      items: "versions",
+    } as const,
+  }),
+  paginateLink,
+) as any;
 
 export type GetPullRequestStackError = GithubOpError;
 /** Get a pull request stack Gets a pull request stack by providing its stack number. */
@@ -1793,7 +1984,7 @@ export const getPullRequestStack: API.OperationMethod<
   GetPullRequestStackError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetPullRequestStackRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetPullRequestStackRequest>,
   output: __S(68, __c4, 4) as any as S.Schema<GetPullRequestStackResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1811,8 +2002,8 @@ export const getReview: API.OperationMethod<
   GetReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1829,8 +2020,8 @@ export const getReviewComment: API.OperationMethod<
   GetReviewCommentError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetReviewCommentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<PullRequestReviewComment>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetReviewCommentRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<PullRequestReviewComment>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1849,8 +2040,8 @@ export const list: API.PaginatedOperationMethod<
   PullRequestSimple
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListRequest>,
-    output: __S(210, __c13, 2) as any as S.Schema<ListResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListRequest>,
+    output: __S(258, __c16, 2) as any as S.Schema<ListResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1872,8 +2063,8 @@ export const listCommentsForReview: API.PaginatedOperationMethod<
   ReviewComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListCommentsForReviewRequest>,
-    output: __S(259, __c16, 3) as any as S.Schema<ListCommentsForReviewResponse>,
+    input: __S(304, __c19, 0) as any as S.Schema<ListCommentsForReviewRequest>,
+    output: __S(307, __c19, 3) as any as S.Schema<ListCommentsForReviewResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1895,8 +2086,8 @@ export const listCommits: API.PaginatedOperationMethod<
   Commit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListCommitsRequest>,
-    output: __S(282, __c17, 10) as any as S.Schema<ListCommitsResponse>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListCommitsRequest>,
+    output: __S(426, __c26, 10) as any as S.Schema<ListCommitsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1918,14 +2109,37 @@ export const listFiles: API.PaginatedOperationMethod<
   DiffEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListFilesRequest>,
-    output: __S(305, __c19, 1) as any as S.Schema<ListFilesResponse>,
+    input: __S(448, __c28, 0) as any as S.Schema<ListFilesRequest>,
+    output: __S(449, __c28, 1) as any as S.Schema<ListFilesResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListFiles",
+    pagination: { mode: "link", inputToken: "page", pageSize: "per_page", items: "body" } as const,
+  }),
+  paginateLink,
+) as any;
+
+export type ListPullRequestArtifactsError = GithubOpError;
+/** List pull request artifacts > [!NOTE] > This endpoint is in public preview and is subject to change. Lists artifacts attached to a pull request. Authentication is required, including for public repositories. Results are paginated using the `page` and `per_page` parameters and `Link` headers. By default, returns the newest retained version of each artifact matching the pull request's current head commit. If an artifact has no matching version, returns its newest retained version without a commit association instead. Artifacts with neither are omitted. Both timestamps describe the selected version. Use `all` to select the newest retained version of each artifact regardless of commit. */
+export const listPullRequestArtifacts: API.PaginatedOperationMethod<
+  ListPullRequestArtifactsRequest,
+  ListPullRequestArtifactsResponse,
+  ListPullRequestArtifactsError,
+  GithubOpContext,
+  PullRequestArtifact
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(464, __c29, 0) as any as S.Schema<ListPullRequestArtifactsRequest>,
+    output: __S(466, __c29, 2) as any as S.Schema<ListPullRequestArtifactsResponse>,
+    errors: [],
+    serviceErrors: GithubServiceErrors,
+    protocol: GithubProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPullRequestArtifacts",
     pagination: { mode: "link", inputToken: "page", pageSize: "per_page", items: "body" } as const,
   }),
   paginateLink,
@@ -1941,8 +2155,8 @@ export const listPullRequestStacks: API.PaginatedOperationMethod<
   PullRequestStackMinimal
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c20, 0) as any as S.Schema<ListPullRequestStacksRequest>,
-    output: __S(325, __c20, 5) as any as S.Schema<ListPullRequestStacksResponse>,
+    input: __S(480, __c30, 0) as any as S.Schema<ListPullRequestStacksRequest>,
+    output: __S(485, __c30, 5) as any as S.Schema<ListPullRequestStacksResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1962,8 +2176,8 @@ export const listRequestedReviewers: API.OperationMethod<
   ListRequestedReviewersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListRequestedReviewersRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<PullRequestReviewRequest>,
+  input: __S(496, __c31, 0) as any as S.Schema<ListRequestedReviewersRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<PullRequestReviewRequest>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1982,8 +2196,8 @@ export const listReviewComments: API.PaginatedOperationMethod<
   PullRequestReviewComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c28, 0) as any as S.Schema<ListReviewCommentsRequest>,
-    output: __S(465, __c29, 1) as any as S.Schema<ListReviewCommentsResponse>,
+    input: __S(512, __c32, 0) as any as S.Schema<ListReviewCommentsRequest>,
+    output: __S(529, __c33, 1) as any as S.Schema<ListReviewCommentsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2005,8 +2219,8 @@ export const listReviewCommentsForRepo: API.PaginatedOperationMethod<
   PullRequestReviewComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c30, 0) as any as S.Schema<ListReviewCommentsForRepoRequest>,
-    output: __S(465, __c29, 1) as any as S.Schema<ListReviewCommentsForRepoResponse>,
+    input: __S(544, __c34, 0) as any as S.Schema<ListReviewCommentsForRepoRequest>,
+    output: __S(529, __c33, 1) as any as S.Schema<ListReviewCommentsForRepoResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2028,8 +2242,8 @@ export const listReviews: API.PaginatedOperationMethod<
   PullRequestReview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(496, __c31, 0) as any as S.Schema<ListReviewsRequest>,
-    output: __S(498, __c31, 2) as any as S.Schema<ListReviewsResponse>,
+    input: __S(560, __c35, 0) as any as S.Schema<ListReviewsRequest>,
+    output: __S(562, __c35, 2) as any as S.Schema<ListReviewsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2049,8 +2263,8 @@ export const merge: API.OperationMethod<
   MergeError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<MergeRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<PullRequestMergeResult>,
+  input: __S(576, __c36, 0) as any as S.Schema<MergeRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<PullRequestMergeResult>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2067,8 +2281,8 @@ export const mergeAsync: API.OperationMethod<
   MergeAsyncError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<MergeAsyncRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<PullRequestMergeAsyncResult>,
+  input: __S(592, __c37, 0) as any as S.Schema<MergeAsyncRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<PullRequestMergeAsyncResult>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2085,7 +2299,7 @@ export const pullRequestStacksUnstack: API.OperationMethod<
   PullRequestStacksUnstackError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<PullRequestStacksUnstackRequest>,
+  input: __S(640, __c40, 0) as any as S.Schema<PullRequestStacksUnstackRequest>,
   output: __S(68, __c4, 4) as any as S.Schema<PullRequestStacksUnstackResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2103,8 +2317,8 @@ export const removeRequestedReviewers: API.OperationMethod<
   RemoveRequestedReviewersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<RemoveRequestedReviewersRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<PullRequestSimple>,
+  input: __S(656, __c41, 0) as any as S.Schema<RemoveRequestedReviewersRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<PullRequestSimple>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2121,8 +2335,8 @@ export const requestCopilotCodeReview: API.OperationMethod<
   RequestCopilotCodeReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<RequestCopilotCodeReviewRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<CopilotCodeReviewRequest>,
+  input: __S(672, __c42, 0) as any as S.Schema<RequestCopilotCodeReviewRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<CopilotCodeReviewRequest>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2139,8 +2353,8 @@ export const requestReviewers: API.OperationMethod<
   RequestReviewersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<RequestReviewersRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<PullRequestSimple>,
+  input: __S(688, __c43, 0) as any as S.Schema<RequestReviewersRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<PullRequestSimple>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2157,8 +2371,8 @@ export const rerequestReviewers: API.OperationMethod<
   RerequestReviewersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<RerequestReviewersRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<PullRequestSimple>,
+  input: __S(704, __c44, 0) as any as S.Schema<RerequestReviewersRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<PullRequestSimple>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2175,8 +2389,8 @@ export const submitReview: API.OperationMethod<
   SubmitReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<SubmitReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(720, __c45, 0) as any as S.Schema<SubmitReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2189,8 +2403,8 @@ export type UpdateError = GithubOpError;
 /** Update a pull request Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see [GitHub's products](https://docs.github.com/github/getting-started-with-github/githubs-products) in the GitHub Help documentation. To open or update a pull request in a public repository, you must have write access to the head or the source branch. For organization-owned repositories, you must be a member of the organization that owns the repository to open or update a pull request. This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`. */
 export const update: API.OperationMethod<UpdateRequest, PullRequest, UpdateError, GithubOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(656, __c41, 0) as any as S.Schema<UpdateRequest>,
-    output: __S(404, __c25, 4) as any as S.Schema<PullRequest>,
+    input: __S(736, __c46, 0) as any as S.Schema<UpdateRequest>,
+    output: __S(388, __c24, 4) as any as S.Schema<PullRequest>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2207,7 +2421,7 @@ export const updateBranch: API.OperationMethod<
   UpdateBranchError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UpdateBranchRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<UpdateBranchRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<UpdateBranchResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2215,6 +2429,24 @@ export const updateBranch: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateBranch",
+}));
+
+export type UpdatePullRequestArtifactError = GithubOpError;
+/** Update a pull request artifact > [!NOTE] > This endpoint is in public preview and is subject to change. Updates the content or commit association of any artifact on a pull request by its number, or of the authenticated caller's own artifact by its exact name. Each update adds a new version. The caller must have write access. The artifact's name and type cannot be changed. When updating by name, returns `404` if no artifact matches both the name and creator, or `409` without updating anything if multiple artifacts match. */
+export const updatePullRequestArtifact: API.OperationMethod<
+  UpdatePullRequestArtifactRequest,
+  PullRequestArtifact,
+  UpdatePullRequestArtifactError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<UpdatePullRequestArtifactRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<PullRequestArtifact>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePullRequestArtifact",
 }));
 
 export type UpdateReviewError = GithubOpError;
@@ -2225,8 +2457,8 @@ export const updateReview: API.OperationMethod<
   UpdateReviewError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<UpdateReviewRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<PullRequestReview>,
+  input: __S(784, __c49, 0) as any as S.Schema<UpdateReviewRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<PullRequestReview>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2243,8 +2475,8 @@ export const updateReviewComment: API.OperationMethod<
   UpdateReviewCommentError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<UpdateReviewCommentRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<PullRequestReviewComment>,
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateReviewCommentRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<PullRequestReviewComment>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2403,6 +2635,45 @@ function __c7(j: number): any {
         S.Struct({
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+          comment_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/repos/{owner}/{repo}/pulls/comments/{comment_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteReviewCommentRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          review_id: S.Number.pipe(T.Label()),
+          message: S.String,
+          event: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DismissReviewRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
           pull_number: S.Number.pipe(T.Label()),
           accept: S.optional(S.String.pipe(T.Header("Accept"))),
         }).pipe(
@@ -2415,7 +2686,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2434,7 +2705,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetMergeAsyncResultRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2445,7 +2716,49 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PullRequestMergeAsyncResult" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          identifier: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPullRequestArtifactRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.Number,
+          name: S.String,
+          body: S.String,
+          commit_oid: S.NullOr(S.String),
+          actor: S.NullOr(__S(624, __c39, 0)),
+          created_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PullRequestArtifactVersion" });
+    case 2:
+      return S.Array(__S(193, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          artifact: __S(625, __c39, 1),
+          versions: __S(194, __c12, 2),
+          has_next_page: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetPullRequestArtifactResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2459,7 +2772,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetPullRequestStackRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2478,7 +2791,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetReviewRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2496,7 +2809,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetReviewCommentRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2513,14 +2826,14 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/repos/{owner}/{repo}/pulls", code: 200 })),
       ).annotate({ identifier: "ListRequest" });
     case 1:
-      return S.Array(__S(243, __c15, 3));
+      return S.Array(__S(291, __c18, 3));
     case 2:
-      return S.suspend(() => __S(209, __c13, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(257, __c16, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListResponse",
       });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2543,7 +2856,7 @@ function __c14(j: number): any {
           privacy: S.optional(S.String),
           notification_setting: S.optional(S.String),
           permission: S.String,
-          permissions: S.optional(__S(224, __c14, 0)),
+          permissions: S.optional(__S(272, __c17, 0)),
           url: S.String,
           html_url: S.String,
           members_url: S.String,
@@ -2552,14 +2865,14 @@ function __c14(j: number): any {
           access_source: S.optional(S.String),
           organization_id: S.optional(S.Number),
           enterprise_id: S.optional(S.Number),
-          parent: S.NullOr(__S(369, __c23, 1)),
+          parent: S.NullOr(__S(353, __c22, 1)),
         }),
       ).annotate({ identifier: "Team" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(273, __c17, 1));
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2575,13 +2888,13 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestSimpleLabelsItem" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           label: S.String,
           ref: S.String,
-          repo: __S(389, __c24, 5),
+          repo: __S(373, __c23, 5),
           sha: S.String,
           user: S.NullOr(__S(16, __c1, 0)),
         }),
@@ -2607,8 +2920,8 @@ function __c15(j: number): any {
           title: S.String,
           user: S.NullOr(__S(16, __c1, 0)),
           body: S.NullOr(S.String),
-          labels: __S(241, __c15, 1),
-          milestone: S.NullOr(__S(384, __c24, 0)),
+          labels: __S(289, __c18, 1),
+          milestone: S.NullOr(__S(368, __c23, 0)),
           active_lock_reason: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           updated_at: S.String,
@@ -2616,21 +2929,21 @@ function __c15(j: number): any {
           merged_at: S.NullOr(S.String),
           merge_commit_sha: S.NullOr(S.String),
           assignee: S.NullOr(__S(16, __c1, 0)),
-          assignees: S.optional(__S(368, __c23, 0)),
-          requested_reviewers: S.optional(__S(368, __c23, 0)),
-          requested_teams: S.optional(__S(226, __c14, 2)),
-          head: __S(242, __c15, 2),
-          base: __S(242, __c15, 2),
-          _links: __S(390, __c24, 6),
+          assignees: S.optional(__S(352, __c22, 0)),
+          requested_reviewers: S.optional(__S(352, __c22, 0)),
+          requested_teams: S.optional(__S(274, __c17, 2)),
+          head: __S(290, __c18, 2),
+          base: __S(290, __c18, 2),
+          _links: __S(374, __c23, 6),
           author_association: S.String,
-          auto_merge: S.NullOr(__S(391, __c24, 7)),
-          stack: S.optional(S.NullOr(__S(392, __c24, 8))),
+          auto_merge: S.NullOr(__S(375, __c23, 7)),
+          stack: S.optional(S.NullOr(__S(376, __c23, 8))),
           draft: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PullRequestSimple" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2654,7 +2967,7 @@ function __c16(j: number): any {
         S.Struct({
           is_copilot_code_review: S.optional(S.Boolean),
           copilot_code_review_severity: S.optional(S.NullOr(S.String)),
-          copilot_code_review_sources: S.optional(__S(737, __c46, 1)),
+          copilot_code_review_sources: S.optional(__S(849, __c53, 1)),
           url: S.String,
           pull_request_review_id: S.NullOr(S.Number),
           id: S.Number,
@@ -2673,10 +2986,10 @@ function __c16(j: number): any {
           html_url: S.String,
           pull_request_url: S.String,
           author_association: S.String,
-          _links: __S(738, __c46, 2),
+          _links: __S(850, __c53, 2),
           body_text: S.optional(S.String),
           body_html: S.optional(S.String),
-          reactions: S.optional(__S(739, __c46, 3)),
+          reactions: S.optional(__S(851, __c53, 3)),
           side: S.optional(S.String),
           start_side: S.optional(S.NullOr(S.String)),
           line: S.optional(S.Number),
@@ -2687,202 +3000,14 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ReviewComment" });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
-      return S.suspend(() => __S(258, __c16, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(306, __c19, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCommentsForReviewResponse",
       });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pull_number: S.Number.pipe(T.Label()),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/commits",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCommitsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          email: S.optional(S.String),
-          date: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NullableGitUser" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sha: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CommitCommitTree" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          verified: S.Boolean,
-          reason: S.String,
-          payload: S.NullOr(S.String),
-          signature: S.NullOr(S.String),
-          verified_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "Verification" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-          author: S.NullOr(__S(273, __c17, 1)),
-          committer: S.NullOr(__S(273, __c17, 1)),
-          message: S.String,
-          comment_count: S.Number,
-          tree: __S(274, __c17, 2),
-          verification: S.optional(__S(275, __c17, 3)),
-        }),
-      ).annotate({ identifier: "CommitCommit" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          sha: S.String,
-          url: S.String,
-          html_url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommitParentsItem" });
-    case 6:
-      return S.Array(__S(277, __c17, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          additions: S.optional(S.Number),
-          deletions: S.optional(S.Number),
-          total: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CommitStats" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.String,
-          sha: S.String,
-          node_id: S.String,
-          html_url: S.String,
-          comments_url: S.String,
-          commit: __S(276, __c17, 4),
-          author: S.NullOr(S.Unknown),
-          committer: S.NullOr(S.Unknown),
-          parents: __S(278, __c17, 6),
-          stats: S.optional(__S(279, __c17, 7)),
-          files: S.optional(__S(289, __c18, 1)),
-        }),
-      ).annotate({ identifier: "Commit" });
-    case 9:
-      return S.Array(__S(280, __c17, 8));
-    case 10:
-      return S.suspend(() => __S(281, __c17, 9).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListCommitsResponse",
-      });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sha: S.NullOr(S.String),
-          filename: S.String,
-          status: S.String,
-          additions: S.Number,
-          deletions: S.Number,
-          changes: S.Number,
-          blob_url: S.String,
-          raw_url: S.String,
-          contents_url: S.String,
-          patch: S.optional(S.String),
-          previous_filename: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiffEntry" });
-    case 1:
-      return S.Array(__S(288, __c18, 0));
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pull_number: S.Number.pipe(T.Label()),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/files",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListFilesRequest" });
-    case 1:
-      return S.suspend(() => __S(289, __c18, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListFilesResponse",
-      });
-  }
-}
 function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pull_request: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/repos/{owner}/{repo}/stacks", code: 200 })),
-      ).annotate({ identifier: "ListPullRequestStacksRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          number: S.Number,
-          state: S.String,
-          draft: S.Boolean,
-          merged_at: S.NullOr(S.String),
-          head: __S(352, __c22, 0),
-        }),
-      ).annotate({ identifier: "PullRequestStackMinimalPullRequestsItem" });
-    case 2:
-      return S.Array(__S(321, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          number: S.Number,
-          node_id: S.String,
-          url: S.String,
-          base: __S(48, __c3, 0),
-          open: S.Boolean,
-          created_at: S.String,
-          pull_requests: __S(322, __c20, 2),
-        }),
-      ).annotate({ identifier: "PullRequestStackMinimal" });
-    case 4:
-      return S.Array(__S(323, __c20, 3));
-    case 5:
-      return S.suspend(() => __S(324, __c20, 4).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPullRequestStacksResponse",
-      });
-  }
-}
-function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2901,7 +3026,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2912,7 +3037,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PullRequestStackBase" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(16, __c1, 0));
@@ -2939,7 +3064,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "TeamSimple" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2999,9 +3124,9 @@ function __c24(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          license: S.NullOr(__S(385, __c24, 1)),
+          license: S.NullOr(__S(369, __c23, 1)),
           forks: S.Number,
-          permissions: S.optional(__S(386, __c24, 2)),
+          permissions: S.optional(__S(370, __c23, 2)),
           owner: __S(16, __c1, 0),
           private: S.Boolean,
           html_url: S.String,
@@ -3058,7 +3183,7 @@ function __c24(j: number): any {
           default_branch: S.String,
           open_issues_count: S.Number,
           is_template: S.optional(S.Boolean),
-          topics: S.optional(__S(387, __c24, 3)),
+          topics: S.optional(__S(371, __c23, 3)),
           has_issues: S.Boolean,
           has_projects: S.Boolean,
           has_wiki: S.Boolean,
@@ -3092,20 +3217,20 @@ function __c24(j: number): any {
           master_branch: S.optional(S.String),
           starred_at: S.optional(S.String),
           anonymous_access_enabled: S.optional(S.Boolean),
-          code_search_index_status: S.optional(__S(388, __c24, 4)),
+          code_search_index_status: S.optional(__S(372, __c23, 4)),
         }),
       ).annotate({ identifier: "Repository" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          comments: __S(416, __c26, 0),
-          commits: __S(416, __c26, 0),
-          statuses: __S(416, __c26, 0),
-          html: __S(416, __c26, 0),
-          issue: __S(416, __c26, 0),
-          review_comments: __S(416, __c26, 0),
-          review_comment: __S(416, __c26, 0),
-          self: __S(416, __c26, 0),
+          comments: __S(400, __c25, 0),
+          commits: __S(400, __c25, 0),
+          statuses: __S(400, __c25, 0),
+          html: __S(400, __c25, 0),
+          issue: __S(400, __c25, 0),
+          review_comments: __S(400, __c25, 0),
+          review_comment: __S(400, __c25, 0),
+          self: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "PullRequestLinks" });
     case 7:
@@ -3120,7 +3245,7 @@ function __c24(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          base: __S(352, __c22, 0),
+          base: __S(336, __c21, 0),
           size: S.optional(S.Number),
           position: S.optional(S.Number),
           id: S.optional(S.Number),
@@ -3129,7 +3254,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PullRequestStack" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3145,15 +3270,15 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestLabelsItem" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(384, __c24, 0));
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           label: S.String,
           ref: S.String,
-          repo: __S(389, __c24, 5),
+          repo: __S(373, __c23, 5),
           sha: S.String,
           user: __S(16, __c1, 0),
         }),
@@ -3179,8 +3304,8 @@ function __c25(j: number): any {
           title: S.String,
           user: __S(16, __c1, 0),
           body: S.NullOr(S.String),
-          labels: __S(401, __c25, 1),
-          milestone: S.NullOr(__S(384, __c24, 0)),
+          labels: __S(385, __c24, 1),
+          milestone: S.NullOr(__S(368, __c23, 0)),
           active_lock_reason: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           updated_at: S.String,
@@ -3188,15 +3313,15 @@ function __c25(j: number): any {
           merged_at: S.NullOr(S.String),
           merge_commit_sha: S.NullOr(S.String),
           assignee: S.NullOr(__S(16, __c1, 0)),
-          assignees: S.optional(__S(368, __c23, 0)),
-          requested_reviewers: S.optional(__S(368, __c23, 0)),
-          requested_teams: S.optional(__S(402, __c25, 2)),
-          head: __S(403, __c25, 3),
-          base: __S(403, __c25, 3),
-          _links: __S(390, __c24, 6),
+          assignees: S.optional(__S(352, __c22, 0)),
+          requested_reviewers: S.optional(__S(352, __c22, 0)),
+          requested_teams: S.optional(__S(386, __c24, 2)),
+          head: __S(387, __c24, 3),
+          base: __S(387, __c24, 3),
+          _links: __S(374, __c23, 6),
           author_association: S.String,
-          auto_merge: S.NullOr(__S(391, __c24, 7)),
-          stack: S.optional(S.NullOr(__S(392, __c24, 8))),
+          auto_merge: S.NullOr(__S(375, __c23, 7)),
+          stack: S.optional(S.NullOr(__S(376, __c23, 8))),
           draft: S.optional(S.Boolean),
           merged: S.Boolean,
           mergeable: S.NullOr(S.Boolean),
@@ -3214,7 +3339,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PullRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3224,7 +3349,222 @@ function __c26(j: number): any {
       ).annotate({ identifier: "Link" });
   }
 }
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/commits",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCommitsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          email: S.optional(S.String),
+          date: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableGitUser" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sha: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CommitCommitTree" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          verified: S.Boolean,
+          reason: S.String,
+          payload: S.NullOr(S.String),
+          signature: S.NullOr(S.String),
+          verified_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "Verification" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          author: S.NullOr(__S(417, __c26, 1)),
+          committer: S.NullOr(__S(417, __c26, 1)),
+          message: S.String,
+          comment_count: S.Number,
+          tree: __S(418, __c26, 2),
+          verification: S.optional(__S(419, __c26, 3)),
+        }),
+      ).annotate({ identifier: "CommitCommit" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sha: S.String,
+          url: S.String,
+          html_url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommitParentsItem" });
+    case 6:
+      return S.Array(__S(421, __c26, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          additions: S.optional(S.Number),
+          deletions: S.optional(S.Number),
+          total: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CommitStats" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          sha: S.String,
+          node_id: S.String,
+          html_url: S.String,
+          comments_url: S.String,
+          commit: __S(420, __c26, 4),
+          author: S.NullOr(S.Unknown),
+          committer: S.NullOr(S.Unknown),
+          parents: __S(422, __c26, 6),
+          stats: S.optional(__S(423, __c26, 7)),
+          files: S.optional(__S(433, __c27, 1)),
+        }),
+      ).annotate({ identifier: "Commit" });
+    case 9:
+      return S.Array(__S(424, __c26, 8));
+    case 10:
+      return S.suspend(() => __S(425, __c26, 9).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListCommitsResponse",
+      });
+  }
+}
 function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sha: S.NullOr(S.String),
+          filename: S.String,
+          status: S.String,
+          additions: S.Number,
+          deletions: S.Number,
+          changes: S.Number,
+          blob_url: S.String,
+          raw_url: S.String,
+          contents_url: S.String,
+          patch: S.optional(S.String),
+          previous_filename: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiffEntry" });
+    case 1:
+      return S.Array(__S(432, __c27, 0));
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/files",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListFilesRequest" });
+    case 1:
+      return S.suspend(() => __S(433, __c27, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListFilesResponse",
+      });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          commit_oid: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPullRequestArtifactsRequest" });
+    case 1:
+      return S.Array(__S(625, __c39, 1));
+    case 2:
+      return S.suspend(() => __S(465, __c29, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPullRequestArtifactsResponse",
+      });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_request: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/repos/{owner}/{repo}/stacks", code: 200 })),
+      ).annotate({ identifier: "ListPullRequestStacksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.Number,
+          state: S.String,
+          draft: S.Boolean,
+          merged_at: S.NullOr(S.String),
+          head: __S(336, __c21, 0),
+        }),
+      ).annotate({ identifier: "PullRequestStackMinimalPullRequestsItem" });
+    case 2:
+      return S.Array(__S(481, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          number: S.Number,
+          node_id: S.String,
+          url: S.String,
+          base: __S(48, __c3, 0),
+          open: S.Boolean,
+          created_at: S.String,
+          pull_requests: __S(482, __c30, 2),
+        }),
+      ).annotate({ identifier: "PullRequestStackMinimal" });
+    case 4:
+      return S.Array(__S(483, __c30, 3));
+    case 5:
+      return S.suspend(() => __S(484, __c30, 4).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPullRequestStacksResponse",
+      });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3243,13 +3583,13 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          users: __S(368, __c23, 0),
-          teams: __S(226, __c14, 2),
+          users: __S(352, __c22, 0),
+          teams: __S(274, __c17, 2),
         }),
       ).annotate({ identifier: "PullRequestReviewRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3272,17 +3612,17 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ListReviewCommentsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(752, __c47, 0));
+      return S.Array(__S(864, __c54, 0));
     case 1:
-      return S.suspend(() => __S(464, __c29, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(528, __c33, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListReviewCommentsResponse",
       });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3298,7 +3638,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ListReviewCommentsForRepoRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3317,14 +3657,14 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListReviewsRequest" });
     case 1:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(897, __c56, 1));
     case 2:
-      return S.suspend(() => __S(497, __c31, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(561, __c35, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListReviewsResponse",
       });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3354,7 +3694,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PullRequestMergeResult" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3378,7 +3718,55 @@ function __c33(j: number): any {
       ).annotate({ identifier: "MergeAsyncRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          identifier: S.String.pipe(T.Label()),
+          type: S.optional(S.String),
+          body: S.String,
+          commit_oid: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrUpdatePullRequestArtifactRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          login: S.String,
+          id: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestArtifactCreator" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          number: S.Number,
+          name: S.String,
+          type: S.String,
+          body: S.String,
+          creator: __S(624, __c39, 0),
+          updated_by_actor: S.NullOr(__S(624, __c39, 0)),
+          commit_oid: S.NullOr(S.String),
+          created_at: S.NullOr(S.String),
+          updated_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PullRequestArtifact" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3396,7 +3784,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PullRequestStacksUnstackRequest" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3404,8 +3792,8 @@ function __c35(j: number): any {
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           pull_number: S.Number.pipe(T.Label()),
-          reviewers: __S(387, __c24, 3),
-          team_reviewers: S.optional(__S(387, __c24, 3)),
+          reviewers: __S(371, __c23, 3),
+          team_reviewers: S.optional(__S(371, __c23, 3)),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3416,7 +3804,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "RemoveRequestedReviewersRequest" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3442,7 +3830,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CopilotCodeReviewRequest" });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3450,8 +3838,8 @@ function __c37(j: number): any {
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           pull_number: S.Number.pipe(T.Label()),
-          reviewers: S.optional(__S(387, __c24, 3)),
-          team_reviewers: S.optional(__S(387, __c24, 3)),
+          reviewers: S.optional(__S(371, __c23, 3)),
+          team_reviewers: S.optional(__S(371, __c23, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3462,19 +3850,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "RequestReviewersRequest" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pull_requests: __S(32, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/stacks", code: 200 })),
-      ).annotate({ identifier: "CreatePullRequestStackRequest" });
-  }
-}
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3482,8 +3858,8 @@ function __c39(j: number): any {
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           pull_number: S.Number.pipe(T.Label()),
-          reviewers: S.optional(__S(387, __c24, 3)),
-          team_reviewers: S.optional(__S(387, __c24, 3)),
+          reviewers: S.optional(__S(371, __c23, 3)),
+          team_reviewers: S.optional(__S(371, __c23, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3494,7 +3870,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RerequestReviewersRequest" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3515,7 +3891,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SubmitReviewRequest" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3534,7 +3910,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "UpdateRequest" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3553,7 +3929,28 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateBranchRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_number: S.Number.pipe(T.Label()),
+          identifier: S.String.pipe(T.Label()),
+          body: S.optional(S.String),
+          commit_oid: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePullRequestArtifactRequest" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3573,7 +3970,19 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateReviewRequest" });
   }
 }
-function __c44(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pull_requests: __S(32, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/stacks", code: 200 })),
+      ).annotate({ identifier: "CreatePullRequestStackRequest" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3592,7 +4001,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateReviewCommentRequest" });
   }
 }
-function __c45(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3612,7 +4021,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateReplyForReviewCommentRequest" });
   }
 }
-function __c46(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3626,13 +4035,13 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestReviewCommentCopilotCodeReviewSourcesItem" });
     case 1:
-      return S.Array(__S(736, __c46, 0));
+      return S.Array(__S(848, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: __S(416, __c26, 0),
-          html: __S(416, __c26, 0),
-          pull_request: __S(416, __c26, 0),
+          self: __S(400, __c25, 0),
+          html: __S(400, __c25, 0),
+          pull_request: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "PullRequestReviewCommentLinks" });
     case 3:
@@ -3652,14 +4061,14 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ReactionRollup" });
   }
 }
-function __c47(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           is_copilot_code_review: S.optional(S.Boolean),
           copilot_code_review_severity: S.optional(S.NullOr(S.String)),
-          copilot_code_review_sources: S.optional(__S(737, __c46, 1)),
+          copilot_code_review_sources: S.optional(__S(849, __c53, 1)),
           url: S.String,
           pull_request_review_id: S.NullOr(S.Number),
           id: S.Number,
@@ -3678,7 +4087,7 @@ function __c47(j: number): any {
           html_url: S.String,
           pull_request_url: S.String,
           author_association: S.String,
-          _links: __S(738, __c46, 2),
+          _links: __S(850, __c53, 2),
           start_line: S.optional(S.NullOr(S.Number)),
           original_start_line: S.optional(S.NullOr(S.Number)),
           start_side: S.optional(S.NullOr(S.String)),
@@ -3686,14 +4095,14 @@ function __c47(j: number): any {
           original_line: S.optional(S.Number),
           side: S.optional(S.String),
           subject_type: S.optional(S.String),
-          reactions: S.optional(__S(739, __c46, 3)),
+          reactions: S.optional(__S(851, __c53, 3)),
           body_html: S.optional(S.String),
           body_text: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullRequestReviewComment" });
   }
 }
-function __c48(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3708,7 +4117,7 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "CreateReviewRequestCommentsItem" });
     case 1:
-      return S.Array(__S(768, __c48, 0));
+      return S.Array(__S(880, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3718,7 +4127,7 @@ function __c48(j: number): any {
           commit_id: S.optional(S.String),
           body: S.optional(S.String),
           event: S.optional(S.String),
-          comments: S.optional(__S(769, __c48, 1)),
+          comments: S.optional(__S(881, __c55, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3729,13 +4138,13 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateReviewRequest" });
   }
 }
-function __c49(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          html: __S(416, __c26, 0),
-          pull_request: __S(416, __c26, 0),
+          html: __S(400, __c25, 0),
+          pull_request: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "PullRequestReviewLinks" });
     case 1:
@@ -3750,7 +4159,7 @@ function __c49(j: number): any {
           copilot_code_review_effort: S.optional(S.NullOr(S.String)),
           html_url: S.String,
           pull_request_url: S.String,
-          _links: __S(784, __c49, 0),
+          _links: __S(896, __c56, 0),
           submitted_at: S.optional(S.String),
           commit_id: S.NullOr(S.String),
           body_html: S.optional(S.String),
@@ -3760,7 +4169,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "PullRequestReview" });
   }
 }
-function __c50(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3788,7 +4197,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateReviewCommentRequest" });
   }
 }
-function __c51(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3807,25 +4216,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeletePendingReviewRequest" });
   }
 }
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          comment_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/repos/{owner}/{repo}/pulls/comments/{comment_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteReviewCommentRequest" });
-  }
-}
-function __c53(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3833,17 +4224,15 @@ function __c53(j: number): any {
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           pull_number: S.Number.pipe(T.Label()),
-          review_id: S.Number.pipe(T.Label()),
-          message: S.String,
-          event: S.optional(S.String),
+          identifier: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "PUT",
-            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals",
+            method: "DELETE",
+            uri: "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DismissReviewRequest" });
+      ).annotate({ identifier: "DeletePullRequestArtifactRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
