@@ -2357,13 +2357,13 @@ export interface RepositoryRuleMergeQueue {
   parameters?: RepositoryRuleMergeQueueParameters | undefined;
 }
 export type RepositoryRuleCodeQualityType = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleCodeQualityParametersSeverity = "errors" | "warnings" | "notes" | "all";
 export interface RepositoryRuleCodeQualityParameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleCodeQualityParametersSeverity | (string & {});
 }
-/** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged. */
+/** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect. */
 export interface RepositoryRuleCodeQuality {
   type: RepositoryRuleCodeQualityType;
   parameters?: RepositoryRuleCodeQualityParameters | undefined;
@@ -2375,7 +2375,7 @@ export interface RepositoryRuleCodeCoverageParameters {
   /** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. */
   minimum_coverage?: number | undefined;
 }
-/** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check. */
+/** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request. */
 export interface RepositoryRuleCodeCoverage {
   type: RepositoryRuleCodeCoverageType;
   parameters?: RepositoryRuleCodeCoverageParameters | undefined;
@@ -3934,14 +3934,14 @@ export interface RepositoryRuleDetailedCase16 {
   ruleset_id?: number | undefined;
 }
 export type RepositoryRuleDetailedCase17Type = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleDetailedCase17ParametersSeverity =
   | "errors"
   | "warnings"
   | "notes"
   | "all";
 export interface RepositoryRuleDetailedCase17Parameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleDetailedCase17ParametersSeverity;
 }
 /** The type of source for the ruleset that includes this rule. */

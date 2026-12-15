@@ -559,7 +559,7 @@ export interface GetScanHistoryRequest {
 }
 /** Information on a single scan performed by secret scanning on the repository */
 export interface SecretScanningScan {
-  /** The type of scan */
+  /** The type of content scanned: `git`, `issues`, `pull-requests`, `discussions`, `wiki`, or `mixed`. */
   type?: string | undefined;
   /** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or currently unhandled state. */
   status?: string | undefined;
@@ -572,7 +572,7 @@ export type SecretScanningScanHistoryIncrementalScansList = Array<SecretScanning
 export type SecretScanningScanHistoryPatternUpdateScansList = Array<SecretScanningScan>;
 export type SecretScanningScanHistoryBackfillScansList = Array<SecretScanningScan>;
 export interface SecretScanningScanHistoryCustomPatternBackfillScansItem {
-  /** The type of scan */
+  /** The type of content scanned: `git`, `issues`, `pull-requests`, `discussions`, `wiki`, or `mixed`. */
   type?: string | undefined;
   /** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan type has hit its retry limit and has been marked permanently failed. This usually resolves on its own at the next scheduled scan attempt. If "failed" persists, contact Support. "unknown": the scan is in an unrecognized or currently unhandled state. */
   status?: string | undefined;
@@ -1457,7 +1457,7 @@ export const getBulkDryRunRepoCustomPatterns: API.OperationMethod<
 }));
 
 export type GetScanHistoryError = GithubOpError;
-/** Get secret scanning scan history for a repository Lists the latest default incremental and backfill scans by type for a repository. > [!NOTE] > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security). OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
+/** Get secret scanning scan history for a repository Lists the latest default incremental and backfill scans by type for a repository. Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types. > [!NOTE] > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security). OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead. */
 export const getScanHistory: API.OperationMethod<
   GetScanHistoryRequest,
   SecretScanningScanHistory,
