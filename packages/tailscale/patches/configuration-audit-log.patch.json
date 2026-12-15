@@ -1,0 +1,29 @@
+{
+  "description": "Match listConfigurationAuditLogs to live wire responses (live GET /tailnet/-/logging/configuration, 2026-10-03): the top-level tailnet field is named tailnetId instead of tailnet (failing strict response validation), and log entries include target.type OAUTH_ACCESS_TOKEN which the spec enum omits.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.tailscale.api#ListConfigurationAuditLogsResponse/members/tailnet"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ListConfigurationAuditLogsResponse/members/tailnetId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The tailnet on which the logged configuration changes were made."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ConfigurationAuditLogTargetType/members/OAUTH_ACCESS_TOKEN",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "OAUTH_ACCESS_TOKEN"
+        }
+      }
+    }
+  ]
+}
