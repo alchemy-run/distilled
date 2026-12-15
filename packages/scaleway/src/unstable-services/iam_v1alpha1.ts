@@ -935,7 +935,8 @@ export type PermissionSetScopeType =
   | "unknown_scope_type"
   | "projects"
   | "organization"
-  | "account_root_user";
+  | "account_root_user"
+  | "folder";
 /** Categories of the permission set. */
 export type PermissionSetCategoriesList = Array<unknown>;
 export interface PermissionSet {

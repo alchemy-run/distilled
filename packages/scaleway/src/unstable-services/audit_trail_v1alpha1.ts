@@ -433,7 +433,7 @@ export type ResourceType =
   | "serverless_jobs_secret"
   | "serverless_jobs_trigger"
   | "kafka_cluster";
-export type Action = "unknown_action" | "create" | "update" | "delete";
+export type Action = "unknown_action" | "create" | "update" | "delete" | "attach" | "detach";
 export interface SecretManagerSecretInfo {
   path?: string | undefined;
   key_id?: string | null | undefined;
