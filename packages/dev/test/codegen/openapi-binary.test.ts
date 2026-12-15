@@ -6,7 +6,7 @@ const model = (
   mediaType = "multipart/form-data",
   responseSchema: unknown = { type: "string", format: "binary" },
   components: Record<string, unknown> = {},
-  options: { binaryTypes?: boolean } = { binaryTypes: true },
+  options: { binaryTypes?: boolean; binaryRequestBodies?: boolean } = { binaryTypes: true },
 ) =>
   convertOpenApiToSmithy(
     {
