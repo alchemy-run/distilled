@@ -299,13 +299,13 @@ export interface ConnectConnectorCreateDataCase0ServerConfig {
     | undefined;
   [key: string]: unknown;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0UserAuthorizationScopesList = Array<string>;
 /** User authorization grant settings. */
 export interface ConnectConnectorCreateDataCase0UserAuthorization {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0UserAuthorizationScopesList | undefined;
 }
 /** Refresh token settings. */
@@ -313,13 +313,13 @@ export interface ConnectConnectorCreateDataCase0RefreshTokens {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0ClientCredentialsScopesList = Array<string>;
 /** Client credentials grant settings. */
 export interface ConnectConnectorCreateDataCase0ClientCredentials {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
@@ -333,7 +333,7 @@ export interface ConnectConnectorCreateDataCase0ForwardedClaims {
 export type ConnectConnectorCreateDataCase0AuthorizationUrlParamsMap = {
   [key: string]: string | undefined;
 };
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0JwtBearerScopesList = Array<string>;
 /** Additional claims included in generated JWT assertions. */
 export type ConnectConnectorCreateDataCase0JwtBearerAdditionalClaimsMap = {
@@ -343,7 +343,7 @@ export type ConnectConnectorCreateDataCase0JwtBearerAdditionalClaimsMap = {
 export interface ConnectConnectorCreateDataCase0JwtBearer {
   /** Whether JWT bearer grants are enabled. */
   enabled?: boolean | undefined;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0JwtBearerScopesList | undefined;
   /** Default JWT subject claim. */
   sub?: string | undefined;
@@ -411,7 +411,7 @@ export interface ConnectConnectorCreateDataCase0 {
   /** `private_key_jwt` client assertion settings. */
   clientAssertion?: ConnectConnectorCreateDataCase0ClientAssertion | undefined;
 }
-/** Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store no connector-level values; each user supplies their own key during authorization. */
+/** Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization. */
 export type ConnectConnectorCreateDataCase1SubjectType = "app" | "user";
 export interface ConnectConnectorCreateDataCase1ValuesItem {
   /** API key value. */
@@ -427,7 +427,7 @@ export type ConnectConnectorCreateDataCase1ValuesList =
 /** The HTTPS resources the API key authenticates against. */
 export type ConnectConnectorCreateDataCase1ServiceUrlsList = Array<string>;
 export interface ConnectConnectorCreateDataCase1 {
-  /** Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store no connector-level values; each user supplies their own key during authorization. */
+  /** Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization. */
   subjectType?: ConnectConnectorCreateDataCase1SubjectType | (string & {}) | undefined;
   /** Initial API key values stored by the connector. */
   values?: ConnectConnectorCreateDataCase1ValuesList | undefined;
@@ -785,7 +785,7 @@ export interface CreateConnectorRequest {
   connectionMethod?: string | undefined;
   /** Values for the selected connection method's template fields. Requires connectionMethod. */
   params?: CreateConnectorRequestParamsMap | undefined;
-  /** Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method serves. Optional. */
+  /** Which of the service's targets this connector is for. Requires "connectionMethod" and must be one that method serves. Optional. */
   target?: string | undefined;
   /** Optional team-scoped unique identifier for the connector. If omitted or empty, Connect generates a value. */
   uid?: string | undefined;
@@ -1886,25 +1886,25 @@ export interface ConnectConnectorUpdateDataCase0ServerConfig {
     | undefined;
   [key: string]: unknown;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0UserAuthorizationScopesList = Array<string>;
 /** User authorization grant settings. */
 export interface ConnectConnectorUpdateDataCase0UserAuthorization {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0UserAuthorizationScopesList | undefined;
 }
 /** Refresh token settings. */
 export type ConnectConnectorUpdateDataCase0RefreshTokens =
   ConnectConnectorCreateDataCase0RefreshTokens;
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0ClientCredentialsScopesList = Array<string>;
 /** Client credentials grant settings. */
 export interface ConnectConnectorUpdateDataCase0ClientCredentials {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
@@ -1918,7 +1918,7 @@ export interface ConnectConnectorUpdateDataCase0ForwardedClaims {
 export type ConnectConnectorUpdateDataCase0AuthorizationUrlParamsMap = {
   [key: string]: string | undefined;
 };
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0JwtBearerScopesList = Array<string>;
 /** Additional claims included in generated JWT assertions. */
 export type ConnectConnectorUpdateDataCase0JwtBearerAdditionalClaimsMap = {
@@ -1928,7 +1928,7 @@ export type ConnectConnectorUpdateDataCase0JwtBearerAdditionalClaimsMap = {
 export interface ConnectConnectorUpdateDataCase0JwtBearer {
   /** Whether JWT bearer grants are enabled. */
   enabled?: boolean | undefined;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0JwtBearerScopesList | undefined;
   /** Default JWT subject claim. */
   sub?: string | undefined;

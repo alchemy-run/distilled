@@ -247,6 +247,62 @@ export interface PrivateLinkEndpoint {
   /** The identifier of the underlying AWS VPC endpoint. Absent until AWS has created the endpoint. */
   vpcEndpointId?: string | undefined;
 }
+export interface CreatePrivateLinkNetworkEndpointRequest {
+  /** The unique identifier of the Secure Compute network. */
+  networkId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** The name of the PrivateLink endpoint, used as its label in the Vercel dashboard. */
+  name: string;
+  /** The name of the AWS VPC endpoint service to connect to. When its AWS region differs from the network region, the service must allow cross-region access. */
+  awsServiceName: string;
+  /** Whether to resolve the endpoint service through its private DNS names once the endpoint is available. Defaults to `false`. */
+  enablePrivateDns?: boolean | undefined;
+}
+/** The DNS names AWS assigned to the endpoint, such as its regional and zonal names. */
+export type PrivateLinkNetworkEndpointAwsDnsEntriesList = Array<string>;
+/** The private DNS names of the endpoint service while private DNS is enabled. Absent or empty when it is disabled. AWS starts resolving them once the endpoint is `available`. */
+export type PrivateLinkNetworkEndpointPrivateDnsNamesList = Array<string>;
+/** The current state of the endpoint. - `creating`: the endpoint is being created. - `pending-acceptance`: waiting for the endpoint service owner to accept the connection. - `provisioning`: the connection was accepted and AWS is finishing setup. - `available`: the endpoint is fully provisioned and ready to use. - `rejected`: the endpoint service owner rejected the connection. - `failed`: the endpoint could not be provisioned. - `deleting`: the endpoint is being deleted. */
+export type PrivateLinkNetworkEndpointStatus =
+  | "available"
+  | "creating"
+  | "deleting"
+  | "failed"
+  | "pending-acceptance"
+  | "provisioning"
+  | "rejected";
+/** A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network. */
+export interface PrivateLinkNetworkEndpoint {
+  /** The DNS names AWS assigned to the endpoint, such as its regional and zonal names. */
+  awsDnsEntries?: PrivateLinkNetworkEndpointAwsDnsEntriesList | undefined;
+  /** The AWS VPC endpoint service the endpoint connects to. */
+  awsServiceName: string;
+  /** Timestamp in milliseconds since the UNIX epoch for when the endpoint was created. */
+  createdAt: number;
+  /** The unique identifier of the PrivateLink endpoint. */
+  endpointId: string;
+  /** The name of the PrivateLink endpoint, shown in the Vercel dashboard. */
+  name: string;
+  /** The identifier of the Secure Compute network the endpoint belongs to. */
+  networkId: string;
+  /** The private DNS names of the endpoint service while private DNS is enabled. Absent or empty when it is disabled. AWS starts resolving them once the endpoint is `available`. */
+  privateDnsNames?: PrivateLinkNetworkEndpointPrivateDnsNamesList | undefined;
+  /** The current state of the endpoint. - `creating`: the endpoint is being created. - `pending-acceptance`: waiting for the endpoint service owner to accept the connection. - `provisioning`: the connection was accepted and AWS is finishing setup. - `available`: the endpoint is fully provisioned and ready to use. - `rejected`: the endpoint service owner rejected the connection. - `failed`: the endpoint could not be provisioned. - `deleting`: the endpoint is being deleted. */
+  status: PrivateLinkNetworkEndpointStatus;
+  /** A human-readable explanation of why the endpoint could not be provisioned. Only set when `status` is `failed`. */
+  statusMessage?: string | undefined;
+  /** The identifier of the team that owns the PrivateLink endpoint. */
+  teamId: string;
+  /** Timestamp in milliseconds since the UNIX epoch for when the endpoint was last updated. */
+  updatedAt: number;
+  /** The Vercel region of the Secure Compute network. */
+  vercelRegion: string;
+  /** The identifier of the underlying AWS VPC endpoint. Absent until AWS has created the endpoint. */
+  vpcEndpointId?: string | undefined;
+}
 export interface DeleteNetworkRequest {
   /** The ID of the network to delete */
   networkId: string;
@@ -267,6 +323,17 @@ export interface DeletePrivateLinkEndpointRequest {
   slug?: string | undefined;
 }
 export type DeletePrivateLinkEndpointResponse = unknown | null;
+export interface DeletePrivateLinkNetworkEndpointRequest {
+  /** The unique identifier of the Secure Compute network. */
+  networkId: string;
+  /** The unique identifier of the PrivateLink endpoint. */
+  endpointId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface DeletePrivateLinkNetworkEndpointResponse {}
 export interface ListNetworksRequest {
   /** Whether to include Hosted Zones in the response */
   includeHostedZones?: boolean | undefined;
@@ -293,6 +360,17 @@ export interface ListPrivateLinkEndpointsRequest {
 }
 export type ListPrivateLinkEndpointsResponseBodyList = Array<PrivateLinkEndpoint>;
 export type ListPrivateLinkEndpointsResponse = ListPrivateLinkEndpointsResponseBodyList;
+export interface ListPrivateLinkNetworkEndpointsRequest {
+  /** The unique identifier of the Secure Compute network. */
+  networkId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type ListPrivateLinkNetworkEndpointsResponseBodyList = Array<PrivateLinkNetworkEndpoint>;
+export type ListPrivateLinkNetworkEndpointsResponse =
+  ListPrivateLinkNetworkEndpointsResponseBodyList;
 export interface ReadNetworkRequest {
   /** The unique identifier of the Secure Compute network */
   networkId: string;
@@ -306,6 +384,16 @@ export interface ReadPrivateLinkEndpointRequest {
   endpointId: string;
   /** The project ID the PrivateLink endpoint belongs to. */
   projectId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ReadPrivateLinkNetworkEndpointRequest {
+  /** The unique identifier of the Secure Compute network. */
+  networkId: string;
+  /** The unique identifier of the PrivateLink endpoint. */
+  endpointId: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -333,6 +421,20 @@ export interface UpdatePrivateLinkEndpointRequest {
   /** A new name for the PrivateLink endpoint. When omitted, the current name is kept. */
   name?: string | undefined;
   /** When `true`, resolves the endpoint service through its private DNS names, which are then returned in `privateDnsNames`. When `false`, clears them. When omitted, the current setting is kept. At least one of `name` or `enablePrivateDns` must be provided. */
+  enablePrivateDns?: boolean | undefined;
+}
+export interface UpdatePrivateLinkNetworkEndpointRequest {
+  /** The unique identifier of the Secure Compute network. */
+  networkId: string;
+  /** The unique identifier of the PrivateLink endpoint. */
+  endpointId: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** A new name for the PrivateLink endpoint. When omitted, the current name is kept. */
+  name?: string | undefined;
+  /** When `true`, resolves the endpoint service through its private DNS names. When `false`, disables them. Only allowed while the endpoint is `available`. At least one of `name` or `enablePrivateDns` must be provided. */
   enablePrivateDns?: boolean | undefined;
 }
 export type UpdateStaticIpsRequestRegionsList = Array<string>;
@@ -382,8 +484,8 @@ export const createNetwork: API.OperationMethod<
   CreateNetworkError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateNetworkRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<Network>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateNetworkRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<Network>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -405,14 +507,38 @@ export const createPrivateLinkEndpoint: API.OperationMethod<
   CreatePrivateLinkEndpointError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreatePrivateLinkEndpointRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<PrivateLinkEndpoint>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreatePrivateLinkEndpointRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<PrivateLinkEndpoint>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePrivateLinkEndpoint",
+}));
+
+export type CreatePrivateLinkNetworkEndpointError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Create a Secure Compute network PrivateLink endpoint Creates a PrivateLink endpoint on a dedicated Secure Compute network. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying. */
+export const createPrivateLinkNetworkEndpoint: API.OperationMethod<
+  CreatePrivateLinkNetworkEndpointRequest,
+  PrivateLinkNetworkEndpoint,
+  CreatePrivateLinkNetworkEndpointError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c16, 0) as any as S.Schema<CreatePrivateLinkNetworkEndpointRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<PrivateLinkNetworkEndpoint>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePrivateLinkNetworkEndpoint",
 }));
 
 export type DeleteNetworkError =
@@ -429,8 +555,8 @@ export const deleteNetwork: API.OperationMethod<
   DeleteNetworkError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteNetworkRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<DeleteNetworkResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteNetworkRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeleteNetworkResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -452,14 +578,37 @@ export const deletePrivateLinkEndpoint: API.OperationMethod<
   DeletePrivateLinkEndpointError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeletePrivateLinkEndpointRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<DeletePrivateLinkEndpointResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DeletePrivateLinkEndpointRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<DeletePrivateLinkEndpointResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePrivateLinkEndpoint",
+}));
+
+export type DeletePrivateLinkNetworkEndpointError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Delete a Secure Compute network PrivateLink endpoint Deletes a PrivateLink endpoint of a dedicated Secure Compute network. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying. */
+export const deletePrivateLinkNetworkEndpoint: API.OperationMethod<
+  DeletePrivateLinkNetworkEndpointRequest,
+  DeletePrivateLinkNetworkEndpointResponse,
+  DeletePrivateLinkNetworkEndpointError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<DeletePrivateLinkNetworkEndpointRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeletePrivateLinkNetworkEndpointResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePrivateLinkNetworkEndpoint",
 }));
 
 export type ListNetworksError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -470,8 +619,8 @@ export const listNetworks: API.OperationMethod<
   ListNetworksError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListNetworksRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<ListNetworksResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListNetworksRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<ListNetworksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -488,14 +637,36 @@ export const listPrivateLinkEndpoints: API.OperationMethod<
   ListPrivateLinkEndpointsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListPrivateLinkEndpointsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<ListPrivateLinkEndpointsResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<ListPrivateLinkEndpointsRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<ListPrivateLinkEndpointsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPrivateLinkEndpoints",
+}));
+
+export type ListPrivateLinkNetworkEndpointsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | VercelOpError;
+/** List Secure Compute network PrivateLink endpoints Lists the PrivateLink endpoints of a dedicated Secure Compute network. */
+export const listPrivateLinkNetworkEndpoints: API.OperationMethod<
+  ListPrivateLinkNetworkEndpointsRequest,
+  ListPrivateLinkNetworkEndpointsResponse,
+  ListPrivateLinkNetworkEndpointsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<ListPrivateLinkNetworkEndpointsRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<ListPrivateLinkNetworkEndpointsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListPrivateLinkNetworkEndpoints",
 }));
 
 export type ReadNetworkError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -506,8 +677,8 @@ export const readNetwork: API.OperationMethod<
   ReadNetworkError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ReadNetworkRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<Network>,
+  input: __S(32, __c4, 0) as any as S.Schema<ReadNetworkRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<Network>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -524,14 +695,32 @@ export const readPrivateLinkEndpoint: API.OperationMethod<
   ReadPrivateLinkEndpointError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<ReadPrivateLinkEndpointRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<PrivateLinkEndpoint>,
+  input: __S(40, __c5, 0) as any as S.Schema<ReadPrivateLinkEndpointRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<PrivateLinkEndpoint>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReadPrivateLinkEndpoint",
+}));
+
+export type ReadPrivateLinkNetworkEndpointError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read a Secure Compute network PrivateLink endpoint Reads a PrivateLink endpoint of a dedicated Secure Compute network. */
+export const readPrivateLinkNetworkEndpoint: API.OperationMethod<
+  ReadPrivateLinkNetworkEndpointRequest,
+  PrivateLinkNetworkEndpoint,
+  ReadPrivateLinkNetworkEndpointError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<ReadPrivateLinkNetworkEndpointRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<PrivateLinkNetworkEndpoint>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReadPrivateLinkNetworkEndpoint",
 }));
 
 export type UpdateNetworkError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -542,8 +731,8 @@ export const updateNetwork: API.OperationMethod<
   UpdateNetworkError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdateNetworkRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<Network>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateNetworkRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<Network>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -565,14 +754,37 @@ export const updatePrivateLinkEndpoint: API.OperationMethod<
   UpdatePrivateLinkEndpointError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<UpdatePrivateLinkEndpointRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<PrivateLinkEndpoint>,
+  input: __S(64, __c8, 0) as any as S.Schema<UpdatePrivateLinkEndpointRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<PrivateLinkEndpoint>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePrivateLinkEndpoint",
+}));
+
+export type UpdatePrivateLinkNetworkEndpointError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update a Secure Compute network PrivateLink endpoint Updates a PrivateLink endpoint of a dedicated Secure Compute network. The name can only be changed while the endpoint is `pending-acceptance`, `available` or `rejected`, and private DNS only while it is `available`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying. */
+export const updatePrivateLinkNetworkEndpoint: API.OperationMethod<
+  UpdatePrivateLinkNetworkEndpointRequest,
+  PrivateLinkNetworkEndpoint,
+  UpdatePrivateLinkNetworkEndpointError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<UpdatePrivateLinkNetworkEndpointRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<PrivateLinkNetworkEndpoint>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePrivateLinkNetworkEndpoint",
 }));
 
 export type UpdateStaticIpsError =
@@ -589,8 +801,8 @@ export const updateStaticIps: API.OperationMethod<
   UpdateStaticIpsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<UpdateStaticIpsRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<UpdateStaticIpsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UpdateStaticIpsRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<UpdateStaticIpsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -605,20 +817,84 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          networkId: S.String.pipe(T.Label()),
+          endpointId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePrivateLinkNetworkEndpointRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          includeHostedZones: S.optional(S.Boolean.pipe(T.Query())),
+          includePeeringConnections: S.optional(S.Boolean.pipe(T.Query())),
+          includeProjects: S.optional(S.Boolean.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/connect/networks", code: 200 })),
+      ).annotate({ identifier: "ListNetworksRequest" });
+    case 1:
+      return S.Array(__S(99, __c12, 3));
+    case 2:
+      return S.suspend(() => __S(9, __c1, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListNetworksResponse",
+      });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/networking/privatelink/endpoints", code: 200 })),
       ).annotate({ identifier: "ListPrivateLinkEndpointsRequest" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(120, __c15, 0));
     case 2:
-      return S.suspend(() => __S(1, __c0, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(17, __c2, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPrivateLinkEndpointsResponse",
       });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/networking/networks/{networkId}/privatelink/endpoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPrivateLinkNetworkEndpointsRequest" });
+    case 1:
+      return S.Array(__S(136, __c17, 0));
+    case 2:
+      return S.suspend(() => __S(25, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPrivateLinkNetworkEndpointsResponse",
+      });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -630,7 +906,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ReadNetworkRequest" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -649,7 +925,26 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ReadPrivateLinkEndpointRequest" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.Label()),
+          endpointId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ReadPrivateLinkNetworkEndpointRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -662,7 +957,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateNetworkRequest" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -683,7 +978,28 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdatePrivateLinkEndpointRequest" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.Label()),
+          endpointId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String),
+          enablePrivateDns: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdatePrivateLinkNetworkEndpointRequest" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -692,7 +1008,7 @@ function __c5(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           builds: S.optional(S.Boolean),
-          regions: S.optional(__S(56, __c7, 0)),
+          regions: S.optional(__S(104, __c13, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -705,13 +1021,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           securityGroupId: S.optional(S.String),
-          subnetIds: __S(56, __c7, 0),
+          subnetIds: __S(104, __c13, 0),
         }),
       ).annotate({ identifier: "UpdateStaticIpsResponseBodyItemAws" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aws: S.optional(__S(41, __c5, 1)),
+          aws: S.optional(__S(81, __c10, 1)),
           buildsEnabled: S.Boolean,
           connectConfigurationId: S.String,
           createdAt: S.Number,
@@ -722,21 +1038,21 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "UpdateStaticIpsResponseBodyItem" });
     case 3:
-      return S.Array(__S(42, __c5, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
-      return S.suspend(() => __S(43, __c5, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(83, __c10, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateStaticIpsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          awsAvailabilityZoneIds: S.optional(__S(56, __c7, 0)),
+          awsAvailabilityZoneIds: S.optional(__S(104, __c13, 0)),
           cidr: S.String,
           name: S.String,
           region: S.String,
@@ -744,13 +1060,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateNetworkRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -768,25 +1078,25 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          ids: __S(56, __c7, 0),
+          ids: __S(104, __c13, 0),
         }),
       ).annotate({ identifier: "NetworkProjects" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           awsAccountId: S.String,
-          awsAvailabilityZoneIds: S.optional(__S(56, __c7, 0)),
+          awsAvailabilityZoneIds: S.optional(__S(104, __c13, 0)),
           awsRegion: S.String,
           cidr: S.String,
-          connectionTesting: S.optional(__S(64, __c8, 0)),
+          connectionTesting: S.optional(__S(96, __c12, 0)),
           createdAt: S.Number,
-          egressIpAddresses: S.optional(__S(56, __c7, 0)),
-          hostedZones: S.optional(__S(65, __c8, 1)),
+          egressIpAddresses: S.optional(__S(104, __c13, 0)),
+          hostedZones: S.optional(__S(97, __c12, 1)),
           id: S.String,
           name: S.String,
-          peeringConnections: S.optional(__S(65, __c8, 1)),
-          privateLinks: S.optional(__S(65, __c8, 1)),
-          projects: S.optional(__S(66, __c8, 2)),
+          peeringConnections: S.optional(__S(97, __c12, 1)),
+          privateLinks: S.optional(__S(97, __c12, 1)),
+          projects: S.optional(__S(98, __c12, 2)),
           region: S.optional(S.String),
           status: S.String,
           teamId: S.String,
@@ -795,7 +1105,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "Network" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -811,17 +1127,17 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreatePrivateLinkEndpointRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          awsDnsEntries: S.optional(__S(56, __c7, 0)),
+          awsDnsEntries: S.optional(__S(104, __c13, 0)),
           awsServiceName: S.String,
           createdAt: S.Number,
           endpointId: S.String,
           name: S.String,
-          privateDnsNames: S.optional(__S(56, __c7, 0)),
+          privateDnsNames: S.optional(__S(104, __c13, 0)),
           projectId: S.String,
           status: S.String,
           statusMessage: S.optional(S.String),
@@ -833,7 +1149,50 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PrivateLinkEndpoint" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          name: S.String,
+          awsServiceName: S.String,
+          enablePrivateDns: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/networking/networks/{networkId}/privatelink/endpoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePrivateLinkNetworkEndpointRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          awsDnsEntries: S.optional(__S(104, __c13, 0)),
+          awsServiceName: S.String,
+          createdAt: S.Number,
+          endpointId: S.String,
+          name: S.String,
+          networkId: S.String,
+          privateDnsNames: S.optional(__S(104, __c13, 0)),
+          status: S.String,
+          statusMessage: S.optional(S.String),
+          teamId: S.String,
+          updatedAt: S.Number,
+          vercelRegion: S.String,
+          vpcEndpointId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateLinkNetworkEndpoint" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -843,11 +1202,15 @@ function __c11(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/connect/networks/{networkId}", code: 200 })),
       ).annotate({ identifier: "DeleteNetworkRequest" });
-    case 1:
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteNetworkResponse" });
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -867,27 +1230,6 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() => S.NullOr(S.Unknown).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeletePrivateLinkEndpointResponse",
-      });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          includeHostedZones: S.optional(S.Boolean.pipe(T.Query())),
-          includePeeringConnections: S.optional(S.Boolean.pipe(T.Query())),
-          includeProjects: S.optional(S.Boolean.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/connect/networks", code: 200 })),
-      ).annotate({ identifier: "ListNetworksRequest" });
-    case 1:
-      return S.Array(__S(67, __c8, 3));
-    case 2:
-      return S.suspend(() => __S(105, __c13, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListNetworksResponse",
       });
   }
 }

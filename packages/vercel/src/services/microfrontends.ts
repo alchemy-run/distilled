@@ -845,6 +845,7 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeployment
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -1726,6 +1727,7 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsIt
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -4751,6 +4753,7 @@ export interface GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTok
   plan?: string | undefined;
   project: string;
   project_id: string;
+  project_tier?: string | undefined;
   scope: string;
   sub: string;
 }
@@ -5539,6 +5542,7 @@ function __c5(j: number): any {
           plan: S.optional(S.String),
           project: S.String,
           project_id: S.String,
+          project_tier: S.optional(S.String),
           scope: S.String,
           sub: S.String,
         }),

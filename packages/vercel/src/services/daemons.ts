@@ -245,7 +245,7 @@ export interface GetProjectBoxesResponse {
 }
 /** The deployment target for the daemon configuration. */
 export type PutProjectDaemonInstancesRequestTarget = "production" | "preview";
-/** Instance count overrides for the given regions, for example { \"iad1\": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides. */
+/** Instance count overrides for the given regions, for example { "iad1": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides. */
 export type PutProjectDaemonInstancesRequestBodyMap = { [key: string]: number | null | undefined };
 export interface PutProjectDaemonInstancesRequest {
   /** The unique project identifier or the project name */
