@@ -673,6 +673,27 @@ export interface GetPositionsRequest {
   /** `ASC` or `DESC`; defaults to `DESC`. */
   sort_direction?: string | undefined;
 }
+/** Which instrument of a directional ladder a market is. */
+export type InstrumentKind = "bucket" | "void" | "threshold";
+/** One instrument of a directional ladder. */
+export interface Instrument {
+  /** The ladder's bucket capacity, fixed when its event is created. */
+  bucket_count: number;
+  /** The slot in the ladder: the bucket in `[0, bucket_count)`; `bucket_count` for Void; for a threshold, the line in `[1, bucket_count)` between buckets `index - 1` and `index`. */
+  index: number;
+  /** Which instrument of the ladder the market is. */
+  kind: InstrumentKind;
+}
+/** The contract family that issued a token. `v1_ctf` is the ConditionalTokens market (module 0); every other value is a polymarket-v2 module. */
+export type TokenModule = "v1_ctf" | "binary" | "neg_risk" | "combo" | "directional";
+/** Typed facts about the market a row is on. */
+export interface MarketMetadata {
+  instrument?: Instrument | null | undefined;
+  /** The contract family that issued the token. */
+  module: TokenModule;
+  /** The numeric id of `module`: 0 `v1_ctf`, 1 `binary`, 2 `neg_risk`, 3 `combo`, 4 `directional`. */
+  module_id: number;
+}
 /** One position (`/v2/positions`); a holding in a single outcome token, priced and enriched. The shape is **uniform across all three arms** (user OPEN/REDEEMABLE, user CLOSED, market-anchored): clients never branch on which spine answered. On the CLOSED arm `current_size`/`current_value`/`unrealized_pnl` are ~0 by construction, which is exactly what a closed position should report. Keyset-paginated on the active `sort_by` key: follow the response's `next_cursor` to page, and expect the ordering to change with `sort_by`. */
 export interface Position {
   /** Whether the market is archived; tells a caller using `includeArchived` which rows the flag surfaced. */
@@ -709,6 +730,8 @@ export interface Position {
   last_event_at: number;
   /** Whether the wallet also holds the opposite outcome, so the pair can merge back into collateral. */
   mergeable: boolean;
+  /** The module that issued the token and, on a directional market, which instrument of its ladder the market is. */
+  metadata: MarketMetadata;
   /** Profile display name of the wallet. */
   name: string;
   /** Whether the market belongs to a neg-risk group. */
@@ -1048,8 +1071,6 @@ export interface GetTokensRequest {
   /** Condition selector(s), comma-separated (at most 10 distinct values), each `0x` followed by 62 or 64 hex digits: a ConditionalTokens condition id (for a market carried over to polymarket-v2, its whole family), a neg-risk market id (every market of the structure), a polymarket-v2 condition id (that condition only), the 66-character condition id of a native polymarket-v2 market, or the on-chain event id of a polymarket-v2 neg-risk structure (every question of it). Elements are trimmed, lower-cased and duplicates collapsed to their first position. `condition_id` and `conditionId` are accepted aliases. Exactly one of `token_id` and `condition` is required. */
   condition?: string | undefined;
 }
-/** The contract family that issued a token. `v1_ctf` is the ConditionalTokens market (module 0); every other value is a polymarket-v2 module. */
-export type TokenModule = "v1_ctf" | "binary" | "neg_risk" | "combo" | "directional";
 /** One `/v2/tokens` row: the reference facts for one ERC-1155 token id. */
 export interface EnvelopeVecTokenRefDataItem {
   /** Position of the token in the market's CLOB token list; null until the settlement writer has placed the token, and always null outside `v1_ctf`. */
@@ -1522,7 +1543,7 @@ export const getPositions: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetPositionsRequest>,
-  output: __S(67, __c4, 3) as any as S.Schema<PositionsPage>,
+  output: __S(69, __c4, 5) as any as S.Schema<PositionsPage>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: DataProtocol,
@@ -1870,6 +1891,22 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          bucket_count: S.Number,
+          index: S.Number,
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "Instrument" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          instrument: S.optional(S.NullOr(__S(65, __c4, 1))),
+          module: S.String,
+          module_id: S.Number,
+        }),
+      ).annotate({ identifier: "MarketMetadata" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           archived: S.Boolean,
           avg_price: S.Number,
           condition_id: S.String,
@@ -1887,6 +1924,7 @@ function __c4(j: number): any {
           icon: S.String,
           last_event_at: S.Number,
           mergeable: S.Boolean,
+          metadata: __S(66, __c4, 2),
           name: S.String,
           negative_risk: S.Boolean,
           opposite_outcome: S.String,
@@ -1910,12 +1948,12 @@ function __c4(j: number): any {
           verified: S.Boolean,
         }),
       ).annotate({ identifier: "Position" });
-    case 2:
-      return S.Array(__S(65, __c4, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(67, __c4, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(66, __c4, 2),
+          data: __S(68, __c4, 4),
           pagination: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "PositionsPage" });
