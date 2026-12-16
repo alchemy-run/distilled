@@ -126,6 +126,12 @@
       "path": "./packages/github/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/gitlab/tsconfig.json"
+    },
+    {
+      "path": "./packages/gitlab/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/hashnode/tsconfig.json"
     },
     {

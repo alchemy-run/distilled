@@ -803,3 +803,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-radar.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/gitlab/specs/spec-mirror-gitlab"]
+	path = packages/gitlab/specs/spec-mirror-gitlab
+	url = https://github.com/distilled-mirror/spec-mirror-gitlab.git
+	ignore = dirty
+	shallow = true
