@@ -1485,6 +1485,14 @@ export interface DependencyPackageInput {
   readonly version: string;
 }
 
+/** Filters document content events using the content's values in the event. All supplied conditions must match. IDs must be UUIDs. Exclusions with `neq` or `nin` do not match an unset relationship, such as content that does not belong to a document. */
+export interface DocumentContentSubscriptionFilter {
+  readonly id?: IDComparator | null | undefined;
+  readonly documentId?: IDComparator | null | undefined;
+  readonly issueId?: IDComparator | null | undefined;
+  readonly projectId?: IDComparator | null | undefined;
+}
+
 /** The metadata and optional Markdown body for a new document. Choose exactly one container: a project, team, issue, or release. To create a page (sub-document) under another document, set parentDocumentId instead. The document's UUID identifies its metadata, while a separate DocumentContent record holds its body. */
 export interface DocumentCreateInput {
   readonly id?: string | null | undefined;
@@ -1558,6 +1566,11 @@ export interface DocumentSortInput {
   readonly project?: DocumentProjectSort | null | undefined;
   readonly createdAt?: DocumentCreatedAtSort | null | undefined;
   readonly updatedAt?: DocumentUpdatedAtSort | null | undefined;
+}
+
+/** Filters document events using the document's values in the event. All supplied conditions must match. IDs must be UUIDs. */
+export interface DocumentSubscriptionFilter {
+  readonly id?: IDComparator | null | undefined;
 }
 
 /** Document title sorting options. */
@@ -2267,6 +2280,7 @@ export interface IssueCollectionFilter {
   readonly estimate?: EstimateComparator | null | undefined;
   readonly startedAt?: NullableDateComparator | null | undefined;
   readonly triagedAt?: NullableDateComparator | null | undefined;
+  readonly triagedFromTeam?: NullableTeamFilter | null | undefined;
   readonly completedAt?: NullableDateComparator | null | undefined;
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
@@ -2382,6 +2396,7 @@ export interface IssueFilter {
   readonly estimate?: EstimateComparator | null | undefined;
   readonly startedAt?: NullableDateComparator | null | undefined;
   readonly triagedAt?: NullableDateComparator | null | undefined;
+  readonly triagedFromTeam?: NullableTeamFilter | null | undefined;
   readonly completedAt?: NullableDateComparator | null | undefined;
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
@@ -2649,6 +2664,25 @@ export interface IssueUpdateInput {
   readonly autoClosedByParentClosing?: boolean | null | undefined;
 }
 
+/** The Linear status to use when a Jira status changes. */
+export interface JiraMigrationFromJiraInput {
+  readonly jiraStatusName: string;
+  readonly linearStatusId?: string | null | undefined;
+}
+
+/** Choose how to match statuses and optionally override individual matches in either direction. Linear issue status IDs require an existing team. For new teams, use workspace project status IDs. Each direction accepts up to 250 distinct sources. */
+export interface JiraMigrationStatusMappingInput {
+  readonly useGenerated?: boolean | null | undefined;
+  readonly jiraToLinear?: ReadonlyArray<JiraMigrationFromJiraInput> | null | undefined;
+  readonly linearToJira?: ReadonlyArray<JiraMigrationToJiraInput> | null | undefined;
+}
+
+/** The Jira status to use when a Linear status changes. */
+export interface JiraMigrationToJiraInput {
+  readonly linearStatusId: string;
+  readonly jiraStatusName?: string | null | undefined;
+}
+
 /** The Jira projects of one connected Jira site to migrate to Linear. */
 export interface JiraProjectBatchMigrateInput {
   readonly integrationId: string;
@@ -2688,6 +2722,8 @@ export interface JiraProjectMigrateImportInput {
 /** How a Jira project syncs with its team. */
 export interface JiraProjectMigrateSyncInput {
   readonly syncDirection: "bidirectional" | "jiraToLinear" | "legacyJiraToLinear";
+  readonly issueStatusMapping?: JiraMigrationStatusMappingInput | null | undefined;
+  readonly projectStatusMapping?: JiraMigrationStatusMappingInput | null | undefined;
 }
 
 /** Issue label-group sorting options. */
@@ -3100,6 +3136,7 @@ export interface NullableIssueFilter {
   readonly estimate?: EstimateComparator | null | undefined;
   readonly startedAt?: NullableDateComparator | null | undefined;
   readonly triagedAt?: NullableDateComparator | null | undefined;
+  readonly triagedFromTeam?: NullableTeamFilter | null | undefined;
   readonly completedAt?: NullableDateComparator | null | undefined;
   readonly canceledAt?: NullableDateComparator | null | undefined;
   readonly slaBreachesAt?: NullableDateComparator | null | undefined;
