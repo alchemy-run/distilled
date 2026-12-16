@@ -393,6 +393,7 @@ export const TELEMETRY: GraphQLTelemetry = {
     "mutation.deploymentRemove": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentRestart": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentRollback": { id: [{ name: "railway.boolean_id" }] },
+    "mutation.deploymentSleep": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentStop": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentTriggerDelete": { id: [{ name: "railway.boolean_id" }] },
     "mutation.deploymentTriggerUpdate": { id: [{ name: "railway.deployment_trigger_id" }] },
