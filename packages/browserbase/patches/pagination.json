@@ -1,5 +1,5 @@
 {
-  "description": "Page Browserbase's list operations, which the converter's detection does not recognise. Cursor lists (agents, runs, function secrets, labels, secrets, webhooks) take `cursor` and return `nextCursor` (\"Cursor for the next page. Null when there are no more results.\") beside `data`. Offset lists (downloads, functions, builds, versions, invocations) take `offset`/`limit` and return `total` beside the items. Run messages take `since` and return `nextSince`, the id of the last message returned, which pages like a cursor. All read off the spec's parameter and response descriptions.",
+  "description": "Page Browserbase's list operations, which the converter's detection does not recognise. Cursor lists (agents, runs, function secrets, labels, secrets, webhooks, inboxes, inbox domains, inbox messages) take `cursor` and return `nextCursor` (\"Cursor for the next page. Null when there are no more results.\") beside `data`. Offset lists (downloads, functions, builds, versions, invocations) take `offset`/`limit` and return `total` beside the items. Run messages take `since` and return `nextSince`, the id of the last message returned, which pages like a cursor. All read off the spec's parameter and response descriptions.",
   "patches": [
     {
       "op": "add",
@@ -125,6 +125,39 @@
         "inputToken": "offset",
         "outputToken": "total",
         "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.browserbase#InboxesList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.browserbase#InboxesListDomains/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "data",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.browserbase#InboxesListMessages/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "data",
         "pageSize": "limit"
       }
     }
