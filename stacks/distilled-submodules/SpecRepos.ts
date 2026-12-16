@@ -75,6 +75,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clowder" },
   { package: "coinbase" },
   { package: "coinflow" },
+  { package: "confluence" },
   { package: "convex" },
   { package: "coolify" },
   { package: "customerio" },

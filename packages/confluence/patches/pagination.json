@@ -1,0 +1,816 @@
+{
+  "description": "Mark the cursor lists paginated. Every list that takes a `cursor` query parameter returns its items in `results` and the next page as a relative URL in `_links.next` that holds the next `cursor` (https://developer.atlassian.com/cloud/confluence/rest/v2/intro/#using); listSpacePermissionCombinations returns the next cursor as `cursor`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAttachmentComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAttachmentContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAttachmentLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAttachments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAttachmentVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAvailableSpacePermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetAvailableSpaceRoles/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogpostAttachments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogpostContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostFooterComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostInlineComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostLikeUsers/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostPermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPosts/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostsInSpace/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetBlogPostVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetChildCustomContent/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCommentContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentAttachments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentByType/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentByTypeInBlogPost/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentByTypeInPage/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentByTypeInSpace/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetCustomContentVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseDescendants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseDirectChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseEntries/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseFields/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabasePermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDatabaseViews/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetDataPolicySpaces/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFolderContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFolderDescendants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFolderDirectChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFolderPermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFooterCommentChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFooterComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFooterCommentVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetFooterLikeUsers/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetForgeAppProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetInlineCommentChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetInlineComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetInlineCommentVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetInlineLikeUsers/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetLabelAttachments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetLabelBlogPosts/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetLabelPages/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageAttachments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageDescendants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageDirectChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageFooterComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageInlineComments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageLikeUsers/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPagePermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPages/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPagesInSpace/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetPageVersions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSlidePermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSmartLinkContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSmartLinkDescendants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSmartLinkDirectChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpaceContentLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpaceLabels/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpacePermissionsAssignments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpaceProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpaceRoleAssignments/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetSpaces/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetTasks/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetWhiteboardContentProperties/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetWhiteboardDescendants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetWhiteboardDirectChildren/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#GetWhiteboardPermissions/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "_links.next",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.confluence#ListSpacePermissionCombinations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "token",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "results",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}
