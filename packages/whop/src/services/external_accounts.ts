@@ -103,7 +103,7 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
+/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. Use `paypal` to let Whop read the history of the account's PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
 export type ConnectExternalAccountRequestPlatform =
   | "tiktok"
   | "linkedin"
@@ -112,11 +112,12 @@ export type ConnectExternalAccountRequestPlatform =
   | "quickbooks"
   | "stripe"
   | "square"
+  | "paypal"
   | "slack";
 export interface ConnectExternalAccountRequest {
   /** The Account (biz_ identifier) to connect the external account for. An account-scoped API key may omit this to default to its own account. Omit for user profile connections. */
   account_id?: string | undefined;
-  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
+  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. Use `paypal` to let Whop read the history of the account's PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
   platform: ConnectExternalAccountRequestPlatform | (string & {});
   /** Where to send the user once they finish connecting their accounts. Must be an `https` URL on whop.com; any other host is rejected. On success, the user is redirected with an `external_account_connected` query param naming the platform; if the connection fails, with an `external_account_error` query param instead. The same values also arrive as `social_account_connected` / `social_account_error`. */
   redirect_url: string;
@@ -210,6 +211,7 @@ export type ExternalAccountParentPlatform =
   | "stripe"
   | "shopify"
   | "square"
+  | "paypal"
   | "slack";
 export interface ExternalAccountParent {
   /** The platform-specific ID for the parent external account. */
@@ -242,6 +244,7 @@ export type ExternalAccountPlatform =
   | "stripe"
   | "shopify"
   | "square"
+  | "paypal"
   | "slack";
 export type ExternalAccountScopesList = Array<string>;
 export interface ExternalAccount {
@@ -329,6 +332,7 @@ export type ListExternalAccountsRequestPlatform =
   | "stripe"
   | "shopify"
   | "square"
+  | "paypal"
   | "slack";
 export type ListExternalAccountsRequestTrustLevel =
   | "oauth"
@@ -348,7 +352,7 @@ export interface ListExternalAccountsRequest {
   account_id?: string | undefined;
   /** The User that the external accounts are connected to. Provide either this or account_id. */
   user_id?: string | undefined;
-  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope. */
+  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe`, `shopify` or `paypal` account is also returned only with this filter, which requires the `payout:account:update` scope. */
   platform?: ListExternalAccountsRequestPlatform | (string & {}) | undefined;
   /** Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth. */
   trust_level?: ListExternalAccountsRequestTrustLevel | (string & {}) | undefined;
