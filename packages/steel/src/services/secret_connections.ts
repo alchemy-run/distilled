@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateSecretConnectionRequestAuthType = "token" | "approle";
@@ -99,9 +111,9 @@ export interface CreateSecretConnectionRequestAuth {
   /** Write-only; never returned by the API. */
   secretId?: string | undefined;
   /** Write-only; never returned by the API. */
-  serviceAccountToken?: string | Redacted.Redacted<string> | undefined;
+  serviceAccountToken?: Redacted.Redacted<string> | undefined;
   /** Write-only; never returned by the API. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type?: CreateSecretConnectionRequestAuthType | (string & {}) | undefined;
 }
 export interface CreateSecretConnectionRequestConfig {
@@ -198,9 +210,9 @@ export interface UpdateSecretConnectionRequestAuth {
   /** Write-only; never returned by the API. */
   secretId?: string | undefined;
   /** Write-only; never returned by the API. */
-  serviceAccountToken?: string | Redacted.Redacted<string> | undefined;
+  serviceAccountToken?: Redacted.Redacted<string> | undefined;
   /** Write-only; never returned by the API. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   type?: UpdateSecretConnectionRequestAuthType | (string & {}) | undefined;
 }
 export type UpdateSecretConnectionRequestConfig = CreateSecretConnectionRequestConfig;

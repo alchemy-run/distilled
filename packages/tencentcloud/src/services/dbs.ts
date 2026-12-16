@@ -33,7 +33,7 @@ export interface BackupEndpoint {
   DatabaseType: string;
   AccessType: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Region: string;
   Supplier: string;
   Ip?: string | undefined;
@@ -98,7 +98,7 @@ export interface ConfigureBackupPlanRequest {
   SourceEndPoint?: BackupEndpoint | undefined;
   BackupObject?: BackupObject | undefined;
   BackupStrategy?: BackupStrategy | undefined;
-  PlainText?: string | Redacted.Redacted<string> | undefined;
+  PlainText?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -168,7 +168,7 @@ export interface Endpoint {
   Ip?: string | undefined;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   CvmInstanceId?: string | undefined;
   UniqDcgId?: string | undefined;

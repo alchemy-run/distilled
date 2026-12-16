@@ -819,8 +819,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -1056,6 +1060,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -1319,7 +1325,7 @@ export interface ListAccountsAutomationsRequest {
 export interface AccountAutomation {
   /** ID of the workflow the caller can read. */
   workflow_id: string;
-  /** Name of the workflow. */
+  /** Name captured when the run was first recorded in account history. */
   workflow_name: string;
   /** ID of this execution, including repeated workflow runs. */
   invocation_id: string;
@@ -1327,9 +1333,19 @@ export interface AccountAutomation {
   status: string;
   /** Original trigger or scheduling time. */
   triggered_at: string;
+  /** When the workflow began executing, if known. */
+  started_at: string | null;
+  /** When the workflow stopped executing, if known. */
+  finished_at: string | null;
+  /** Error recorded for the run, if any. */
+  error_message: string | null;
+  /** Batch run ID for a run started by a batch. */
+  parent_run_id: string | null;
+  /** Whether the workflow still has a log view for this run. */
+  logs_available: boolean;
   /** Last successfully completed step time, or null when evidence is unavailable. */
   last_completed_step_at: string | null;
-  /** Current name of the last completed step, or null when unavailable. */
+  /** Recorded name of the last completed step, or null when unavailable. */
   last_completed_step_name: string | null;
   /** Future pause time from retained logs, or null. This does not guarantee an action. */
   expected_resume_at: string | null;
@@ -2723,8 +2739,10 @@ function __c15(j: number): any {
           debug: S.optional(S.NullOr(S.Boolean)),
           forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(64, __c2, 0))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
+          ignoreUnreadColumnSkipIndexes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
           inlineCohortCalculation: S.optional(S.NullOr(S.String)),
+          keepBotClassificationOutOfPrewhere: S.optional(S.NullOr(S.Boolean)),
           materializationMode: S.optional(S.NullOr(S.String)),
           materializeRepeatedCTEs: S.optional(S.NullOr(S.Boolean)),
           materializedColumnsOptimizationMode: S.optional(S.NullOr(S.String)),
@@ -3137,6 +3155,11 @@ function __c24(j: number): any {
           invocation_id: S.String,
           status: S.String,
           triggered_at: S.String,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          error_message: S.NullOr(S.String),
+          parent_run_id: S.NullOr(S.String),
+          logs_available: S.Boolean,
           last_completed_step_at: S.NullOr(S.String),
           last_completed_step_name: S.NullOr(S.String),
           expected_resume_at: S.NullOr(S.String),

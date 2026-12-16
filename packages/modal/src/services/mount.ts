@@ -34,7 +34,13 @@ export class MountNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export interface MountBatchedCheckExistenceRequest {

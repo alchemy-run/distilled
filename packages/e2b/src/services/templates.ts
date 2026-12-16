@@ -36,7 +36,13 @@ export class TemplateInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "running sandboxes using it" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Tags to assign to the template build */
 export type CreateTemplateRequestTagsList = Array<string>;
@@ -390,7 +396,7 @@ export interface AWSRegistry {
   /** AWS Access Key ID for ECR authentication */
   awsAccessKeyId: string;
   /** AWS Secret Access Key for ECR authentication */
-  awsSecretAccessKey: string | Redacted.Redacted<string>;
+  awsSecretAccessKey: Redacted.Redacted<string>;
   /** AWS Region where the ECR registry is located */
   awsRegion: string;
 }
@@ -400,7 +406,7 @@ export interface GCPRegistry {
   /** Type of registry authentication */
   type: GCPRegistryType;
   /** Service Account JSON for GCP authentication */
-  serviceAccountJson: string | Redacted.Redacted<string>;
+  serviceAccountJson: Redacted.Redacted<string>;
 }
 /** Type of registry authentication */
 export type GeneralRegistryType = "registry";
@@ -410,7 +416,7 @@ export interface GeneralRegistry {
   /** Username to use for the registry */
   username: string;
   /** Password to use for the registry */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type FromImageRegistry = AWSRegistry | GCPRegistry | GeneralRegistry;
 /** Arguments for the step */

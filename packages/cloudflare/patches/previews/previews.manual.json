@@ -1,0 +1,57 @@
+{
+  "description": "openapi.json now has Worker Previews (list, create, get, PUT and PATCH update, delete, and the Preview deployments). What stays from the hand-written operations the SDK carried before (transcribed from wrangler's @cloudflare/deploy-helpers preview API; Alchemy's WorkerPreview live tests use them): (1) typed errors PreviewNotFound, PreviewAlreadyExists, PreviewDeploymentNotFound, WorkerNotFound and UnknownWorkerEntrypoint; (2) createPreview and the PATCH updatePreview send only what changes: openapi.json reuses the full Preview schema for both bodies and requires logpush, observability, tags and tail_consumers (and name on PATCH), while Wrangler creates a Preview with name and observability only and PATCHes observability alone; (3) Preview responses carry worker_name; (4) createPreviewDeployment sends the multipart/form-data body (a `metadata` part with workers_PreviewDeploymentConfig and the module `files`) that openapi.json lists next to the JSON body and Wrangler uses; the converter picks the JSON body. `metadata.exports` reuses PutScriptMetadataExports with an empty key dictionary, so export names stay verbatim (cloudflare/workers-sdk@fdd4b53: packages/deploy-helpers/src/preview/preview.ts sets request.exports = getPreviewExports(config.exports)).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.previews#PreviewNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10025
+            },
+            {
+              "status": 404,
+              "message": {
+                "includes": "preview"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/metadata/keyDictionary/workerName",
+      "value": "worker_name"
+    },
+    {
+      "op": "add",
+      "path": "/metadata/keyDictionary/ignoreBaseConfig",
+      "value": "ignore_base_config"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.previews#DeletePreview/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.previews#PreviewNotFound"
+        },
+        {
+          "target": "com.cloudflare.previews#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

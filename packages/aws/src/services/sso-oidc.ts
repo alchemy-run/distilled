@@ -247,63 +247,63 @@ export class UnsupportedGrantTypeException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export type GrantType = string;
 export type DeviceCode = string;
 export type AuthCode = string;
-export type RefreshToken = string | redacted.Redacted<string>;
+export type RefreshToken = redacted.Redacted<string>;
 export type Scope = string;
 export type Scopes = string[];
 export type URI = string;
-export type CodeVerifier = string | redacted.Redacted<string>;
+export type CodeVerifier = redacted.Redacted<string>;
 export interface CreateTokenRequest {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   grantType: string;
   deviceCode?: string | undefined;
   code?: string | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   scope?: string[] | undefined;
   redirectUri?: string | undefined;
-  codeVerifier?: string | redacted.Redacted<string> | undefined;
+  codeVerifier?: redacted.Redacted<string> | undefined;
 }
-export type AccessToken = string | redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
 export type TokenType = string;
 export type ExpirationInSeconds = number;
-export type IdToken = string | redacted.Redacted<string>;
+export type IdToken = redacted.Redacted<string>;
 export interface CreateTokenResponse {
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   tokenType?: string | undefined;
   expiresIn?: number | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
-  idToken?: string | redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
+  idToken?: redacted.Redacted<string> | undefined;
 }
-export type Assertion = string | redacted.Redacted<string>;
-export type SubjectToken = string | redacted.Redacted<string>;
+export type Assertion = redacted.Redacted<string>;
+export type SubjectToken = redacted.Redacted<string>;
 export type TokenTypeURI = string;
 export interface CreateTokenWithIAMRequest {
   clientId: string;
   grantType: string;
   code?: string | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
-  assertion?: string | redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
+  assertion?: redacted.Redacted<string> | undefined;
   scope?: string[] | undefined;
   redirectUri?: string | undefined;
-  subjectToken?: string | redacted.Redacted<string> | undefined;
+  subjectToken?: redacted.Redacted<string> | undefined;
   subjectTokenType?: string | undefined;
   requestedTokenType?: string | undefined;
-  codeVerifier?: string | redacted.Redacted<string> | undefined;
+  codeVerifier?: redacted.Redacted<string> | undefined;
 }
 export type IdentityContext = string;
 export interface AwsAdditionalDetails {
   identityContext?: string | undefined;
 }
 export interface CreateTokenWithIAMResponse {
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   tokenType?: string | undefined;
   expiresIn?: number | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
-  idToken?: string | redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
+  idToken?: redacted.Redacted<string> | undefined;
   issuedTokenType?: string | undefined;
   scope?: string[] | undefined;
   awsAdditionalDetails?: AwsAdditionalDetails | undefined;
@@ -325,7 +325,7 @@ export interface RegisterClientRequest {
 export type LongTimeStampType = number;
 export interface RegisterClientResponse {
   clientId?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientIdIssuedAt?: number | undefined;
   clientSecretExpiresAt?: number | undefined;
   authorizationEndpoint?: string | undefined;
@@ -333,7 +333,7 @@ export interface RegisterClientResponse {
 }
 export interface StartDeviceAuthorizationRequest {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
   startUrl: string;
 }
 export type UserCode = string;
@@ -544,7 +544,17 @@ function __c0(j: number): any {
           scope: S.optional(__S(4, __c1, 0)),
           redirectUri: S.optional(S.String),
           codeVerifier: S.optional(SensitiveString),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/token" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/token" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
+        ),
       ).annotate({ identifier: "CreateTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -616,7 +626,15 @@ function __c3(j: number): any {
           issuerUrl: S.optional(S.String),
           entitledApplicationArn: S.optional(S.String),
         }).pipe(
-          T.all(T.Http({ method: "POST", uri: "/client/register" }), svc, auth, proto, ver, rules),
+          T.all(
+            T.Http({ method: "POST", uri: "/client/register" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
         ),
       ).annotate({ identifier: "RegisterClientRequest" });
     case 1:
@@ -644,6 +662,7 @@ function __c4(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "StartDeviceAuthorizationRequest" });

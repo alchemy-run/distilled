@@ -43,7 +43,7 @@ export interface CreateCertificateRequest {
   /** PEM-encoded certificate chain content of the certificate. */
   chain?: string | undefined;
   /** PEM-encoded private key content of the certificate. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Description of the certificate. */
   description?: string | undefined;
   /** Flag that protects deletion of the certificate */
@@ -468,7 +468,7 @@ export interface UpdateCertificateRequest {
   /** New PEM-encoded certificate chain content for the certificate. Used only for imported certificates. */
   chain?: string | undefined;
   /** New PEM-encoded private key content for the certificate. Used only for imported certificates. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** New description for the certificate. */
   description?: string | undefined;
   /** Flag that protects deletion of the certificate */

@@ -240,6 +240,90 @@ export interface DeleteSkillSetResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
+export interface ListFeedbackRequest {
+  /** Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later pages with a `cursor` keep the same `since`. */
+  since: number;
+  /** End of the window in unix seconds, included. */
+  until: number;
+  /** Maximum number of feedback items to return. Must be between 1 and 200 both inclusive. */
+  limit?: number | undefined;
+  /** Set `cursor` to `next_cursor` returned by the previous call to get the next page. */
+  cursor?: string | undefined;
+}
+/** The rating the user gave. `no_rating` only appears on older feedback. Survey responses are not included. */
+export type ListFeedbackResponseFeedbackItemRating = "positive" | "negative" | "no_rating";
+/** Whether `messages` has the conversation. `not_shared` means the user did not agree to share it. `unavailable` means it was shared but could not be read. */
+export type ListFeedbackResponseFeedbackItemMessagesStatus =
+  | "shared"
+  | "not_shared"
+  | "unavailable";
+/** `user` for the question, `assistant` for Slackbot's reply. */
+export type ListFeedbackResponseFeedbackItemMessagesItemRole = "user" | "assistant";
+export interface ListFeedbackResponseFeedbackItemMessagesItem {
+  /** `user` for the question, `assistant` for Slackbot's reply. */
+  role: ListFeedbackResponseFeedbackItemMessagesItemRole;
+  /** Text of the message. */
+  text: string;
+}
+export type ListFeedbackResponseFeedbackItemMessagesList =
+  Array<ListFeedbackResponseFeedbackItemMessagesItem>;
+export type ListFeedbackResponseFeedbackItemFeedbackSelectionsItem =
+  | "found_information"
+  | "drafted_content"
+  | "scheduled_meetings"
+  | "brainstormed_ideas"
+  | "managed_tasks"
+  | "inaccurate_information"
+  | "wrong_dates_or_times"
+  | "wrong_person_credited"
+  | "missed_known_information"
+  | "irrelevant_sources_or_actions"
+  | "broken_links"
+  | "action_failed"
+  | "slow"
+  | "tone_or_formatting"
+  | "inappropriate_content"
+  | "other";
+/** Reasons the user picked. Positive feedback says what Slackbot helped with; negative feedback says what went wrong. */
+export type ListFeedbackResponseFeedbackItemFeedbackSelectionsList =
+  Array<ListFeedbackResponseFeedbackItemFeedbackSelectionsItem>;
+export interface ListFeedbackResponseFeedbackItem {
+  /** The rating the user gave. `no_rating` only appears on older feedback. Survey responses are not included. */
+  rating: ListFeedbackResponseFeedbackItemRating;
+  /** When the feedback was given, in unix seconds. */
+  date_created: number;
+  /** Workspace the user gave feedback from. */
+  team_id: string;
+  /** User who gave the feedback. */
+  user_id: string;
+  /** What the user wrote in the feedback form, or null when they wrote nothing. */
+  user_comments: unknown;
+  /** ID of the request that produced the rated turn, or null when it was not recorded. */
+  unique_id: unknown;
+  /** ID of the Slackbot conversation the rated turn is in, the same as `conversation_id` on Slackbot's traces (for example `1712345500000000`), or null when it was not recorded. */
+  conversation_id: unknown;
+  /** Whether `messages` has the conversation. `not_shared` means the user did not agree to share it. `unavailable` means it was shared but could not be read. */
+  messages_status: ListFeedbackResponseFeedbackItemMessagesStatus;
+  /** The conversation up to and including the turn the user rated, oldest first: each turn is what they asked, then Slackbot's reply. A question is left out when Slackbot started that turn rather than the user. The rated turn is always included, but earlier turns can be missing: only the first 100 messages of a thread are read, so in a longer conversation the turns between those and the rated turn are left out. Null unless `messages_status` is `shared`. */
+  messages: ListFeedbackResponseFeedbackItemMessagesList | null;
+  /** Reasons the user picked. Positive feedback says what Slackbot helped with; negative feedback says what went wrong. */
+  feedback_selections: ListFeedbackResponseFeedbackItemFeedbackSelectionsList;
+}
+/** Feedback items, newest first. */
+export type ListFeedbackResponseFeedbackList = Array<ListFeedbackResponseFeedbackItem>;
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export interface ListFeedbackResponseResponseMetadata {
+  /** Cursor for the next page -- pass as `cursor` on the next call. */
+  next_cursor?: string | undefined;
+}
+export interface ListFeedbackResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** Feedback items, newest first. */
+  feedback: ListFeedbackResponseFeedbackList;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: ListFeedbackResponseResponseMetadata | undefined;
+}
 /** `library`: skills enabled for the caller, including auto-enabled skills and skills from skill sets. `owned`: skills the caller created. `catalog`: the organization's official skills. */
 export type ListSkillsRequestFilter = "library" | "owned" | "catalog";
 export interface ListSkillsRequest {
@@ -325,16 +409,13 @@ export interface ListSkillsResponseSkillsItem {
 }
 export type ListSkillsResponseSkillsList = Array<ListSkillsResponseSkillsItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export interface ListSkillsResponseResponseMetadata {
-  /** Cursor for the next page -- pass as `cursor` on the next call. */
-  next_cursor?: string | undefined;
-}
+export type ListSkillsResponseResponseMetadata = ListFeedbackResponseResponseMetadata;
 export interface ListSkillsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   skills: ListSkillsResponseSkillsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: ListSkillsResponseResponseMetadata | undefined;
+  response_metadata?: ListFeedbackResponseResponseMetadata | undefined;
   /** The encoded `app_id` the request passed, echoed when `skills` holds only that agent's skills. Absent when `app_id` wasn't passed. Callers that pass `app_id` should treat a response without it as not filtered by agent. */
   app_id?: string | undefined;
 }
@@ -375,13 +456,38 @@ export interface ListSkillSetsResponseSkillSetsItem {
 }
 export type ListSkillSetsResponseSkillSetsList = Array<ListSkillSetsResponseSkillSetsItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type ListSkillSetsResponseResponseMetadata = ListSkillsResponseResponseMetadata;
+export type ListSkillSetsResponseResponseMetadata = ListFeedbackResponseResponseMetadata;
 export interface ListSkillSetsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   skill_sets: ListSkillSetsResponseSkillSetsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: ListSkillsResponseResponseMetadata | undefined;
+  response_metadata?: ListFeedbackResponseResponseMetadata | undefined;
+}
+export interface ListTracesRequest {
+  /** Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later pages with a `cursor` keep the same `since`. */
+  since: number;
+  /** End of the window in unix seconds, included. */
+  until: number;
+  /** Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace's spans can be split across pages; OTel tools join them by `traceId`. */
+  limit?: number | undefined;
+  /** Set `cursor` to `next_cursor` returned by the previous call to get the next page. */
+  cursor?: string | undefined;
+}
+export type ListTracesResponseTracesDataResourceSpansList = Array<unknown>;
+/** An OTLP JSON `TracesData` object. It can be posted as is to an OTel collector's `/v1/traces` endpoint. A span's `parentSpanId` can point to a span on another page, or to one that started before `since`. Span attributes: - `gen_ai.operation.name`: `invoke_agent` for a Slackbot turn, `execute_tool` for a tool call. - `gen_ai.tool.name`: the tool's name as admin analytics shows it, in snake case, like `create_slack_skill`. A skill run is `load_skill`, an MCP tool is `mcp_<tool>`, and a tool admin analytics doesn't show is `slackbot_tool`. Names follow admin analytics, so they change when a tool is renamed. - `gen_ai.slack.mcp.server`: for an MCP tool, the app's name, or `Salesforce` for a Salesforce server. - `gen_ai.slack.tool.result_status`: `ok` or `error`. The span status follows it. - `gen_ai.response.finish_reasons`: any of `completed`, `tool_call`, `output_limit`, `context_limit`, `blocked`, `paused`, `error` and `other`. - `gen_ai.slack.skill_id`: on a `load_skill` span, the skill's file ID, a built-in skill's ID as `slackbot.skills.list` returns it, or `slackbot_skill` for any other skill. `gen_ai.slack.skill_name` is its name. - `gen_ai.conversation.id`: an opaque ID for the conversation. - `gen_ai.slack.turn_number` and `gen_ai.slack.is_bot_initiated`: on `invoke_agent` spans. - `gen_ai.slack.unique_id`: the request ID, the same as `unique_id` in `slackbot.feedback.list`. */
+export interface ListTracesResponseTracesData {
+  resourceSpans: ListTracesResponseTracesDataResourceSpansList;
+}
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export type ListTracesResponseResponseMetadata = ListFeedbackResponseResponseMetadata;
+export interface ListTracesResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** An OTLP JSON `TracesData` object. It can be posted as is to an OTel collector's `/v1/traces` endpoint. A span's `parentSpanId` can point to a span on another page, or to one that started before `since`. Span attributes: - `gen_ai.operation.name`: `invoke_agent` for a Slackbot turn, `execute_tool` for a tool call. - `gen_ai.tool.name`: the tool's name as admin analytics shows it, in snake case, like `create_slack_skill`. A skill run is `load_skill`, an MCP tool is `mcp_<tool>`, and a tool admin analytics doesn't show is `slackbot_tool`. Names follow admin analytics, so they change when a tool is renamed. - `gen_ai.slack.mcp.server`: for an MCP tool, the app's name, or `Salesforce` for a Salesforce server. - `gen_ai.slack.tool.result_status`: `ok` or `error`. The span status follows it. - `gen_ai.response.finish_reasons`: any of `completed`, `tool_call`, `output_limit`, `context_limit`, `blocked`, `paused`, `error` and `other`. - `gen_ai.slack.skill_id`: on a `load_skill` span, the skill's file ID, a built-in skill's ID as `slackbot.skills.list` returns it, or `slackbot_skill` for any other skill. `gen_ai.slack.skill_name` is its name. - `gen_ai.conversation.id`: an opaque ID for the conversation. - `gen_ai.slack.turn_number` and `gen_ai.slack.is_bot_initiated`: on `invoke_agent` spans. - `gen_ai.slack.unique_id`: the request ID, the same as `unique_id` in `slackbot.feedback.list`. */
+  traces_data: ListTracesResponseTracesData;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: ListFeedbackResponseResponseMetadata | undefined;
 }
 /** 1 to 20 skill IDs. Each distinct ID is processed once. Successful items are not rolled back if other items fail. */
 export type RemoveSkillSetsItemRequestSkillIdsList = Array<string>;
@@ -759,7 +865,7 @@ export const addSkillSetsItem: API.OperationMethod<
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddSkillSetsItemRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<AddSkillSetsItemResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<AddSkillSetsItemResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -776,8 +882,8 @@ export const addSkillSetsLibrary: API.OperationMethod<
   AddSkillSetsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<AddSkillSetsLibraryRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<AddSkillSetsLibraryResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<AddSkillSetsLibraryRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<AddSkillSetsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -794,8 +900,8 @@ export const addSkillsLibrary: API.OperationMethod<
   AddSkillsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<AddSkillsLibraryRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<AddSkillsLibraryResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<AddSkillsLibraryRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<AddSkillsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -812,8 +918,8 @@ export const createSkill: API.OperationMethod<
   CreateSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<CreateSkillRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<CreateSkillResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateSkillRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<CreateSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -830,8 +936,8 @@ export const createSkillSet: API.OperationMethod<
   CreateSkillSetError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<CreateSkillSetRequest>,
-  output: __S(64, __c16, 0) as any as S.Schema<CreateSkillSetResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<CreateSkillSetRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<CreateSkillSetResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -848,8 +954,8 @@ export const deleteSkill: API.OperationMethod<
   DeleteSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<DeleteSkillRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteSkillResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DeleteSkillRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -866,8 +972,8 @@ export const deleteSkillSet: API.OperationMethod<
   DeleteSkillSetError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<DeleteSkillSetRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteSkillSetResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DeleteSkillSetRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteSkillSetResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -875,6 +981,35 @@ export const deleteSkillSet: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "DeleteSkillSet",
 }));
+
+export type ListFeedbackError = SlackOpError;
+/** List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept. Required scopes -- user: `slackbot.metrics:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- This method is not enabled for this org. - `restricted_action` -- The caller is not an org owner. - `not_allowed_by_admin` -- An org admin has not turned on API access to Slackbot feedback and traces in Slackbot settings. - `invalid_time_range` -- `since` is after `until`. - `time_range_out_of_retention` -- `since` is older than 30 days. Feedback older than 30 days is deleted. - `invalid_cursor` -- Value passed for `cursor` was not valid. - `internal_error` -- Something unexpected happened, try again in a little bit. See https://docs.slack.dev/reference/methods/slackbot.feedback.list */
+export const listFeedback: API.PaginatedOperationMethod<
+  ListFeedbackRequest,
+  ListFeedbackResponse,
+  ListFeedbackError,
+  SlackOpContext,
+  ListFeedbackResponseFeedbackItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(176, __c22, 0) as any as S.Schema<ListFeedbackRequest>,
+    output: __S(182, __c22, 6) as any as S.Schema<ListFeedbackResponse>,
+    errors: [],
+    serviceErrors: SlackServiceErrors,
+    protocol: SlackProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFeedback",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "response_metadata.next_cursor",
+      items: "feedback",
+      pageSize: "limit",
+    } as const,
+  }),
+  slackPaginate,
+) as any;
 
 export type ListSkillsError = SlackOpError;
 /** Lists Slackbot skills from the caller's point of view. Instructions are not included. Required scopes -- bot: `skills:read`; user: `skills:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `invalid_cursor` -- The cursor is malformed, expired, or was issued for a different filter or category. - `invalid_category` -- The category isn't one of the supported skill categories. - `restricted_action` -- The caller isn't allowed to use skills. - `internal_error` -- A lookup failed, so the page couldn't be built completely. Retry the request with the same cursor. - `invalid_arguments` -- The arguments are invalid, for example both `category` and `custom_category_id` were sent. - `custom_category_not_found` -- The custom category doesn't exist in the caller's organization, or custom categories aren't enabled for the caller. - `feature_not_enabled` -- The Skills API isn't enabled for this organization, or `app_id` was passed and agent skills aren't enabled for the caller. - `invalid_filter` -- `app_id` was passed with a `filter` other than `library`. - `app_not_found` -- The `app_id` app doesn't exist, was deleted, or isn't installed where the caller can use it. - `app_not_agent` -- The `app_id` app isn't an agent app. - `app_id_mismatch` -- The token belongs to a different app than `app_id`. An app can only read or change its own agent skills. See https://docs.slack.dev/reference/methods/slackbot.skills.list */
@@ -886,8 +1021,8 @@ export const listSkills: API.PaginatedOperationMethod<
   ListSkillsResponseSkillsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<ListSkillsRequest>,
-    output: __S(82, __c20, 2) as any as S.Schema<ListSkillsResponse>,
+    input: __S(192, __c24, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(194, __c24, 2) as any as S.Schema<ListSkillsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -915,8 +1050,8 @@ export const listSkillSets: API.PaginatedOperationMethod<
   ListSkillSetsResponseSkillSetsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c22, 0) as any as S.Schema<ListSkillSetsRequest>,
-    output: __S(90, __c22, 2) as any as S.Schema<ListSkillSetsResponse>,
+    input: __S(200, __c25, 0) as any as S.Schema<ListSkillSetsRequest>,
+    output: __S(202, __c25, 2) as any as S.Schema<ListSkillSetsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -934,6 +1069,24 @@ export const listSkillSets: API.PaginatedOperationMethod<
   slackPaginate,
 ) as any;
 
+export type ListTracesError = SlackOpError;
+/** List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept. Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap of a day or more between `until` and now. Required scopes -- user: `slackbot.metrics:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- This method is not enabled for this org. - `restricted_action` -- The caller is not an org owner. - `not_allowed_by_admin` -- An org admin has not turned on API access to Slackbot feedback and traces in Slackbot settings. - `invalid_time_range` -- `since` is after `until`. - `time_range_out_of_retention` -- `since` is older than 30 days. Traces older than 30 days are deleted. - `invalid_cursor` -- Value passed for `cursor` was not valid. - `internal_error` -- Something unexpected happened, try again in a little bit. See https://docs.slack.dev/reference/methods/slackbot.traces.list */
+export const listTraces: API.OperationMethod<
+  ListTracesRequest,
+  ListTracesResponse,
+  ListTracesError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<ListTracesRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<ListTracesResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListTraces",
+}));
+
 export type RemoveSkillSetsItemError = SlackOpError;
 /** Removes skills from a Slackbot skill set. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets or can't edit this skill set. - `failed_for_some_skills` -- Some skills couldn't be removed. `failed_skills` lists each distinct failed skill ID with the error `internal_error`. Skills that were removed stay removed, and retrying the same request is safe. - `internal_error` -- A lookup or notification failed. Some skills may already have been removed; retrying the same request is safe. See https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove */
 export const removeSkillSetsItem: API.OperationMethod<
@@ -942,8 +1095,8 @@ export const removeSkillSetsItem: API.OperationMethod<
   RemoveSkillSetsItemError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<RemoveSkillSetsItemRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillSetsItemResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RemoveSkillSetsItemRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<RemoveSkillSetsItemResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -953,15 +1106,15 @@ export const removeSkillSetsItem: API.OperationMethod<
 }));
 
 export type RemoveSkillSetsLibraryError = SlackOpError;
-/** Removes a Slackbot skill set from the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets. - `internal_error` -- The library couldn't be updated. Retry the request. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove */
+/** Removes a Slackbot skill set from the caller's library. Required scopes -- bot: `skills:write`; user: `skills:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `skill_set_not_found` -- The skill set doesn't exist or the caller can't see it. - `restricted_action` -- The caller can't use skill sets. - `internal_error` -- The library couldn't be updated. Retry the request. - `cant_remove_org_skill_set` -- The set isn't in the caller's library, and an org admin auto-enabled it for them. See https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove */
 export const removeSkillSetsLibrary: API.OperationMethod<
   RemoveSkillSetsLibraryRequest,
   RemoveSkillSetsLibraryResponse,
   RemoveSkillSetsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<RemoveSkillSetsLibraryRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillSetsLibraryResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<RemoveSkillSetsLibraryRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<RemoveSkillSetsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -978,8 +1131,8 @@ export const removeSkillsLibrary: API.OperationMethod<
   RemoveSkillsLibraryError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RemoveSkillsLibraryRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<RemoveSkillsLibraryResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<RemoveSkillsLibraryRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<RemoveSkillsLibraryResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -996,8 +1149,8 @@ export const skillSetsInfo: API.OperationMethod<
   SkillSetsInfoError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<SkillSetsInfoRequest>,
-  output: __S(27, __c6, 3) as any as S.Schema<SkillSetsInfoResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<SkillSetsInfoRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<SkillSetsInfoResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -1014,8 +1167,8 @@ export const skillsInfo: API.OperationMethod<
   SkillsInfoError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<SkillsInfoRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<SkillsInfoResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<SkillsInfoRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<SkillsInfoResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -1032,8 +1185,8 @@ export const updateSkill: API.OperationMethod<
   UpdateSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<UpdateSkillRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<UpdateSkillResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateSkillRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<UpdateSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -1050,8 +1203,8 @@ export const updateSkillSet: API.OperationMethod<
   UpdateSkillSetError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<UpdateSkillSetRequest>,
-  output: __S(64, __c16, 0) as any as S.Schema<UpdateSkillSetResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateSkillSetRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<UpdateSkillSetResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -1067,7 +1220,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skill_set_id: S.String,
-          skill_ids: __S(8, __c2, 0),
+          skill_ids: __S(16, __c2, 0),
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.items.add", code: 200 })),
       ).annotate({ identifier: "AddSkillSetsItemRequest" });
   }
@@ -1103,12 +1256,59 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          since: S.Number,
+          until: S.Number,
+          limit: S.optional(S.Number),
+          cursor: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/slackbot.traces.list",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "ListTracesRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceSpans: __S(33, __c4, 1),
+        }),
+      ).annotate({ identifier: "ListTracesResponseTracesData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          traces_data: __S(34, __c4, 2),
+          response_metadata: S.optional(__S(184, __c23, 0)),
+        }),
+      ).annotate({ identifier: "ListTracesResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_set_id: S.String,
+          skill_ids: __S(16, __c2, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.items.remove", code: 200 })),
+      ).annotate({ identifier: "RemoveSkillSetsItemRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           skill_set_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.library.remove", code: 200 })),
       ).annotate({ identifier: "RemoveSkillSetsLibraryRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1119,7 +1319,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "RemoveSkillsLibraryRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1131,22 +1331,22 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
-          skill: S.NullOr(__S(58, __c14, 2)),
+          skill: S.NullOr(__S(130, __c16, 2)),
         }),
       ).annotate({ identifier: "SkillSetsInfoResponseItemsItem" });
     case 2:
-      return S.Array(__S(25, __c6, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill_set: __S(68, __c17, 0),
-          items: __S(26, __c6, 2),
+          skill_set: __S(152, __c19, 0),
+          items: __S(66, __c8, 2),
         }),
       ).annotate({ identifier: "SkillSetsInfoResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1156,18 +1356,18 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SkillsInfoRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill: __S(58, __c14, 2),
+          skill: __S(130, __c16, 2),
         }),
       ).annotate({ identifier: "SkillsInfoResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1178,13 +1378,13 @@ function __c9(j: number): any {
           description: S.optional(S.String),
           category: S.optional(S.String),
           example_prompt: S.optional(S.String),
-          mcp_servers: S.optional(__S(53, __c13, 1)),
+          mcp_servers: S.optional(__S(121, __c15, 1)),
           custom_category_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.update", code: 200 })),
       ).annotate({ identifier: "UpdateSkillRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1196,7 +1396,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateSkillSetRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1207,7 +1407,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "AddSkillsLibraryRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1218,7 +1418,7 @@ function __c12(j: number): any {
           description: S.optional(S.String),
           category: S.optional(S.String),
           example_prompt: S.optional(S.String),
-          mcp_servers: S.optional(__S(53, __c13, 1)),
+          mcp_servers: S.optional(__S(121, __c15, 1)),
           custom_category_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.create", code: 200 })),
       ).annotate({ identifier: "CreateSkillRequest" });
@@ -1226,13 +1426,13 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill: __S(58, __c14, 2),
+          skill: __S(130, __c16, 2),
           enabled_for_app_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSkillResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1244,10 +1444,10 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateSkillRequestMcpServersItem" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(120, __c15, 0));
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1261,7 +1461,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "CreateSkillResponseSkillMcpServersItem" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1276,7 +1476,7 @@ function __c14(j: number): any {
           visibility: S.NullOr(S.String),
           is_official: S.Boolean,
           access: S.String,
-          mcp_servers: __S(57, __c14, 1),
+          mcp_servers: __S(129, __c16, 1),
           usage_count: S.Unknown,
           library_count: S.Unknown,
           creator_id: S.Unknown,
@@ -1287,7 +1487,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateSkillResponseSkill" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1298,18 +1498,18 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateSkillSetRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill_set: __S(68, __c17, 0),
+          skill_set: __S(152, __c19, 0),
         }),
       ).annotate({ identifier: "CreateSkillSetResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1328,7 +1528,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateSkillSetResponseSkillSet" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1338,7 +1538,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteSkillRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1348,7 +1548,73 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteSkillSetRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          since: S.Number,
+          until: S.Number,
+          limit: S.optional(S.Number),
+          cursor: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/slackbot.feedback.list",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "ListFeedbackRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "ListFeedbackResponseFeedbackItemMessagesItem" });
+    case 2:
+      return S.Array(__S(177, __c22, 1));
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rating: S.String,
+          date_created: S.Number,
+          team_id: S.String,
+          user_id: S.String,
+          user_comments: S.Unknown,
+          unique_id: S.Unknown,
+          conversation_id: S.Unknown,
+          messages_status: S.String,
+          messages: S.NullOr(__S(178, __c22, 2)),
+          feedback_selections: __S(179, __c22, 3),
+        }),
+      ).annotate({ identifier: "ListFeedbackResponseFeedbackItem" });
+    case 5:
+      return S.Array(__S(180, __c22, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          feedback: __S(181, __c22, 5),
+          response_metadata: S.optional(__S(184, __c23, 0)),
+        }),
+      ).annotate({ identifier: "ListFeedbackResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFeedbackResponseResponseMetadata" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1362,29 +1628,19 @@ function __c20(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skills.list", code: 200 })),
       ).annotate({ identifier: "ListSkillsRequest" });
     case 1:
-      return S.Array(__S(58, __c14, 2));
+      return S.Array(__S(130, __c16, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skills: __S(81, __c20, 1),
-          response_metadata: S.optional(__S(84, __c21, 0)),
+          skills: __S(193, __c24, 1),
+          response_metadata: S.optional(__S(184, __c23, 0)),
           app_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSkillsResponse" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListSkillsResponseResponseMetadata" });
-  }
-}
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1395,26 +1651,15 @@ function __c22(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.list", code: 200 })),
       ).annotate({ identifier: "ListSkillSetsRequest" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skill_sets: __S(89, __c22, 1),
-          response_metadata: S.optional(__S(84, __c21, 0)),
+          skill_sets: __S(201, __c25, 1),
+          response_metadata: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "ListSkillSetsResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          skill_set_id: S.String,
-          skill_ids: __S(8, __c2, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/slackbot.skillSets.items.remove", code: 200 })),
-      ).annotate({ identifier: "RemoveSkillSetsItemRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

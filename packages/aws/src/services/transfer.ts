@@ -240,7 +240,7 @@ export interface CreateAgreementResponse {
   AgreementId: string;
 }
 export type Url = string;
-export type MessageSubject = string | redacted.Redacted<string>;
+export type MessageSubject = redacted.Redacted<string>;
 export type CompressionEnum = "ZLIB" | "DISABLED" | (string & {});
 export type EncryptionAlg =
   | "AES128_CBC"
@@ -269,7 +269,7 @@ export interface As2AsyncMdnConnectorConfig {
 export interface As2ConnectorConfig {
   LocalProfileId?: string | undefined;
   PartnerProfileId?: string | undefined;
-  MessageSubject?: string | redacted.Redacted<string> | undefined;
+  MessageSubject?: redacted.Redacted<string> | undefined;
   Compression?: CompressionEnum | undefined;
   EncryptionAlgorithm?: EncryptionAlg | undefined;
   SigningAlgorithm?: SigningAlg | undefined;
@@ -346,7 +346,7 @@ export interface EndpointDetails {
   SecurityGroupIds?: string[] | undefined;
 }
 export type EndpointType = "PUBLIC" | "VPC" | "VPC_ENDPOINT" | (string & {});
-export type HostKey = string | redacted.Redacted<string>;
+export type HostKey = redacted.Redacted<string>;
 export type DirectoryId = string;
 export type SftpAuthenticationMethods =
   | "PASSWORD"
@@ -420,7 +420,7 @@ export interface CreateServerRequest {
   Domain?: Domain | undefined;
   EndpointDetails?: EndpointDetails | undefined;
   EndpointType?: EndpointType | undefined;
-  HostKey?: string | redacted.Redacted<string> | undefined;
+  HostKey?: redacted.Redacted<string> | undefined;
   IdentityProviderDetails?: IdentityProviderDetails | undefined;
   IdentityProviderType?: IdentityProviderType | undefined;
   LoggingRole?: string | undefined;
@@ -665,8 +665,8 @@ export interface DescribeCertificateRequest {
 }
 export type CertificateUsageType = "SIGNING" | "ENCRYPTION" | "TLS" | (string & {});
 export type CertificateStatusType = "ACTIVE" | "PENDING_ROTATION" | "INACTIVE" | (string & {});
-export type CertificateBodyType = string | redacted.Redacted<string>;
-export type CertificateChainType = string | redacted.Redacted<string>;
+export type CertificateBodyType = redacted.Redacted<string>;
+export type CertificateChainType = redacted.Redacted<string>;
 export type CertDate = Date;
 export type CertSerial = string;
 export type CertificateType = "CERTIFICATE" | "CERTIFICATE_WITH_PRIVATE_KEY" | (string & {});
@@ -675,8 +675,8 @@ export interface DescribedCertificate {
   CertificateId?: string | undefined;
   Usage?: CertificateUsageType | undefined;
   Status?: CertificateStatusType | undefined;
-  Certificate?: string | redacted.Redacted<string> | undefined;
-  CertificateChain?: string | redacted.Redacted<string> | undefined;
+  Certificate?: redacted.Redacted<string> | undefined;
+  CertificateChain?: redacted.Redacted<string> | undefined;
   ActiveDate?: Date | undefined;
   InactiveDate?: Date | undefined;
   Serial?: string | undefined;
@@ -965,14 +965,14 @@ export interface DescribeWebAppCustomizationRequest {
   WebAppId: string;
 }
 export type WebAppTitle = string;
-export type WebAppLogoFile = Uint8Array | redacted.Redacted<Uint8Array>;
-export type WebAppFaviconFile = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WebAppLogoFile = redacted.Redacted<Uint8Array>;
+export type WebAppFaviconFile = redacted.Redacted<Uint8Array>;
 export interface DescribedWebAppCustomization {
   Arn: string;
   WebAppId: string;
   Title?: string | undefined;
-  LogoFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  FaviconFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  LogoFile?: redacted.Redacted<Uint8Array> | undefined;
+  FaviconFile?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface DescribeWebAppCustomizationResponse {
   WebAppCustomization: DescribedWebAppCustomization;
@@ -992,12 +992,12 @@ export interface DescribedWorkflow {
 export interface DescribeWorkflowResponse {
   Workflow: DescribedWorkflow;
 }
-export type PrivateKeyType = string | redacted.Redacted<string>;
+export type PrivateKeyType = redacted.Redacted<string>;
 export interface ImportCertificateRequest {
   Usage: CertificateUsageType;
-  Certificate: string | redacted.Redacted<string>;
-  CertificateChain?: string | redacted.Redacted<string> | undefined;
-  PrivateKey?: string | redacted.Redacted<string> | undefined;
+  Certificate: redacted.Redacted<string>;
+  CertificateChain?: redacted.Redacted<string> | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
   ActiveDate?: Date | undefined;
   InactiveDate?: Date | undefined;
   Description?: string | undefined;
@@ -1009,7 +1009,7 @@ export interface ImportCertificateResponse {
 export type KmsKey = string;
 export interface ImportHostKeyRequest {
   ServerId: string;
-  HostKeyBody: string | redacted.Redacted<string>;
+  HostKeyBody: redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: Tag[] | undefined;
   StorageType?: HostKeyStorageType | undefined;
@@ -1287,11 +1287,11 @@ export interface StartDirectoryListingResponse {
   OutputFileName: string;
 }
 export type FilePaths = string[];
-export type CustomHttpHeaderKeyType = string | redacted.Redacted<string>;
-export type CustomHttpHeaderValueType = string | redacted.Redacted<string>;
+export type CustomHttpHeaderKeyType = redacted.Redacted<string>;
+export type CustomHttpHeaderValueType = redacted.Redacted<string>;
 export interface CustomHttpHeader {
-  Key?: string | redacted.Redacted<string> | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type CustomHttpHeaders = CustomHttpHeader[];
 export interface StartFileTransferRequest {
@@ -1350,13 +1350,13 @@ export interface TestConnectionResponse {
   SftpConnectionDetails?: SftpConnectorConnectionDetails | undefined;
 }
 export type SourceIp = string;
-export type UserPassword = string | redacted.Redacted<string>;
+export type UserPassword = redacted.Redacted<string>;
 export interface TestIdentityProviderRequest {
   ServerId: string;
   ServerProtocol?: Protocol | undefined;
   SourceIp?: string | undefined;
   UserName: string;
-  UserPassword?: string | redacted.Redacted<string> | undefined;
+  UserPassword?: redacted.Redacted<string> | undefined;
 }
 export type Response = string;
 export type StatusCode = number;
@@ -1453,7 +1453,7 @@ export interface UpdateServerRequest {
   ProtocolDetails?: ProtocolDetails | undefined;
   EndpointDetails?: EndpointDetails | undefined;
   EndpointType?: EndpointType | undefined;
-  HostKey?: string | redacted.Redacted<string> | undefined;
+  HostKey?: redacted.Redacted<string> | undefined;
   IdentityProviderDetails?: IdentityProviderDetails | undefined;
   LoggingRole?: string | undefined;
   PostAuthenticationLoginBanner?: string | undefined;
@@ -1508,8 +1508,8 @@ export interface UpdateWebAppResponse {
 export interface UpdateWebAppCustomizationRequest {
   WebAppId: string;
   Title?: string | undefined;
-  LogoFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  FaviconFile?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  LogoFile?: redacted.Redacted<Uint8Array> | undefined;
+  FaviconFile?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface UpdateWebAppCustomizationResponse {
   WebAppId: string;

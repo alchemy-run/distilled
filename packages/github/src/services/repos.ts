@@ -45,7 +45,9 @@ export class DeployKeyAlreadyInUse
     [{ status: 422, body: { "/errors/0/message": { includes: "key is already in use" } } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ValidationError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization's plan does not include organization rulesets (GitHub Free). Upgrade the organization to GitHub Team or Enterprise to manage organization rulesets. */
@@ -57,7 +59,12 @@ export class OrgRulesetsRequireTeamPlan
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Upgrade to GitHub Team" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptInvitationForAuthenticatedUserRequest {
   /** The unique identifier of the invitation. */
@@ -358,7 +365,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -1336,7 +1343,7 @@ export interface NullableRepository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1491,7 +1498,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1619,7 +1626,7 @@ export interface FullRepository {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | null | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | null | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -2350,13 +2357,13 @@ export interface RepositoryRuleMergeQueue {
   parameters?: RepositoryRuleMergeQueueParameters | undefined;
 }
 export type RepositoryRuleCodeQualityType = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleCodeQualityParametersSeverity = "errors" | "warnings" | "notes" | "all";
 export interface RepositoryRuleCodeQualityParameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleCodeQualityParametersSeverity | (string & {});
 }
-/** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged. */
+/** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect. */
 export interface RepositoryRuleCodeQuality {
   type: RepositoryRuleCodeQualityType;
   parameters?: RepositoryRuleCodeQualityParameters | undefined;
@@ -2368,7 +2375,7 @@ export interface RepositoryRuleCodeCoverageParameters {
   /** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. */
   minimum_coverage?: number | undefined;
 }
-/** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check. */
+/** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request. */
 export interface RepositoryRuleCodeCoverage {
   type: RepositoryRuleCodeCoverageType;
   parameters?: RepositoryRuleCodeCoverageParameters | undefined;
@@ -2612,7 +2619,7 @@ export interface CreatePagesDeploymentRequest {
   /** A unique string that represents the version of the build for this deployment. */
   pages_build_version: string;
   /** The OIDC token issued by GitHub Actions certifying the origin of the deployment. */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 /** The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit. */
 export type PageDeploymentId = number | string;
@@ -2834,7 +2841,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface CreateWebhookRequestConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. */
@@ -2859,7 +2866,7 @@ export type HookEventsList = Array<string>;
 export interface WebhookConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface HookResponse {
@@ -3927,14 +3934,14 @@ export interface RepositoryRuleDetailedCase16 {
   ruleset_id?: number | undefined;
 }
 export type RepositoryRuleDetailedCase17Type = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleDetailedCase17ParametersSeverity =
   | "errors"
   | "warnings"
   | "notes"
   | "all";
 export interface RepositoryRuleDetailedCase17Parameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleDetailedCase17ParametersSeverity;
 }
 /** The type of source for the ruleset that includes this rule. */
@@ -6206,6 +6213,14 @@ export interface TestPushWebhookRequest {
   hook_id: number;
 }
 export interface TestPushWebhookResponse {}
+export type TransferRequestCustomPropertiesValueCase1List = Array<string>;
+export type TransferRequestCustomPropertiesValue =
+  | string
+  | TransferRequestCustomPropertiesValueCase1List;
+/** Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values. */
+export type TransferRequestCustomPropertiesMap = {
+  [key: string]: TransferRequestCustomPropertiesValue | null | undefined;
+};
 /** ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories. */
 export type TransferRequestTeamIdsList = Array<number>;
 export interface TransferRequest {
@@ -6217,6 +6232,8 @@ export interface TransferRequest {
   new_owner: string;
   /** The new name to be given to the repository. */
   new_name?: string | undefined;
+  /** Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values. */
+  custom_properties?: TransferRequestCustomPropertiesMap | undefined;
   /** ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories. */
   team_ids?: TransferRequestTeamIdsList | undefined;
 }
@@ -6848,7 +6865,7 @@ export interface UpdateWebhookConfigForRepoRequest {
   hook_id: number;
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface UploadReleaseAssetRequest {
@@ -7358,7 +7375,7 @@ export const createForAuthenticatedUser: API.OperationMethod<
 }));
 
 export type CreateForkError = GithubOpError;
-/** Create a fork Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository. */
+/** Create a fork Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination. */
 export const createFork: API.OperationMethod<
   CreateForkRequest,
   CreateForkResponse,
@@ -9967,7 +9984,7 @@ export const listPagesBuilds: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPlanningStatusesError = GithubOpError;
-/** List planning statuses for a repository Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns `404 Not Found` when issue statuses aren't available in the repository. > [!NOTE] > Issue statuses are in public preview and subject to change. You need read access to the repository's issues to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. Fine-grained access tokens require the "Issues" repository permission (read). */
+/** List planning statuses for a repository Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Draft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns `404 Not Found` when issue statuses aren't available in the repository. > [!NOTE] > Issue statuses are in public preview and subject to change. You need read access to the repository's issues to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. Fine-grained access tokens require the "Issues" repository permission (read). */
 export const listPlanningStatuses: API.OperationMethod<
   ListPlanningStatusesRequest,
   ListPlanningStatusesResponse,
@@ -10504,7 +10521,7 @@ export const transfer: API.OperationMethod<
   TransferError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<TransferRequest>,
+  input: __S(1889, __c118, 1) as any as S.Schema<TransferRequest>,
   output: __S(2080, __c130, 0) as any as S.Schema<TransferResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -13283,12 +13300,15 @@ function __c117(j: number): any {
 function __c118(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           new_owner: S.String,
           new_name: S.optional(S.String),
+          custom_properties: S.optional(__S(1888, __c118, 0)),
           team_ids: S.optional(__S(4208, __c263, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/transfer", code: 200 })),
       ).annotate({ identifier: "TransferRequest" });

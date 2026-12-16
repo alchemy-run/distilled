@@ -194,7 +194,7 @@ export interface CreateClusterRequest {
   /** Name of the user created upon Database Instance creation. */
   user_name: string;
   /** Password of the user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Number of nodes in the Redis(TM) cluster. */
   cluster_size?: number | null | undefined;
   /** List of ACLRuleSpec used to secure your publicly exposed cluster. */
@@ -682,7 +682,7 @@ export interface UpdateClusterRequest {
   /** Name of the Database Instance user. */
   user_name?: string | null | undefined;
   /** Password of the Database Instance user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpdateEndpointRequestZone =
   | "fr-par-1"

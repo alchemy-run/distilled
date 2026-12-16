@@ -212,12 +212,12 @@ export interface CopyClusterSnapshotOutput {
   snapshot: ClusterSnapshot;
 }
 export type Auth = string;
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface CreateClusterInput {
   clusterName: string;
   authType: string;
   adminUserName: string;
-  adminUserPassword: string | redacted.Redacted<string>;
+  adminUserPassword: redacted.Redacted<string>;
   shardCapacity: number;
   shardCount: number;
   vpcSecurityGroupIds?: string[] | undefined;
@@ -388,7 +388,7 @@ export interface UpdateClusterInput {
   shardCount?: number | undefined;
   vpcSecurityGroupIds?: string[] | undefined;
   subnetIds?: string[] | undefined;
-  adminUserPassword?: string | redacted.Redacted<string> | undefined;
+  adminUserPassword?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   preferredMaintenanceWindow?: string | undefined;
   backupRetentionPeriod?: number | undefined;

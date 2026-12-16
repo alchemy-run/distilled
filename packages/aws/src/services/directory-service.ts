@@ -409,7 +409,7 @@ export type ShareStatus =
   | "Deleted"
   | "Deleting"
   | (string & {});
-export type Notes = string | redacted.Redacted<string>;
+export type Notes = redacted.Redacted<string>;
 export type CreatedDateTime = Date;
 export type LastUpdatedDateTime = Date;
 export interface SharedDirectory {
@@ -419,7 +419,7 @@ export interface SharedDirectory {
   SharedAccountId?: string | undefined;
   SharedDirectoryId?: string | undefined;
   ShareStatus?: ShareStatus | undefined;
-  ShareNotes?: string | redacted.Redacted<string> | undefined;
+  ShareNotes?: redacted.Redacted<string> | undefined;
   CreatedDateTime?: Date | undefined;
   LastUpdatedDateTime?: Date | undefined;
 }
@@ -477,7 +477,7 @@ export interface CancelSchemaExtensionRequest {
 export interface CancelSchemaExtensionResult {}
 export type DirectoryName = string;
 export type DirectoryShortName = string;
-export type ConnectPassword = string | redacted.Redacted<string>;
+export type ConnectPassword = redacted.Redacted<string>;
 export type DirectorySize = "Small" | "Large" | (string & {});
 export type IpAddr = string;
 export type DnsIpAddrs = string[];
@@ -495,7 +495,7 @@ export type NetworkType = "Dual-stack" | "IPv4" | "IPv6" | (string & {});
 export interface ConnectDirectoryRequest {
   Name: string;
   ShortName?: string | undefined;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   Description?: string | undefined;
   Size: DirectorySize;
   ConnectSettings: DirectoryConnectSettings;
@@ -515,7 +515,7 @@ export interface CreateAliasResult {
   Alias?: string | undefined;
 }
 export type ComputerName = string;
-export type ComputerPassword = string | redacted.Redacted<string>;
+export type ComputerPassword = redacted.Redacted<string>;
 export type OrganizationalUnitDN = string;
 export type AttributeName = string;
 export type AttributeValue = string;
@@ -527,7 +527,7 @@ export type Attributes = Attribute[];
 export interface CreateComputerRequest {
   DirectoryId: string;
   ComputerName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   OrganizationalUnitDistinguishedName?: string | undefined;
   ComputerAttributes?: Attribute[] | undefined;
 }
@@ -548,11 +548,11 @@ export interface CreateConditionalForwarderRequest {
   DnsIpv6Addrs?: string[] | undefined;
 }
 export interface CreateConditionalForwarderResult {}
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface CreateDirectoryRequest {
   Name: string;
   ShortName?: string | undefined;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   Description?: string | undefined;
   Size: DirectorySize;
   VpcSettings?: DirectoryVpcSettings | undefined;
@@ -582,7 +582,7 @@ export type DirectoryEdition = "Enterprise" | "Standard" | "Hybrid" | (string & 
 export interface CreateMicrosoftADRequest {
   Name: string;
   ShortName?: string | undefined;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   Description?: string | undefined;
   VpcSettings: DirectoryVpcSettings;
   Edition?: DirectoryEdition | undefined;
@@ -601,14 +601,14 @@ export type SnapshotId = string;
 export interface CreateSnapshotResult {
   SnapshotId?: string | undefined;
 }
-export type TrustPassword = string | redacted.Redacted<string>;
+export type TrustPassword = redacted.Redacted<string>;
 export type TrustDirection = "One-Way: Outgoing" | "One-Way: Incoming" | "Two-Way" | (string & {});
 export type TrustType = "Forest" | "External" | (string & {});
 export type SelectiveAuth = "Enabled" | "Disabled" | (string & {});
 export interface CreateTrustRequest {
   DirectoryId: string;
   RemoteDomainName: string;
-  TrustPassword: string | redacted.Redacted<string>;
+  TrustPassword: redacted.Redacted<string>;
   TrustDirection: TrustDirection;
   TrustType?: TrustType | undefined;
   ConditionalForwarderIpAddrs?: string[] | undefined;
@@ -866,7 +866,7 @@ export type Servers = string[];
 export type PortNumber = number;
 export type RadiusTimeout = number;
 export type RadiusRetries = number;
-export type RadiusSharedSecret = string | redacted.Redacted<string>;
+export type RadiusSharedSecret = redacted.Redacted<string>;
 export type RadiusAuthenticationProtocol =
   | "PAP"
   | "CHAP"
@@ -881,7 +881,7 @@ export interface RadiusSettings {
   RadiusPort?: number | undefined;
   RadiusTimeout?: number | undefined;
   RadiusRetries?: number | undefined;
-  SharedSecret?: string | redacted.Redacted<string> | undefined;
+  SharedSecret?: redacted.Redacted<string> | undefined;
   AuthenticationProtocol?: RadiusAuthenticationProtocol | undefined;
   DisplayLabel?: string | undefined;
   UseSameUsername?: boolean | undefined;
@@ -924,7 +924,7 @@ export interface DirectoryDescription {
   Stage?: DirectoryStage | undefined;
   ShareStatus?: ShareStatus | undefined;
   ShareMethod?: ShareMethod | undefined;
-  ShareNotes?: string | redacted.Redacted<string> | undefined;
+  ShareNotes?: redacted.Redacted<string> | undefined;
   LaunchTime?: Date | undefined;
   StageLastUpdatedDateTime?: Date | undefined;
   Type?: DirectoryType | undefined;
@@ -1260,7 +1260,7 @@ export interface DisableRadiusResult {}
 export interface DisableSsoRequest {
   DirectoryId: string;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface DisableSsoResult {}
 export interface EnableCAEnrollmentPolicyRequest {
@@ -1290,7 +1290,7 @@ export interface EnableRadiusResult {}
 export interface EnableSsoRequest {
   DirectoryId: string;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface EnableSsoResult {}
 export interface GetDirectoryLimitsRequest {}
@@ -1486,11 +1486,11 @@ export interface RemoveTagsFromResourceRequest {
 }
 export interface RemoveTagsFromResourceResult {}
 export type CustomerUserName = string;
-export type UserPassword = string | redacted.Redacted<string>;
+export type UserPassword = redacted.Redacted<string>;
 export interface ResetUserPasswordRequest {
   DirectoryId: string;
   UserName: string;
-  NewPassword: string | redacted.Redacted<string>;
+  NewPassword: redacted.Redacted<string>;
 }
 export interface ResetUserPasswordResult {}
 export interface RestoreFromSnapshotRequest {
@@ -1505,7 +1505,7 @@ export interface ShareTarget {
 }
 export interface ShareDirectoryRequest {
   DirectoryId: string;
-  ShareNotes?: string | redacted.Redacted<string> | undefined;
+  ShareNotes?: redacted.Redacted<string> | undefined;
   ShareTarget: ShareTarget;
   ShareMethod: ShareMethod;
 }

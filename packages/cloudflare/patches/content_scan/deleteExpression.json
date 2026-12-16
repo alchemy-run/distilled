@@ -1,0 +1,25 @@
+{
+  "description": "Align content_scanning#PayloadsDelete with distilled cloudflare/content-scanning deletePayload",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#DeleteExpression/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.content_scan#DeleteExpression/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.content_scan#ContentScanningNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.content_scan#Forbidden"
+        }
+      ]
+    }
+  ]
+}

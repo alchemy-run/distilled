@@ -1,3 +1,33 @@
+/**
+ * SlackProtocol -- hand-written.
+ *
+ * Speaks the Slack Web API convention. The generic request/response machinery
+ * (trait-driven request building, recursive wire-name mapping, typed-error
+ * matcher evaluation) lives in `@distilled.cloud/core/protocol-http`; this
+ * module supplies what is Slack's own:
+ *
+ *   request:  credentials -> `Authorization: Bearer <token>` (omitted for an
+ *             empty token -- the OAuth exchange methods authenticate with
+ *             `client_id`/`client_secret` args instead), and array-valued
+ *             query args joined with commas (`channel_ids=C1,C2` -- Slack
+ *             reads comma-separated lists, not repeated params)
+ *
+ *   response: `{ "ok": true, ...payload }` -- the payload shares the envelope's
+ *             level, so a successful body maps onto the output schema
+ *             directly (`ok` is a modeled member).
+ *             `{ "ok": false, "error": "<slug>" }` -- usually WITH HTTP 200 --
+ *             becomes a typed error: per-op matcher classes first, then the
+ *             infrastructure slugs (auth -> Unauthorized, throttling ->
+ *             SlackRateLimited, server hiccups -> retryable 5xx classes),
+ *             then {@link SlackError} carrying the slug. Those classes
+ *             and core's status classes are the service's errors
+ *             (`SlackServiceErrors`): the protocol builds one only from the
+ *             classes the operation lists.
+ *             A successful NON-JSON body is returned as raw bytes -- the one
+ *             method that answers this way (`admin.analytics.getFile`) sends
+ *             a gzipped NDJSON file.
+ */
+
 import {
   GatewayTimeout,
   InternalServerError,
@@ -28,35 +58,6 @@ import {
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus, parseServerRetryHint } from "@distilled.cloud/core/retry-after";
 import { httpSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
-/**
- * SlackProtocol -- hand-written.
- *
- * Speaks the Slack Web API convention. The generic request/response machinery
- * (trait-driven request building, recursive wire-name mapping, typed-error
- * matcher evaluation) lives in `@distilled.cloud/core/protocol-http`; this
- * module supplies what is Slack's own:
- *
- *   request:  credentials -> `Authorization: Bearer <token>` (omitted for an
- *             empty token -- the OAuth exchange methods authenticate with
- *             `client_id`/`client_secret` args instead), and array-valued
- *             query args joined with commas (`channel_ids=C1,C2` -- Slack
- *             reads comma-separated lists, not repeated params)
- *
- *   response: `{ "ok": true, ...payload }` -- the payload shares the envelope's
- *             level, so a successful body maps onto the output schema
- *             directly (`ok` is a modeled member).
- *             `{ "ok": false, "error": "<slug>" }` -- usually WITH HTTP 200 --
- *             becomes a typed error: per-op matcher classes first, then the
- *             infrastructure slugs (auth -> Unauthorized, throttling ->
- *             SlackRateLimited, server hiccups -> retryable 5xx classes),
- *             then {@link SlackError} carrying the slug. Those classes
- *             and core's status classes are the service's errors
- *             (`SlackServiceErrors`): the protocol builds one only from the
- *             classes the operation lists.
- *             A successful NON-JSON body is returned as raw bytes -- the one
- *             method that answers this way (`admin.analytics.getFile`) sends
- *             a gzipped NDJSON file.
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

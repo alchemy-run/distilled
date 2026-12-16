@@ -148,6 +148,8 @@ export interface Personnel {
   Position?: string | undefined;
   Wechat?: string | undefined;
   Email?: string | undefined;
+  Id?: number | undefined;
+  CreateTime?: string | undefined;
 }
 export type PersonnelList = Array<Personnel>;
 export type LongList = Array<number>;
@@ -156,6 +158,8 @@ export interface PersonnelVisitCar {
   CarNumber: string;
   DriverName: string;
   DriverNumber: string;
+  Id?: number | undefined;
+  CreateTime?: string | undefined;
 }
 export type PersonnelVisitCarList = Array<PersonnelVisitCar>;
 export interface CreatePersonnelVisitWorkOrderRequest {
@@ -861,6 +865,8 @@ export interface DescribeWorkOrderContactCollectListRequest {
 export interface ContactCollectInfo {
   ContactName?: string | undefined;
   ContactPhone?: string | undefined;
+  Id?: number | undefined;
+  CreateTime?: string | undefined;
 }
 export type ContactCollectInfoList = Array<ContactCollectInfo>;
 export interface DescribeWorkOrderContactCollectListResponse {
@@ -2804,6 +2810,8 @@ function __c39(j: number): any {
         S.Struct({
           ContactName: S.optional(S.String),
           ContactPhone: S.optional(S.String),
+          Id: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContactCollectInfo" });
     case 2:
@@ -3092,6 +3100,8 @@ function __c49(j: number): any {
           CarNumber: S.String,
           DriverName: S.String,
           DriverNumber: S.String,
+          Id: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PersonnelVisitCar" });
     case 1:
@@ -3112,6 +3122,8 @@ function __c50(j: number): any {
           Position: S.optional(S.String),
           Wechat: S.optional(S.String),
           Email: S.optional(S.String),
+          Id: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Personnel" });
     case 1:

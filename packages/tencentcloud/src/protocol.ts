@@ -1,3 +1,26 @@
+/**
+ * TencentCloudProtocol -- hand-written.
+ *
+ * Speaks Tencent Cloud API 3.0 (https://www.tencentcloud.com/document/api/213/33224):
+ *
+ *   request:  `POST https://<service>.tencentcloudapi.com/` with the input as
+ *             the JSON body, `X-TC-Action` / `X-TC-Version` from the
+ *             operation's `T.Action` trait, `X-TC-Timestamp`, `X-TC-Region`
+ *             (the call's `region`, else the `Region` layer, else the
+ *             credentials' region, else none), `X-TC-Token` for temporary
+ *             credentials, and a TC3-HMAC-SHA256 `Authorization` (signer.ts).
+ *
+ *   response: `{ "Response": { ...output, "RequestId": "..." } }`, HTTP 200
+ *             even for failures. The `Response` object is the output.
+ *             `Response.Error` makes the call fail: a per-operation typed
+ *             error first (patched matcher classes), then the common code's
+ *             class (errors.ts), else UnknownTencentCloudError. A response
+ *             without the envelope fails by HTTP status. The common codes'
+ *             classes and core's status classes are the service's errors
+ *             (`TencentCloudServiceErrors`): the protocol builds one only
+ *             from the classes the operation lists.
+ */
+
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -24,28 +47,6 @@ import {
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { headerSymbol } from "@distilled.cloud/core/trait";
-/**
- * TencentCloudProtocol -- hand-written.
- *
- * Speaks Tencent Cloud API 3.0 (https://www.tencentcloud.com/document/api/213/33224):
- *
- *   request:  `POST https://<service>.tencentcloudapi.com/` with the input as
- *             the JSON body, `X-TC-Action` / `X-TC-Version` from the
- *             operation's `T.Action` trait, `X-TC-Timestamp`, `X-TC-Region`
- *             (the call's `region`, else the `Region` layer, else the
- *             credentials' region, else none), `X-TC-Token` for temporary
- *             credentials, and a TC3-HMAC-SHA256 `Authorization` (signer.ts).
- *
- *   response: `{ "Response": { ...output, "RequestId": "..." } }`, HTTP 200
- *             even for failures. The `Response` object is the output.
- *             `Response.Error` makes the call fail: a per-operation typed
- *             error first (patched matcher classes), then the common code's
- *             class (errors.ts), else UnknownTencentCloudError. A response
- *             without the envelope fails by HTTP status. The common codes'
- *             classes and core's status classes are the service's errors
- *             (`TencentCloudServiceErrors`): the protocol builds one only
- *             from the classes the operation lists.
- */
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

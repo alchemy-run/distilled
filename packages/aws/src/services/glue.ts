@@ -780,18 +780,18 @@ export interface DataSource {
   GlueTable?: GlueTable | undefined;
   DataQualityGlueTable?: DataQualityGlueTable | undefined;
 }
-export type DataQualityRuleResultDescription = string | redacted.Redacted<string>;
+export type DataQualityRuleResultDescription = redacted.Redacted<string>;
 export type DataQualityRuleResultStatus = "PASS" | "FAIL" | "ERROR" | (string & {});
 export type EvaluatedMetricsMap = { [key: string]: number | undefined };
 export type RuleMetricsMap = { [key: string]: number | undefined };
 export type Labels = { [key: string]: string | undefined };
 export interface DataQualityRuleResult {
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  EvaluationMessage?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  EvaluationMessage?: redacted.Redacted<string> | undefined;
   Result?: DataQualityRuleResultStatus | undefined;
   EvaluatedMetrics?: { [key: string]: number | undefined } | undefined;
-  EvaluatedRule?: string | redacted.Redacted<string> | undefined;
+  EvaluatedRule?: redacted.Redacted<string> | undefined;
   RuleMetrics?: { [key: string]: number | undefined } | undefined;
   Labels?: { [key: string]: string | undefined } | undefined;
 }
@@ -802,17 +802,19 @@ export interface DistributionData {
   BinEdges?: string[] | undefined;
   Count?: number[] | undefined;
   DataType?: string | undefined;
+  NullCount?: number | undefined;
+  TailCount?: number | undefined;
 }
 export type EvaluatedDistributionsMap = { [key: string]: DistributionData | undefined };
 export interface DataQualityAnalyzerResult {
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  EvaluationMessage?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  EvaluationMessage?: redacted.Redacted<string> | undefined;
   EvaluatedMetrics?: { [key: string]: number | undefined } | undefined;
   EvaluatedDistributions?: { [key: string]: DistributionData | undefined } | undefined;
 }
 export type DataQualityAnalyzerResults = DataQualityAnalyzerResult[];
-export type DataQualityObservationDescription = string | redacted.Redacted<string>;
+export type DataQualityObservationDescription = redacted.Redacted<string>;
 export interface DataQualityMetricValues {
   ActualValue?: number | undefined;
   ExpectedValue?: number | undefined;
@@ -827,7 +829,7 @@ export interface MetricBasedObservation {
   NewRules?: string[] | undefined;
 }
 export interface DataQualityObservation {
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   MetricBasedObservation?: MetricBasedObservation | undefined;
 }
 export type DataQualityObservations = DataQualityObservation[];
@@ -3186,21 +3188,21 @@ export type TokenUrl = string;
 export type TokenUrlParameterKey = string;
 export type TokenUrlParameterValue = string;
 export type TokenUrlParametersMap = { [key: string]: string | undefined };
-export type AuthorizationCode = string | redacted.Redacted<string>;
+export type AuthorizationCode = redacted.Redacted<string>;
 export type RedirectUri = string;
 export interface AuthorizationCodeProperties {
-  AuthorizationCode?: string | redacted.Redacted<string> | undefined;
+  AuthorizationCode?: redacted.Redacted<string> | undefined;
   RedirectUri?: string | undefined;
 }
-export type UserManagedClientApplicationClientSecret = string | redacted.Redacted<string>;
-export type AccessToken = string | redacted.Redacted<string>;
-export type RefreshToken = string | redacted.Redacted<string>;
-export type JwtToken = string | redacted.Redacted<string>;
+export type UserManagedClientApplicationClientSecret = redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
+export type RefreshToken = redacted.Redacted<string>;
+export type JwtToken = redacted.Redacted<string>;
 export interface OAuth2Credentials {
-  UserManagedClientApplicationClientSecret?: string | redacted.Redacted<string> | undefined;
-  AccessToken?: string | redacted.Redacted<string> | undefined;
-  RefreshToken?: string | redacted.Redacted<string> | undefined;
-  JwtToken?: string | redacted.Redacted<string> | undefined;
+  UserManagedClientApplicationClientSecret?: redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
+  RefreshToken?: redacted.Redacted<string> | undefined;
+  JwtToken?: redacted.Redacted<string> | undefined;
 }
 export interface OAuth2PropertiesInput {
   OAuth2GrantType?: OAuth2GrantType | undefined;
@@ -3221,10 +3223,10 @@ export interface CredentialBrokerProperties {
   Scopes?: string[] | undefined;
 }
 export type Username = string;
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface BasicAuthenticationCredentials {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export type CredentialKey = string;
 export type CredentialValue = string;
@@ -5173,9 +5175,9 @@ export interface GetDashboardUrlRequest {
   ResourceType: GlueResourceType;
   RequestOrigin?: string | undefined;
 }
-export type SensitiveUrl = string | redacted.Redacted<string>;
+export type SensitiveUrl = redacted.Redacted<string>;
 export interface GetDashboardUrlResponse {
-  Url: string | redacted.Redacted<string>;
+  Url: redacted.Redacted<string>;
 }
 export interface GetDatabaseRequest {
   CatalogId?: string | undefined;
@@ -6112,10 +6114,10 @@ export interface GetSessionEndpointRequest {
   SessionId: string;
 }
 export type SparkConnectEndpointUrl = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface SessionEndpoint {
   Url: string;
-  AuthToken: string | redacted.Redacted<string>;
+  AuthToken: redacted.Redacted<string>;
   AuthTokenExpirationTime: Date;
 }
 export interface GetSessionEndpointResponse {
@@ -7231,9 +7233,9 @@ export interface ModifyIntegrationResponse {
   DataFilter?: string | undefined;
   IntegrationConfig?: IntegrationConfig | undefined;
 }
-export type LineageEvent = string | redacted.Redacted<string>;
+export type LineageEvent = redacted.Redacted<string>;
 export interface PostLineageEventRequest {
-  Event: string | redacted.Redacted<string>;
+  Event: redacted.Redacted<string>;
 }
 export interface PostLineageEventResponse {}
 export interface DataQualityConfigurationV2 {
@@ -26840,6 +26842,8 @@ function __c360(j: number): any {
           BinEdges: S.optional(__S(10688, __c334, 0)),
           Count: S.optional(__S(11488, __c359, 0)),
           DataType: S.optional(S.String),
+          NullCount: S.optional(S.Number),
+          TailCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DistributionData" });
   }

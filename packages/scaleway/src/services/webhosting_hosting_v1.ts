@@ -284,11 +284,11 @@ export interface HostingUser {
   /** Main Web Hosting control panel username. */
   username?: string | undefined;
   /** One-time-password used for the first login to the control panel, cleared after first use (deprecated, use password_b64 instead). */
-  one_time_password?: string | Redacted.Redacted<string> | null | undefined;
+  one_time_password?: Redacted.Redacted<string> | null | undefined;
   /** Contact email used for the hosting. */
   contact_email?: string | undefined;
   /** One-time-password used for the first login to the control panel, cleared after first use, encoded in base64. */
-  one_time_password_b64?: string | Redacted.Redacted<string> | null | undefined;
+  one_time_password_b64?: Redacted.Redacted<string> | null | undefined;
 }
 export interface HostingCommitment {
   /** Offer commitment for the specified hosting. */
@@ -467,9 +467,9 @@ export interface ResetHostingPasswordRequest {
 }
 export interface ResetHostingPasswordResponse {
   /** New temporary password (deprecated, use password_b64 instead). */
-  one_time_password?: string | Redacted.Redacted<string> | undefined;
+  one_time_password?: Redacted.Redacted<string> | undefined;
   /** New temporary password, encoded in base64. */
-  one_time_password_b64?: string | Redacted.Redacted<string> | undefined;
+  one_time_password_b64?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateHostingRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 /** New tags for the Web Hosting plan. */

@@ -467,6 +467,7 @@ export type ServiceCustomDomainName = string;
 export type CertificateArn = string;
 export type AuthType = string;
 export type IdleTimeoutSeconds = number;
+export type MaxRequestDurationSeconds = number;
 export interface CreateServiceRequest {
   clientToken?: string | undefined;
   name: string;
@@ -475,6 +476,7 @@ export interface CreateServiceRequest {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export type ServiceStatus = string;
 export interface DnsEntry {
@@ -490,6 +492,7 @@ export interface CreateServiceResponse {
   status?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
   dnsEntry?: DnsEntry | undefined;
 }
 export type ServiceNetworkName = string;
@@ -893,6 +896,7 @@ export interface GetServiceResponse {
   status?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
   failureCode?: string | undefined;
   failureMessage?: string | undefined;
 }
@@ -1475,6 +1479,7 @@ export interface UpdateServiceRequest {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export interface UpdateServiceResponse {
   id?: string | undefined;
@@ -1484,6 +1489,7 @@ export interface UpdateServiceResponse {
   certificateArn?: string | undefined;
   authType?: string | undefined;
   idleTimeoutSeconds?: number | undefined;
+  maxRequestDurationSeconds?: number | undefined;
 }
 export interface UpdateServiceNetworkRequest {
   serviceNetworkIdentifier: string;
@@ -3893,6 +3899,7 @@ export const updateListener: API.OperationMethod<
 
 export type UpdateResourceConfigurationError =
   | AccessDeniedException
+  | ConflictException
   | InternalServerException
   | ResourceNotFoundException
   | ServiceQuotaExceededException
@@ -3912,6 +3919,7 @@ export const updateResourceConfiguration: API.OperationMethod<
   output: __S(673, __c84, 1) as any as S.Schema<UpdateResourceConfigurationResponse>,
   errors: [
     AccessDeniedException,
+    ConflictException,
     InternalServerException,
     ResourceNotFoundException,
     ServiceQuotaExceededException,
@@ -4316,6 +4324,7 @@ function __c5(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/services" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateServiceRequest" });
     case 1:
@@ -4329,6 +4338,7 @@ function __c5(j: number): any {
           status: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
           dnsEntry: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CreateServiceResponse" });
@@ -5309,6 +5319,7 @@ function __c49(j: number): any {
           status: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
           failureCode: S.optional(S.String),
           failureMessage: S.optional(S.String),
         }),
@@ -6595,6 +6606,7 @@ function __c87(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/services/{serviceIdentifier}" }),
@@ -6616,6 +6628,7 @@ function __c87(j: number): any {
           certificateArn: S.optional(S.String),
           authType: S.optional(S.String),
           idleTimeoutSeconds: S.optional(S.Number),
+          maxRequestDurationSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateServiceResponse" });
   }

@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Bare Metal Solution API is not enabled for the calling project (HTTP 403 SERVICE_DISABLED). */
 export class ServiceDisabled
@@ -96,64 +128,74 @@ export class ServiceDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "has not been used in project" } }],
-  ) {}
-
-export type AllowedClientMountPermissionsEnum =
-  | "MOUNT_PERMISSIONS_UNSPECIFIED"
-  | "READ"
-  | "READ_WRITE";
-/** Represents an 'access point' for the share. */
-export interface AllowedClient {
-  /** Disable root squashing, which is a feature of NFS. Root squash is a special mapping of the remote superuser (root) identity when using identity authentication. */
-  noRootSquash?: boolean | undefined;
-  /** Output only. The path to access NFS, in format shareIP:/InstanceID InstanceID is the generated ID instead of customer provided name. example like "10.0.0.0:/g123456789-nfs001" */
-  nfsPath?: string | undefined;
-  /** Allow dev flag. Which controls whether to allow creation of devices. */
-  allowDev?: boolean | undefined;
-  /** Mount permissions. */
-  mountPermissions?: AllowedClientMountPermissionsEnum | (string & {}) | undefined;
-  /** The network the access point sits on. */
-  network?: string | undefined;
-  /** Allow the setuid flag. */
-  allowSuid?: boolean | undefined;
-  /** The subnet of IP addresses permitted to access the share. */
-  allowedClientsCidr?: string | undefined;
-  /** Output only. The IP address of the share on this network. Assigned automatically during provisioning based on the network's services_cidr. */
-  shareIp?: string | undefined;
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
-export type AllowedClientList = Array<AllowedClient>;
-export type StringMap = { [key: string]: string | undefined };
-export type NfsShareStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
+
 export type NfsShareStateEnum =
   | "STATE_UNSPECIFIED"
   | "PROVISIONED"
   | "CREATING"
   | "UPDATING"
   | "DELETING";
+export type AllowedClientMountPermissionsEnum =
+  | "MOUNT_PERMISSIONS_UNSPECIFIED"
+  | "READ"
+  | "READ_WRITE";
+/** Represents an 'access point' for the share. */
+export interface AllowedClient {
+  /** Output only. The path to access NFS, in format shareIP:/InstanceID InstanceID is the generated ID instead of customer provided name. example like "10.0.0.0:/g123456789-nfs001" */
+  nfsPath?: string | undefined;
+  /** Mount permissions. */
+  mountPermissions?: AllowedClientMountPermissionsEnum | (string & {}) | undefined;
+  /** Output only. The IP address of the share on this network. Assigned automatically during provisioning based on the network's services_cidr. */
+  shareIp?: string | undefined;
+  /** The subnet of IP addresses permitted to access the share. */
+  allowedClientsCidr?: string | undefined;
+  /** Disable root squashing, which is a feature of NFS. Root squash is a special mapping of the remote superuser (root) identity when using identity authentication. */
+  noRootSquash?: boolean | undefined;
+  /** Allow the setuid flag. */
+  allowSuid?: boolean | undefined;
+  /** Allow dev flag. Which controls whether to allow creation of devices. */
+  allowDev?: boolean | undefined;
+  /** The network the access point sits on. */
+  network?: string | undefined;
+}
+export type AllowedClientList = Array<AllowedClient>;
+export type NfsShareStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
+export type StringMap = { [key: string]: string | undefined };
 /** An NFS share. */
 export interface NfsShare {
+  /** Output only. The state of the NFS share. */
+  state?: NfsShareStateEnum | (string & {}) | undefined;
   /** List of allowed access points. */
   allowedClients?: AllowedClientList | undefined;
-  /** Output only. An identifier for the NFS share, generated by the backend. This is the same value as nfs_share_id and will replace it in the future. */
-  id?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
   /** Output only. An identifier for the NFS share, generated by the backend. This field will be deprecated in the future, use `id` instead. */
   nfsShareId?: string | undefined;
   /** Immutable. Pod name. Pod is an independent part of infrastructure. NFSShare can only be connected to the assets (networks, instances) allocated in the same pod. */
   pod?: string | undefined;
-  /** Immutable. The storage type of the underlying volume. */
-  storageType?: NfsShareStorageTypeEnum | (string & {}) | undefined;
+  /** The requested size, in GiB. */
+  requestedSizeGib?: string | undefined;
   /** Output only. The underlying volume of the share. Created automatically during provisioning. */
   volume?: string | undefined;
   /** Immutable. The name of the NFS share. */
   name?: string | undefined;
-  /** Output only. The state of the NFS share. */
-  state?: NfsShareStateEnum | (string & {}) | undefined;
-  /** The requested size, in GiB. */
-  requestedSizeGib?: string | undefined;
+  /** Immutable. The storage type of the underlying volume. */
+  storageType?: NfsShareStorageTypeEnum | (string & {}) | undefined;
+  /** Output only. An identifier for the NFS share, generated by the backend. This is the same value as nfs_share_id and will replace it in the future. */
+  id?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsNfsSharesRequest extends NfsShare {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and location. */
   parent: string;
 }
@@ -161,12 +203,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -174,13 +216,126 @@ export interface Operation {
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
+/** A LUN(Logical Unit Number) range. */
+export interface LunRange {
+  /** The requested size of each LUN, in GB. */
+  sizeGb?: number | undefined;
+  /** Number of LUNs to create. */
+  quantity?: number | undefined;
+}
+export type LunRangeList = Array<LunRange>;
+export type VolumeConfigTypeEnum = "TYPE_UNSPECIFIED" | "FLASH" | "DISK";
+export type VolumeConfigPerformanceTierEnum =
+  | "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"
+  | "VOLUME_PERFORMANCE_TIER_SHARED"
+  | "VOLUME_PERFORMANCE_TIER_ASSIGNED"
+  | "VOLUME_PERFORMANCE_TIER_HT"
+  | "VOLUME_PERFORMANCE_TIER_QOS2_PERFORMANCE";
+export type StringList = Array<string>;
+export type VolumeConfigProtocolEnum = "PROTOCOL_UNSPECIFIED" | "PROTOCOL_FC" | "PROTOCOL_NFS";
+export type NfsExportPermissionsEnum = "PERMISSIONS_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+/** A NFS export entry. */
+export interface NfsExport {
+  /** Network to use to publish the export. */
+  networkId?: string | undefined;
+  /** Allow the setuid flag. */
+  allowSuid?: boolean | undefined;
+  /** Export permissions. */
+  permissions?: NfsExportPermissionsEnum | (string & {}) | undefined;
+  /** Allow dev flag in NfsShare AllowedClientsRequest. */
+  allowDev?: boolean | undefined;
+  /** Either a single machine, identified by an ID, or a comma-separated list of machine IDs. */
+  machineId?: string | undefined;
+  /** A CIDR range. */
+  cidr?: string | undefined;
+  /** Disable root squashing, which is a feature of NFS. Root squash is a special mapping of the remote superuser (root) identity when using identity authentication. */
+  noRootSquash?: boolean | undefined;
+}
+export type NfsExportList = Array<NfsExport>;
+/** Configuration parameters for a new volume. */
+export interface VolumeConfig {
+  /** A transient unique identifier to identify a volume within an ProvisioningConfig request. */
+  id?: string | undefined;
+  /** LUN ranges to be configured. Set only when protocol is PROTOCOL_FC. */
+  lunRanges?: LunRangeList | undefined;
+  /** The GCP service of the storage volume. Available gcp_service are in https://cloud.google.com/bare-metal/docs/bms-planning. */
+  gcpService?: string | undefined;
+  /** The type of this Volume. */
+  type?: VolumeConfigTypeEnum | (string & {}) | undefined;
+  /** Performance tier of the Volume. Default is SHARED. */
+  performanceTier?: VolumeConfigPerformanceTierEnum | (string & {}) | undefined;
+  /** Machine ids connected to this volume. Set only when protocol is PROTOCOL_FC. */
+  machineIds?: StringList | undefined;
+  /** Whether snapshots should be enabled. */
+  snapshotsEnabled?: boolean | undefined;
+  /** Volume protocol. */
+  protocol?: VolumeConfigProtocolEnum | (string & {}) | undefined;
+  /** Output only. The name of the volume config. */
+  name?: string | undefined;
+  /** NFS exports. Set only when protocol is PROTOCOL_NFS. */
+  nfsExports?: NfsExportList | undefined;
+  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
+  userNote?: string | undefined;
+  /** The requested size of this volume, in GB. */
+  sizeGb?: number | undefined;
+}
+export type VolumeConfigList = Array<VolumeConfig>;
+export type NetworkConfigServiceCidrEnum =
+  | "SERVICE_CIDR_UNSPECIFIED"
+  | "DISABLED"
+  | "HIGH_26"
+  | "HIGH_27"
+  | "HIGH_28";
+export type NetworkConfigBandwidthEnum =
+  | "BANDWIDTH_UNSPECIFIED"
+  | "BW_1_GBPS"
+  | "BW_2_GBPS"
+  | "BW_5_GBPS"
+  | "BW_10_GBPS";
+/** A GCP vlan attachment. */
+export interface IntakeVlanAttachment {
+  /** Identifier of the VLAN attachment. */
+  id?: string | undefined;
+  /** Attachment pairing key. */
+  pairingKey?: string | undefined;
+}
+export type IntakeVlanAttachmentList = Array<IntakeVlanAttachment>;
+export type NetworkConfigTypeEnum = "TYPE_UNSPECIFIED" | "CLIENT" | "PRIVATE";
+/** Configuration parameters for a new network. */
+export interface NetworkConfig {
+  /** Service CIDR, if any. */
+  serviceCidr?: NetworkConfigServiceCidrEnum | (string & {}) | undefined;
+  /** Output only. The name of the network config. */
+  name?: string | undefined;
+  /** Whether the VLAN attachment pair is located in the same project. */
+  vlanSameProject?: boolean | undefined;
+  /** The JumboFramesEnabled option for customer to set. */
+  jumboFramesEnabled?: boolean | undefined;
+  /** Optional. The name of a pre-existing Vrf that the network should be attached to. Format is `vrfs/{vrf}`. If vrf is specified, vlan_attachments must be empty. */
+  vrf?: string | undefined;
+  /** Interconnect bandwidth. Set only when type is CLIENT. */
+  bandwidth?: NetworkConfigBandwidthEnum | (string & {}) | undefined;
+  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
+  userNote?: string | undefined;
+  /** The GCP service of the network. Available gcp_service are in https://cloud.google.com/bare-metal/docs/bms-planning. */
+  gcpService?: string | undefined;
+  /** CIDR range of the network. */
+  cidr?: string | undefined;
+  /** A transient unique identifier to identify a volume within an ProvisioningConfig request. */
+  id?: string | undefined;
+  /** List of VLAN attachments. As of now there are always 2 attachments, but it is going to change in the future (multi vlan). Use only one of vlan_attachments or vrf */
+  vlanAttachments?: IntakeVlanAttachmentList | undefined;
+  /** The type of this network, either Client or Private. */
+  type?: NetworkConfigTypeEnum | (string & {}) | undefined;
+}
+export type NetworkConfigList = Array<NetworkConfig>;
 export type ProvisioningConfigStateEnum =
   | "STATE_UNSPECIFIED"
   | "DRAFT"
@@ -190,55 +345,6 @@ export type ProvisioningConfigStateEnum =
   | "VALIDATED"
   | "CANCELLED"
   | "FAILED";
-/** A GCP vlan attachment. */
-export interface IntakeVlanAttachment {
-  /** Identifier of the VLAN attachment. */
-  id?: string | undefined;
-  /** Attachment pairing key. */
-  pairingKey?: string | undefined;
-}
-export type IntakeVlanAttachmentList = Array<IntakeVlanAttachment>;
-export type NetworkConfigServiceCidrEnum =
-  | "SERVICE_CIDR_UNSPECIFIED"
-  | "DISABLED"
-  | "HIGH_26"
-  | "HIGH_27"
-  | "HIGH_28";
-export type NetworkConfigTypeEnum = "TYPE_UNSPECIFIED" | "CLIENT" | "PRIVATE";
-export type NetworkConfigBandwidthEnum =
-  | "BANDWIDTH_UNSPECIFIED"
-  | "BW_1_GBPS"
-  | "BW_2_GBPS"
-  | "BW_5_GBPS"
-  | "BW_10_GBPS";
-/** Configuration parameters for a new network. */
-export interface NetworkConfig {
-  /** Output only. The name of the network config. */
-  name?: string | undefined;
-  /** List of VLAN attachments. As of now there are always 2 attachments, but it is going to change in the future (multi vlan). Use only one of vlan_attachments or vrf */
-  vlanAttachments?: IntakeVlanAttachmentList | undefined;
-  /** Whether the VLAN attachment pair is located in the same project. */
-  vlanSameProject?: boolean | undefined;
-  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
-  userNote?: string | undefined;
-  /** Service CIDR, if any. */
-  serviceCidr?: NetworkConfigServiceCidrEnum | (string & {}) | undefined;
-  /** CIDR range of the network. */
-  cidr?: string | undefined;
-  /** The type of this network, either Client or Private. */
-  type?: NetworkConfigTypeEnum | (string & {}) | undefined;
-  /** The JumboFramesEnabled option for customer to set. */
-  jumboFramesEnabled?: boolean | undefined;
-  /** The GCP service of the network. Available gcp_service are in https://cloud.google.com/bare-metal/docs/bms-planning. */
-  gcpService?: string | undefined;
-  /** A transient unique identifier to identify a volume within an ProvisioningConfig request. */
-  id?: string | undefined;
-  /** Interconnect bandwidth. Set only when type is CLIENT. */
-  bandwidth?: NetworkConfigBandwidthEnum | (string & {}) | undefined;
-  /** Optional. The name of a pre-existing Vrf that the network should be attached to. Format is `vrfs/{vrf}`. If vrf is specified, vlan_attachments must be empty. */
-  vrf?: string | undefined;
-}
-export type NetworkConfigList = Array<NetworkConfig>;
 /** A network. */
 export interface NetworkAddress {
   /** Name of the existing network to use. */
@@ -248,11 +354,6 @@ export interface NetworkAddress {
   /** IPv4 address to be assigned to the server. */
   address?: string | undefined;
 }
-export type StringList = Array<string>;
-export type InstanceConfigNetworkConfigEnum =
-  | "NETWORKCONFIG_UNSPECIFIED"
-  | "SINGLE_VLAN"
-  | "MULTI_VLAN";
 export type LogicalNetworkInterfaceNetworkTypeEnum = "TYPE_UNSPECIFIED" | "CLIENT" | "PRIVATE";
 /** Each logical network interface is effectively a network and IP pair. */
 export interface LogicalNetworkInterface {
@@ -260,157 +361,100 @@ export interface LogicalNetworkInterface {
   defaultGateway?: boolean | undefined;
   /** An identifier for the `Network`, generated by the backend. */
   id?: string | undefined;
+  /** IP address in the network */
+  ipAddress?: string | undefined;
   /** Name of the network */
   network?: string | undefined;
   /** Type of network. */
   networkType?: LogicalNetworkInterfaceNetworkTypeEnum | (string & {}) | undefined;
-  /** IP address in the network */
-  ipAddress?: string | undefined;
 }
 export type LogicalNetworkInterfaceList = Array<LogicalNetworkInterface>;
 /** Each logical interface represents a logical abstraction of the underlying physical interface (for eg. bond, nic) of the instance. Each logical interface can effectively map to multiple network-IP pairs and still be mapped to one underlying physical interface. */
 export interface GoogleCloudBaremetalsolutionV2LogicalInterface {
-  /** The index of the logical interface mapping to the index of the hardware bond or nic on the chosen network template. This field is deprecated. */
-  interfaceIndex?: number | undefined;
   /** List of logical network interfaces within a logical interface. */
   logicalNetworkInterfaces?: LogicalNetworkInterfaceList | undefined;
+  /** The index of the logical interface mapping to the index of the hardware bond or nic on the chosen network template. This field is deprecated. */
+  interfaceIndex?: number | undefined;
   /** Interface name. This is of syntax or and forms part of the network template name. */
   name?: string | undefined;
 }
 export type GoogleCloudBaremetalsolutionV2LogicalInterfaceList =
   Array<GoogleCloudBaremetalsolutionV2LogicalInterface>;
+export type InstanceConfigNetworkConfigEnum =
+  | "NETWORKCONFIG_UNSPECIFIED"
+  | "SINGLE_VLAN"
+  | "MULTI_VLAN";
 /** Configuration parameters for a new instance. */
 export interface InstanceConfig {
+  /** Instance type. [Available types](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
+  instanceType?: string | undefined;
   /** Server network template name. Filled if InstanceConfig.multivlan_config is true. */
   networkTemplate?: string | undefined;
-  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
-  userNote?: string | undefined;
-  /** Private network address, if any. Filled if InstanceConfig.multivlan_config is false. */
-  privateNetwork?: NetworkAddress | undefined;
   /** Whether the instance should be provisioned with Hyperthreading enabled. */
   hyperthreading?: boolean | undefined;
-  /** Optional. List of names of ssh keys used to provision the instance. */
-  sshKeyNames?: StringList | undefined;
+  /** Private network address, if any. Filled if InstanceConfig.multivlan_config is false. */
+  privateNetwork?: NetworkAddress | undefined;
+  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
+  userNote?: string | undefined;
+  /** List of logical interfaces for the instance. The number of logical interfaces will be the same as number of hardware bond/nic on the chosen network template. Filled if InstanceConfig.multivlan_config is true. */
+  logicalInterfaces?: GoogleCloudBaremetalsolutionV2LogicalInterfaceList | undefined;
+  /** Client network address. Filled if InstanceConfig.multivlan_config is false. */
+  clientNetwork?: NetworkAddress | undefined;
+  /** If true networks can be from different projects of the same vendor account. */
+  accountNetworksEnabled?: boolean | undefined;
   /** A transient unique identifier to identify an instance within an ProvisioningConfig request. */
   id?: string | undefined;
   /** The type of network configuration on the instance. */
   networkConfig?: InstanceConfigNetworkConfigEnum | (string & {}) | undefined;
-  /** OS image to initialize the instance. [Available images](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
-  osImage?: string | undefined;
-  /** Client network address. Filled if InstanceConfig.multivlan_config is false. */
-  clientNetwork?: NetworkAddress | undefined;
-  /** List of logical interfaces for the instance. The number of logical interfaces will be the same as number of hardware bond/nic on the chosen network template. Filled if InstanceConfig.multivlan_config is true. */
-  logicalInterfaces?: GoogleCloudBaremetalsolutionV2LogicalInterfaceList | undefined;
-  /** If true networks can be from different projects of the same vendor account. */
-  accountNetworksEnabled?: boolean | undefined;
-  /** Instance type. [Available types](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
-  instanceType?: string | undefined;
   /** Name of the KMS crypto key version used to encrypt the initial passwords. The key has to have ASYMMETRIC_DECRYPT purpose. */
   kmsKeyVersion?: string | undefined;
+  /** Optional. List of names of ssh keys used to provision the instance. */
+  sshKeyNames?: StringList | undefined;
+  /** OS image to initialize the instance. [Available images](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
+  osImage?: string | undefined;
   /** The name of the instance config. */
   name?: string | undefined;
 }
 export type InstanceConfigList = Array<InstanceConfig>;
-export type VolumeConfigProtocolEnum = "PROTOCOL_UNSPECIFIED" | "PROTOCOL_FC" | "PROTOCOL_NFS";
-export type VolumeConfigTypeEnum = "TYPE_UNSPECIFIED" | "FLASH" | "DISK";
-export type NfsExportPermissionsEnum = "PERMISSIONS_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
-/** A NFS export entry. */
-export interface NfsExport {
-  /** A CIDR range. */
-  cidr?: string | undefined;
-  /** Network to use to publish the export. */
-  networkId?: string | undefined;
-  /** Export permissions. */
-  permissions?: NfsExportPermissionsEnum | (string & {}) | undefined;
-  /** Allow the setuid flag. */
-  allowSuid?: boolean | undefined;
-  /** Disable root squashing, which is a feature of NFS. Root squash is a special mapping of the remote superuser (root) identity when using identity authentication. */
-  noRootSquash?: boolean | undefined;
-  /** Allow dev flag in NfsShare AllowedClientsRequest. */
-  allowDev?: boolean | undefined;
-  /** Either a single machine, identified by an ID, or a comma-separated list of machine IDs. */
-  machineId?: string | undefined;
-}
-export type NfsExportList = Array<NfsExport>;
-export type VolumeConfigPerformanceTierEnum =
-  | "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"
-  | "VOLUME_PERFORMANCE_TIER_SHARED"
-  | "VOLUME_PERFORMANCE_TIER_ASSIGNED"
-  | "VOLUME_PERFORMANCE_TIER_HT"
-  | "VOLUME_PERFORMANCE_TIER_QOS2_PERFORMANCE";
-/** A LUN(Logical Unit Number) range. */
-export interface LunRange {
-  /** Number of LUNs to create. */
-  quantity?: number | undefined;
-  /** The requested size of each LUN, in GB. */
-  sizeGb?: number | undefined;
-}
-export type LunRangeList = Array<LunRange>;
-/** Configuration parameters for a new volume. */
-export interface VolumeConfig {
-  /** Volume protocol. */
-  protocol?: VolumeConfigProtocolEnum | (string & {}) | undefined;
-  /** User note field, it can be used by customers to add additional information for the BMS Ops team . */
-  userNote?: string | undefined;
-  /** Whether snapshots should be enabled. */
-  snapshotsEnabled?: boolean | undefined;
-  /** Machine ids connected to this volume. Set only when protocol is PROTOCOL_FC. */
-  machineIds?: StringList | undefined;
-  /** A transient unique identifier to identify a volume within an ProvisioningConfig request. */
-  id?: string | undefined;
-  /** The type of this Volume. */
-  type?: VolumeConfigTypeEnum | (string & {}) | undefined;
-  /** NFS exports. Set only when protocol is PROTOCOL_NFS. */
-  nfsExports?: NfsExportList | undefined;
-  /** Performance tier of the Volume. Default is SHARED. */
-  performanceTier?: VolumeConfigPerformanceTierEnum | (string & {}) | undefined;
-  /** LUN ranges to be configured. Set only when protocol is PROTOCOL_FC. */
-  lunRanges?: LunRangeList | undefined;
-  /** The requested size of this volume, in GB. */
-  sizeGb?: number | undefined;
-  /** The GCP service of the storage volume. Available gcp_service are in https://cloud.google.com/bare-metal/docs/bms-planning. */
-  gcpService?: string | undefined;
-  /** Output only. The name of the volume config. */
-  name?: string | undefined;
-}
-export type VolumeConfigList = Array<VolumeConfig>;
 /** A provisioning configuration. */
 export interface ProvisioningConfig {
-  /** If true, VPC SC is enabled for the cluster. */
-  vpcScEnabled?: boolean | undefined;
-  /** Output only. State of ProvisioningConfig. */
-  state?: ProvisioningConfigStateEnum | (string & {}) | undefined;
-  /** A service account to enable customers to access instance credentials upon handover. */
-  handoverServiceAccount?: string | undefined;
-  /** Optional. Location name of this ProvisioningConfig. It is optional only for Intake UI transition period. */
-  location?: string | undefined;
-  /** Output only. URI to Cloud Console UI view of this provisioning config. */
-  cloudConsoleUri?: string | undefined;
-  /** A generated ticket id to track provisioning request. */
-  ticketId?: string | undefined;
-  /** Networks to be created. */
-  networks?: NetworkConfigList | undefined;
-  /** Output only. Last update timestamp. */
-  updateTime?: string | undefined;
-  /** Output only. The system-generated name of the provisioning config. This follows the UUID format. */
-  name?: string | undefined;
-  /** Optional. The user-defined identifier of the provisioning config. */
-  customId?: string | undefined;
   /** Optional status messages associated with the FAILED state. */
   statusMessage?: string | undefined;
-  /** Instances to be created. */
-  instances?: InstanceConfigList | undefined;
   /** Optional. Pod name. Pod is an independent part of infrastructure. Instance can be connected to the assets (networks, volumes, nfsshares) allocated in the same pod only. */
   pod?: string | undefined;
-  /** Email provided to send a confirmation with provisioning config to. Deprecated in favour of email field in request messages. */
-  email?: string | undefined;
+  /** Optional. Location name of this ProvisioningConfig. It is optional only for Intake UI transition period. */
+  location?: string | undefined;
   /** Volumes to be created. */
   volumes?: VolumeConfigList | undefined;
+  /** Output only. URI to Cloud Console UI view of this provisioning config. */
+  cloudConsoleUri?: string | undefined;
+  /** Identifier. The system-generated name of the provisioning config. This follows the UUID format. */
+  name?: string | undefined;
+  /** A generated ticket id to track provisioning request. */
+  ticketId?: string | undefined;
+  /** Optional. The user-defined identifier of the provisioning config. */
+  customId?: string | undefined;
+  /** Networks to be created. */
+  networks?: NetworkConfigList | undefined;
+  /** Output only. State of ProvisioningConfig. */
+  state?: ProvisioningConfigStateEnum | (string & {}) | undefined;
+  /** Output only. Last update timestamp. */
+  updateTime?: string | undefined;
+  /** If true, VPC SC is enabled for the cluster. */
+  vpcScEnabled?: boolean | undefined;
+  /** Instances to be created. */
+  instances?: InstanceConfigList | undefined;
+  /** Email provided to send a confirmation with provisioning config to. Deprecated in favour of email field in request messages. */
+  email?: string | undefined;
+  /** A service account to enable customers to access instance credentials upon handover. */
+  handoverServiceAccount?: string | undefined;
 }
 export interface CreateProjectsLocationsProvisioningConfigsRequest extends Omit<
   ProvisioningConfig,
   "email"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Email provided to send a confirmation with provisioning config to. */
   email?: string | undefined;
   /** Required. The parent project and location containing the ProvisioningConfig. */
@@ -418,65 +462,79 @@ export interface CreateProjectsLocationsProvisioningConfigsRequest extends Omit<
 }
 /** An SSH key, used for authorizing with the interactive serial console feature. */
 export interface SSHKey {
-  /** The public SSH key. This must be in OpenSSH .authorized_keys format. */
-  publicKey?: string | undefined;
   /** Output only. The name of this SSH key. Currently, the only valid value for the location is "global". */
   name?: string | undefined;
+  /** The public SSH key. This must be in OpenSSH .authorized_keys format. */
+  publicKey?: string | undefined;
 }
 export interface CreateProjectsLocationsSshKeysRequest extends SSHKey {
-  /** Required. The parent containing the SSH keys. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the key, which will become the final component of the key's resource name. This value must match the regex: [a-zA-Z0-9@.\-_]{1,64} */
   sshKeyId?: string | undefined;
+  /** Required. The parent containing the SSH keys. */
+  parent: string;
 }
 export type VolumeSnapshotTypeEnum = "SNAPSHOT_TYPE_UNSPECIFIED" | "AD_HOC" | "SCHEDULED";
 /** A snapshot of a volume. Only boot volumes can have snapshots. */
 export interface VolumeSnapshot {
-  /** The name of the snapshot. */
-  name?: string | undefined;
   /** Output only. The creation time of the snapshot. */
   createTime?: string | undefined;
-  /** Output only. The name of the volume which this snapshot belongs to. */
-  storageVolume?: string | undefined;
-  /** Output only. An identifier for the snapshot, generated by the backend. */
-  id?: string | undefined;
-  /** The description of the snapshot. */
-  description?: string | undefined;
   /** Output only. The type of the snapshot which indicates whether it was scheduled or manual/ad-hoc. */
   type?: VolumeSnapshotTypeEnum | (string & {}) | undefined;
+  /** Output only. An identifier for the snapshot, generated by the backend. */
+  id?: string | undefined;
+  /** Output only. The name of the volume which this snapshot belongs to. */
+  storageVolume?: string | undefined;
+  /** The description of the snapshot. */
+  description?: string | undefined;
+  /** The name of the snapshot. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsVolumesSnapshotsRequest extends VolumeSnapshot {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The volume to snapshot. */
   parent: string;
 }
 export interface DeleteProjectsLocationsNfsSharesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the NFS share to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsSshKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the SSH key to delete. Currently, the only valid value for the location is "global". */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the snapshot to delete. */
   name: string;
 }
 /** Message for detach specific LUN from an Instance. */
 export interface DetachLunRequest {
-  /** If true, performs lun unmapping without instance reboot. */
-  skipReboot?: boolean | undefined;
   /** Required. Name of the Lun to detach. */
   lun?: string | undefined;
+  /** If true, performs lun unmapping without instance reboot. */
+  skipReboot?: boolean | undefined;
 }
 export interface DetachLunProjectsLocationsInstancesRequest extends DetachLunRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the instance. */
   instance: string;
 }
 /** Message requesting to perform disable hyperthreading operation on a server. */
 export interface DisableHyperthreadingRequest {}
 export interface DisableHyperthreadingProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the instance. Format: projects/{project}/locations/{location}/instances/{instance} */
   name: string;
   /** Request body */
@@ -485,6 +543,8 @@ export interface DisableHyperthreadingProjectsLocationsInstancesRequest {
 /** Message for disabling the interactive serial console on an instance. */
 export type DisableInteractiveSerialConsoleRequest = DisableHyperthreadingRequest;
 export interface DisableInteractiveSerialConsoleProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Request body */
@@ -493,6 +553,8 @@ export interface DisableInteractiveSerialConsoleProjectsLocationsInstancesReques
 /** Message requesting to perform enable hyperthreading operation on a server. */
 export type EnableHyperthreadingRequest = DisableHyperthreadingRequest;
 export interface EnableHyperthreadingProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the instance. Format: projects/{project}/locations/{location}/instances/{instance} */
   name: string;
   /** Request body */
@@ -501,6 +563,8 @@ export interface EnableHyperthreadingProjectsLocationsInstancesRequest {
 /** Message for enabling the interactive serial console on an instance. */
 export type EnableInteractiveSerialConsoleRequest = DisableHyperthreadingRequest;
 export interface EnableInteractiveSerialConsoleProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Request body */
@@ -509,6 +573,8 @@ export interface EnableInteractiveSerialConsoleProjectsLocationsInstancesRequest
 /** Request for skip volume cooloff and delete it. */
 export type EvictVolumeRequest = DisableHyperthreadingRequest;
 export interface EvictProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Volume. */
   name: string;
   /** Request body */
@@ -517,12 +583,16 @@ export interface EvictProjectsLocationsVolumesRequest {
 /** Request for skip lun cooloff and delete it. */
 export type EvictLunRequest = DisableHyperthreadingRequest;
 export interface EvictProjectsLocationsVolumesLunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the lun. */
   name: string;
   /** Request body */
   body?: DisableHyperthreadingRequest | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -530,19 +600,124 @@ export interface GetProjectsLocationsRequest {
 export interface Location {
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
+/** A reservation of one or more addresses in a network. */
+export interface NetworkAddressReservation {
+  /** A note about this reservation, intended for human consumption. */
+  note?: string | undefined;
+  /** The first address of this reservation block. Must be specified as a single IPv4 address, e.g. 10.1.2.2. */
+  startAddress?: string | undefined;
+  /** The last address of this reservation block, inclusive. I.e., for cases when reservations are only single addresses, end_address and start_address will be the same. Must be specified as a single IPv4 address, e.g. 10.1.2.2. */
+  endAddress?: string | undefined;
+}
+export type NetworkAddressReservationList = Array<NetworkAddressReservation>;
+/** Mount point for a network. */
+export interface NetworkMountPoint {
+  /** Network should be a default gateway. */
+  defaultGateway?: boolean | undefined;
+  /** Instance to attach network to. */
+  instance?: string | undefined;
+  /** Logical interface to detach from. */
+  logicalInterface?: string | undefined;
+  /** Ip address of the server. */
+  ipAddress?: string | undefined;
+}
+export type NetworkMountPointList = Array<NetworkMountPoint>;
+export type NetworkTypeEnum = "TYPE_UNSPECIFIED" | "CLIENT" | "PRIVATE";
+/** QOS policy parameters. */
+export interface QosPolicy {
+  /** The bandwidth permitted by the QOS policy, in gbps. */
+  bandwidthGbps?: number | undefined;
+}
+/** VLAN attachment details. */
+export interface VlanAttachment {
+  /** Optional. The name of the vlan attachment within vrf. This is of the form projects/{project_number}/regions/{region}/interconnectAttachments/{interconnect_attachment} */
+  interconnectAttachment?: string | undefined;
+  /** The peer vlan ID of the attachment. */
+  peerVlanId?: string | undefined;
+  /** The router IP of the attachment. */
+  routerIp?: string | undefined;
+  /** Input only. Pairing key. */
+  pairingKey?: string | undefined;
+  /** The peer IP of the attachment. */
+  peerIp?: string | undefined;
+  /** The QOS policy applied to this VLAN attachment. This value should be preferred to using qos at vrf level. */
+  qosPolicy?: QosPolicy | undefined;
+  /** Immutable. The identifier of the attachment within vrf. */
+  id?: string | undefined;
+}
+export type VlanAttachmentList = Array<VlanAttachment>;
+export type VRFStateEnum = "STATE_UNSPECIFIED" | "PROVISIONING" | "PROVISIONED";
+/** A network VRF. */
+export interface VRF {
+  /** The QOS policy applied to this VRF. The value is only meaningful when all the vlan attachments have the same QoS. This field should not be used for new integrations, use vlan attachment level qos instead. The field is left for backward-compatibility. */
+  qosPolicy?: QosPolicy | undefined;
+  /** The list of VLAN attachments for the VRF. */
+  vlanAttachments?: VlanAttachmentList | undefined;
+  /** The name of the VRF. */
+  name?: string | undefined;
+  /** The possible state of VRF. */
+  state?: VRFStateEnum | (string & {}) | undefined;
+}
+export type NetworkStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "PROVISIONED"
+  | "DEPROVISIONING"
+  | "UPDATING";
+/** A Network. */
+export interface Network {
+  /** IP address configured. */
+  ipAddress?: string | undefined;
+  /** List of IP address reservations in this network. When updating this field, an error will be generated if a reservation conflicts with an IP address already allocated to a physical server. */
+  reservations?: NetworkAddressReservationList | undefined;
+  /** Output only. Gateway ip address. */
+  gatewayIp?: string | undefined;
+  /** Whether network uses standard frames or jumbo ones. */
+  jumboFramesEnabled?: boolean | undefined;
+  /** Immutable. Pod name. Pod is an independent part of infrastructure. Network can only be connected to the assets (instances, nfsshares) allocated in the same pod. */
+  pod?: string | undefined;
+  /** Input only. List of mount points to attach the network to. */
+  mountPoints?: NetworkMountPointList | undefined;
+  /** The type of this network. */
+  type?: NetworkTypeEnum | (string & {}) | undefined;
+  /** IP range for reserved for services (e.g. NFS). */
+  servicesCidr?: string | undefined;
+  /** List of physical interfaces. */
+  macAddress?: StringList | undefined;
+  /** Optional. The name of a pre-existing Vrf that the network should be attached to. Format is `vrfs/{vrf}`. */
+  vrfAttachment?: string | undefined;
+  /** An identifier for the `Network`, generated by the backend. */
+  id?: string | undefined;
+  /** The cidr of the Network. */
+  cidr?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** The Vrf for the Network. Use this only if a new Vrf needs to be created. */
+  vrf?: VRF | undefined;
+  /** Output only. The resource name of this `Network`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/networks/{network}` */
+  name?: string | undefined;
+  /** The vlan id of the Network. */
+  vlanId?: string | undefined;
+  /** The Network state. */
+  state?: NetworkStateEnum | (string & {}) | undefined;
+}
+export type NetworkList = Array<Network>;
+export type LunMultiprotocolTypeEnum = "MULTIPROTOCOL_TYPE_UNSPECIFIED" | "LINUX";
 export type LunStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
 export type LunStateEnum =
   | "STATE_UNSPECIFIED"
@@ -551,33 +726,32 @@ export type LunStateEnum =
   | "READY"
   | "DELETING"
   | "COOL_OFF";
-export type LunMultiprotocolTypeEnum = "MULTIPROTOCOL_TYPE_UNSPECIFIED" | "LINUX";
 /** A storage volume logical unit number (LUN). */
 export interface Lun {
-  /** The WWID for this LUN. */
-  wwid?: string | undefined;
-  /** Display if this LUN is a boot LUN. */
-  bootLun?: boolean | undefined;
-  /** Output only. Time after which LUN will be fully deleted. It is filled only for LUNs in COOL_OFF state. */
-  expireTime?: string | undefined;
-  /** The storage type for this LUN. */
-  storageType?: LunStorageTypeEnum | (string & {}) | undefined;
-  /** Display if this LUN can be shared between multiple physical servers. */
-  shareable?: boolean | undefined;
-  /** Output only. The name of the LUN. */
-  name?: string | undefined;
-  /** Output only. Instances this Lun is attached to. */
-  instances?: StringList | undefined;
-  /** The state of this storage volume. */
-  state?: LunStateEnum | (string & {}) | undefined;
   /** An identifier for the LUN, generated by the backend. */
   id?: string | undefined;
-  /** Display the storage volume for this LUN. */
-  storageVolume?: string | undefined;
-  /** The size of this LUN, in GiB. */
-  sizeGb?: string | undefined;
+  /** Display if this LUN can be shared between multiple physical servers. */
+  shareable?: boolean | undefined;
   /** The LUN multiprotocol type ensures the characteristics of the LUN are optimized for each operating system. */
   multiprotocolType?: LunMultiprotocolTypeEnum | (string & {}) | undefined;
+  /** The storage type for this LUN. */
+  storageType?: LunStorageTypeEnum | (string & {}) | undefined;
+  /** The state of this storage volume. */
+  state?: LunStateEnum | (string & {}) | undefined;
+  /** Display if this LUN is a boot LUN. */
+  bootLun?: boolean | undefined;
+  /** Output only. Instances this Lun is attached to. */
+  instances?: StringList | undefined;
+  /** Display the storage volume for this LUN. */
+  storageVolume?: string | undefined;
+  /** The WWID for this LUN. */
+  wwid?: string | undefined;
+  /** Output only. The name of the LUN. */
+  name?: string | undefined;
+  /** Output only. Time after which LUN will be fully deleted. It is filled only for LUNs in COOL_OFF state. */
+  expireTime?: string | undefined;
+  /** The size of this LUN, in GiB. */
+  sizeGb?: string | undefined;
 }
 export type LunList = Array<Lun>;
 export type InstanceStateEnum =
@@ -589,7 +763,17 @@ export type InstanceStateEnum =
   | "STARTING"
   | "STOPPING"
   | "SHUTDOWN";
-export type VolumeProtocolEnum = "PROTOCOL_UNSPECIFIED" | "FIBRE_CHANNEL" | "NFS";
+export type VolumePerformanceTierEnum =
+  | "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"
+  | "VOLUME_PERFORMANCE_TIER_SHARED"
+  | "VOLUME_PERFORMANCE_TIER_ASSIGNED"
+  | "VOLUME_PERFORMANCE_TIER_HT"
+  | "VOLUME_PERFORMANCE_TIER_QOS2_PERFORMANCE";
+export type VolumeSnapshotAutoDeleteBehaviorEnum =
+  | "SNAPSHOT_AUTO_DELETE_BEHAVIOR_UNSPECIFIED"
+  | "DISABLED"
+  | "OLDEST_FIRST"
+  | "NEWEST_FIRST";
 export type VolumeStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -597,288 +781,194 @@ export type VolumeStateEnum =
   | "DELETING"
   | "UPDATING"
   | "COOL_OFF";
-export type VolumePerformanceTierEnum =
-  | "VOLUME_PERFORMANCE_TIER_UNSPECIFIED"
-  | "VOLUME_PERFORMANCE_TIER_SHARED"
-  | "VOLUME_PERFORMANCE_TIER_ASSIGNED"
-  | "VOLUME_PERFORMANCE_TIER_HT"
-  | "VOLUME_PERFORMANCE_TIER_QOS2_PERFORMANCE";
-export type VolumeStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
+export type VolumeProtocolEnum = "PROTOCOL_UNSPECIFIED" | "FIBRE_CHANNEL" | "NFS";
+export type VolumeWorkloadProfileEnum = "WORKLOAD_PROFILE_UNSPECIFIED" | "GENERIC" | "HANA";
 /** Details about snapshot space reservation and usage on the storage volume. */
 export interface SnapshotReservationDetail {
-  /** The percent of snapshot space on this storage volume actually being used by the snapshot copies. This value might be higher than 100% if the snapshot copies have overflowed into the data portion of the storage volume. */
-  reservedSpaceUsedPercent?: number | undefined;
   /** The amount, in GiB, of available space in this storage volume's reserved snapshot space. */
   reservedSpaceRemainingGib?: string | undefined;
   /** The space on this storage volume reserved for snapshots, shown in GiB. */
   reservedSpaceGib?: string | undefined;
   /** Percent of the total Volume size reserved for snapshot copies. Enabling snapshots requires reserving 20% or more of the storage volume space for snapshots. Maximum reserved space for snapshots is 40%. Setting this field will effectively set snapshot_enabled to true. */
   reservedSpacePercent?: number | undefined;
+  /** The percent of snapshot space on this storage volume actually being used by the snapshot copies. This value might be higher than 100% if the snapshot copies have overflowed into the data portion of the storage volume. */
+  reservedSpaceUsedPercent?: number | undefined;
 }
-export type VolumeSnapshotAutoDeleteBehaviorEnum =
-  | "SNAPSHOT_AUTO_DELETE_BEHAVIOR_UNSPECIFIED"
-  | "DISABLED"
-  | "OLDEST_FIRST"
-  | "NEWEST_FIRST";
-export type VolumeWorkloadProfileEnum = "WORKLOAD_PROFILE_UNSPECIFIED" | "GENERIC" | "HANA";
+export type VolumeStorageTypeEnum = "STORAGE_TYPE_UNSPECIFIED" | "SSD" | "HDD";
 /** A storage volume. */
 export interface Volume {
-  /** Output only. Whether this volume is a boot volume. A boot volume is one which contains a boot LUN. */
-  bootVolume?: boolean | undefined;
-  /** Additional emergency size that was requested for this Volume, in GiB. current_size_gib includes this value. */
-  emergencySizeGib?: string | undefined;
-  /** Output only. Time after which volume will be fully deleted. It is filled only for volumes in COOLOFF state. */
-  expireTime?: string | undefined;
-  /** Originally requested size, in GiB. */
-  originallyRequestedSizeGib?: string | undefined;
-  /** Output only. Storage protocol for the Volume. */
-  protocol?: VolumeProtocolEnum | (string & {}) | undefined;
-  /** The space remaining in the storage volume for new LUNs, in GiB, excluding space reserved for snapshots. */
-  remainingSpaceGib?: string | undefined;
-  /** Output only. Instances this Volume is attached to. This field is set only in Get requests. */
-  instances?: StringList | undefined;
-  /** Immutable. Pod name. Pod is an independent part of infrastructure. Volume can only be connected to the instances allocated in the same pod. */
-  pod?: string | undefined;
-  /** The size, in GiB, that this storage volume has expanded as a result of an auto grow policy. In the absence of auto-grow, the value is 0. */
-  autoGrownSizeGib?: string | undefined;
-  /** The state of this storage volume. */
-  state?: VolumeStateEnum | (string & {}) | undefined;
-  /** Immutable. Performance tier of the Volume. Default is SHARED. */
-  performanceTier?: VolumePerformanceTierEnum | (string & {}) | undefined;
-  /** The storage type for this volume. */
-  storageType?: VolumeStorageTypeEnum | (string & {}) | undefined;
-  /** The requested size of this storage volume, in GiB. */
-  requestedSizeGib?: string | undefined;
-  /** Details about snapshot space reservation and usage on the storage volume. */
-  snapshotReservationDetail?: SnapshotReservationDetail | undefined;
   /** Input only. User-specified notes for new Volume. Used to provision Volumes that require manual intervention. */
   notes?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Whether snapshots are enabled. */
-  snapshotEnabled?: boolean | undefined;
+  /** Originally requested size, in GiB. */
+  originallyRequestedSizeGib?: string | undefined;
+  /** Output only. The resource name of this `Volume`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/volumes/{volume}` */
+  name?: string | undefined;
+  /** Immutable. Performance tier of the Volume. Default is SHARED. */
+  performanceTier?: VolumePerformanceTierEnum | (string & {}) | undefined;
+  /** Output only. Instances this Volume is attached to. This field is set only in Get requests. */
+  instances?: StringList | undefined;
   /** Output only. Is the Volume attached at at least one instance. This field is a lightweight counterpart of `instances` field. It is filled in List responses as well. */
   attached?: boolean | undefined;
   /** The behavior to use when snapshot reserved space is full. */
   snapshotAutoDeleteBehavior?: VolumeSnapshotAutoDeleteBehaviorEnum | (string & {}) | undefined;
-  /** Maximum size volume can be expanded to in case of evergency, in GiB. */
-  maxSizeGib?: string | undefined;
-  /** The workload profile for the volume. */
-  workloadProfile?: VolumeWorkloadProfileEnum | (string & {}) | undefined;
   /** An identifier for the `Volume`, generated by the backend. */
   id?: string | undefined;
+  /** The state of this storage volume. */
+  state?: VolumeStateEnum | (string & {}) | undefined;
+  /** Maximum size volume can be expanded to in case of evergency, in GiB. */
+  maxSizeGib?: string | undefined;
   /** The current size of this storage volume, in GiB, including space reserved for snapshots. This size might be different than the requested size if the storage volume has been configured with auto grow or auto shrink. */
   currentSizeGib?: string | undefined;
-  /** Output only. The resource name of this `Volume`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/volumes/{volume}` */
-  name?: string | undefined;
-}
-export type VolumeList = Array<Volume>;
-export type NetworkStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "PROVISIONED"
-  | "DEPROVISIONING"
-  | "UPDATING";
-/** QOS policy parameters. */
-export interface QosPolicy {
-  /** The bandwidth permitted by the QOS policy, in gbps. */
-  bandwidthGbps?: number | undefined;
-}
-export type VRFStateEnum = "STATE_UNSPECIFIED" | "PROVISIONING" | "PROVISIONED";
-/** VLAN attachment details. */
-export interface VlanAttachment {
-  /** The peer vlan ID of the attachment. */
-  peerVlanId?: string | undefined;
-  /** Immutable. The identifier of the attachment within vrf. */
-  id?: string | undefined;
-  /** The router IP of the attachment. */
-  routerIp?: string | undefined;
-  /** The peer IP of the attachment. */
-  peerIp?: string | undefined;
-  /** The QOS policy applied to this VLAN attachment. This value should be preferred to using qos at vrf level. */
-  qosPolicy?: QosPolicy | undefined;
-  /** Optional. The name of the vlan attachment within vrf. This is of the form projects/{project_number}/regions/{region}/interconnectAttachments/{interconnect_attachment} */
-  interconnectAttachment?: string | undefined;
-  /** Input only. Pairing key. */
-  pairingKey?: string | undefined;
-}
-export type VlanAttachmentList = Array<VlanAttachment>;
-/** A network VRF. */
-export interface VRF {
-  /** The QOS policy applied to this VRF. The value is only meaningful when all the vlan attachments have the same QoS. This field should not be used for new integrations, use vlan attachment level qos instead. The field is left for backward-compatibility. */
-  qosPolicy?: QosPolicy | undefined;
-  /** The name of the VRF. */
-  name?: string | undefined;
-  /** The possible state of VRF. */
-  state?: VRFStateEnum | (string & {}) | undefined;
-  /** The list of VLAN attachments for the VRF. */
-  vlanAttachments?: VlanAttachmentList | undefined;
-}
-/** Mount point for a network. */
-export interface NetworkMountPoint {
-  /** Ip address of the server. */
-  ipAddress?: string | undefined;
-  /** Network should be a default gateway. */
-  defaultGateway?: boolean | undefined;
-  /** Logical interface to detach from. */
-  logicalInterface?: string | undefined;
-  /** Instance to attach network to. */
-  instance?: string | undefined;
-}
-export type NetworkMountPointList = Array<NetworkMountPoint>;
-export type NetworkTypeEnum = "TYPE_UNSPECIFIED" | "CLIENT" | "PRIVATE";
-/** A reservation of one or more addresses in a network. */
-export interface NetworkAddressReservation {
-  /** A note about this reservation, intended for human consumption. */
-  note?: string | undefined;
-  /** The first address of this reservation block. Must be specified as a single IPv4 address, e.g. 10.1.2.2. */
-  startAddress?: string | undefined;
-  /** The last address of this reservation block, inclusive. I.e., for cases when reservations are only single addresses, end_address and start_address will be the same. Must be specified as a single IPv4 address, e.g. 10.1.2.2. */
-  endAddress?: string | undefined;
-}
-export type NetworkAddressReservationList = Array<NetworkAddressReservation>;
-/** A Network. */
-export interface Network {
-  /** Whether network uses standard frames or jumbo ones. */
-  jumboFramesEnabled?: boolean | undefined;
-  /** The Network state. */
-  state?: NetworkStateEnum | (string & {}) | undefined;
-  /** The Vrf for the Network. Use this only if a new Vrf needs to be created. */
-  vrf?: VRF | undefined;
-  /** Input only. List of mount points to attach the network to. */
-  mountPoints?: NetworkMountPointList | undefined;
-  /** The type of this network. */
-  type?: NetworkTypeEnum | (string & {}) | undefined;
-  /** Immutable. Pod name. Pod is an independent part of infrastructure. Network can only be connected to the assets (instances, nfsshares) allocated in the same pod. */
-  pod?: string | undefined;
-  /** The cidr of the Network. */
-  cidr?: string | undefined;
-  /** Output only. Gateway ip address. */
-  gatewayIp?: string | undefined;
-  /** The vlan id of the Network. */
-  vlanId?: string | undefined;
-  /** Optional. The name of a pre-existing Vrf that the network should be attached to. Format is `vrfs/{vrf}`. */
-  vrfAttachment?: string | undefined;
-  /** IP range for reserved for services (e.g. NFS). */
-  servicesCidr?: string | undefined;
-  /** List of IP address reservations in this network. When updating this field, an error will be generated if a reservation conflicts with an IP address already allocated to a physical server. */
-  reservations?: NetworkAddressReservationList | undefined;
-  /** List of physical interfaces. */
-  macAddress?: StringList | undefined;
-  /** Output only. The resource name of this `Network`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/networks/{network}` */
-  name?: string | undefined;
+  /** The size, in GiB, that this storage volume has expanded as a result of an auto grow policy. In the absence of auto-grow, the value is 0. */
+  autoGrownSizeGib?: string | undefined;
+  /** Output only. Storage protocol for the Volume. */
+  protocol?: VolumeProtocolEnum | (string & {}) | undefined;
+  /** Output only. Time after which volume will be fully deleted. It is filled only for volumes in COOLOFF state. */
+  expireTime?: string | undefined;
+  /** Output only. Whether this volume is a boot volume. A boot volume is one which contains a boot LUN. */
+  bootVolume?: boolean | undefined;
+  /** The workload profile for the volume. */
+  workloadProfile?: VolumeWorkloadProfileEnum | (string & {}) | undefined;
+  /** Details about snapshot space reservation and usage on the storage volume. */
+  snapshotReservationDetail?: SnapshotReservationDetail | undefined;
+  /** Additional emergency size that was requested for this Volume, in GiB. current_size_gib includes this value. */
+  emergencySizeGib?: string | undefined;
+  /** Whether snapshots are enabled. */
+  snapshotEnabled?: boolean | undefined;
+  /** The space remaining in the storage volume for new LUNs, in GiB, excluding space reserved for snapshots. */
+  remainingSpaceGib?: string | undefined;
+  /** The storage type for this volume. */
+  storageType?: VolumeStorageTypeEnum | (string & {}) | undefined;
   /** Labels as key value pairs. */
   labels?: StringMap | undefined;
-  /** An identifier for the `Network`, generated by the backend. */
-  id?: string | undefined;
-  /** IP address configured. */
-  ipAddress?: string | undefined;
+  /** Immutable. Pod name. Pod is an independent part of infrastructure. Volume can only be connected to the instances allocated in the same pod. */
+  pod?: string | undefined;
+  /** The requested size of this storage volume, in GiB. */
+  requestedSizeGib?: string | undefined;
 }
-export type NetworkList = Array<Network>;
+export type VolumeList = Array<Volume>;
 export type InstanceWorkloadProfileEnum =
   | "WORKLOAD_PROFILE_UNSPECIFIED"
   | "WORKLOAD_PROFILE_GENERIC"
   | "WORKLOAD_PROFILE_HANA";
 /** A server. */
 export interface Instance {
-  /** Output only. The firmware version for the instance. */
-  firmwareVersion?: string | undefined;
-  /** True if you enable hyperthreading for the server, otherwise false. The default value is false. */
-  hyperthreadingEnabled?: boolean | undefined;
-  /** List of logical interfaces for the instance. The number of logical interfaces will be the same as number of hardware bond/nic on the chosen network template. For the non-multivlan configurations (for eg, existing servers) that use existing default network template (bondaa-bondaa), both the Instance.networks field and the Instance.logical_interfaces fields will be filled to ensure backward compatibility. For the others, only Instance.logical_interfaces will be filled. */
-  logicalInterfaces?: GoogleCloudBaremetalsolutionV2LogicalInterfaceList | undefined;
-  /** Immutable. The server type. [Available server types](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
-  machineType?: string | undefined;
   /** Instance network template name. For eg, bondaa-bondaa, bondab-nic, etc. Generally, the template name follows the syntax of "bond" or "nic". */
   networkTemplate?: string | undefined;
-  /** Immutable. List of LUNs associated with this server. */
-  luns?: LunList | undefined;
-  /** Immutable. Pod name. Pod is an independent part of infrastructure. Instance can only be connected to the assets (networks, volumes) allocated in the same pod. */
-  pod?: string | undefined;
+  /** List of logical interfaces for the instance. The number of logical interfaces will be the same as number of hardware bond/nic on the chosen network template. For the non-multivlan configurations (for eg, existing servers) that use existing default network template (bondaa-bondaa), both the Instance.networks field and the Instance.logical_interfaces fields will be filled to ensure backward compatibility. For the others, only Instance.logical_interfaces will be filled. */
+  logicalInterfaces?: GoogleCloudBaremetalsolutionV2LogicalInterfaceList | undefined;
   /** Output only. Create a time stamp. */
   createTime?: string | undefined;
-  /** Output only. The state of the server. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Output only. Text field about info for logging in. */
-  loginInfo?: string | undefined;
-  /** Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. Update a time stamp. */
-  updateTime?: string | undefined;
-  /** Input only. List of Volumes to attach to this Instance on creation. This field won't be populated in Get/List responses. */
-  volumes?: VolumeList | undefined;
-  /** Optional. Name of the KMS crypto key version used to encrypt the initial passwords. The key has to have ASYMMETRIC_DECRYPT purpose. Format is `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. */
-  kmsKeyVersion?: string | undefined;
-  /** Output only. An identifier for the `Instance`, generated by the backend. */
-  id?: string | undefined;
-  /** Immutable. The resource name of this `Instance`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/instances/{instance}` */
-  name?: string | undefined;
-  /** Output only. True if the interactive serial console feature is enabled for the instance, false otherwise. The default value is false. */
-  interactiveSerialConsoleEnabled?: boolean | undefined;
-  /** Optional. List of SSH Keys used during instance provisioning. */
-  sshKeys?: StringList | undefined;
   /** Output only. List of networks associated with this server. */
   networks?: NetworkList | undefined;
+  /** Output only. An identifier for the `Instance`, generated by the backend. */
+  id?: string | undefined;
+  /** Optional. List of SSH Keys used during instance provisioning. */
+  sshKeys?: StringList | undefined;
+  /** Output only. The firmware version for the instance. */
+  firmwareVersion?: string | undefined;
+  /** Immutable. Pod name. Pod is an independent part of infrastructure. Instance can only be connected to the assets (networks, volumes) allocated in the same pod. */
+  pod?: string | undefined;
+  /** Optional. Name of the KMS crypto key version used to encrypt the initial passwords. The key has to have ASYMMETRIC_DECRYPT purpose. Format is `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. */
+  kmsKeyVersion?: string | undefined;
+  /** Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** True if you enable hyperthreading for the server, otherwise false. The default value is false. */
+  hyperthreadingEnabled?: boolean | undefined;
+  /** Immutable. List of LUNs associated with this server. */
+  luns?: LunList | undefined;
+  /** Output only. The state of the server. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Immutable. The server type. [Available server types](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
+  machineType?: string | undefined;
   /** The OS image currently installed on the server. */
   osImage?: string | undefined;
+  /** Output only. Text field about info for logging in. */
+  loginInfo?: string | undefined;
+  /** Input only. List of Volumes to attach to this Instance on creation. This field won't be populated in Get/List responses. */
+  volumes?: VolumeList | undefined;
+  /** Immutable. The resource name of this `Instance`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/instances/{instance}` */
+  name?: string | undefined;
+  /** Output only. Update a time stamp. */
+  updateTime?: string | undefined;
+  /** Output only. True if the interactive serial console feature is enabled for the instance, false otherwise. The default value is false. */
+  interactiveSerialConsoleEnabled?: boolean | undefined;
   /** The workload profile for the instance. */
   workloadProfile?: InstanceWorkloadProfileEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsNetworksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface GetProjectsLocationsNfsSharesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsOsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the OS image. */
   name: string;
 }
 /** Operation System image. */
 export interface OSImage {
-  /** Output only. OS Image's unique name. */
-  name?: string | undefined;
-  /** Network templates that can be used with this OS Image. */
-  supportedNetworkTemplates?: StringList | undefined;
-  /** OS Image code. */
-  code?: string | undefined;
   /** Instance types this image is applicable to. [Available types](https://cloud.google.com/bare-metal/docs/bms-planning#server_configurations) */
   applicableInstanceTypes?: StringList | undefined;
+  /** OS Image code. */
+  code?: string | undefined;
+  /** Output only. OS Image's unique name. */
+  name?: string | undefined;
   /** OS Image description. */
   description?: string | undefined;
+  /** Network templates that can be used with this OS Image. */
+  supportedNetworkTemplates?: StringList | undefined;
 }
 export interface GetProjectsLocationsProvisioningConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the ProvisioningConfig. */
   name: string;
 }
 export interface GetProjectsLocationsVolumesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface GetProjectsLocationsVolumesLunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
 }
 export interface GetProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the snapshot. */
   name: string;
 }
 export interface ListNetworkUsageProjectsLocationsNetworksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value (project and location). */
   location: string;
 }
 /** Network with all used IP addresses. */
 export interface NetworkUsage {
-  /** All used IP addresses in this network. */
-  usedIps?: StringList | undefined;
   /** Network. */
   network?: Network | undefined;
+  /** All used IP addresses in this network. */
+  usedIps?: StringList | undefined;
 }
 export type NetworkUsageList = Array<NetworkUsage>;
 /** Response with Networks with IPs */
@@ -887,32 +977,36 @@ export interface ListNetworkUsageResponse {
   networks?: NetworkUsageList | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A token identifying a page of results from the server. */
+  pageToken?: string | undefined;
   /** Required. Parent value for ListInstancesRequest. */
   parent: string;
   /** List filter. */
   filter?: string | undefined;
-  /** A token identifying a page of results from the server. */
-  pageToken?: string | undefined;
   /** Requested page size. Server may return fewer items than requested. If unspecified, the server will pick an appropriate default. */
   pageSize?: number | undefined;
 }
@@ -927,80 +1021,88 @@ export interface ListInstancesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsNetworksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value for ListNetworksRequest. */
   parent: string;
-  /** A token identifying a page of results from the server. */
-  pageToken?: string | undefined;
   /** List filter. */
   filter?: string | undefined;
   /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** A token identifying a page of results from the server. */
+  pageToken?: string | undefined;
 }
 /** Response message containing the list of networks. */
 export interface ListNetworksResponse {
-  /** A token identifying a page of results from the server. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** The list of networks. */
   networks?: NetworkList | undefined;
+  /** A token identifying a page of results from the server. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsNfsSharesRequest {
-  /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent value for ListNfsSharesRequest. */
   parent: string;
   /** List filter. */
   filter?: string | undefined;
+  /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** A token identifying a page of results from the server. */
   pageToken?: string | undefined;
 }
 export type NfsShareList = Array<NfsShare>;
 /** Response message containing the list of NFS shares. */
 export interface ListNfsSharesResponse {
-  /** The list of NFS shares. */
-  nfsShares?: NfsShareList | undefined;
   /** A token identifying a page of results from the server. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of NFS shares. */
+  nfsShares?: NfsShareList | undefined;
 }
 export interface ListProjectsLocationsOsImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A token identifying a page of results from the server. */
+  pageToken?: string | undefined;
   /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. Notice that page_size field is not supported and won't be respected in the API request for now, will be updated when pagination is supported. */
   pageSize?: number | undefined;
   /** Required. Parent value for ListOSImagesRequest. */
   parent: string;
-  /** A token identifying a page of results from the server. */
-  pageToken?: string | undefined;
 }
 export type OSImageList = Array<OSImage>;
 /** Request for getting all available OS images. */
 export interface ListOSImagesResponse {
-  /** The OS images available. */
-  osImages?: OSImageList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The OS images available. */
+  osImages?: OSImageList | undefined;
 }
 export interface ListProjectsLocationsProvisioningQuotasRequest {
-  /** Required. Parent value for ListProvisioningQuotasRequest. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. Notice that page_size field is not supported and won't be respected in the API request for now, will be updated when pagination is supported. */
   pageSize?: number | undefined;
   /** A token identifying a page of results from the server. */
   pageToken?: string | undefined;
+  /** Required. Parent value for ListProvisioningQuotasRequest. */
+  parent: string;
 }
 /** A resource budget. */
 export interface InstanceQuota {
+  /** Instance type. Deprecated: use gcp_service. */
+  instanceType?: string | undefined;
   /** Location where the quota applies. */
   location?: string | undefined;
   /** Number of machines than can be created for the given location and instance_type. */
   availableMachineCount?: number | undefined;
-  /** Output only. The name of the instance quota. */
-  name?: string | undefined;
-  /** Instance type. Deprecated: use gcp_service. */
-  instanceType?: string | undefined;
   /** The gcp service of the provisioning quota. */
   gcpService?: string | undefined;
+  /** Output only. The name of the instance quota. */
+  name?: string | undefined;
 }
 export type ProvisioningQuotaAssetTypeEnum =
   | "ASSET_TYPE_UNSPECIFIED"
@@ -1011,38 +1113,40 @@ export type ProvisioningQuotaAssetTypeEnum =
 export interface ProvisioningQuota {
   /** Server count. */
   serverCount?: string | undefined;
-  /** Storage size (GB). */
-  storageGib?: string | undefined;
-  /** The available count of the provisioning quota. */
-  availableCount?: number | undefined;
   /** The gcp service of the provisioning quota. */
   gcpService?: string | undefined;
-  /** Network bandwidth, Gbps */
-  networkBandwidth?: string | undefined;
-  /** The specific location of the provisioining quota. */
-  location?: string | undefined;
   /** Output only. The name of the provisioning quota. */
   name?: string | undefined;
+  /** The available count of the provisioning quota. */
+  availableCount?: number | undefined;
   /** Instance quota. */
   instanceQuota?: InstanceQuota | undefined;
+  /** The specific location of the provisioining quota. */
+  location?: string | undefined;
+  /** Storage size (GB). */
+  storageGib?: string | undefined;
+  /** Network bandwidth, Gbps */
+  networkBandwidth?: string | undefined;
   /** The asset type of this provisioning quota. */
   assetType?: ProvisioningQuotaAssetTypeEnum | undefined;
 }
 export type ProvisioningQuotaList = Array<ProvisioningQuota>;
 /** Response message for the list of provisioning quotas. */
 export interface ListProvisioningQuotasResponse {
-  /** The provisioning quotas registered in this project. */
-  provisioningQuotas?: ProvisioningQuotaList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The provisioning quotas registered in this project. */
+  provisioningQuotas?: ProvisioningQuotaList | undefined;
 }
 export interface ListProjectsLocationsSshKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** Required. The parent containing the SSH keys. Currently, the only valid value for the location is "global". */
   parent: string;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
 }
 export type SSHKeyList = Array<SSHKey>;
 /** Message for response of ListSSHKeys. */
@@ -1053,14 +1157,16 @@ export interface ListSSHKeysResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsVolumesRequest {
-  /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results from the server. */
   pageToken?: string | undefined;
   /** Required. Parent value for ListVolumesRequest. */
   parent: string;
   /** List filter. */
   filter?: string | undefined;
+  /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 /** Response message containing the list of storage volumes. */
 export interface ListVolumesResponse {
@@ -1072,6 +1178,8 @@ export interface ListVolumesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsVolumesLunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results from the server. */
   pageToken?: string | undefined;
   /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
@@ -1081,39 +1189,43 @@ export interface ListProjectsLocationsVolumesLunsRequest {
 }
 /** Response message containing the list of storage volume luns. */
 export interface ListLunsResponse {
-  /** The list of luns. */
-  luns?: LunList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results from the server. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The list of luns. */
+  luns?: LunList | undefined;
 }
 export interface ListProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results from the server. */
   pageToken?: string | undefined;
-  /** Required. Parent value for ListVolumesRequest. */
-  parent: string;
   /** Requested page size. The server might return fewer items than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. Parent value for ListVolumesRequest. */
+  parent: string;
 }
 export type VolumeSnapshotList = Array<VolumeSnapshot>;
 /** Response message containing the list of volume snapshots. */
 export interface ListVolumeSnapshotsResponse {
-  /** A token identifying a page of results from the server. */
-  nextPageToken?: string | undefined;
-  /** The list of snapshots. */
-  volumeSnapshots?: VolumeSnapshotList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of snapshots. */
+  volumeSnapshots?: VolumeSnapshotList | undefined;
+  /** A token identifying a page of results from the server. */
+  nextPageToken?: string | undefined;
 }
 export interface LoadAuthInfoProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the server. */
   name: string;
 }
 /** User account provisioned for the customer. */
 export interface UserAccount {
   /** Encrypted initial password value. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** KMS CryptoKey Version used to encrypt the password. */
   kmsKeyVersion?: string | undefined;
 }
@@ -1126,18 +1238,24 @@ export interface LoadInstanceAuthInfoResponse {
   userAccounts?: UserAccountMap | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
-  /** Immutable. The resource name of this `Instance`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/instances/{instance}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. The currently supported fields are: `labels` `hyperthreading_enabled` `os_image` `ssh_keys` `kms_key_version` */
   updateMask?: string | undefined;
+  /** Immutable. The resource name of this `Instance`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/instances/{instance}` */
+  name: string;
 }
 export interface PatchProjectsLocationsNetworksRequest extends Omit<Network, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. The only currently supported fields are: `labels`, `reservations`, `vrf.vlan_attachments` */
   updateMask?: string | undefined;
   /** Output only. The resource name of this `Network`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/networks/{network}` */
   name: string;
 }
 export interface PatchProjectsLocationsNfsSharesRequest extends Omit<NfsShare, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. The only currently supported fields are: `labels` `allowed_clients` */
   updateMask?: string | undefined;
   /** Immutable. The name of the NFS share. */
@@ -1147,29 +1265,35 @@ export interface PatchProjectsLocationsProvisioningConfigsRequest extends Omit<
   ProvisioningConfig,
   "name" | "email"
 > {
-  /** Output only. The system-generated name of the provisioning config. This follows the UUID format. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Email provided to send a confirmation with provisioning config to. */
   email?: string | undefined;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The system-generated name of the provisioning config. This follows the UUID format. */
+  name: string;
 }
 export interface PatchProjectsLocationsVolumesRequest extends Omit<Volume, "name"> {
-  /** Output only. The resource name of this `Volume`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/volumes/{volume}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to update. The only currently supported fields are: 'labels' */
   updateMask?: string | undefined;
+  /** Output only. The resource name of this `Volume`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. Format: `projects/{project}/locations/{location}/volumes/{volume}` */
+  name: string;
 }
 /** Message requesting to perform reimage operation on a server. */
 export interface ReimageInstanceRequest {
-  /** Optional. Name of the KMS crypto key version used to encrypt the initial passwords. The key has to have ASYMMETRIC_DECRYPT purpose. Format is `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. */
-  kmsKeyVersion?: string | undefined;
-  /** Required. The OS image code of the image which will be used in the reimage operation. */
-  osImage?: string | undefined;
   /** Optional. List of SSH Keys used during reimaging an instance. */
   sshKeys?: StringList | undefined;
+  /** Required. The OS image code of the image which will be used in the reimage operation. */
+  osImage?: string | undefined;
+  /** Optional. Name of the KMS crypto key version used to encrypt the initial passwords. The key has to have ASYMMETRIC_DECRYPT purpose. Format is `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. */
+  kmsKeyVersion?: string | undefined;
 }
 export interface ReimageProjectsLocationsInstancesRequest extends ReimageInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the instance. Format: projects/{project}/locations/{location}/instances/{instance} */
   name: string;
 }
@@ -1179,6 +1303,8 @@ export interface RenameInstanceRequest {
   newInstanceId?: string | undefined;
 }
 export interface RenameProjectsLocationsInstancesRequest extends RenameInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the instance. Format: projects/{project}/locations/{location}/instances/{instance} */
   name: string;
 }
@@ -1188,6 +1314,8 @@ export interface RenameNetworkRequest {
   newNetworkId?: string | undefined;
 }
 export interface RenameProjectsLocationsNetworksRequest extends RenameNetworkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the network. Format: projects/{project}/locations/{location}/networks/{network} */
   name: string;
 }
@@ -1197,6 +1325,8 @@ export interface RenameNfsShareRequest {
   newNfsshareId?: string | undefined;
 }
 export interface RenameProjectsLocationsNfsSharesRequest extends RenameNfsShareRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the nfsshare. Format: projects/{project}/locations/{location}/nfsshares/{nfsshare} */
   name: string;
 }
@@ -1206,12 +1336,16 @@ export interface RenameVolumeRequest {
   newVolumeId?: string | undefined;
 }
 export interface RenameProjectsLocationsVolumesRequest extends RenameVolumeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` field is used to identify the volume. Format: projects/{project}/locations/{location}/volumes/{volume} */
   name: string;
 }
 /** Message requesting to reset a server. */
 export type ResetInstanceRequest = DisableHyperthreadingRequest;
 export interface ResetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Request body */
@@ -1223,12 +1357,16 @@ export interface ResizeVolumeRequest {
   sizeGib?: string | undefined;
 }
 export interface ResizeProjectsLocationsVolumesRequest extends ResizeVolumeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Volume to resize. */
   volume: string;
 }
 /** Message for restoring a volume snapshot. */
 export type RestoreVolumeSnapshotRequest = DisableHyperthreadingRequest;
 export interface RestoreVolumeSnapshotProjectsLocationsVolumesSnapshotsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the snapshot which will be used to restore its parent volume. */
   volumeSnapshot: string;
   /** Request body */
@@ -1237,6 +1375,8 @@ export interface RestoreVolumeSnapshotProjectsLocationsVolumesSnapshotsRequest {
 /** Message requesting to start a server. */
 export type StartInstanceRequest = DisableHyperthreadingRequest;
 export interface StartProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Request body */
@@ -1245,6 +1385,8 @@ export interface StartProjectsLocationsInstancesRequest {
 /** Message requesting to stop a server. */
 export type StopInstanceRequest = DisableHyperthreadingRequest;
 export interface StopProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
   /** Request body */
@@ -1258,6 +1400,8 @@ export interface SubmitProvisioningConfigRequest {
   email?: string | undefined;
 }
 export interface SubmitProjectsLocationsProvisioningConfigsRequest extends SubmitProvisioningConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project and location containing the ProvisioningConfig. */
   parent: string;
 }
@@ -2484,6 +2628,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2506,6 +2651,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2522,8 +2668,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          skipReboot: S.optional(S.Boolean),
           lun: S.optional(S.String),
+          skipReboot: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DetachLunRequest" });
     case 1:
@@ -2531,6 +2677,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(48, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instance: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2548,6 +2695,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2565,6 +2713,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2584,6 +2733,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2601,6 +2751,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2618,6 +2769,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2635,6 +2787,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2652,6 +2805,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2669,9 +2823,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(832, __c52, 0)),
+          displayName: S.optional(S.String),
           locationId: S.optional(S.String),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
           metadata: S.optional(__S(864, __c54, 0)),
         }),
       ).annotate({ identifier: "Location" });
@@ -2682,6 +2836,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2698,73 +2853,73 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bandwidthGbps: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "QosPolicy" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          peerVlanId: S.optional(S.String),
-          id: S.optional(S.String),
-          routerIp: S.optional(S.String),
-          peerIp: S.optional(S.String),
-          qosPolicy: S.optional(__S(208, __c13, 0)),
-          interconnectAttachment: S.optional(S.String),
-          pairingKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VlanAttachment" });
-    case 2:
-      return S.Array(__S(209, __c13, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          qosPolicy: S.optional(__S(208, __c13, 0)),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          vlanAttachments: S.optional(__S(210, __c13, 2)),
-        }),
-      ).annotate({ identifier: "VRF" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ipAddress: S.optional(S.String),
-          defaultGateway: S.optional(S.Boolean),
-          logicalInterface: S.optional(S.String),
-          instance: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NetworkMountPoint" });
-    case 5:
-      return S.Array(__S(212, __c13, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           note: S.optional(S.String),
           startAddress: S.optional(S.String),
           endAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkAddressReservation" });
+    case 1:
+      return S.Array(__S(208, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          defaultGateway: S.optional(S.Boolean),
+          instance: S.optional(S.String),
+          logicalInterface: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkMountPoint" });
+    case 3:
+      return S.Array(__S(210, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bandwidthGbps: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QosPolicy" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          interconnectAttachment: S.optional(S.String),
+          peerVlanId: S.optional(S.String),
+          routerIp: S.optional(S.String),
+          pairingKey: S.optional(S.String),
+          peerIp: S.optional(S.String),
+          qosPolicy: S.optional(__S(212, __c13, 4)),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VlanAttachment" });
+    case 6:
+      return S.Array(__S(213, __c13, 5));
     case 7:
-      return S.Array(__S(214, __c13, 6));
+      return S.suspend(() =>
+        S.Struct({
+          qosPolicy: S.optional(__S(212, __c13, 4)),
+          vlanAttachments: S.optional(__S(214, __c13, 6)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VRF" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          jumboFramesEnabled: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          vrf: S.optional(__S(211, __c13, 3)),
-          mountPoints: S.optional(__S(213, __c13, 5)),
-          type: S.optional(S.String),
-          pod: S.optional(S.String),
-          cidr: S.optional(S.String),
-          gatewayIp: S.optional(S.String),
-          vlanId: S.optional(S.String),
-          vrfAttachment: S.optional(S.String),
-          servicesCidr: S.optional(S.String),
-          reservations: S.optional(__S(215, __c13, 7)),
-          macAddress: S.optional(__S(1024, __c64, 0)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(832, __c52, 0)),
-          id: S.optional(S.String),
           ipAddress: S.optional(S.String),
+          reservations: S.optional(__S(209, __c13, 1)),
+          gatewayIp: S.optional(S.String),
+          jumboFramesEnabled: S.optional(S.Boolean),
+          pod: S.optional(S.String),
+          mountPoints: S.optional(__S(211, __c13, 3)),
+          type: S.optional(S.String),
+          servicesCidr: S.optional(S.String),
+          macAddress: S.optional(__S(1024, __c64, 0)),
+          vrfAttachment: S.optional(S.String),
+          id: S.optional(S.String),
+          cidr: S.optional(S.String),
+          labels: S.optional(__S(832, __c52, 0)),
+          vrf: S.optional(__S(215, __c13, 7)),
+          name: S.optional(S.String),
+          vlanId: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Network" });
   }
@@ -2774,39 +2929,39 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reservedSpaceUsedPercent: S.optional(S.Number),
           reservedSpaceRemainingGib: S.optional(S.String),
           reservedSpaceGib: S.optional(S.String),
           reservedSpacePercent: S.optional(S.Number),
+          reservedSpaceUsedPercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SnapshotReservationDetail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bootVolume: S.optional(S.Boolean),
-          emergencySizeGib: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          originallyRequestedSizeGib: S.optional(S.String),
-          protocol: S.optional(S.String),
-          remainingSpaceGib: S.optional(S.String),
-          instances: S.optional(__S(1024, __c64, 0)),
-          pod: S.optional(S.String),
-          autoGrownSizeGib: S.optional(S.String),
-          state: S.optional(S.String),
-          performanceTier: S.optional(S.String),
-          storageType: S.optional(S.String),
-          requestedSizeGib: S.optional(S.String),
-          snapshotReservationDetail: S.optional(__S(224, __c14, 0)),
           notes: S.optional(S.String),
-          labels: S.optional(__S(832, __c52, 0)),
-          snapshotEnabled: S.optional(S.Boolean),
+          originallyRequestedSizeGib: S.optional(S.String),
+          name: S.optional(S.String),
+          performanceTier: S.optional(S.String),
+          instances: S.optional(__S(1024, __c64, 0)),
           attached: S.optional(S.Boolean),
           snapshotAutoDeleteBehavior: S.optional(S.String),
-          maxSizeGib: S.optional(S.String),
-          workloadProfile: S.optional(S.String),
           id: S.optional(S.String),
+          state: S.optional(S.String),
+          maxSizeGib: S.optional(S.String),
           currentSizeGib: S.optional(S.String),
-          name: S.optional(S.String),
+          autoGrownSizeGib: S.optional(S.String),
+          protocol: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          bootVolume: S.optional(S.Boolean),
+          workloadProfile: S.optional(S.String),
+          snapshotReservationDetail: S.optional(__S(224, __c14, 0)),
+          emergencySizeGib: S.optional(S.String),
+          snapshotEnabled: S.optional(S.Boolean),
+          remainingSpaceGib: S.optional(S.String),
+          storageType: S.optional(S.String),
+          labels: S.optional(__S(832, __c52, 0)),
+          pod: S.optional(S.String),
+          requestedSizeGib: S.optional(S.String),
         }),
       ).annotate({ identifier: "Volume" });
   }
@@ -2816,18 +2971,18 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          wwid: S.optional(S.String),
-          bootLun: S.optional(S.Boolean),
-          expireTime: S.optional(S.String),
-          storageType: S.optional(S.String),
-          shareable: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          instances: S.optional(__S(1024, __c64, 0)),
-          state: S.optional(S.String),
           id: S.optional(S.String),
-          storageVolume: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          shareable: S.optional(S.Boolean),
           multiprotocolType: S.optional(S.String),
+          storageType: S.optional(S.String),
+          state: S.optional(S.String),
+          bootLun: S.optional(S.Boolean),
+          instances: S.optional(__S(1024, __c64, 0)),
+          storageVolume: S.optional(S.String),
+          wwid: S.optional(S.String),
+          name: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          sizeGb: S.optional(S.String),
         }),
       ).annotate({ identifier: "Lun" });
   }
@@ -2855,26 +3010,26 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          firmwareVersion: S.optional(S.String),
-          hyperthreadingEnabled: S.optional(S.Boolean),
-          logicalInterfaces: S.optional(__S(1043, __c65, 3)),
-          machineType: S.optional(S.String),
           networkTemplate: S.optional(S.String),
-          luns: S.optional(__S(288, __c18, 0)),
-          pod: S.optional(S.String),
+          logicalInterfaces: S.optional(__S(1043, __c65, 3)),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          loginInfo: S.optional(S.String),
-          labels: S.optional(__S(832, __c52, 0)),
-          updateTime: S.optional(S.String),
-          volumes: S.optional(__S(272, __c17, 0)),
-          kmsKeyVersion: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          interactiveSerialConsoleEnabled: S.optional(S.Boolean),
-          sshKeys: S.optional(__S(1024, __c64, 0)),
           networks: S.optional(__S(256, __c16, 0)),
+          id: S.optional(S.String),
+          sshKeys: S.optional(__S(1024, __c64, 0)),
+          firmwareVersion: S.optional(S.String),
+          pod: S.optional(S.String),
+          kmsKeyVersion: S.optional(S.String),
+          labels: S.optional(__S(832, __c52, 0)),
+          hyperthreadingEnabled: S.optional(S.Boolean),
+          luns: S.optional(__S(288, __c18, 0)),
+          state: S.optional(S.String),
+          machineType: S.optional(S.String),
           osImage: S.optional(S.String),
+          loginInfo: S.optional(S.String),
+          volumes: S.optional(__S(272, __c17, 0)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          interactiveSerialConsoleEnabled: S.optional(S.Boolean),
           workloadProfile: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
@@ -2885,6 +3040,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2901,6 +3057,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2917,6 +3074,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2933,6 +3091,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2949,11 +3108,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          supportedNetworkTemplates: S.optional(__S(1024, __c64, 0)),
-          code: S.optional(S.String),
           applicableInstanceTypes: S.optional(__S(1024, __c64, 0)),
+          code: S.optional(S.String),
+          name: S.optional(S.String),
           description: S.optional(S.String),
+          supportedNetworkTemplates: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "OSImage" });
   }
@@ -2963,6 +3122,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2979,6 +3139,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2995,6 +3156,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3011,6 +3173,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3027,6 +3190,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3039,8 +3203,8 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          usedIps: S.optional(__S(1024, __c64, 0)),
           network: S.optional(__S(216, __c13, 8)),
+          usedIps: S.optional(__S(1024, __c64, 0)),
         }),
       ).annotate({ identifier: "NetworkUsage" });
     case 2:
@@ -3058,11 +3222,12 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1024, __c64, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3076,8 +3241,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(481, __c30, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(481, __c30, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3087,9 +3252,10 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3116,10 +3282,11 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3131,9 +3298,9 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1024, __c64, 0)),
           networks: S.optional(__S(256, __c16, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNetworksResponse" });
   }
@@ -3143,9 +3310,10 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3160,9 +3328,9 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nfsShares: S.optional(__S(529, __c33, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1024, __c64, 0)),
+          nfsShares: S.optional(__S(529, __c33, 1)),
         }),
       ).annotate({ identifier: "ListNfsSharesResponse" });
   }
@@ -3172,9 +3340,10 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3188,8 +3357,8 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          osImages: S.optional(__S(545, __c34, 1)),
           nextPageToken: S.optional(S.String),
+          osImages: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "ListOSImagesResponse" });
   }
@@ -3199,9 +3368,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3213,24 +3383,24 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          instanceType: S.optional(S.String),
           location: S.optional(S.String),
           availableMachineCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          instanceType: S.optional(S.String),
           gcpService: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceQuota" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           serverCount: S.optional(S.String),
-          storageGib: S.optional(S.String),
-          availableCount: S.optional(S.Number),
           gcpService: S.optional(S.String),
-          networkBandwidth: S.optional(S.String),
-          location: S.optional(S.String),
           name: S.optional(S.String),
+          availableCount: S.optional(S.Number),
           instanceQuota: S.optional(__S(561, __c35, 1)),
+          location: S.optional(S.String),
+          storageGib: S.optional(S.String),
+          networkBandwidth: S.optional(S.String),
           assetType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProvisioningQuota" });
@@ -3239,8 +3409,8 @@ function __c35(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          provisioningQuotas: S.optional(__S(563, __c35, 3)),
           nextPageToken: S.optional(S.String),
+          provisioningQuotas: S.optional(__S(563, __c35, 3)),
         }),
       ).annotate({ identifier: "ListProvisioningQuotasResponse" });
   }
@@ -3250,9 +3420,10 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3281,10 +3452,11 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3308,6 +3480,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3322,9 +3495,9 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          luns: S.optional(__S(288, __c18, 0)),
-          unreachable: S.optional(__S(1024, __c64, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1024, __c64, 0)),
+          luns: S.optional(__S(288, __c18, 0)),
         }),
       ).annotate({ identifier: "ListLunsResponse" });
   }
@@ -3334,9 +3507,10 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3350,9 +3524,9 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          volumeSnapshots: S.optional(__S(641, __c40, 1)),
           unreachable: S.optional(__S(1024, __c64, 0)),
+          volumeSnapshots: S.optional(__S(641, __c40, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVolumeSnapshotsResponse" });
   }
@@ -3362,6 +3536,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3396,8 +3571,9 @@ function __c42(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3416,6 +3592,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(216, __c13, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3436,6 +3613,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(850, __c53, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3456,9 +3634,10 @@ function __c45(j: number): any {
         S.Extend(
           __S(1069, __c66, 13),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             email: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3477,8 +3656,9 @@ function __c46(j: number): any {
         S.Extend(
           __S(225, __c14, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3495,9 +3675,9 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kmsKeyVersion: S.optional(S.String),
-          osImage: S.optional(S.String),
           sshKeys: S.optional(__S(1024, __c64, 0)),
+          osImage: S.optional(S.String),
+          kmsKeyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReimageInstanceRequest" });
     case 1:
@@ -3505,6 +3685,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(752, __c47, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3530,6 +3711,7 @@ function __c48(j: number): any {
         S.Extend(
           __S(768, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3555,6 +3737,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(784, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3580,6 +3763,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(800, __c50, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3599,6 +3783,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(850, __c53, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3622,14 +3807,14 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          noRootSquash: S.optional(S.Boolean),
           nfsPath: S.optional(S.String),
-          allowDev: S.optional(S.Boolean),
           mountPermissions: S.optional(S.String),
-          network: S.optional(S.String),
-          allowSuid: S.optional(S.Boolean),
-          allowedClientsCidr: S.optional(S.String),
           shareIp: S.optional(S.String),
+          allowedClientsCidr: S.optional(S.String),
+          noRootSquash: S.optional(S.Boolean),
+          allowSuid: S.optional(S.Boolean),
+          allowDev: S.optional(S.Boolean),
+          network: S.optional(S.String),
         }),
       ).annotate({ identifier: "AllowedClient" });
     case 1:
@@ -3637,16 +3822,16 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
           allowedClients: S.optional(__S(849, __c53, 1)),
-          id: S.optional(S.String),
-          labels: S.optional(__S(832, __c52, 0)),
           nfsShareId: S.optional(S.String),
           pod: S.optional(S.String),
-          storageType: S.optional(S.String),
+          requestedSizeGib: S.optional(S.String),
           volume: S.optional(S.String),
           name: S.optional(S.String),
-          state: S.optional(S.String),
-          requestedSizeGib: S.optional(S.String),
+          storageType: S.optional(S.String),
+          id: S.optional(S.String),
+          labels: S.optional(__S(832, __c52, 0)),
         }),
       ).annotate({ identifier: "NfsShare" });
   }
@@ -3664,9 +3849,9 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
           details: S.optional(__S(880, __c55, 0)),
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
@@ -3674,9 +3859,9 @@ function __c55(j: number): any {
         S.Struct({
           response: S.optional(__S(864, __c54, 0)),
           error: S.optional(__S(881, __c55, 1)),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(864, __c54, 0)),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3694,6 +3879,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(896, __c56, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3711,6 +3897,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3736,6 +3923,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(928, __c58, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             volume: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3753,6 +3941,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           volumeSnapshot: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3770,6 +3959,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3787,6 +3977,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(16, __c1, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3813,6 +4004,7 @@ function __c62(j: number): any {
         S.Extend(
           __S(992, __c62, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3838,6 +4030,7 @@ function __c63(j: number): any {
         S.Extend(
           __S(1069, __c66, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             email: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3864,9 +4057,9 @@ function __c65(j: number): any {
         S.Struct({
           defaultGateway: S.optional(S.Boolean),
           id: S.optional(S.String),
+          ipAddress: S.optional(S.String),
           network: S.optional(S.String),
           networkType: S.optional(S.String),
-          ipAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogicalNetworkInterface" });
     case 1:
@@ -3874,8 +4067,8 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          interfaceIndex: S.optional(S.Number),
           logicalNetworkInterfaces: S.optional(__S(1041, __c65, 1)),
+          interfaceIndex: S.optional(S.Number),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudBaremetalsolutionV2LogicalInterface" });
@@ -3888,32 +4081,74 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          pairingKey: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
+          quantity: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "IntakeVlanAttachment" });
+      ).annotate({ identifier: "LunRange" });
     case 1:
       return S.Array(__S(1056, __c66, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          vlanAttachments: S.optional(__S(1057, __c66, 1)),
-          vlanSameProject: S.optional(S.Boolean),
-          userNote: S.optional(S.String),
-          serviceCidr: S.optional(S.String),
+          networkId: S.optional(S.String),
+          allowSuid: S.optional(S.Boolean),
+          permissions: S.optional(S.String),
+          allowDev: S.optional(S.Boolean),
+          machineId: S.optional(S.String),
           cidr: S.optional(S.String),
-          type: S.optional(S.String),
-          jumboFramesEnabled: S.optional(S.Boolean),
-          gcpService: S.optional(S.String),
-          id: S.optional(S.String),
-          bandwidth: S.optional(S.String),
-          vrf: S.optional(S.String),
+          noRootSquash: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "NetworkConfig" });
+      ).annotate({ identifier: "NfsExport" });
     case 3:
       return S.Array(__S(1058, __c66, 2));
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          lunRanges: S.optional(__S(1057, __c66, 1)),
+          gcpService: S.optional(S.String),
+          type: S.optional(S.String),
+          performanceTier: S.optional(S.String),
+          machineIds: S.optional(__S(1024, __c64, 0)),
+          snapshotsEnabled: S.optional(S.Boolean),
+          protocol: S.optional(S.String),
+          name: S.optional(S.String),
+          nfsExports: S.optional(__S(1059, __c66, 3)),
+          userNote: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "VolumeConfig" });
+    case 5:
+      return S.Array(__S(1060, __c66, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          pairingKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IntakeVlanAttachment" });
+    case 7:
+      return S.Array(__S(1062, __c66, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          serviceCidr: S.optional(S.String),
+          name: S.optional(S.String),
+          vlanSameProject: S.optional(S.Boolean),
+          jumboFramesEnabled: S.optional(S.Boolean),
+          vrf: S.optional(S.String),
+          bandwidth: S.optional(S.String),
+          userNote: S.optional(S.String),
+          gcpService: S.optional(S.String),
+          cidr: S.optional(S.String),
+          id: S.optional(S.String),
+          vlanAttachments: S.optional(__S(1063, __c66, 7)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkConfig" });
+    case 9:
+      return S.Array(__S(1064, __c66, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           existingNetworkId: S.optional(S.String),
@@ -3921,87 +4156,45 @@ function __c66(j: number): any {
           address: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkAddress" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          networkTemplate: S.optional(S.String),
-          userNote: S.optional(S.String),
-          privateNetwork: S.optional(__S(1060, __c66, 4)),
-          hyperthreading: S.optional(S.Boolean),
-          sshKeyNames: S.optional(__S(1024, __c64, 0)),
-          id: S.optional(S.String),
-          networkConfig: S.optional(S.String),
-          osImage: S.optional(S.String),
-          clientNetwork: S.optional(__S(1060, __c66, 4)),
-          logicalInterfaces: S.optional(__S(1043, __c65, 3)),
-          accountNetworksEnabled: S.optional(S.Boolean),
-          instanceType: S.optional(S.String),
-          kmsKeyVersion: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstanceConfig" });
-    case 6:
-      return S.Array(__S(1061, __c66, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cidr: S.optional(S.String),
-          networkId: S.optional(S.String),
-          permissions: S.optional(S.String),
-          allowSuid: S.optional(S.Boolean),
-          noRootSquash: S.optional(S.Boolean),
-          allowDev: S.optional(S.Boolean),
-          machineId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NfsExport" });
-    case 8:
-      return S.Array(__S(1063, __c66, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          quantity: S.optional(S.Number),
-          sizeGb: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LunRange" });
-    case 10:
-      return S.Array(__S(1065, __c66, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          protocol: S.optional(S.String),
+          instanceType: S.optional(S.String),
+          networkTemplate: S.optional(S.String),
+          hyperthreading: S.optional(S.Boolean),
+          privateNetwork: S.optional(__S(1066, __c66, 10)),
           userNote: S.optional(S.String),
-          snapshotsEnabled: S.optional(S.Boolean),
-          machineIds: S.optional(__S(1024, __c64, 0)),
+          logicalInterfaces: S.optional(__S(1043, __c65, 3)),
+          clientNetwork: S.optional(__S(1066, __c66, 10)),
+          accountNetworksEnabled: S.optional(S.Boolean),
           id: S.optional(S.String),
-          type: S.optional(S.String),
-          nfsExports: S.optional(__S(1064, __c66, 8)),
-          performanceTier: S.optional(S.String),
-          lunRanges: S.optional(__S(1066, __c66, 10)),
-          sizeGb: S.optional(S.Number),
-          gcpService: S.optional(S.String),
+          networkConfig: S.optional(S.String),
+          kmsKeyVersion: S.optional(S.String),
+          sshKeyNames: S.optional(__S(1024, __c64, 0)),
+          osImage: S.optional(S.String),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeConfig" });
+      ).annotate({ identifier: "InstanceConfig" });
     case 12:
       return S.Array(__S(1067, __c66, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          vpcScEnabled: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          handoverServiceAccount: S.optional(S.String),
-          location: S.optional(S.String),
-          cloudConsoleUri: S.optional(S.String),
-          ticketId: S.optional(S.String),
-          networks: S.optional(__S(1059, __c66, 3)),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          customId: S.optional(S.String),
           statusMessage: S.optional(S.String),
-          instances: S.optional(__S(1062, __c66, 6)),
           pod: S.optional(S.String),
+          location: S.optional(S.String),
+          volumes: S.optional(__S(1061, __c66, 5)),
+          cloudConsoleUri: S.optional(S.String),
+          name: S.optional(S.String),
+          ticketId: S.optional(S.String),
+          customId: S.optional(S.String),
+          networks: S.optional(__S(1065, __c66, 9)),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          vpcScEnabled: S.optional(S.Boolean),
+          instances: S.optional(__S(1068, __c66, 12)),
           email: S.optional(S.String),
-          volumes: S.optional(__S(1068, __c66, 12)),
+          handoverServiceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProvisioningConfig" });
   }
@@ -4013,8 +4206,9 @@ function __c67(j: number): any {
         S.Extend(
           __S(1088, __c68, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             sshKeyId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4031,8 +4225,8 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publicKey: S.optional(S.String),
           name: S.optional(S.String),
+          publicKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "SSHKey" });
   }
@@ -4044,6 +4238,7 @@ function __c69(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4061,12 +4256,12 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
-          storageVolume: S.optional(S.String),
-          id: S.optional(S.String),
-          description: S.optional(S.String),
           type: S.optional(S.String),
+          id: S.optional(S.String),
+          storageVolume: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VolumeSnapshot" });
   }
@@ -4076,6 +4271,7 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

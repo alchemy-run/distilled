@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,25 +57,28 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type ExportProjectExportImportRequestServiceIdsList = Array<string>;
 export interface ExportProjectExportImportRequest {
   projectId: string;
   serviceIds?: ExportProjectExportImportRequestServiceIdsList | undefined;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
 }
 export type ExportProjectExportImportResponse = unknown;
 export interface ImportProjectExportImportRequest {
   bundle: string;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
   serverId?: string | undefined;
 }
 export type ImportProjectExportImportResponse = unknown;
 export interface ImportProjectExportImportPreviewRequest {
   bundle: string;
-  passphrase: string | Redacted.Redacted<string>;
+  passphrase: Redacted.Redacted<string>;
 }
 export type ImportProjectExportImportPreviewResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {

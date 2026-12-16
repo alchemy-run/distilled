@@ -22,6 +22,7 @@
  * `scripts/generate.ts` then compiles the models. Patches, when added, live
  * in `patches/<name>/*.json` and apply here via `runOpenApiConvert`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import {

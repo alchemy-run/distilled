@@ -328,7 +328,7 @@ export interface ClickhouseConfigExternalDictionaryMysqlSourceReplica {
   /** Name of the MySQL database user. If a user is not specified for a replica, ClickHouse uses the user specified for the source. */
   user?: string | undefined;
   /** Password of the MySQL database user. If a password is not specified for a replica, ClickHouse uses the password specified for the source. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConfigExternalDictionaryMysqlSourceReplicaList =
   Array<ClickhouseConfigExternalDictionaryMysqlSourceReplica>;
@@ -342,7 +342,7 @@ export interface ClickhouseConfigExternalDictionaryMysqlSource {
   /** Name of the user for replicas of the dictionary source. */
   user?: string | undefined;
   /** Password of the user for replicas of the dictionary source. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** List of MySQL replicas of the database used as dictionary source. */
   replicas?: ClickhouseConfigExternalDictionaryMysqlSourceReplicaList | undefined;
   /** Selection criteria for the data in the specified MySQL table. */
@@ -366,7 +366,7 @@ export interface ClickhouseConfigExternalDictionaryClickhouseSource {
   /** Name of the ClickHouse database user. */
   user?: string | undefined;
   /** Password of the ClickHouse database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Selection criteria for the data in the specified ClickHouse table. */
   where?: string | undefined;
   /** Determines whether to use TLS for connection. */
@@ -384,7 +384,7 @@ export interface ClickhouseConfigExternalDictionaryMongodbSource {
   /** Name of the MongoDB database user. */
   user?: string | undefined;
   /** Password of the MongoDB database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Dictionary source options. */
   options?: string | undefined;
 }
@@ -409,7 +409,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSource {
   /** Name of the PostrgreSQL database user. */
   user?: string | undefined;
   /** Password of the PostrgreSQL database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Query for checking the dictionary status, to pull only updated data. */
   invalidateQuery?: string | undefined;
   /** Mode of SSL TCP/IP connection to the PostgreSQL host. */
@@ -425,7 +425,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica {
   /** PostgreSQL user for the replica. Inherits the source user when omitted. */
   user?: string | undefined;
   /** PostgreSQL password for the replica. Inherits the source password when omitted. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConfigExternalDictionaryPostgresqlSourceV2ReplicaList =
   Array<ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica>;
@@ -450,7 +450,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2 {
   /** Default PostgreSQL user for replicas. */
   user?: string | undefined;
   /** Password of the PostgreSQL database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Query for checking the dictionary status, to pull only updated data. */
   invalidateQuery?: string | undefined;
   /** Mode of SSL TCP/IP connection to the PostgreSQL host. */
@@ -469,7 +469,7 @@ export interface ClickhouseConfigExternalDictionaryYtSourceV2 {
   /** Cypress path to the YTsaurus table used as the dictionary source. */
   cypressPath?: string | undefined;
   /** OAuth token for accessing YTsaurus. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
 }
 /** External dictionary configuration. */
 export interface ClickhouseConfigExternalDictionary {
@@ -590,7 +590,7 @@ export interface ClickhouseConfigKafka {
   /** SASL username for use with the PLAIN and SASL-SCRAM mechanisms. */
   saslUsername?: string | undefined;
   /** SASL password for use with the PLAIN and SASL-SCRAM mechanisms. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Enable OpenSSL's builtin broker (server) certificate verification. Default value: **true**. */
   enableSslCertificateVerification?: boolean | undefined;
   /** Maximum allowed time between calls to consume messages for high-level consumers. If this interval is exceeded the consumer is considered failed and the group will rebalance in order to reassign the partitions to another consumer group member. Default value: **300000** (5 minutes). */
@@ -618,7 +618,7 @@ export interface ClickhouseConfigRabbitmq {
   /** RabbitMQ username. */
   username?: string | undefined;
   /** RabbitMQ password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** RabbitMQ virtual host. */
   vhost?: string | undefined;
 }
@@ -1572,7 +1572,7 @@ export interface ConfigSpec {
   /** Whether user management through SQL commands is enabled. */
   sqlUserManagement?: boolean | undefined;
   /** Password for user 'admin' that has SQL user management access. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Whether cluster should use embedded Keeper instead of Zookeeper */
   embeddedKeeper?: boolean | undefined;
   /** Retain period of automatically created backup in days */
@@ -1636,9 +1636,9 @@ export interface UserSpec {
   /** User name. */
   name?: string | undefined;
   /** User password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Enable or disable password generation using Connection Manager. Default value: **false**. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Set of permissions to grant to the user. If not set, it's granted permissions to access all databases. */
   permissions?: PermissionList | undefined;
   /** User settings */
@@ -1804,7 +1804,7 @@ export interface ExternalShardReplica {
   /** Name of the user to authenticate with on the external replica. */
   user?: string | undefined;
   /** Password of the user to authenticate with on the external replica. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. The replica with the lowest priority value is preferred when establishing a connection. */
   priority?: string | undefined;
 }
@@ -2936,7 +2936,7 @@ export interface UpdateShardGroupSpecExternalShardReplica {
   /** Name of the user to authenticate with on the external replica. */
   user?: string | undefined;
   /** Password of the user to authenticate with on the external replica. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. */
   priority?: string | undefined;
 }

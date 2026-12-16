@@ -47,6 +47,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | PeopleBatchConflictError
     | UnprocessableEntityErrorObject
@@ -55,6 +57,7 @@ export class Conflict
     | ConflictErrorObject
     | NotFoundErrorObject
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +73,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenErrorObject | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +92,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: NotFoundErrorObject | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -108,12 +117,15 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | UnprocessableEntityErrorObject
     | NotFoundErrorObject
     | PayrollBlockersError
     | Error422BodyList
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type BulkReportCustomReportItemColumnsItem =
@@ -530,7 +542,7 @@ export type ContractorMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface ContractorMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: ContractorMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -3355,13 +3367,13 @@ export interface CreatePartnerManagedCompanyRequest {
 /** Object returned when creating a partner managed company */
 export interface PartnerManagedCompany {
   /** Access token that can be used for OAuth access to the account. Access tokens expire 2 hours after they are issued. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Gusto's UUID for the company */
   company_uuid?: string | undefined;
   /** Time of access_token expiration in seconds */
   expires_in?: number | undefined;
   /** Refresh token that can be exchanged for a new access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** The type of entity to act on. */
 export type CreatePayrollBatchRequestBatchItemEntityType = "payroll";
@@ -3512,7 +3524,7 @@ export interface CreatePlaidProcessorTokenRequest {
   /** The owner type of the bank account */
   owner_type: CreatePlaidProcessorTokenRequestOwnerType | (string & {});
   /** The Plaid processor token */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
 }
 export interface CreateProvisionRequestCompanyAddressesItem {
   city?: string | undefined;
@@ -4927,7 +4939,7 @@ export type ShowEmployeesItemMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface ShowEmployeesItemMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: ShowEmployeesItemMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -7056,7 +7068,7 @@ export type EmployeeMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface EmployeeMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: EmployeeMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -8973,12 +8985,12 @@ export interface OauthAccessTokenRequestBodyCase0 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase0GrantType;
   /** The redirect URI you set up via the Developer Portal */
   redirect_uri?: string | undefined;
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 /** Set system_access to create a system access token, refresh_token to refresh an existing token */
 export type OauthAccessTokenRequestBodyCase1GrantType = "system_access";
@@ -8986,7 +8998,7 @@ export interface OauthAccessTokenRequestBodyCase1 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase1GrantType;
 }
@@ -8998,25 +9010,25 @@ export interface OauthAccessTokenRequest {
 }
 export interface CreateTokenAuthentication {
   /** A new access token that can be used for subsequent authenticated requests */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Datetime for when the new access token is created. */
   created_at: number;
   /** The TTL of this token. After this amount of time, you must hit the refresh token endpoint to continue making authenticated requests. */
   expires_in: number;
   /** A token that must be passed to the refresh token endpoint to get a new authenticated token. Only present when refresh token is provided. */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The literal string 'Bearer' */
   token_type: string;
 }
 export interface RefreshTokenAuthentication {
   /** A new access token that can be used for subsequent authenticated requests */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Datetime for when the new access token is created. */
   created_at: number;
   /** The TTL of this token. After this amount of time, you must hit the refresh token endpoint to continue making authenticated requests. */
   expires_in: number;
   /** A token that must be passed to the refresh token endpoint to get a new authenticated token. Only present when refresh token is provided. */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The literal string 'Bearer' */
   token_type: string;
   /** All of the scopes for which the access token provides access. */
@@ -11216,7 +11228,7 @@ export interface PutV1VerifyWebhookSubscriptionUuidRequest {
   /** The webhook subscription UUID. */
   webhook_subscription_uuid: string;
   /** The verification token received at the webhook subscription URL. */
-  verification_token: string | Redacted.Redacted<string>;
+  verification_token: Redacted.Redacted<string>;
 }
 export type PutWebhookSubscriptionUuidRequestSubscriptionTypesItem =
   | "BankAccount"
@@ -11277,9 +11289,9 @@ export interface RevokeAccessTokenRequest {
   /** Your client id */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The access token that will be revoked. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeAccessTokenResponse {}
 /** Payment method for the employee */

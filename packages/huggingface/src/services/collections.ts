@@ -42,7 +42,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AddItemRequestItemType =
@@ -271,6 +274,7 @@ export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemProvider
 export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -1137,6 +1141,7 @@ export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemPr
 export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -2050,6 +2055,7 @@ export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersIte
 export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -2931,6 +2937,7 @@ export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemPr
 export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -3788,6 +3795,7 @@ export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProviders
 export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -4703,6 +4711,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceP
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -5689,6 +5698,7 @@ export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvider
 export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -6627,6 +6637,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferencePr
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"

@@ -46,6 +46,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body2
     | Error400Body3
@@ -53,6 +55,7 @@ export class BadRequest
     | Error400Body5
     | Error400Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -68,7 +71,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -89,7 +95,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body2 | Error403Body | Error403Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -110,7 +119,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body2 | Error404Body3 | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateApiKeyRequest {
@@ -123,11 +135,11 @@ export interface CreateApiKeyRequest {
 }
 export interface CreateApiKeyResponseApiKey {
   /** Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. Use it in `/api-keys/{id}` paths. It does not change when the key is rotated. */
   publicId?: string | undefined;
   /** The API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Name of the API key */
   name?: string | undefined;
   /** Rate limit in requests per second */
@@ -136,7 +148,7 @@ export interface CreateApiKeyResponseApiKey {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
-  /** Team ID this key belongs to */
+  /** ID of the team the API key belongs to. */
   teamId?: string | undefined;
   /** User ID who created this key */
   userId?: string | undefined;
@@ -159,7 +171,7 @@ export interface GetApiKeyRequest {
 }
 export interface GetApiKeyResponseApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -169,7 +181,10 @@ export interface GetApiKeyResponseApiKey {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
+  /** ID of the team the API key belongs to. */
   teamId?: string | undefined;
+  /** Name of the team the API key belongs to. */
+  teamName?: string | undefined;
   createdAt?: string | undefined;
   /** When the secret replaced by the last rotation stops working, or null if it no longer works. */
   previousSecretExpiresAt?: string | null | undefined;
@@ -215,11 +230,13 @@ export interface GetApiKeyUsageResponse {
   /** The key's `publicId`, its stable identifier. */
   id?: string | undefined;
   /** The API key's secret, kept for backward compatibility. Despite the field name it is not an identifier; use `id` to identify the key. */
-  api_key_id?: string | Redacted.Redacted<string> | undefined;
+  api_key_id?: Redacted.Redacted<string> | undefined;
   /** The name of the API key */
   api_key_name?: string | null | undefined;
-  /** The team ID this key belongs to */
+  /** ID of the team the API key belongs to. */
   team_id?: string | undefined;
+  /** Name of the team the API key belongs to. */
+  team_name?: string | undefined;
   period?: GetApiKeyUsageResponsePeriod | undefined;
   /** Total cost in USD for the period */
   total_cost_usd?: number | undefined;
@@ -254,7 +271,7 @@ export interface ListApiKeysRequest {
 }
 export interface ListApiKeysResponseBodyCase0ApiKeysItem {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -264,6 +281,10 @@ export interface ListApiKeysResponseBodyCase0ApiKeysItem {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
+  /** ID of the team the API key belongs to. */
+  teamId?: string | undefined;
+  /** Name of the team the API key belongs to. */
+  teamName?: string | undefined;
   /** When the secret replaced by the last rotation stops working, or null if it no longer works. */
   previousSecretExpiresAt?: string | null | undefined;
 }
@@ -274,7 +295,7 @@ export interface ListApiKeysResponseBodyCase0 {
 }
 export interface ListApiKeysResponseBodyCase1ApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -284,7 +305,10 @@ export interface ListApiKeysResponseBodyCase1ApiKey {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
+  /** ID of the team the API key belongs to. */
   teamId?: string | undefined;
+  /** Name of the team the API key belongs to. */
+  teamName?: string | undefined;
   createdAt?: string | undefined;
 }
 export interface ListApiKeysResponseBodyCase1 {
@@ -315,11 +339,11 @@ export interface RotateApiKeyRequest {
 }
 export interface RotateApiKeyResponseApiKey {
   /** Same value as `secret`, kept for backward compatibility. Use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key, unchanged by rotation. */
   publicId?: string | undefined;
   /** The new API key. Send it in the `x-api-key` header of Exa API requests and keep it in your secrets manager. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
   /** Rate limit in requests per second */
   rateLimit?: number | null | undefined;
@@ -327,6 +351,7 @@ export interface RotateApiKeyResponseApiKey {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
+  /** ID of the team the API key belongs to. */
   teamId?: string | undefined;
   createdAt?: string | undefined;
   /** When the old secret stops working, or null if it was revoked immediately. */
@@ -347,7 +372,7 @@ export interface UpdateApiKeyRequest {
 }
 export interface UpdateApiKeyResponseApiKey {
   /** The API key's secret. Despite the field name it is not an identifier; use `publicId` to identify the key. */
-  id?: string | Redacted.Redacted<string> | undefined;
+  id?: Redacted.Redacted<string> | undefined;
   /** Stable identifier of the API key. It does not change when the key is rotated. */
   publicId?: string | undefined;
   name?: string | undefined;
@@ -357,6 +382,7 @@ export interface UpdateApiKeyResponseApiKey {
   budgetCents?: number | null | undefined;
   /** Whether the API key is currently over its budget */
   isOverBudget?: boolean | undefined;
+  /** ID of the team the API key belongs to. */
   teamId?: string | undefined;
   userId?: string | undefined;
   createdAt?: string | undefined;
@@ -728,6 +754,7 @@ function __c7(j: number): any {
           budgetCents: S.optional(S.NullOr(S.Number)),
           isOverBudget: S.optional(S.Boolean),
           teamId: S.optional(S.String),
+          teamName: S.optional(S.String),
           createdAt: S.optional(S.String),
           previousSecretExpiresAt: S.optional(S.NullOr(S.String)),
         }),
@@ -776,6 +803,7 @@ function __c8(j: number): any {
           api_key_id: S.optional(S.String.pipe(T.SensitiveValue({}))),
           api_key_name: S.optional(S.NullOr(S.String)),
           team_id: S.optional(S.String),
+          team_name: S.optional(S.String),
           period: S.optional(__S(65, __c8, 1)),
           total_cost_usd: S.optional(S.Number),
           cost_breakdown: S.optional(__S(67, __c8, 3)),

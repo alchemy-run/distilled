@@ -1,4 +1,3 @@
-import * as Pagination from "@distilled.cloud/core/pagination";
 /**
  * Render pagination -- hand-written.
  *
@@ -8,6 +7,8 @@ import * as Pagination from "@distilled.cloud/core/pagination";
  * those lists as paginated (that would un-collapse the raw-array wrapper),
  * so {@link paginateRender} is for callers that walk the cursor by hand.
  */
+
+import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

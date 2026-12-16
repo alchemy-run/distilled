@@ -41,7 +41,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +62,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +83,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,9 +104,19 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetMetadataUrlNotificationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** URL that is being queried. */
   url?: string | undefined;
 }
@@ -92,23 +126,26 @@ export type UrlNotificationTypeEnum =
   | "URL_DELETED";
 /** `UrlNotification` is the resource used in all Indexing API calls. It describes one event in the life cycle of a Web Document. */
 export interface UrlNotification {
-  /** Creation timestamp for this notification. Users should _not_ specify it, the field is ignored at the request time. */
-  notifyTime?: string | undefined;
-  /** The URL life cycle event that Google is being notified about. */
-  type?: UrlNotificationTypeEnum | (string & {}) | undefined;
   /** The object of this notification. The URL must be owned by the publisher of this notification and, in case of `URL_UPDATED` notifications, it _must_ be crawlable by Google. */
   url?: string | undefined;
+  /** The URL life cycle event that Google is being notified about. */
+  type?: UrlNotificationTypeEnum | (string & {}) | undefined;
+  /** Creation timestamp for this notification. Users should _not_ specify it, the field is ignored at the request time. */
+  notifyTime?: string | undefined;
 }
 /** Summary of the most recent Indexing API notifications successfully received, for a given URL. */
 export interface UrlNotificationMetadata {
   /** Latest notification received with type `URL_UPDATED`. */
   latestUpdate?: UrlNotification | undefined;
-  /** URL to which this metadata refers. */
-  url?: string | undefined;
   /** Latest notification received with type `URL_REMOVED`. */
   latestRemove?: UrlNotification | undefined;
+  /** URL to which this metadata refers. */
+  url?: string | undefined;
 }
-export interface PublishUrlNotificationsRequest extends UrlNotification {}
+export interface PublishUrlNotificationsRequest extends UrlNotification {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Output for PublishUrlNotification */
 export interface PublishUrlNotificationResponse {
   /** Description of the notification events received for this URL. */
@@ -161,6 +198,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -177,17 +215,17 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          notifyTime: S.optional(S.String),
-          type: S.optional(S.String),
           url: S.optional(S.String),
+          type: S.optional(S.String),
+          notifyTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlNotification" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           latestUpdate: S.optional(__S(2, __c1, 0)),
-          url: S.optional(S.String),
           latestRemove: S.optional(__S(2, __c1, 0)),
+          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlNotificationMetadata" });
   }
@@ -196,7 +234,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2, __c1, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(2, __c1, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v3/urlNotifications:publish",

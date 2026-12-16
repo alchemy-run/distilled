@@ -195,7 +195,7 @@ export interface LdapServerMetadataInput {
   RoleName?: string | undefined;
   RoleSearchMatching?: string | undefined;
   RoleSearchSubtree?: boolean | undefined;
-  ServiceAccountPassword?: string | redacted.Redacted<string> | undefined;
+  ServiceAccountPassword?: redacted.Redacted<string> | undefined;
   ServiceAccountUsername?: string | undefined;
   UserBase?: string | undefined;
   UserRoleName?: string | undefined;
@@ -226,7 +226,7 @@ const __mapOf__string = /*@__PURE__*/ __L.at(__c31, 0);
 export interface User {
   ConsoleAccess?: boolean | undefined;
   Groups?: string[] | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Username?: string | undefined;
   ReplicationUser?: boolean | undefined;
 }
@@ -293,7 +293,7 @@ export interface CreateUserRequest {
   BrokerId: string;
   ConsoleAccess?: boolean | undefined;
   Groups?: string[] | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Username: string;
   ReplicationUser?: boolean | undefined;
 }
@@ -805,7 +805,7 @@ export interface UpdateUserRequest {
   BrokerId: string;
   ConsoleAccess?: boolean | undefined;
   Groups?: string[] | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Username: string;
   ReplicationUser?: boolean | undefined;
 }

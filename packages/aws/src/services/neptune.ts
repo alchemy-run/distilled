@@ -927,7 +927,7 @@ export interface CreateDBClusterMessage {
   EngineVersion?: string | undefined;
   Port?: number | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
@@ -1078,7 +1078,7 @@ export interface CreateDBClusterSnapshotResult {
   DBClusterSnapshot?: DBClusterSnapshot | undefined;
 }
 export type DBSecurityGroupNameList = string[];
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface CreateDBInstanceMessage {
   DBName?: string | undefined;
   DBInstanceIdentifier?: string | undefined;
@@ -1086,7 +1086,7 @@ export interface CreateDBInstanceMessage {
   DBInstanceClass?: string | undefined;
   Engine?: string | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   DBSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   AvailabilityZone?: string | undefined;
@@ -1108,7 +1108,7 @@ export interface CreateDBInstanceMessage {
   DBClusterIdentifier?: string | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   StorageEncrypted?: boolean | undefined;
   KmsKeyId?: string | undefined;
   Domain?: string | undefined;
@@ -1161,7 +1161,7 @@ export interface DBSubnetGroup {
 export interface PendingModifiedValues {
   DBInstanceClass?: string | undefined;
   AllocatedStorage?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   BackupRetentionPeriod?: number | undefined;
   MultiAZ?: boolean | undefined;
@@ -1815,7 +1815,7 @@ export interface ModifyDBClusterMessage {
   DBClusterParameterGroupName?: string | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   Port?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
@@ -1875,7 +1875,7 @@ export interface ModifyDBInstanceMessage {
   DBSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   ApplyImmediately?: boolean | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   DBParameterGroupName?: string | undefined;
   BackupRetentionPeriod?: number | undefined;
   PreferredBackupWindow?: string | undefined;
@@ -1890,7 +1890,7 @@ export interface ModifyDBInstanceMessage {
   NewDBInstanceIdentifier?: string | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   CACertificateIdentifier?: string | undefined;
   Domain?: string | undefined;
   CopyTagsToSnapshot?: boolean | undefined;

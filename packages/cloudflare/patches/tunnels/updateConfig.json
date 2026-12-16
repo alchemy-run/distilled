@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#TunnelsCloudflaredConfigurationsUpdate with distilled cloudflare/zero-trust putTunnelCloudflaredConfiguration",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tunnels#UpdateConfig/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tunnels#TunnelNotFound"
+        }
+      ]
+    }
+  ]
+}

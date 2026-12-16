@@ -455,12 +455,12 @@ export interface AssumeRoleRequest {
   MinimumSessionTokenSize?: number | undefined;
 }
 export type AccessKeyIdType = string;
-export type AccessKeySecretType = string | redacted.Redacted<string>;
+export type AccessKeySecretType = redacted.Redacted<string>;
 export type TokenType = string;
 export interface Credentials {
   AccessKeyId: string;
-  SecretAccessKey: string | redacted.Redacted<string>;
-  SessionToken: string | redacted.Redacted<string>;
+  SecretAccessKey: redacted.Redacted<string>;
+  SessionToken: redacted.Redacted<string>;
   Expiration: Date;
 }
 export type AssumedRoleIdType = string;
@@ -479,12 +479,12 @@ export interface AssumeRoleResponse {
   SessionTokenUtilization?: number | undefined;
   SessionTokenSize?: number | undefined;
 }
-export type SAMLAssertionType = string | redacted.Redacted<string>;
+export type SAMLAssertionType = redacted.Redacted<string>;
 export type SessionPolicyDocumentType = string;
 export interface AssumeRoleWithSAMLRequest {
   RoleArn: string;
   PrincipalArn: string;
-  SAMLAssertion: string | redacted.Redacted<string>;
+  SAMLAssertion: redacted.Redacted<string>;
   PolicyArns?: PolicyDescriptorType[] | undefined;
   Policy?: string | undefined;
   DurationSeconds?: number | undefined;
@@ -495,22 +495,22 @@ export type SubjectType = string;
 export type Issuer = string;
 export type Audience = string;
 export type NameQualifier = string;
-export type OriginIdentitySubjectType = string | redacted.Redacted<string>;
-export type OriginIdentitySubjectTypeType = string | redacted.Redacted<string>;
-export type OriginIdentityIssuerType = string | redacted.Redacted<string>;
+export type OriginIdentitySubjectType = redacted.Redacted<string>;
+export type OriginIdentitySubjectTypeType = redacted.Redacted<string>;
+export type OriginIdentityIssuerType = redacted.Redacted<string>;
 export interface OriginIdentity {
-  Subject?: string | redacted.Redacted<string> | undefined;
-  SubjectType?: string | redacted.Redacted<string> | undefined;
-  Issuer?: string | redacted.Redacted<string> | undefined;
+  Subject?: redacted.Redacted<string> | undefined;
+  SubjectType?: redacted.Redacted<string> | undefined;
+  Issuer?: redacted.Redacted<string> | undefined;
   FederatedProviderArn?: string | undefined;
 }
 export type TransactionContextKeyType = string;
-export type TransactionContextValueType = string | redacted.Redacted<string>;
+export type TransactionContextValueType = redacted.Redacted<string>;
 export type TransactionContextIdentityProviderMapType = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
+  [key: string]: redacted.Redacted<string> | undefined;
 };
 export interface TransactionContext {
-  IdentityProvider?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  IdentityProvider?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface TrustedIdentityPropagationContext {
   OriginIdentity?: OriginIdentity | undefined;
@@ -530,12 +530,12 @@ export interface AssumeRoleWithSAMLResponse {
   SessionTokenSize?: number | undefined;
   TrustedIdentityPropagationContext?: TrustedIdentityPropagationContext | undefined;
 }
-export type ClientTokenType = string | redacted.Redacted<string>;
+export type ClientTokenType = redacted.Redacted<string>;
 export type UrlType = string;
 export interface AssumeRoleWithWebIdentityRequest {
   RoleArn: string;
-  RoleSessionName: string;
-  WebIdentityToken: string | redacted.Redacted<string>;
+  RoleSessionName?: string | undefined;
+  WebIdentityToken: redacted.Redacted<string>;
   ProviderId?: string | undefined;
   PolicyArns?: PolicyDescriptorType[] | undefined;
   Policy?: string | undefined;
@@ -606,9 +606,9 @@ export interface GetCertificateResponse {
   NotAfter?: Date | undefined;
   Subject?: string | undefined;
 }
-export type TradeInTokenType = string | redacted.Redacted<string>;
+export type TradeInTokenType = redacted.Redacted<string>;
 export interface GetDelegatedAccessTokenRequest {
-  TradeInToken: string | redacted.Redacted<string>;
+  TradeInToken: redacted.Redacted<string>;
 }
 export interface GetDelegatedAccessTokenResponse {
   Credentials?: Credentials | undefined;
@@ -699,9 +699,9 @@ export interface GetWebIdentityTokenRequest {
   Tags?: Tag[] | undefined;
   TokenType?: WebIdentityTokenTypeType | undefined;
 }
-export type WebIdentityTokenType = string | redacted.Redacted<string>;
+export type WebIdentityTokenType = redacted.Redacted<string>;
 export interface GetWebIdentityTokenResponse {
-  WebIdentityToken?: string | redacted.Redacted<string> | undefined;
+  WebIdentityToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export type WorkloadIdentityTemplateArnType = string;
@@ -1953,7 +1953,9 @@ function __c7(j: number): any {
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithSAMLRequest" });
     case 1:
       return S.suspend(() =>
@@ -2006,14 +2008,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RoleArn: S.String,
-          RoleSessionName: S.String,
+          RoleSessionName: S.optional(S.String),
           WebIdentityToken: SensitiveString,
           ProviderId: S.optional(S.String),
           PolicyArns: S.optional(__S(16, __c4, 0)),
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithWebIdentityRequest" });
     case 1:
       return S.suspend(() =>

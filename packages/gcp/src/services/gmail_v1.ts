@@ -44,7 +44,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +65,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -70,7 +86,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -83,7 +107,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export interface BatchDeleteMessagesRequest {
@@ -91,6 +123,8 @@ export interface BatchDeleteMessagesRequest {
   ids?: StringList | undefined;
 }
 export interface BatchDeleteUsersMessagesRequest extends BatchDeleteMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -114,29 +148,23 @@ export type ClassificationLabelValueList = Array<ClassificationLabelValue>;
 export interface BatchModifyMessagesRequest {
   /** A list of label IDs to remove from messages. */
   removeLabelIds?: StringList | undefined;
-  /** A list of label IDs to add to messages. */
-  addLabelIds?: StringList | undefined;
-  /** A list of Classification Label values to remove from messages. */
-  removeClassificationLabelIds?: StringList | undefined;
   /** The IDs of the messages to modify. There is a limit of 1000 ids per request. */
   ids?: StringList | undefined;
+  /** A list of label IDs to add to messages. */
+  addLabelIds?: StringList | undefined;
   /** A list of Classification Label values to add. If a Classification Label with the same label ID is already applied to the message, fields with existing field IDs will be updated and fields with new field IDs will be added. There's a limit of 20 Classification Label values per request. If the message is already classified and the final total number of Classification Label values exceeds the maximum allowed number of Classification Label values per message, the modification fails. */
   addClassificationLabels?: ClassificationLabelValueList | undefined;
+  /** A list of Classification Label values to remove from messages. */
+  removeClassificationLabelIds?: StringList | undefined;
 }
 export interface BatchModifyUsersMessagesRequest extends BatchModifyMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface BatchModifyUsersMessagesResponse {}
-/** The body of a single MIME message part. */
-export interface MessagePartBody {
-  /** When present, contains the ID of an external attachment that can be retrieved in a separate `messages.attachments.get` request. When not present, the entire content of the message part body is contained in the data field. */
-  attachmentId?: string | undefined;
-  /** The body data of a MIME message part as a base64url encoded string. May be empty for MIME container types that have no message body or when the body data is sent as a separate attachment. An attachment ID is present if the body data is contained in a separate attachment. */
-  data?: string | undefined;
-  /** Number of bytes for the message part data (encoding notwithstanding). */
-  size?: number | undefined;
-}
+export type MessagePartList = Array<MessagePart>;
 export interface MessagePartHeader {
   /** The name of the header before the `:` separator. For example, `To`. */
   name?: string | undefined;
@@ -144,53 +172,63 @@ export interface MessagePartHeader {
   value?: string | undefined;
 }
 export type MessagePartHeaderList = Array<MessagePartHeader>;
-export type MessagePartList = Array<MessagePart>;
+/** The body of a single MIME message part. */
+export interface MessagePartBody {
+  /** Number of bytes for the message part data (encoding notwithstanding). */
+  size?: number | undefined;
+  /** When present, contains the ID of an external attachment that can be retrieved in a separate `messages.attachments.get` request. When not present, the entire content of the message part body is contained in the data field. */
+  attachmentId?: string | undefined;
+  /** The body data of a MIME message part as a base64url encoded string. May be empty for MIME container types that have no message body or when the body data is sent as a separate attachment. An attachment ID is present if the body data is contained in a separate attachment. */
+  data?: string | undefined;
+}
 /** A single MIME message part. */
 export interface MessagePart {
+  /** The child MIME message parts of this part. This only applies to container MIME message parts, for example `multipart/*`. For non- container MIME message part types, such as `text/plain`, this field is empty. For more information, see RFC 1521. */
+  parts?: MessagePartList | undefined;
   /** The filename of the attachment. Only present if this message part represents an attachment. */
   filename?: string | undefined;
-  /** The message part body for this part, which may be empty for container MIME message parts. */
-  body?: MessagePartBody | undefined;
   /** The MIME type of the message part. */
   mimeType?: string | undefined;
   /** The immutable ID of the message part. */
   partId?: string | undefined;
   /** List of headers on this message part. For the top-level message part, representing the entire message payload, it will contain the standard RFC 2822 email headers such as `To`, `From`, and `Subject`. */
   headers?: MessagePartHeaderList | undefined;
-  /** The child MIME message parts of this part. This only applies to container MIME message parts, for example `multipart/*`. For non- container MIME message part types, such as `text/plain`, this field is empty. For more information, see RFC 1521. */
-  parts?: MessagePartList | undefined;
+  /** The message part body for this part, which may be empty for container MIME message parts. */
+  body?: MessagePartBody | undefined;
 }
 /** An email message. */
 export interface Message {
+  /** The entire email message in an RFC 2822 formatted and base64url encoded string. Returned in `messages.get` and `drafts.get` responses when the `format=RAW` parameter is supplied. @required gmail.users.drafts.create gmail.users.drafts.update */
+  raw?: string | undefined;
   /** Classification Label values on the message. Available Classification Label schemas can be queried using the Google Drive Labels API. Each classification label ID must be unique. If duplicate IDs are provided, only one will be retained, and the selection is arbitrary. Only used for Google Workspace accounts. There's a limit of 20 Classification Label values per request. If the Classification Label values exceeds the maximum allowed number, the request fails. */
   classificationLabelValues?: ClassificationLabelValueList | undefined;
   /** List of IDs of labels applied to this message. */
   labelIds?: StringList | undefined;
-  /** A short part of the message text. */
-  snippet?: string | undefined;
-  /** Estimated size in bytes of the message. */
-  sizeEstimate?: number | undefined;
-  /** The ID of the thread the message belongs to. To add a message or draft to a thread, the following criteria must be met: 1. The requested `threadId` must be specified on the `Message` or `Draft.Message` you supply with your request. 2. The `References` and `In-Reply-To` headers must be set in compliance with the [RFC 2822](https://tools.ietf.org/html/rfc2822) standard. 3. The `Subject` headers must match. */
-  threadId?: string | undefined;
-  /** The immutable ID of the message. */
-  id?: string | undefined;
-  /** The entire email message in an RFC 2822 formatted and base64url encoded string. Returned in `messages.get` and `drafts.get` responses when the `format=RAW` parameter is supplied. @required gmail.users.drafts.create gmail.users.drafts.update */
-  raw?: string | undefined;
-  /** The ID of the last history record that modified this message. */
-  historyId?: string | undefined;
-  /** The parsed email structure in the message parts. */
-  payload?: MessagePart | undefined;
   /** The internal message creation timestamp (epoch ms), which determines ordering in the inbox. For normal SMTP-received email, this represents the time the message was originally accepted by Google, which is more reliable than the `Date` header. However, for API-migrated mail, it can be configured by client to be based on the `Date` header. */
   internalDate?: string | undefined;
+  /** A short part of the message text. */
+  snippet?: string | undefined;
+  /** The parsed email structure in the message parts. */
+  payload?: MessagePart | undefined;
+  /** Estimated size in bytes of the message. */
+  sizeEstimate?: number | undefined;
+  /** The immutable ID of the message. */
+  id?: string | undefined;
+  /** The ID of the thread the message belongs to. To add a message or draft to a thread, the following criteria must be met: 1. The requested `threadId` must be specified on the `Message` or `Draft.Message` you supply with your request. 2. The `References` and `In-Reply-To` headers must be set in compliance with the [RFC 2822](https://tools.ietf.org/html/rfc2822) standard. 3. The `Subject` headers must match. */
+  threadId?: string | undefined;
+  /** The ID of the last history record that modified this message. */
+  historyId?: string | undefined;
 }
 /** A draft email in the user's mailbox. */
 export interface Draft {
-  /** The immutable ID of the draft. */
-  id?: string | undefined;
   /** The message content of the draft. */
   message?: Message | undefined;
+  /** The immutable ID of the draft. */
+  id?: string | undefined;
 }
 export interface CreateUsersDraftsRequest extends Draft {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -198,39 +236,41 @@ export interface CreateUsersDraftsRequest extends Draft {
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
   mediaContentType?: string | undefined;
 }
+export type LabelLabelListVisibilityEnum = "labelShow" | "labelShowIfUnread" | "labelHide";
 export type LabelTypeEnum = "system" | "user";
+export type LabelMessageListVisibilityEnum = "show" | "hide";
 export interface LabelColor {
   /** The background color represented as hex string #RRGGBB (ex #000000). This field is required in order to set the color of a label. Only the following predefined set of color values are allowed: \#000000, #434343, #666666, #999999, #cccccc, #efefef, #f3f3f3, #ffffff, \#fb4c2f, #ffad47, #fad165, #16a766, #43d692, #4a86e8, #a479e2, #f691b3, \#f6c5be, #ffe6c7, #fef1d1, #b9e4d0, #c6f3de, #c9daf8, #e4d7f5, #fcdee8, \#efa093, #ffd6a2, #fce8b3, #89d3b2, #a0eac9, #a4c2f4, #d0bcf1, #fbc8d9, \#e66550, #ffbc6b, #fcda83, #44b984, #68dfa9, #6d9eeb, #b694e8, #f7a7c0, \#cc3a21, #eaa041, #f2c960, #149e60, #3dc789, #3c78d8, #8e63ce, #e07798, \#ac2b16, #cf8933, #d5ae49, #0b804b, #2a9c68, #285bac, #653e9b, #b65775, \#822111, #a46a21, #aa8831, #076239, #1a764d, #1c4587, #41236d, #83334c, \#464646, #e7e7e7, #0d3472, #b6cff5, #0d3b44, #98d7e4, #3d188e, #e3d7ff, \#711a36, #fbd3e0, #8a1c0a, #f2b2a8, #7a2e0b, #ffc8af, #7a4706, #ffdeb5, \#594c05, #fbe983, #684e07, #fdedc1, #0b4f30, #b3efd3, #04502e, #a2dcc1, \#c2c2c2, #4986e7, #2da2bb, #b99aff, #994a64, #f691b2, #ff7537, #ffad46, \#662e37, #ebdbde, #cca6ac, #094228, #42d692, #16a765, #757575, #1e53b8, \#007286, #7858c3, #c2185b, #d93025, #54240e, #633e04, #521d28, #202124, \#083018 */
   backgroundColor?: string | undefined;
   /** The text color of the label, represented as hex string. This field is required in order to set the color of a label. Only the following predefined set of color values are allowed: \#000000, #434343, #666666, #999999, #cccccc, #efefef, #f3f3f3, #ffffff, \#fb4c2f, #ffad47, #fad165, #16a766, #43d692, #4a86e8, #a479e2, #f691b3, \#f6c5be, #ffe6c7, #fef1d1, #b9e4d0, #c6f3de, #c9daf8, #e4d7f5, #fcdee8, \#efa093, #ffd6a2, #fce8b3, #89d3b2, #a0eac9, #a4c2f4, #d0bcf1, #fbc8d9, \#e66550, #ffbc6b, #fcda83, #44b984, #68dfa9, #6d9eeb, #b694e8, #f7a7c0, \#cc3a21, #eaa041, #f2c960, #149e60, #3dc789, #3c78d8, #8e63ce, #e07798, \#ac2b16, #cf8933, #d5ae49, #0b804b, #2a9c68, #285bac, #653e9b, #b65775, \#822111, #a46a21, #aa8831, #076239, #1a764d, #1c4587, #41236d, #83334c, \#464646, #e7e7e7, #0d3472, #b6cff5, #0d3b44, #98d7e4, #3d188e, #e3d7ff, \#711a36, #fbd3e0, #8a1c0a, #f2b2a8, #7a2e0b, #ffc8af, #7a4706, #ffdeb5, \#594c05, #fbe983, #684e07, #fdedc1, #0b4f30, #b3efd3, #04502e, #a2dcc1, \#c2c2c2, #4986e7, #2da2bb, #b99aff, #994a64, #f691b2, #ff7537, #ffad46, \#662e37, #ebdbde, #cca6ac, #094228, #42d692, #16a765, #757575, #1e53b8, \#007286, #7858c3, #c2185b, #d93025, #54240e, #633e04, #521d28, #202124, \#083018 */
   textColor?: string | undefined;
 }
-export type LabelLabelListVisibilityEnum = "labelShow" | "labelShowIfUnread" | "labelHide";
-export type LabelMessageListVisibilityEnum = "show" | "hide";
 /** Labels are used to categorize messages and threads within the user's mailbox. The maximum number of labels supported for a user's mailbox is 10,000. */
 export interface Label {
-  /** The owner type for the label. User labels are created by the user and can be modified and deleted by the user and can be applied to any message or thread. System labels are internally created and cannot be added, modified, or deleted. System labels may be able to be applied to or removed from messages and threads under some circumstances but this is not guaranteed. For example, users can apply and remove the `INBOX` and `UNREAD` labels from messages and threads, but cannot apply or remove the `DRAFTS` or `SENT` labels from messages or threads. */
-  type?: LabelTypeEnum | (string & {}) | undefined;
-  /** The color to assign to the label. Color is only available for labels that have their `type` set to `user`. */
-  color?: LabelColor | undefined;
-  /** The display name of the label. */
-  name?: string | undefined;
-  /** The total number of messages with the label. */
-  messagesTotal?: number | undefined;
-  /** The visibility of the label in the label list in the Gmail web interface. */
-  labelListVisibility?: LabelLabelListVisibilityEnum | (string & {}) | undefined;
-  /** The number of unread messages with the label. */
-  messagesUnread?: number | undefined;
-  /** The visibility of messages with this label in the message list in the Gmail web interface. */
-  messageListVisibility?: LabelMessageListVisibilityEnum | (string & {}) | undefined;
-  /** The total number of threads with the label. */
-  threadsTotal?: number | undefined;
-  /** The number of unread threads with the label. */
-  threadsUnread?: number | undefined;
   /** The immutable ID of the label. */
   id?: string | undefined;
+  /** The number of unread messages with the label. */
+  messagesUnread?: number | undefined;
+  /** The total number of threads with the label. */
+  threadsTotal?: number | undefined;
+  /** The visibility of the label in the label list in the Gmail web interface. */
+  labelListVisibility?: LabelLabelListVisibilityEnum | (string & {}) | undefined;
+  /** The display name of the label. */
+  name?: string | undefined;
+  /** The owner type for the label. User labels are created by the user and can be modified and deleted by the user and can be applied to any message or thread. System labels are internally created and cannot be added, modified, or deleted. System labels may be able to be applied to or removed from messages and threads under some circumstances but this is not guaranteed. For example, users can apply and remove the `INBOX` and `UNREAD` labels from messages and threads, but cannot apply or remove the `DRAFTS` or `SENT` labels from messages or threads. */
+  type?: LabelTypeEnum | (string & {}) | undefined;
+  /** The visibility of messages with this label in the message list in the Gmail web interface. */
+  messageListVisibility?: LabelMessageListVisibilityEnum | (string & {}) | undefined;
+  /** The color to assign to the label. Color is only available for labels that have their `type` set to `user`. */
+  color?: LabelColor | undefined;
+  /** The number of unread threads with the label. */
+  threadsUnread?: number | undefined;
+  /** The total number of messages with the label. */
+  messagesTotal?: number | undefined;
 }
 export interface CreateUsersLabelsRequest extends Label {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -245,17 +285,18 @@ export interface SignAndEncryptKeyPairs {
 export interface CseIdentity {
   /** The email address for the sending identity. The email address must be the primary email address of the authenticated user. */
   emailAddress?: string | undefined;
-  /** If a key pair is associated, the ID of the key pair, CseKeyPair. */
-  primaryKeyPairId?: string | undefined;
   /** The configuration of a CSE identity that uses different key pairs for signing and encryption. */
   signAndEncryptKeyPairs?: SignAndEncryptKeyPairs | undefined;
+  /** If a key pair is associated, the ID of the key pair, CseKeyPair. */
+  primaryKeyPairId?: string | undefined;
 }
 export interface CreateUsersSettingsCseIdentitiesRequest extends CseIdentity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
 }
 export type CreateUsersSettingsCseKeypairsChainValidationEnum = "all" | "none";
-export type CseKeyPairEnablementStateEnum = "stateUnspecified" | "enabled" | "disabled";
 /** Metadata for hardware keys. If [hardware key encryption](https://support.google.com/a/answer/14153163) is set up for the Google Workspace organization, users can optionally store their private key on their smart card and use it to sign and decrypt email messages in Gmail by inserting their smart card into a reader attached to their Windows device. */
 export interface HardwareKeyMetadata {
   /** Description about the hardware key. */
@@ -278,24 +319,27 @@ export interface CsePrivateKeyMetadata {
   kaclsKeyMetadata?: KaclsKeyMetadata | undefined;
 }
 export type CsePrivateKeyMetadataList = Array<CsePrivateKeyMetadata>;
+export type CseKeyPairEnablementStateEnum = "stateUnspecified" | "enabled" | "disabled";
 /** A client-side encryption S/MIME key pair, which is comprised of a public key, its certificate chain, and metadata for its paired private key. Gmail uses the key pair to complete the following tasks: - Sign outgoing client-side encrypted messages. - Save and reopen drafts of client-side encrypted messages. - Save and reopen sent messages. - Decrypt incoming or archived S/MIME messages. For administrators managing identities and keypairs for users in their organization, requests require authorization with a [service account](https://developers.google.com/identity/protocols/OAuth2ServiceAccount) that has [domain-wide delegation authority](https://developers.google.com/identity/protocols/OAuth2ServiceAccount#delegatingauthority) to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope. For users managing their own identities and keypairs, requests require [hardware key encryption](https://support.google.com/a/answer/14153163) turned on and configured. */
 export interface CseKeyPair {
-  /** Output only. If a key pair is set to `DISABLED`, the time that the key pair's state changed from `ENABLED` to `DISABLED`. This field is present only when the key pair is in state `DISABLED`. */
-  disableTime?: string | undefined;
   /** Output only. The email address identities that are specified on the leaf certificate. */
   subjectEmailAddresses?: StringList | undefined;
   /** Input only. The public key and its certificate chain. The chain must be in [PKCS#7](https://en.wikipedia.org/wiki/PKCS_7) format and use PEM encoding and ASCII armor. */
   pkcs7?: string | undefined;
-  /** Output only. The immutable ID for the client-side encryption S/MIME key pair. */
-  keyPairId?: string | undefined;
-  /** Output only. The current state of the key pair. */
-  enablementState?: CseKeyPairEnablementStateEnum | (string & {}) | undefined;
-  /** Output only. The public key and its certificate chain, in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format. */
-  pem?: string | undefined;
   /** Metadata for instances of this key pair's private key. */
   privateKeyMetadata?: CsePrivateKeyMetadataList | undefined;
+  /** Output only. If a key pair is set to `DISABLED`, the time that the key pair's state changed from `ENABLED` to `DISABLED`. This field is present only when the key pair is in state `DISABLED`. */
+  disableTime?: string | undefined;
+  /** Output only. The current state of the key pair. */
+  enablementState?: CseKeyPairEnablementStateEnum | (string & {}) | undefined;
+  /** Output only. The immutable ID for the client-side encryption S/MIME key pair. */
+  keyPairId?: string | undefined;
+  /** Output only. The public key and its certificate chain, in [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format. */
+  pem?: string | undefined;
 }
 export interface CreateUsersSettingsCseKeypairsRequest extends CseKeyPair {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The type of certificate chain validation to perform at creation. The request will be rejected if the uploaded chain fails to satisfy the requested validation checks. When unspecified, this parameter defaults to `all`. */
   chainValidation?: CreateUsersSettingsCseKeypairsChainValidationEnum | (string & {}) | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
@@ -315,50 +359,54 @@ export interface Delegate {
   verificationStatus?: DelegateVerificationStatusEnum | (string & {}) | undefined;
 }
 export interface CreateUsersSettingsDelegatesRequest extends Delegate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export type FilterCriteriaSizeComparisonEnum = "unspecified" | "smaller" | "larger";
 /** Message matching criteria. */
 export interface FilterCriteria {
-  /** Only return messages not matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. */
-  negatedQuery?: string | undefined;
-  /** Case-insensitive phrase found in the message's subject. Trailing and leading whitespace are be trimmed and adjacent spaces are collapsed. */
-  subject?: string | undefined;
   /** How the message size in bytes should be in relation to the size field. */
   sizeComparison?: FilterCriteriaSizeComparisonEnum | (string & {}) | undefined;
-  /** Whether the message has any attachment. */
-  hasAttachment?: boolean | undefined;
-  /** The sender's display name or email address. */
-  from?: string | undefined;
+  /** Case-insensitive phrase found in the message's subject. Trailing and leading whitespace are be trimmed and adjacent spaces are collapsed. */
+  subject?: string | undefined;
   /** Only return messages matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. */
   query?: string | undefined;
   /** The recipient's display name or email address. Includes recipients in the "to", "cc", and "bcc" header fields. You can use simply the local part of the email address. For example, "example" and "example@" both match "example@gmail.com". This field is case-insensitive. */
   to?: string | undefined;
+  /** The sender's display name or email address. */
+  from?: string | undefined;
+  /** Only return messages not matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. */
+  negatedQuery?: string | undefined;
   /** Whether the response should exclude chats. */
   excludeChats?: boolean | undefined;
+  /** Whether the message has any attachment. */
+  hasAttachment?: boolean | undefined;
   /** The size of the entire RFC822 message in bytes, including all headers and attachments. */
   size?: number | undefined;
 }
 /** A set of actions to perform on a message. */
 export interface FilterAction {
-  /** List of labels to remove from the message. */
-  removeLabelIds?: StringList | undefined;
-  /** Email address that the message should be forwarded to. This effectively redirects the message to the address specified in this field, maintaining the original sender in the "From" field. */
-  forward?: string | undefined;
   /** List of labels to add to the message. */
   addLabelIds?: StringList | undefined;
+  /** Email address that the message should be forwarded to. This effectively redirects the message to the address specified in this field, maintaining the original sender in the "From" field. */
+  forward?: string | undefined;
+  /** List of labels to remove from the message. */
+  removeLabelIds?: StringList | undefined;
 }
 /** Resource definition for Gmail filters. Filters apply to specific messages instead of an entire email thread. */
 export interface Filter {
+  /** The server assigned ID of the filter. */
+  id?: string | undefined;
   /** Matching criteria for the filter. */
   criteria?: FilterCriteria | undefined;
   /** Action that the filter performs. */
   action?: FilterAction | undefined;
-  /** The server assigned ID of the filter. */
-  id?: string | undefined;
 }
 export interface CreateUsersSettingsFiltersRequest extends Filter {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -368,12 +416,14 @@ export type ForwardingAddressVerificationStatusEnum =
   | "pending";
 /** Settings for a forwarding address. */
 export interface ForwardingAddress {
-  /** An email address to which messages can be forwarded. */
-  forwardingEmail?: string | undefined;
   /** Indicates whether this address has been verified and is usable for forwarding. Read-only. */
   verificationStatus?: ForwardingAddressVerificationStatusEnum | (string & {}) | undefined;
+  /** An email address to which messages can be forwarded. */
+  forwardingEmail?: string | undefined;
 }
 export interface CreateUsersSettingsForwardingAddressesRequest extends ForwardingAddress {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -381,50 +431,56 @@ export type SendAsVerificationStatusEnum = "verificationStatusUnspecified" | "ac
 export type SmtpMsaSecurityModeEnum = "securityModeUnspecified" | "none" | "ssl" | "starttls";
 /** Configuration for communication with an SMTP service. */
 export interface SmtpMsa {
+  /** The protocol that will be used to secure communication with the SMTP service. Required. */
+  securityMode?: SmtpMsaSecurityModeEnum | (string & {}) | undefined;
+  /** The password that will be used for authentication with the SMTP service. This is a write-only field that can be specified in requests to create or update SendAs settings; it is never populated in responses. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The port of the SMTP service. Required. */
+  port?: number | undefined;
   /** The hostname of the SMTP service. Required. */
   host?: string | undefined;
   /** The username that will be used for authentication with the SMTP service. This is a write-only field that can be specified in requests to create or update SendAs settings; it is never populated in responses. */
   username?: string | undefined;
-  /** The password that will be used for authentication with the SMTP service. This is a write-only field that can be specified in requests to create or update SendAs settings; it is never populated in responses. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** The port of the SMTP service. Required. */
-  port?: number | undefined;
-  /** The protocol that will be used to secure communication with the SMTP service. Required. */
-  securityMode?: SmtpMsaSecurityModeEnum | (string & {}) | undefined;
 }
 /** Settings associated with a send-as alias, which can be either the primary login address associated with the account or a custom "from" address. Send-as aliases correspond to the "Send Mail As" feature in the web interface. The send-as alias must be a valid email address. */
 export interface SendAs {
-  /** An optional HTML signature that is included in messages composed with this alias in the Gmail web UI. This signature is added to new emails only. */
-  signature?: string | undefined;
+  /** A name that appears in the "From:" header for mail sent using this alias. For custom "from" addresses, when this is empty, Gmail will populate the "From:" header with the name that is used for the primary address associated with the account. If the admin has disabled the ability for users to update their name format, requests to update this field for the primary login will silently fail. */
+  displayName?: string | undefined;
   /** Whether this address is selected as the default "From:" address in situations such as composing a new message or sending a vacation auto-reply. Every Gmail account has exactly one default send-as address, so the only legal value that clients may write to this field is `true`. Changing this from `false` to `true` for an address will result in this field becoming `false` for the other previous default address. */
   isDefault?: boolean | undefined;
   /** Indicates whether this address has been verified for use as a send-as alias. Read-only. This setting only applies to custom "from" aliases. */
   verificationStatus?: SendAsVerificationStatusEnum | (string & {}) | undefined;
-  /** The email address that appears in the "From:" header for mail sent using this alias. This is read-only for all operations except create. */
-  sendAsEmail?: string | undefined;
-  /** An optional email address that is included in a "Reply-To:" header for mail sent using this alias. If this is empty, Gmail will not generate a "Reply-To:" header. */
-  replyToAddress?: string | undefined;
-  /** A name that appears in the "From:" header for mail sent using this alias. For custom "from" addresses, when this is empty, Gmail will populate the "From:" header with the name that is used for the primary address associated with the account. If the admin has disabled the ability for users to update their name format, requests to update this field for the primary login will silently fail. */
-  displayName?: string | undefined;
-  /** Whether Gmail should treat this address as an alias for the user's primary email address. This setting only applies to custom "from" aliases. */
-  treatAsAlias?: boolean | undefined;
-  /** Whether this address is the primary address used to login to the account. Every Gmail account has exactly one primary address, and it cannot be deleted from the collection of send-as aliases. This field is read-only. */
-  isPrimary?: boolean | undefined;
   /** An optional SMTP service that will be used as an outbound relay for mail sent using this alias. If this is empty, outbound mail will be sent directly from Gmail's servers to the destination SMTP service. This setting only applies to custom "from" aliases. */
   smtpMsa?: SmtpMsa | undefined;
+  /** The email address that appears in the "From:" header for mail sent using this alias. This is read-only for all operations except create. */
+  sendAsEmail?: string | undefined;
+  /** An optional HTML signature that is included in messages composed with this alias in the Gmail web UI. This signature is added to new emails only. */
+  signature?: string | undefined;
+  /** Whether this address is the primary address used to login to the account. Every Gmail account has exactly one primary address, and it cannot be deleted from the collection of send-as aliases. This field is read-only. */
+  isPrimary?: boolean | undefined;
+  /** An optional email address that is included in a "Reply-To:" header for mail sent using this alias. If this is empty, Gmail will not generate a "Reply-To:" header. */
+  replyToAddress?: string | undefined;
+  /** Whether Gmail should treat this address as an alias for the user's primary email address. This setting only applies to custom "from" aliases. */
+  treatAsAlias?: boolean | undefined;
 }
 export interface CreateUsersSettingsSendAsRequest extends SendAs {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface DeleteUsersDraftsRequest {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the draft to delete. */
   id: string;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface DeleteUsersDraftsResponse {}
 export interface DeleteUsersLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the label to delete. */
@@ -432,6 +488,8 @@ export interface DeleteUsersLabelsRequest {
 }
 export interface DeleteUsersLabelsResponse {}
 export interface DeleteUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the message to delete. */
@@ -439,6 +497,8 @@ export interface DeleteUsersMessagesRequest {
 }
 export interface DeleteUsersMessagesResponse {}
 export interface DeleteUsersSettingsCseIdentitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The primary email address associated with the client-side encryption identity configuration that's removed. */
@@ -446,20 +506,26 @@ export interface DeleteUsersSettingsCseIdentitiesRequest {
 }
 export interface DeleteUsersSettingsCseIdentitiesResponse {}
 export interface DeleteUsersSettingsDelegatesRequest {
-  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address of the user to be removed as a delegate. */
   delegateEmail: string;
+  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface DeleteUsersSettingsDelegatesResponse {}
 export interface DeleteUsersSettingsFiltersRequest {
-  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the filter to be deleted. */
   id: string;
+  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface DeleteUsersSettingsFiltersResponse {}
 export interface DeleteUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The forwarding address to be deleted. */
@@ -467,6 +533,8 @@ export interface DeleteUsersSettingsForwardingAddressesRequest {
 }
 export interface DeleteUsersSettingsForwardingAddressesResponse {}
 export interface DeleteUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The send-as alias to be deleted. */
   sendAsEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
@@ -474,15 +542,19 @@ export interface DeleteUsersSettingsSendAsRequest {
 }
 export interface DeleteUsersSettingsSendAsResponse {}
 export interface DeleteUsersSettingsSendAsSmimeInfoRequest {
-  /** The immutable ID for the SmimeInfo. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
   sendAsEmail: string;
+  /** The immutable ID for the SmimeInfo. */
+  id: string;
 }
 export interface DeleteUsersSettingsSendAsSmimeInfoResponse {}
 export interface DeleteUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** ID of the Thread to delete. */
   id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
@@ -492,16 +564,20 @@ export interface DeleteUsersThreadsResponse {}
 /** Requests to turn off a client-side encryption key pair. */
 export interface DisableCseKeyPairRequest {}
 export interface DisableUsersSettingsCseKeypairsRequest {
-  /** The identifier of the key pair to turn off. */
-  keyPairId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
+  /** The identifier of the key pair to turn off. */
+  keyPairId: string;
   /** Request body */
   body?: DisableCseKeyPairRequest | undefined;
 }
 /** Requests to turn on a client-side encryption key pair. */
 export type EnableCseKeyPairRequest = DisableCseKeyPairRequest;
 export interface EnableUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The identifier of the key pair to turn on. */
@@ -510,6 +586,8 @@ export interface EnableUsersSettingsCseKeypairsRequest {
   body?: DisableCseKeyPairRequest | undefined;
 }
 export interface GetAutoForwardingUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -521,14 +599,16 @@ export type AutoForwardingDispositionEnum =
   | "markRead";
 /** Auto-forwarding settings for an account. */
 export interface AutoForwarding {
+  /** The state that a message should be left in after it has been forwarded. */
+  disposition?: AutoForwardingDispositionEnum | (string & {}) | undefined;
   /** Whether all incoming mail is automatically forwarded to another address. */
   enabled?: boolean | undefined;
   /** Email address to which all incoming messages are forwarded. This email address must be a verified member of the forwarding addresses. */
   emailAddress?: string | undefined;
-  /** The state that a message should be left in after it has been forwarded. */
-  disposition?: AutoForwardingDispositionEnum | (string & {}) | undefined;
 }
 export interface GetImapUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -539,16 +619,18 @@ export type ImapSettingsExpungeBehaviorEnum =
   | "deleteForever";
 /** IMAP settings for an account. */
 export interface ImapSettings {
-  /** If this value is true, Gmail will immediately expunge a message when it is marked as deleted in IMAP. Otherwise, Gmail will wait for an update from the client before expunging messages marked as deleted. */
-  autoExpunge?: boolean | undefined;
+  /** The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. */
+  expungeBehavior?: ImapSettingsExpungeBehaviorEnum | (string & {}) | undefined;
   /** An optional limit on the number of messages that an IMAP folder may contain. Legal values are 0, 1000, 2000, 5000 or 10000. A value of zero is interpreted to mean that there is no limit. */
   maxFolderSize?: number | undefined;
   /** Whether IMAP is enabled for the account. */
   enabled?: boolean | undefined;
-  /** The action that will be executed on a message when it is marked as deleted and expunged from the last visible IMAP folder. */
-  expungeBehavior?: ImapSettingsExpungeBehaviorEnum | (string & {}) | undefined;
+  /** If this value is true, Gmail will immediately expunge a message when it is marked as deleted in IMAP. Otherwise, Gmail will wait for an update from the client before expunging messages marked as deleted. */
+  autoExpunge?: boolean | undefined;
 }
 export interface GetLanguageUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -558,113 +640,139 @@ export interface LanguageSettings {
   displayLanguage?: string | undefined;
 }
 export interface GetPopUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
-export type PopSettingsAccessWindowEnum =
-  | "accessWindowUnspecified"
-  | "disabled"
-  | "fromNowOn"
-  | "allMail";
 export type PopSettingsDispositionEnum =
   | "dispositionUnspecified"
   | "leaveInInbox"
   | "archive"
   | "trash"
   | "markRead";
+export type PopSettingsAccessWindowEnum =
+  | "accessWindowUnspecified"
+  | "disabled"
+  | "fromNowOn"
+  | "allMail";
 /** POP settings for an account. */
 export interface PopSettings {
-  /** The range of messages which are accessible via POP. */
-  accessWindow?: PopSettingsAccessWindowEnum | (string & {}) | undefined;
   /** The action that will be executed on a message after it has been fetched via POP. */
   disposition?: PopSettingsDispositionEnum | (string & {}) | undefined;
+  /** The range of messages which are accessible via POP. */
+  accessWindow?: PopSettingsAccessWindowEnum | (string & {}) | undefined;
 }
 export interface GetProfileUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 /** Profile for a Gmail user. */
 export interface Profile {
+  /** The total number of messages in the mailbox. */
+  messagesTotal?: number | undefined;
   /** The ID of the mailbox's current history record. */
   historyId?: string | undefined;
   /** The total number of threads in the mailbox. */
   threadsTotal?: number | undefined;
   /** The user's email address. */
   emailAddress?: string | undefined;
-  /** The total number of messages in the mailbox. */
-  messagesTotal?: number | undefined;
 }
 export type GetUsersDraftsFormatEnum = "minimal" | "full" | "raw" | "metadata";
 export interface GetUsersDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The format to return the draft in. */
   format?: GetUsersDraftsFormatEnum | (string & {}) | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
   /** The ID of the draft to retrieve. */
   id: string;
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
 }
 export interface GetUsersLabelsRequest {
-  /** The ID of the label to retrieve. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
+  /** The ID of the label to retrieve. */
+  id: string;
 }
 export type GetUsersMessagesFormatEnum = "minimal" | "full" | "raw" | "metadata";
 export interface GetUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The format to return the message in. */
+  format?: GetUsersMessagesFormatEnum | (string & {}) | undefined;
+  /** When given and format is `METADATA`, only include headers specified. */
+  metadataHeaders?: StringList | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the message to retrieve. This ID is usually retrieved using `messages.list`. The ID is also contained in the result when a message is inserted (`messages.insert`) or imported (`messages.import`). */
   id: string;
-  /** When given and format is `METADATA`, only include headers specified. */
-  metadataHeaders?: StringList | undefined;
-  /** The format to return the message in. */
-  format?: GetUsersMessagesFormatEnum | (string & {}) | undefined;
 }
 export interface GetUsersMessagesAttachmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the attachment. */
   id: string;
-  /** The ID of the message containing the attachment. */
-  messageId: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
+  /** The ID of the message containing the attachment. */
+  messageId: string;
 }
 export interface GetUsersSettingsCseIdentitiesRequest {
-  /** The primary email address associated with the client-side encryption identity configuration that's retrieved. */
-  cseEmailAddress: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
+  /** The primary email address associated with the client-side encryption identity configuration that's retrieved. */
+  cseEmailAddress: string;
 }
 export interface GetUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The identifier of the key pair to retrieve. */
   keyPairId: string;
 }
 export interface GetUsersSettingsDelegatesRequest {
-  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address of the user whose delegate relationship is to be retrieved. */
   delegateEmail: string;
-}
-export interface GetUsersSettingsFiltersRequest {
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
+}
+export interface GetUsersSettingsFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the filter to be fetched. */
   id: string;
+  /** User's email address. The special value "me" can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface GetUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The forwarding address to be retrieved. */
   forwardingEmail: string;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface GetUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The send-as alias to be retrieved. */
   sendAsEmail: string;
 }
 export interface GetUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The immutable ID for the SmimeInfo. */
@@ -674,16 +782,16 @@ export interface GetUsersSettingsSendAsSmimeInfoRequest {
 }
 /** An S/MIME email config. */
 export interface SmimeInfo {
-  /** Encrypted key password, when key is encrypted. */
-  encryptedKeyPassword?: string | Redacted.Redacted<string> | undefined;
-  /** When the certificate expires (in milliseconds since epoch). */
-  expiration?: string | undefined;
-  /** The S/MIME certificate issuer's common name. */
-  issuerCn?: string | undefined;
   /** The immutable ID for the SmimeInfo. */
   id?: string | undefined;
+  /** Encrypted key password, when key is encrypted. */
+  encryptedKeyPassword?: Redacted.Redacted<string> | undefined;
   /** PKCS#12 format containing a single private/public key pair and certificate chain. This format is only accepted from client for creating a new SmimeInfo and is never returned, because the private key is not intended to be exported. PKCS#12 may be encrypted, in which case encryptedKeyPassword should be set appropriately. */
   pkcs12?: string | undefined;
+  /** The S/MIME certificate issuer's common name. */
+  issuerCn?: string | undefined;
+  /** When the certificate expires (in milliseconds since epoch). */
+  expiration?: string | undefined;
   /** Whether this SmimeInfo is the default one for this user's send-as address. */
   isDefault?: boolean | undefined;
   /** PEM formatted X509 concatenated certificate string (standard base64 encoding). Format used for returning key, which includes public key as well as certificate chain (not private key). */
@@ -691,28 +799,32 @@ export interface SmimeInfo {
 }
 export type GetUsersThreadsFormatEnum = "full" | "metadata" | "minimal";
 export interface GetUsersThreadsRequest {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
-  /** The ID of the thread to retrieve. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The format to return the messages in. */
   format?: GetUsersThreadsFormatEnum | (string & {}) | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
   /** When given and format is METADATA, only include headers specified. */
   metadataHeaders?: StringList | undefined;
+  /** The ID of the thread to retrieve. */
+  id: string;
 }
 export type MessageList = Array<Message>;
 /** A collection of messages representing a conversation. */
 export interface Thread {
   /** The list of messages in the thread. */
   messages?: MessageList | undefined;
-  /** The unique ID of the thread. */
-  id?: string | undefined;
   /** A short part of the message text. */
   snippet?: string | undefined;
+  /** The unique ID of the thread. */
+  id?: string | undefined;
   /** The ID of the last history record that modified this thread. */
   historyId?: string | undefined;
 }
 export interface GetVacationUsersSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -720,33 +832,35 @@ export interface GetVacationUsersSettingsRequest {
 export interface VacationSettings {
   /** Flag that controls whether Gmail automatically replies to messages. */
   enableAutoReply?: boolean | undefined;
-  /** An optional end time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives before the end time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
-  endTime?: string | undefined;
-  /** Optional text to prepend to the subject line in vacation responses. In order to enable auto-replies, either the response subject or the response body must be nonempty. */
-  responseSubject?: string | undefined;
-  /** Flag that determines whether responses are sent to recipients who are outside of the user's domain. This feature is only available for Google Workspace users. */
-  restrictToDomain?: boolean | undefined;
-  /** Flag that determines whether responses are sent to recipients who are not in the user's list of contacts. */
-  restrictToContacts?: boolean | undefined;
-  /** An optional start time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives after the start time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
-  startTime?: string | undefined;
-  /** Response body in HTML format. Gmail will sanitize the HTML before storing it. If both `response_body_plain_text` and `response_body_html` are specified, `response_body_html` will be used. */
-  responseBodyHtml?: string | undefined;
   /** Response body in plain text format. If both `response_body_plain_text` and `response_body_html` are specified, `response_body_html` will be used. */
   responseBodyPlainText?: string | undefined;
+  /** Flag that determines whether responses are sent to recipients who are not in the user's list of contacts. */
+  restrictToContacts?: boolean | undefined;
+  /** Flag that determines whether responses are sent to recipients who are outside of the user's domain. This feature is only available for Google Workspace users. */
+  restrictToDomain?: boolean | undefined;
+  /** Optional text to prepend to the subject line in vacation responses. In order to enable auto-replies, either the response subject or the response body must be nonempty. */
+  responseSubject?: string | undefined;
+  /** An optional start time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives after the start time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
+  startTime?: string | undefined;
+  /** An optional end time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives before the end time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
+  endTime?: string | undefined;
+  /** Response body in HTML format. Gmail will sanitize the HTML before storing it. If both `response_body_plain_text` and `response_body_html` are specified, `response_body_html` will be used. */
+  responseBodyHtml?: string | undefined;
 }
 export type ImportUsersMessagesInternalDateSourceEnum = "receivedTime" | "dateHeader";
 export interface ImportUsersMessagesRequest extends Message {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator. Only used for Google Workspace accounts. */
+  deleted?: boolean | undefined;
+  /** Source for Gmail's internal date of the message. */
+  internalDateSource?: ImportUsersMessagesInternalDateSourceEnum | (string & {}) | undefined;
+  /** Ignore the Gmail spam classifier decision and never mark this email as SPAM in the mailbox. */
+  neverMarkSpam?: boolean | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** Process calendar invites in the email and add any extracted meetings to the Google Calendar for this user. */
   processForCalendar?: boolean | undefined;
-  /** Ignore the Gmail spam classifier decision and never mark this email as SPAM in the mailbox. */
-  neverMarkSpam?: boolean | undefined;
-  /** Source for Gmail's internal date of the message. */
-  internalDateSource?: ImportUsersMessagesInternalDateSourceEnum | (string & {}) | undefined;
-  /** Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator. Only used for Google Workspace accounts. */
-  deleted?: boolean | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 157286400 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -754,10 +868,12 @@ export interface ImportUsersMessagesRequest extends Message {
 }
 export type InsertUsersMessagesInternalDateSourceEnum = "receivedTime" | "dateHeader";
 export interface InsertUsersMessagesRequest extends Message {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Mark the email as permanently deleted (not TRASH) and only visible in Google Vault to a Vault administrator. Only used for Google Workspace accounts. */
   deleted?: boolean | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
   /** Source for Gmail's internal date of the message. */
   internalDateSource?: InsertUsersMessagesInternalDateSourceEnum | (string & {}) | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 157286400 bytes. The other members of the input are its metadata. */
@@ -766,31 +882,35 @@ export interface InsertUsersMessagesRequest extends Message {
   mediaContentType?: string | undefined;
 }
 export interface InsertUsersSettingsSendAsSmimeInfoRequest extends SmimeInfo {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
   sendAsEmail: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface ListUsersDraftsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Include drafts from `SPAM` and `TRASH` in the results. */
   includeSpamTrash?: boolean | undefined;
   /** Maximum number of drafts to return. This field defaults to 100. The maximum allowed value for this field is 500. */
   maxResults?: number | undefined;
-  /** Only return draft messages matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. */
-  q?: string | undefined;
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
   /** Page token to retrieve a specific page of results in the list. */
   pageToken?: string | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
+  /** Only return draft messages matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. */
+  q?: string | undefined;
 }
 export type DraftList = Array<Draft>;
 export interface ListDraftsResponse {
   /** Estimated total number of results. */
   resultSizeEstimate?: number | undefined;
-  /** Token to retrieve the next page of results in the list. */
-  nextPageToken?: string | undefined;
   /** List of drafts. Note that the `Message` property in each `Draft` resource only contains an `id` and a `threadId`. The [`messages.get`](https://developers.google.com/workspace/gmail/api/v1/reference/users/messages/get) method can fetch additional message details. */
   drafts?: DraftList | undefined;
+  /** Token to retrieve the next page of results in the list. */
+  nextPageToken?: string | undefined;
 }
 export type ListUsersHistoryHistoryTypesEnum =
   | "messageAdded"
@@ -801,8 +921,10 @@ export type ListUsersHistoryHistoryTypesEnumList = Array<
   ListUsersHistoryHistoryTypesEnum | (string & {})
 >;
 export interface ListUsersHistoryRequest {
-  /** Required. Returns history records after the specified `startHistoryId`. The supplied `startHistoryId` should be obtained from the `historyId` of a message, thread, or previous `list` response. History IDs increase chronologically but are not contiguous with random gaps in between valid IDs. Supplying an invalid or out of date `startHistoryId` typically returns an `HTTP 404` error code. A `historyId` is typically valid for at least a week, but in some rare circumstances may be valid for only a few hours. If you receive an `HTTP 404` error response, your application should perform a full sync. If you receive no `nextPageToken` in the response, there are no updates to retrieve and you can store the returned `historyId` for a future request. */
-  startHistoryId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
   /** Page token to retrieve a specific page of results in the list. */
   pageToken?: string | undefined;
   /** Maximum number of history records to return. This field defaults to 100. The maximum allowed value for this field is 500. */
@@ -811,41 +933,41 @@ export interface ListUsersHistoryRequest {
   historyTypes?: ListUsersHistoryHistoryTypesEnumList | undefined;
   /** Only return messages with a label matching the ID. */
   labelId?: string | undefined;
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Required. Returns history records after the specified `startHistoryId`. The supplied `startHistoryId` should be obtained from the `historyId` of a message, thread, or previous `list` response. History IDs increase chronologically but are not contiguous with random gaps in between valid IDs. Supplying an invalid or out of date `startHistoryId` typically returns an `HTTP 404` error code. A `historyId` is typically valid for at least a week, but in some rare circumstances may be valid for only a few hours. If you receive an `HTTP 404` error response, your application should perform a full sync. If you receive no `nextPageToken` in the response, there are no updates to retrieve and you can store the returned `historyId` for a future request. */
+  startHistoryId?: string | undefined;
 }
-export interface HistoryMessageDeleted {
+export interface HistoryMessageAdded {
   message?: Message | undefined;
 }
-export type HistoryMessageDeletedList = Array<HistoryMessageDeleted>;
-export interface HistoryLabelRemoved {
-  /** Label IDs removed from the message. */
-  labelIds?: StringList | undefined;
-  message?: Message | undefined;
-}
-export type HistoryLabelRemovedList = Array<HistoryLabelRemoved>;
+export type HistoryMessageAddedList = Array<HistoryMessageAdded>;
 export interface HistoryLabelAdded {
   /** Label IDs added to the message. */
   labelIds?: StringList | undefined;
   message?: Message | undefined;
 }
 export type HistoryLabelAddedList = Array<HistoryLabelAdded>;
-export type HistoryMessageAdded = HistoryMessageDeleted;
-export type HistoryMessageAddedList = Array<HistoryMessageDeleted>;
+export type HistoryMessageDeleted = HistoryMessageAdded;
+export type HistoryMessageDeletedList = Array<HistoryMessageAdded>;
+export interface HistoryLabelRemoved {
+  message?: Message | undefined;
+  /** Label IDs removed from the message. */
+  labelIds?: StringList | undefined;
+}
+export type HistoryLabelRemovedList = Array<HistoryLabelRemoved>;
 /** A record of a change to the user's mailbox. Each history change may affect multiple messages in multiple ways. */
 export interface History {
+  /** Messages added to the mailbox in this history record. */
+  messagesAdded?: HistoryMessageAddedList | undefined;
+  /** Labels added to messages in this history record. */
+  labelsAdded?: HistoryLabelAddedList | undefined;
   /** Messages deleted (not Trashed) from the mailbox in this history record. */
   messagesDeleted?: HistoryMessageDeletedList | undefined;
   /** The mailbox sequence ID. */
   id?: string | undefined;
   /** Labels removed from messages in this history record. */
   labelsRemoved?: HistoryLabelRemovedList | undefined;
-  /** Labels added to messages in this history record. */
-  labelsAdded?: HistoryLabelAddedList | undefined;
   /** List of messages changed in this history record. The fields for specific change types, such as `messagesAdded` may duplicate messages in this field. We recommend using the specific change-type fields instead of this. */
   messages?: MessageList | undefined;
-  /** Messages added to the mailbox in this history record. */
-  messagesAdded?: HistoryMessageAddedList | undefined;
 }
 export type HistoryList = Array<History>;
 export interface ListHistoryResponse {
@@ -857,6 +979,8 @@ export interface ListHistoryResponse {
   historyId?: string | undefined;
 }
 export interface ListUsersLabelsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -866,28 +990,32 @@ export interface ListLabelsResponse {
   labels?: LabelList | undefined;
 }
 export interface ListUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
-  /** Only return messages matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. Parameter cannot be used when accessing the api using the gmail.metadata scope. */
-  q?: string | undefined;
-  /** Page token to retrieve a specific page of results in the list. */
-  pageToken?: string | undefined;
-  /** Only return messages with labels that match all of the specified label IDs. Messages in a thread might have labels that other messages in the same thread don't have. To learn more, see [Manage labels on messages and threads](https://developers.google.com/workspace/gmail/api/guides/labels#manage_labels_on_messages_threads). */
-  labelIds?: StringList | undefined;
   /** Include messages from `SPAM` and `TRASH` in the results. */
   includeSpamTrash?: boolean | undefined;
+  /** Page token to retrieve a specific page of results in the list. */
+  pageToken?: string | undefined;
+  /** Only return messages matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. Parameter cannot be used when accessing the api using the gmail.metadata scope. */
+  q?: string | undefined;
+  /** Only return messages with labels that match all of the specified label IDs. Messages in a thread might have labels that other messages in the same thread don't have. To learn more, see [Manage labels on messages and threads](https://developers.google.com/workspace/gmail/api/guides/labels#manage_labels_on_messages_threads). */
+  labelIds?: StringList | undefined;
   /** Maximum number of messages to return. This field defaults to 100. The maximum allowed value for this field is 500. */
   maxResults?: number | undefined;
 }
 export interface ListMessagesResponse {
-  /** Token to retrieve the next page of results in the list. */
-  nextPageToken?: string | undefined;
-  /** List of messages. Note that each message resource contains only an `id` and a `threadId`. Additional message details can be fetched using the messages.get method. */
-  messages?: MessageList | undefined;
   /** Estimated total number of results. */
   resultSizeEstimate?: number | undefined;
+  /** List of messages. Note that each message resource contains only an `id` and a `threadId`. Additional message details can be fetched using the messages.get method. */
+  messages?: MessageList | undefined;
+  /** Token to retrieve the next page of results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListUsersSettingsCseIdentitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
   /** The number of identities to return. If not provided, the page size will default to 20 entries. */
@@ -897,27 +1025,31 @@ export interface ListUsersSettingsCseIdentitiesRequest {
 }
 export type CseIdentityList = Array<CseIdentity>;
 export interface ListCseIdentitiesResponse {
-  /** One page of the list of CSE identities configured for the user. */
-  cseIdentities?: CseIdentityList | undefined;
   /** Pagination token to be passed to a subsequent ListCseIdentities call in order to retrieve the next page of identities. If this value is not returned or is the empty string, then no further pages remain. */
   nextPageToken?: string | undefined;
+  /** One page of the list of CSE identities configured for the user. */
+  cseIdentities?: CseIdentityList | undefined;
 }
 export interface ListUsersSettingsCseKeypairsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Pagination token indicating which page of key pairs to return. If the token is not supplied, then the API will return the first page of results. */
+  pageToken?: string | undefined;
   /** The number of key pairs to return. If not provided, the page size will default to 20 entries. */
   pageSize?: number | undefined;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
-  /** Pagination token indicating which page of key pairs to return. If the token is not supplied, then the API will return the first page of results. */
-  pageToken?: string | undefined;
 }
 export type CseKeyPairList = Array<CseKeyPair>;
 export interface ListCseKeyPairsResponse {
-  /** Pagination token to be passed to a subsequent ListCseKeyPairs call in order to retrieve the next page of key pairs. If this value is not returned, then no further pages remain. */
-  nextPageToken?: string | undefined;
   /** One page of the list of CSE key pairs installed for the user. */
   cseKeyPairs?: CseKeyPairList | undefined;
+  /** Pagination token to be passed to a subsequent ListCseKeyPairs call in order to retrieve the next page of key pairs. If this value is not returned, then no further pages remain. */
+  nextPageToken?: string | undefined;
 }
 export interface ListUsersSettingsDelegatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -928,6 +1060,8 @@ export interface ListDelegatesResponse {
   delegates?: DelegateList | undefined;
 }
 export interface ListUsersSettingsFiltersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -938,6 +1072,8 @@ export interface ListFiltersResponse {
   filter?: FilterList | undefined;
 }
 export interface ListUsersSettingsForwardingAddressesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -948,6 +1084,8 @@ export interface ListForwardingAddressesResponse {
   forwardingAddresses?: ForwardingAddressList | undefined;
 }
 export interface ListUsersSettingsSendAsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
@@ -958,6 +1096,8 @@ export interface ListSendAsResponse {
   sendAs?: SendAsList | undefined;
 }
 export interface ListUsersSettingsSendAsSmimeInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
@@ -969,43 +1109,47 @@ export interface ListSmimeInfoResponse {
   smimeInfo?: SmimeInfoList | undefined;
 }
 export interface ListUsersThreadsRequest {
-  /** Page token to retrieve a specific page of results in the list. */
-  pageToken?: string | undefined;
-  /** Only return threads with labels that match all of the specified label IDs. */
-  labelIds?: StringList | undefined;
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Only return threads matching the specified query. Supports the same query format as the Gmail search box. For example, `"from:someuser@example.com rfc822msgid: is:unread"`. Parameter cannot be used when accessing the api using the gmail.metadata scope. */
   q?: string | undefined;
-  /** Include threads from `SPAM` and `TRASH` in the results. */
-  includeSpamTrash?: boolean | undefined;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
+  /** Only return threads with labels that match all of the specified label IDs. */
+  labelIds?: StringList | undefined;
   /** Maximum number of threads to return. This field defaults to 100. The maximum allowed value for this field is 500. */
   maxResults?: number | undefined;
+  /** Page token to retrieve a specific page of results in the list. */
+  pageToken?: string | undefined;
+  /** Include threads from `SPAM` and `TRASH` in the results. */
+  includeSpamTrash?: boolean | undefined;
 }
 export type ThreadList = Array<Thread>;
 export interface ListThreadsResponse {
-  /** Page token to retrieve the next page of results in the list. */
-  nextPageToken?: string | undefined;
   /** List of threads. Note that each thread resource does not contain a list of `messages`. The list of `messages` for a given thread can be fetched using the [`threads.get`](https://developers.google.com/workspace/gmail/api/v1/reference/users/threads/get) method. */
   threads?: ThreadList | undefined;
   /** Estimated total number of results. */
   resultSizeEstimate?: number | undefined;
+  /** Page token to retrieve the next page of results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ModifyMessageRequest {
   /** A list IDs of labels to remove from this message. You can remove up to 100 labels with each update. */
   removeLabelIds?: StringList | undefined;
-  /** A list of Classification Label values to remove from this message. */
-  removeClassificationLabelIds?: StringList | undefined;
   /** A list of classification label values to add. If a Classification Label with the same label ID is already applied to the message, fields with existing field IDs will be updated and fields with new field IDs will be added. There's a limit of 20 Classification Label values per request. If the message is already classified and the final total number of Classification Label values exceeds the maximum allowed number of Classification Label values per message, the modification fails. */
   addClassificationLabels?: ClassificationLabelValueList | undefined;
   /** A list of IDs of labels to add to this message. You can add up to 100 labels with each update. */
   addLabelIds?: StringList | undefined;
+  /** A list of Classification Label values to remove from this message. */
+  removeClassificationLabelIds?: StringList | undefined;
 }
 export interface ModifyUsersMessagesRequest extends ModifyMessageRequest {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the message to modify. */
   id: string;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface ModifyThreadRequest {
   /** A list of IDs of labels to remove from this thread. You can remove up to 100 labels with each update. */
@@ -1014,6 +1158,8 @@ export interface ModifyThreadRequest {
   addLabelIds?: StringList | undefined;
 }
 export interface ModifyUsersThreadsRequest extends ModifyThreadRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the thread to modify. */
@@ -1022,33 +1168,43 @@ export interface ModifyUsersThreadsRequest extends ModifyThreadRequest {
 /** Request to obliterate a CSE key pair. */
 export type ObliterateCseKeyPairRequest = DisableCseKeyPairRequest;
 export interface ObliterateUsersSettingsCseKeypairsRequest {
-  /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The identifier of the key pair to obliterate. */
   keyPairId: string;
+  /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
+  userId: string;
   /** Request body */
   body?: DisableCseKeyPairRequest | undefined;
 }
 export interface ObliterateUsersSettingsCseKeypairsResponse {}
 export interface PatchUsersLabelsRequest extends Omit<Label, "id"> {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the label to update. */
   id: string;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface PatchUsersSettingsCseIdentitiesRequest extends Omit<CseIdentity, "emailAddress"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address of the client-side encryption identity to update. */
   emailAddress: string;
   /** The requester's primary email address. To indicate the authenticated user, you can use the special value `me`. */
   userId: string;
 }
 export interface PatchUsersSettingsSendAsRequest extends Omit<SendAs, "sendAsEmail"> {
-  /** The send-as alias to be updated. */
-  sendAsEmail: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
+  /** The send-as alias to be updated. */
+  sendAsEmail: string;
 }
 export interface SendUsersDraftsRequest extends Draft {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -1057,6 +1213,8 @@ export interface SendUsersDraftsRequest extends Draft {
   mediaContentType?: string | undefined;
 }
 export interface SendUsersMessagesRequest extends Message {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
@@ -1065,115 +1223,147 @@ export interface SendUsersMessagesRequest extends Message {
   mediaContentType?: string | undefined;
 }
 export interface SetDefaultUsersSettingsSendAsSmimeInfoRequest {
-  /** The immutable ID for the SmimeInfo. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The email address that appears in the "From:" header for mail sent using this alias. */
   sendAsEmail: string;
+  /** The immutable ID for the SmimeInfo. */
+  id: string;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface SetDefaultUsersSettingsSendAsSmimeInfoResponse {}
 export interface StopUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface StopUsersResponse {}
 export interface TrashUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the message to Trash. */
   id: string;
 }
 export interface TrashUsersThreadsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the thread to Trash. */
   id: string;
 }
 export interface UntrashUsersMessagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** The ID of the message to remove from Trash. */
   id: string;
 }
 export interface UntrashUsersThreadsRequest {
-  /** The ID of the thread to remove from Trash. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
+  /** The ID of the thread to remove from Trash. */
+  id: string;
 }
 export interface UpdateAutoForwardingUsersSettingsRequest extends AutoForwarding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateImapUsersSettingsRequest extends ImapSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateLanguageUsersSettingsRequest extends LanguageSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdatePopUsersSettingsRequest extends PopSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface UpdateUsersDraftsRequest extends Omit<Draft, "id"> {
-  /** The ID of the draft to update. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
+  /** The ID of the draft to update. */
+  id: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/*. At most 36700160 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
   mediaContentType?: string | undefined;
 }
 export interface UpdateUsersLabelsRequest extends Omit<Label, "id"> {
-  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
-  userId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the label to update. */
   id: string;
+  /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
+  userId: string;
 }
 export interface UpdateUsersSettingsSendAsRequest extends Omit<SendAs, "sendAsEmail"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
   /** The send-as alias to be updated. */
   sendAsEmail: string;
 }
 export interface UpdateVacationUsersSettingsRequest extends VacationSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
 }
 export interface VerifyUsersSettingsSendAsRequest {
-  /** The send-as alias to be verified. */
-  sendAsEmail: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User's email address. The special value "me" can be used to indicate the authenticated user. */
   userId: string;
+  /** The send-as alias to be verified. */
+  sendAsEmail: string;
 }
 export interface VerifyUsersSettingsSendAsResponse {}
-export type WatchRequestLabelFilterBehaviorEnum = "include" | "exclude";
 export type WatchRequestLabelFilterActionEnum = "include" | "exclude";
+export type WatchRequestLabelFilterBehaviorEnum = "include" | "exclude";
 /** Set up or update a new push notification watch on this user's mailbox. */
 export interface WatchRequest {
-  /** Filtering behavior of `labelIds list` specified. This field replaces `label_filter_action`; if set, `label_filter_action` is ignored. */
-  labelFilterBehavior?: WatchRequestLabelFilterBehaviorEnum | (string & {}) | undefined;
   /** Filtering behavior of `labelIds list` specified. This field is deprecated because it caused incorrect behavior in some cases; use `label_filter_behavior` instead. */
   labelFilterAction?: WatchRequestLabelFilterActionEnum | (string & {}) | undefined;
   /** A fully qualified Google Cloud Pub/Sub API topic name to publish the events to. This topic name **must** already exist in Cloud Pub/Sub and you **must** have already granted gmail "publish" permission on it. For example, "projects/my-project-identifier/topics/my-topic-name" (using the Cloud Pub/Sub "v1" topic naming format). Note that the "my-project-identifier" portion must exactly match your Google developer project id (the one executing this watch request). */
   topicName?: string | undefined;
   /** List of label_ids to restrict notifications about. By default, if unspecified, all changes are pushed out. If specified then dictates which labels are required for a push notification to be generated. */
   labelIds?: StringList | undefined;
+  /** Filtering behavior of `labelIds list` specified. This field replaces `label_filter_action`; if set, `label_filter_action` is ignored. */
+  labelFilterBehavior?: WatchRequestLabelFilterBehaviorEnum | (string & {}) | undefined;
 }
 export interface WatchUsersRequest extends WatchRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
 }
 /** Push notification watch response. */
 export interface WatchResponse {
-  /** When Gmail will stop sending notifications for mailbox updates (epoch millis). Call `watch` again before this time to renew the watch. */
-  expiration?: string | undefined;
   /** The ID of the mailbox's current history record. */
   historyId?: string | undefined;
+  /** When Gmail will stop sending notifications for mailbox updates (epoch millis). Call `watch` again before this time to renew the watch. */
+  expiration?: string | undefined;
 }
 export type BatchDeleteUsersMessagesError =
   | NotFound
@@ -2064,7 +2254,7 @@ export const listUsersHistory: API.PaginatedOperationMethod<
   ListHistoryResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(849, __c53, 1) as any as S.Schema<ListUsersHistoryRequest>,
-  output: __S(856, __c53, 8) as any as S.Schema<ListHistoryResponse>,
+  output: __S(858, __c53, 10) as any as S.Schema<ListHistoryResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2752,6 +2942,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2782,6 +2973,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(50, __c3, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2799,31 +2991,31 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          negatedQuery: S.optional(S.String),
-          subject: S.optional(S.String),
           sizeComparison: S.optional(S.String),
-          hasAttachment: S.optional(S.Boolean),
-          from: S.optional(S.String),
+          subject: S.optional(S.String),
           query: S.optional(S.String),
           to: S.optional(S.String),
+          from: S.optional(S.String),
+          negatedQuery: S.optional(S.String),
           excludeChats: S.optional(S.Boolean),
+          hasAttachment: S.optional(S.Boolean),
           size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FilterCriteria" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          removeLabelIds: S.optional(__S(640, __c40, 0)),
-          forward: S.optional(S.String),
           addLabelIds: S.optional(__S(640, __c40, 0)),
+          forward: S.optional(S.String),
+          removeLabelIds: S.optional(__S(640, __c40, 0)),
         }),
       ).annotate({ identifier: "FilterAction" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
           criteria: S.optional(__S(48, __c3, 0)),
           action: S.optional(__S(49, __c3, 1)),
-          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Filter" });
   }
@@ -2835,6 +3027,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(80, __c5, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2852,8 +3045,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          forwardingEmail: S.optional(S.String),
           verificationStatus: S.optional(S.String),
+          forwardingEmail: S.optional(S.String),
         }),
       ).annotate({ identifier: "ForwardingAddress" });
   }
@@ -2865,6 +3058,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2882,25 +3076,25 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          username: S.optional(S.String),
+          securityMode: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           port: S.optional(S.Number),
-          securityMode: S.optional(S.String),
+          host: S.optional(S.String),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmtpMsa" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signature: S.optional(S.String),
+          displayName: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           verificationStatus: S.optional(S.String),
-          sendAsEmail: S.optional(S.String),
-          replyToAddress: S.optional(S.String),
-          displayName: S.optional(S.String),
-          treatAsAlias: S.optional(S.Boolean),
-          isPrimary: S.optional(S.Boolean),
           smtpMsa: S.optional(__S(112, __c7, 0)),
+          sendAsEmail: S.optional(S.String),
+          signature: S.optional(S.String),
+          isPrimary: S.optional(S.Boolean),
+          replyToAddress: S.optional(S.String),
+          treatAsAlias: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SendAs" });
   }
@@ -2910,8 +3104,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2927,6 +3122,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -2944,6 +3140,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -2961,6 +3158,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           cseEmailAddress: S.String.pipe(T.Label()),
         }).pipe(
@@ -2978,8 +3176,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           delegateEmail: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2995,8 +3194,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3012,6 +3212,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           forwardingEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -3029,6 +3230,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sendAsEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3046,9 +3248,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3064,6 +3267,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3081,8 +3285,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyPairId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          keyPairId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -3099,6 +3304,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           keyPairId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
@@ -3117,6 +3323,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3133,9 +3340,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          disposition: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           emailAddress: S.optional(S.String),
-          disposition: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutoForwarding" });
   }
@@ -3145,6 +3352,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3161,10 +3369,10 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoExpunge: S.optional(S.Boolean),
+          expungeBehavior: S.optional(S.String),
           maxFolderSize: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
-          expungeBehavior: S.optional(S.String),
+          autoExpunge: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImapSettings" });
   }
@@ -3174,6 +3382,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3200,6 +3409,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3216,8 +3426,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessWindow: S.optional(S.String),
           disposition: S.optional(S.String),
+          accessWindow: S.optional(S.String),
         }),
       ).annotate({ identifier: "PopSettings" });
   }
@@ -3227,6 +3437,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3239,10 +3450,10 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          messagesTotal: S.optional(S.Number),
           historyId: S.optional(S.String),
           threadsTotal: S.optional(S.Number),
           emailAddress: S.optional(S.String),
-          messagesTotal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Profile" });
   }
@@ -3252,9 +3463,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3270,8 +3482,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3287,10 +3500,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          metadataHeaders: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          metadataHeaders: S.optional(__S(640, __c40, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3306,9 +3520,10 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
-          messageId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          messageId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3324,8 +3539,9 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cseEmailAddress: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          cseEmailAddress: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3341,6 +3557,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           keyPairId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3358,8 +3575,9 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           delegateEmail: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3375,8 +3593,9 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3392,6 +3611,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           forwardingEmail: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3417,6 +3637,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(608, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3448,6 +3669,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -3465,6 +3687,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
@@ -3483,11 +3706,11 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encryptedKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          expiration: S.optional(S.String),
-          issuerCn: S.optional(S.String),
           id: S.optional(S.String),
+          encryptedKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           pkcs12: S.optional(S.String),
+          issuerCn: S.optional(S.String),
+          expiration: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           pem: S.optional(S.String),
         }),
@@ -3499,10 +3722,11 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           metadataHeaders: S.optional(__S(640, __c40, 0).pipe(T.Query())),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3525,8 +3749,8 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           messages: S.optional(__S(720, __c45, 0)),
-          id: S.optional(S.String),
           snippet: S.optional(S.String),
+          id: S.optional(S.String),
           historyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Thread" });
@@ -3537,6 +3761,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3554,13 +3779,13 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableAutoReply: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
-          responseSubject: S.optional(S.String),
-          restrictToDomain: S.optional(S.Boolean),
-          restrictToContacts: S.optional(S.Boolean),
-          startTime: S.optional(S.String),
-          responseBodyHtml: S.optional(S.String),
           responseBodyPlainText: S.optional(S.String),
+          restrictToContacts: S.optional(S.Boolean),
+          restrictToDomain: S.optional(S.Boolean),
+          responseSubject: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          responseBodyHtml: S.optional(S.String),
         }),
       ).annotate({ identifier: "VacationSettings" });
   }
@@ -3572,11 +3797,12 @@ function __c49(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            deleted: S.optional(S.Boolean.pipe(T.Query())),
+            internalDateSource: S.optional(S.String.pipe(T.Query())),
+            neverMarkSpam: S.optional(S.Boolean.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             processForCalendar: S.optional(S.Boolean.pipe(T.Query())),
-            neverMarkSpam: S.optional(S.Boolean.pipe(T.Query())),
-            internalDateSource: S.optional(S.String.pipe(T.Query())),
-            deleted: S.optional(S.Boolean.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -3602,8 +3828,9 @@ function __c50(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
-            userId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             deleted: S.optional(S.Boolean.pipe(T.Query())),
+            userId: S.String.pipe(T.Label()),
             internalDateSource: S.optional(S.String.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -3630,6 +3857,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(688, __c43, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             sendAsEmail: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -3648,11 +3876,12 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeSpamTrash: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          q: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3667,8 +3896,8 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resultSizeEstimate: S.optional(S.Number),
-          nextPageToken: S.optional(S.String),
           drafts: S.optional(__S(833, __c52, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDraftsResponse" });
   }
@@ -3680,12 +3909,13 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startHistoryId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           historyTypes: S.optional(__S(848, __c53, 0).pipe(T.Query())),
           labelId: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
+          startHistoryId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3699,7 +3929,7 @@ function __c53(j: number): any {
         S.Struct({
           message: S.optional(__S(1108, __c69, 4)),
         }),
-      ).annotate({ identifier: "HistoryMessageDeleted" });
+      ).annotate({ identifier: "HistoryMessageAdded" });
     case 3:
       return S.Array(__S(850, __c53, 2));
     case 4:
@@ -3708,27 +3938,36 @@ function __c53(j: number): any {
           labelIds: S.optional(__S(640, __c40, 0)),
           message: S.optional(__S(1108, __c69, 4)),
         }),
-      ).annotate({ identifier: "HistoryLabelRemoved" });
+      ).annotate({ identifier: "HistoryLabelAdded" });
     case 5:
       return S.Array(__S(852, __c53, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          messagesDeleted: S.optional(__S(851, __c53, 3)),
-          id: S.optional(S.String),
-          labelsRemoved: S.optional(__S(853, __c53, 5)),
-          labelsAdded: S.optional(__S(853, __c53, 5)),
-          messages: S.optional(__S(720, __c45, 0)),
-          messagesAdded: S.optional(__S(851, __c53, 3)),
+          message: S.optional(__S(1108, __c69, 4)),
+          labelIds: S.optional(__S(640, __c40, 0)),
         }),
-      ).annotate({ identifier: "History" });
+      ).annotate({ identifier: "HistoryLabelRemoved" });
     case 7:
       return S.Array(__S(854, __c53, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
+          messagesAdded: S.optional(__S(851, __c53, 3)),
+          labelsAdded: S.optional(__S(853, __c53, 5)),
+          messagesDeleted: S.optional(__S(851, __c53, 3)),
+          id: S.optional(S.String),
+          labelsRemoved: S.optional(__S(855, __c53, 7)),
+          messages: S.optional(__S(720, __c45, 0)),
+        }),
+      ).annotate({ identifier: "History" });
+    case 9:
+      return S.Array(__S(856, __c53, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           nextPageToken: S.optional(S.String),
-          history: S.optional(__S(855, __c53, 7)),
+          history: S.optional(__S(857, __c53, 9)),
           historyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListHistoryResponse" });
@@ -3739,6 +3978,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3764,10 +4004,10 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           removeLabelIds: S.optional(__S(640, __c40, 0)),
-          addLabelIds: S.optional(__S(640, __c40, 0)),
-          removeClassificationLabelIds: S.optional(__S(640, __c40, 0)),
           ids: S.optional(__S(640, __c40, 0)),
+          addLabelIds: S.optional(__S(640, __c40, 0)),
           addClassificationLabels: S.optional(__S(899, __c56, 3)),
+          removeClassificationLabelIds: S.optional(__S(640, __c40, 0)),
         }),
       ).annotate({ identifier: "BatchModifyMessagesRequest" });
     case 1:
@@ -3775,6 +4015,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(880, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3814,11 +4055,12 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
-          q: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           includeSpamTrash: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
+          labelIds: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3831,9 +4073,9 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          messages: S.optional(__S(720, __c45, 0)),
           resultSizeEstimate: S.optional(S.Number),
+          messages: S.optional(__S(720, __c45, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMessagesResponse" });
   }
@@ -3843,6 +4085,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3859,8 +4102,8 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cseIdentities: S.optional(__S(929, __c58, 1)),
           nextPageToken: S.optional(S.String),
+          cseIdentities: S.optional(__S(929, __c58, 1)),
         }),
       ).annotate({ identifier: "ListCseIdentitiesResponse" });
   }
@@ -3870,9 +4113,10 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3886,8 +4130,8 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           cseKeyPairs: S.optional(__S(945, __c59, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCseKeyPairsResponse" });
   }
@@ -3897,6 +4141,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3921,6 +4166,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3945,6 +4191,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3969,6 +4216,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3993,6 +4241,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
@@ -4018,12 +4267,13 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(640, __c40, 0).pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          includeSpamTrash: S.optional(S.Boolean.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
+          labelIds: S.optional(__S(640, __c40, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          includeSpamTrash: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4037,9 +4287,9 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           threads: S.optional(__S(1041, __c65, 1)),
           resultSizeEstimate: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListThreadsResponse" });
   }
@@ -4050,9 +4300,9 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           removeLabelIds: S.optional(__S(640, __c40, 0)),
-          removeClassificationLabelIds: S.optional(__S(640, __c40, 0)),
           addClassificationLabels: S.optional(__S(899, __c56, 3)),
           addLabelIds: S.optional(__S(640, __c40, 0)),
+          removeClassificationLabelIds: S.optional(__S(640, __c40, 0)),
         }),
       ).annotate({ identifier: "ModifyMessageRequest" });
     case 1:
@@ -4060,8 +4310,9 @@ function __c66(j: number): any {
         S.Extend(
           __S(1056, __c66, 0),
           S.Struct({
-            userId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
+            userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4080,6 +4331,7 @@ function __c67(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4104,9 +4356,9 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          size: S.optional(S.Number),
           attachmentId: S.optional(S.String),
           data: S.optional(S.String),
-          size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MessagePartBody" });
   }
@@ -4114,40 +4366,40 @@ function __c68(j: number): any {
 function __c69(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1107, __c69, 3)));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "MessagePartHeader" });
-    case 1:
-      return S.Array(__S(1104, __c69, 0));
     case 2:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1107, __c69, 3)));
+      return S.Array(__S(1105, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          parts: S.optional(__S(1104, __c69, 0)),
           filename: S.optional(S.String),
-          body: S.optional(__S(1088, __c68, 0)),
           mimeType: S.optional(S.String),
           partId: S.optional(S.String),
-          headers: S.optional(__S(1105, __c69, 1)),
-          parts: S.optional(__S(1106, __c69, 2)),
+          headers: S.optional(__S(1106, __c69, 2)),
+          body: S.optional(__S(1088, __c68, 0)),
         }),
       ).annotate({ identifier: "MessagePart" });
     case 4:
       return S.suspend(() =>
         S.Struct({
+          raw: S.optional(S.String),
           classificationLabelValues: S.optional(__S(899, __c56, 3)),
           labelIds: S.optional(__S(640, __c40, 0)),
-          snippet: S.optional(S.String),
-          sizeEstimate: S.optional(S.Number),
-          threadId: S.optional(S.String),
-          id: S.optional(S.String),
-          raw: S.optional(S.String),
-          historyId: S.optional(S.String),
-          payload: S.optional(__S(1107, __c69, 3)),
           internalDate: S.optional(S.String),
+          snippet: S.optional(S.String),
+          payload: S.optional(__S(1107, __c69, 3)),
+          sizeEstimate: S.optional(S.Number),
+          id: S.optional(S.String),
+          threadId: S.optional(S.String),
+          historyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Message" });
   }
@@ -4157,8 +4409,8 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           message: S.optional(__S(1108, __c69, 4)),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Draft" });
   }
@@ -4177,6 +4429,7 @@ function __c71(j: number): any {
         S.Extend(
           __S(1136, __c71, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Label()),
           }),
@@ -4195,8 +4448,9 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           keyPairId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
           body: S.optional(__S(624, __c39, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -4215,8 +4469,9 @@ function __c73(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
-            userId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
+            userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4235,6 +4490,7 @@ function __c74(j: number): any {
         S.Extend(
           __S(1505, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             emailAddress: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4255,8 +4511,9 @@ function __c75(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
-            sendAsEmail: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
+            sendAsEmail: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4275,6 +4532,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4301,6 +4559,7 @@ function __c77(j: number): any {
         S.Extend(
           __S(1108, __c69, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -4325,8 +4584,9 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           sendAsEmail: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4343,6 +4603,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4359,6 +4620,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4378,6 +4640,7 @@ function __c81(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4402,16 +4665,16 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          color: S.optional(__S(1312, __c82, 0)),
-          name: S.optional(S.String),
-          messagesTotal: S.optional(S.Number),
-          labelListVisibility: S.optional(S.String),
-          messagesUnread: S.optional(S.Number),
-          messageListVisibility: S.optional(S.String),
-          threadsTotal: S.optional(S.Number),
-          threadsUnread: S.optional(S.Number),
           id: S.optional(S.String),
+          messagesUnread: S.optional(S.Number),
+          threadsTotal: S.optional(S.Number),
+          labelListVisibility: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          messageListVisibility: S.optional(S.String),
+          color: S.optional(__S(1312, __c82, 0)),
+          threadsUnread: S.optional(S.Number),
+          messagesTotal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Label" });
   }
@@ -4421,6 +4684,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4438,6 +4702,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -4455,8 +4720,9 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4474,6 +4740,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(336, __c21, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4493,6 +4760,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(368, __c23, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4512,6 +4780,7 @@ function __c88(j: number): any {
         S.Extend(
           __S(400, __c25, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4531,6 +4800,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(432, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4550,8 +4820,9 @@ function __c90(j: number): any {
         S.Extend(
           __S(1120, __c70, 0),
           S.Struct({
-            id: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -4577,8 +4848,9 @@ function __c91(j: number): any {
         S.Extend(
           __S(1313, __c82, 1),
           S.Struct({
-            userId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
+            userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4597,6 +4869,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(113, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
             sendAsEmail: S.String.pipe(T.Label()),
           }),
@@ -4617,6 +4890,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(1505, __c94, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4642,8 +4916,8 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           emailAddress: S.optional(S.String),
-          primaryKeyPairId: S.optional(S.String),
           signAndEncryptKeyPairs: S.optional(__S(1504, __c94, 0)),
+          primaryKeyPairId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CseIdentity" });
   }
@@ -4655,6 +4929,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(768, __c48, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4672,8 +4947,9 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sendAsEmail: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          sendAsEmail: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4689,10 +4965,10 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labelFilterBehavior: S.optional(S.String),
           labelFilterAction: S.optional(S.String),
           topicName: S.optional(S.String),
           labelIds: S.optional(__S(640, __c40, 0)),
+          labelFilterBehavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatchRequest" });
     case 1:
@@ -4700,6 +4976,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(1552, __c97, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4713,8 +4990,8 @@ function __c97(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          expiration: S.optional(S.String),
           historyId: S.optional(S.String),
+          expiration: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatchResponse" });
   }
@@ -4726,6 +5003,7 @@ function __c98(j: number): any {
         S.Extend(
           __S(1588, __c99, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             chainValidation: S.optional(S.String.pipe(T.Query())),
             userId: S.String.pipe(T.Label()),
           }),
@@ -4767,13 +5045,13 @@ function __c99(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          disableTime: S.optional(S.String),
           subjectEmailAddresses: S.optional(__S(640, __c40, 0)),
           pkcs7: S.optional(S.String),
-          keyPairId: S.optional(S.String),
-          enablementState: S.optional(S.String),
-          pem: S.optional(S.String),
           privateKeyMetadata: S.optional(__S(1587, __c99, 3)),
+          disableTime: S.optional(S.String),
+          enablementState: S.optional(S.String),
+          keyPairId: S.optional(S.String),
+          pem: S.optional(S.String),
         }),
       ).annotate({ identifier: "CseKeyPair" });
   }

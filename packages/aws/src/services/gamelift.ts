@@ -162,18 +162,18 @@ export class UnsupportedRegionException
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export type MatchmakingIdStringModel = string;
-export type PlayerId = string | redacted.Redacted<string>;
-export type PlayerIdsForAcceptMatch = (string | redacted.Redacted<string>)[];
+export type PlayerId = redacted.Redacted<string>;
+export type PlayerIdsForAcceptMatch = redacted.Redacted<string>[];
 export type AcceptanceType = "ACCEPT" | "REJECT" | (string & {});
 export interface AcceptMatchInput {
   TicketId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
   AcceptanceType?: AcceptanceType | undefined;
 }
 export interface AcceptMatchOutput {}
 export type GameServerGroupNameOrArn = string;
 export type GameServerId = string;
-export type GameServerData = string | redacted.Redacted<string>;
+export type GameServerData = redacted.Redacted<string>;
 export type FilterInstanceStatus = "ACTIVE" | "DRAINING" | (string & {});
 export type FilterInstanceStatuses = FilterInstanceStatus[];
 export interface ClaimFilterOption {
@@ -182,7 +182,7 @@ export interface ClaimFilterOption {
 export interface ClaimGameServerInput {
   GameServerGroupName?: string | undefined;
   GameServerId?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   FilterOption?: ClaimFilterOption | undefined;
 }
 export type GameServerGroupName = string;
@@ -197,7 +197,7 @@ export interface GameServer {
   GameServerId?: string | undefined;
   InstanceId?: string | undefined;
   ConnectionInfo?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   ClaimStatus?: GameServerClaimStatus | undefined;
   UtilizationStatus?: GameServerUtilizationStatus | undefined;
   RegistrationTime?: Date | undefined;
@@ -300,12 +300,12 @@ export interface ConnectionPortRange {
   FromPort?: number | undefined;
   ToPort?: number | undefined;
 }
-export type IpRange = string | redacted.Redacted<string>;
+export type IpRange = redacted.Redacted<string>;
 export type IpProtocol = "TCP" | "UDP" | (string & {});
 export interface IpPermission {
   FromPort?: number | undefined;
   ToPort?: number | undefined;
-  IpRange?: string | redacted.Redacted<string> | undefined;
+  IpRange?: redacted.Redacted<string> | undefined;
   Protocol?: IpProtocol | undefined;
 }
 export type IpPermissionsList = IpPermission[];
@@ -1491,14 +1491,14 @@ export interface CreateGameServerGroupOutput {
 }
 export type AliasIdOrArn = string;
 export type GamePropertyKey = string;
-export type GamePropertyValue = string | redacted.Redacted<string>;
+export type GamePropertyValue = redacted.Redacted<string>;
 export interface GameProperty {
   Key?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type GamePropertyList = GameProperty[];
 export type IdStringModel = string;
-export type LargeGameSessionData = string | redacted.Redacted<string>;
+export type LargeGameSessionData = redacted.Redacted<string>;
 export interface CreateGameSessionInput {
   FleetId?: string | undefined;
   AliasId?: string | undefined;
@@ -1508,7 +1508,7 @@ export interface CreateGameSessionInput {
   CreatorId?: string | undefined;
   GameSessionId?: string | undefined;
   IdempotencyToken?: string | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
 }
 export type GameSessionStatus =
@@ -1523,10 +1523,10 @@ export type GameSessionStatusReason =
   | "TRIGGERED_ON_PROCESS_TERMINATE"
   | "FORCE_TERMINATED"
   | (string & {});
-export type IpAddress = string | redacted.Redacted<string>;
+export type IpAddress = redacted.Redacted<string>;
 export type DnsName = string;
 export type PlayerSessionCreationPolicy = "ACCEPT_ALL" | "DENY_ALL" | (string & {});
-export type MatchmakerData = string | redacted.Redacted<string>;
+export type MatchmakerData = redacted.Redacted<string>;
 export type ComputeName = string;
 export interface GameSession {
   GameSessionId?: string | undefined;
@@ -1540,13 +1540,13 @@ export interface GameSession {
   Status?: GameSessionStatus | undefined;
   StatusReason?: GameSessionStatusReason | undefined;
   GameProperties?: GameProperty[] | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   PlayerSessionCreationPolicy?: PlayerSessionCreationPolicy | undefined;
   CreatorId?: string | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
-  MatchmakerData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
+  MatchmakerData?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
   ComputeName?: string | undefined;
   PlayerGatewayStatus?: PlayerGatewayStatus | undefined;
@@ -1579,7 +1579,7 @@ export interface PriorityConfiguration {
   PriorityOrder?: PriorityType[] | undefined;
   LocationOrder?: string[] | undefined;
 }
-export type QueueCustomEventData = string | redacted.Redacted<string>;
+export type QueueCustomEventData = redacted.Redacted<string>;
 export type QueueSnsArnStringModel = string;
 export type LogDeliveryDestinationType = "CLOUDWATCH" | "S3" | "FIREHOSE" | (string & {});
 export type DeliveryDestinationArnStringModel = string;
@@ -1598,7 +1598,7 @@ export interface CreateGameSessionQueueInput {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   Tags?: Tag[] | undefined;
   LogConfiguration?: GameSessionQueueLogConfiguration | undefined;
@@ -1612,7 +1612,7 @@ export interface GameSessionQueue {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   LogConfiguration?: GameSessionQueueLogConfiguration | undefined;
 }
@@ -1653,8 +1653,8 @@ export type MatchmakingRequestTimeoutInteger = number;
 export type MatchmakingAcceptanceTimeoutInteger = number;
 export type MatchmakingRuleSetName = string;
 export type SnsArnStringModel = string;
-export type CustomEventData = string | redacted.Redacted<string>;
-export type GameSessionData = string | redacted.Redacted<string>;
+export type CustomEventData = redacted.Redacted<string>;
+export type GameSessionData = redacted.Redacted<string>;
 export type BackfillMode = "AUTOMATIC" | "MANUAL" | (string & {});
 export type FlexMatchMode = "STANDALONE" | "WITH_QUEUE" | (string & {});
 export interface CreateMatchmakingConfigurationInput {
@@ -1667,9 +1667,9 @@ export interface CreateMatchmakingConfigurationInput {
   RuleSetName?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
   Tags?: Tag[] | undefined;
@@ -1688,10 +1688,10 @@ export interface MatchmakingConfiguration {
   RuleSetArn?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   CreationTime?: Date | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
 }
@@ -1717,37 +1717,37 @@ export interface MatchmakingRuleSet {
 export interface CreateMatchmakingRuleSetOutput {
   RuleSet: MatchmakingRuleSet & { RuleSetBody: RuleSetBody };
 }
-export type PlayerData = string | redacted.Redacted<string>;
+export type PlayerData = redacted.Redacted<string>;
 export interface CreatePlayerSessionInput {
   GameSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export type PlayerSessionId = string;
 export type PlayerSessionStatus = "RESERVED" | "ACTIVE" | "COMPLETED" | "TIMEDOUT" | (string & {});
 export interface PlayerSession {
   PlayerSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   GameSessionId?: string | undefined;
   FleetId?: string | undefined;
   FleetArn?: string | undefined;
   CreationTime?: Date | undefined;
   TerminationTime?: Date | undefined;
   Status?: PlayerSessionStatus | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export interface CreatePlayerSessionOutput {
   PlayerSession?: PlayerSession | undefined;
 }
-export type PlayerIdList = (string | redacted.Redacted<string>)[];
-export type PlayerDataMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type PlayerIdList = redacted.Redacted<string>[];
+export type PlayerDataMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreatePlayerSessionsInput {
   GameSessionId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
-  PlayerDataMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
+  PlayerDataMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type PlayerSessionList = PlayerSession[];
 export interface CreatePlayerSessionsOutput {
@@ -1919,7 +1919,7 @@ export interface Compute {
   FleetArn?: string | undefined;
   ComputeName?: string | undefined;
   ComputeArn?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   ComputeStatus?: ComputeStatus | undefined;
   Location?: string | undefined;
@@ -2365,13 +2365,13 @@ export type GameSessionPlacementState =
   | "FAILED"
   | (string & {});
 export interface PlayerLatency {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   RegionIdentifier?: string | undefined;
   LatencyInMilliseconds?: number | undefined;
 }
 export type PlayerLatencyList = PlayerLatency[];
 export interface PlacedPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
 }
 export type PlacedPlayerSessionList = PlacedPlayerSession[];
@@ -2394,12 +2394,12 @@ export interface GameSessionPlacement {
   PlayerLatencies?: PlayerLatency[] | undefined;
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   PlacedPlayerSessions?: PlacedPlayerSession[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
-  MatchmakerData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
+  MatchmakerData?: redacted.Redacted<string> | undefined;
   PriorityConfigurationOverride?: PriorityConfigurationOverride | undefined;
   PlayerGatewayStatus?: PlayerGatewayStatus | undefined;
 }
@@ -2462,7 +2462,7 @@ export interface Instance {
   FleetId?: string | undefined;
   FleetArn?: string | undefined;
   InstanceId?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   OperatingSystem?: OperatingSystem | undefined;
   Type?: EC2InstanceType | undefined;
@@ -2503,20 +2503,20 @@ export interface AttributeValue {
 export type PlayerAttributeMap = { [key: string]: AttributeValue | undefined };
 export type LatencyMap = { [key: string]: number | undefined };
 export interface Player {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerAttributes?: { [key: string]: AttributeValue | undefined } | undefined;
   Team?: string | undefined;
   LatencyInMs?: { [key: string]: number | undefined } | undefined;
 }
 export type PlayerList = Player[];
 export interface MatchedPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
 }
 export type MatchedPlayerSessionList = MatchedPlayerSession[];
 export interface GameSessionConnectionInfo {
   GameSessionArn?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   DnsName?: string | undefined;
   Port?: number | undefined;
   MatchedPlayerSessions?: MatchedPlayerSession[] | undefined;
@@ -2569,7 +2569,7 @@ export interface DescribeMatchmakingRuleSetsOutput {
 }
 export interface DescribePlayerSessionsInput {
   GameSessionId?: string | undefined;
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   PlayerSessionId?: string | undefined;
   PlayerSessionStatusFilter?: string | undefined;
   Limit?: number | undefined;
@@ -2740,7 +2740,7 @@ export interface InstanceCredentials {
 export interface InstanceAccess {
   FleetId?: string | undefined;
   InstanceId?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   OperatingSystem?: OperatingSystem | undefined;
   Credentials?: InstanceCredentials | undefined;
 }
@@ -2749,16 +2749,16 @@ export interface GetInstanceAccessOutput {
 }
 export interface GetPlayerConnectionDetailsInput {
   GameSessionId?: string | undefined;
-  PlayerIds?: (string | redacted.Redacted<string>)[] | undefined;
+  PlayerIds?: redacted.Redacted<string>[] | undefined;
 }
 export interface PlayerConnectionEndpoint {
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
 }
 export type PlayerConnectionEndpointList = PlayerConnectionEndpoint[];
 export type MaxString = string;
 export interface PlayerConnectionDetail {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
   Endpoints?: PlayerConnectionEndpoint[] | undefined;
   PlayerGatewayToken?: string | undefined;
   Expiration?: Date | undefined;
@@ -3025,7 +3025,7 @@ export interface RegisterComputeInput {
   ComputeName?: string | undefined;
   CertificatePath?: string | undefined;
   DnsName?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   Location?: string | undefined;
 }
 export interface RegisterComputeOutput {
@@ -3036,7 +3036,7 @@ export interface RegisterGameServerInput {
   GameServerId?: string | undefined;
   InstanceId?: string | undefined;
   ConnectionInfo?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
 }
 export interface RegisterGameServerOutput {
   GameServer?: GameServer | undefined;
@@ -3093,8 +3093,8 @@ export interface StartFleetActionsOutput {
   FleetArn?: string | undefined;
 }
 export interface DesiredPlayerSession {
-  PlayerId?: string | redacted.Redacted<string> | undefined;
-  PlayerData?: string | redacted.Redacted<string> | undefined;
+  PlayerId?: redacted.Redacted<string> | undefined;
+  PlayerData?: redacted.Redacted<string> | undefined;
 }
 export type DesiredPlayerSessionList = DesiredPlayerSession[];
 export interface StartGameSessionPlacementInput {
@@ -3105,7 +3105,7 @@ export interface StartGameSessionPlacementInput {
   GameSessionName?: string | undefined;
   PlayerLatencies?: PlayerLatency[] | undefined;
   DesiredPlayerSessions?: DesiredPlayerSession[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   PriorityConfigurationOverride?: PriorityConfigurationOverride | undefined;
 }
 export interface StartGameSessionPlacementOutput {
@@ -3345,7 +3345,7 @@ export type GameServerHealthCheck = "HEALTHY" | (string & {});
 export interface UpdateGameServerInput {
   GameServerGroupName?: string | undefined;
   GameServerId?: string | undefined;
-  GameServerData?: string | redacted.Redacted<string> | undefined;
+  GameServerData?: redacted.Redacted<string> | undefined;
   UtilizationStatus?: GameServerUtilizationStatus | undefined;
   HealthCheck?: GameServerHealthCheck | undefined;
 }
@@ -3388,7 +3388,7 @@ export interface UpdateGameSessionQueueInput {
   Destinations?: GameSessionQueueDestination[] | undefined;
   FilterConfiguration?: FilterConfiguration | undefined;
   PriorityConfiguration?: PriorityConfiguration | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   NotificationTarget?: string | undefined;
   AddLogDeliveryDestinations?: LogDeliveryDestination[] | undefined;
   RemoveLogDeliveryDestinations?: LogDeliveryDestination[] | undefined;
@@ -3414,9 +3414,9 @@ export interface UpdateMatchmakingConfigurationInput {
   RuleSetName?: string | undefined;
   NotificationTarget?: string | undefined;
   AdditionalPlayerCount?: number | undefined;
-  CustomEventData?: string | redacted.Redacted<string> | undefined;
+  CustomEventData?: redacted.Redacted<string> | undefined;
   GameProperties?: GameProperty[] | undefined;
-  GameSessionData?: string | redacted.Redacted<string> | undefined;
+  GameSessionData?: redacted.Redacted<string> | undefined;
   BackfillMode?: BackfillMode | undefined;
   FlexMatchMode?: FlexMatchMode | undefined;
 }

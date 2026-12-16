@@ -11,6 +11,7 @@ import type * as S from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import type { Operation } from "../client/operation.ts";
 import {
+  ErrorDocument,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -145,6 +146,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
   const prefixHeaderProps: PrefixHeaderProp[] = [];
   let outputPayloadProp: PayloadProp | undefined;
   let responseCodePropName: string | undefined;
+  // Whether a member is read from the body's root element.
+  let hasBodyMembers = false;
 
   for (const prop of outputProps) {
     const name = String(prop.name);
@@ -180,6 +183,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // (e.g., when using Schema.pipe to add HttpPayload annotation)
         xmlName: getXmlNameFromAST(prop.type) ?? getIdentifier(prop.type) ?? name,
       };
+    } else {
+      hasBodyMembers = true;
     }
   }
 
@@ -433,6 +438,7 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         const parsed = readXml(bodyText);
         // Lenient mode returns the body as read.
         if (parsed instanceof Unreadable) return parsed;
+        if (isErrorDocument(parsed, outputPayloadProp.xmlName)) return new ErrorDocument(bodyText);
         // The payload is the document's root element, whatever its name.
         const root = outputPayloadProp.xmlName ? parsed[outputPayloadProp.xmlName] : undefined;
         result[outputPayloadProp.name] = deserializeValue(
@@ -447,7 +453,18 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
       const parsed = readXml(bodyText);
       // Lenient mode returns the body as read.
       if (parsed instanceof Unreadable) return parsed;
+      if (isErrorDocument(parsed, outputXmlName)) return new ErrorDocument(bodyText);
       const rawContent = outputXmlName ? parsed[outputXmlName] : parsed;
+      if (rawContent === undefined && hasBodyMembers) {
+        // Another document, such as a proxy's HTML page: none of its members
+        // are this output's. The message names no content, which can be secret.
+        return new Unreadable(
+          new ParseError({
+            message: `Expected the response's root element <${outputXmlName}>, got <${Object.keys(parsed)[0] ?? ""}>`,
+          }),
+          bodyText,
+        );
+      }
 
       if (isUnwrappedOutput && unwrappedPropName) {
         const textContent = extractTextContent(rawContent);
@@ -462,6 +479,13 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     return result;
   }
 };
+
+/**
+ * Whether a 2xx document is S3's `<Error>` body, for an output whose own
+ * root element has another name.
+ */
+const isErrorDocument = (parsed: Record<string, unknown>, root: string | undefined): boolean =>
+  root !== "Error" && Object.hasOwn(parsed, "Error");
 
 // =============================================================================
 // XML Serialization

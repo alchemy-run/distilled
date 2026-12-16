@@ -32,7 +32,12 @@ export class PreconditionFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type Currency =
   | "USD"
@@ -266,37 +271,13 @@ export interface TokenRedeem {
   type: TokenRedeemType;
   destination: string;
 }
-export type DecentRedeemType = "decent";
-/** Amount of the token on the destination chain you will be receiving */
-export interface DecentRedeemCost {
-  /** Whether or not the token is the native token for the chain (ex: Ethereum - ETH, Polygon - POL). If native dstToken should be the 0 address (0x00...) */
-  isNative: boolean;
-  /** This is the raw amount of the token ex: 50000000000000n */
-  amount: string;
-}
-/** If your contract exists on a chain supported by Decent, pass this object in order to call it. */
-export interface DecentRedeem {
-  /** Whether the UI should wait for the transaction to be sent and the hash to be returned. */
-  waitForHash?: boolean | undefined;
-  type: DecentRedeemType;
-  /** ID of the destination chain you will be using Find your chain ID here: https://chainlist.org/ */
-  dstChainId: number;
-  /** Address on that chain of the token you will be receiving */
-  dstToken: string | Redacted.Redacted<string>;
-  /** The contract address which will be called on the destination chain */
-  contractAddress: string;
-  contractData: string;
-  /** Amount of the token on the destination chain you will be receiving */
-  cost: DecentRedeemCost;
-}
 /** (EVM only) if you want to execute an EVM transaction on a successful purchase, you can pass a transaction request here. Gas fees for the transaction will be automatically calculated and added to the total charged to the customer. Optionally the merchant can opt to pay for these gas fees. */
 export type EvmTransactionData =
   | SafeMintRedeem
   | ReturnedTokenIdRedeem
   | KnownTokenIdRedeem
   | NormalRedeem
-  | TokenRedeem
-  | DecentRedeem;
+  | TokenRedeem;
 export type Blockchain =
   | "solana"
   | "eth"
@@ -391,7 +372,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -427,7 +408,7 @@ export interface GetMerchantWalletRedeemTransactionRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   redeemAmount?: Cents | undefined;
   subtotal: Cents;
   /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */

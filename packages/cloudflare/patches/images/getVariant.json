@@ -1,0 +1,20 @@
+{
+  "description": "Align images#V1VariantsGet with distilled cloudflare/images getV1Variant",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#GetVariant/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#VariantNameNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.images#VariantNotFound"
+        }
+      ]
+    }
+  ]
+}

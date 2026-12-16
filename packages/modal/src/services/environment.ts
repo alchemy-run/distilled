@@ -34,7 +34,13 @@ export class EnvironmentAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The workspace's plan doesn't include environment budgets (gRPC PERMISSION_DENIED). */
 export class EnvironmentBudgetsNotEnabled
@@ -46,7 +52,13 @@ export class EnvironmentBudgetsNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7, message: { includes: "budgets are not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The environment doesn't exist (gRPC NOT_FOUND). */
 export class EnvironmentNotFound
@@ -58,7 +70,13 @@ export class EnvironmentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Environment-scoped settings, with workspace-level defaults. Note that we use MergeFrom to combine workspace / environment settings, which will *append* any `repeated` fields! */
 export interface EnvironmentSettings {
@@ -247,10 +265,14 @@ export interface EnvironmentListItem {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type EnvironmentListItemList = Array<EnvironmentListItem>;
 export interface ListEnvironmentResponse {
   items: EnvironmentListItemList;
+  restrictedEnvironmentIsolationExempt: boolean;
 }
 export interface SetEnvironmentRoleRequest {
   environmentId?: string | undefined;
@@ -309,6 +331,9 @@ export interface UpdateEnvironmentResponse {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type CreateEnvironmentError = EnvironmentAlreadyExists | ModalOpError;
 export const createEnvironment: API.OperationMethod<
@@ -606,6 +631,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(25, __c3, 1),
+          restrictedEnvironmentIsolationExempt: S.Boolean,
         }),
       ).annotate({ identifier: "ListEnvironmentResponse" });
   }
@@ -638,6 +664,8 @@ function __c4(j: number): any {
           createdBy: S.optional(S.String),
           createdByAvatarUrl: S.optional(S.String),
           createdByUserId: S.optional(S.String),
+          isIsolated: S.optional(S.Boolean),
+          defaultMemberRoleStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentListItem" });
   }

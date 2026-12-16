@@ -1,0 +1,17 @@
+{
+  "description": "Align page_rules#Edit with distilled cloudflare/page-rules patchPageRule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.page_rules#EditPageRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.page_rules#PageRuleNotFound"
+        },
+        {
+          "target": "com.cloudflare.page_rules#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -341,7 +341,7 @@ export interface VaultSecret {
   /** The path to the Key Vault secret storing the login name (aka user name, aka account name) for authentication to a target. */
   akvTargetUser?: string | undefined;
   /** The path to the Key Vault secret storing the password for authentication to a target. */
-  akvTargetPassword?: string | Redacted.Redacted<string> | undefined;
+  akvTargetPassword?: Redacted.Redacted<string> | undefined;
 }
 /** The properties specific to an elastic pool in Azure SQL Database. */
 export interface SqlDbElasticPoolTargetProperties {

@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PrometheusTypesErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TypesErrorResponseBase | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +81,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PrometheusTypesErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ArchiveNodesClearRepositoriesMeteringRequest {
@@ -1328,10 +1337,10 @@ export type TypesSortMode = "min" | "max" | "sum" | "avg" | "median";
 export type TypesGeoDistanceType = "arc" | "plane";
 export type TypesDistanceUnit = "in" | "ft" | "yd" | "mi" | "nmi" | "km" | "m" | "cm" | "mm";
 export interface TypesNestedSortValue {
-  filter?: unknown | undefined;
+  filter?: TypesQueryDslQueryContainer | undefined;
   max_children?: number | undefined;
-  nested?: unknown | undefined;
-  path: unknown;
+  nested?: TypesNestedSortValue | undefined;
+  path: string;
 }
 export interface TypesGeoDistanceSort {
   mode?: TypesSortMode | (string & {}) | undefined;
@@ -1443,11 +1452,1200 @@ export type TypesAggregationsCartesianCentroidAggregation =
   TypesAggregationsCartesianBoundsAggregation;
 /** This property expects an array of regular expressions. The expressions are used to filter out matching sequences from the categorization field values. You can use this functionality to fine tune the categorization by excluding sequences from consideration when categories are defined. For example, you can exclude SQL statements that appear in your log files. This property cannot be used at the same time as categorization_analyzer. If you only want to define simple regular expression filters that are applied prior to tokenization, setting this property is the easiest method. If you also want to customize the tokenizer or post-tokenization filtering, use the categorization_analyzer property instead and include the filters as pattern_replace character filters. */
 export type TypesAggregationsCategorizeTextAggregationCategorizationFiltersList = Array<string>;
-export type TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList = Array<string>;
-export type TypesAggregationsCustomCategorizeTextAnalyzerFilterList = Array<string>;
+export type TypesAnalysisHtmlStripCharFilterType = "html_strip";
+export type TypesAnalysisHtmlStripCharFilterEscapedTagsList = Array<string>;
+export interface TypesAnalysisHtmlStripCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHtmlStripCharFilterType;
+  escaped_tags?: TypesAnalysisHtmlStripCharFilterEscapedTagsList | undefined;
+}
+export type TypesAnalysisMappingCharFilterType = "mapping";
+export type TypesAnalysisMappingCharFilterMappingsList = Array<string>;
+export interface TypesAnalysisMappingCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMappingCharFilterType;
+  mappings?: TypesAnalysisMappingCharFilterMappingsList | undefined;
+  mappings_path?: string | undefined;
+}
+export type TypesAnalysisPatternReplaceCharFilterType = "pattern_replace";
+export interface TypesAnalysisPatternReplaceCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternReplaceCharFilterType;
+  flags?: string | undefined;
+  pattern: string;
+  replacement?: string | undefined;
+}
+export type TypesAnalysisIcuNormalizationCharFilterType = "icu_normalizer";
+export type TypesAnalysisIcuNormalizationMode = "decompose" | "compose";
+export type TypesAnalysisIcuNormalizationType = "nfc" | "nfkc" | "nfkc_cf";
+export interface TypesAnalysisIcuNormalizationCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuNormalizationCharFilterType;
+  mode?: TypesAnalysisIcuNormalizationMode | (string & {}) | undefined;
+  name?: TypesAnalysisIcuNormalizationType | (string & {}) | undefined;
+  unicode_set_filter?: string | undefined;
+}
+export type TypesAnalysisKuromojiIterationMarkCharFilterType = "kuromoji_iteration_mark";
+export interface TypesAnalysisKuromojiIterationMarkCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiIterationMarkCharFilterType;
+  normalize_kana: boolean;
+  normalize_kanji: boolean;
+}
+export type TypesAnalysisCharFilterDefinition =
+  | TypesAnalysisHtmlStripCharFilter
+  | TypesAnalysisMappingCharFilter
+  | TypesAnalysisPatternReplaceCharFilter
+  | TypesAnalysisIcuNormalizationCharFilter
+  | TypesAnalysisKuromojiIterationMarkCharFilter;
+export type TypesAnalysisCharFilter = string | TypesAnalysisCharFilterDefinition;
+export type TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList =
+  Array<TypesAnalysisCharFilter>;
+export type TypesAnalysisCharGroupTokenizerType = "char_group";
+export type TypesAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
+export interface TypesAnalysisCharGroupTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisCharGroupTokenizerType;
+  tokenize_on_chars: TypesAnalysisCharGroupTokenizerTokenizeOnCharsList;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisClassicTokenizerType = "classic";
+export interface TypesAnalysisClassicTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisClassicTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisEdgeNGramTokenizerType = "edge_ngram";
+export type TypesAnalysisTokenChar =
+  | "letter"
+  | "digit"
+  | "whitespace"
+  | "punctuation"
+  | "symbol"
+  | "custom";
+export type TypesAnalysisEdgeNGramTokenizerTokenCharsList = Array<
+  TypesAnalysisTokenChar | (string & {})
+>;
+export interface TypesAnalysisEdgeNGramTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisEdgeNGramTokenizerType;
+  custom_token_chars?: string | undefined;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: TypesAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
+}
+export type TypesAnalysisKeywordTokenizerType = "keyword";
+export interface TypesAnalysisKeywordTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordTokenizerType;
+  buffer_size?: number | undefined;
+}
+export type TypesAnalysisLetterTokenizerType = "letter";
+export interface TypesAnalysisLetterTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisLetterTokenizerType;
+}
+export type TypesAnalysisLowercaseTokenizerType = "lowercase";
+export interface TypesAnalysisLowercaseTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisLowercaseTokenizerType;
+}
+export type TypesAnalysisNGramTokenizerType = "ngram";
+export type TypesAnalysisNGramTokenizerTokenCharsList = Array<
+  TypesAnalysisTokenChar | (string & {})
+>;
+export interface TypesAnalysisNGramTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisNGramTokenizerType;
+  custom_token_chars?: string | undefined;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: TypesAnalysisNGramTokenizerTokenCharsList | undefined;
+}
+export type TypesAnalysisPathHierarchyTokenizerType = "path_hierarchy";
+/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
+export type SpecUtilsStringifiedinteger = number | string;
+/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
+export type SpecUtilsStringifiedboolean = boolean | string;
+export interface TypesAnalysisPathHierarchyTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisPathHierarchyTokenizerType;
+  buffer_size?: SpecUtilsStringifiedinteger | undefined;
+  delimiter?: string | undefined;
+  replacement?: string | undefined;
+  reverse?: SpecUtilsStringifiedboolean | undefined;
+  skip?: SpecUtilsStringifiedinteger | undefined;
+}
+export type TypesAnalysisPatternTokenizerType = "pattern";
+export interface TypesAnalysisPatternTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisPatternTokenizerType;
+  flags?: string | undefined;
+  group?: number | undefined;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisSimplePatternTokenizerType = "simple_pattern";
+export interface TypesAnalysisSimplePatternTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSimplePatternTokenizerType;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisSimplePatternSplitTokenizerType = "simple_pattern_split";
+export interface TypesAnalysisSimplePatternSplitTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSimplePatternSplitTokenizerType;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisStandardTokenizerType = "standard";
+export interface TypesAnalysisStandardTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisStandardTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisThaiTokenizerType = "thai";
+export interface TypesAnalysisThaiTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisThaiTokenizerType;
+}
+export type TypesAnalysisUaxEmailUrlTokenizerType = "uax_url_email";
+export interface TypesAnalysisUaxEmailUrlTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisUaxEmailUrlTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisWhitespaceTokenizerType = "whitespace";
+export interface TypesAnalysisWhitespaceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisWhitespaceTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisIcuTokenizerType = "icu_tokenizer";
+export interface TypesAnalysisIcuTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisIcuTokenizerType;
+  rule_files: string;
+}
+export type TypesAnalysisKuromojiTokenizerType = "kuromoji_tokenizer";
+export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
+export type TypesAnalysisKuromojiTokenizerUserDictionaryRulesList = Array<string>;
+export interface TypesAnalysisKuromojiTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiTokenizerType;
+  discard_punctuation?: boolean | undefined;
+  mode: TypesAnalysisKuromojiTokenizationMode | (string & {});
+  nbest_cost?: number | undefined;
+  nbest_examples?: string | undefined;
+  user_dictionary?: string | undefined;
+  user_dictionary_rules?: TypesAnalysisKuromojiTokenizerUserDictionaryRulesList | undefined;
+  discard_compound_token?: boolean | undefined;
+  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
+  lenient?: boolean | undefined;
+}
+export type TypesAnalysisNoriTokenizerType = "nori_tokenizer";
+export type TypesAnalysisNoriDecompoundMode = "discard" | "none" | "mixed";
+export type TypesAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
+export interface TypesAnalysisNoriTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisNoriTokenizerType;
+  decompound_mode?: TypesAnalysisNoriDecompoundMode | (string & {}) | undefined;
+  discard_punctuation?: boolean | undefined;
+  user_dictionary?: string | undefined;
+  user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
+}
+export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
+/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
+export interface TypesAnalysisSmartcnTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnTokenizerType;
+}
+export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
+/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
+export interface TypesAnalysisSmartcnSentenceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnSentenceTokenizerType;
+}
+export type TypesAnalysisTokenizerDefinition =
+  | TypesAnalysisCharGroupTokenizer
+  | TypesAnalysisClassicTokenizer
+  | TypesAnalysisEdgeNGramTokenizer
+  | TypesAnalysisKeywordTokenizer
+  | TypesAnalysisLetterTokenizer
+  | TypesAnalysisLowercaseTokenizer
+  | TypesAnalysisNGramTokenizer
+  | TypesAnalysisPathHierarchyTokenizer
+  | TypesAnalysisPatternTokenizer
+  | TypesAnalysisSimplePatternTokenizer
+  | TypesAnalysisSimplePatternSplitTokenizer
+  | TypesAnalysisStandardTokenizer
+  | TypesAnalysisThaiTokenizer
+  | TypesAnalysisUaxEmailUrlTokenizer
+  | TypesAnalysisWhitespaceTokenizer
+  | TypesAnalysisIcuTokenizer
+  | TypesAnalysisKuromojiTokenizer
+  | TypesAnalysisNoriTokenizer
+  | TypesAnalysisSmartcnTokenizer
+  | TypesAnalysisSmartcnSentenceTokenizer;
+export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
+export type TypesAnalysisApostropheTokenFilterType = "apostrophe";
+export interface TypesAnalysisApostropheTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisApostropheTokenFilterType;
+}
+export type TypesAnalysisArabicStemTokenFilterType = "arabic_stem";
+export interface TypesAnalysisArabicStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisArabicStemTokenFilterType;
+}
+export type TypesAnalysisArabicNormalizationTokenFilterType = "arabic_normalization";
+export interface TypesAnalysisArabicNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisArabicNormalizationTokenFilterType;
+}
+export type TypesAnalysisAsciiFoldingTokenFilterType = "asciifolding";
+export interface TypesAnalysisAsciiFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisAsciiFoldingTokenFilterType;
+  /** If `true`, emit both original tokens and folded tokens. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisBengaliNormalizationTokenFilterType = "bengali_normalization";
+export interface TypesAnalysisBengaliNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisBengaliNormalizationTokenFilterType;
+}
+export type TypesAnalysisBrazilianStemTokenFilterType = "brazilian_stem";
+export interface TypesAnalysisBrazilianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisBrazilianStemTokenFilterType;
+}
+export type TypesAnalysisCjkBigramTokenFilterType = "cjk_bigram";
+export type TypesAnalysisCjkBigramIgnoredScript = "han" | "hangul" | "hiragana" | "katakana";
+/** Array of character scripts for which to disable bigrams. */
+export type TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList = Array<
+  TypesAnalysisCjkBigramIgnoredScript | (string & {})
+>;
+export interface TypesAnalysisCjkBigramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCjkBigramTokenFilterType;
+  /** Array of character scripts for which to disable bigrams. */
+  ignored_scripts?: TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList | undefined;
+  /** If `true`, emit tokens in both bigram and unigram form. If `false`, a CJK character is output in unigram form when it has no adjacent characters. Defaults to `false`. */
+  output_unigrams?: boolean | undefined;
+}
+export type TypesAnalysisCjkWidthTokenFilterType = "cjk_width";
+export interface TypesAnalysisCjkWidthTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCjkWidthTokenFilterType;
+}
+export type TypesAnalysisClassicTokenFilterType = "classic";
+export interface TypesAnalysisClassicTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisClassicTokenFilterType;
+}
+export type TypesAnalysisCommonGramsTokenFilterType = "common_grams";
+export type TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List = Array<string>;
+/** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+export type TypesAnalysisCommonGramsTokenFilterCommonWords =
+  | string
+  | TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List;
+export interface TypesAnalysisCommonGramsTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCommonGramsTokenFilterType;
+  /** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWords | undefined;
+  /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required. */
+  common_words_path?: string | undefined;
+  /** If `true`, matches for common words matching are case-insensitive. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the filter excludes the following tokens from the output: - Unigrams for common words - Unigrams for terms followed by common words Defaults to `false`. We recommend enabling this parameter for search analyzers. */
+  query_mode?: boolean | undefined;
+}
+export type TypesAnalysisConditionTokenFilterType = "condition";
+/** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
+export type TypesAnalysisConditionTokenFilterFilterList = Array<string>;
+export interface TypesAnalysisConditionTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisConditionTokenFilterType;
+  /** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
+  filter: TypesAnalysisConditionTokenFilterFilterList;
+  /** Predicate script used to apply token filters. If a token matches this script, the filters in the `filter` parameter are applied to the token. */
+  script: TypesScript;
+}
+export type TypesAnalysisCzechStemTokenFilterType = "czech_stem";
+export interface TypesAnalysisCzechStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCzechStemTokenFilterType;
+}
+export type TypesAnalysisDecimalDigitTokenFilterType = "decimal_digit";
+export interface TypesAnalysisDecimalDigitTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDecimalDigitTokenFilterType;
+}
+export type TypesAnalysisDelimitedPayloadTokenFilterType = "delimited_payload";
+export type TypesAnalysisDelimitedPayloadEncoding = "int" | "float" | "identity";
+export interface TypesAnalysisDelimitedPayloadTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDelimitedPayloadTokenFilterType;
+  /** Character used to separate tokens from payloads. Defaults to `|`. */
+  delimiter?: string | undefined;
+  /** Data type for the stored payload. */
+  encoding?: TypesAnalysisDelimitedPayloadEncoding | (string & {}) | undefined;
+}
+export type TypesAnalysisDutchStemTokenFilterType = "dutch_stem";
+export interface TypesAnalysisDutchStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDutchStemTokenFilterType;
+}
+export type TypesAnalysisEdgeNGramTokenFilterType = "edge_ngram";
+export type TypesAnalysisEdgeNGramSide = "front" | "back";
+export interface TypesAnalysisEdgeNGramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisEdgeNGramTokenFilterType;
+  /** Maximum character length of a gram. For custom token filters, defaults to `2`. For the built-in edge_ngram filter, defaults to `1`. */
+  max_gram?: number | undefined;
+  /** Minimum character length of a gram. Defaults to `1`. */
+  min_gram?: number | undefined;
+  /** Indicates whether to truncate tokens from the `front` or `back`. Defaults to `front`. */
+  side?: TypesAnalysisEdgeNGramSide | (string & {}) | undefined;
+  /** Emits original token when set to `true`. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisElisionTokenFilterType = "elision";
+export type TypesAnalysisElisionTokenFilterArticlesCase1List = Array<string>;
+/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+export type TypesAnalysisElisionTokenFilterArticles =
+  | string
+  | TypesAnalysisElisionTokenFilterArticlesCase1List;
+export interface TypesAnalysisElisionTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisElisionTokenFilterType;
+  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+  articles?: TypesAnalysisElisionTokenFilterArticles | undefined;
+  /** Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified. */
+  articles_path?: string | undefined;
+  /** If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`. */
+  articles_case?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisFingerprintTokenFilterType = "fingerprint";
+export interface TypesAnalysisFingerprintTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFingerprintTokenFilterType;
+  /** Maximum character length, including whitespace, of the output token. Defaults to `255`. Concatenated tokens longer than this will result in no token output. */
+  max_output_size?: number | undefined;
+  /** Character to use to concatenate the token stream input. Defaults to a space. */
+  separator?: string | undefined;
+}
+export type TypesAnalysisFlattenGraphTokenFilterType = "flatten_graph";
+export interface TypesAnalysisFlattenGraphTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFlattenGraphTokenFilterType;
+}
+export type TypesAnalysisFrenchStemTokenFilterType = "french_stem";
+export interface TypesAnalysisFrenchStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFrenchStemTokenFilterType;
+}
+export type TypesAnalysisGermanNormalizationTokenFilterType = "german_normalization";
+export interface TypesAnalysisGermanNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisGermanNormalizationTokenFilterType;
+}
+export type TypesAnalysisGermanStemTokenFilterType = "german_stem";
+export interface TypesAnalysisGermanStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisGermanStemTokenFilterType;
+}
+export type TypesAnalysisHindiNormalizationTokenFilterType = "hindi_normalization";
+export interface TypesAnalysisHindiNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHindiNormalizationTokenFilterType;
+}
+export type TypesAnalysisHunspellTokenFilterType = "hunspell";
+export interface TypesAnalysisHunspellTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHunspellTokenFilterType;
+  /** If `true`, duplicate tokens are removed from the filter's output. Defaults to `true`. */
+  dedup?: boolean | undefined;
+  /** One or more `.dic` files (e.g, `en_US.dic`, my_custom.dic) to use for the Hunspell dictionary. By default, the `hunspell` filter uses all `.dic` files in the `<$ES_PATH_CONF>/hunspell/<locale>` directory specified using the `lang`, `language`, or `locale` parameter. */
+  dictionary?: string | undefined;
+  /** Locale directory used to specify the `.aff` and `.dic` files for a Hunspell dictionary. */
+  locale: string;
+  /** If `true`, only the longest stemmed version of each token is included in the output. If `false`, all stemmed versions of the token are included. Defaults to `false`. */
+  longest_only?: boolean | undefined;
+}
+/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+export type TypesAnalysisHyphenationDecompounderTokenFilterWordListList = Array<string>;
+export type TypesAnalysisHyphenationDecompounderTokenFilterType = "hyphenation_decompounder";
+export interface TypesAnalysisHyphenationDecompounderTokenFilter {
+  version?: string | undefined;
+  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
+  max_subword_size?: number | undefined;
+  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
+  min_subword_size?: number | undefined;
+  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
+  min_word_size?: number | undefined;
+  /** If `true`, only include the longest matching subword. Defaults to `false`. */
+  only_longest_match?: boolean | undefined;
+  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+  word_list?: TypesAnalysisHyphenationDecompounderTokenFilterWordListList | undefined;
+  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
+  word_list_path?: string | undefined;
+  type: TypesAnalysisHyphenationDecompounderTokenFilterType;
+  /** Path to an Apache FOP (Formatting Objects Processor) XML hyphenation pattern file. This path must be absolute or relative to the `config` location. Only FOP v1.2 compatible files are supported. */
+  hyphenation_patterns_path: string;
+  /** If `true`, do not match sub tokens in tokens that are in the word list. Defaults to `false`. */
+  no_sub_matches?: boolean | undefined;
+  /** If `true`, do not allow overlapping tokens. Defaults to `false`. */
+  no_overlapping_matches?: boolean | undefined;
+}
+export type TypesAnalysisIndicNormalizationTokenFilterType = "indic_normalization";
+export interface TypesAnalysisIndicNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIndicNormalizationTokenFilterType;
+}
+export type TypesAnalysisKeepTypesTokenFilterType = "keep_types";
+export type TypesAnalysisKeepTypesMode = "include" | "exclude";
+/** List of token types to keep or remove. */
+export type TypesAnalysisKeepTypesTokenFilterTypesList = Array<string>;
+export interface TypesAnalysisKeepTypesTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeepTypesTokenFilterType;
+  /** Indicates whether to keep or remove the specified token types. */
+  mode?: TypesAnalysisKeepTypesMode | (string & {}) | undefined;
+  /** List of token types to keep or remove. */
+  types: TypesAnalysisKeepTypesTokenFilterTypesList;
+}
+export type TypesAnalysisKeepWordsTokenFilterType = "keep";
+/** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
+export type TypesAnalysisKeepWordsTokenFilterKeepWordsList = Array<string>;
+export interface TypesAnalysisKeepWordsTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeepWordsTokenFilterType;
+  /** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
+  keep_words?: TypesAnalysisKeepWordsTokenFilterKeepWordsList | undefined;
+  /** If `true`, lowercase all keep words. Defaults to `false`. */
+  keep_words_case?: boolean | undefined;
+  /** Path to a file that contains a list of words to keep. Only tokens that match words in this list are included in the output. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. Either this parameter or `keep_words` must be specified. */
+  keep_words_path?: string | undefined;
+}
+export type TypesAnalysisKeywordMarkerTokenFilterType = "keyword_marker";
+export type TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List = Array<string>;
+/** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+export type TypesAnalysisKeywordMarkerTokenFilterKeywords =
+  | string
+  | TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List;
+export interface TypesAnalysisKeywordMarkerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordMarkerTokenFilterType;
+  /** If `true`, matching for the `keywords` and `keywords_path` parameters ignores letter case. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+  keywords?: TypesAnalysisKeywordMarkerTokenFilterKeywords | undefined;
+  /** Path to a file that contains a list of keywords. Tokens that match these keywords are not stemmed. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. This parameter, `keywords`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+  keywords_path?: string | undefined;
+  /** Java regular expression used to match tokens. Tokens that match this expression are marked as keywords and not stemmed. This parameter, `keywords`, or `keywords_path` must be specified. You cannot specify this parameter and `keywords` or `keywords_pattern`. */
+  keywords_pattern?: string | undefined;
+}
+export type TypesAnalysisKeywordRepeatTokenFilterType = "keyword_repeat";
+export interface TypesAnalysisKeywordRepeatTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordRepeatTokenFilterType;
+}
+export type TypesAnalysisKStemTokenFilterType = "kstem";
+export interface TypesAnalysisKStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKStemTokenFilterType;
+}
+export type TypesAnalysisLengthTokenFilterType = "length";
+export interface TypesAnalysisLengthTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLengthTokenFilterType;
+  /** Maximum character length of a token. Longer tokens are excluded from the output. Defaults to `Integer.MAX_VALUE`, which is `2^31-1` or `2147483647`. */
+  max?: number | undefined;
+  /** Minimum character length of a token. Shorter tokens are excluded from the output. Defaults to `0`. */
+  min?: number | undefined;
+}
+export type TypesAnalysisLimitTokenCountTokenFilterType = "limit";
+export interface TypesAnalysisLimitTokenCountTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLimitTokenCountTokenFilterType;
+  /** If `true`, the limit filter exhausts the token stream, even if the `max_token_count` has already been reached. Defaults to `false`. */
+  consume_all_tokens?: boolean | undefined;
+  /** Maximum number of tokens to keep. Once this limit is reached, any remaining tokens are excluded from the output. Defaults to `1`. */
+  max_token_count?: SpecUtilsStringifiedinteger | undefined;
+}
+export type TypesAnalysisLowercaseTokenFilterType = "lowercase";
+export type TypesAnalysisLowercaseTokenFilterLanguages = "greek" | "irish" | "turkish";
+export interface TypesAnalysisLowercaseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLowercaseTokenFilterType;
+  /** Language-specific lowercase token filter to use. */
+  language?: TypesAnalysisLowercaseTokenFilterLanguages | (string & {}) | undefined;
+}
+export type TypesAnalysisMinHashTokenFilterType = "min_hash";
+export interface TypesAnalysisMinHashTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMinHashTokenFilterType;
+  /** Number of buckets to which hashes are assigned. Defaults to `512`. */
+  bucket_count?: number | undefined;
+  /** Number of ways to hash each token in the stream. Defaults to `1`. */
+  hash_count?: number | undefined;
+  /** Number of hashes to keep from each bucket. Defaults to `1`. Hashes are retained by ascending size, starting with the bucket's smallest hash first. */
+  hash_set_size?: number | undefined;
+  /** If `true`, the filter fills empty buckets with the value of the first non-empty bucket to its circular right if the `hash_set_size` is `1`. If the `bucket_count` argument is greater than 1, this parameter defaults to `true`. Otherwise, this parameter defaults to `false`. */
+  with_rotation?: boolean | undefined;
+}
+export type TypesAnalysisMultiplexerTokenFilterType = "multiplexer";
+/** A list of token filters to apply to incoming tokens. */
+export type TypesAnalysisMultiplexerTokenFilterFiltersList = Array<string>;
+export interface TypesAnalysisMultiplexerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMultiplexerTokenFilterType;
+  /** A list of token filters to apply to incoming tokens. */
+  filters: TypesAnalysisMultiplexerTokenFilterFiltersList;
+  /** If `true` (the default) then emit the original token in addition to the filtered tokens. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisNGramTokenFilterType = "ngram";
+export interface TypesAnalysisNGramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisNGramTokenFilterType;
+  /** Maximum length of characters in a gram. Defaults to `2`. */
+  max_gram?: number | undefined;
+  /** Minimum length of characters in a gram. Defaults to `1`. */
+  min_gram?: number | undefined;
+  /** Emits original token when set to `true`. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisNoriPartOfSpeechTokenFilterType = "nori_part_of_speech";
+/** An array of part-of-speech tags that should be removed. */
+export type TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList = Array<string>;
+export interface TypesAnalysisNoriPartOfSpeechTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisNoriPartOfSpeechTokenFilterType;
+  /** An array of part-of-speech tags that should be removed. */
+  stoptags?: TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList | undefined;
+}
+export type TypesAnalysisPatternCaptureTokenFilterType = "pattern_capture";
+/** A list of regular expressions to match. */
+export type TypesAnalysisPatternCaptureTokenFilterPatternsList = Array<string>;
+export interface TypesAnalysisPatternCaptureTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternCaptureTokenFilterType;
+  /** A list of regular expressions to match. */
+  patterns: TypesAnalysisPatternCaptureTokenFilterPatternsList;
+  /** If set to `true` (the default) it will emit the original token. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisPatternReplaceTokenFilterType = "pattern_replace";
+export interface TypesAnalysisPatternReplaceTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternReplaceTokenFilterType;
+  /** If `true`, all substrings matching the pattern parameter's regular expression are replaced. If `false`, the filter replaces only the first matching substring in each token. Defaults to `true`. */
+  all?: boolean | undefined;
+  flags?: string | undefined;
+  /** Regular expression, written in Java's regular expression syntax. The filter replaces token substrings matching this pattern with the substring in the `replacement` parameter. */
+  pattern: string;
+  /** Replacement substring. Defaults to an empty substring (`""`). */
+  replacement?: string | undefined;
+}
+export type TypesAnalysisPersianNormalizationTokenFilterType = "persian_normalization";
+export interface TypesAnalysisPersianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPersianNormalizationTokenFilterType;
+}
+export type TypesAnalysisPersianStemTokenFilterType = "persian_stem";
+export interface TypesAnalysisPersianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPersianStemTokenFilterType;
+}
+export type TypesAnalysisPorterStemTokenFilterType = "porter_stem";
+export interface TypesAnalysisPorterStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPorterStemTokenFilterType;
+}
+export type TypesAnalysisPredicateTokenFilterType = "predicate_token_filter";
+export interface TypesAnalysisPredicateTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPredicateTokenFilterType;
+  /** Script containing a condition used to filter incoming tokens. Only tokens that match this script are included in the output. */
+  script: TypesScript;
+}
+export type TypesAnalysisRemoveDuplicatesTokenFilterType = "remove_duplicates";
+export interface TypesAnalysisRemoveDuplicatesTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisRemoveDuplicatesTokenFilterType;
+}
+export type TypesAnalysisReverseTokenFilterType = "reverse";
+export interface TypesAnalysisReverseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisReverseTokenFilterType;
+}
+export type TypesAnalysisRussianStemTokenFilterType = "russian_stem";
+export interface TypesAnalysisRussianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisRussianStemTokenFilterType;
+}
+export type TypesAnalysisScandinavianFoldingTokenFilterType = "scandinavian_folding";
+export interface TypesAnalysisScandinavianFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisScandinavianFoldingTokenFilterType;
+}
+export type TypesAnalysisScandinavianNormalizationTokenFilterType = "scandinavian_normalization";
+export interface TypesAnalysisScandinavianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisScandinavianNormalizationTokenFilterType;
+}
+export type TypesAnalysisSerbianNormalizationTokenFilterType = "serbian_normalization";
+export interface TypesAnalysisSerbianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSerbianNormalizationTokenFilterType;
+}
+export type TypesAnalysisShingleTokenFilterType = "shingle";
+export interface TypesAnalysisShingleTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisShingleTokenFilterType;
+  /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
+  filler_token?: Redacted.Redacted<string> | undefined;
+  /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
+  max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
+  /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
+  min_shingle_size?: SpecUtilsStringifiedinteger | undefined;
+  /** If `true`, the output includes the original input tokens. If `false`, the output only includes shingles; the original input tokens are removed. Defaults to `true`. */
+  output_unigrams?: boolean | undefined;
+  /** If `true`, the output includes the original input tokens only if no shingles are produced; if shingles are produced, the output only includes shingles. Defaults to `false`. */
+  output_unigrams_if_no_shingles?: boolean | undefined;
+  /** Separator used to concatenate adjacent tokens to form a shingle. Defaults to a space (`" "`). */
+  token_separator?: string | undefined;
+}
+export type TypesAnalysisSnowballTokenFilterType = "snowball";
+export type TypesAnalysisSnowballLanguage =
+  | "Arabic"
+  | "Armenian"
+  | "Basque"
+  | "Catalan"
+  | "Danish"
+  | "Dutch"
+  | "English"
+  | "Estonian"
+  | "Finnish"
+  | "French"
+  | "German"
+  | "German2"
+  | "Hungarian"
+  | "Italian"
+  | "Irish"
+  | "Kp"
+  | "Lithuanian"
+  | "Lovins"
+  | "Norwegian"
+  | "Porter"
+  | "Portuguese"
+  | "Romanian"
+  | "Russian"
+  | "Serbian"
+  | "Spanish"
+  | "Swedish"
+  | "Turkish";
+export interface TypesAnalysisSnowballTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSnowballTokenFilterType;
+  /** Controls the language used by the stemmer. */
+  language?: TypesAnalysisSnowballLanguage | (string & {}) | undefined;
+}
+export type TypesAnalysisSoraniNormalizationTokenFilterType = "sorani_normalization";
+export interface TypesAnalysisSoraniNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSoraniNormalizationTokenFilterType;
+}
+export type TypesAnalysisStemmerOverrideTokenFilterType = "stemmer_override";
+/** A list of mapping rules to use. */
+export type TypesAnalysisStemmerOverrideTokenFilterRulesList = Array<string>;
+export interface TypesAnalysisStemmerOverrideTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStemmerOverrideTokenFilterType;
+  /** A list of mapping rules to use. */
+  rules?: TypesAnalysisStemmerOverrideTokenFilterRulesList | undefined;
+  /** A path (either relative to `config` location, or absolute) to a list of mappings. */
+  rules_path?: string | undefined;
+}
+export type TypesAnalysisStemmerTokenFilterType = "stemmer";
+export interface TypesAnalysisStemmerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStemmerTokenFilterType;
+  language?: string | undefined;
+}
+export type TypesAnalysisStopTokenFilterType = "stop";
+export type TypesAnalysisStopWordLanguageCase0 =
+  | "_arabic_"
+  | "_armenian_"
+  | "_basque_"
+  | "_bengali_"
+  | "_brazilian_"
+  | "_bulgarian_"
+  | "_catalan_"
+  | "_czech_"
+  | "_danish_"
+  | "_dutch_"
+  | "_english_"
+  | "_estonian_"
+  | "_finnish_"
+  | "_french_"
+  | "_galician_"
+  | "_german_"
+  | "_greek_"
+  | "_hindi_"
+  | "_hungarian_"
+  | "_indonesian_"
+  | "_irish_"
+  | "_italian_"
+  | "_latvian_"
+  | "_lithuanian_"
+  | "_norwegian_"
+  | "_persian_"
+  | "_portuguese_"
+  | "_romanian_"
+  | "_russian_"
+  | "_serbian_"
+  | "_sorani_"
+  | "_spanish_"
+  | "_swedish_"
+  | "_thai_"
+  | "_turkish_"
+  | "_none_";
+export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
+export type TypesAnalysisStopWordsCase1List = Array<string>;
+/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
+export type TypesAnalysisStopWords =
+  | TypesAnalysisStopWordLanguage
+  | TypesAnalysisStopWordsCase1List;
+export interface TypesAnalysisStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStopTokenFilterType;
+  /** If `true`, stop word matching is case insensitive. For example, if `true`, a stop word of the matches and removes `The`, `THE`, or `the`. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. Defaults to `true`. */
+  remove_trailing?: boolean | undefined;
+  /** Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** Path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+}
+export type TypesAnalysisSynonymFormat = "solr" | "wordnet";
+/** Used to define inline synonyms. */
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsList = Array<string>;
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List = Array<string>;
+/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsSet =
+  | string
+  | TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List;
+export type TypesAnalysisSynonymGraphTokenFilterType = "synonym_graph";
+export interface TypesAnalysisSynonymGraphTokenFilter {
+  version?: string | undefined;
+  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
+  expand?: boolean | undefined;
+  /** Sets the synonym rules format. */
+  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
+  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
+  lenient?: boolean | undefined;
+  /** Used to define inline synonyms. */
+  synonyms?: TypesAnalysisSynonymGraphTokenFilterSynonymsList | undefined;
+  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
+  synonyms_path?: string | undefined;
+  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+  synonyms_set?: TypesAnalysisSynonymGraphTokenFilterSynonymsSet | undefined;
+  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
+  tokenizer?: string | undefined;
+  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
+  updateable?: boolean | undefined;
+  type: TypesAnalysisSynonymGraphTokenFilterType;
+}
+/** Used to define inline synonyms. */
+export type TypesAnalysisSynonymTokenFilterSynonymsList = Array<string>;
+export type TypesAnalysisSynonymTokenFilterSynonymsSetCase1List = Array<string>;
+/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+export type TypesAnalysisSynonymTokenFilterSynonymsSet =
+  | string
+  | TypesAnalysisSynonymTokenFilterSynonymsSetCase1List;
+export type TypesAnalysisSynonymTokenFilterType = "synonym";
+export interface TypesAnalysisSynonymTokenFilter {
+  version?: string | undefined;
+  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
+  expand?: boolean | undefined;
+  /** Sets the synonym rules format. */
+  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
+  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
+  lenient?: boolean | undefined;
+  /** Used to define inline synonyms. */
+  synonyms?: TypesAnalysisSynonymTokenFilterSynonymsList | undefined;
+  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
+  synonyms_path?: string | undefined;
+  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+  synonyms_set?: TypesAnalysisSynonymTokenFilterSynonymsSet | undefined;
+  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
+  tokenizer?: string | undefined;
+  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
+  updateable?: boolean | undefined;
+  type: TypesAnalysisSynonymTokenFilterType;
+}
+export type TypesAnalysisTrimTokenFilterType = "trim";
+export interface TypesAnalysisTrimTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisTrimTokenFilterType;
+}
+export type TypesAnalysisTruncateTokenFilterType = "truncate";
+export interface TypesAnalysisTruncateTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisTruncateTokenFilterType;
+  /** Character limit for each token. Tokens exceeding this limit are truncated. Defaults to `10`. */
+  length?: number | undefined;
+}
+export type TypesAnalysisUniqueTokenFilterType = "unique";
+export interface TypesAnalysisUniqueTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisUniqueTokenFilterType;
+  /** If `true`, only remove duplicate tokens in the same position. Defaults to `false`. */
+  only_on_same_position?: boolean | undefined;
+}
+export type TypesAnalysisUppercaseTokenFilterType = "uppercase";
+export interface TypesAnalysisUppercaseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisUppercaseTokenFilterType;
+}
+/** Array of tokens the filter won't split. */
+export type TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList = Array<string>;
+/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+export type TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList = Array<string>;
+export type TypesAnalysisWordDelimiterGraphTokenFilterType = "word_delimiter_graph";
+export interface TypesAnalysisWordDelimiterGraphTokenFilter {
+  version?: string | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_all?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_numbers?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_words?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_number_parts?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_word_parts?: boolean | undefined;
+  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+  /** Array of tokens the filter won't split. */
+  protected_words?: TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList | undefined;
+  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
+  protected_words_path?: string | undefined;
+  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
+  split_on_case_change?: boolean | undefined;
+  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
+  split_on_numerics?: boolean | undefined;
+  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
+  stem_english_possessive?: boolean | undefined;
+  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table?: TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList | undefined;
+  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table_path?: string | undefined;
+  type: TypesAnalysisWordDelimiterGraphTokenFilterType;
+  /** If `true`, the filter adjusts the offsets of split or catenated tokens to better reflect their actual position in the token stream. Defaults to `true`. */
+  adjust_offsets?: boolean | undefined;
+  /** If `true`, the filter skips tokens with a keyword attribute of true. Defaults to `false`. */
+  ignore_keywords?: boolean | undefined;
+}
+/** Array of tokens the filter won't split. */
+export type TypesAnalysisWordDelimiterTokenFilterProtectedWordsList = Array<string>;
+/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+export type TypesAnalysisWordDelimiterTokenFilterTypeTableList = Array<string>;
+export type TypesAnalysisWordDelimiterTokenFilterType = "word_delimiter";
+export interface TypesAnalysisWordDelimiterTokenFilter {
+  version?: string | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_all?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_numbers?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_words?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_number_parts?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_word_parts?: boolean | undefined;
+  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+  /** Array of tokens the filter won't split. */
+  protected_words?: TypesAnalysisWordDelimiterTokenFilterProtectedWordsList | undefined;
+  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
+  protected_words_path?: string | undefined;
+  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
+  split_on_case_change?: boolean | undefined;
+  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
+  split_on_numerics?: boolean | undefined;
+  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
+  stem_english_possessive?: boolean | undefined;
+  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table?: TypesAnalysisWordDelimiterTokenFilterTypeTableList | undefined;
+  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table_path?: string | undefined;
+  type: TypesAnalysisWordDelimiterTokenFilterType;
+}
+export type TypesAnalysisJaStopTokenFilterType = "ja_stop";
+export interface TypesAnalysisJaStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisJaStopTokenFilterType;
+  stopwords?: TypesAnalysisStopWords | undefined;
+}
+export type TypesAnalysisKuromojiStemmerTokenFilterType = "kuromoji_stemmer";
+export interface TypesAnalysisKuromojiStemmerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiStemmerTokenFilterType;
+  minimum_length: number;
+}
+export type TypesAnalysisKuromojiReadingFormTokenFilterType = "kuromoji_readingform";
+export interface TypesAnalysisKuromojiReadingFormTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiReadingFormTokenFilterType;
+  use_romaji: boolean;
+}
+export type TypesAnalysisKuromojiPartOfSpeechTokenFilterType = "kuromoji_part_of_speech";
+export type TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList = Array<string>;
+export interface TypesAnalysisKuromojiPartOfSpeechTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiPartOfSpeechTokenFilterType;
+  stoptags: TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList;
+}
+export type TypesAnalysisIcuCollationTokenFilterType = "icu_collation";
+export type TypesAnalysisIcuCollationAlternate = "shifted" | "non-ignorable";
+export type TypesAnalysisIcuCollationCaseFirst = "lower" | "upper";
+export type TypesAnalysisIcuCollationDecomposition = "no" | "identical";
+export type TypesAnalysisIcuCollationStrength =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "quaternary"
+  | "identical";
+export interface TypesAnalysisIcuCollationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuCollationTokenFilterType;
+  alternate?: TypesAnalysisIcuCollationAlternate | (string & {}) | undefined;
+  caseFirst?: TypesAnalysisIcuCollationCaseFirst | (string & {}) | undefined;
+  caseLevel?: boolean | undefined;
+  country?: string | undefined;
+  decomposition?: TypesAnalysisIcuCollationDecomposition | (string & {}) | undefined;
+  hiraganaQuaternaryMode?: boolean | undefined;
+  language?: string | undefined;
+  numeric?: boolean | undefined;
+  rules?: string | undefined;
+  strength?: TypesAnalysisIcuCollationStrength | (string & {}) | undefined;
+  variableTop?: string | undefined;
+  variant?: string | undefined;
+}
+export type TypesAnalysisIcuFoldingTokenFilterType = "icu_folding";
+export interface TypesAnalysisIcuFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuFoldingTokenFilterType;
+  unicode_set_filter: string;
+}
+export type TypesAnalysisIcuNormalizationTokenFilterType = "icu_normalizer";
+export interface TypesAnalysisIcuNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuNormalizationTokenFilterType;
+  name: TypesAnalysisIcuNormalizationType | (string & {});
+}
+export type TypesAnalysisIcuTransformTokenFilterType = "icu_transform";
+export type TypesAnalysisIcuTransformDirection = "forward" | "reverse";
+export interface TypesAnalysisIcuTransformTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuTransformTokenFilterType;
+  dir?: TypesAnalysisIcuTransformDirection | (string & {}) | undefined;
+  id: string;
+}
+export type TypesAnalysisPhoneticTokenFilterType = "phonetic";
+export type TypesAnalysisPhoneticEncoder =
+  | "metaphone"
+  | "double_metaphone"
+  | "soundex"
+  | "refined_soundex"
+  | "caverphone1"
+  | "caverphone2"
+  | "cologne"
+  | "nysiis"
+  | "koelnerphonetik"
+  | "haasephonetik"
+  | "beider_morse"
+  | "daitch_mokotoff";
+export type TypesAnalysisPhoneticLanguage =
+  | "any"
+  | "common"
+  | "cyrillic"
+  | "english"
+  | "french"
+  | "german"
+  | "hebrew"
+  | "hungarian"
+  | "polish"
+  | "romanian"
+  | "russian"
+  | "spanish";
+export type TypesAnalysisPhoneticTokenFilterLanguagesetCase1List = Array<
+  TypesAnalysisPhoneticLanguage | (string & {})
+>;
+export type TypesAnalysisPhoneticTokenFilterLanguageset =
+  | TypesAnalysisPhoneticLanguage
+  | TypesAnalysisPhoneticTokenFilterLanguagesetCase1List;
+export type TypesAnalysisPhoneticNameType = "generic" | "ashkenazi" | "sephardic";
+export type TypesAnalysisPhoneticRuleType = "approx" | "exact";
+export interface TypesAnalysisPhoneticTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPhoneticTokenFilterType;
+  encoder: TypesAnalysisPhoneticEncoder | (string & {});
+  languageset?: TypesAnalysisPhoneticTokenFilterLanguageset | undefined;
+  max_code_len?: number | undefined;
+  name_type?: TypesAnalysisPhoneticNameType | (string & {}) | undefined;
+  replace?: boolean | undefined;
+  rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
+}
+export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
+/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
+export interface TypesAnalysisPolishStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStemTokenFilterType;
+}
+export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
+/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
+export interface TypesAnalysisPolishStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
+export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
+export interface TypesAnalysisDictionaryDecompounderTokenFilter {
+  version?: string | undefined;
+  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
+  max_subword_size?: number | undefined;
+  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
+  min_subword_size?: number | undefined;
+  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
+  min_word_size?: number | undefined;
+  /** If `true`, only include the longest matching subword. Defaults to `false`. */
+  only_longest_match?: boolean | undefined;
+  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+  word_list?: TypesAnalysisDictionaryDecompounderTokenFilterWordListList | undefined;
+  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
+  word_list_path?: string | undefined;
+  type: TypesAnalysisDictionaryDecompounderTokenFilterType;
+}
+export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
+/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
+export interface TypesAnalysisSmartcnStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
+/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
+export interface TypesAnalysisSmartcnWordTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnWordTokenFilterType;
+}
+export type TypesAnalysisTokenFilterDefinition =
+  | TypesAnalysisApostropheTokenFilter
+  | TypesAnalysisArabicStemTokenFilter
+  | TypesAnalysisArabicNormalizationTokenFilter
+  | TypesAnalysisAsciiFoldingTokenFilter
+  | TypesAnalysisBengaliNormalizationTokenFilter
+  | TypesAnalysisBrazilianStemTokenFilter
+  | TypesAnalysisCjkBigramTokenFilter
+  | TypesAnalysisCjkWidthTokenFilter
+  | TypesAnalysisClassicTokenFilter
+  | TypesAnalysisCommonGramsTokenFilter
+  | TypesAnalysisConditionTokenFilter
+  | TypesAnalysisCzechStemTokenFilter
+  | TypesAnalysisDecimalDigitTokenFilter
+  | TypesAnalysisDelimitedPayloadTokenFilter
+  | TypesAnalysisDutchStemTokenFilter
+  | TypesAnalysisEdgeNGramTokenFilter
+  | TypesAnalysisElisionTokenFilter
+  | TypesAnalysisFingerprintTokenFilter
+  | TypesAnalysisFlattenGraphTokenFilter
+  | TypesAnalysisFrenchStemTokenFilter
+  | TypesAnalysisGermanNormalizationTokenFilter
+  | TypesAnalysisGermanStemTokenFilter
+  | TypesAnalysisHindiNormalizationTokenFilter
+  | TypesAnalysisHunspellTokenFilter
+  | TypesAnalysisHyphenationDecompounderTokenFilter
+  | TypesAnalysisIndicNormalizationTokenFilter
+  | TypesAnalysisKeepTypesTokenFilter
+  | TypesAnalysisKeepWordsTokenFilter
+  | TypesAnalysisKeywordMarkerTokenFilter
+  | TypesAnalysisKeywordRepeatTokenFilter
+  | TypesAnalysisKStemTokenFilter
+  | TypesAnalysisLengthTokenFilter
+  | TypesAnalysisLimitTokenCountTokenFilter
+  | TypesAnalysisLowercaseTokenFilter
+  | TypesAnalysisMinHashTokenFilter
+  | TypesAnalysisMultiplexerTokenFilter
+  | TypesAnalysisNGramTokenFilter
+  | TypesAnalysisNoriPartOfSpeechTokenFilter
+  | TypesAnalysisPatternCaptureTokenFilter
+  | TypesAnalysisPatternReplaceTokenFilter
+  | TypesAnalysisPersianNormalizationTokenFilter
+  | TypesAnalysisPersianStemTokenFilter
+  | TypesAnalysisPorterStemTokenFilter
+  | TypesAnalysisPredicateTokenFilter
+  | TypesAnalysisRemoveDuplicatesTokenFilter
+  | TypesAnalysisReverseTokenFilter
+  | TypesAnalysisRussianStemTokenFilter
+  | TypesAnalysisScandinavianFoldingTokenFilter
+  | TypesAnalysisScandinavianNormalizationTokenFilter
+  | TypesAnalysisSerbianNormalizationTokenFilter
+  | TypesAnalysisShingleTokenFilter
+  | TypesAnalysisSnowballTokenFilter
+  | TypesAnalysisSoraniNormalizationTokenFilter
+  | TypesAnalysisStemmerOverrideTokenFilter
+  | TypesAnalysisStemmerTokenFilter
+  | TypesAnalysisStopTokenFilter
+  | TypesAnalysisSynonymGraphTokenFilter
+  | TypesAnalysisSynonymTokenFilter
+  | TypesAnalysisTrimTokenFilter
+  | TypesAnalysisTruncateTokenFilter
+  | TypesAnalysisUniqueTokenFilter
+  | TypesAnalysisUppercaseTokenFilter
+  | TypesAnalysisWordDelimiterGraphTokenFilter
+  | TypesAnalysisWordDelimiterTokenFilter
+  | TypesAnalysisJaStopTokenFilter
+  | TypesAnalysisKuromojiStemmerTokenFilter
+  | TypesAnalysisKuromojiReadingFormTokenFilter
+  | TypesAnalysisKuromojiPartOfSpeechTokenFilter
+  | TypesAnalysisIcuCollationTokenFilter
+  | TypesAnalysisIcuFoldingTokenFilter
+  | TypesAnalysisIcuNormalizationTokenFilter
+  | TypesAnalysisIcuTransformTokenFilter
+  | TypesAnalysisPhoneticTokenFilter
+  | TypesAnalysisPolishStemTokenFilter
+  | TypesAnalysisPolishStopTokenFilter
+  | TypesAnalysisDictionaryDecompounderTokenFilter
+  | TypesAnalysisSmartcnStopTokenFilter
+  | TypesAnalysisSmartcnWordTokenFilter;
+export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
+export type TypesAggregationsCustomCategorizeTextAnalyzerFilterList =
+  Array<TypesAnalysisTokenFilter>;
 export interface TypesAggregationsCustomCategorizeTextAnalyzer {
   char_filter?: TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList | undefined;
-  tokenizer?: string | undefined;
+  tokenizer?: TypesAnalysisTokenizer | undefined;
   filter?: TypesAggregationsCustomCategorizeTextAnalyzerFilterList | undefined;
 }
 export type TypesAggregationsCategorizeTextAnalyzer =
@@ -2615,6 +3813,7 @@ export interface GlobalSearchTypesHighlight {
   /** Set to `styled` to use the built-in tag schema. */
   tags_schema?: GlobalSearchTypesHighlighterTagsSchema | (string & {}) | undefined;
   encoder?: GlobalSearchTypesHighlighterEncoder | (string & {}) | undefined;
+  /** The fields to retrieve highlights for. You can use wildcards to specify fields. Elasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered. To be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each. */
   fields: GlobalSearchTypesHighlightFields;
 }
 export interface TypesScriptField {
@@ -7320,46 +8519,46 @@ export type PrometheusLabelsRequestMatchList = Array<string>;
 export interface PrometheusLabelsRequest {
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabelsRequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label names to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label names. */
 export type PrometheusLabelsResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabelsResponseWarningsList = Array<string>;
 export interface PrometheusLabelsResponse {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label names. */
   data: PrometheusLabelsResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabelsResponseWarningsList | undefined;
 }
 export type PrometheusLabels1RequestMatchList = Array<string>;
 export interface PrometheusLabels1Request {
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabels1RequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label names to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label names. */
 export type PrometheusLabels1ResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabels1ResponseWarningsList = Array<string>;
 export interface PrometheusLabels1Response {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label names. */
   data: PrometheusLabels1ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabels1ResponseWarningsList | undefined;
 }
 export type PrometheusLabels2RequestMatchList = Array<string>;
@@ -7368,23 +8567,23 @@ export interface PrometheusLabels2Request {
   index: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabels2RequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label names to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label names. */
 export type PrometheusLabels2ResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabels2ResponseWarningsList = Array<string>;
 export interface PrometheusLabels2Response {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label names. */
   data: PrometheusLabels2ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabels2ResponseWarningsList | undefined;
 }
 export type PrometheusLabels3RequestMatchList = Array<string>;
@@ -7393,75 +8592,75 @@ export interface PrometheusLabels3Request {
   index: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabels3RequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label names to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label names. */
 export type PrometheusLabels3ResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabels3ResponseWarningsList = Array<string>;
 export interface PrometheusLabels3Response {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label names. */
   data: PrometheusLabels3ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `label names are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabels3ResponseWarningsList | undefined;
 }
 export type PrometheusLabelValuesRequestMatchList = Array<string>;
 export interface PrometheusLabelValuesRequest {
-  /** The name of the label. */
+  /** The name of the label. On Serverless and on Elasticsearch 9.7.0 and later, a one-day read limit applies when this path part is `__name__`. Values of any other label use the requested range. */
   name: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabelValuesRequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. Values of any other label use the requested range. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. Values of any other label use the requested range. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label values to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label values. */
 export type PrometheusLabelValuesResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__` and the range is wider than the time-range limit, the response also adds `label values are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabelValuesResponseWarningsList = Array<string>;
 export interface PrometheusLabelValuesResponse {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label values. */
   data: PrometheusLabelValuesResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__` and the range is wider than the time-range limit, the response also adds `label values are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabelValuesResponseWarningsList | undefined;
 }
 export type PrometheusLabelValues1RequestMatchList = Array<string>;
 export interface PrometheusLabelValues1Request {
   /** An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`. If you omit it, the default expression `metrics-*` is used. Only indices with `index.mode: time_series` are considered. An alias is accepted and index privileges are checked against that alias name. */
   index: string;
-  /** The name of the label. */
+  /** The name of the label. On Serverless and on Elasticsearch 9.7.0 and later, a one-day read limit applies when this path part is `__name__`. Values of any other label use the requested range. */
   name: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered. */
   match__?: PrometheusLabelValues1RequestMatchList | undefined;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. Values of any other label use the requested range. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__`, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. Values of any other label use the requested range. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of label values to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
 }
 /** The sorted label values. */
 export type PrometheusLabelValues1ResponseDataList = Array<string>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__` and the range is wider than the time-range limit, the response also adds `label values are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusLabelValues1ResponseWarningsList = Array<string>;
 export interface PrometheusLabelValues1Response {
   /** The status of the request: `success`. */
   status: string;
   /** The sorted label values. */
   data: PrometheusLabelValues1ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, when `name` is `__name__` and the range is wider than the time-range limit, the response also adds `label values are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusLabelValues1ResponseWarningsList | undefined;
 }
 export interface PrometheusMetadataRequest {
@@ -7485,14 +8684,14 @@ export type PrometheusMetadataResponseDataValueList = Array<PrometheusMetadataMe
 export type PrometheusMetadataResponseDataMap = {
   [key: string]: PrometheusMetadataResponseDataValueList | undefined;
 };
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect. */
 export type PrometheusMetadataResponseWarningsList = Array<string>;
 export interface PrometheusMetadataResponse {
   /** The status of the request: `success`. */
   status: string;
   /** The metadata entries, keyed by metric name. */
   data: PrometheusMetadataResponseDataMap;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect. */
   warnings?: PrometheusMetadataResponseWarningsList | undefined;
 }
 export interface PrometheusMetadata1Request {
@@ -7510,14 +8709,14 @@ export type PrometheusMetadata1ResponseDataValueList = Array<PrometheusMetadataM
 export type PrometheusMetadata1ResponseDataMap = {
   [key: string]: PrometheusMetadata1ResponseDataValueList | undefined;
 };
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect. */
 export type PrometheusMetadata1ResponseWarningsList = Array<string>;
 export interface PrometheusMetadata1Response {
   /** The status of the request: `success`. */
   status: string;
   /** The metadata entries, keyed by metric name. */
   data: PrometheusMetadata1ResponseDataMap;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` set below 24 hours also adds `metric metadata is limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect. */
   warnings?: PrometheusMetadata1ResponseWarningsList | undefined;
 }
 export interface PrometheusQueryRequest {
@@ -7823,9 +9022,9 @@ export type PrometheusSeriesRequestMatchList = Array<string>;
 export interface PrometheusSeriesRequest {
   /** Repeated series selectors, for example `up{job="prometheus"}`. At least one is required. */
   match__: PrometheusSeriesRequestMatchList;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of series to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
@@ -7833,23 +9032,23 @@ export interface PrometheusSeriesRequest {
 export type PrometheusSeriesResponseDataItemMap = { [key: string]: string | undefined };
 /** The label sets of the matching series. */
 export type PrometheusSeriesResponseDataList = Array<PrometheusSeriesResponseDataItemMap>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusSeriesResponseWarningsList = Array<string>;
 export interface PrometheusSeriesResponse {
   /** The status of the request: `success`. */
   status: string;
   /** The label sets of the matching series. */
   data: PrometheusSeriesResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusSeriesResponseWarningsList | undefined;
 }
 export type PrometheusSeries1RequestMatchList = Array<string>;
 export interface PrometheusSeries1Request {
   /** Repeated series selectors, for example `up{job="prometheus"}`. At least one is required. */
   match__: PrometheusSeries1RequestMatchList;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of series to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
@@ -7857,14 +9056,14 @@ export interface PrometheusSeries1Request {
 export type PrometheusSeries1ResponseDataItemMap = { [key: string]: string | undefined };
 /** The label sets of the matching series. */
 export type PrometheusSeries1ResponseDataList = Array<PrometheusSeries1ResponseDataItemMap>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusSeries1ResponseWarningsList = Array<string>;
 export interface PrometheusSeries1Response {
   /** The status of the request: `success`. */
   status: string;
   /** The label sets of the matching series. */
   data: PrometheusSeries1ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusSeries1ResponseWarningsList | undefined;
 }
 export type PrometheusSeries2RequestMatchList = Array<string>;
@@ -7873,9 +9072,9 @@ export interface PrometheusSeries2Request {
   index: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. At least one is required. */
   match__: PrometheusSeries2RequestMatchList;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of series to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
@@ -7883,14 +9082,14 @@ export interface PrometheusSeries2Request {
 export type PrometheusSeries2ResponseDataItemMap = { [key: string]: string | undefined };
 /** The label sets of the matching series. */
 export type PrometheusSeries2ResponseDataList = Array<PrometheusSeries2ResponseDataItemMap>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusSeries2ResponseWarningsList = Array<string>;
 export interface PrometheusSeries2Response {
   /** The status of the request: `success`. */
   status: string;
   /** The label sets of the matching series. */
   data: PrometheusSeries2ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusSeries2ResponseWarningsList | undefined;
 }
 export type PrometheusSeries3RequestMatchList = Array<string>;
@@ -7899,9 +9098,9 @@ export interface PrometheusSeries3Request {
   index: string;
   /** Repeated series selectors, for example `up{job="prometheus"}`. At least one is required. */
   match__: PrometheusSeries3RequestMatchList;
-  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. */
+  /** The start of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to 24 hours before `end`. On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range. If it is at most one day before `end`, the endpoint reads from this value. If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning. The default of 24 hours before `end` is within that limit, so it is read in full. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   start?: string | undefined;
-  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. */
+  /** The end of the time range, as an RFC 3339 timestamp or Unix time in seconds. Defaults to the current time. On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range. The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`. The limit does not move `end`. If this value is in the future, the limit is counted back from the current time instead. On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read. To remove the limit, use a setting value of `-1`. `esql.query.metrics_info_max_time_range` is not available on Serverless. */
   end?: string | undefined;
   /** The maximum number of series to return. `0` means no limit from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. */
   limit?: number | undefined;
@@ -7909,14 +9108,14 @@ export interface PrometheusSeries3Request {
 export type PrometheusSeries3ResponseDataItemMap = { [key: string]: string | undefined };
 /** The label sets of the matching series. */
 export type PrometheusSeries3ResponseDataList = Array<PrometheusSeries3ResponseDataItemMap>;
-/** Warnings, such as a notice that the results were truncated because of `limit`. */
+/** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
 export type PrometheusSeries3ResponseWarningsList = Array<string>;
 export interface PrometheusSeries3Response {
   /** The status of the request: `success`. */
   status: string;
   /** The label sets of the matching series. */
   data: PrometheusSeries3ResponseDataList;
-  /** Warnings, such as a notice that the results were truncated because of `limit`. */
+  /** Warnings, such as a notice that the results were truncated because of `limit`. On Serverless and on Elasticsearch 9.7.0 and later, a range wider than the time-range limit also adds `series are limited to the most recent [1d] of the time range`. The bracketed value is the limit in effect, `[1d]` by default. */
   warnings?: PrometheusSeries3ResponseWarningsList | undefined;
 }
 export interface PrometheusStatusBuildinfoRequest {}
@@ -8300,7 +9499,7 @@ export interface SecurityCloneApiKeyRequest {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The credentials of the API key to clone. This is the secret value returned when the key was originally created. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A name for the cloned API key. If not provided, the name of the source key is used. */
   name?: string | undefined;
   /** The expiration time for the cloned API key. By default, API keys never expire. Set to `null` to explicitly create a key with no expiration. */
@@ -8310,7 +9509,7 @@ export interface SecurityCloneApiKeyRequest {
 }
 export interface SecurityCloneApiKeyResponse {
   /** The generated API key value for the cloned key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** The unique ID of the cloned API key. */
@@ -8318,13 +9517,13 @@ export interface SecurityCloneApiKeyResponse {
   /** The name of the cloned API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 export interface SecurityCloneApiKey1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The credentials of the API key to clone. This is the secret value returned when the key was originally created. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A name for the cloned API key. If not provided, the name of the source key is used. */
   name?: string | undefined;
   /** The expiration time for the cloned API key. By default, API keys never expire. Set to `null` to explicitly create a key with no expiration. */
@@ -8334,7 +9533,7 @@ export interface SecurityCloneApiKey1Request {
 }
 export interface SecurityCloneApiKey1Response {
   /** The generated API key value for the cloned key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** The unique ID of the cloned API key. */
@@ -8398,8 +9597,6 @@ export interface IndicesTypesIndexSegmentSort {
 export type IndicesTypesIndexSettingsNumberOfShards = number | string;
 export type IndicesTypesIndexSettingsNumberOfReplicas = number | string;
 export type IndicesTypesIndexCheckOnStartup = "true" | "false" | "checksum";
-/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
-export type SpecUtilsStringifiedinteger = number | string;
 export type IndicesTypesIndexSettingsHidden = boolean | string;
 export interface IndicesTypesMergeScheduler {
   max_thread_count?: SpecUtilsStringifiedinteger | undefined;
@@ -8431,8 +9628,6 @@ export interface IndicesTypesSettingsSearch {
   idle?: IndicesTypesSearchIdle | undefined;
   slowlog?: IndicesTypesSlowlogSettings | undefined;
 }
-/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
-export type SpecUtilsStringifiedboolean = boolean | string;
 export interface IndicesTypesIndexSettingBlocks {
   read_only?: SpecUtilsStringifiedboolean | undefined;
   read_only_allow_delete?: SpecUtilsStringifiedboolean | undefined;
@@ -8557,49 +9752,6 @@ export interface TypesAnalysisCustomAnalyzer {
   tokenizer: string;
 }
 export type TypesAnalysisFingerprintAnalyzerType = "fingerprint";
-export type TypesAnalysisStopWordLanguageCase0 =
-  | "_arabic_"
-  | "_armenian_"
-  | "_basque_"
-  | "_bengali_"
-  | "_brazilian_"
-  | "_bulgarian_"
-  | "_catalan_"
-  | "_czech_"
-  | "_danish_"
-  | "_dutch_"
-  | "_english_"
-  | "_estonian_"
-  | "_finnish_"
-  | "_french_"
-  | "_galician_"
-  | "_german_"
-  | "_greek_"
-  | "_hindi_"
-  | "_hungarian_"
-  | "_indonesian_"
-  | "_irish_"
-  | "_italian_"
-  | "_latvian_"
-  | "_lithuanian_"
-  | "_norwegian_"
-  | "_persian_"
-  | "_portuguese_"
-  | "_romanian_"
-  | "_russian_"
-  | "_serbian_"
-  | "_sorani_"
-  | "_spanish_"
-  | "_swedish_"
-  | "_thai_"
-  | "_turkish_"
-  | "_none_";
-export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
-export type TypesAnalysisStopWordsCase1List = Array<string>;
-/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
-export type TypesAnalysisStopWords =
-  | TypesAnalysisStopWordLanguage
-  | TypesAnalysisStopWordsCase1List;
 export interface TypesAnalysisFingerprintAnalyzer {
   type: TypesAnalysisFingerprintAnalyzerType;
   version?: string | undefined;
@@ -8620,7 +9772,6 @@ export interface TypesAnalysisKeywordAnalyzer {
   version?: string | undefined;
 }
 export type TypesAnalysisNoriAnalyzerType = "nori";
-export type TypesAnalysisNoriDecompoundMode = "discard" | "none" | "mixed";
 export type TypesAnalysisNoriAnalyzerStoptagsList = Array<string>;
 export interface TypesAnalysisNoriAnalyzer {
   type: TypesAnalysisNoriAnalyzerType;
@@ -8680,8 +9831,6 @@ export interface TypesAnalysisWhitespaceAnalyzer {
   version?: string | undefined;
 }
 export type TypesAnalysisIcuAnalyzerType = "icu_analyzer";
-export type TypesAnalysisIcuNormalizationType = "nfc" | "nfkc" | "nfkc_cf";
-export type TypesAnalysisIcuNormalizationMode = "decompose" | "compose";
 export interface TypesAnalysisIcuAnalyzer {
   type: TypesAnalysisIcuAnalyzerType;
   method: TypesAnalysisIcuNormalizationType | (string & {});
@@ -8695,7 +9844,6 @@ export interface TypesAnalysisPolishAnalyzer {
 export type TypesAnalysisKuromojiAnalyzerType = "kuromoji";
 /** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
 export type TypesAnalysisKuromojiAnalyzerUserDictionaryRulesList = Array<string>;
-export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
 export interface TypesAnalysisKuromojiAnalyzer {
   type: TypesAnalysisKuromojiAnalyzerType;
   /** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
@@ -8717,34 +9865,6 @@ export interface TypesAnalysisSmartcnAnalyzer {
   type: TypesAnalysisSmartcnAnalyzerType;
 }
 export type TypesAnalysisSnowballAnalyzerType = "snowball";
-export type TypesAnalysisSnowballLanguage =
-  | "Arabic"
-  | "Armenian"
-  | "Basque"
-  | "Catalan"
-  | "Danish"
-  | "Dutch"
-  | "English"
-  | "Estonian"
-  | "Finnish"
-  | "French"
-  | "German"
-  | "German2"
-  | "Hungarian"
-  | "Italian"
-  | "Irish"
-  | "Kp"
-  | "Lithuanian"
-  | "Lovins"
-  | "Norwegian"
-  | "Porter"
-  | "Portuguese"
-  | "Romanian"
-  | "Russian"
-  | "Serbian"
-  | "Spanish"
-  | "Swedish"
-  | "Turkish";
 export interface TypesAnalysisSnowballAnalyzer {
   type: TypesAnalysisSnowballAnalyzerType;
   version?: string | undefined;
@@ -9179,940 +10299,11 @@ export type TypesAnalysisAnalyzer =
 export type IndicesTypesIndexSettingsAnalysisAnalyzerMap = {
   [key: string]: TypesAnalysisAnalyzer | undefined;
 };
-export type TypesAnalysisHtmlStripCharFilterType = "html_strip";
-export type TypesAnalysisHtmlStripCharFilterEscapedTagsList = Array<string>;
-export interface TypesAnalysisHtmlStripCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHtmlStripCharFilterType;
-  escaped_tags?: TypesAnalysisHtmlStripCharFilterEscapedTagsList | undefined;
-}
-export type TypesAnalysisMappingCharFilterType = "mapping";
-export type TypesAnalysisMappingCharFilterMappingsList = Array<string>;
-export interface TypesAnalysisMappingCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMappingCharFilterType;
-  mappings?: TypesAnalysisMappingCharFilterMappingsList | undefined;
-  mappings_path?: string | undefined;
-}
-export type TypesAnalysisPatternReplaceCharFilterType = "pattern_replace";
-export interface TypesAnalysisPatternReplaceCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternReplaceCharFilterType;
-  flags?: string | undefined;
-  pattern: string;
-  replacement?: string | undefined;
-}
-export type TypesAnalysisIcuNormalizationCharFilterType = "icu_normalizer";
-export interface TypesAnalysisIcuNormalizationCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuNormalizationCharFilterType;
-  mode?: TypesAnalysisIcuNormalizationMode | (string & {}) | undefined;
-  name?: TypesAnalysisIcuNormalizationType | (string & {}) | undefined;
-  unicode_set_filter?: string | undefined;
-}
-export type TypesAnalysisKuromojiIterationMarkCharFilterType = "kuromoji_iteration_mark";
-export interface TypesAnalysisKuromojiIterationMarkCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiIterationMarkCharFilterType;
-  normalize_kana: boolean;
-  normalize_kanji: boolean;
-}
-export type TypesAnalysisCharFilterDefinition =
-  | TypesAnalysisHtmlStripCharFilter
-  | TypesAnalysisMappingCharFilter
-  | TypesAnalysisPatternReplaceCharFilter
-  | TypesAnalysisIcuNormalizationCharFilter
-  | TypesAnalysisKuromojiIterationMarkCharFilter;
-export type TypesAnalysisCharFilter = string | TypesAnalysisCharFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisCharFilterMap = {
-  [key: string]: TypesAnalysisCharFilter | undefined;
+  [key: string]: TypesAnalysisCharFilterDefinition | undefined;
 };
-export type TypesAnalysisApostropheTokenFilterType = "apostrophe";
-export interface TypesAnalysisApostropheTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisApostropheTokenFilterType;
-}
-export type TypesAnalysisArabicStemTokenFilterType = "arabic_stem";
-export interface TypesAnalysisArabicStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisArabicStemTokenFilterType;
-}
-export type TypesAnalysisArabicNormalizationTokenFilterType = "arabic_normalization";
-export interface TypesAnalysisArabicNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisArabicNormalizationTokenFilterType;
-}
-export type TypesAnalysisAsciiFoldingTokenFilterType = "asciifolding";
-export interface TypesAnalysisAsciiFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisAsciiFoldingTokenFilterType;
-  /** If `true`, emit both original tokens and folded tokens. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisBengaliNormalizationTokenFilterType = "bengali_normalization";
-export interface TypesAnalysisBengaliNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisBengaliNormalizationTokenFilterType;
-}
-export type TypesAnalysisBrazilianStemTokenFilterType = "brazilian_stem";
-export interface TypesAnalysisBrazilianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisBrazilianStemTokenFilterType;
-}
-export type TypesAnalysisCjkBigramTokenFilterType = "cjk_bigram";
-export type TypesAnalysisCjkBigramIgnoredScript = "han" | "hangul" | "hiragana" | "katakana";
-/** Array of character scripts for which to disable bigrams. */
-export type TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList = Array<
-  TypesAnalysisCjkBigramIgnoredScript | (string & {})
->;
-export interface TypesAnalysisCjkBigramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCjkBigramTokenFilterType;
-  /** Array of character scripts for which to disable bigrams. */
-  ignored_scripts?: TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList | undefined;
-  /** If `true`, emit tokens in both bigram and unigram form. If `false`, a CJK character is output in unigram form when it has no adjacent characters. Defaults to `false`. */
-  output_unigrams?: boolean | undefined;
-}
-export type TypesAnalysisCjkWidthTokenFilterType = "cjk_width";
-export interface TypesAnalysisCjkWidthTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCjkWidthTokenFilterType;
-}
-export type TypesAnalysisClassicTokenFilterType = "classic";
-export interface TypesAnalysisClassicTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisClassicTokenFilterType;
-}
-export type TypesAnalysisCommonGramsTokenFilterType = "common_grams";
-export type TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List = Array<string>;
-/** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
-export type TypesAnalysisCommonGramsTokenFilterCommonWords =
-  | string
-  | TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List;
-export interface TypesAnalysisCommonGramsTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCommonGramsTokenFilterType;
-  /** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
-  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWords | undefined;
-  /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required. */
-  common_words_path?: string | undefined;
-  /** If `true`, matches for common words matching are case-insensitive. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the filter excludes the following tokens from the output: - Unigrams for common words - Unigrams for terms followed by common words Defaults to `false`. We recommend enabling this parameter for search analyzers. */
-  query_mode?: boolean | undefined;
-}
-export type TypesAnalysisConditionTokenFilterType = "condition";
-/** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
-export type TypesAnalysisConditionTokenFilterFilterList = Array<string>;
-export interface TypesAnalysisConditionTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisConditionTokenFilterType;
-  /** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
-  filter: TypesAnalysisConditionTokenFilterFilterList;
-  /** Predicate script used to apply token filters. If a token matches this script, the filters in the `filter` parameter are applied to the token. */
-  script: TypesScript;
-}
-export type TypesAnalysisCzechStemTokenFilterType = "czech_stem";
-export interface TypesAnalysisCzechStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCzechStemTokenFilterType;
-}
-export type TypesAnalysisDecimalDigitTokenFilterType = "decimal_digit";
-export interface TypesAnalysisDecimalDigitTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDecimalDigitTokenFilterType;
-}
-export type TypesAnalysisDelimitedPayloadTokenFilterType = "delimited_payload";
-export type TypesAnalysisDelimitedPayloadEncoding = "int" | "float" | "identity";
-export interface TypesAnalysisDelimitedPayloadTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDelimitedPayloadTokenFilterType;
-  /** Character used to separate tokens from payloads. Defaults to `|`. */
-  delimiter?: string | undefined;
-  /** Data type for the stored payload. */
-  encoding?: TypesAnalysisDelimitedPayloadEncoding | (string & {}) | undefined;
-}
-export type TypesAnalysisDutchStemTokenFilterType = "dutch_stem";
-export interface TypesAnalysisDutchStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDutchStemTokenFilterType;
-}
-export type TypesAnalysisEdgeNGramTokenFilterType = "edge_ngram";
-export type TypesAnalysisEdgeNGramSide = "front" | "back";
-export interface TypesAnalysisEdgeNGramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisEdgeNGramTokenFilterType;
-  /** Maximum character length of a gram. For custom token filters, defaults to `2`. For the built-in edge_ngram filter, defaults to `1`. */
-  max_gram?: number | undefined;
-  /** Minimum character length of a gram. Defaults to `1`. */
-  min_gram?: number | undefined;
-  /** Indicates whether to truncate tokens from the `front` or `back`. Defaults to `front`. */
-  side?: TypesAnalysisEdgeNGramSide | (string & {}) | undefined;
-  /** Emits original token when set to `true`. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisElisionTokenFilterType = "elision";
-export type TypesAnalysisElisionTokenFilterArticlesCase1List = Array<string>;
-/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-export type TypesAnalysisElisionTokenFilterArticles =
-  | string
-  | TypesAnalysisElisionTokenFilterArticlesCase1List;
-export interface TypesAnalysisElisionTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisElisionTokenFilterType;
-  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-  articles?: TypesAnalysisElisionTokenFilterArticles | undefined;
-  /** Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified. */
-  articles_path?: string | undefined;
-  /** If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`. */
-  articles_case?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisFingerprintTokenFilterType = "fingerprint";
-export interface TypesAnalysisFingerprintTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFingerprintTokenFilterType;
-  /** Maximum character length, including whitespace, of the output token. Defaults to `255`. Concatenated tokens longer than this will result in no token output. */
-  max_output_size?: number | undefined;
-  /** Character to use to concatenate the token stream input. Defaults to a space. */
-  separator?: string | undefined;
-}
-export type TypesAnalysisFlattenGraphTokenFilterType = "flatten_graph";
-export interface TypesAnalysisFlattenGraphTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFlattenGraphTokenFilterType;
-}
-export type TypesAnalysisFrenchStemTokenFilterType = "french_stem";
-export interface TypesAnalysisFrenchStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFrenchStemTokenFilterType;
-}
-export type TypesAnalysisGermanNormalizationTokenFilterType = "german_normalization";
-export interface TypesAnalysisGermanNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisGermanNormalizationTokenFilterType;
-}
-export type TypesAnalysisGermanStemTokenFilterType = "german_stem";
-export interface TypesAnalysisGermanStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisGermanStemTokenFilterType;
-}
-export type TypesAnalysisHindiNormalizationTokenFilterType = "hindi_normalization";
-export interface TypesAnalysisHindiNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHindiNormalizationTokenFilterType;
-}
-export type TypesAnalysisHunspellTokenFilterType = "hunspell";
-export interface TypesAnalysisHunspellTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHunspellTokenFilterType;
-  /** If `true`, duplicate tokens are removed from the filter's output. Defaults to `true`. */
-  dedup?: boolean | undefined;
-  /** One or more `.dic` files (e.g, `en_US.dic`, my_custom.dic) to use for the Hunspell dictionary. By default, the `hunspell` filter uses all `.dic` files in the `<$ES_PATH_CONF>/hunspell/<locale>` directory specified using the `lang`, `language`, or `locale` parameter. */
-  dictionary?: string | undefined;
-  /** Locale directory used to specify the `.aff` and `.dic` files for a Hunspell dictionary. */
-  locale: string;
-  /** If `true`, only the longest stemmed version of each token is included in the output. If `false`, all stemmed versions of the token are included. Defaults to `false`. */
-  longest_only?: boolean | undefined;
-}
-/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-export type TypesAnalysisHyphenationDecompounderTokenFilterWordListList = Array<string>;
-export type TypesAnalysisHyphenationDecompounderTokenFilterType = "hyphenation_decompounder";
-export interface TypesAnalysisHyphenationDecompounderTokenFilter {
-  version?: string | undefined;
-  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
-  max_subword_size?: number | undefined;
-  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
-  min_subword_size?: number | undefined;
-  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
-  min_word_size?: number | undefined;
-  /** If `true`, only include the longest matching subword. Defaults to `false`. */
-  only_longest_match?: boolean | undefined;
-  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-  word_list?: TypesAnalysisHyphenationDecompounderTokenFilterWordListList | undefined;
-  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
-  word_list_path?: string | undefined;
-  type: TypesAnalysisHyphenationDecompounderTokenFilterType;
-  /** Path to an Apache FOP (Formatting Objects Processor) XML hyphenation pattern file. This path must be absolute or relative to the `config` location. Only FOP v1.2 compatible files are supported. */
-  hyphenation_patterns_path: string;
-  /** If `true`, do not match sub tokens in tokens that are in the word list. Defaults to `false`. */
-  no_sub_matches?: boolean | undefined;
-  /** If `true`, do not allow overlapping tokens. Defaults to `false`. */
-  no_overlapping_matches?: boolean | undefined;
-}
-export type TypesAnalysisIndicNormalizationTokenFilterType = "indic_normalization";
-export interface TypesAnalysisIndicNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIndicNormalizationTokenFilterType;
-}
-export type TypesAnalysisKeepTypesTokenFilterType = "keep_types";
-export type TypesAnalysisKeepTypesMode = "include" | "exclude";
-/** List of token types to keep or remove. */
-export type TypesAnalysisKeepTypesTokenFilterTypesList = Array<string>;
-export interface TypesAnalysisKeepTypesTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeepTypesTokenFilterType;
-  /** Indicates whether to keep or remove the specified token types. */
-  mode?: TypesAnalysisKeepTypesMode | (string & {}) | undefined;
-  /** List of token types to keep or remove. */
-  types: TypesAnalysisKeepTypesTokenFilterTypesList;
-}
-export type TypesAnalysisKeepWordsTokenFilterType = "keep";
-/** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
-export type TypesAnalysisKeepWordsTokenFilterKeepWordsList = Array<string>;
-export interface TypesAnalysisKeepWordsTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeepWordsTokenFilterType;
-  /** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
-  keep_words?: TypesAnalysisKeepWordsTokenFilterKeepWordsList | undefined;
-  /** If `true`, lowercase all keep words. Defaults to `false`. */
-  keep_words_case?: boolean | undefined;
-  /** Path to a file that contains a list of words to keep. Only tokens that match words in this list are included in the output. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. Either this parameter or `keep_words` must be specified. */
-  keep_words_path?: string | undefined;
-}
-export type TypesAnalysisKeywordMarkerTokenFilterType = "keyword_marker";
-export type TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List = Array<string>;
-/** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-export type TypesAnalysisKeywordMarkerTokenFilterKeywords =
-  | string
-  | TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List;
-export interface TypesAnalysisKeywordMarkerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordMarkerTokenFilterType;
-  /** If `true`, matching for the `keywords` and `keywords_path` parameters ignores letter case. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-  keywords?: TypesAnalysisKeywordMarkerTokenFilterKeywords | undefined;
-  /** Path to a file that contains a list of keywords. Tokens that match these keywords are not stemmed. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. This parameter, `keywords`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-  keywords_path?: string | undefined;
-  /** Java regular expression used to match tokens. Tokens that match this expression are marked as keywords and not stemmed. This parameter, `keywords`, or `keywords_path` must be specified. You cannot specify this parameter and `keywords` or `keywords_pattern`. */
-  keywords_pattern?: string | undefined;
-}
-export type TypesAnalysisKeywordRepeatTokenFilterType = "keyword_repeat";
-export interface TypesAnalysisKeywordRepeatTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordRepeatTokenFilterType;
-}
-export type TypesAnalysisKStemTokenFilterType = "kstem";
-export interface TypesAnalysisKStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKStemTokenFilterType;
-}
-export type TypesAnalysisLengthTokenFilterType = "length";
-export interface TypesAnalysisLengthTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLengthTokenFilterType;
-  /** Maximum character length of a token. Longer tokens are excluded from the output. Defaults to `Integer.MAX_VALUE`, which is `2^31-1` or `2147483647`. */
-  max?: number | undefined;
-  /** Minimum character length of a token. Shorter tokens are excluded from the output. Defaults to `0`. */
-  min?: number | undefined;
-}
-export type TypesAnalysisLimitTokenCountTokenFilterType = "limit";
-export interface TypesAnalysisLimitTokenCountTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLimitTokenCountTokenFilterType;
-  /** If `true`, the limit filter exhausts the token stream, even if the `max_token_count` has already been reached. Defaults to `false`. */
-  consume_all_tokens?: boolean | undefined;
-  /** Maximum number of tokens to keep. Once this limit is reached, any remaining tokens are excluded from the output. Defaults to `1`. */
-  max_token_count?: SpecUtilsStringifiedinteger | undefined;
-}
-export type TypesAnalysisLowercaseTokenFilterType = "lowercase";
-export type TypesAnalysisLowercaseTokenFilterLanguages = "greek" | "irish" | "turkish";
-export interface TypesAnalysisLowercaseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLowercaseTokenFilterType;
-  /** Language-specific lowercase token filter to use. */
-  language?: TypesAnalysisLowercaseTokenFilterLanguages | (string & {}) | undefined;
-}
-export type TypesAnalysisMinHashTokenFilterType = "min_hash";
-export interface TypesAnalysisMinHashTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMinHashTokenFilterType;
-  /** Number of buckets to which hashes are assigned. Defaults to `512`. */
-  bucket_count?: number | undefined;
-  /** Number of ways to hash each token in the stream. Defaults to `1`. */
-  hash_count?: number | undefined;
-  /** Number of hashes to keep from each bucket. Defaults to `1`. Hashes are retained by ascending size, starting with the bucket's smallest hash first. */
-  hash_set_size?: number | undefined;
-  /** If `true`, the filter fills empty buckets with the value of the first non-empty bucket to its circular right if the `hash_set_size` is `1`. If the `bucket_count` argument is greater than 1, this parameter defaults to `true`. Otherwise, this parameter defaults to `false`. */
-  with_rotation?: boolean | undefined;
-}
-export type TypesAnalysisMultiplexerTokenFilterType = "multiplexer";
-/** A list of token filters to apply to incoming tokens. */
-export type TypesAnalysisMultiplexerTokenFilterFiltersList = Array<string>;
-export interface TypesAnalysisMultiplexerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMultiplexerTokenFilterType;
-  /** A list of token filters to apply to incoming tokens. */
-  filters: TypesAnalysisMultiplexerTokenFilterFiltersList;
-  /** If `true` (the default) then emit the original token in addition to the filtered tokens. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisNGramTokenFilterType = "ngram";
-export interface TypesAnalysisNGramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisNGramTokenFilterType;
-  /** Maximum length of characters in a gram. Defaults to `2`. */
-  max_gram?: number | undefined;
-  /** Minimum length of characters in a gram. Defaults to `1`. */
-  min_gram?: number | undefined;
-  /** Emits original token when set to `true`. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisNoriPartOfSpeechTokenFilterType = "nori_part_of_speech";
-/** An array of part-of-speech tags that should be removed. */
-export type TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList = Array<string>;
-export interface TypesAnalysisNoriPartOfSpeechTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisNoriPartOfSpeechTokenFilterType;
-  /** An array of part-of-speech tags that should be removed. */
-  stoptags?: TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList | undefined;
-}
-export type TypesAnalysisPatternCaptureTokenFilterType = "pattern_capture";
-/** A list of regular expressions to match. */
-export type TypesAnalysisPatternCaptureTokenFilterPatternsList = Array<string>;
-export interface TypesAnalysisPatternCaptureTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternCaptureTokenFilterType;
-  /** A list of regular expressions to match. */
-  patterns: TypesAnalysisPatternCaptureTokenFilterPatternsList;
-  /** If set to `true` (the default) it will emit the original token. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisPatternReplaceTokenFilterType = "pattern_replace";
-export interface TypesAnalysisPatternReplaceTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternReplaceTokenFilterType;
-  /** If `true`, all substrings matching the pattern parameter's regular expression are replaced. If `false`, the filter replaces only the first matching substring in each token. Defaults to `true`. */
-  all?: boolean | undefined;
-  flags?: string | undefined;
-  /** Regular expression, written in Java's regular expression syntax. The filter replaces token substrings matching this pattern with the substring in the `replacement` parameter. */
-  pattern: string;
-  /** Replacement substring. Defaults to an empty substring (`""`). */
-  replacement?: string | undefined;
-}
-export type TypesAnalysisPersianNormalizationTokenFilterType = "persian_normalization";
-export interface TypesAnalysisPersianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPersianNormalizationTokenFilterType;
-}
-export type TypesAnalysisPersianStemTokenFilterType = "persian_stem";
-export interface TypesAnalysisPersianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPersianStemTokenFilterType;
-}
-export type TypesAnalysisPorterStemTokenFilterType = "porter_stem";
-export interface TypesAnalysisPorterStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPorterStemTokenFilterType;
-}
-export type TypesAnalysisPredicateTokenFilterType = "predicate_token_filter";
-export interface TypesAnalysisPredicateTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPredicateTokenFilterType;
-  /** Script containing a condition used to filter incoming tokens. Only tokens that match this script are included in the output. */
-  script: TypesScript;
-}
-export type TypesAnalysisRemoveDuplicatesTokenFilterType = "remove_duplicates";
-export interface TypesAnalysisRemoveDuplicatesTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisRemoveDuplicatesTokenFilterType;
-}
-export type TypesAnalysisReverseTokenFilterType = "reverse";
-export interface TypesAnalysisReverseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisReverseTokenFilterType;
-}
-export type TypesAnalysisRussianStemTokenFilterType = "russian_stem";
-export interface TypesAnalysisRussianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisRussianStemTokenFilterType;
-}
-export type TypesAnalysisScandinavianFoldingTokenFilterType = "scandinavian_folding";
-export interface TypesAnalysisScandinavianFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisScandinavianFoldingTokenFilterType;
-}
-export type TypesAnalysisScandinavianNormalizationTokenFilterType = "scandinavian_normalization";
-export interface TypesAnalysisScandinavianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisScandinavianNormalizationTokenFilterType;
-}
-export type TypesAnalysisSerbianNormalizationTokenFilterType = "serbian_normalization";
-export interface TypesAnalysisSerbianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSerbianNormalizationTokenFilterType;
-}
-export type TypesAnalysisShingleTokenFilterType = "shingle";
-export interface TypesAnalysisShingleTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisShingleTokenFilterType;
-  /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
-  filler_token?: string | Redacted.Redacted<string> | undefined;
-  /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
-  max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
-  /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
-  min_shingle_size?: SpecUtilsStringifiedinteger | undefined;
-  /** If `true`, the output includes the original input tokens. If `false`, the output only includes shingles; the original input tokens are removed. Defaults to `true`. */
-  output_unigrams?: boolean | undefined;
-  /** If `true`, the output includes the original input tokens only if no shingles are produced; if shingles are produced, the output only includes shingles. Defaults to `false`. */
-  output_unigrams_if_no_shingles?: boolean | undefined;
-  /** Separator used to concatenate adjacent tokens to form a shingle. Defaults to a space (`" "`). */
-  token_separator?: string | undefined;
-}
-export type TypesAnalysisSnowballTokenFilterType = "snowball";
-export interface TypesAnalysisSnowballTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSnowballTokenFilterType;
-  /** Controls the language used by the stemmer. */
-  language?: TypesAnalysisSnowballLanguage | (string & {}) | undefined;
-}
-export type TypesAnalysisSoraniNormalizationTokenFilterType = "sorani_normalization";
-export interface TypesAnalysisSoraniNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSoraniNormalizationTokenFilterType;
-}
-export type TypesAnalysisStemmerOverrideTokenFilterType = "stemmer_override";
-/** A list of mapping rules to use. */
-export type TypesAnalysisStemmerOverrideTokenFilterRulesList = Array<string>;
-export interface TypesAnalysisStemmerOverrideTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStemmerOverrideTokenFilterType;
-  /** A list of mapping rules to use. */
-  rules?: TypesAnalysisStemmerOverrideTokenFilterRulesList | undefined;
-  /** A path (either relative to `config` location, or absolute) to a list of mappings. */
-  rules_path?: string | undefined;
-}
-export type TypesAnalysisStemmerTokenFilterType = "stemmer";
-export interface TypesAnalysisStemmerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStemmerTokenFilterType;
-  language?: string | undefined;
-}
-export type TypesAnalysisStopTokenFilterType = "stop";
-export interface TypesAnalysisStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStopTokenFilterType;
-  /** If `true`, stop word matching is case insensitive. For example, if `true`, a stop word of the matches and removes `The`, `THE`, or `the`. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. Defaults to `true`. */
-  remove_trailing?: boolean | undefined;
-  /** Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** Path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-}
-export type TypesAnalysisSynonymFormat = "solr" | "wordnet";
-/** Used to define inline synonyms. */
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsList = Array<string>;
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List = Array<string>;
-/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsSet =
-  | string
-  | TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List;
-export type TypesAnalysisSynonymGraphTokenFilterType = "synonym_graph";
-export interface TypesAnalysisSynonymGraphTokenFilter {
-  version?: string | undefined;
-  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
-  expand?: boolean | undefined;
-  /** Sets the synonym rules format. */
-  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
-  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
-  lenient?: boolean | undefined;
-  /** Used to define inline synonyms. */
-  synonyms?: TypesAnalysisSynonymGraphTokenFilterSynonymsList | undefined;
-  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
-  synonyms_path?: string | undefined;
-  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-  synonyms_set?: TypesAnalysisSynonymGraphTokenFilterSynonymsSet | undefined;
-  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
-  tokenizer?: string | undefined;
-  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
-  updateable?: boolean | undefined;
-  type: TypesAnalysisSynonymGraphTokenFilterType;
-}
-/** Used to define inline synonyms. */
-export type TypesAnalysisSynonymTokenFilterSynonymsList = Array<string>;
-export type TypesAnalysisSynonymTokenFilterSynonymsSetCase1List = Array<string>;
-/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-export type TypesAnalysisSynonymTokenFilterSynonymsSet =
-  | string
-  | TypesAnalysisSynonymTokenFilterSynonymsSetCase1List;
-export type TypesAnalysisSynonymTokenFilterType = "synonym";
-export interface TypesAnalysisSynonymTokenFilter {
-  version?: string | undefined;
-  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
-  expand?: boolean | undefined;
-  /** Sets the synonym rules format. */
-  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
-  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
-  lenient?: boolean | undefined;
-  /** Used to define inline synonyms. */
-  synonyms?: TypesAnalysisSynonymTokenFilterSynonymsList | undefined;
-  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
-  synonyms_path?: string | undefined;
-  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-  synonyms_set?: TypesAnalysisSynonymTokenFilterSynonymsSet | undefined;
-  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
-  tokenizer?: string | undefined;
-  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
-  updateable?: boolean | undefined;
-  type: TypesAnalysisSynonymTokenFilterType;
-}
-export type TypesAnalysisTrimTokenFilterType = "trim";
-export interface TypesAnalysisTrimTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisTrimTokenFilterType;
-}
-export type TypesAnalysisTruncateTokenFilterType = "truncate";
-export interface TypesAnalysisTruncateTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisTruncateTokenFilterType;
-  /** Character limit for each token. Tokens exceeding this limit are truncated. Defaults to `10`. */
-  length?: number | undefined;
-}
-export type TypesAnalysisUniqueTokenFilterType = "unique";
-export interface TypesAnalysisUniqueTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisUniqueTokenFilterType;
-  /** If `true`, only remove duplicate tokens in the same position. Defaults to `false`. */
-  only_on_same_position?: boolean | undefined;
-}
-export type TypesAnalysisUppercaseTokenFilterType = "uppercase";
-export interface TypesAnalysisUppercaseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisUppercaseTokenFilterType;
-}
-/** Array of tokens the filter won't split. */
-export type TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList = Array<string>;
-/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-export type TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList = Array<string>;
-export type TypesAnalysisWordDelimiterGraphTokenFilterType = "word_delimiter_graph";
-export interface TypesAnalysisWordDelimiterGraphTokenFilter {
-  version?: string | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_all?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_numbers?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_words?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_number_parts?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_word_parts?: boolean | undefined;
-  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-  /** Array of tokens the filter won't split. */
-  protected_words?: TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList | undefined;
-  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
-  protected_words_path?: string | undefined;
-  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
-  split_on_case_change?: boolean | undefined;
-  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
-  split_on_numerics?: boolean | undefined;
-  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
-  stem_english_possessive?: boolean | undefined;
-  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table?: TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList | undefined;
-  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table_path?: string | undefined;
-  type: TypesAnalysisWordDelimiterGraphTokenFilterType;
-  /** If `true`, the filter adjusts the offsets of split or catenated tokens to better reflect their actual position in the token stream. Defaults to `true`. */
-  adjust_offsets?: boolean | undefined;
-  /** If `true`, the filter skips tokens with a keyword attribute of true. Defaults to `false`. */
-  ignore_keywords?: boolean | undefined;
-}
-/** Array of tokens the filter won't split. */
-export type TypesAnalysisWordDelimiterTokenFilterProtectedWordsList = Array<string>;
-/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-export type TypesAnalysisWordDelimiterTokenFilterTypeTableList = Array<string>;
-export type TypesAnalysisWordDelimiterTokenFilterType = "word_delimiter";
-export interface TypesAnalysisWordDelimiterTokenFilter {
-  version?: string | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_all?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_numbers?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_words?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_number_parts?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_word_parts?: boolean | undefined;
-  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-  /** Array of tokens the filter won't split. */
-  protected_words?: TypesAnalysisWordDelimiterTokenFilterProtectedWordsList | undefined;
-  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
-  protected_words_path?: string | undefined;
-  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
-  split_on_case_change?: boolean | undefined;
-  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
-  split_on_numerics?: boolean | undefined;
-  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
-  stem_english_possessive?: boolean | undefined;
-  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table?: TypesAnalysisWordDelimiterTokenFilterTypeTableList | undefined;
-  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table_path?: string | undefined;
-  type: TypesAnalysisWordDelimiterTokenFilterType;
-}
-export type TypesAnalysisJaStopTokenFilterType = "ja_stop";
-export interface TypesAnalysisJaStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisJaStopTokenFilterType;
-  stopwords?: TypesAnalysisStopWords | undefined;
-}
-export type TypesAnalysisKuromojiStemmerTokenFilterType = "kuromoji_stemmer";
-export interface TypesAnalysisKuromojiStemmerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiStemmerTokenFilterType;
-  minimum_length: number;
-}
-export type TypesAnalysisKuromojiReadingFormTokenFilterType = "kuromoji_readingform";
-export interface TypesAnalysisKuromojiReadingFormTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiReadingFormTokenFilterType;
-  use_romaji: boolean;
-}
-export type TypesAnalysisKuromojiPartOfSpeechTokenFilterType = "kuromoji_part_of_speech";
-export type TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList = Array<string>;
-export interface TypesAnalysisKuromojiPartOfSpeechTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiPartOfSpeechTokenFilterType;
-  stoptags: TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList;
-}
-export type TypesAnalysisIcuCollationTokenFilterType = "icu_collation";
-export type TypesAnalysisIcuCollationAlternate = "shifted" | "non-ignorable";
-export type TypesAnalysisIcuCollationCaseFirst = "lower" | "upper";
-export type TypesAnalysisIcuCollationDecomposition = "no" | "identical";
-export type TypesAnalysisIcuCollationStrength =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "quaternary"
-  | "identical";
-export interface TypesAnalysisIcuCollationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuCollationTokenFilterType;
-  alternate?: TypesAnalysisIcuCollationAlternate | (string & {}) | undefined;
-  caseFirst?: TypesAnalysisIcuCollationCaseFirst | (string & {}) | undefined;
-  caseLevel?: boolean | undefined;
-  country?: string | undefined;
-  decomposition?: TypesAnalysisIcuCollationDecomposition | (string & {}) | undefined;
-  hiraganaQuaternaryMode?: boolean | undefined;
-  language?: string | undefined;
-  numeric?: boolean | undefined;
-  rules?: string | undefined;
-  strength?: TypesAnalysisIcuCollationStrength | (string & {}) | undefined;
-  variableTop?: string | undefined;
-  variant?: string | undefined;
-}
-export type TypesAnalysisIcuFoldingTokenFilterType = "icu_folding";
-export interface TypesAnalysisIcuFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuFoldingTokenFilterType;
-  unicode_set_filter: string;
-}
-export type TypesAnalysisIcuNormalizationTokenFilterType = "icu_normalizer";
-export interface TypesAnalysisIcuNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuNormalizationTokenFilterType;
-  name: TypesAnalysisIcuNormalizationType | (string & {});
-}
-export type TypesAnalysisIcuTransformTokenFilterType = "icu_transform";
-export type TypesAnalysisIcuTransformDirection = "forward" | "reverse";
-export interface TypesAnalysisIcuTransformTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuTransformTokenFilterType;
-  dir?: TypesAnalysisIcuTransformDirection | (string & {}) | undefined;
-  id: string;
-}
-export type TypesAnalysisPhoneticTokenFilterType = "phonetic";
-export type TypesAnalysisPhoneticEncoder =
-  | "metaphone"
-  | "double_metaphone"
-  | "soundex"
-  | "refined_soundex"
-  | "caverphone1"
-  | "caverphone2"
-  | "cologne"
-  | "nysiis"
-  | "koelnerphonetik"
-  | "haasephonetik"
-  | "beider_morse"
-  | "daitch_mokotoff";
-export type TypesAnalysisPhoneticLanguage =
-  | "any"
-  | "common"
-  | "cyrillic"
-  | "english"
-  | "french"
-  | "german"
-  | "hebrew"
-  | "hungarian"
-  | "polish"
-  | "romanian"
-  | "russian"
-  | "spanish";
-export type TypesAnalysisPhoneticTokenFilterLanguagesetCase1List = Array<
-  TypesAnalysisPhoneticLanguage | (string & {})
->;
-export type TypesAnalysisPhoneticTokenFilterLanguageset =
-  | TypesAnalysisPhoneticLanguage
-  | TypesAnalysisPhoneticTokenFilterLanguagesetCase1List;
-export type TypesAnalysisPhoneticNameType = "generic" | "ashkenazi" | "sephardic";
-export type TypesAnalysisPhoneticRuleType = "approx" | "exact";
-export interface TypesAnalysisPhoneticTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPhoneticTokenFilterType;
-  encoder: TypesAnalysisPhoneticEncoder | (string & {});
-  languageset?: TypesAnalysisPhoneticTokenFilterLanguageset | undefined;
-  max_code_len?: number | undefined;
-  name_type?: TypesAnalysisPhoneticNameType | (string & {}) | undefined;
-  replace?: boolean | undefined;
-  rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
-}
-export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
-/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
-export interface TypesAnalysisPolishStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPolishStemTokenFilterType;
-}
-export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
-/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
-export interface TypesAnalysisPolishStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPolishStopTokenFilterType;
-  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-  /** If `true`, stop word matching is case insensitive. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. */
-  remove_trailing?: boolean | undefined;
-}
-/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
-export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
-export interface TypesAnalysisDictionaryDecompounderTokenFilter {
-  version?: string | undefined;
-  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
-  max_subword_size?: number | undefined;
-  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
-  min_subword_size?: number | undefined;
-  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
-  min_word_size?: number | undefined;
-  /** If `true`, only include the longest matching subword. Defaults to `false`. */
-  only_longest_match?: boolean | undefined;
-  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-  word_list?: TypesAnalysisDictionaryDecompounderTokenFilterWordListList | undefined;
-  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
-  word_list_path?: string | undefined;
-  type: TypesAnalysisDictionaryDecompounderTokenFilterType;
-}
-export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
-/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
-export interface TypesAnalysisSmartcnStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnStopTokenFilterType;
-  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-  /** If `true`, stop word matching is case insensitive. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. */
-  remove_trailing?: boolean | undefined;
-}
-export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
-/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
-export interface TypesAnalysisSmartcnWordTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnWordTokenFilterType;
-}
-export type TypesAnalysisTokenFilterDefinition =
-  | TypesAnalysisApostropheTokenFilter
-  | TypesAnalysisArabicStemTokenFilter
-  | TypesAnalysisArabicNormalizationTokenFilter
-  | TypesAnalysisAsciiFoldingTokenFilter
-  | TypesAnalysisBengaliNormalizationTokenFilter
-  | TypesAnalysisBrazilianStemTokenFilter
-  | TypesAnalysisCjkBigramTokenFilter
-  | TypesAnalysisCjkWidthTokenFilter
-  | TypesAnalysisClassicTokenFilter
-  | TypesAnalysisCommonGramsTokenFilter
-  | TypesAnalysisConditionTokenFilter
-  | TypesAnalysisCzechStemTokenFilter
-  | TypesAnalysisDecimalDigitTokenFilter
-  | TypesAnalysisDelimitedPayloadTokenFilter
-  | TypesAnalysisDutchStemTokenFilter
-  | TypesAnalysisEdgeNGramTokenFilter
-  | TypesAnalysisElisionTokenFilter
-  | TypesAnalysisFingerprintTokenFilter
-  | TypesAnalysisFlattenGraphTokenFilter
-  | TypesAnalysisFrenchStemTokenFilter
-  | TypesAnalysisGermanNormalizationTokenFilter
-  | TypesAnalysisGermanStemTokenFilter
-  | TypesAnalysisHindiNormalizationTokenFilter
-  | TypesAnalysisHunspellTokenFilter
-  | TypesAnalysisHyphenationDecompounderTokenFilter
-  | TypesAnalysisIndicNormalizationTokenFilter
-  | TypesAnalysisKeepTypesTokenFilter
-  | TypesAnalysisKeepWordsTokenFilter
-  | TypesAnalysisKeywordMarkerTokenFilter
-  | TypesAnalysisKeywordRepeatTokenFilter
-  | TypesAnalysisKStemTokenFilter
-  | TypesAnalysisLengthTokenFilter
-  | TypesAnalysisLimitTokenCountTokenFilter
-  | TypesAnalysisLowercaseTokenFilter
-  | TypesAnalysisMinHashTokenFilter
-  | TypesAnalysisMultiplexerTokenFilter
-  | TypesAnalysisNGramTokenFilter
-  | TypesAnalysisNoriPartOfSpeechTokenFilter
-  | TypesAnalysisPatternCaptureTokenFilter
-  | TypesAnalysisPatternReplaceTokenFilter
-  | TypesAnalysisPersianNormalizationTokenFilter
-  | TypesAnalysisPersianStemTokenFilter
-  | TypesAnalysisPorterStemTokenFilter
-  | TypesAnalysisPredicateTokenFilter
-  | TypesAnalysisRemoveDuplicatesTokenFilter
-  | TypesAnalysisReverseTokenFilter
-  | TypesAnalysisRussianStemTokenFilter
-  | TypesAnalysisScandinavianFoldingTokenFilter
-  | TypesAnalysisScandinavianNormalizationTokenFilter
-  | TypesAnalysisSerbianNormalizationTokenFilter
-  | TypesAnalysisShingleTokenFilter
-  | TypesAnalysisSnowballTokenFilter
-  | TypesAnalysisSoraniNormalizationTokenFilter
-  | TypesAnalysisStemmerOverrideTokenFilter
-  | TypesAnalysisStemmerTokenFilter
-  | TypesAnalysisStopTokenFilter
-  | TypesAnalysisSynonymGraphTokenFilter
-  | TypesAnalysisSynonymTokenFilter
-  | TypesAnalysisTrimTokenFilter
-  | TypesAnalysisTruncateTokenFilter
-  | TypesAnalysisUniqueTokenFilter
-  | TypesAnalysisUppercaseTokenFilter
-  | TypesAnalysisWordDelimiterGraphTokenFilter
-  | TypesAnalysisWordDelimiterTokenFilter
-  | TypesAnalysisJaStopTokenFilter
-  | TypesAnalysisKuromojiStemmerTokenFilter
-  | TypesAnalysisKuromojiReadingFormTokenFilter
-  | TypesAnalysisKuromojiPartOfSpeechTokenFilter
-  | TypesAnalysisIcuCollationTokenFilter
-  | TypesAnalysisIcuFoldingTokenFilter
-  | TypesAnalysisIcuNormalizationTokenFilter
-  | TypesAnalysisIcuTransformTokenFilter
-  | TypesAnalysisPhoneticTokenFilter
-  | TypesAnalysisPolishStemTokenFilter
-  | TypesAnalysisPolishStopTokenFilter
-  | TypesAnalysisDictionaryDecompounderTokenFilter
-  | TypesAnalysisSmartcnStopTokenFilter
-  | TypesAnalysisSmartcnWordTokenFilter;
-export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisFilterMap = {
-  [key: string]: TypesAnalysisTokenFilter | undefined;
+  [key: string]: TypesAnalysisTokenFilterDefinition | undefined;
 };
 export type TypesAnalysisLowercaseNormalizerType = "lowercase";
 export interface TypesAnalysisLowercaseNormalizer {
@@ -10132,187 +10323,8 @@ export type TypesAnalysisNormalizer =
 export type IndicesTypesIndexSettingsAnalysisNormalizerMap = {
   [key: string]: TypesAnalysisNormalizer | undefined;
 };
-export type TypesAnalysisCharGroupTokenizerType = "char_group";
-export type TypesAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
-export interface TypesAnalysisCharGroupTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisCharGroupTokenizerType;
-  tokenize_on_chars: TypesAnalysisCharGroupTokenizerTokenizeOnCharsList;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisClassicTokenizerType = "classic";
-export interface TypesAnalysisClassicTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisClassicTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisEdgeNGramTokenizerType = "edge_ngram";
-export type TypesAnalysisTokenChar =
-  | "letter"
-  | "digit"
-  | "whitespace"
-  | "punctuation"
-  | "symbol"
-  | "custom";
-export type TypesAnalysisEdgeNGramTokenizerTokenCharsList = Array<
-  TypesAnalysisTokenChar | (string & {})
->;
-export interface TypesAnalysisEdgeNGramTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisEdgeNGramTokenizerType;
-  custom_token_chars?: string | undefined;
-  max_gram?: number | undefined;
-  min_gram?: number | undefined;
-  token_chars?: TypesAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
-}
-export type TypesAnalysisKeywordTokenizerType = "keyword";
-export interface TypesAnalysisKeywordTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordTokenizerType;
-  buffer_size?: number | undefined;
-}
-export type TypesAnalysisLetterTokenizerType = "letter";
-export interface TypesAnalysisLetterTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisLetterTokenizerType;
-}
-export type TypesAnalysisLowercaseTokenizerType = "lowercase";
-export interface TypesAnalysisLowercaseTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisLowercaseTokenizerType;
-}
-export type TypesAnalysisNGramTokenizerType = "ngram";
-export type TypesAnalysisNGramTokenizerTokenCharsList = Array<
-  TypesAnalysisTokenChar | (string & {})
->;
-export interface TypesAnalysisNGramTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisNGramTokenizerType;
-  custom_token_chars?: string | undefined;
-  max_gram?: number | undefined;
-  min_gram?: number | undefined;
-  token_chars?: TypesAnalysisNGramTokenizerTokenCharsList | undefined;
-}
-export type TypesAnalysisPathHierarchyTokenizerType = "path_hierarchy";
-export interface TypesAnalysisPathHierarchyTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisPathHierarchyTokenizerType;
-  buffer_size?: SpecUtilsStringifiedinteger | undefined;
-  delimiter?: string | undefined;
-  replacement?: string | undefined;
-  reverse?: SpecUtilsStringifiedboolean | undefined;
-  skip?: SpecUtilsStringifiedinteger | undefined;
-}
-export type TypesAnalysisPatternTokenizerType = "pattern";
-export interface TypesAnalysisPatternTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisPatternTokenizerType;
-  flags?: string | undefined;
-  group?: number | undefined;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisSimplePatternTokenizerType = "simple_pattern";
-export interface TypesAnalysisSimplePatternTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSimplePatternTokenizerType;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisSimplePatternSplitTokenizerType = "simple_pattern_split";
-export interface TypesAnalysisSimplePatternSplitTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSimplePatternSplitTokenizerType;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisStandardTokenizerType = "standard";
-export interface TypesAnalysisStandardTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisStandardTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisThaiTokenizerType = "thai";
-export interface TypesAnalysisThaiTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisThaiTokenizerType;
-}
-export type TypesAnalysisUaxEmailUrlTokenizerType = "uax_url_email";
-export interface TypesAnalysisUaxEmailUrlTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisUaxEmailUrlTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisWhitespaceTokenizerType = "whitespace";
-export interface TypesAnalysisWhitespaceTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisWhitespaceTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisIcuTokenizerType = "icu_tokenizer";
-export interface TypesAnalysisIcuTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisIcuTokenizerType;
-  rule_files: string;
-}
-export type TypesAnalysisKuromojiTokenizerType = "kuromoji_tokenizer";
-export type TypesAnalysisKuromojiTokenizerUserDictionaryRulesList = Array<string>;
-export interface TypesAnalysisKuromojiTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiTokenizerType;
-  discard_punctuation?: boolean | undefined;
-  mode: TypesAnalysisKuromojiTokenizationMode | (string & {});
-  nbest_cost?: number | undefined;
-  nbest_examples?: string | undefined;
-  user_dictionary?: string | undefined;
-  user_dictionary_rules?: TypesAnalysisKuromojiTokenizerUserDictionaryRulesList | undefined;
-  discard_compound_token?: boolean | undefined;
-  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
-  lenient?: boolean | undefined;
-}
-export type TypesAnalysisNoriTokenizerType = "nori_tokenizer";
-export type TypesAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
-export interface TypesAnalysisNoriTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisNoriTokenizerType;
-  decompound_mode?: TypesAnalysisNoriDecompoundMode | (string & {}) | undefined;
-  discard_punctuation?: boolean | undefined;
-  user_dictionary?: string | undefined;
-  user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
-}
-export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
-/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
-export interface TypesAnalysisSmartcnTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnTokenizerType;
-}
-export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
-/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
-export interface TypesAnalysisSmartcnSentenceTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnSentenceTokenizerType;
-}
-export type TypesAnalysisTokenizerDefinition =
-  | TypesAnalysisCharGroupTokenizer
-  | TypesAnalysisClassicTokenizer
-  | TypesAnalysisEdgeNGramTokenizer
-  | TypesAnalysisKeywordTokenizer
-  | TypesAnalysisLetterTokenizer
-  | TypesAnalysisLowercaseTokenizer
-  | TypesAnalysisNGramTokenizer
-  | TypesAnalysisPathHierarchyTokenizer
-  | TypesAnalysisPatternTokenizer
-  | TypesAnalysisSimplePatternTokenizer
-  | TypesAnalysisSimplePatternSplitTokenizer
-  | TypesAnalysisStandardTokenizer
-  | TypesAnalysisThaiTokenizer
-  | TypesAnalysisUaxEmailUrlTokenizer
-  | TypesAnalysisWhitespaceTokenizer
-  | TypesAnalysisIcuTokenizer
-  | TypesAnalysisKuromojiTokenizer
-  | TypesAnalysisNoriTokenizer
-  | TypesAnalysisSmartcnTokenizer
-  | TypesAnalysisSmartcnSentenceTokenizer;
-export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
 export type IndicesTypesIndexSettingsAnalysisTokenizerMap = {
-  [key: string]: TypesAnalysisTokenizer | undefined;
+  [key: string]: TypesAnalysisTokenizerDefinition | undefined;
 };
 export interface IndicesTypesIndexSettingsAnalysis {
   analyzer?: IndicesTypesIndexSettingsAnalysisAnalyzerMap | undefined;
@@ -12302,9 +12314,9 @@ export type IndicesTypesSamplingMethod = "aggregate" | "last_value";
 /** Data stream lifecycle denotes that a data stream is managed by the data stream lifecycle and contains the configuration. */
 export interface IndicesTypesDataStreamLifecycle {
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** The least amount of time data should be kept by elasticsearch. */
-  effective_retention?: TypesDuration | undefined;
+  effective_retention?: string | undefined;
   /** Configuration source that can influence the retention of a data stream. */
   retention_determined_by?: IndicesTypesRetentionSource | (string & {}) | undefined;
   /** The list of downsampling rounds to execute as part of this downsampling configuration */
@@ -12314,12 +12326,12 @@ export interface IndicesTypesDataStreamLifecycle {
   /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
   enabled?: boolean | undefined;
   /** The period after which data stream backing indices are automatically converted to partially mounted searchable snapshots. This field is valid only on main data stream lifecycles and cannot be set on failure-store lifecycles. */
-  frozen_after?: TypesDuration | undefined;
+  frozen_after?: string | undefined;
 }
 /** The failure store lifecycle configures the data stream lifecycle configuration for failure indices. */
 export interface IndicesTypesFailureStoreLifecycle {
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
   enabled?: boolean | undefined;
 }
@@ -15191,7 +15203,7 @@ export const prometheusLabelValues1: API.OperationMethod<
 }));
 
 export type PrometheusMetadataError = BadRequest | Forbidden | ElasticsearchOpError;
-/** Get Prometheus metric metadata Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback. The `help` field is always an empty string. The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`. ## Required authorization * Index privileges: `read` */
+/** Get Prometheus metric metadata Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later. The `help` field is always an empty string. The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`. ## Required authorization * Index privileges: `read` */
 export const prometheusMetadata: API.OperationMethod<
   PrometheusMetadataRequest,
   PrometheusMetadataResponse,
@@ -15209,7 +15221,7 @@ export const prometheusMetadata: API.OperationMethod<
 }));
 
 export type PrometheusMetadata1Error = BadRequest | Forbidden | ElasticsearchOpError;
-/** Get Prometheus metric metadata Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback. The `help` field is always an empty string. The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`. ## Required authorization * Index privileges: `read` */
+/** Get Prometheus metric metadata Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later. The `help` field is always an empty string. The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`. ## Required authorization * Index privileges: `read` */
 export const prometheusMetadata1: API.OperationMethod<
   PrometheusMetadata1Request,
   PrometheusMetadata1Response,
@@ -16883,19 +16895,19 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data_retention: S.optional(S.Unknown),
-          effective_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
+          effective_retention: S.optional(S.String),
           retention_determined_by: S.optional(S.String),
           downsampling: S.optional(__S(607, __c18, 31)),
           downsampling_method: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          frozen_after: S.optional(S.Unknown),
+          frozen_after: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesDataStreamLifecycle" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesTypesFailureStoreLifecycle" });

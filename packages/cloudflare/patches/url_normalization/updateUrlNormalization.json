@@ -1,0 +1,14 @@
+{
+  "description": "Align url_normalization#Update with distilled cloudflare/url-normalization putUrlNormalization",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.url_normalization#UpdateUrlNormalization/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.url_normalization#Forbidden"
+        }
+      ]
+    }
+  ]
+}

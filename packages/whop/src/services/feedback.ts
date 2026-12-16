@@ -33,7 +33,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -48,10 +54,13 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat. */
+/** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps. */
 export type CreateFeedbackSubmissionRequestSource =
   | "mcp_report_feedback"
   | "mcp_ask_question"
@@ -60,13 +69,21 @@ export type CreateFeedbackSubmissionRequestSource =
   | "ai_chat_report_feedback"
   | "ai_chat_ask_question"
   | "api_report_feedback"
-  | "api_ask_question";
+  | "api_ask_question"
+  | "ios_report_feedback"
+  | "android_report_feedback";
 export interface CreateFeedbackSubmissionRequest {
   /** The ID of the account the feedback is about (biz_...), if any. Recorded as context only; it does not require or grant access to that account. */
   account_id?: string | undefined;
+  /** The version of the Whop app the feedback was sent from. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+  app_version?: string | undefined;
   /** The problem or question in plain text, with enough context to act on. Leave out credentials, personal data, and payment details. */
   content: string;
-  /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients: the hosted MCP server, the Whop CLI, and Whop AI chat. */
+  /** The model of the device the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+  device?: string | undefined;
+  /** The version of the operating system the Whop app runs on. Whop's iOS and Android apps set this field. Other sources cannot send it. */
+  os_version?: string | undefined;
+  /** What kind of submission this is. Use api_report_feedback for an issue or api_ask_question for an unanswered question. The other values are reserved for Whop's own clients. These are the hosted MCP server, the Whop CLI, Whop AI chat, and the Whop iOS and Android apps. */
   source: CreateFeedbackSubmissionRequestSource | (string & {});
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
@@ -131,7 +148,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
+          app_version: S.optional(S.String),
           content: S.String,
+          device: S.optional(S.String),
+          os_version: S.optional(S.String),
           source: S.String,
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),

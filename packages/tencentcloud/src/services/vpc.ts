@@ -5231,7 +5231,7 @@ export interface DownloadCustomerGatewayConfigurationResponse {
 }
 export interface DownloadVpnGatewaySslClientCertRequest {
   SslVpnClientId?: string | undefined;
-  SamlToken?: string | Redacted.Redacted<string> | undefined;
+  SamlToken?: Redacted.Redacted<string> | undefined;
   IsVpnPortal?: boolean | undefined;
   SslVpnClientIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

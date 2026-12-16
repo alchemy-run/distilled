@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error500Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error500Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error500Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,14 +97,17 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error500Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ApproveStagePackageVersionRequest {
   /** Unique identifier for the staged package version. */
   stage_id: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export interface ApproveStagePackageVersionResponse {
   message?: string | undefined;
@@ -104,7 +116,7 @@ export interface DeleteStagePackageVersionRequest {
   /** Unique identifier for the staged package version. */
   stage_id: string;
   /** One-time password for two-factor authentication. Always required for this endpoint. When not provided for users with 2FA enabled, the API responds with 2FA polling payload. */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
 }
 export interface DeleteStagePackageVersionResponse {}
 export interface GetStageItemsRequest {

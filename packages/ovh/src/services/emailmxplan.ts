@@ -106,7 +106,7 @@ export interface CreateEmailMxplanAccountChangePasswordRequest {
   /** Default email for this mailbox */
   email: string;
   /** new password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailMxplanAccountDiagnosticRequest {
   /** The internal name of your mxplan organization */
@@ -114,7 +114,7 @@ export interface CreateEmailMxplanAccountDiagnosticRequest {
   /** Default email for this mailbox */
   email: string;
   /** Account password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailMxplanAccountFullAccessRequest {
   /** The internal name of your mxplan organization */
@@ -350,7 +350,7 @@ export interface EmailMxplanAccount {
   /** Enable or disable anti-virus and anti-spam */
   mailingFilter?: EmailMxplanAccountMailingFilterList | null | undefined;
   /** Time of account's password last update */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Default email for this mailbox */
   primaryEmailAddress?: string | undefined;
   /** Account maximum size */

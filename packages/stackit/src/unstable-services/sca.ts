@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Container argument override. */
@@ -105,6 +114,8 @@ export interface Container {
   environmentVariables?: ContainerEnvironmentVariablesList | undefined;
   /** Container image configuration. */
   image: string;
+  /** Indicate if the image is stored in private registry. */
+  isImagePrivate?: boolean | undefined;
   /** Memory limit for the container. */
   memory?: number | undefined;
   /** Container name. */
@@ -154,7 +165,7 @@ export interface ApplicationCustomRuleSecretMapping {
   /** Secret parameter name. */
   parameter: string;
   /** Environment secret name. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Secret mappings for the scaler. */
 export type ApplicationCustomScaleRuleSecretsMappingList =
@@ -294,7 +305,7 @@ export interface Application {
 /** EnvironmentRegistry defines a single registry representation. */
 export interface EnvironmentRegistryInput {
   /** Registry password. Omit or set to null to keep the existing value unchanged. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry server. */
   server: string;
   /** Registry username. Omit or set to null to keep the existing value unchanged. */
@@ -307,7 +318,7 @@ export interface EnvironmentSecretInput {
   /** Secret key. */
   key: string;
   /** Secret value. Omit or set to null to keep the existing value unchanged. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Secrets to create alongside the environment. */
 export type CreateEnvironmentRequestSecretsList = Array<EnvironmentSecretInput>;
@@ -358,6 +369,14 @@ export interface DeleteApplicationRequest {
   environmentId: string;
   /** Application id to delete. */
   applicationId: string;
+}
+export interface DeleteEnvironmentRequest {
+  /** Project to delete the environment from. */
+  projectId: string;
+  /** Region to delete the environment */
+  region: string;
+  /** Environment identifier, for example: default. */
+  environmentId: string;
 }
 export interface GetApplicationRequest {
   /** Project to fetch the application from. */
@@ -510,7 +529,7 @@ export interface EnvironmentRegistry {
   /** Creation timestamp of this registry entry. */
   createdAt?: string | undefined;
   /** Registry password. Omit or set to null to keep the existing value unchanged. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry region. */
   region?: string | undefined;
   /** Registry server. */
@@ -577,7 +596,7 @@ export interface EnvironmentSecret {
   /** Last update timestamp of this registry entry. */
   updatedAt?: string | undefined;
   /** Secret value. Omit or set to null to keep the existing value unchanged. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The collection of configured secrets. */
 export type EnvironmentSecretsVaultSecretsList = Array<EnvironmentSecret>;
@@ -671,8 +690,8 @@ export const createApplication: API.OperationMethod<
   CreateApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateApplicationRequest>,
-  output: __S(628, __c19, 20) as any as S.Schema<Application>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateApplicationRequest>,
+  output: __S(660, __c20, 20) as any as S.Schema<Application>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -689,8 +708,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<Environment>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<Environment>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -707,14 +726,32 @@ export const deleteApplication: API.OperationMethod<
   DeleteApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteApplicationRequest>,
-  output: __S(628, __c19, 20) as any as S.Schema<Application>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteApplicationRequest>,
+  output: __S(660, __c20, 20) as any as S.Schema<Application>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteApplication",
+}));
+
+export type DeleteEnvironmentError = NotFound | StackitOpError;
+/** Deletes an environment by resource name. */
+export const deleteEnvironment: API.OperationMethod<
+  DeleteEnvironmentRequest,
+  Environment,
+  DeleteEnvironmentError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<Environment>,
+  errors: [NotFound],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEnvironment",
 }));
 
 export type GetApplicationError = NotFound | StackitOpError;
@@ -725,8 +762,8 @@ export const getApplication: API.OperationMethod<
   GetApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(628, __c19, 20) as any as S.Schema<Application>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetApplicationRequest>,
+  output: __S(660, __c20, 20) as any as S.Schema<Application>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -743,8 +780,8 @@ export const getApplicationEvents: API.OperationMethod<
   GetApplicationEventsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetApplicationEventsRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<GetApplicationEventsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetApplicationEventsRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<GetApplicationEventsResponse>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -761,8 +798,8 @@ export const getApplicationLogs: API.OperationMethod<
   GetApplicationLogsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetApplicationLogsRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<GetApplicationLogsResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetApplicationLogsRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetApplicationLogsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -779,8 +816,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<Environment>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<Environment>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -797,8 +834,8 @@ export const getOverview: API.OperationMethod<
   GetOverviewError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetOverviewRequest>,
-  output: __S(34, __c1, 2) as any as S.Schema<GetOverviewResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetOverviewRequest>,
+  output: __S(66, __c2, 2) as any as S.Schema<GetOverviewResponse>,
   errors: [],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -815,8 +852,8 @@ export const listApplications: API.OperationMethod<
   ListApplicationsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListApplicationsRequest>,
-  output: __S(98, __c3, 2) as any as S.Schema<ListApplicationsResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListApplicationsRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<ListApplicationsResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -833,8 +870,8 @@ export const listEnvironmentRegistries: API.OperationMethod<
   ListEnvironmentRegistriesError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListEnvironmentRegistriesRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<EnvironmentRegistriesVault>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListEnvironmentRegistriesRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<EnvironmentRegistriesVault>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -851,8 +888,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -869,8 +906,8 @@ export const listEnvironmentSecrets: API.OperationMethod<
   ListEnvironmentSecretsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListEnvironmentSecretsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<EnvironmentSecretsVault>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListEnvironmentSecretsRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<EnvironmentSecretsVault>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -887,8 +924,8 @@ export const listProjectApplications: API.OperationMethod<
   ListProjectApplicationsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListProjectApplicationsRequest>,
-  output: __S(98, __c3, 2) as any as S.Schema<ListApplicationsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListProjectApplicationsRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<ListApplicationsResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -905,8 +942,8 @@ export const startApplication: API.OperationMethod<
   StartApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<StartApplicationRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<StartApplicationResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<StartApplicationRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<StartApplicationResponse>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -923,8 +960,8 @@ export const stopApplication: API.OperationMethod<
   StopApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<StopApplicationRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<StopApplicationResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<StopApplicationRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<StopApplicationResponse>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -941,8 +978,8 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(628, __c19, 20) as any as S.Schema<Application>,
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateApplicationRequest>,
+  output: __S(660, __c20, 20) as any as S.Schema<Application>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -959,8 +996,8 @@ export const updateEnvironmentRegistries: API.OperationMethod<
   UpdateEnvironmentRegistriesError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateEnvironmentRegistriesRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<EnvironmentRegistriesVault>,
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateEnvironmentRegistriesRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<EnvironmentRegistriesVault>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -977,8 +1014,8 @@ export const updateEnvironmentSecrets: API.OperationMethod<
   UpdateEnvironmentSecretsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<UpdateEnvironmentSecretsRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<EnvironmentSecretsVault>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateEnvironmentSecretsRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<EnvironmentSecretsVault>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1006,6 +1043,25 @@ function __c1(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
+          environmentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta/projects/{projectId}/regions/{region}/environments/{environmentId}",
+            code: 200,
+            baseUrl: "https://sca.api.{region}stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetEnvironmentRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          region: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1026,12 +1082,12 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           region: S.optional(S.String),
-          summary: S.optional(__S(33, __c1, 1)),
+          summary: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "GetOverviewResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1050,7 +1106,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ListApplicationsRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1061,22 +1117,22 @@ function __c3(j: number): any {
           environmentName: S.optional(S.String),
           id: S.optional(S.String),
           region: S.optional(S.String),
-          status: S.optional(__S(579, __c18, 3)),
+          status: S.optional(__S(611, __c19, 3)),
           stopped: S.optional(S.Boolean),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationSummary" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(97, __c3, 1)),
+          items: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "ListApplicationsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1095,7 +1151,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListEnvironmentRegistriesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1106,16 +1162,16 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "RegistryConsumer" });
     case 1:
-      return S.Array(__S(160, __c5, 0));
+      return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          consumers: S.optional(__S(161, __c5, 1)),
+          consumers: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "EnvironmentRegistryStatus" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1124,22 +1180,22 @@ function __c6(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           region: S.optional(S.String),
           server: S.String,
-          status: S.optional(__S(162, __c5, 2)),
+          status: S.optional(__S(194, __c6, 2)),
           updatedAt: S.optional(S.String),
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentRegistry" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          registries: __S(193, __c6, 1),
+          registries: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "EnvironmentRegistriesVault" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1156,16 +1212,16 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(769, __c24, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(225, __c7, 1)),
+          items: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1184,7 +1240,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ListEnvironmentSecretsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1192,22 +1248,22 @@ function __c9(j: number): any {
           createdAt: S.optional(S.String),
           key: S.String,
           region: S.optional(S.String),
-          status: S.optional(__S(162, __c5, 2)),
+          status: S.optional(__S(194, __c6, 2)),
           updatedAt: S.optional(S.String),
           value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "EnvironmentSecret" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          secrets: __S(289, __c9, 1),
+          secrets: __S(321, __c10, 1),
         }),
       ).annotate({ identifier: "EnvironmentSecretsVault" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1225,7 +1281,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListProjectApplicationsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1245,7 +1301,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "StartApplicationRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -1253,7 +1309,7 @@ function __c12(j: number): any {
       });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1273,7 +1329,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "StopApplicationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1282,9 +1338,9 @@ function __c14(j: number): any {
           region: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
           applicationId: S.String.pipe(T.Label()),
-          containers: S.optional(__S(612, __c19, 4)),
-          network: S.optional(__S(616, __c19, 8)),
-          scaling: S.optional(__S(627, __c19, 19)),
+          containers: S.optional(__S(644, __c20, 4)),
+          network: S.optional(__S(648, __c20, 8)),
+          scaling: S.optional(__S(659, __c20, 19)),
           stopped: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1297,7 +1353,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1305,7 +1361,7 @@ function __c15(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
-          registries: __S(673, __c21, 1),
+          registries: __S(705, __c22, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1317,7 +1373,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentRegistriesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1325,7 +1381,7 @@ function __c16(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
-          secrets: __S(705, __c22, 1),
+          secrets: __S(737, __c23, 1),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1337,7 +1393,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentSecretsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1345,10 +1401,10 @@ function __c17(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           environmentId: S.String.pipe(T.Label()),
-          containers: __S(612, __c19, 4),
+          containers: __S(644, __c20, 4),
           displayName: S.String,
-          network: S.optional(__S(616, __c19, 8)),
-          scaling: __S(627, __c19, 19),
+          network: S.optional(__S(648, __c20, 8)),
+          scaling: __S(659, __c20, 19),
           stopped: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1361,7 +1417,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateApplicationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1378,19 +1434,19 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationInstance" });
     case 2:
-      return S.Array(__S(577, __c18, 1));
+      return S.Array(__S(609, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current: S.optional(S.String),
-          domains: S.optional(__S(576, __c18, 0)),
-          instances: S.optional(__S(578, __c18, 2)),
+          domains: S.optional(__S(608, __c19, 0)),
+          instances: S.optional(__S(610, __c19, 2)),
           lastDeployment: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationStatus" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1403,21 +1459,22 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ContainerEnvVar" });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(608, __c19, 0)),
-          command: S.optional(__S(608, __c19, 0)),
+          args: S.optional(__S(640, __c20, 0)),
+          command: S.optional(__S(640, __c20, 0)),
           cpu: S.optional(S.Number),
-          environmentVariables: S.optional(__S(610, __c19, 2)),
+          environmentVariables: S.optional(__S(642, __c20, 2)),
           image: S.String,
+          isImagePrivate: S.optional(S.Boolean),
           memory: S.optional(S.Number),
           name: S.String,
         }),
       ).annotate({ identifier: "Container" });
     case 4:
-      return S.Array(__S(611, __c19, 3));
+      return S.Array(__S(643, __c20, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1428,14 +1485,14 @@ function __c19(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          egress: S.optional(__S(608, __c19, 0)),
-          ingress: S.optional(__S(608, __c19, 0)),
+          egress: S.optional(__S(640, __c20, 0)),
+          ingress: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "ApplicationAccessControl" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accessControl: S.optional(__S(614, __c19, 6)),
+          accessControl: S.optional(__S(646, __c20, 6)),
           enabled: S.Boolean,
           port: S.optional(S.Number),
         }),
@@ -1443,8 +1500,8 @@ function __c19(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          internal: S.optional(__S(613, __c19, 5)),
-          public: S.optional(__S(615, __c19, 7)),
+          internal: S.optional(__S(645, __c20, 5)),
+          public: S.optional(__S(647, __c20, 7)),
         }),
       ).annotate({ identifier: "ApplicationNetwork" });
     case 9:
@@ -1455,7 +1512,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationCustomRuleParameter" });
     case 10:
-      return S.Array(__S(617, __c19, 9));
+      return S.Array(__S(649, __c20, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1464,12 +1521,12 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationCustomRuleSecretMapping" });
     case 12:
-      return S.Array(__S(619, __c19, 11));
+      return S.Array(__S(651, __c20, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(618, __c19, 10)),
-          secretsMapping: S.optional(__S(620, __c19, 12)),
+          parameters: S.optional(__S(650, __c20, 10)),
+          secretsMapping: S.optional(__S(652, __c20, 12)),
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationCustomScaleRule" });
@@ -1483,21 +1540,21 @@ function __c19(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          customRule: S.optional(__S(621, __c19, 13)),
-          httpRule: S.optional(__S(622, __c19, 14)),
+          customRule: S.optional(__S(653, __c20, 13)),
+          httpRule: S.optional(__S(654, __c20, 14)),
           name: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationScaleRule" });
     case 16:
-      return S.Array(__S(623, __c19, 15));
+      return S.Array(__S(655, __c20, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           allowScaleToZero: S.optional(S.Boolean),
           maxInstances: S.Number,
           minInstances: S.Number,
-          rules: __S(624, __c19, 16),
+          rules: __S(656, __c20, 16),
         }),
       ).annotate({ identifier: "ApplicationAutoScaling" });
     case 18:
@@ -1509,31 +1566,31 @@ function __c19(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          autoScaling: S.optional(__S(625, __c19, 17)),
-          manualScaling: S.optional(__S(626, __c19, 18)),
+          autoScaling: S.optional(__S(657, __c20, 17)),
+          manualScaling: S.optional(__S(658, __c20, 18)),
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationScaling" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          containers: __S(612, __c19, 4),
+          containers: __S(644, __c20, 4),
           createdAt: S.optional(S.String),
           displayName: S.String,
           environmentId: S.optional(S.String),
           environmentName: S.optional(S.String),
           id: S.optional(S.String),
-          network: S.optional(__S(616, __c19, 8)),
+          network: S.optional(__S(648, __c20, 8)),
           region: S.optional(S.String),
-          scaling: __S(627, __c19, 19),
-          status: S.optional(__S(579, __c18, 3)),
+          scaling: __S(659, __c20, 19),
+          status: S.optional(__S(611, __c19, 3)),
           stopped: S.optional(S.Boolean),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1541,8 +1598,8 @@ function __c20(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           displayName: S.String,
-          registries: S.optional(__S(673, __c21, 1)),
-          secrets: S.optional(__S(705, __c22, 1)),
+          registries: S.optional(__S(705, __c22, 1)),
+          secrets: S.optional(__S(737, __c23, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1554,7 +1611,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1565,10 +1622,10 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentRegistryInput" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(704, __c22, 0));
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1578,10 +1635,10 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentSecretInput" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(736, __c23, 0));
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1598,12 +1655,12 @@ function __c23(j: number): any {
           displayName: S.String,
           id: S.optional(S.String),
           region: S.optional(S.String),
-          status: S.optional(__S(736, __c23, 0)),
+          status: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "Environment" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1623,7 +1680,26 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteApplicationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          region: S.String.pipe(T.Label()),
+          environmentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta/projects/{projectId}/regions/{region}/environments/{environmentId}",
+            code: 200,
+            baseUrl: "https://sca.api.{region}stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEnvironmentRequest" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1643,7 +1719,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetApplicationRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1664,12 +1740,12 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(865, __c27, 1)),
+          events: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "GetApplicationEventsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1678,10 +1754,10 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationEvent" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(928, __c29, 0));
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1705,28 +1781,9 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(__S(865, __c27, 1)),
+          logs: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "GetApplicationLogsResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          region: S.String.pipe(T.Label()),
-          environmentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta/projects/{projectId}/regions/{region}/environments/{environmentId}",
-            code: 200,
-            baseUrl: "https://sca.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

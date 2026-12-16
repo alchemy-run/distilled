@@ -283,12 +283,12 @@ export interface CreateScanResponse {
 export interface CreateUploadUrlRequest {
   scanName: string;
 }
-export type S3Url = string | redacted.Redacted<string>;
+export type S3Url = redacted.Redacted<string>;
 export type HeaderKey = string;
 export type HeaderValue = string;
 export type RequestHeaderMap = { [key: string]: string | undefined };
 export interface CreateUploadUrlResponse {
-  s3Url: string | redacted.Redacted<string>;
+  s3Url: redacted.Redacted<string>;
   requestHeaders: { [key: string]: string | undefined };
   codeArtifactId: string;
 }

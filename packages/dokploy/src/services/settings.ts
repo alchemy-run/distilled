@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AssignSettingsDomainServerRequestCertificateType = "letsencrypt" | "none" | "custom";
@@ -197,7 +206,7 @@ export interface ReloadSettingsTraefikRequest {
 }
 export type ReloadSettingsTraefikResponse = unknown;
 export interface SaveSettingsSSHPrivateKeyRequest {
-  sshPrivateKey: string | Redacted.Redacted<string>;
+  sshPrivateKey: Redacted.Redacted<string>;
 }
 export type SaveSettingsSSHPrivateKeyResponse = unknown;
 export interface SetupSettingsGPURequest {

@@ -229,23 +229,23 @@ export interface CloseCaseResponse {
   closedDate?: Date | undefined;
 }
 export type ResolverType = "AWS" | "Self" | (string & {});
-export type CaseTitle = string | redacted.Redacted<string>;
-export type CaseDescription = string | redacted.Redacted<string>;
+export type CaseTitle = redacted.Redacted<string>;
+export type CaseDescription = redacted.Redacted<string>;
 export type EngagementType = "Security Incident" | "Investigation" | (string & {});
 export type ImpactedAccounts = string[];
-export type EmailAddress = string | redacted.Redacted<string>;
-export type PersonName = string | redacted.Redacted<string>;
-export type JobTitle = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type PersonName = redacted.Redacted<string>;
+export type JobTitle = redacted.Redacted<string>;
 export interface Watcher {
-  email: string | redacted.Redacted<string>;
-  name?: string | redacted.Redacted<string> | undefined;
-  jobTitle?: string | redacted.Redacted<string> | undefined;
+  email: redacted.Redacted<string>;
+  name?: redacted.Redacted<string> | undefined;
+  jobTitle?: redacted.Redacted<string> | undefined;
 }
 export type Watchers = Watcher[];
-export type IPAddress = string | redacted.Redacted<string>;
+export type IPAddress = redacted.Redacted<string>;
 export type UserAgent = string;
 export interface ThreatActorIp {
-  ipAddress: string | redacted.Redacted<string>;
+  ipAddress: redacted.Redacted<string>;
   userAgent?: string | undefined;
 }
 export type ThreatActorIpList = ThreatActorIp[];
@@ -299,8 +299,8 @@ export type TagMap = { [key: string]: string | undefined };
 export interface CreateCaseRequest {
   clientToken?: string | undefined;
   resolverType: ResolverType;
-  title: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   engagementType: EngagementType;
   reportedIncidentStartDate: Date;
   impactedAccounts: string[];
@@ -313,18 +313,18 @@ export interface CreateCaseRequest {
 export interface CreateCaseResponse {
   caseId: string;
 }
-export type CommentBody = string | redacted.Redacted<string>;
+export type CommentBody = redacted.Redacted<string>;
 export interface CreateCaseCommentRequest {
   caseId: string;
   clientToken?: string | undefined;
-  body: string | redacted.Redacted<string>;
+  body: redacted.Redacted<string>;
 }
 export type CommentId = string;
 export interface CreateCaseCommentResponse {
   commentId: string;
 }
-export type MembershipName = string | redacted.Redacted<string>;
-export type IncidentResponderName = string | redacted.Redacted<string>;
+export type MembershipName = redacted.Redacted<string>;
+export type IncidentResponderName = redacted.Redacted<string>;
 export type CommunicationType =
   | "Case Created"
   | "Case Updated"
@@ -345,9 +345,9 @@ export type CommunicationType =
   | (string & {});
 export type CommunicationPreferences = CommunicationType[];
 export interface IncidentResponder {
-  name: string | redacted.Redacted<string>;
-  jobTitle: string | redacted.Redacted<string>;
-  email: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  jobTitle: redacted.Redacted<string>;
+  email: redacted.Redacted<string>;
   communicationPreferences?: CommunicationType[] | undefined;
 }
 export type IncidentResponseTeam = IncidentResponder[];
@@ -359,7 +359,7 @@ export interface OptInFeature {
 export type OptInFeatures = OptInFeature[];
 export interface CreateMembershipRequest {
   clientToken?: string | undefined;
-  membershipName: string | redacted.Redacted<string>;
+  membershipName: redacted.Redacted<string>;
   incidentResponseTeam: IncidentResponder[];
   optInFeatures?: OptInFeature[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -380,12 +380,12 @@ export type ClosureCode =
   | "Duplicate"
   | (string & {});
 export type AttachmentId = string;
-export type FileName = string | redacted.Redacted<string>;
+export type FileName = redacted.Redacted<string>;
 export type CaseAttachmentStatus = "Verified" | "Failed" | "Pending" | (string & {});
 export type PrincipalId = string;
 export interface CaseAttachmentAttributes {
   attachmentId: string;
-  fileName: string | redacted.Redacted<string>;
+  fileName: redacted.Redacted<string>;
   attachmentStatus: CaseAttachmentStatus;
   creator: string;
   createdDate: Date;
@@ -397,9 +397,9 @@ export interface CaseMetadataEntry {
 }
 export type CaseMetadata = CaseMetadataEntry[];
 export interface GetCaseResponse {
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   caseArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   caseStatus?: CaseStatus | undefined;
   engagementType?: EngagementType | undefined;
   reportedIncidentStartDate?: Date | undefined;
@@ -422,19 +422,19 @@ export interface GetCaseAttachmentDownloadUrlRequest {
   caseId: string;
   attachmentId: string;
 }
-export type Url = string | redacted.Redacted<string>;
+export type Url = redacted.Redacted<string>;
 export interface GetCaseAttachmentDownloadUrlResponse {
-  attachmentPresignedUrl: string | redacted.Redacted<string>;
+  attachmentPresignedUrl: redacted.Redacted<string>;
 }
 export type ContentLength = number;
 export interface GetCaseAttachmentUploadUrlRequest {
   caseId: string;
-  fileName: string | redacted.Redacted<string>;
+  fileName: redacted.Redacted<string>;
   contentLength: number;
   clientToken?: string | undefined;
 }
 export interface GetCaseAttachmentUploadUrlResponse {
-  attachmentPresignedUrl: string | redacted.Redacted<string>;
+  attachmentPresignedUrl: redacted.Redacted<string>;
 }
 export interface GetFindingMetricsRequest {
   membershipId: string;
@@ -446,13 +446,16 @@ export interface GetFindingMetricsResponse {
   findingsIngestedGuardDuty: number;
   findingsTriaged: number;
   findingsTriagedFalsePositive: number;
+  totalFindingsInvestigated?: number | undefined;
   findingsInvestigated: number;
   findingsInvestigatedFalsePositive: number;
   findingsEscalated: number;
   findingsEscalatedFalsePositive: number;
   findingsTruePositive: number;
+  findingsTriagedInProgress?: number | undefined;
   findingsInvestigatedInProgress: number;
   findingsEscalatedInProgress: number;
+  postureFindings?: number | undefined;
 }
 export interface GetMembershipRequest {
   membershipId: string;
@@ -470,7 +473,7 @@ export interface GetMembershipResponse {
   membershipId: string;
   accountId?: string | undefined;
   region?: AwsRegion | undefined;
-  membershipName?: string | redacted.Redacted<string> | undefined;
+  membershipName?: redacted.Redacted<string> | undefined;
   membershipArn?: string | undefined;
   membershipStatus?: MembershipStatus | undefined;
   membershipActivationTimestamp?: Date | undefined;
@@ -507,7 +510,7 @@ export interface ListCasesRequest {
 export interface ListCasesItem {
   caseId: string;
   lastUpdatedDate?: Date | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   caseArn?: string | undefined;
   engagementType?: EngagementType | undefined;
   caseStatus?: CaseStatus | undefined;
@@ -533,7 +536,7 @@ export interface ListCommentsItem {
   lastUpdatedDate?: Date | undefined;
   creator?: string | undefined;
   lastUpdatedBy?: string | undefined;
-  body?: string | redacted.Redacted<string> | undefined;
+  body?: redacted.Redacted<string> | undefined;
 }
 export type ListCommentsItems = ListCommentsItem[];
 export interface ListCommentsResponse {
@@ -623,8 +626,8 @@ export interface UntagResourceInput {
 export interface UntagResourceOutput {}
 export interface UpdateCaseRequest {
   caseId: string;
-  title?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   reportedIncidentStartDate?: Date | undefined;
   actualIncidentStartDate?: Date | undefined;
   engagementType?: EngagementType | undefined;
@@ -644,11 +647,11 @@ export interface UpdateCaseResponse {}
 export interface UpdateCaseCommentRequest {
   caseId: string;
   commentId: string;
-  body: string | redacted.Redacted<string>;
+  body: redacted.Redacted<string>;
 }
 export interface UpdateCaseCommentResponse {
   commentId: string;
-  body?: string | redacted.Redacted<string> | undefined;
+  body?: redacted.Redacted<string> | undefined;
 }
 export type SelfManagedCaseStatus =
   | "Submitted"
@@ -670,7 +673,7 @@ export interface MembershipAccountsConfigurationsUpdate {
 }
 export interface UpdateMembershipRequest {
   membershipId: string;
-  membershipName?: string | redacted.Redacted<string> | undefined;
+  membershipName?: redacted.Redacted<string> | undefined;
   incidentResponseTeam?: IncidentResponder[] | undefined;
   optInFeatures?: OptInFeature[] | undefined;
   membershipAccountsConfigurationsUpdate?: MembershipAccountsConfigurationsUpdate | undefined;
@@ -753,6 +756,8 @@ export type CancelMembershipError =
   | CommonErrors;
 /**
  * Cancels an existing membership.
+ *
+ * When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
  */
 export const cancelMembership: API.OperationMethod<
   CancelMembershipRequest & RegionInput,
@@ -1080,7 +1085,7 @@ export type GetFindingMetricsError =
   | ValidationException
   | CommonErrors;
 /**
- * Returns finding-lifecycle metrics for a membership over a date range.
+ * Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
  */
 export const getFindingMetrics: API.OperationMethod<
   GetFindingMetricsRequest & RegionInput,
@@ -1306,7 +1311,7 @@ export type ListInvestigationsError =
   | ValidationException
   | CommonErrors;
 /**
- * Investigation performed by an agent for a security incident...
+ * Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
  */
 export const listInvestigations: API.PaginatedOperationMethod<
   ListInvestigationsRequest & RegionInput,
@@ -1443,7 +1448,7 @@ export type SendFeedbackError =
   | ValidationException
   | CommonErrors;
 /**
- * Send feedback based on response investigation action
+ * Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
  */
 export const sendFeedback: API.OperationMethod<
   SendFeedbackRequest & RegionInput,
@@ -1654,6 +1659,10 @@ export type UpdateCaseStatusError =
  *
  * - Submitted -> Detection and Analysis
  *
+ * - Submitted -> Post-incident Activities
+ *
+ * - Submitted -> Containment, Eradication, and Recovery
+ *
  * - Detection and Analysis -> Containment, Eradication, and Recovery
  *
  * - Detection and Analysis -> Post-incident Activities
@@ -1752,7 +1761,7 @@ export type UpdateResolverTypeError =
 /**
  * Updates the resolver type for a case.
  *
- * This is a one-way action and cannot be reversed.
+ * This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
  */
 export const updateResolverType: API.OperationMethod<
   UpdateResolverTypeRequest & RegionInput,
@@ -2099,13 +2108,16 @@ function __c14(j: number): any {
           findingsIngestedGuardDuty: S.Number,
           findingsTriaged: S.Number,
           findingsTriagedFalsePositive: S.Number,
+          totalFindingsInvestigated: S.optional(S.Number),
           findingsInvestigated: S.Number,
           findingsInvestigatedFalsePositive: S.Number,
           findingsEscalated: S.Number,
           findingsEscalatedFalsePositive: S.Number,
           findingsTruePositive: S.Number,
+          findingsTriagedInProgress: S.optional(S.Number),
           findingsInvestigatedInProgress: S.Number,
           findingsEscalatedInProgress: S.Number,
+          postureFindings: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetFindingMetricsResponse" });
   }

@@ -199,12 +199,12 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type IdentityStoreId = string;
-export type GroupDisplayName = string | redacted.Redacted<string>;
-export type SensitiveStringType = string | redacted.Redacted<string>;
+export type GroupDisplayName = redacted.Redacted<string>;
+export type SensitiveStringType = redacted.Redacted<string>;
 export interface CreateGroupRequest {
   IdentityStoreId: string;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type ResourceId = string;
 export type ResourceArn = string;
@@ -226,48 +226,48 @@ export interface CreateGroupMembershipResponse {
   MembershipId: string;
   MembershipArn: string;
 }
-export type UserName = string | redacted.Redacted<string>;
+export type UserName = redacted.Redacted<string>;
 export interface Name {
-  Formatted?: string | redacted.Redacted<string> | undefined;
-  FamilyName?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  MiddleName?: string | redacted.Redacted<string> | undefined;
-  HonorificPrefix?: string | redacted.Redacted<string> | undefined;
-  HonorificSuffix?: string | redacted.Redacted<string> | undefined;
+  Formatted?: redacted.Redacted<string> | undefined;
+  FamilyName?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  MiddleName?: redacted.Redacted<string> | undefined;
+  HonorificPrefix?: redacted.Redacted<string> | undefined;
+  HonorificSuffix?: redacted.Redacted<string> | undefined;
 }
 export interface Email {
-  Value?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type Emails = Email[];
 export interface Address {
-  StreetAddress?: string | redacted.Redacted<string> | undefined;
-  Locality?: string | redacted.Redacted<string> | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
-  Formatted?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
+  StreetAddress?: redacted.Redacted<string> | undefined;
+  Locality?: redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  Formatted?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type Addresses = Address[];
 export interface PhoneNumber {
-  Value?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type PhoneNumbers = PhoneNumber[];
 export interface Photo {
-  Value: string | redacted.Redacted<string>;
-  Type?: string | redacted.Redacted<string> | undefined;
-  Display?: string | redacted.Redacted<string> | undefined;
+  Value: redacted.Redacted<string>;
+  Type?: redacted.Redacted<string> | undefined;
+  Display?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type Photos = Photo[];
 export interface Role {
-  Value?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type Roles = Role[];
@@ -276,22 +276,22 @@ export type AttributeValue = unknown;
 export type Extensions = { [key: string]: any | undefined };
 export interface CreateUserRequest {
   IdentityStoreId: string;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   Name?: Name | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  NickName?: string | redacted.Redacted<string> | undefined;
-  ProfileUrl?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  NickName?: redacted.Redacted<string> | undefined;
+  ProfileUrl?: redacted.Redacted<string> | undefined;
   Emails?: Email[] | undefined;
   Addresses?: Address[] | undefined;
   PhoneNumbers?: PhoneNumber[] | undefined;
-  UserType?: string | redacted.Redacted<string> | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
-  PreferredLanguage?: string | redacted.Redacted<string> | undefined;
-  Locale?: string | redacted.Redacted<string> | undefined;
-  Timezone?: string | redacted.Redacted<string> | undefined;
+  UserType?: redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  PreferredLanguage?: redacted.Redacted<string> | undefined;
+  Locale?: redacted.Redacted<string> | undefined;
+  Timezone?: redacted.Redacted<string> | undefined;
   Photos?: Photo[] | undefined;
-  Website?: string | redacted.Redacted<string> | undefined;
-  Birthdate?: string | redacted.Redacted<string> | undefined;
+  Website?: redacted.Redacted<string> | undefined;
+  Birthdate?: redacted.Redacted<string> | undefined;
   Roles?: Role[] | undefined;
   Extensions?: { [key: string]: any | undefined } | undefined;
 }
@@ -322,11 +322,11 @@ export interface DescribeGroupRequest {
   IdentityStoreId: string;
   GroupId: string;
 }
-export type ExternalIdIssuer = string | redacted.Redacted<string>;
-export type ExternalIdIdentifier = string | redacted.Redacted<string>;
+export type ExternalIdIssuer = redacted.Redacted<string>;
+export type ExternalIdIdentifier = redacted.Redacted<string>;
 export interface ExternalId {
-  Issuer: string | redacted.Redacted<string>;
-  Id: string | redacted.Redacted<string>;
+  Issuer: redacted.Redacted<string>;
+  Id: redacted.Redacted<string>;
 }
 export type ExternalIds = ExternalId[];
 export type StringType = string;
@@ -335,9 +335,9 @@ export interface DescribeGroupResponse {
   GroupId: string;
   GroupArn: string;
   Revision: string;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   ExternalIds?: ExternalId[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   CreatedBy?: string | undefined;
@@ -389,24 +389,24 @@ export interface DescribeUserResponse {
   UserId: string;
   UserArn: string;
   Revision: string;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   ExternalIds?: ExternalId[] | undefined;
   Name?: Name | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  NickName?: string | redacted.Redacted<string> | undefined;
-  ProfileUrl?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  NickName?: redacted.Redacted<string> | undefined;
+  ProfileUrl?: redacted.Redacted<string> | undefined;
   Emails?: Email[] | undefined;
   Addresses?: Address[] | undefined;
   PhoneNumbers?: PhoneNumber[] | undefined;
-  UserType?: string | redacted.Redacted<string> | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
-  PreferredLanguage?: string | redacted.Redacted<string> | undefined;
-  Locale?: string | redacted.Redacted<string> | undefined;
-  Timezone?: string | redacted.Redacted<string> | undefined;
+  UserType?: redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  PreferredLanguage?: redacted.Redacted<string> | undefined;
+  Locale?: redacted.Redacted<string> | undefined;
+  Timezone?: redacted.Redacted<string> | undefined;
   UserStatus?: UserStatus | undefined;
   Photos?: Photo[] | undefined;
-  Website?: string | redacted.Redacted<string> | undefined;
-  Birthdate?: string | redacted.Redacted<string> | undefined;
+  Website?: redacted.Redacted<string> | undefined;
+  Birthdate?: redacted.Redacted<string> | undefined;
   Roles?: Role[] | undefined;
   CreatedAt?: Date | undefined;
   CreatedBy?: string | undefined;
@@ -501,7 +501,7 @@ export interface ListGroupMembershipsForMemberResponse {
 }
 export interface Filter {
   AttributePath: string;
-  AttributeValue: string | redacted.Redacted<string>;
+  AttributeValue: redacted.Redacted<string>;
 }
 export type Filters = Filter[];
 export interface ListGroupsRequest {
@@ -515,9 +515,9 @@ export interface Group {
   GroupId: string;
   GroupArn: string;
   Revision: string;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   ExternalIds?: ExternalId[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   CreatedBy?: string | undefined;
@@ -553,24 +553,24 @@ export interface User {
   UserId: string;
   UserArn: string;
   Revision: string;
-  UserName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
   ExternalIds?: ExternalId[] | undefined;
   Name?: Name | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  NickName?: string | redacted.Redacted<string> | undefined;
-  ProfileUrl?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  NickName?: redacted.Redacted<string> | undefined;
+  ProfileUrl?: redacted.Redacted<string> | undefined;
   Emails?: Email[] | undefined;
   Addresses?: Address[] | undefined;
   PhoneNumbers?: PhoneNumber[] | undefined;
-  UserType?: string | redacted.Redacted<string> | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
-  PreferredLanguage?: string | redacted.Redacted<string> | undefined;
-  Locale?: string | redacted.Redacted<string> | undefined;
-  Timezone?: string | redacted.Redacted<string> | undefined;
+  UserType?: redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  PreferredLanguage?: redacted.Redacted<string> | undefined;
+  Locale?: redacted.Redacted<string> | undefined;
+  Timezone?: redacted.Redacted<string> | undefined;
   UserStatus?: UserStatus | undefined;
   Photos?: Photo[] | undefined;
-  Website?: string | redacted.Redacted<string> | undefined;
-  Birthdate?: string | redacted.Redacted<string> | undefined;
+  Website?: redacted.Redacted<string> | undefined;
+  Birthdate?: redacted.Redacted<string> | undefined;
   Roles?: Role[] | undefined;
   CreatedAt?: Date | undefined;
   CreatedBy?: string | undefined;

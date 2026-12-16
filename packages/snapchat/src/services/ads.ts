@@ -8124,7 +8124,7 @@ export interface UpdatePixelOrganizationLevelResponse {
 export interface UpdateProductFeedRequestProductFeedsItemSchedule {
   url?: string | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   interval_type?: string | undefined;
   interval_count?: string | undefined;
   timezone?: string | undefined;

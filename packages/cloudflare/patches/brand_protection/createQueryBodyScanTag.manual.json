@@ -1,15 +1,25 @@
 {
-  "description": "createQuery takes `scan` and `tag` BOTH as query params and as body fields (the docs list both transports, with no descriptions distinguishing them). The converter dedup named the body pair `scan_2`/`tag_2`; rename to `body_scan`/`body_tag` (v0 distilled's surface names), keeping the wire names `scan`/`tag` via jsonName.",
+  "description": "createQuery (POST /accounts/{account_id}/brand-protection/queries) takes `scan` and `tag` both as query parameters and as fields of its body (brand-protection-api_Query in openapi.json). The converter keeps only the query pair, so the body fields cannot be sent. Add them as `body_scan`/`body_tag` (the SDK's names before the OpenAPI move), with the wire names `scan`/`tag` via jsonName.",
   "patches": [
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/scan_2",
-      "path": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/body_scan"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesRequest/members/body_scan",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#jsonName": "scan"
+        }
+      }
     },
     {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/tag_2",
-      "path": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/body_tag"
+      "op": "add",
+      "path": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesRequest/members/body_tag",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#jsonName": "tag"
+        }
+      }
     }
   ]
 }

@@ -483,7 +483,7 @@ export interface CreateClusterRequest {
   /** Owner user name. */
   userName?: string | undefined;
   /** Owner user password. */
-  userPassword?: string | Redacted.Redacted<string> | undefined;
+  userPassword?: Redacted.Redacted<string> | undefined;
   /** ID of the network to create the cluster in. */
   networkId?: string | undefined;
   /** User security groups. */
@@ -1283,7 +1283,7 @@ export interface UpdateClusterRequest {
   /** Configuration of the Greenplum® segment subcluster. */
   segmentConfig?: SegmentSubclusterConfigSpec | undefined;
   /** Owner user password. */
-  userPassword?: string | Redacted.Redacted<string> | undefined;
+  userPassword?: Redacted.Redacted<string> | undefined;
   /** ID of the network to move the cluster to. */
   networkId?: string | undefined;
   /** Deprecated. Use maintenance_windows instead. The Greenplum® cluster maintenance window. Should be defined by either one of the two options. */

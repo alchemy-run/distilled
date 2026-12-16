@@ -83,9 +83,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -147,11 +151,8 @@ export type BetaComplianceReviewPolicyCategory =
 /** Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know. */
 export type BetaComplianceReviewCasePolicyCategoriesList =
   Array<BetaComplianceReviewPolicyCategory>;
-/** An action that Anthropic took on the flagged traffic. */
-export interface BetaComplianceReviewEnforcementAction {
-  /** The kind of action. New values can appear, so accept a value that you don't know. */
-  type: string;
-}
+/** At least one listed message ended in a refusal. */
+export type BetaComplianceReviewRefusalAction = BetaComplianceReviewCaseOpen;
 /** One flagged message of a review case. */
 export interface BetaComplianceReviewTranscript {
   /** The ID of the flagged message. */
@@ -179,8 +180,8 @@ export interface BetaComplianceReviewCase {
   workspace_id: string | null;
   /** Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know. */
   policy_categories: BetaComplianceReviewCasePolicyCategoriesList;
-  /** The action that Anthropic took before it sent the case. Null when it took none. */
-  enforcement_action: BetaComplianceReviewEnforcementAction | null;
+  /** The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time. */
+  enforcement_action: BetaComplianceReviewCaseOpen | null;
   /** The flagged messages. There is at least one, and the list isn't paginated. */
   transcripts: BetaComplianceReviewCaseTranscriptsList;
 }
@@ -196,7 +197,7 @@ export interface GetReviewItemRequest {
   /** The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none. */
   anthropicUserProfileId?: string | undefined;
 }
-/** A signed-in user. */
+/** A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace. */
 export interface BetaComplianceReviewUserActor {
   type: string;
   /** The ID of the user (`user_...`). */
@@ -204,7 +205,7 @@ export interface BetaComplianceReviewUserActor {
   /** The user's email address. Set only for a current member of an organization that the API key can read. */
   email_address: string | null;
 }
-/** An API key. */
+/** An API key, when the message is attributed to no user or service account. */
 export interface BetaComplianceReviewApiActor {
   type: string;
   /** The ID of the API key (`apikey_...`). */
@@ -216,7 +217,7 @@ export interface BetaComplianceReviewServiceAccountActor {
   /** The ID of the service account (`svac_...`). */
   service_account_id: string;
 }
-/** Who sent a message. */
+/** Who a message is attributed to. */
 export type BetaComplianceReviewActor =
   | BetaComplianceReviewUserActor
   | BetaComplianceReviewApiActor
@@ -1150,17 +1151,14 @@ export type BetaWebFetchUrlSourceAll = BetaComplianceReviewCaseOpen;
 /** The ``url_sources`` variant under which a source contributes nothing: no result of the tool filter's source, or no user input. */
 export type BetaWebFetchUrlSourceNone = BetaComplianceReviewCaseOpen;
 /** One entry of a tool filter's ``tools``: it must name a tool declared in this request's ``tools[]``. */
-export interface BetaWebFetchUrlSourceToolReference {
-  name: unknown;
-  type: unknown;
-}
-export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceToolReference = BetaResponseToolChangeToolReference;
+export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which only the named tools' results contribute. */
 export interface BetaWebFetchUrlSourceOnly {
   tools: BetaWebFetchUrlSourceOnlyToolsList;
   type: string;
 }
-export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which every result but the named tools' contributes. */
 export interface BetaWebFetchUrlSourceExcept {
   tools: BetaWebFetchUrlSourceExceptToolsList;
@@ -1443,6 +1441,16 @@ export interface BetaMCPToolset {
   tools?: BetaMCPToolsetToolsList | null | undefined;
   type: string;
 }
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+export interface BetaWaitTool20261101 {
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: BetaCacheControlEphemeral | null | undefined;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number | undefined;
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: string;
+  type: string;
+}
 export type BetaResponseToolUnion =
   | BetaResponseTool
   | BetaBashTool20241022
@@ -1471,7 +1479,8 @@ export type BetaResponseToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value, as a `compaction` block's `tool_changes` entry reports it: `definition` is the tool's definition as it was sent, in the form of a `tools` entry, without `cache_control`. Send it back unchanged with the block. */
 export interface BetaResponseToolChangeToolDefinition {
   definition: BetaResponseToolUnion;
@@ -1588,7 +1597,7 @@ export interface BetaRefusalStopDetails {
   /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
   explanation: string | null;
   /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal -- which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way -- if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
-  fallback_credit_token: string | Redacted.Redacted<string> | null;
+  fallback_credit_token: Redacted.Redacted<string> | null;
   /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached -- the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
   fallback_has_prefill_claim: boolean | null;
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
@@ -1916,7 +1925,7 @@ export interface BetaComplianceReviewItem {
   content_expires_at: string;
   /** The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace. */
   workspace_id: string | null;
-  /** For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
+  /** For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
   actor: BetaComplianceReviewActor | null;
   /** The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded. */
   user_profile_id: string | null;

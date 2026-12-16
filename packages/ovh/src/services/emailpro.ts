@@ -106,7 +106,7 @@ export interface CreateEmailProAccountChangePasswordRequest {
   /** Default email for this mailbox */
   email: string;
   /** new password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailProAccountDiagnosticRequest {
   /** The internal name of your pro organization */
@@ -114,7 +114,7 @@ export interface CreateEmailProAccountDiagnosticRequest {
   /** Default email for this mailbox */
   email: string;
   /** Account password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailProAccountFullAccessRequest {
   /** The internal name of your pro organization */
@@ -424,7 +424,7 @@ export interface EmailProAccountNative {
   /** Enable or disable anti-virus and anti-spam */
   mailingFilter?: EmailProAccountNativeMailingFilterList | null | undefined;
   /** Time of account's password last update */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Default email for this mailbox */
   primaryEmailAddress?: string | undefined;
   /** Account maximum size */

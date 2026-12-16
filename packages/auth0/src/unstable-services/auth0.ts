@@ -5,6 +5,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { Auth0ServiceErrors } from "../errors.ts";
+import { paginateOffset, paginateCursor } from "../pagination.ts";
 import { Auth0Protocol, type Auth0OpError, type Auth0OpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
@@ -26,20 +27,141 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The action module is used by deployed action versions and cannot be deleted: 412 "Module cannot be deleted because it is in use by deployed action versions". */
+export class ActionModuleInUse
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ActionModuleInUse>()("ActionModuleInUse", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      {
+        status: 412,
+        message: "Module cannot be deleted because it is in use by deployed action versions",
+      },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Another action module already has this name: 409 with no `errorCode`, message "Conflict". */
+export class ActionModuleNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ActionModuleNameTaken>()("ActionModuleNameTaken", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, message: "Conflict" }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The action module does not exist: 404 with no `errorCode`, message "Not Found". */
+export class ActionModuleNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ActionModuleNotFound>()("ActionModuleNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 404, message: "Not Found" },
+      { status: 404, message: "Tenant does not exist." },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BadRequestSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The client (application) does not exist: 404 `inexistent_client`. */
+export class ClientNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ClientNotFound>()("ClientNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, body: { "/errorCode": "inexistent_client" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The tenant already holds a client profile (one per tenant): 403 `too_many_entities` "You reached the limit of entities of this type for this tenant.". */
+export class ClientProfileLimitExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ClientProfileLimitExceeded>()("ClientProfileLimitExceeded", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/errorCode": "too_many_entities" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The client profile does not exist: 404 `resource_not_found` "Client profile not found.". */
+export class ClientProfileNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ClientProfileNotFound>()("ClientProfileNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "Client profile not found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -48,14 +170,37 @@ export class Conflict
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConflictSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Consent signing keys (Early Access) are not enabled for the tenant: 403 "This feature is not enabled for this tenant.". */
+export class ConsentSigningKeysNotEnabled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ConsentSigningKeysNotEnabled>()("ConsentSigningKeysNotEnabled", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, message: { includes: "This feature is not enabled for this tenant" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: ForbiddenSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -64,14 +209,17 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -81,8 +229,8 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)),
           S.String,
         ]),
       ),
@@ -91,7 +239,112 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: NotFoundSchema | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** A client is already associated with the organization: 409 "One or more clients are already associated with this organization.". */
+export class OrganizationClientAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OrganizationClientAlreadyExists>()(
+      "OrganizationClientAlreadyExists",
+      {
+        message: S.String,
+        errorCode: S.String,
+        body: /*@__PURE__*/ S.optional(
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
+        ),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withConflictError),
+    [{ status: 409, message: { includes: "already associated with this organization" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: ConflictSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The client is not associated with the organization: 404 with no `errorCode`, "No client found by that id" (PATCH: "No client association found by that id"). */
+export class OrganizationClientNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OrganizationClientNotFound>()("OrganizationClientNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 404, message: { includes: "No client found by that id" } },
+      { status: 404, message: { includes: "No client association found" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The organization does not exist: 404 with no `errorCode`, message "No organization found by that id or name" (sub-resources: "No organization found by that id"). */
+export class OrganizationNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OrganizationNotFound>()("OrganizationNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1632, __c51, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "No organization found by that id" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** A policy with this resource, consumer and consumer selector exists: 409 "policy with this resource, consumer, and consumer_selector already exists for this tenant". */
+export class RateLimitPolicyAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RateLimitPolicyAlreadyExists>()("RateLimitPolicyAlreadyExists", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, message: { includes: "already exists" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The rate limit policy does not exist: 404 "not found" on `/rate-limit-policies/{id}`. */
+export class RateLimitPolicyNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RateLimitPolicyNotFound>()("RateLimitPolicyNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "not found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -103,7 +356,31 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The user attribute profile does not exist: 404 "User attribute profile not found.". */
+export class UserAttributeProfileNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UserAttributeProfileNotFound>()("UserAttributeProfileNotFound", {
+      message: S.String,
+      errorCode: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "User attribute profile not found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AdvanceExperimentRampRequest {
   /** The ID of the experiment to advance. */
@@ -121,7 +398,7 @@ export interface ActionModuleSecretRequest {
   /** The name of the secret. */
   name: string;
   /** The value of the secret. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** The secrets to associate with the action module. */
 export type CreateActionModuleRequestSecretsList = Array<ActionModuleSecretRequest>;
@@ -555,6 +832,193 @@ export interface CreateKeysNetworkAclsResponseContent {
   /** Time when the key was last updated. */
   updated_at: string;
 }
+export type MetricStreamMetricTypeEnum = "auth0.api_request.count" | "metrics_bridge.api_request";
+/** Metric types */
+export interface MetricTypes {
+  metric_type: MetricStreamMetricTypeEnum | (string & {});
+}
+/** List of metric types subscribed to in this stream. */
+export type CreateMetricStreamDatadogRequestContentSubscriptionsList = Array<MetricTypes>;
+/** Indicates whether the metric stream is actively forwarding metrics. */
+export type MetricStreamStatusEnum = "enabled" | "disabled";
+/** The type of destination for the metrics. */
+export type DatadogDestinationTypeEnum = "datadog";
+/** Configuration specific to a Datadog destination. */
+export interface DatadogMetricStreamConfiguration {
+  /** Datadog site. */
+  site: string;
+  /** Datadog API key. */
+  api_key: Redacted.Redacted<string>;
+}
+export interface DatadogMetricStreamDestination {
+  type: DatadogDestinationTypeEnum;
+  configuration: DatadogMetricStreamConfiguration;
+}
+export interface CreateMetricStreamDatadogRequestContent {
+  /** Name of the metric stream. */
+  name: string;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions: CreateMetricStreamDatadogRequestContentSubscriptionsList;
+  status?: MetricStreamStatusEnum | (string & {}) | undefined;
+  destination: DatadogMetricStreamDestination;
+}
+/** List of metric types subscribed to in this stream. */
+export type CreateMetricStreamOtlpRequestContentSubscriptionsList = Array<MetricTypes>;
+/** The type of destination for the metrics. */
+export type OtlpDestinationTypeEnum = "otlp";
+/** Protocol to use for OTLP endpoint. */
+export type OtlpProtocolEnum = "http" | "grpc";
+/** Authentication method to use. Defaults to api_key if not specified. */
+export type OtlpAuthTypeEnum = "bearer" | "api_key" | "basic";
+/** OTLP vendor provider; controls metric shape (grafana_cloud/prometheus_otlp -> Gauge, others -> Sum[DeltaTemporality]). */
+export type OtlpMetricStreamProviderEnum =
+  | "grafana_cloud"
+  | "new_relic"
+  | "splunk"
+  | "prometheus_otlp"
+  | "custom";
+/** Configuration specific to an OTLP destination. */
+export interface OtlpMetricStreamConfiguration {
+  /** OTLP endpoint URL. */
+  endpoint: string;
+  /** OTLP API key. For AUTH_TYPE_BASIC, use "username:password" format. */
+  api_key: Redacted.Redacted<string>;
+  protocol?: OtlpProtocolEnum | (string & {}) | undefined;
+  auth_type?: OtlpAuthTypeEnum | (string & {}) | undefined;
+  /** HTTP header name for authentication (only for auth_type=api_key). Examples: "api-key" (New Relic), "dd-api-key" (Datadog), "X-SF-Token" (Splunk). */
+  auth_header_name?: string | undefined;
+  provider?: OtlpMetricStreamProviderEnum | (string & {}) | undefined;
+}
+export interface OtlpMetricStreamDestination {
+  type: OtlpDestinationTypeEnum;
+  configuration: OtlpMetricStreamConfiguration;
+}
+export interface CreateMetricStreamOtlpRequestContent {
+  /** Name of the metric stream. */
+  name: string;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions: CreateMetricStreamOtlpRequestContentSubscriptionsList;
+  status?: MetricStreamStatusEnum | (string & {}) | undefined;
+  destination: OtlpMetricStreamDestination;
+}
+/** List of metric types subscribed to in this stream. */
+export type CreateMetricStreamCloudWatchRequestContentSubscriptionsList = Array<MetricTypes>;
+/** The type of destination for the metrics. */
+export type CloudWatchDestinationTypeEnum = "cloudwatch";
+/** Configuration specific to an AWS CloudWatch destination. */
+export interface CloudWatchMetricStreamConfiguration {
+  /** AWS commercial region for the CloudWatch endpoint (e.g., "us-east-1"). GovCloud, China and ISO regions are not supported. */
+  region: string;
+  /** CloudWatch API key (bearer token) for an IAM user with cloudwatch:PutMetricData and cloudwatch:CallWithBearerToken. */
+  api_key: Redacted.Redacted<string>;
+}
+export interface CloudWatchMetricStreamDestination {
+  type: CloudWatchDestinationTypeEnum;
+  configuration: CloudWatchMetricStreamConfiguration;
+}
+export interface CreateMetricStreamCloudWatchRequestContent {
+  /** Name of the metric stream. */
+  name: string;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions: CreateMetricStreamCloudWatchRequestContentSubscriptionsList;
+  status?: MetricStreamStatusEnum | (string & {}) | undefined;
+  destination: CloudWatchMetricStreamDestination;
+}
+export type CreateMetricStreamRequestContent =
+  | CreateMetricStreamDatadogRequestContent
+  | CreateMetricStreamOtlpRequestContent
+  | CreateMetricStreamCloudWatchRequestContent;
+export interface CreateMetricStreamRequest {
+  body?: CreateMetricStreamRequestContent | undefined;
+}
+/** List of metric types subscribed to in this stream. */
+export type DatadogMetricStreamSubscriptionsList = Array<MetricTypes>;
+/** Configuration specific to a Datadog destination. */
+export interface DatadogMetricStreamConfigResponse {
+  /** Datadog site. */
+  site: string;
+}
+export interface DatadogMetricStreamDestinationResponse {
+  type: DatadogDestinationTypeEnum;
+  configuration: DatadogMetricStreamConfigResponse;
+}
+export interface DatadogMetricStream {
+  /** Unique identifier for the metric stream. */
+  id?: string | undefined;
+  /** Name of the metric stream. */
+  name?: string | undefined;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions?: DatadogMetricStreamSubscriptionsList | undefined;
+  status?: MetricStreamStatusEnum | undefined;
+  /** Timestamp when the metric stream was created. */
+  created_at?: string | undefined;
+  /** Timestamp when the metric stream was last updated. */
+  updated_at?: string | undefined;
+  destination?: DatadogMetricStreamDestinationResponse | undefined;
+  [key: string]: unknown;
+}
+/** List of metric types subscribed to in this stream. */
+export type OtlpMetricStreamSubscriptionsList = Array<MetricTypes>;
+/** Configuration specific to an OTLP destination. */
+export interface OtlpMetricStreamConfigResponse {
+  /** OTLP endpoint URL. */
+  endpoint: string;
+  protocol?: OtlpProtocolEnum | undefined;
+  auth_type?: OtlpAuthTypeEnum | undefined;
+  /** HTTP header name for authentication (only for auth_type=api_key). Examples: "api-key" (New Relic), "dd-api-key" (Datadog), "X-SF-Token" (Splunk). */
+  auth_header_name?: string | undefined;
+  provider?: OtlpMetricStreamProviderEnum | undefined;
+}
+export interface OtlpMetricStreamDestinationResponse {
+  type: OtlpDestinationTypeEnum;
+  configuration: OtlpMetricStreamConfigResponse;
+}
+export interface OtlpMetricStream {
+  /** Unique identifier for the metric stream. */
+  id?: string | undefined;
+  /** Name of the metric stream. */
+  name?: string | undefined;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions?: OtlpMetricStreamSubscriptionsList | undefined;
+  status?: MetricStreamStatusEnum | undefined;
+  /** Timestamp when the metric stream was created. */
+  created_at?: string | undefined;
+  /** Timestamp when the metric stream was last updated. */
+  updated_at?: string | undefined;
+  destination?: OtlpMetricStreamDestinationResponse | undefined;
+  [key: string]: unknown;
+}
+/** List of metric types subscribed to in this stream. */
+export type CloudWatchMetricStreamSubscriptionsList = Array<MetricTypes>;
+/** Configuration specific to an AWS CloudWatch destination. */
+export interface CloudWatchMetricStreamConfigResponse {
+  /** AWS commercial region for the CloudWatch endpoint (e.g., "us-east-1"). GovCloud, China and ISO regions are not supported. */
+  region: string;
+}
+export interface CloudWatchMetricStreamDestinationResponse {
+  type: CloudWatchDestinationTypeEnum;
+  configuration: CloudWatchMetricStreamConfigResponse;
+}
+export interface CloudWatchMetricStream {
+  /** Unique identifier for the metric stream. */
+  id?: string | undefined;
+  /** Name of the metric stream. */
+  name?: string | undefined;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions?: CloudWatchMetricStreamSubscriptionsList | undefined;
+  status?: MetricStreamStatusEnum | undefined;
+  /** Timestamp when the metric stream was created. */
+  created_at?: string | undefined;
+  /** Timestamp when the metric stream was last updated. */
+  updated_at?: string | undefined;
+  destination?: CloudWatchMetricStreamDestinationResponse | undefined;
+  [key: string]: unknown;
+}
+export type CreateMetricStreamResponseContent =
+  | DatadogMetricStream
+  | OtlpMetricStream
+  | CloudWatchMetricStream;
+export type CreateMetricStreamResponse = CreateMetricStreamResponseContent;
 export interface CreateOrganizationClientRequestItem {
   /** The identifier of the client to associate. */
   client_id: string;
@@ -642,10 +1106,120 @@ export interface CreateOrganizationAllConnectionResponseContent {
   connection_id: string;
   connection?: OrganizationConnectionInformation | undefined;
 }
+/** Controls whether organizations using this template can be deleted. */
+export type OrganizationDeletionBehaviorEnum = "allow" | "allow_if_empty";
+/** Controls whether connections created from this template can be deleted. */
+export type ConnectionDeletionBehaviorEnum = "allow" | "allow_if_empty";
+/** An allowed enterprise connection strategy. */
+export type OrganizationTemplateAllowedStrategyEnum =
+  | "adfs"
+  | "google-apps"
+  | "oidc"
+  | "okta"
+  | "pingfederate"
+  | "samlp"
+  | "waad";
+/** List of allowed connection strategies for this template. */
+export type CreateOrganizationTemplateRequestAllowedStrategiesList = Array<
+  OrganizationTemplateAllowedStrategyEnum | (string & {})
+>;
+/** Default admin roles to assign to organization creators. */
+export type CreateOrganizationTemplateRequestAdminRolesAssignmentList = Array<string>;
+/** The allowed values for organization discovery. */
+export type OrganizationTemplateUseForOrganizationDiscoveryAllowedValuesList = Array<boolean>;
+/** Controls whether connections from this template are used for organization discovery. */
+export interface OrganizationTemplateUseForOrganizationDiscovery {
+  /** The default value for organization discovery. */
+  default_value: boolean;
+  /** The allowed values for organization discovery. */
+  allowed_values?: OrganizationTemplateUseForOrganizationDiscoveryAllowedValuesList | undefined;
+}
+/** The default third-party client access value. Must be one of allowed_values. */
+export type OrganizationTemplateThirdPartyClientAccessDefaultValueEnum = "block";
+/** A third-party client access value. */
+export type OrganizationTemplateThirdPartyClientAccessEnum = "allow" | "block";
+/** The allowed third-party client access values. */
+export type OrganizationTemplateThirdPartyClientAccessAllowedValuesList = Array<
+  OrganizationTemplateThirdPartyClientAccessEnum | (string & {})
+>;
+/** Controls whether third-party clients can access organizations using this template. */
+export interface OrganizationTemplateThirdPartyClientAccess {
+  default_value: OrganizationTemplateThirdPartyClientAccessDefaultValueEnum | (string & {});
+  /** The allowed third-party client access values. */
+  allowed_values: OrganizationTemplateThirdPartyClientAccessAllowedValuesList;
+}
+export interface CreateOrganizationTemplateRequest {
+  /** The name of the organization template. */
+  name: string;
+  /** Whether this is the default template applied to new organizations. */
+  is_default?: boolean | undefined;
+  organization_deletion_behavior: OrganizationDeletionBehaviorEnum | (string & {});
+  connection_deletion_behavior?: ConnectionDeletionBehaviorEnum | (string & {}) | undefined;
+  /** Whether to enforce permission ceiling for organizations using this template. */
+  enforce_permission_ceiling: boolean;
+  /** Whether to enforce self-assignment restrictions for organizations using this template. */
+  enforce_self_assignment_restriction: boolean;
+  /** The connection profile to apply to new connections. */
+  connection_profile_id?: string | null | undefined;
+  /** The user attribute profile to apply to organizations. */
+  user_attribute_profile_id?: string | null | undefined;
+  /** List of allowed connection strategies for this template. */
+  allowed_strategies?: CreateOrganizationTemplateRequestAllowedStrategiesList | null | undefined;
+  /** The client ID for the invitation landing page. */
+  invitation_landing_client_id?: string | null | undefined;
+  /** Default admin roles to assign to organization creators. */
+  admin_roles_assignment?:
+    | CreateOrganizationTemplateRequestAdminRolesAssignmentList
+    | null
+    | undefined;
+  use_for_organization_discovery?:
+    | OrganizationTemplateUseForOrganizationDiscovery
+    | null
+    | undefined;
+  third_party_client_access?: OrganizationTemplateThirdPartyClientAccess | undefined;
+}
+/** List of allowed connection strategies for this template. */
+export type OrganizationTemplateAllowedStrategiesList =
+  Array<OrganizationTemplateAllowedStrategyEnum>;
+/** Default admin roles to assign to organization creators. */
+export type OrganizationTemplateAdminRolesAssignmentList = Array<string>;
+export interface OrganizationTemplate {
+  /** Organization Template identifier. */
+  id?: string | undefined;
+  /** The name of the organization template. */
+  name?: string | undefined;
+  /** Whether this is the default template applied to new organizations. */
+  is_default?: boolean | undefined;
+  organization_deletion_behavior?: OrganizationDeletionBehaviorEnum | undefined;
+  connection_deletion_behavior?: ConnectionDeletionBehaviorEnum | undefined;
+  /** Whether to enforce permission ceiling for organizations using this template. */
+  enforce_permission_ceiling?: boolean | undefined;
+  /** Whether to enforce self-assignment restrictions for organizations using this template. */
+  enforce_self_assignment_restriction?: boolean | undefined;
+  /** The connection profile to apply to new connections. */
+  connection_profile_id?: string | undefined;
+  /** The user attribute profile to apply to organizations. */
+  user_attribute_profile_id?: string | undefined;
+  /** List of allowed connection strategies for this template. */
+  allowed_strategies?: OrganizationTemplateAllowedStrategiesList | undefined;
+  /** The client ID for the invitation landing page. */
+  invitation_landing_client_id?: string | undefined;
+  /** Default admin roles to assign to organization creators. */
+  admin_roles_assignment?: OrganizationTemplateAdminRolesAssignmentList | undefined;
+  use_for_organization_discovery?:
+    | OrganizationTemplateUseForOrganizationDiscovery
+    | null
+    | undefined;
+  third_party_client_access?: OrganizationTemplateThirdPartyClientAccess | undefined;
+  /** The ISO 8601 formatted timestamp representing when the template was created. */
+  created_at?: string | undefined;
+  /** The ISO 8601 formatted timestamp representing when the template was last updated. */
+  updated_at?: string | undefined;
+}
 export interface PortalClientSecretPostRequest {
   token_endpoint_auth_method: unknown;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface SidebarComponentAuth0ExternalLinkConfig {
   /** Text shown for the link. */
@@ -1143,6 +1717,11 @@ export interface DeleteKeysNetworkAclsRequest {
   id: string;
 }
 export interface DeleteKeysNetworkAclsResponse {}
+export interface DeleteMetricStreamRequest {
+  /** Unique identifier for the metric stream. */
+  id: string;
+}
+export interface DeleteMetricStreamResponse {}
 /** List of client IDs to disassociate from the organization. */
 export type DeleteOrganizationClientsRequestClientsList = Array<string>;
 export interface DeleteOrganizationClientsRequest {
@@ -1159,6 +1738,13 @@ export interface DeleteOrganizationConnectionRequest {
   connection_id: string;
 }
 export interface DeleteOrganizationConnectionResponse {}
+export interface DeleteOrganizationOrganizationTemplateRequest {
+  /** The ID of the organization. */
+  id: string;
+  /** The ID of the organization template to unassign. */
+  template_id: string;
+}
+export interface DeleteOrganizationOrganizationTemplateResponse {}
 export interface DeletePortalRequest {
   id: string;
 }
@@ -1297,7 +1883,7 @@ export interface ActionModuleAction {
 export type GetActionModuleActionsResponseContentActionsList = Array<ActionModuleAction>;
 export interface GetActionModuleActionsResponseContent {
   /** A list of action references. */
-  actions?: GetActionModuleActionsResponseContentActionsList | undefined;
+  actions: GetActionModuleActionsResponseContentActionsList;
   /** The total number of actions using this module. */
   total?: number | undefined;
   /** The page index of the returned results. */
@@ -1341,7 +1927,7 @@ export interface ActionModuleListItem {
 export type GetActionModulesResponseContentModulesList = Array<ActionModuleListItem>;
 export interface GetActionModulesResponseContent {
   /** A list of ActionsModule objects. */
-  modules?: GetActionModulesResponseContentModulesList | undefined;
+  modules: GetActionModulesResponseContentModulesList;
   /** The total number of modules in the tenant. */
   total?: number | undefined;
   /** The page index of the returned results. */
@@ -1407,7 +1993,7 @@ export interface ActionModuleVersion {
 export type GetActionModuleVersionsResponseContentVersionsList = Array<ActionModuleVersion>;
 export interface GetActionModuleVersionsResponseContent {
   /** A list of ActionsModuleVersion objects. */
-  versions?: GetActionModuleVersionsResponseContentVersionsList | undefined;
+  versions: GetActionModuleVersionsResponseContentVersionsList;
   /** The total number of versions for this module. */
   total?: number | undefined;
   /** The page index of the returned results. */
@@ -2268,6 +2854,28 @@ export interface GetKeysNetworkAclsRequest {
   /** ID of the Network ACL Key to retrieve. */
   id: string;
 }
+export interface GetMetricStreamRequest {
+  /** Unique identifier for the metric stream. */
+  id: string;
+}
+export type GetMetricStreamResponseContent =
+  | DatadogMetricStream
+  | OtlpMetricStream
+  | CloudWatchMetricStream;
+export type GetMetricStreamResponse = GetMetricStreamResponseContent;
+export interface GetMetricStreamsRequest {
+  /** Optional Id from which to start selection. */
+  from?: string | undefined;
+  /** Number of results per page. Defaults to 50. */
+  take?: number | undefined;
+}
+export type MetricStreamResponse = DatadogMetricStream | OtlpMetricStream | CloudWatchMetricStream;
+export type ListMetricStreamsResponseContentMetricStreamsList = Array<MetricStreamResponse>;
+export interface ListMetricStreamsResponseContent {
+  metric_streams?: ListMetricStreamsResponseContentMetricStreamsList | undefined;
+  /** Opaque identifier for use with the <i>from</i> query parameter for the next page of results. */
+  next?: string | undefined;
+}
 export interface GetOrganizationClientRequest {
   /** ID of the organization. */
   id: string;
@@ -2365,6 +2973,10 @@ export type ListOrganizationAllConnectionsResponseContent =
   | ListOrganizationAllConnectionsResponseContentCase0List
   | ListOrganizationAllConnectionsOffsetPaginatedResponseContent;
 export type GetOrganizationConnectionsResponse = ListOrganizationAllConnectionsResponseContent;
+export interface GetOrganizationOrganizationTemplatesRequest {
+  /** ID of the organization. */
+  id: string;
+}
 export interface GetOrganizationRoleGroupsRequest {
   /** ID of the organization. */
   organization_id: string;
@@ -2435,6 +3047,47 @@ export interface ListOrganizationRoleMembersResponseContent {
   /** Cursor for the next page of results. Absent when there are no more results. */
   next?: string | undefined;
 }
+export interface GetOrganizationTemplateRequest {
+  /** Organization Template identifier. */
+  id: string;
+}
+export interface GetOrganizationTemplateOrganizationsRequest {
+  /** The ID of the organization template. */
+  id: string;
+  /** Optional Id from which to start selection. */
+  from?: string | undefined;
+  /** Number of results per page. Defaults to 5. Values greater than 10 are capped at 10. */
+  take?: number | undefined;
+}
+/** An organization assigned to the template. */
+export interface OrganizationTemplateAssignedOrganization {
+  /** Organization identifier. */
+  id: string;
+}
+/** The list of organizations assigned to this template. */
+export type ListTemplateOrganizationsPaginatedResponseContentOrganizationsList =
+  Array<OrganizationTemplateAssignedOrganization>;
+export interface ListTemplateOrganizationsPaginatedResponseContent {
+  /** A cursor to be used as the "from" query parameter for the next page of results. */
+  next?: string | undefined;
+  /** The list of organizations assigned to this template. */
+  organizations: ListTemplateOrganizationsPaginatedResponseContentOrganizationsList;
+}
+export interface GetOrganizationTemplatesRequest {
+  /** Optional Id from which to start selection. */
+  from?: string | undefined;
+  /** Number of results per page. Defaults to 5. Values greater than 10 are capped at 10. */
+  take?: number | undefined;
+}
+export type ListOrganizationTemplatesPaginatedResponseContentOrganizationTemplatesList =
+  Array<OrganizationTemplate>;
+export interface ListOrganizationTemplatesPaginatedResponseContent {
+  /** A cursor to be used as the "from" query parameter for the next page of results. */
+  next?: string | undefined;
+  organization_templates?:
+    | ListOrganizationTemplatesPaginatedResponseContentOrganizationTemplatesList
+    | undefined;
+}
 export interface GetPortalRequest {
   id: string;
 }
@@ -2466,9 +3119,7 @@ export interface RateLimitPolicy {
 export type ListRateLimitPoliciesPaginatedResponseContentRateLimitPoliciesList =
   Array<RateLimitPolicy>;
 export interface ListRateLimitPoliciesPaginatedResponseContent {
-  rate_limit_policies?:
-    | ListRateLimitPoliciesPaginatedResponseContentRateLimitPoliciesList
-    | undefined;
+  rate_limit_policies: ListRateLimitPoliciesPaginatedResponseContentRateLimitPoliciesList;
   /** A cursor to be used as the "from" query parameter for the next page of results. */
   next?: string | undefined;
 }
@@ -2556,7 +3207,7 @@ export interface RefreshTokenResponseContent {
 export type GetRefreshTokensPaginatedResponseContentRefreshTokensList =
   Array<RefreshTokenResponseContent>;
 export interface GetRefreshTokensPaginatedResponseContent {
-  refresh_tokens?: GetRefreshTokensPaginatedResponseContentRefreshTokensList | undefined;
+  refresh_tokens: GetRefreshTokensPaginatedResponseContentRefreshTokensList;
   /** A cursor to be used as the "from" query parameter for the next page of results. */
   next?: string | undefined;
   [key: string]: unknown;
@@ -2870,9 +3521,7 @@ export type ListUserAttributeProfilesPaginatedResponseContentUserAttributeProfil
 export interface ListUserAttributeProfilesPaginatedResponseContent {
   /** A cursor to be used as the "from" query parameter for the next page of results. */
   next?: string | undefined;
-  user_attribute_profiles?:
-    | ListUserAttributeProfilesPaginatedResponseContentUserAttributeProfilesList
-    | undefined;
+  user_attribute_profiles: ListUserAttributeProfilesPaginatedResponseContentUserAttributeProfilesList;
 }
 export interface GetUserAttributeProfileTemplateRequest {
   /** ID of the user-attribute-profile-template to retrieve. */
@@ -2994,6 +3643,13 @@ export type ListPortalsResponseContentPortalsList = Array<PortalSummary>;
 export interface ListPortalsResponseContent {
   portals: ListPortalsResponseContentPortalsList;
 }
+export interface PutOrganizationOrganizationTemplateRequest {
+  /** The ID of the organization. */
+  id: string;
+  /** The ID of the organization template to assign. */
+  template_id: string;
+}
+export interface PutOrganizationOrganizationTemplateResponse {}
 /** Array of refresh token IDs to revoke. Limited to 100 at a time. */
 export type RevokeRefreshTokensRequestIdsList = Array<string>;
 export interface RevokeRefreshTokensRequest {
@@ -3145,6 +3801,27 @@ export interface UpdateFeatureFlagResponseContent {
   created_at: string;
   updated_at: string;
 }
+/** List of metric types subscribed to in this stream. */
+export type UpdateMetricStreamRequestSubscriptionsList = Array<MetricTypes>;
+export type MetricStreamDestinationPatch =
+  | DatadogMetricStreamDestination
+  | OtlpMetricStreamDestination
+  | CloudWatchMetricStreamDestination;
+export interface UpdateMetricStreamRequest {
+  /** Unique identifier for the metric stream. */
+  id: string;
+  /** Name of the metric stream. */
+  name?: string | undefined;
+  /** List of metric types subscribed to in this stream. */
+  subscriptions?: UpdateMetricStreamRequestSubscriptionsList | undefined;
+  status?: MetricStreamStatusEnum | (string & {}) | undefined;
+  destination?: MetricStreamDestinationPatch | undefined;
+}
+export type UpdateMetricStreamResponseContent =
+  | DatadogMetricStream
+  | OtlpMetricStream
+  | CloudWatchMetricStream;
+export type UpdateMetricStreamResponse = UpdateMetricStreamResponseContent;
 export interface UpdateOrganizationClientRequest {
   /** ID of the organization. */
   id: string;
@@ -3206,6 +3883,44 @@ export interface UpdateOrganizationAllConnectionResponseContent {
   /** Connection identifier. */
   connection_id: string;
   connection?: OrganizationConnectionInformation | undefined;
+}
+/** List of allowed connection strategies for this template. */
+export type UpdateOrganizationTemplateRequestAllowedStrategiesList = Array<
+  OrganizationTemplateAllowedStrategyEnum | (string & {})
+>;
+/** Default admin roles to assign to organization creators. */
+export type UpdateOrganizationTemplateRequestAdminRolesAssignmentList = Array<string>;
+export interface UpdateOrganizationTemplateRequest {
+  /** Organization Template identifier. */
+  id: string;
+  /** The name of the organization template. */
+  name?: string | undefined;
+  /** Whether this is the default template applied to new organizations. */
+  is_default?: boolean | undefined;
+  organization_deletion_behavior?: OrganizationDeletionBehaviorEnum | (string & {}) | undefined;
+  connection_deletion_behavior?: ConnectionDeletionBehaviorEnum | (string & {}) | undefined;
+  /** Whether to enforce permission ceiling for organizations using this template. */
+  enforce_permission_ceiling?: boolean | undefined;
+  /** Whether to enforce self-assignment restrictions for organizations using this template. */
+  enforce_self_assignment_restriction?: boolean | undefined;
+  /** The connection profile to apply to new connections. */
+  connection_profile_id?: string | null | undefined;
+  /** The user attribute profile to apply to organizations. */
+  user_attribute_profile_id?: string | null | undefined;
+  /** List of allowed connection strategies for this template. */
+  allowed_strategies?: UpdateOrganizationTemplateRequestAllowedStrategiesList | null | undefined;
+  /** The client ID for the invitation landing page. */
+  invitation_landing_client_id?: string | null | undefined;
+  /** Default admin roles to assign to organization creators. */
+  admin_roles_assignment?:
+    | UpdateOrganizationTemplateRequestAdminRolesAssignmentList
+    | null
+    | undefined;
+  use_for_organization_discovery?:
+    | OrganizationTemplateUseForOrganizationDiscovery
+    | null
+    | undefined;
+  third_party_client_access?: OrganizationTemplateThirdPartyClientAccess | undefined;
 }
 export interface UpdatePortalRequest {
   id: string;
@@ -3363,12 +4078,12 @@ export interface BadRequestSchema {
   statusCode: unknown;
   error: unknown;
 }
+/** Not Found */
+export type NotFoundSchema = BadRequestSchema;
 /** Conflict */
 export type ConflictSchema = BadRequestSchema;
 /** Forbidden */
 export type ForbiddenSchema = BadRequestSchema;
-/** Not Found */
-export type NotFoundSchema = BadRequestSchema;
 export type Error404Body = BadRequestSchema;
 export type AdvanceExperimentRampError =
   | BadRequest
@@ -3383,8 +4098,8 @@ export const advanceExperimentRamp: API.OperationMethod<
   AdvanceExperimentRampError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<AdvanceExperimentRampRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<AdvanceRampResponseContent>,
+  input: __S(704, __c22, 0) as any as S.Schema<AdvanceExperimentRampRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<AdvanceRampResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3393,7 +4108,12 @@ export const advanceExperimentRamp: API.OperationMethod<
   span: "AdvanceExperimentRamp",
 }));
 
-export type CreateActionModuleError = BadRequest | Forbidden | Conflict | Auth0OpError;
+export type CreateActionModuleError =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | ActionModuleNameTaken
+  | Auth0OpError;
 /** Create a new Actions Module Create a new Actions Module for reusable code across actions. */
 export const createActionModule: API.OperationMethod<
   CreateActionModuleRequest,
@@ -3401,9 +4121,9 @@ export const createActionModule: API.OperationMethod<
   CreateActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateActionModuleRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<CreateActionModuleResponseContent>,
-  errors: [BadRequest, Forbidden, Conflict],
+  input: __S(736, __c23, 0) as any as S.Schema<CreateActionModuleRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<CreateActionModuleResponseContent>,
+  errors: [BadRequest, Forbidden, Conflict, ActionModuleNameTaken],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3424,8 +4144,8 @@ export const createActionModuleRollback: API.OperationMethod<
   CreateActionModuleRollbackError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<CreateActionModuleRollbackRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<RollbackActionModuleResponseContent>,
+  input: __S(864, __c27, 0) as any as S.Schema<CreateActionModuleRollbackRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<RollbackActionModuleResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3439,6 +4159,7 @@ export type CreateActionModuleVersionError =
   | Forbidden
   | NotFound
   | Conflict
+  | ActionModuleNotFound
   | Auth0OpError;
 /** Create a new version of an Actions Module Creates a new immutable version of an Actions Module from the current draft version. This publishes the draft as a new version that can be referenced by actions, while maintaining the existing draft for continued development. */
 export const createActionModuleVersion: API.OperationMethod<
@@ -3447,9 +4168,9 @@ export const createActionModuleVersion: API.OperationMethod<
   CreateActionModuleVersionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<CreateActionModuleVersionRequest>,
-  output: __S(3296, __c103, 0) as any as S.Schema<CreateActionModuleVersionResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(896, __c28, 0) as any as S.Schema<CreateActionModuleVersionRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<CreateActionModuleVersionResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, ActionModuleNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3465,8 +4186,8 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
+  input: __S(960, __c30, 0) as any as S.Schema<CreateAgentRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<AgentResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3475,7 +4196,12 @@ export const createAgent: API.OperationMethod<
   span: "CreateAgent",
 }));
 
-export type CreateClientProfileError = BadRequest | Forbidden | Conflict | Auth0OpError;
+export type CreateClientProfileError =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | ClientProfileLimitExceeded
+  | Auth0OpError;
 /** Create a client profile Create a client profile. At most one profile is allowed per tenant in this release; attempting to create a second returns <code>409 Conflict</code>. The profile governs Dynamic CIMD clients matched by its <code>apply_policy</code> at runtime. */
 export const createClientProfile: API.OperationMethod<
   CreateClientProfileRequest,
@@ -3483,9 +4209,9 @@ export const createClientProfile: API.OperationMethod<
   CreateClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<CreateClientProfileRequest>,
-  output: __S(105, __c3, 9) as any as S.Schema<ClientProfile>,
-  errors: [BadRequest, Forbidden, Conflict],
+  input: __S(1056, __c33, 0) as any as S.Schema<CreateClientProfileRequest>,
+  output: __S(1129, __c35, 9) as any as S.Schema<ClientProfile>,
+  errors: [BadRequest, Forbidden, Conflict, ClientProfileLimitExceeded],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3507,8 +4233,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<CreateExperimentResponseContent>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<CreateExperimentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3525,8 +4251,8 @@ export const createFeatureFlag: API.OperationMethod<
   CreateFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateFeatureFlagRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<CreateFeatureFlagResponseContent>,
+  input: __S(1280, __c40, 0) as any as S.Schema<CreateFeatureFlagRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<CreateFeatureFlagResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3543,8 +4269,8 @@ export const createKeysNetworkAcls: API.OperationMethod<
   CreateKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateKeysNetworkAclsRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<CreateKeysNetworkAclsResponseContent>,
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateKeysNetworkAclsRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<CreateKeysNetworkAclsResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3553,11 +4279,32 @@ export const createKeysNetworkAcls: API.OperationMethod<
   span: "CreateKeysNetworkAcls",
 }));
 
+export type CreateMetricStreamError = BadRequest | Forbidden | Conflict | Auth0OpError;
+/** Create a metric stream Create a new metric stream. The request body must contain the properties of the metric stream to be created. */
+export const createMetricStream: API.OperationMethod<
+  CreateMetricStreamRequest,
+  CreateMetricStreamResponse,
+  CreateMetricStreamError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1408, __c44, 0) as any as S.Schema<CreateMetricStreamRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<CreateMetricStreamResponse>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateMetricStream",
+}));
+
 export type CreateOrganizationClientError =
   | BadRequest
   | Forbidden
   | NotFound
   | Conflict
+  | OrganizationNotFound
+  | ClientNotFound
+  | OrganizationClientAlreadyExists
   | Auth0OpError;
 /** Associate clients with an organization Associate one or more clients with an organization. */
 export const createOrganizationClient: API.OperationMethod<
@@ -3566,9 +4313,17 @@ export const createOrganizationClient: API.OperationMethod<
   CreateOrganizationClientError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c12, 2) as any as S.Schema<CreateOrganizationClientRequest>,
-  output: __S(387, __c12, 3) as any as S.Schema<CreateOrganizationClientResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(1442, __c45, 2) as any as S.Schema<CreateOrganizationClientRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<CreateOrganizationClientResponse>,
+  errors: [
+    BadRequest,
+    Forbidden,
+    NotFound,
+    Conflict,
+    OrganizationNotFound,
+    ClientNotFound,
+    OrganizationClientAlreadyExists,
+  ],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3589,14 +4344,32 @@ export const createOrganizationConnection: API.OperationMethod<
   CreateOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateOrganizationConnectionRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<CreateOrganizationAllConnectionResponseContent>,
+  input: __S(1568, __c49, 0) as any as S.Schema<CreateOrganizationConnectionRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<CreateOrganizationAllConnectionResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOrganizationConnection",
+}));
+
+export type CreateOrganizationTemplateError = BadRequest | Forbidden | Conflict | Auth0OpError;
+/** Create an organization template Create an Organization Template. */
+export const createOrganizationTemplate: API.OperationMethod<
+  CreateOrganizationTemplateRequest,
+  OrganizationTemplate,
+  CreateOrganizationTemplateError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1664, __c52, 0) as any as S.Schema<CreateOrganizationTemplateRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<OrganizationTemplate>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOrganizationTemplate",
 }));
 
 export type CreatePortalError = BadRequest | Forbidden | NotFound | Conflict | Auth0OpError;
@@ -3607,8 +4380,8 @@ export const createPortal: API.OperationMethod<
   CreatePortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreatePortalRequest>,
-  output: __S(617, __c19, 9) as any as S.Schema<Portal>,
+  input: __S(1760, __c55, 0) as any as S.Schema<CreatePortalRequest>,
+  output: __S(1833, __c57, 9) as any as S.Schema<Portal>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3617,7 +4390,12 @@ export const createPortal: API.OperationMethod<
   span: "CreatePortal",
 }));
 
-export type CreateRateLimitPolicyError = BadRequest | Forbidden | Conflict | Auth0OpError;
+export type CreateRateLimitPolicyError =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | RateLimitPolicyAlreadyExists
+  | Auth0OpError;
 /** Create a rate limit policy */
 export const createRateLimitPolicy: API.OperationMethod<
   CreateRateLimitPolicyRequest,
@@ -3625,9 +4403,9 @@ export const createRateLimitPolicy: API.OperationMethod<
   CreateRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<CreateRateLimitPolicyRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<CreateRateLimitPolicyResponseContent>,
-  errors: [BadRequest, Forbidden, Conflict],
+  input: __S(1856, __c58, 0) as any as S.Schema<CreateRateLimitPolicyRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<CreateRateLimitPolicyResponseContent>,
+  errors: [BadRequest, Forbidden, Conflict, RateLimitPolicyAlreadyExists],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3648,8 +4426,8 @@ export const createSegment: API.OperationMethod<
   CreateSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<CreateSegmentRequest>,
-  output: __S(771, __c24, 3) as any as S.Schema<CreateSegmentResponseContent>,
+  input: __S(1920, __c60, 0) as any as S.Schema<CreateSegmentRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<CreateSegmentResponseContent>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3666,8 +4444,8 @@ export const createUserAttributeProfile: API.OperationMethod<
   CreateUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<CreateUserAttributeProfileRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<CreateUserAttributeProfileResponseContent>,
+  input: __S(1984, __c62, 0) as any as S.Schema<CreateUserAttributeProfileRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<CreateUserAttributeProfileResponseContent>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3684,8 +4462,8 @@ export const createVariation: API.OperationMethod<
   CreateVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<CreateVariationRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CreateVariationResponseContent>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateVariationRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<CreateVariationResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3702,8 +4480,8 @@ export const createWorkloadIdentityIssuer: API.OperationMethod<
   CreateWorkloadIdentityIssuerError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<CreateWorkloadIdentityIssuerRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreateWorkloadIdentityIssuerRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<WorkloadIdentityIssuer>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3712,7 +4490,13 @@ export const createWorkloadIdentityIssuer: API.OperationMethod<
   span: "CreateWorkloadIdentityIssuer",
 }));
 
-export type DeleteActionModuleError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type DeleteActionModuleError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ActionModuleNotFound
+  | ActionModuleInUse
+  | Auth0OpError;
 /** Delete a specific Actions Module by ID Permanently delete an Actions Module. This will fail if the module is still in use by any actions. */
 export const deleteActionModule: API.OperationMethod<
   DeleteActionModuleRequest,
@@ -3720,9 +4504,9 @@ export const deleteActionModule: API.OperationMethod<
   DeleteActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteActionModuleRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteActionModuleResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(2208, __c69, 0) as any as S.Schema<DeleteActionModuleRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteActionModuleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, ActionModuleNotFound, ActionModuleInUse],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3738,8 +4522,8 @@ export const deleteAgent: API.OperationMethod<
   DeleteAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteAgentRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteAgentResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<DeleteAgentRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteAgentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3756,8 +4540,8 @@ export const deleteClientProfile: API.OperationMethod<
   DeleteClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteClientProfileRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteClientProfileResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<DeleteClientProfileRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteClientProfileResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3774,8 +4558,8 @@ export const deleteExperiment: API.OperationMethod<
   DeleteExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteExperimentRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteExperimentResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<DeleteExperimentRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteExperimentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3792,8 +4576,8 @@ export const deleteFeatureFlag: API.OperationMethod<
   DeleteFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteFeatureFlagResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<DeleteFeatureFlagRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteFeatureFlagResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3810,8 +4594,8 @@ export const deleteKeysNetworkAcls: API.OperationMethod<
   DeleteKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteKeysNetworkAclsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteKeysNetworkAclsResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<DeleteKeysNetworkAclsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteKeysNetworkAclsResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3820,7 +4604,30 @@ export const deleteKeysNetworkAcls: API.OperationMethod<
   span: "DeleteKeysNetworkAcls",
 }));
 
-export type DeleteOrganizationClientsError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type DeleteMetricStreamError = BadRequest | Forbidden | Auth0OpError;
+/** Delete a metric stream Delete a metric stream specified by ID. */
+export const deleteMetricStream: API.OperationMethod<
+  DeleteMetricStreamRequest,
+  DeleteMetricStreamResponse,
+  DeleteMetricStreamError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2432, __c76, 0) as any as S.Schema<DeleteMetricStreamRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteMetricStreamResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteMetricStream",
+}));
+
+export type DeleteOrganizationClientsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | OrganizationNotFound
+  | Auth0OpError;
 /** Remove client associations from an organization Remove one or more client associations from an organization. */
 export const deleteOrganizationClients: API.OperationMethod<
   DeleteOrganizationClientsRequest,
@@ -3828,9 +4635,9 @@ export const deleteOrganizationClients: API.OperationMethod<
   DeleteOrganizationClientsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteOrganizationClientsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteOrganizationClientsResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(2464, __c77, 0) as any as S.Schema<DeleteOrganizationClientsRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteOrganizationClientsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, OrganizationNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3846,14 +4653,32 @@ export const deleteOrganizationConnection: API.OperationMethod<
   DeleteOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteOrganizationConnectionRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteOrganizationConnectionResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<DeleteOrganizationConnectionRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteOrganizationConnectionResponse>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOrganizationConnection",
+}));
+
+export type DeleteOrganizationOrganizationTemplateError = BadRequest | Forbidden | Auth0OpError;
+/** Unassign an organization template from an organization Remove an Organization Template assignment from an organization. */
+export const deleteOrganizationOrganizationTemplate: API.OperationMethod<
+  DeleteOrganizationOrganizationTemplateRequest,
+  DeleteOrganizationOrganizationTemplateResponse,
+  DeleteOrganizationOrganizationTemplateError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2528, __c79, 0) as any as S.Schema<DeleteOrganizationOrganizationTemplateRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteOrganizationOrganizationTemplateResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOrganizationOrganizationTemplate",
 }));
 
 export type DeletePortalError = BadRequest | Forbidden | NotFound | Auth0OpError;
@@ -3864,8 +4689,8 @@ export const deletePortal: API.OperationMethod<
   DeletePortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeletePortalRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeletePortalResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<DeletePortalRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeletePortalResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3874,7 +4699,11 @@ export const deletePortal: API.OperationMethod<
   span: "DeletePortal",
 }));
 
-export type DeleteRateLimitPolicyError = Forbidden | NotFound | Auth0OpError;
+export type DeleteRateLimitPolicyError =
+  | Forbidden
+  | NotFound
+  | RateLimitPolicyNotFound
+  | Auth0OpError;
 /** Delete a rate limit policy */
 export const deleteRateLimitPolicy: API.OperationMethod<
   DeleteRateLimitPolicyRequest,
@@ -3882,9 +4711,9 @@ export const deleteRateLimitPolicy: API.OperationMethod<
   DeleteRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DeleteRateLimitPolicyRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteRateLimitPolicyResponse>,
-  errors: [Forbidden, NotFound],
+  input: __S(2592, __c81, 0) as any as S.Schema<DeleteRateLimitPolicyRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteRateLimitPolicyResponse>,
+  errors: [Forbidden, NotFound, RateLimitPolicyNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3900,8 +4729,8 @@ export const deleteSegment: API.OperationMethod<
   DeleteSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DeleteSegmentRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteSegmentResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<DeleteSegmentRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteSegmentResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3918,8 +4747,8 @@ export const deleteUserAttributeProfile: API.OperationMethod<
   DeleteUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DeleteUserAttributeProfileRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteUserAttributeProfileResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<DeleteUserAttributeProfileRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteUserAttributeProfileResponse>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3928,7 +4757,11 @@ export const deleteUserAttributeProfile: API.OperationMethod<
   span: "DeleteUserAttributeProfile",
 }));
 
-export type DeleteUserConsentSigningKeyError = BadRequest | Forbidden | Auth0OpError;
+export type DeleteUserConsentSigningKeyError =
+  | BadRequest
+  | Forbidden
+  | ConsentSigningKeysNotEnabled
+  | Auth0OpError;
 /** Delete a consent signing key by key ID Remove a single consent signing key for a user by its key identifier (kid). The operation is idempotent and returns 204 whether or not the key existed. */
 export const deleteUserConsentSigningKey: API.OperationMethod<
   DeleteUserConsentSigningKeyRequest,
@@ -3936,9 +4769,9 @@ export const deleteUserConsentSigningKey: API.OperationMethod<
   DeleteUserConsentSigningKeyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<DeleteUserConsentSigningKeyRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteUserConsentSigningKeyResponse>,
-  errors: [BadRequest, Forbidden],
+  input: __S(2688, __c84, 0) as any as S.Schema<DeleteUserConsentSigningKeyRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteUserConsentSigningKeyResponse>,
+  errors: [BadRequest, Forbidden, ConsentSigningKeysNotEnabled],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -3954,8 +4787,8 @@ export const deleteVariation: API.OperationMethod<
   DeleteVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DeleteVariationRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteVariationResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<DeleteVariationRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteVariationResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3972,8 +4805,8 @@ export const deleteWorkloadIdentityIssuer: API.OperationMethod<
   DeleteWorkloadIdentityIssuerError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<DeleteWorkloadIdentityIssuerResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -3982,7 +4815,12 @@ export const deleteWorkloadIdentityIssuer: API.OperationMethod<
   span: "DeleteWorkloadIdentityIssuer",
 }));
 
-export type GetActionModuleError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetActionModuleError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ActionModuleNotFound
+  | Auth0OpError;
 /** Get a specific Actions Module by ID Retrieve details of a specific Actions Module by its unique identifier. */
 export const getActionModule: API.OperationMethod<
   GetActionModuleRequest,
@@ -3990,9 +4828,9 @@ export const getActionModule: API.OperationMethod<
   GetActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetActionModuleRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<GetActionModuleResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(2784, __c87, 0) as any as S.Schema<GetActionModuleRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<GetActionModuleResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, ActionModuleNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4000,43 +4838,73 @@ export const getActionModule: API.OperationMethod<
   span: "GetActionModule",
 }));
 
-export type GetActionModuleActionsError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetActionModuleActionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ActionModuleNotFound
+  | Auth0OpError;
 /** List all actions using an Actions Module Lists all actions that are using a specific Actions Module, showing which deployed action versions reference this Actions Module. */
-export const getActionModuleActions: API.OperationMethod<
+export const getActionModuleActions: API.PaginatedOperationMethod<
   GetActionModuleActionsRequest,
   GetActionModuleActionsResponseContent,
   GetActionModuleActionsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetActionModuleActionsRequest>,
-  output: __S(1575, __c49, 7) as any as S.Schema<GetActionModuleActionsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetActionModuleActions",
-}));
+  Auth0OpContext,
+  ActionModuleAction
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2816, __c88, 0) as any as S.Schema<GetActionModuleActionsRequest>,
+    output: __S(2823, __c88, 7) as any as S.Schema<GetActionModuleActionsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound, ActionModuleNotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetActionModuleActions",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      items: "actions",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateOffset,
+) as any;
 
 export type GetActionModulesError = BadRequest | Forbidden | Auth0OpError;
 /** List Actions Modules Retrieve a paginated list of all Actions Modules with optional filtering and totals. */
-export const getActionModules: API.OperationMethod<
+export const getActionModules: API.PaginatedOperationMethod<
   GetActionModulesRequest,
   GetActionModulesResponseContent,
   GetActionModulesError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetActionModulesRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<GetActionModulesResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetActionModules",
-}));
+  Auth0OpContext,
+  ActionModuleListItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2848, __c89, 0) as any as S.Schema<GetActionModulesRequest>,
+    output: __S(2851, __c89, 3) as any as S.Schema<GetActionModulesResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetActionModules",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      items: "modules",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateOffset,
+) as any;
 
-export type GetActionModuleVersionError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetActionModuleVersionError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ActionModuleNotFound
+  | Auth0OpError;
 /** Get a specific version of an Actions Module Retrieve the details of a specific, immutable version of an Actions Module. */
 export const getActionModuleVersion: API.OperationMethod<
   GetActionModuleVersionRequest,
@@ -4044,9 +4912,9 @@ export const getActionModuleVersion: API.OperationMethod<
   GetActionModuleVersionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetActionModuleVersionRequest>,
-  output: __S(3296, __c103, 0) as any as S.Schema<GetActionModuleVersionResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(2880, __c90, 0) as any as S.Schema<GetActionModuleVersionRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<GetActionModuleVersionResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, ActionModuleNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4054,25 +4922,40 @@ export const getActionModuleVersion: API.OperationMethod<
   span: "GetActionModuleVersion",
 }));
 
-export type GetActionModuleVersionsError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetActionModuleVersionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ActionModuleNotFound
+  | Auth0OpError;
 /** List all versions of an Actions Module List all published versions of a specific Actions Module. */
-export const getActionModuleVersions: API.OperationMethod<
+export const getActionModuleVersions: API.PaginatedOperationMethod<
   GetActionModuleVersionsRequest,
   GetActionModuleVersionsResponseContent,
   GetActionModuleVersionsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetActionModuleVersionsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<GetActionModuleVersionsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetActionModuleVersions",
-}));
+  Auth0OpContext,
+  ActionModuleVersion
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2912, __c91, 0) as any as S.Schema<GetActionModuleVersionsRequest>,
+    output: __S(2914, __c91, 2) as any as S.Schema<GetActionModuleVersionsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound, ActionModuleNotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetActionModuleVersions",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      items: "versions",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateOffset,
+) as any;
 
-export type GetAgentError = Forbidden | NotFound | Auth0OpError;
+export type GetAgentError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Get an agent Get an agent */
 export const getAgent: API.OperationMethod<
   GetAgentRequest,
@@ -4080,9 +4963,9 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
-  errors: [Forbidden, NotFound],
+  input: __S(2944, __c92, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<AgentResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4092,21 +4975,32 @@ export const getAgent: API.OperationMethod<
 
 export type GetAgentsError = BadRequest | Forbidden | Auth0OpError;
 /** Get agents Get agents */
-export const getAgents: API.OperationMethod<
+export const getAgents: API.PaginatedOperationMethod<
   GetAgentsRequest,
   ListAgentsResponseContent,
   GetAgentsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetAgentsRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<ListAgentsResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetAgents",
-}));
+  Auth0OpContext,
+  AgentResponseContent
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2976, __c93, 0) as any as S.Schema<GetAgentsRequest>,
+    output: __S(2978, __c93, 2) as any as S.Schema<ListAgentsResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetAgents",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "agents",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetAllKeysNetworkAclsError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Get all Network ACL keys Retrieve all keys used to verify HTTP Message Signatures on Network ACL rules, ordered by creation time descending. */
@@ -4116,8 +5010,8 @@ export const getAllKeysNetworkAcls: API.OperationMethod<
   GetAllKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetAllKeysNetworkAclsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<GetAllKeysNetworkAclsResponseContent>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetAllKeysNetworkAclsRequest>,
+  output: __S(3010, __c94, 2) as any as S.Schema<GetAllKeysNetworkAclsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4128,23 +5022,39 @@ export const getAllKeysNetworkAcls: API.OperationMethod<
 
 export type GetClientGrantsSearchError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Search client grants Search client grants using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an alternative to the standard GET /client-grants endpoint with better performance for complex queries. Results may not reflect recent updates immediately. */
-export const getClientGrantsSearch: API.OperationMethod<
+export const getClientGrantsSearch: API.PaginatedOperationMethod<
   GetClientGrantsSearchRequest,
   SearchClientGrantsResponseContent,
   GetClientGrantsSearchError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetClientGrantsSearchRequest>,
-  output: __S(1795, __c56, 3) as any as S.Schema<SearchClientGrantsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetClientGrantsSearch",
-}));
+  Auth0OpContext,
+  ClientGrantResponseContent
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3040, __c95, 0) as any as S.Schema<GetClientGrantsSearchRequest>,
+    output: __S(3043, __c95, 3) as any as S.Schema<SearchClientGrantsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetClientGrantsSearch",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "client_grants",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
-export type GetClientProfileError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetClientProfileError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ClientProfileNotFound
+  | Auth0OpError;
 /** Get a client profile Retrieve a single client profile by its identifier. Returns <code>404</code> if no profile with the given ID exists for the tenant. */
 export const getClientProfile: API.OperationMethod<
   GetClientProfileRequest,
@@ -4152,9 +5062,9 @@ export const getClientProfile: API.OperationMethod<
   GetClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetClientProfileRequest>,
-  output: __S(105, __c3, 9) as any as S.Schema<ClientProfile>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(3072, __c96, 0) as any as S.Schema<GetClientProfileRequest>,
+  output: __S(1129, __c35, 9) as any as S.Schema<ClientProfile>,
+  errors: [BadRequest, Forbidden, NotFound, ClientProfileNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4164,39 +5074,61 @@ export const getClientProfile: API.OperationMethod<
 
 export type GetClientProfilesError = BadRequest | Forbidden | Auth0OpError;
 /** List client profiles Retrieve a paginated list of client profiles for the tenant. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page. */
-export const getClientProfiles: API.OperationMethod<
+export const getClientProfiles: API.PaginatedOperationMethod<
   GetClientProfilesRequest,
   ListClientProfilesPaginatedResponseContent,
   GetClientProfilesError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetClientProfilesRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListClientProfilesPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetClientProfiles",
-}));
+  Auth0OpContext,
+  ClientProfile
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3104, __c97, 0) as any as S.Schema<GetClientProfilesRequest>,
+    output: __S(3106, __c97, 2) as any as S.Schema<ListClientProfilesPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetClientProfiles",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "client_profiles",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetClientsSearchError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Search clients using SCIM or Lucene filter syntax Search clients using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an alternative to the standard GET /clients endpoint with better performance for complex queries. Results may not reflect recent updates immediately. - This endpoint only supports `read:clients` and `read:client_summary` scopes. The `read:client_keys` and `read:client_credentials` scopes are not supported. - The following fields are never returned by this endpoint: - `client_secret` - `encryption_key` - `signing_keys` - `owners` - `addons` */
-export const getClientsSearch: API.OperationMethod<
+export const getClientsSearch: API.PaginatedOperationMethod<
   GetClientsSearchRequest,
   SearchClientsResponseContent,
   GetClientsSearchError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetClientsSearchRequest>,
-  output: __S(1929, __c60, 9) as any as S.Schema<SearchClientsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetClientsSearch",
-}));
+  Auth0OpContext,
+  ClientSearchResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3136, __c98, 0) as any as S.Schema<GetClientsSearchRequest>,
+    output: __S(3174, __c99, 6) as any as S.Schema<SearchClientsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetClientsSearch",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "clients",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetExperimentError = Forbidden | NotFound | Auth0OpError;
 /** Get an experiment by ID. Retrieve a single experiment with its allocations by ID. */
@@ -4206,8 +5138,8 @@ export const getExperiment: API.OperationMethod<
   GetExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetExperimentRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<GetExperimentResponseContent>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetExperimentRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<GetExperimentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4218,21 +5150,32 @@ export const getExperiment: API.OperationMethod<
 
 export type GetExperimentsError = BadRequest | Forbidden | Auth0OpError;
 /** List experiments for the tenant. Retrieve a paginated list of experiments for the tenant, with optional filters. */
-export const getExperiments: API.OperationMethod<
+export const getExperiments: API.PaginatedOperationMethod<
   GetExperimentsRequest,
   ListExperimentsResponseContent,
   GetExperimentsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetExperimentsRequest>,
-  output: __S(2050, __c64, 2) as any as S.Schema<ListExperimentsResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetExperiments",
-}));
+  Auth0OpContext,
+  ExperimentListItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3296, __c103, 0) as any as S.Schema<GetExperimentsRequest>,
+    output: __S(3298, __c103, 2) as any as S.Schema<ListExperimentsResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetExperiments",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "experiments",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetFeatureFlagError = Forbidden | NotFound | Auth0OpError;
 /** Get a feature flag by ID. Retrieve a single feature flag by its ID. */
@@ -4242,8 +5185,8 @@ export const getFeatureFlag: API.OperationMethod<
   GetFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetFeatureFlagRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<GetFeatureFlagResponseContent>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GetFeatureFlagRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<GetFeatureFlagResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4254,21 +5197,32 @@ export const getFeatureFlag: API.OperationMethod<
 
 export type GetFeatureFlagsError = BadRequest | Forbidden | Auth0OpError;
 /** List feature flags for the tenant. Retrieve a paginated list of feature flags for the tenant. */
-export const getFeatureFlags: API.OperationMethod<
+export const getFeatureFlags: API.PaginatedOperationMethod<
   GetFeatureFlagsRequest,
   ListFeatureFlagsResponseContent,
   GetFeatureFlagsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetFeatureFlagsRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ListFeatureFlagsResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFeatureFlags",
-}));
+  Auth0OpContext,
+  FeatureFlag
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3360, __c105, 0) as any as S.Schema<GetFeatureFlagsRequest>,
+    output: __S(3362, __c105, 2) as any as S.Schema<ListFeatureFlagsResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetFeatureFlags",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "feature_flags",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetKeysNetworkAclsError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Get a Network ACL Key Retrieve a specific key used to verify HTTP Message Signatures on Network ACL rules. */
@@ -4278,8 +5232,8 @@ export const getKeysNetworkAcls: API.OperationMethod<
   GetKeysNetworkAclsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetKeysNetworkAclsRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<NetworkAclKey>,
+  input: __S(3392, __c106, 0) as any as S.Schema<GetKeysNetworkAclsRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<NetworkAclKey>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4288,7 +5242,49 @@ export const getKeysNetworkAcls: API.OperationMethod<
   span: "GetKeysNetworkAcls",
 }));
 
-export type GetOrganizationClientError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetMetricStreamError = Forbidden | NotFound | Auth0OpError;
+/** Get a metric stream by ID Retrieve details about a single metric stream specified by ID. */
+export const getMetricStream: API.OperationMethod<
+  GetMetricStreamRequest,
+  GetMetricStreamResponse,
+  GetMetricStreamError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3424, __c107, 0) as any as S.Schema<GetMetricStreamRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<GetMetricStreamResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMetricStream",
+}));
+
+export type GetMetricStreamsError = BadRequest | Forbidden | Auth0OpError;
+/** Get metric streams Retrieve a list of metric streams available in your tenant. */
+export const getMetricStreams: API.OperationMethod<
+  GetMetricStreamsRequest,
+  ListMetricStreamsResponseContent,
+  GetMetricStreamsError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3456, __c108, 0) as any as S.Schema<GetMetricStreamsRequest>,
+  output: __S(3458, __c108, 2) as any as S.Schema<ListMetricStreamsResponseContent>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMetricStreams",
+}));
+
+export type GetOrganizationClientError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | OrganizationNotFound
+  | OrganizationClientNotFound
+  | Auth0OpError;
 /** Get an organization client association Get a specific client association for an organization. */
 export const getOrganizationClient: API.OperationMethod<
   GetOrganizationClientRequest,
@@ -4296,9 +5292,9 @@ export const getOrganizationClient: API.OperationMethod<
   GetOrganizationClientError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetOrganizationClientRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GetOrganizationClientResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(3488, __c109, 0) as any as S.Schema<GetOrganizationClientRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<GetOrganizationClientResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, OrganizationNotFound, OrganizationClientNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4306,23 +5302,39 @@ export const getOrganizationClient: API.OperationMethod<
   span: "GetOrganizationClient",
 }));
 
-export type GetOrganizationClientsError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetOrganizationClientsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | OrganizationNotFound
+  | Auth0OpError;
 /** List organization client associations List all clients associated with an organization, using checkpoint pagination. <ul> <li> <b>Note</b>: The first time you call this endpoint, omit the <code>from</code> parameter. If there are more results, a <code>next</code> value is included in the response. You can use this for subsequent API calls. When <code>next</code> is no longer included in the response, no further results are remaining. </li> </ul> */
-export const getOrganizationClients: API.OperationMethod<
+export const getOrganizationClients: API.PaginatedOperationMethod<
   GetOrganizationClientsRequest,
   ListOrganizationClientsResponseContent,
   GetOrganizationClientsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetOrganizationClientsRequest>,
-  output: __S(2209, __c69, 1) as any as S.Schema<ListOrganizationClientsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrganizationClients",
-}));
+  Auth0OpContext,
+  OrganizationClient
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3520, __c110, 0) as any as S.Schema<GetOrganizationClientsRequest>,
+    output: __S(3521, __c110, 1) as any as S.Schema<ListOrganizationClientsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound, OrganizationNotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetOrganizationClients",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "clients",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetOrganizationConnectionError = Forbidden | NotFound | Auth0OpError;
 /** Get a specific connection associated with an organization */
@@ -4332,8 +5344,8 @@ export const getOrganizationConnection: API.OperationMethod<
   GetOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetOrganizationConnectionRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<GetOrganizationAllConnectionResponseContent>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetOrganizationConnectionRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<GetOrganizationAllConnectionResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4344,56 +5356,162 @@ export const getOrganizationConnection: API.OperationMethod<
 
 export type GetOrganizationConnectionsError = BadRequest | Forbidden | Auth0OpError;
 /** Get connections associated with an organization */
-export const getOrganizationConnections: API.OperationMethod<
+export const getOrganizationConnections: API.PaginatedOperationMethod<
   GetOrganizationConnectionsRequest,
   GetOrganizationConnectionsResponse,
   GetOrganizationConnectionsError,
   Auth0OpContext
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3584, __c112, 0) as any as S.Schema<GetOrganizationConnectionsRequest>,
+    output: __S(3585, __c112, 1) as any as S.Schema<GetOrganizationConnectionsResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetOrganizationConnections",
+    pagination: { mode: "page", inputToken: "page", items: "body", pageSize: "per_page" } as const,
+  }),
+  paginateOffset,
+);
+
+export type GetOrganizationOrganizationTemplatesError = Forbidden | NotFound | Auth0OpError;
+/** Get organization template for organization Retrieve the organization template assigned to a specific organization. Returns the template object if one is explicitly assigned, or a 404 if no template is assigned. */
+export const getOrganizationOrganizationTemplates: API.OperationMethod<
+  GetOrganizationOrganizationTemplatesRequest,
+  OrganizationTemplate,
+  GetOrganizationOrganizationTemplatesError,
+  Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetOrganizationConnectionsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<GetOrganizationConnectionsResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetOrganizationOrganizationTemplatesRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<OrganizationTemplate>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganizationOrganizationTemplates",
+}));
+
+export type GetOrganizationRoleGroupsError = BadRequest | Forbidden | NotFound | Auth0OpError;
+/** List the groups assigned to a role in the context of an organization Retrieve the list of groups assigned to a role in the context of an organization. */
+export const getOrganizationRoleGroups: API.PaginatedOperationMethod<
+  GetOrganizationRoleGroupsRequest,
+  ListOrganizationRoleGroupsResponseContent,
+  GetOrganizationRoleGroupsError,
+  Auth0OpContext,
+  RoleGroup
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3648, __c114, 0) as any as S.Schema<GetOrganizationRoleGroupsRequest>,
+    output: __S(3651, __c114, 3) as any as S.Schema<ListOrganizationRoleGroupsResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetOrganizationRoleGroups",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "groups",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type GetOrganizationRoleMembersError = BadRequest | Forbidden | NotFound | Auth0OpError;
+/** List the members assigned to a role in the context of an organization List the organization members assigned a specific role within the context of an organization. <ul> <li> <b>Note</b>: Returns only members with direct role assignments. For groups assigned to this role within the organization, use <code>GET /api/v2/organizations/{organization_id}/roles/{role_id}/groups</code>. </li> </ul> */
+export const getOrganizationRoleMembers: API.PaginatedOperationMethod<
+  GetOrganizationRoleMembersRequest,
+  ListOrganizationRoleMembersResponseContent,
+  GetOrganizationRoleMembersError,
+  Auth0OpContext,
+  RoleMember
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3680, __c115, 0) as any as S.Schema<GetOrganizationRoleMembersRequest>,
+    output: __S(3683, __c115, 3) as any as S.Schema<ListOrganizationRoleMembersResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetOrganizationRoleMembers",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "members",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type GetOrganizationTemplateError = Forbidden | NotFound | Auth0OpError;
+/** Get organization template Retrieve details about a single Organization Template specified by ID. */
+export const getOrganizationTemplate: API.OperationMethod<
+  GetOrganizationTemplateRequest,
+  OrganizationTemplate,
+  GetOrganizationTemplateError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3712, __c116, 0) as any as S.Schema<GetOrganizationTemplateRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<OrganizationTemplate>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganizationTemplate",
+}));
+
+export type GetOrganizationTemplateOrganizationsError = BadRequest | Forbidden | Auth0OpError;
+/** Get organizations assigned to a template Retrieve a list of organizations assigned to an Organization Template. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order. */
+export const getOrganizationTemplateOrganizations: API.OperationMethod<
+  GetOrganizationTemplateOrganizationsRequest,
+  ListTemplateOrganizationsPaginatedResponseContent,
+  GetOrganizationTemplateOrganizationsError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3744, __c117, 0) as any as S.Schema<GetOrganizationTemplateOrganizationsRequest>,
+  output: __S(
+    3745,
+    __c117,
+    1,
+  ) as any as S.Schema<ListTemplateOrganizationsPaginatedResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetOrganizationConnections",
+  span: "GetOrganizationTemplateOrganizations",
 }));
 
-export type GetOrganizationRoleGroupsError = BadRequest | Forbidden | NotFound | Auth0OpError;
-/** List the groups assigned to a role in the context of an organization Retrieve the list of groups assigned to a role in the context of an organization. */
-export const getOrganizationRoleGroups: API.OperationMethod<
-  GetOrganizationRoleGroupsRequest,
-  ListOrganizationRoleGroupsResponseContent,
-  GetOrganizationRoleGroupsError,
+export type GetOrganizationTemplatesError = BadRequest | Forbidden | Auth0OpError;
+/** Get organization templates Retrieve a list of Organization Templates. This endpoint supports Checkpoint pagination. Results are returned in a stable order, sorted by their identifier (`id`) in ascending order. */
+export const getOrganizationTemplates: API.OperationMethod<
+  GetOrganizationTemplatesRequest,
+  ListOrganizationTemplatesPaginatedResponseContent,
+  GetOrganizationTemplatesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetOrganizationRoleGroupsRequest>,
-  output: __S(2307, __c72, 3) as any as S.Schema<ListOrganizationRoleGroupsResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(3776, __c118, 0) as any as S.Schema<GetOrganizationTemplatesRequest>,
+  output: __S(
+    3778,
+    __c118,
+    2,
+  ) as any as S.Schema<ListOrganizationTemplatesPaginatedResponseContent>,
+  errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetOrganizationRoleGroups",
-}));
-
-export type GetOrganizationRoleMembersError = BadRequest | Forbidden | NotFound | Auth0OpError;
-/** List the members assigned to a role in the context of an organization List the organization members assigned a specific role within the context of an organization. <ul> <li> <b>Note</b>: Returns only members with direct role assignments. For groups assigned to this role within the organization, use <code>GET /api/v2/organizations/{organization_id}/roles/{role_id}/groups</code>. </li> </ul> */
-export const getOrganizationRoleMembers: API.OperationMethod<
-  GetOrganizationRoleMembersRequest,
-  ListOrganizationRoleMembersResponseContent,
-  GetOrganizationRoleMembersError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetOrganizationRoleMembersRequest>,
-  output: __S(2339, __c73, 3) as any as S.Schema<ListOrganizationRoleMembersResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOrganizationRoleMembers",
+  span: "GetOrganizationTemplates",
 }));
 
 export type GetPortalError = BadRequest | Forbidden | NotFound | Auth0OpError;
@@ -4404,8 +5522,8 @@ export const getPortal: API.OperationMethod<
   GetPortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetPortalRequest>,
-  output: __S(617, __c19, 9) as any as S.Schema<Portal>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetPortalRequest>,
+  output: __S(1833, __c57, 9) as any as S.Schema<Portal>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4416,23 +5534,34 @@ export const getPortal: API.OperationMethod<
 
 export type GetRateLimitPoliciesError = BadRequest | Forbidden | Auth0OpError;
 /** Get rate limit policies */
-export const getRateLimitPolicies: API.OperationMethod<
+export const getRateLimitPolicies: API.PaginatedOperationMethod<
   GetRateLimitPoliciesRequest,
   ListRateLimitPoliciesPaginatedResponseContent,
   GetRateLimitPoliciesError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetRateLimitPoliciesRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<ListRateLimitPoliciesPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetRateLimitPolicies",
-}));
+  Auth0OpContext,
+  RateLimitPolicy
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3840, __c120, 0) as any as S.Schema<GetRateLimitPoliciesRequest>,
+    output: __S(3842, __c120, 2) as any as S.Schema<ListRateLimitPoliciesPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetRateLimitPolicies",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "rate_limit_policies",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
-export type GetRateLimitPolicyError = Forbidden | NotFound | Auth0OpError;
+export type GetRateLimitPolicyError = Forbidden | NotFound | RateLimitPolicyNotFound | Auth0OpError;
 /** Get a rate limit policy */
 export const getRateLimitPolicy: API.OperationMethod<
   GetRateLimitPolicyRequest,
@@ -4440,9 +5569,9 @@ export const getRateLimitPolicy: API.OperationMethod<
   GetRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetRateLimitPolicyRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<GetRateLimitPolicyResponseContent>,
-  errors: [Forbidden, NotFound],
+  input: __S(3872, __c121, 0) as any as S.Schema<GetRateLimitPolicyRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<GetRateLimitPolicyResponseContent>,
+  errors: [Forbidden, NotFound, RateLimitPolicyNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4452,57 +5581,90 @@ export const getRateLimitPolicy: API.OperationMethod<
 
 export type GetRefreshTokensError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Get refresh tokens Retrieve a paginated list of refresh tokens for a specific user, with optional filtering by client ID. Results are sorted by credential_id ascending. */
-export const getRefreshTokens: API.OperationMethod<
+export const getRefreshTokens: API.PaginatedOperationMethod<
   GetRefreshTokensRequest,
   GetRefreshTokensPaginatedResponseContent,
   GetRefreshTokensError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetRefreshTokensRequest>,
-  output: __S(2598, __c81, 6) as any as S.Schema<GetRefreshTokensPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetRefreshTokens",
-}));
+  Auth0OpContext,
+  RefreshTokenResponseContent
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3904, __c122, 0) as any as S.Schema<GetRefreshTokensRequest>,
+    output: __S(3910, __c122, 6) as any as S.Schema<GetRefreshTokensPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetRefreshTokens",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "refresh_tokens",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetResourceServersSearchError = BadRequest | Forbidden | NotFound | Auth0OpError;
 /** Search resource servers Search resource servers using SCIM or Lucene filter syntax with low-latency, eventually consistent results. Use the parser parameter to specify "scim" or "lucene" syntax (default: "lucene"). This endpoint provides an alternative to the standard GET /resource-servers endpoint with better performance for complex queries. Results may not reflect recent updates immediately. The `signing_secret` field is not supported by this endpoint. */
-export const getResourceServersSearch: API.OperationMethod<
+export const getResourceServersSearch: API.PaginatedOperationMethod<
   GetResourceServersSearchRequest,
   SearchResourceServersResponseContent,
   GetResourceServersSearchError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetResourceServersSearchRequest>,
-  output: __S(2640, __c82, 16) as any as S.Schema<SearchResourceServersResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetResourceServersSearch",
-}));
+  Auth0OpContext,
+  ResourceServerSearchResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3936, __c123, 0) as any as S.Schema<GetResourceServersSearchRequest>,
+    output: __S(3952, __c123, 16) as any as S.Schema<SearchResourceServersResponseContent>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetResourceServersSearch",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "resource_servers",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetSearchError = BadRequest | Forbidden | Auth0OpError;
 /** Search organizations Retrieve details of organizations matching a search criteria. It is possible to: - Specify a search criteria for organizations - Search via `name` - Search via `display_name` - Substring matching (`contains` and `ends-with`) requires at least 3 characters - Use wildcards The `q` query parameter can be used to get organizations that match the specified criteria on `name` OR `display_name`. This endpoint supports SCIM or Lucene filter syntax with low-latency, cursor-based pagination. Use the `parser` parameter to specify "scim" or "lucene" syntax (default: "lucene"). Results are eventually consistent and may not reflect recent updates immediately. **Sortable fields:** `name`, `display_name`, `created_at` (ascending only). Defaults to insertion order (oldest first). */
-export const getSearch: API.OperationMethod<
+export const getSearch: API.PaginatedOperationMethod<
   GetSearchRequest,
   SearchOrganizationsPaginatedResponseContent,
   GetSearchError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetSearchRequest>,
-  output: __S(2661, __c83, 5) as any as S.Schema<SearchOrganizationsPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSearch",
-}));
+  Auth0OpContext,
+  SearchOrganization
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3968, __c124, 0) as any as S.Schema<GetSearchRequest>,
+    output: __S(3973, __c124, 5) as any as S.Schema<SearchOrganizationsPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetSearch",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "organizations",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetSegmentError = Forbidden | NotFound | Auth0OpError;
 /** Get a segment by ID. Retrieve a single segment by its ID. */
@@ -4512,8 +5674,8 @@ export const getSegment: API.OperationMethod<
   GetSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetSegmentRequest>,
-  output: __S(771, __c24, 3) as any as S.Schema<GetSegmentResponseContent>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetSegmentRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<GetSegmentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4524,21 +5686,32 @@ export const getSegment: API.OperationMethod<
 
 export type GetSegmentsError = BadRequest | Forbidden | Auth0OpError;
 /** List segments for the tenant. Retrieve a paginated list of segments for the tenant. */
-export const getSegments: API.OperationMethod<
+export const getSegments: API.PaginatedOperationMethod<
   GetSegmentsRequest,
   ListSegmentsResponseContent,
   GetSegmentsError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetSegmentsRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<ListSegmentsResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSegments",
-}));
+  Auth0OpContext,
+  Segment
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4032, __c126, 0) as any as S.Schema<GetSegmentsRequest>,
+    output: __S(4034, __c126, 2) as any as S.Schema<ListSegmentsResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetSegments",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "segments",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetSupplementalSignalsError = Forbidden | NotFound | Auth0OpError;
 /** Get the supplemental signals configuration for a tenant Get the supplemental signals configuration for a tenant. */
@@ -4548,8 +5721,8 @@ export const getSupplementalSignals: API.OperationMethod<
   GetSupplementalSignalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<GetSupplementalSignalsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GetSupplementalSignalsResponseContent>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetSupplementalSignalsRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<GetSupplementalSignalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4558,7 +5731,11 @@ export const getSupplementalSignals: API.OperationMethod<
   span: "GetSupplementalSignals",
 }));
 
-export type GetUserAttributeProfileError = Forbidden | NotFound | Auth0OpError;
+export type GetUserAttributeProfileError =
+  | Forbidden
+  | NotFound
+  | UserAttributeProfileNotFound
+  | Auth0OpError;
 /** Get User Attribute Profile Retrieve details about a single User Attribute Profile specified by ID. */
 export const getUserAttributeProfile: API.OperationMethod<
   GetUserAttributeProfileRequest,
@@ -4566,9 +5743,9 @@ export const getUserAttributeProfile: API.OperationMethod<
   GetUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetUserAttributeProfileRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetUserAttributeProfileResponseContent>,
-  errors: [Forbidden, NotFound],
+  input: __S(4128, __c129, 0) as any as S.Schema<GetUserAttributeProfileRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<GetUserAttributeProfileResponseContent>,
+  errors: [Forbidden, NotFound, UserAttributeProfileNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4578,21 +5755,36 @@ export const getUserAttributeProfile: API.OperationMethod<
 
 export type GetUserAttributeProfilesError = BadRequest | Forbidden | Auth0OpError;
 /** Get User Attribute Profiles Retrieve a list of User Attribute Profiles. This endpoint supports Checkpoint pagination. */
-export const getUserAttributeProfiles: API.OperationMethod<
+export const getUserAttributeProfiles: API.PaginatedOperationMethod<
   GetUserAttributeProfilesRequest,
   ListUserAttributeProfilesPaginatedResponseContent,
   GetUserAttributeProfilesError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetUserAttributeProfilesRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<ListUserAttributeProfilesPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUserAttributeProfiles",
-}));
+  Auth0OpContext,
+  UserAttributeProfile
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4160, __c130, 0) as any as S.Schema<GetUserAttributeProfilesRequest>,
+    output: __S(
+      4162,
+      __c130,
+      2,
+    ) as any as S.Schema<ListUserAttributeProfilesPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetUserAttributeProfiles",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "user_attribute_profiles",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetUserAttributeProfileTemplateError = Forbidden | NotFound | Auth0OpError;
 /** Get User Attribute Profile Template Retrieve a User Attribute Profile Template. */
@@ -4602,8 +5794,8 @@ export const getUserAttributeProfileTemplate: API.OperationMethod<
   GetUserAttributeProfileTemplateError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetUserAttributeProfileTemplateRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<GetUserAttributeProfileTemplateResponseContent>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetUserAttributeProfileTemplateRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<GetUserAttributeProfileTemplateResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4620,8 +5812,8 @@ export const getUserAttributeProfileTemplates: API.OperationMethod<
   GetUserAttributeProfileTemplatesError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetUserAttributeProfileTemplatesRequest>,
-  output: __S(2978, __c93, 2) as any as S.Schema<ListUserAttributeProfileTemplateResponseContent>,
+  input: __S(4256, __c133, 0) as any as S.Schema<GetUserAttributeProfileTemplatesRequest>,
+  output: __S(4258, __c133, 2) as any as S.Schema<ListUserAttributeProfileTemplateResponseContent>,
   errors: [Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4630,7 +5822,12 @@ export const getUserAttributeProfileTemplates: API.OperationMethod<
   span: "GetUserAttributeProfileTemplates",
 }));
 
-export type GetUserConsentSigningKeyError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type GetUserConsentSigningKeyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ConsentSigningKeysNotEnabled
+  | Auth0OpError;
 /** Get a consent signing key by key ID Retrieve a single consent signing key for a user by its key identifier (kid). Returns 404 if the key does not exist. */
 export const getUserConsentSigningKey: API.OperationMethod<
   GetUserConsentSigningKeyRequest,
@@ -4638,9 +5835,9 @@ export const getUserConsentSigningKey: API.OperationMethod<
   GetUserConsentSigningKeyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetUserConsentSigningKeyRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<ConsentSigningKey>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(4288, __c134, 0) as any as S.Schema<GetUserConsentSigningKeyRequest>,
+  output: __S(4320, __c135, 0) as any as S.Schema<ConsentSigningKey>,
+  errors: [BadRequest, Forbidden, NotFound, ConsentSigningKeysNotEnabled],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4648,7 +5845,11 @@ export const getUserConsentSigningKey: API.OperationMethod<
   span: "GetUserConsentSigningKey",
 }));
 
-export type GetUserConsentSigningKeysError = BadRequest | Forbidden | Auth0OpError;
+export type GetUserConsentSigningKeysError =
+  | BadRequest
+  | Forbidden
+  | ConsentSigningKeysNotEnabled
+  | Auth0OpError;
 /** Get consent signing keys for a user Retrieve all consent signing keys registered for a user. Returns an empty `keys` array when the user has no keys registered. */
 export const getUserConsentSigningKeys: API.OperationMethod<
   GetUserConsentSigningKeysRequest,
@@ -4656,9 +5857,9 @@ export const getUserConsentSigningKeys: API.OperationMethod<
   GetUserConsentSigningKeysError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetUserConsentSigningKeysRequest>,
-  output: __S(3074, __c96, 2) as any as S.Schema<ListUserConsentSigningKeysResponseContent>,
-  errors: [BadRequest, Forbidden],
+  input: __S(4352, __c136, 0) as any as S.Schema<GetUserConsentSigningKeysRequest>,
+  output: __S(4354, __c136, 2) as any as S.Schema<ListUserConsentSigningKeysResponseContent>,
+  errors: [BadRequest, Forbidden, ConsentSigningKeysNotEnabled],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4674,8 +5875,8 @@ export const getVariation: API.OperationMethod<
   GetVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetVariationRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<GetVariationResponseContent>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetVariationRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<GetVariationResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4692,8 +5893,8 @@ export const getVariations: API.OperationMethod<
   GetVariationsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetVariationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<ListVariationsResponseContent>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetVariationsRequest>,
+  output: __S(4418, __c138, 2) as any as S.Schema<ListVariationsResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4710,8 +5911,8 @@ export const getWorkloadIdentityIssuer: API.OperationMethod<
   GetWorkloadIdentityIssuerError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetWorkloadIdentityIssuerRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetWorkloadIdentityIssuerRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<WorkloadIdentityIssuer>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4722,25 +5923,36 @@ export const getWorkloadIdentityIssuer: API.OperationMethod<
 
 export type GetWorkloadIdentityIssuersError = BadRequest | Forbidden | Auth0OpError;
 /** List workload identity issuers List the tenant's workload identity issuers, newest first by <code>created_at</code>. Uses checkpoint pagination: pass the <code>next</code> cursor from a previous response as the <code>from</code> query parameter to retrieve the following page. */
-export const getWorkloadIdentityIssuers: API.OperationMethod<
+export const getWorkloadIdentityIssuers: API.PaginatedOperationMethod<
   GetWorkloadIdentityIssuersRequest,
   ListWorkloadIdentityIssuersPaginatedResponseContent,
   GetWorkloadIdentityIssuersError,
-  Auth0OpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetWorkloadIdentityIssuersRequest>,
-  output: __S(
-    3202,
-    __c100,
-    2,
-  ) as any as S.Schema<ListWorkloadIdentityIssuersPaginatedResponseContent>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: Auth0ServiceErrors,
-  protocol: Auth0Protocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetWorkloadIdentityIssuers",
-}));
+  Auth0OpContext,
+  WorkloadIdentityIssuer
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(32, __c1, 0) as any as S.Schema<GetWorkloadIdentityIssuersRequest>,
+    output: __S(
+      34,
+      __c1,
+      2,
+    ) as any as S.Schema<ListWorkloadIdentityIssuersPaginatedResponseContent>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: Auth0ServiceErrors,
+    protocol: Auth0Protocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetWorkloadIdentityIssuers",
+    pagination: {
+      mode: "cursor",
+      inputToken: "from",
+      outputToken: "next",
+      items: "workload_identity_issuers",
+      pageSize: "take",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListPortalsError = Forbidden | NotFound | Auth0OpError;
 /** Retrieve all portals */
@@ -4750,14 +5962,32 @@ export const listPortals: API.OperationMethod<
   ListPortalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ListPortalsRequest>,
-  output: __S(3235, __c101, 3) as any as S.Schema<ListPortalsResponseContent>,
+  input: __S(64, __c2, 0) as any as S.Schema<ListPortalsRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<ListPortalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPortals",
+}));
+
+export type PutOrganizationOrganizationTemplateError = BadRequest | Forbidden | Auth0OpError;
+/** Assign an organization template to an organization Assign an Organization Template to an organization. */
+export const putOrganizationOrganizationTemplate: API.OperationMethod<
+  PutOrganizationOrganizationTemplateRequest,
+  PutOrganizationOrganizationTemplateResponse,
+  PutOrganizationOrganizationTemplateError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<PutOrganizationOrganizationTemplateRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<PutOrganizationOrganizationTemplateResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutOrganizationOrganizationTemplate",
 }));
 
 export type RevokeRefreshTokensError = BadRequest | Forbidden | Auth0OpError;
@@ -4768,8 +5998,8 @@ export const revokeRefreshTokens: API.OperationMethod<
   RevokeRefreshTokensError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<RevokeRefreshTokensRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<RevokeRefreshTokensResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<RevokeRefreshTokensRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<RevokeRefreshTokensResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4778,7 +6008,13 @@ export const revokeRefreshTokens: API.OperationMethod<
   span: "RevokeRefreshTokens",
 }));
 
-export type UpdateActionModuleError = BadRequest | Forbidden | NotFound | Conflict | Auth0OpError;
+export type UpdateActionModuleError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | ActionModuleNotFound
+  | Auth0OpError;
 /** Update a specific Actions Module Update properties of an existing Actions Module, such as code, dependencies, or secrets. */
 export const updateActionModule: API.OperationMethod<
   UpdateActionModuleRequest,
@@ -4786,9 +6022,9 @@ export const updateActionModule: API.OperationMethod<
   UpdateActionModuleError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateActionModuleRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<UpdateActionModuleResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(160, __c5, 0) as any as S.Schema<UpdateActionModuleRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<UpdateActionModuleResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, ActionModuleNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4804,8 +6040,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<AgentResponseContent>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<AgentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4814,7 +6050,12 @@ export const updateAgent: API.OperationMethod<
   span: "UpdateAgent",
 }));
 
-export type UpdateClientProfileError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type UpdateClientProfileError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | ClientProfileNotFound
+  | Auth0OpError;
 /** Update a client profile Update a client profile. Supports partial updates at the top level (JSON Merge Patch); omitted top-level fields remain unchanged. Nested objects such as <code>client_configuration</code> must be supplied in full. */
 export const updateClientProfile: API.OperationMethod<
   UpdateClientProfileRequest,
@@ -4822,9 +6063,9 @@ export const updateClientProfile: API.OperationMethod<
   UpdateClientProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateClientProfileRequest>,
-  output: __S(105, __c3, 9) as any as S.Schema<ClientProfile>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateClientProfileRequest>,
+  output: __S(1129, __c35, 9) as any as S.Schema<ClientProfile>,
+  errors: [BadRequest, Forbidden, NotFound, ClientProfileNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4846,8 +6087,8 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<UpdateExperimentRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<UpdateExperimentResponseContent>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdateExperimentRequest>,
+  output: __S(1251, __c39, 3) as any as S.Schema<UpdateExperimentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4864,8 +6105,8 @@ export const updateFeatureFlag: API.OperationMethod<
   UpdateFeatureFlagError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<UpdateFeatureFlagResponseContent>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<UpdateFeatureFlagResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4874,7 +6115,31 @@ export const updateFeatureFlag: API.OperationMethod<
   span: "UpdateFeatureFlag",
 }));
 
-export type UpdateOrganizationClientError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type UpdateMetricStreamError = BadRequest | Forbidden | NotFound | Conflict | Auth0OpError;
+/** Update a metric stream Update a metric stream specified by ID. The request body must contain the updated properties of the metric stream. */
+export const updateMetricStream: API.OperationMethod<
+  UpdateMetricStreamRequest,
+  UpdateMetricStreamResponse,
+  UpdateMetricStreamError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(322, __c10, 2) as any as S.Schema<UpdateMetricStreamRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<UpdateMetricStreamResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateMetricStream",
+}));
+
+export type UpdateOrganizationClientError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | OrganizationNotFound
+  | OrganizationClientNotFound
+  | Auth0OpError;
 /** Update an organization client association Update an organization client association. */
 export const updateOrganizationClient: API.OperationMethod<
   UpdateOrganizationClientRequest,
@@ -4882,9 +6147,9 @@ export const updateOrganizationClient: API.OperationMethod<
   UpdateOrganizationClientError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateOrganizationClientRequest>,
-  output: __S(3521, __c110, 1) as any as S.Schema<UpdateOrganizationClientResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateOrganizationClientRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<UpdateOrganizationClientResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, OrganizationNotFound, OrganizationClientNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4900,14 +6165,37 @@ export const updateOrganizationConnection: API.OperationMethod<
   UpdateOrganizationConnectionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateOrganizationConnectionRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<UpdateOrganizationAllConnectionResponseContent>,
+  input: __S(384, __c12, 0) as any as S.Schema<UpdateOrganizationConnectionRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<UpdateOrganizationAllConnectionResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOrganizationConnection",
+}));
+
+export type UpdateOrganizationTemplateError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | Auth0OpError;
+/** Modify an organization template Update the details of a specific Organization Template. */
+export const updateOrganizationTemplate: API.OperationMethod<
+  UpdateOrganizationTemplateRequest,
+  OrganizationTemplate,
+  UpdateOrganizationTemplateError,
+  Auth0OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<UpdateOrganizationTemplateRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<OrganizationTemplate>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: Auth0ServiceErrors,
+  protocol: Auth0Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOrganizationTemplate",
 }));
 
 export type UpdatePortalError = BadRequest | Forbidden | NotFound | Conflict | Auth0OpError;
@@ -4918,8 +6206,8 @@ export const updatePortal: API.OperationMethod<
   UpdatePortalError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdatePortalRequest>,
-  output: __S(617, __c19, 9) as any as S.Schema<Portal>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpdatePortalRequest>,
+  output: __S(1833, __c57, 9) as any as S.Schema<Portal>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4928,7 +6216,12 @@ export const updatePortal: API.OperationMethod<
   span: "UpdatePortal",
 }));
 
-export type UpdateRateLimitPolicyError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type UpdateRateLimitPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RateLimitPolicyNotFound
+  | Auth0OpError;
 /** Update a rate limit policy */
 export const updateRateLimitPolicy: API.OperationMethod<
   UpdateRateLimitPolicyRequest,
@@ -4936,9 +6229,9 @@ export const updateRateLimitPolicy: API.OperationMethod<
   UpdateRateLimitPolicyError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UpdateRateLimitPolicyRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<UpdateRateLimitPolicyResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateRateLimitPolicyRequest>,
+  output: __S(1888, __c59, 0) as any as S.Schema<UpdateRateLimitPolicyResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, RateLimitPolicyNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -4960,8 +6253,8 @@ export const updateSegment: API.OperationMethod<
   UpdateSegmentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<UpdateSegmentRequest>,
-  output: __S(771, __c24, 3) as any as S.Schema<UpdateSegmentResponseContent>,
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateSegmentRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<UpdateSegmentResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4978,8 +6271,8 @@ export const updateSupplementalSignals: API.OperationMethod<
   UpdateSupplementalSignalsError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<UpdateSupplementalSignalsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<PatchSupplementalSignalsResponseContent>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateSupplementalSignalsRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<PatchSupplementalSignalsResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -4988,7 +6281,12 @@ export const updateSupplementalSignals: API.OperationMethod<
   span: "UpdateSupplementalSignals",
 }));
 
-export type UpdateUserAttributeProfileError = BadRequest | Forbidden | NotFound | Auth0OpError;
+export type UpdateUserAttributeProfileError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UserAttributeProfileNotFound
+  | Auth0OpError;
 /** Modify a user attribute profile Update the details of a specific User attribute profile, such as name, user_id and user_attributes. */
 export const updateUserAttributeProfile: API.OperationMethod<
   UpdateUserAttributeProfileRequest,
@@ -4996,9 +6294,9 @@ export const updateUserAttributeProfile: API.OperationMethod<
   UpdateUserAttributeProfileError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<UpdateUserAttributeProfileRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<UpdateUserAttributeProfileResponseContent>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateUserAttributeProfileRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<UpdateUserAttributeProfileResponseContent>,
+  errors: [BadRequest, Forbidden, NotFound, UserAttributeProfileNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
   retry: Retry.Retry,
@@ -5014,8 +6312,8 @@ export const updateVariation: API.OperationMethod<
   UpdateVariationError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<UpdateVariationRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<UpdateVariationResponseContent>,
+  input: __S(608, __c19, 0) as any as S.Schema<UpdateVariationRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<UpdateVariationResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -5037,8 +6335,8 @@ export const updateWorkloadIdentityIssuer: API.OperationMethod<
   UpdateWorkloadIdentityIssuerError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdateWorkloadIdentityIssuerRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<WorkloadIdentityIssuer>,
+  input: __S(640, __c20, 0) as any as S.Schema<UpdateWorkloadIdentityIssuerRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<WorkloadIdentityIssuer>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -5055,8 +6353,8 @@ export const validateExperiment: API.OperationMethod<
   ValidateExperimentError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ValidateExperimentRequest>,
-  output: __S(3907, __c122, 3) as any as S.Schema<ValidateExperimentResponseContent>,
+  input: __S(672, __c21, 0) as any as S.Schema<ValidateExperimentRequest>,
+  output: __S(675, __c21, 3) as any as S.Schema<ValidateExperimentResponseContent>,
   errors: [Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -5071,11 +6369,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
-          statusCode: S.Unknown,
-          error: S.Unknown,
-        }),
-      ).annotate({ identifier: "BadRequestSchema" });
+          issuer_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetWorkloadIdentityIssuerRequest" });
   }
 }
 function __c1(j: number): any {
@@ -5083,18 +6381,45 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          client_configuration: __S(103, __c3, 7),
-          apply_policy: __S(104, __c3, 8),
-        }).pipe(T.Http({ method: "POST", uri: "/client-profiles", code: 200 })),
-      ).annotate({ identifier: "CreateClientProfileRequest" });
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/workload-identity-issuers", code: 200 })),
+      ).annotate({ identifier: "GetWorkloadIdentityIssuersRequest" });
+    case 1:
+      return S.Array(__S(2178, __c68, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.optional(S.String),
+          workload_identity_issuers: __S(33, __c1, 1),
+        }),
+      ).annotate({ identifier: "ListWorkloadIdentityIssuersPaginatedResponseContent" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/portals", code: 200 })),
+      ).annotate({ identifier: "ListPortalsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "PortalSummary" });
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          portals: __S(66, __c2, 2),
+        }),
+      ).annotate({ identifier: "ListPortalsResponseContent" });
   }
 }
 function __c3(j: number): any {
@@ -5102,79 +6427,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          default_value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ClientProfileRefreshTokenTokenLifetime" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token_lifetime: S.optional(__S(96, __c3, 0)),
-          idle_token_lifetime: S.optional(__S(96, __c3, 0)),
-          leeway: S.optional(__S(96, __c3, 0)),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationRefreshToken" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          default_value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationOrganizationUsage" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          default_value: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationOrganizationDiscoveryMethods" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          default_value: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationRequireProofOfPossession" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          is_allowed: S.Boolean,
-          allow_all_scopes: S.optional(S.Boolean),
-          allowed_scopes: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationOidcSupportDefaultValue" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          default_value: __S(101, __c3, 5),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfigurationOidcSupport" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          refresh_token: S.optional(__S(97, __c3, 1)),
-          organization_usage: S.optional(__S(98, __c3, 2)),
-          organization_require_behavior: S.optional(__S(98, __c3, 2)),
-          organization_discovery_methods: S.optional(__S(99, __c3, 3)),
-          require_proof_of_possession: S.optional(__S(100, __c3, 4)),
-          oidc_support: S.optional(__S(102, __c3, 6)),
-        }),
-      ).annotate({ identifier: "ClientProfileClientConfiguration" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          external_metadata_type: S.String,
-          external_metadata_created_by: S.String,
-        }),
-      ).annotate({ identifier: "ClientProfileApplyPolicy" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          client_configuration: __S(103, __c3, 7),
-          apply_policy: __S(104, __c3, 8),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientProfile" });
+          id: S.String.pipe(T.Label()),
+          template_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/organizations/{id}/organization-templates/{template_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PutOrganizationOrganizationTemplateRequest" });
   }
 }
 function __c4(j: number): any {
@@ -5182,69 +6444,37 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          feature_flag_id: S.String,
-          authentication_flow: S.String,
-          default_config: S.optional(S.String),
-          allocation_strategy: S.String,
-          allocations: S.optional(__S(225, __c7, 1)),
-          levels: S.optional(__S(192, __c6, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/experimentation/experiments", code: 200 })),
-      ).annotate({ identifier: "CreateExperimentRequest" });
+          ids: S.optional(__S(1216, __c38, 0)),
+          user_id: S.optional(S.String),
+          client_id: S.optional(S.String),
+          audience: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/refresh-tokens/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeRefreshTokensRequest" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          code: S.optional(S.String),
+          secrets: S.optional(__S(769, __c24, 1)),
+          dependencies: S.optional(__S(771, __c24, 3)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/actions/modules/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateActionModuleRequest" });
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          variation_id: S.optional(S.String),
-          variation_name: S.optional(S.String),
-          segment_id: S.optional(S.String),
-          segment_name: S.optional(S.String),
-          weight: S.optional(S.Number),
-          priority: S.optional(S.Number),
-          is_control: S.optional(S.Boolean),
-          is_fallback: S.optional(S.Boolean),
-          variation_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
-          segment_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
-        }),
-      ).annotate({ identifier: "AllocationItem" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          feature_flag_id: S.String,
-          feature_flag_name: S.optional(S.String),
-          authentication_flow: S.String,
-          allocation_strategy: S.String,
-          status: S.String,
-          is_valid: S.Boolean,
-          default_config: S.optional(S.String),
-          feature_flag_snapshot: S.optional(S.NullOr(__S(3680, __c115, 0))),
-          allocations: __S(194, __c6, 2),
-          editable_fields: __S(160, __c5, 0),
-          levels: S.optional(__S(192, __c6, 0)),
-          current_level: S.optional(S.NullOr(S.Number)),
-          started_at: S.optional(S.String),
-          ended_at: S.optional(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "CreateExperimentResponseContent" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          metadata: S.optional(S.NullOr(__S(992, __c31, 0))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/agents/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateAgentRequest" });
   }
 }
 function __c7(j: number): any {
@@ -5252,16 +6482,13 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variation_id: S.String,
-          weight: S.optional(S.Number),
-          segment_id: S.optional(S.String),
-          priority: S.optional(S.Number),
-          is_control: S.Boolean,
-          is_fallback: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AllocationRequestItem" });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          client_configuration: S.optional(__S(1127, __c35, 7)),
+          apply_policy: S.optional(__S(1128, __c35, 8)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/client-profiles/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateClientProfileRequest" });
   }
 }
 function __c8(j: number): any {
@@ -5269,11 +6496,16 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          parameters: __S(289, __c9, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/experimentation/feature-flags", code: 200 })),
-      ).annotate({ identifier: "CreateFeatureFlagRequest" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          authentication_flow: S.optional(S.String),
+          allocations: S.optional(__S(1185, __c37, 1)),
+          default_config: S.optional(S.String),
+          levels: S.optional(__S(1248, __c39, 0)),
+          status: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/experiments/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateExperimentRequest" });
   }
 }
 function __c9(j: number): any {
@@ -5281,26 +6513,13 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          value: S.Unknown,
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeatureFlagConfigParam" });
-    case 1:
-      return S.Record(S.String, __S(288, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          type: S.String,
-          status: S.String,
-          parameters: S.optional(__S(289, __c9, 1)),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "CreateFeatureFlagResponseContent" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          parameters: S.optional(__S(1313, __c41, 1)),
+          status: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/feature-flags/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateFeatureFlagRequest" });
   }
 }
 function __c10(j: number): any {
@@ -5308,11 +6527,25 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          alg: S.String,
-          value: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/keys/network-acls", code: 200 })),
-      ).annotate({ identifier: "CreateKeysNetworkAclsRequest" });
+          metric_type: S.String,
+        }),
+      ).annotate({ identifier: "MetricTypes" });
+    case 1:
+      return S.Array(__S(320, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          subscriptions: S.optional(__S(321, __c10, 1)),
+          status: S.optional(S.String),
+          destination: S.optional(S.Unknown),
+        }).pipe(T.Http({ method: "PATCH", uri: "/metric-streams/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateMetricStreamRequest" });
+    case 3:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateMetricStreamResponse",
+      });
   }
 }
 function __c11(j: number): any {
@@ -5320,14 +6553,21 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          alg: S.String,
-          fingerprint: S.String,
-          created_at: S.String,
-          updated_at: S.String,
+          id: S.String.pipe(T.Label()),
+          client_id: S.String.pipe(T.Label()),
+          use_for_member_access: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/organizations/{id}/clients/{client_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateOrganizationClientRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          use_for_member_access: S.Boolean,
+          client: S.optional(__S(1504, __c47, 0)),
         }),
-      ).annotate({ identifier: "CreateKeysNetworkAclsResponseContent" });
+      ).annotate({ identifier: "UpdateOrganizationClientResponseContent" });
   }
 }
 function __c12(j: number): any {
@@ -5335,23 +6575,23 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.String,
-          use_for_member_access: S.Boolean,
-        }),
-      ).annotate({ identifier: "CreateOrganizationClientRequestItem" });
-    case 1:
-      return S.Array(__S(384, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          clients: __S(385, __c12, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/organizations/{id}/clients", code: 200 })),
-      ).annotate({ identifier: "CreateOrganizationClientRequest" });
-    case 3:
-      return S.suspend(() => __S(480, __c15, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateOrganizationClientResponse",
-      });
+          connection_id: S.String.pipe(T.Label()),
+          organization_connection_name: S.optional(S.NullOr(S.String)),
+          assign_membership_on_login: S.optional(S.Boolean),
+          show_as_button: S.optional(S.Boolean),
+          is_signup_enabled: S.optional(S.Boolean),
+          organization_access_level: S.optional(S.NullOr(S.String)),
+          organization_member_access_level: S.optional(S.NullOr(S.String)),
+          is_enabled: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{id}/connections/{connection_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOrganizationConnectionRequest" });
   }
 }
 function __c13(j: number): any {
@@ -5359,11 +6599,22 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.String,
-          use_for_member_access: S.Boolean,
-          client: __S(448, __c14, 0),
-        }),
-      ).annotate({ identifier: "OrganizationClient" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          is_default: S.optional(S.Boolean),
+          organization_deletion_behavior: S.optional(S.String),
+          connection_deletion_behavior: S.optional(S.String),
+          enforce_permission_ceiling: S.optional(S.Boolean),
+          enforce_self_assignment_restriction: S.optional(S.Boolean),
+          connection_profile_id: S.optional(S.NullOr(S.String)),
+          user_attribute_profile_id: S.optional(S.NullOr(S.String)),
+          allowed_strategies: S.optional(S.NullOr(__S(1088, __c34, 0))),
+          invitation_landing_client_id: S.optional(S.NullOr(S.String)),
+          admin_roles_assignment: S.optional(S.NullOr(__S(1216, __c38, 0))),
+          use_for_organization_discovery: S.optional(S.NullOr(__S(1729, __c54, 1))),
+          third_party_client_access: S.optional(__S(1696, __c53, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/organization-templates/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateOrganizationTemplateRequest" });
   }
 }
 function __c14(j: number): any {
@@ -5371,20 +6622,26 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          slug: S.optional(S.String),
           name: S.optional(S.String),
-          app_type: S.optional(S.String),
-          logo_uri: S.optional(S.NullOr(S.String)),
-          is_first_party: S.optional(S.Boolean),
-          grant_types: S.optional(__S(160, __c5, 0)),
-          organization_usage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OrganizationClientMetadata" });
+          client: S.optional(__S(1792, __c56, 0)),
+          navigation: S.optional(S.NullOr(__S(1826, __c57, 2))),
+          pages: S.optional(S.NullOr(__S(1830, __c57, 6))),
+          custom_code: S.optional(S.NullOr(__S(1831, __c57, 7))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/portals/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdatePortalRequest" });
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(416, __c13, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          configuration: S.Unknown,
+        }).pipe(T.Http({ method: "PATCH", uri: "/rate-limit-policies/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateRateLimitPolicyRequest" });
   }
 }
 function __c16(j: number): any {
@@ -5393,44 +6650,22 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          organization_connection_name: S.optional(S.String),
-          assign_membership_on_login: S.optional(S.Boolean),
-          show_as_button: S.optional(S.Boolean),
-          is_signup_enabled: S.optional(S.Boolean),
-          organization_access_level: S.optional(S.String),
-          organization_member_access_level: S.optional(S.String),
-          is_enabled: S.optional(S.Boolean),
-          connection_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/organizations/{id}/connections", code: 200 })),
-      ).annotate({ identifier: "CreateOrganizationConnectionRequest" });
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          rules: S.optional(__S(1954, __c61, 2)),
+          status: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/segments/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateSegmentRequest" });
   }
 }
 function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            name: S.optional(S.String),
-            strategy: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "OrganizationConnectionInformation" });
-    case 1:
-      return S.suspend(() =>
         S.Struct({
-          organization_connection_name: S.optional(S.String),
-          assign_membership_on_login: S.optional(S.Boolean),
-          show_as_button: S.optional(S.Boolean),
-          is_signup_enabled: S.optional(S.Boolean),
-          organization_access_level: S.optional(S.String),
-          organization_member_access_level: S.optional(S.String),
-          is_enabled: S.optional(S.Boolean),
-          connection_id: S.String,
-          connection: S.optional(__S(544, __c17, 0)),
-        }),
-      ).annotate({ identifier: "CreateOrganizationAllConnectionResponseContent" });
+          akamai_enabled: S.Boolean,
+        }).pipe(T.Http({ method: "PATCH", uri: "/supplemental-signals", code: 200 })),
+      ).annotate({ identifier: "UpdateSupplementalSignalsRequest" });
   }
 }
 function __c18(j: number): any {
@@ -5438,78 +6673,32 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          slug: S.String,
-          name: S.String,
-          client: __S(640, __c20, 0),
-          navigation: S.optional(__S(610, __c19, 2)),
-          pages: S.optional(__S(614, __c19, 6)),
-          custom_code: S.optional(__S(615, __c19, 7)),
-        }).pipe(T.Http({ method: "POST", uri: "/portals", code: 200 })),
-      ).annotate({ identifier: "CreatePortalRequest" });
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          user_id: S.optional(S.NullOr(__S(2050, __c64, 2))),
+          user_attributes: S.optional(__S(2055, __c64, 7)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/user-attribute-profiles/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateUserAttributeProfileRequest" });
   }
 }
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          components: S.optional(__S(608, __c19, 0)),
-        }),
-      ).annotate({ identifier: "Sidebar" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sidebar: S.optional(__S(609, __c19, 1)),
-        }),
-      ).annotate({ identifier: "PortalNavigation" });
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.String,
-          slug: S.String,
-          components: S.optional(__S(611, __c19, 3)),
-        }),
-      ).annotate({ identifier: "PortalPage" });
-    case 5:
-      return S.Array(__S(612, __c19, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          default: S.optional(S.String),
-          standard: S.optional(__S(613, __c19, 5)),
-        }),
-      ).annotate({ identifier: "PortalPagesByType" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          head: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PortalCustomCode" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          token_endpoint_auth_method: S.Unknown,
-          client_id: S.String,
-        }),
-      ).annotate({ identifier: "PortalClientSecretPost" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          navigation: S.optional(__S(610, __c19, 2)),
-          pages: S.optional(__S(614, __c19, 6)),
-          slug: S.String,
-          client: S.optional(__S(616, __c19, 8)),
-          custom_code: S.optional(__S(615, __c19, 7)),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "Portal" });
+          id: S.String.pipe(T.Label()),
+          vid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          overrides: S.optional(S.NullOr(__S(992, __c31, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/experimentation/feature-flags/{id}/variations/{vid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateVariationRequest" });
   }
 }
 function __c20(j: number): any {
@@ -5517,11 +6706,15 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token_endpoint_auth_method: S.Unknown,
-          client_id: S.String,
-          client_secret: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "PortalClientSecretPostRequest" });
+          issuer_id: S.String.pipe(T.Label()),
+          display_name: S.optional(S.NullOr(S.String)),
+          issuer: S.optional(S.String),
+          jwks_uri: S.optional(S.String),
+          mappings: S.optional(S.NullOr(__S(2177, __c68, 1))),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateWorkloadIdentityIssuerRequest" });
   }
 }
 function __c21(j: number): any {
@@ -5529,1123 +6722,30 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resource: S.String,
-          consumer: S.String,
-          consumer_selector: S.String,
-          configuration: S.Unknown,
-        }).pipe(T.Http({ method: "POST", uri: "/rate-limit-policies", code: 200 })),
-      ).annotate({ identifier: "CreateRateLimitPolicyRequest" });
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/experimentation/experiments/{id}/validate", code: 200 }),
+        ),
+      ).annotate({ identifier: "ValidateExperimentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ExperimentValidationError" });
+    case 2:
+      return S.Array(__S(673, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          is_valid: S.Boolean,
+          errors: __S(674, __c21, 2),
+        }),
+      ).annotate({ identifier: "ValidateExperimentResponseContent" });
   }
 }
 function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          resource: S.String,
-          consumer: S.String,
-          consumer_selector: S.String,
-          configuration: S.Unknown,
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRateLimitPolicyResponseContent" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          rules: __S(770, __c24, 2),
-        }).pipe(T.Http({ method: "POST", uri: "/experimentation/segments", code: 200 })),
-      ).annotate({ identifier: "CreateSegmentRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            client_id: S.optional(S.Unknown),
-            connection: S.optional(S.Unknown),
-            connection_type: S.optional(S.Unknown),
-            organization_id: S.optional(S.Unknown),
-            domain: S.optional(S.Unknown),
-            device_type: S.optional(S.Unknown),
-            browser: S.optional(S.Unknown),
-            platform: S.optional(S.Unknown),
-            user_agent: S.optional(S.Unknown),
-            country: S.optional(S.Unknown),
-            region: S.optional(S.Unknown),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "SegmentMatchConditions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          match: S.optional(__S(768, __c24, 0)),
-          not_match: S.optional(__S(768, __c24, 0)),
-        }),
-      ).annotate({ identifier: "SegmentRule" });
-    case 2:
-      return S.Array(__S(769, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          type: S.String,
-          status: S.String,
-          rules: __S(770, __c24, 2),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "CreateSegmentResponseContent" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          user_id: S.optional(__S(834, __c26, 2)),
-          user_attributes: __S(839, __c26, 7),
-        }).pipe(T.Http({ method: "POST", uri: "/user-attribute-profiles", code: 200 })),
-      ).annotate({ identifier: "CreateUserAttributeProfileRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oidc_mapping: S.optional(S.String),
-          saml_mapping: S.optional(__S(160, __c5, 0)),
-          scim_mapping: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesUserIdMapping" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pingfederate: S.optional(__S(832, __c26, 0)),
-          ad: S.optional(__S(832, __c26, 0)),
-          adfs: S.optional(__S(832, __c26, 0)),
-          waad: S.optional(__S(832, __c26, 0)),
-          google_apps: S.optional(__S(832, __c26, 0).pipe(T.Body("google-apps"))),
-          okta: S.optional(__S(832, __c26, 0)),
-          oidc: S.optional(__S(832, __c26, 0)),
-          samlp: S.optional(__S(832, __c26, 0)),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesUserId" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          oidc_mapping: S.optional(S.String),
-          saml_mapping: S.optional(__S(160, __c5, 0)),
-          scim_mapping: S.optional(S.String),
-          strategy_overrides: S.optional(__S(833, __c26, 1)),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileUserId" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          mapping: S.String,
-          display_name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileOidcMapping" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          oidc_mapping: S.optional(__S(835, __c26, 3)),
-          saml_mapping: S.optional(__S(160, __c5, 0)),
-          scim_mapping: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesMapping" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          pingfederate: S.optional(__S(836, __c26, 4)),
-          ad: S.optional(__S(836, __c26, 4)),
-          adfs: S.optional(__S(836, __c26, 4)),
-          waad: S.optional(__S(836, __c26, 4)),
-          google_apps: S.optional(__S(836, __c26, 4).pipe(T.Body("google-apps"))),
-          okta: S.optional(__S(836, __c26, 4)),
-          oidc: S.optional(__S(836, __c26, 4)),
-          samlp: S.optional(__S(836, __c26, 4)),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileStrategyOverrides" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          label: S.String,
-          profile_required: S.Boolean,
-          auth0_mapping: S.String,
-          oidc_mapping: S.optional(__S(835, __c26, 3)),
-          saml_mapping: S.optional(__S(160, __c5, 0)),
-          scim_mapping: S.optional(S.String),
-          strategy_overrides: S.optional(__S(837, __c26, 5)),
-        }),
-      ).annotate({ identifier: "UserAttributeProfileUserAttributeAdditionalProperties" });
-    case 7:
-      return S.Record(S.String, __S(838, __c26, 6));
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          user_id: S.optional(__S(834, __c26, 2)),
-          user_attributes: S.optional(__S(839, __c26, 7)),
-        }),
-      ).annotate({ identifier: "CreateUserAttributeProfileResponseContent" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.String,
-          description: S.optional(S.String),
-          overrides: __S(3680, __c115, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/experimentation/feature-flags/{id}/variations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateVariationRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          feature_flag_id: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-          overrides: __S(3680, __c115, 0),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "CreateVariationResponseContent" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          display_name: S.optional(S.String),
-          issuer: S.String,
-          jwks_uri: S.String,
-          mappings: S.optional(__S(993, __c31, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/workload-identity-issuers", code: 200 })),
-      ).annotate({ identifier: "CreateWorkloadIdentityIssuerRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          source_claim: S.String,
-          target_claim: S.String,
-        }),
-      ).annotate({ identifier: "WorkloadIdentityIssuerRequestMapping" });
-    case 1:
-      return S.Array(__S(992, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          display_name: S.optional(S.String),
-          issuer: S.String,
-          jwks_uri: S.String,
-          mappings: __S(993, __c31, 1),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "WorkloadIdentityIssuer" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/actions/modules/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteActionModuleRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteActionModuleResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/agents/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteAgentRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/client-profiles/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteClientProfileRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/experimentation/experiments/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteExperimentRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/experimentation/feature-flags/{id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteFeatureFlagRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/keys/network-acls/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteKeysNetworkAclsRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          clients: __S(160, __c5, 0),
-        }).pipe(T.Http({ method: "DELETE", uri: "/organizations/{id}/clients", code: 200 })),
-      ).annotate({ identifier: "DeleteOrganizationClientsRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          connection_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{id}/connections/{connection_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationConnectionRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/portals/{id}", code: 200 })),
-      ).annotate({ identifier: "DeletePortalRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/rate-limit-policies/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteRateLimitPolicyRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/experimentation/segments/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteSegmentRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/user-attribute-profiles/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteUserAttributeProfileRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          kid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/users/{id}/consent-signing-keys/{kid}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteUserConsentSigningKeyRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          vid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/experimentation/feature-flags/{id}/variations/{vid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteVariationRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          issuer_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteWorkloadIdentityIssuerRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}", code: 200 })),
-      ).annotate({ identifier: "GetActionModuleRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}/actions", code: 200 })),
-      ).annotate({ identifier: "GetActionModuleActionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            id: S.String,
-            version: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ActionTriggerCompatibleTrigger" });
-    case 2:
-      return S.Array(__S(1569, __c49, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          version: S.optional(S.String),
-          status: S.optional(S.String),
-          runtimes: S.optional(__S(160, __c5, 0)),
-          default_runtime: S.optional(S.String),
-          compatible_triggers: S.optional(__S(1570, __c49, 2)),
-          binding_policy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionTrigger" });
-    case 4:
-      return S.Array(__S(1571, __c49, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          action_id: S.optional(S.String),
-          action_name: S.optional(S.String),
-          module_version_id: S.optional(S.String),
-          module_version_number: S.optional(S.Number),
-          supported_triggers: S.optional(__S(1572, __c49, 4)),
-        }),
-      ).annotate({ identifier: "ActionModuleAction" });
-    case 6:
-      return S.Array(__S(1573, __c49, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(__S(1574, __c49, 6)),
-          total: S.optional(S.Number),
-          page: S.optional(S.Number),
-          per_page: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetActionModuleActionsResponseContent" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/actions/modules", code: 200 })),
-      ).annotate({ identifier: "GetActionModulesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          code: S.optional(S.String),
-          dependencies: S.optional(__S(2433, __c76, 1)),
-          secrets: S.optional(__S(2435, __c76, 3)),
-          actions_using_module_total: S.optional(S.Number),
-          all_changes_published: S.optional(S.Boolean),
-          latest_version_number: S.optional(S.Number),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleListItem" });
-    case 2:
-      return S.Array(__S(1601, __c50, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          modules: S.optional(__S(1602, __c50, 2)),
-          total: S.optional(S.Number),
-          page: S.optional(S.Number),
-          per_page: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetActionModulesResponseContent" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          versionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/actions/modules/{id}/versions/{versionId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetActionModuleVersionRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}/versions", code: 200 })),
-      ).annotate({ identifier: "GetActionModuleVersionsRequest" });
-    case 1:
-      return S.Array(__S(3296, __c103, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          versions: S.optional(__S(1665, __c52, 1)),
-          total: S.optional(S.Number),
-          page: S.optional(S.Number),
-          per_page: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetActionModuleVersionsResponseContent" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/agents/{id}", code: 200 })),
-      ).annotate({ identifier: "GetAgentRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/agents", code: 200 })),
-      ).annotate({ identifier: "GetAgentsRequest" });
-    case 1:
-      return S.Array(__S(3712, __c116, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          agents: __S(1729, __c54, 1),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListAgentsResponseContent" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/keys/network-acls", code: 200 })),
-      ).annotate({ identifier: "GetAllKeysNetworkAclsRequest" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          keys: __S(1761, __c55, 1),
-        }),
-      ).annotate({ identifier: "GetAllKeysNetworkAclsResponseContent" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          q: S.optional(S.String.pipe(T.Query())),
-          parser: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(S.String.pipe(T.Query())),
-          include_fields: S.optional(S.Boolean.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/client-grants/search", code: 200 })),
-      ).annotate({ identifier: "GetClientGrantsSearchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          client_id: S.optional(S.String),
-          audience: S.optional(S.String),
-          scope: S.optional(__S(160, __c5, 0)),
-          organization_usage: S.optional(S.String),
-          allow_any_organization: S.optional(S.Boolean),
-          default_for: S.optional(S.String),
-          is_system: S.optional(S.Boolean),
-          subject_type: S.optional(S.String),
-          authorization_details_types: S.optional(__S(160, __c5, 0)),
-          allow_all_scopes: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ClientGrantResponseContent" });
-    case 2:
-      return S.Array(__S(1793, __c56, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          client_grants: __S(1794, __c56, 2),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchClientGrantsResponseContent" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/client-profiles/{id}", code: 200 })),
-      ).annotate({ identifier: "GetClientProfileRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/client-profiles", code: 200 })),
-      ).annotate({ identifier: "GetClientProfilesRequest" });
-    case 1:
-      return S.Array(__S(105, __c3, 9));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next: S.optional(S.String),
-          client_profiles: __S(1857, __c58, 1),
-        }),
-      ).annotate({ identifier: "ListClientProfilesPaginatedResponseContent" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          q: S.optional(S.String.pipe(T.Query())),
-          parser: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(S.String.pipe(T.Query())),
-          include_fields: S.optional(S.Boolean.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/clients/search", code: 200 })),
-      ).annotate({ identifier: "GetClientsSearchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allow_delegated_access: S.optional(S.Boolean),
-          enforce_device_binding: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientSessionTransferDelegationConfiguration" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          can_create_session_transfer_token: S.optional(S.Boolean),
-          enforce_cascade_revocation: S.optional(S.Boolean),
-          allowed_authentication_methods: S.optional(S.NullOr(__S(64, __c2, 0))),
-          enforce_device_binding: S.optional(S.String),
-          allow_refresh_token: S.optional(S.Boolean),
-          enforce_online_refresh_tokens: S.optional(S.Boolean),
-          delegation: S.optional(S.NullOr(__S(1889, __c59, 1))),
-        }),
-      ).annotate({ identifier: "ClientSessionTransferConfiguration" });
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            mode: S.optional(S.String),
-            selected_initiators: S.optional(__S(64, __c2, 0)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientOIDCBackchannelLogoutInitiators" });
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            include: S.optional(S.Boolean),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientOIDCBackchannelLogoutSessionMetadata" });
-    case 5:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            backchannel_logout_urls: S.optional(__S(160, __c5, 0)),
-            backchannel_logout_initiators: S.optional(__S(1891, __c59, 3)),
-            backchannel_logout_session_metadata: S.optional(S.NullOr(__S(1892, __c59, 4))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientOIDCBackchannelLogoutSettings" });
-    case 6:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            lifetime_in_seconds: S.optional(S.Number),
-            secret_encoded: S.optional(S.Boolean),
-            scopes: S.optional(__S(3680, __c115, 0)),
-            alg: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientJwtConfiguration" });
-    case 7:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            app_package_name: S.optional(S.String),
-            sha256_cert_fingerprints: S.optional(__S(160, __c5, 0)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientMobileAndroid" });
-    case 8:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            team_id: S.optional(S.String),
-            app_bundle_identifier: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientMobileiOS" });
-    case 9:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            android: S.optional(__S(1895, __c59, 7)),
-            ios: S.optional(__S(1896, __c59, 8)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientMobile" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "NativeSocialLoginApple" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          apple: S.optional(__S(1898, __c59, 10)),
-          facebook: S.optional(__S(1898, __c59, 10)),
-          google: S.optional(__S(1898, __c59, 10)),
-        }),
-      ).annotate({ identifier: "NativeSocialLogin" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          is_enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "FedCMLoginGoogle" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          google: S.optional(__S(1900, __c59, 12)),
-        }),
-      ).annotate({ identifier: "FedCMLogin" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          audience: S.String,
-          scope: __S(160, __c5, 0),
-        }),
-      ).annotate({ identifier: "ClientRefreshTokenPolicy" });
-    case 15:
-      return S.Array(__S(1902, __c59, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          rotation_type: S.String,
-          expiration_type: S.String,
-          leeway: S.optional(S.Number),
-          token_lifetime: S.optional(S.Number),
-          infinite_token_lifetime: S.optional(S.Boolean),
-          idle_token_lifetime: S.optional(S.Number),
-          infinite_idle_token_lifetime: S.optional(S.Boolean),
-          policies: S.optional(S.NullOr(__S(1903, __c59, 15))),
-        }),
-      ).annotate({ identifier: "ClientRefreshTokenConfiguration" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String,
-          flows: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "ClientDefaultOrganization" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "CredentialId" });
-    case 19:
-      return S.Array(__S(1906, __c59, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          credentials: __S(1907, __c59, 19),
-        }),
-      ).annotate({ identifier: "ClientAuthenticationMethodPrivateKeyJWT" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          claim: S.String,
-          pattern: S.String,
-        }),
-      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederationRule" });
-    case 22:
-      return S.Array(__S(1909, __c59, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          issuer_id: S.optional(S.String),
-          rules: S.optional(__S(1910, __c59, 22)),
-        }),
-      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederation" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          private_key_jwt: S.optional(__S(1908, __c59, 20)),
-          tls_client_auth: S.optional(__S(1908, __c59, 20)),
-          self_signed_tls_client_auth: S.optional(__S(1908, __c59, 20)),
-          workload_federation: S.optional(__S(1911, __c59, 23)),
-        }),
-      ).annotate({ identifier: "ClientAuthenticationMethod" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          required: S.optional(S.Boolean),
-          credentials: S.optional(__S(1907, __c59, 19)),
-        }),
-      ).annotate({ identifier: "ClientSignedRequestObjectWithCredentialId" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          connection: S.String,
-          scopes: __S(160, __c5, 0),
-        }),
-      ).annotate({ identifier: "TokenVaultPrivilegedAccessGrant" });
-    case 27:
-      return S.Array(__S(1914, __c59, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          credentials: __S(1907, __c59, 19),
-          ip_allowlist: S.optional(__S(160, __c5, 0)),
-          grants: S.optional(__S(1915, __c59, 27)),
-        }),
-      ).annotate({ identifier: "ClientTokenVaultPrivilegedAccessWithCredentialId" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          allow_any_profile_of_type: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "ClientTokenExchangeConfiguration" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.String,
-        }),
-      ).annotate({ identifier: "LinkedClientConfiguration" });
-    case 31:
-      return S.Array(__S(1918, __c59, 30));
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          initiate_login_uri_template: S.String,
-          user_attribute_profile_id: S.String,
-          connection_profile_id: S.String,
-          enable_client: S.Boolean,
-          enable_organization: S.Boolean,
-          linked_clients: S.optional(__S(1919, __c59, 31)),
-          okta_oin_client_id: S.String,
-          admin_login_domain: S.String,
-          oin_submission_id: S.optional(S.String),
-          okta_oin_listing_url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExpressConfiguration" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sso_profiles: S.optional(__S(160, __c5, 0)),
-          integration_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "B2bIntegrationConfiguration" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          default_value: S.String,
-          allowed_values: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "ClientMyOrganizationThirdPartyClientAccessConfiguration" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          connection_profile_id: S.optional(S.String),
-          user_attribute_profile_id: S.optional(S.String),
-          allowed_strategies: __S(64, __c2, 0),
-          third_party_client_access: S.optional(__S(1922, __c60, 2)),
-          connection_deletion_behavior: S.String,
-          invitation_landing_client_id: S.optional(S.String),
-          enforce_permission_ceiling: S.optional(S.Boolean),
-          enforce_self_assignment_restriction: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ClientMyOrganizationResponseConfiguration" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          allow_streamlined_linking: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleAccountLinkingConfiguration" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-        }),
-      ).annotate({ identifier: "IdentityAssertionAuthorizationGrant" });
-    case 6:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            is_allowed: S.optional(S.Boolean),
-            allow_all_scopes: S.optional(S.Boolean),
-            allowed_scopes: S.optional(__S(64, __c2, 0)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientOidcSupport" });
-    case 7:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            client_id: S.optional(S.String),
-            created_at: S.optional(S.String),
-            updated_at: S.optional(S.String),
-            tenant: S.optional(S.String),
-            name: S.optional(S.String),
-            description: S.optional(S.String),
-            global: S.optional(S.Boolean),
-            app_type: S.optional(S.String),
-            logo_uri: S.optional(S.String),
-            is_first_party: S.optional(S.Boolean),
-            oidc_conformant: S.optional(S.Boolean),
-            callbacks: S.optional(__S(160, __c5, 0)),
-            allowed_origins: S.optional(__S(160, __c5, 0)),
-            web_origins: S.optional(__S(160, __c5, 0)),
-            client_aliases: S.optional(__S(160, __c5, 0)),
-            allowed_clients: S.optional(__S(160, __c5, 0)),
-            allowed_logout_urls: S.optional(__S(160, __c5, 0)),
-            session_transfer: S.optional(S.NullOr(__S(1890, __c59, 2))),
-            oidc_logout: S.optional(__S(1893, __c59, 5)),
-            grant_types: S.optional(__S(160, __c5, 0)),
-            jwt_configuration: S.optional(__S(1894, __c59, 6)),
-            sso: S.optional(S.Boolean),
-            sso_disabled: S.optional(S.Boolean),
-            cross_origin_authentication: S.optional(S.Boolean),
-            cross_origin_loc: S.optional(S.String),
-            custom_login_page_on: S.optional(S.Boolean),
-            custom_login_page: S.optional(S.String),
-            custom_login_page_preview: S.optional(S.String),
-            form_template: S.optional(S.String),
-            token_endpoint_auth_method: S.optional(S.String),
-            is_token_endpoint_ip_header_trusted: S.optional(S.Boolean),
-            client_metadata: S.optional(__S(3680, __c115, 0)),
-            mobile: S.optional(__S(1897, __c59, 9)),
-            initiate_login_uri: S.optional(S.String),
-            native_social_login: S.optional(__S(1899, __c59, 11)),
-            fedcm_login: S.optional(__S(1901, __c59, 13)),
-            refresh_token: S.optional(S.NullOr(__S(1904, __c59, 16))),
-            default_organization: S.optional(S.NullOr(__S(1905, __c59, 17))),
-            organization_usage: S.optional(S.String),
-            organization_require_behavior: S.optional(S.String),
-            organization_discovery_methods: S.optional(__S(64, __c2, 0)),
-            client_authentication_methods: S.optional(S.NullOr(__S(1912, __c59, 24))),
-            require_pushed_authorization_requests: S.optional(S.Boolean),
-            require_proof_of_possession: S.optional(S.Boolean),
-            allow_personal_agent_browser_join: S.optional(S.Boolean),
-            signed_request_object: S.optional(__S(1913, __c59, 25)),
-            token_vault_privileged_access: S.optional(__S(1916, __c59, 28)),
-            compliance_level: S.optional(S.NullOr(S.String)),
-            skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.Boolean),
-            token_exchange: S.optional(__S(1917, __c59, 29)),
-            par_request_expiry: S.optional(S.NullOr(S.Number)),
-            token_quota: S.optional(__S(1953, __c61, 1)),
-            express_configuration: S.optional(__S(1920, __c60, 0)),
-            b2b_integration_configuration: S.optional(__S(1921, __c60, 1)),
-            my_organization_configuration: S.optional(__S(1923, __c60, 3)),
-            google_account_linking: S.optional(__S(1924, __c60, 4)),
-            identity_assertion_authorization_grant: S.optional(__S(1925, __c60, 5)),
-            anonymous_sessions: S.optional(__S(1925, __c60, 5)),
-            enforce_anon_session_transfer_network_binding: S.optional(S.String),
-            third_party_security_mode: S.optional(S.String),
-            oidc_support: S.optional(__S(1926, __c60, 6)),
-            redirection_policy: S.optional(S.String),
-            resource_server_identifier: S.optional(S.String),
-            async_approval_notification_channels: S.optional(__S(64, __c2, 0)),
-            external_metadata_type: S.optional(S.String),
-            external_metadata_created_by: S.optional(S.String),
-            external_metadata_status: S.optional(S.String),
-            agent_id: S.optional(S.String),
-            external_client_id: S.optional(S.String),
-            jwks_uri: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ClientSearchResponse" });
-    case 8:
-      return S.Array(__S(1927, __c60, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          clients: __S(1928, __c60, 8),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SearchClientsResponseContent" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enforce: S.optional(S.Boolean),
-          per_day: S.optional(S.Number),
-          per_hour: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TokenQuotaClientCredentials" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_credentials: __S(1952, __c61, 0),
-        }),
-      ).annotate({ identifier: "TokenQuota" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/experimentation/experiments/{id}", code: 200 })),
-      ).annotate({ identifier: "GetExperimentRequest" });
-  }
-}
-function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6671,7 +6771,1852 @@ function __c63(j: number): any {
       ).annotate({ identifier: "AdvanceRampResponseContent" });
   }
 }
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          code: S.String,
+          secrets: S.optional(__S(769, __c24, 1)),
+          dependencies: S.optional(__S(771, __c24, 3)),
+          api_version: S.optional(S.String),
+          publish: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/actions/modules", code: 200 })),
+      ).annotate({ identifier: "CreateActionModuleRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ActionModuleSecretRequest" });
+    case 1:
+      return S.Array(__S(768, __c24, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ActionModuleDependencyRequest" });
+    case 3:
+      return S.Array(__S(770, __c24, 2));
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleDependency" });
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleSecret" });
+    case 3:
+      return S.Array(__S(802, __c25, 2));
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          version_number: S.optional(S.Number),
+          code: S.optional(S.String),
+          dependencies: S.optional(__S(801, __c25, 1)),
+          secrets: S.optional(__S(803, __c25, 3)),
+          created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleVersionReference" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          code: S.optional(S.String),
+          dependencies: S.optional(__S(801, __c25, 1)),
+          secrets: S.optional(__S(803, __c25, 3)),
+          actions_using_module_total: S.optional(S.Number),
+          all_changes_published: S.optional(S.Boolean),
+          latest_version_number: S.optional(S.Number),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          latest_version: S.optional(__S(832, __c26, 0)),
+        }),
+      ).annotate({ identifier: "CreateActionModuleResponseContent" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          module_version_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/rollback", code: 200 })),
+      ).annotate({ identifier: "CreateActionModuleRollbackRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/versions", code: 200 })),
+      ).annotate({ identifier: "CreateActionModuleVersionRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          module_id: S.optional(S.String),
+          version_number: S.optional(S.Number),
+          code: S.optional(S.String),
+          secrets: S.optional(__S(803, __c25, 3)),
+          dependencies: S.optional(__S(801, __c25, 1)),
+          created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateActionModuleVersionResponseContent" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          client_id: S.optional(S.String),
+          external_agent_id: S.optional(S.String),
+          metadata: S.optional(__S(992, __c31, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agent_id: S.String,
+          name: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          external_agent_id: S.optional(S.String),
+          metadata: __S(992, __c31, 0),
+        }),
+      ).annotate({ identifier: "AgentResponseContent" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          client_configuration: __S(1127, __c35, 7),
+          apply_policy: __S(1128, __c35, 8),
+        }).pipe(T.Http({ method: "POST", uri: "/client-profiles", code: 200 })),
+      ).annotate({ identifier: "CreateClientProfileRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClientProfileRefreshTokenTokenLifetime" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token_lifetime: S.optional(__S(1120, __c35, 0)),
+          idle_token_lifetime: S.optional(__S(1120, __c35, 0)),
+          leeway: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationRefreshToken" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationOrganizationUsage" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.optional(__S(1088, __c34, 0)),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationOrganizationDiscoveryMethods" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationRequireProofOfPossession" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          is_allowed: S.Boolean,
+          allow_all_scopes: S.optional(S.Boolean),
+          allowed_scopes: S.optional(__S(1088, __c34, 0)),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationOidcSupportDefaultValue" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: __S(1125, __c35, 5),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfigurationOidcSupport" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          refresh_token: S.optional(__S(1121, __c35, 1)),
+          organization_usage: S.optional(__S(1122, __c35, 2)),
+          organization_require_behavior: S.optional(__S(1122, __c35, 2)),
+          organization_discovery_methods: S.optional(__S(1123, __c35, 3)),
+          require_proof_of_possession: S.optional(__S(1124, __c35, 4)),
+          oidc_support: S.optional(__S(1126, __c35, 6)),
+        }),
+      ).annotate({ identifier: "ClientProfileClientConfiguration" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          external_metadata_type: S.String,
+          external_metadata_created_by: S.String,
+        }),
+      ).annotate({ identifier: "ClientProfileApplyPolicy" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          client_configuration: __S(1127, __c35, 7),
+          apply_policy: __S(1128, __c35, 8),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClientProfile" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          feature_flag_id: S.String,
+          authentication_flow: S.String,
+          default_config: S.optional(S.String),
+          allocation_strategy: S.String,
+          allocations: S.optional(__S(1185, __c37, 1)),
+          levels: S.optional(__S(1248, __c39, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/experimentation/experiments", code: 200 })),
+      ).annotate({ identifier: "CreateExperimentRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          variation_id: S.String,
+          weight: S.optional(S.Number),
+          segment_id: S.optional(S.String),
+          priority: S.optional(S.Number),
+          is_control: S.Boolean,
+          is_fallback: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AllocationRequestItem" });
+    case 1:
+      return S.Array(__S(1184, __c37, 0));
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          variation_id: S.optional(S.String),
+          variation_name: S.optional(S.String),
+          segment_id: S.optional(S.String),
+          segment_name: S.optional(S.String),
+          weight: S.optional(S.Number),
+          priority: S.optional(S.Number),
+          is_control: S.optional(S.Boolean),
+          is_fallback: S.optional(S.Boolean),
+          variation_snapshot: S.optional(S.NullOr(__S(992, __c31, 0))),
+          segment_snapshot: S.optional(S.NullOr(__S(992, __c31, 0))),
+        }),
+      ).annotate({ identifier: "AllocationItem" });
+    case 2:
+      return S.Array(__S(1249, __c39, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          feature_flag_id: S.String,
+          feature_flag_name: S.optional(S.String),
+          authentication_flow: S.String,
+          allocation_strategy: S.String,
+          status: S.String,
+          is_valid: S.Boolean,
+          default_config: S.optional(S.String),
+          feature_flag_snapshot: S.optional(S.NullOr(__S(992, __c31, 0))),
+          allocations: __S(1250, __c39, 2),
+          editable_fields: __S(1216, __c38, 0),
+          levels: S.optional(__S(1248, __c39, 0)),
+          current_level: S.optional(S.NullOr(S.Number)),
+          started_at: S.optional(S.String),
+          ended_at: S.optional(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "CreateExperimentResponseContent" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          parameters: __S(1313, __c41, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/experimentation/feature-flags", code: 200 })),
+      ).annotate({ identifier: "CreateFeatureFlagRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.Unknown,
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeatureFlagConfigParam" });
+    case 1:
+      return S.Record(S.String, __S(1312, __c41, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          type: S.String,
+          status: S.String,
+          parameters: S.optional(__S(1313, __c41, 1)),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "CreateFeatureFlagResponseContent" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          alg: S.String,
+          value: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/keys/network-acls", code: 200 })),
+      ).annotate({ identifier: "CreateKeysNetworkAclsRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          alg: S.String,
+          fingerprint: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "CreateKeysNetworkAclsResponseContent" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/metric-streams", code: 200 })),
+      ).annotate({ identifier: "CreateMetricStreamRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateMetricStreamResponse",
+      });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          use_for_member_access: S.Boolean,
+        }),
+      ).annotate({ identifier: "CreateOrganizationClientRequestItem" });
+    case 1:
+      return S.Array(__S(1440, __c45, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          clients: __S(1441, __c45, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/organizations/{id}/clients", code: 200 })),
+      ).annotate({ identifier: "CreateOrganizationClientRequest" });
+    case 3:
+      return S.suspend(() => __S(1536, __c48, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateOrganizationClientResponse",
+      });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          use_for_member_access: S.Boolean,
+          client: __S(1504, __c47, 0),
+        }),
+      ).annotate({ identifier: "OrganizationClient" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          app_type: S.optional(S.String),
+          logo_uri: S.optional(S.NullOr(S.String)),
+          is_first_party: S.optional(S.Boolean),
+          grant_types: S.optional(__S(1216, __c38, 0)),
+          organization_usage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationClientMetadata" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1472, __c46, 0));
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          organization_connection_name: S.optional(S.String),
+          assign_membership_on_login: S.optional(S.Boolean),
+          show_as_button: S.optional(S.Boolean),
+          is_signup_enabled: S.optional(S.Boolean),
+          organization_access_level: S.optional(S.String),
+          organization_member_access_level: S.optional(S.String),
+          is_enabled: S.optional(S.Boolean),
+          connection_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/organizations/{id}/connections", code: 200 })),
+      ).annotate({ identifier: "CreateOrganizationConnectionRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            name: S.optional(S.String),
+            strategy: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "OrganizationConnectionInformation" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organization_connection_name: S.optional(S.String),
+          assign_membership_on_login: S.optional(S.Boolean),
+          show_as_button: S.optional(S.Boolean),
+          is_signup_enabled: S.optional(S.Boolean),
+          organization_access_level: S.optional(S.String),
+          organization_member_access_level: S.optional(S.String),
+          is_enabled: S.optional(S.Boolean),
+          connection_id: S.String,
+          connection: S.optional(__S(1600, __c50, 0)),
+        }),
+      ).annotate({ identifier: "CreateOrganizationAllConnectionResponseContent" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          statusCode: S.Unknown,
+          error: S.Unknown,
+        }),
+      ).annotate({ identifier: "BadRequestSchema" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          is_default: S.optional(S.Boolean),
+          organization_deletion_behavior: S.String,
+          connection_deletion_behavior: S.optional(S.String),
+          enforce_permission_ceiling: S.Boolean,
+          enforce_self_assignment_restriction: S.Boolean,
+          connection_profile_id: S.optional(S.NullOr(S.String)),
+          user_attribute_profile_id: S.optional(S.NullOr(S.String)),
+          allowed_strategies: S.optional(S.NullOr(__S(1088, __c34, 0))),
+          invitation_landing_client_id: S.optional(S.NullOr(S.String)),
+          admin_roles_assignment: S.optional(S.NullOr(__S(1216, __c38, 0))),
+          use_for_organization_discovery: S.optional(S.NullOr(__S(1729, __c54, 1))),
+          third_party_client_access: S.optional(__S(1696, __c53, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/organization-templates", code: 200 })),
+      ).annotate({ identifier: "CreateOrganizationTemplateRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.String,
+          allowed_values: __S(1088, __c34, 0),
+        }),
+      ).annotate({ identifier: "OrganizationTemplateThirdPartyClientAccess" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Boolean);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          default_value: S.Boolean,
+          allowed_values: S.optional(__S(1728, __c54, 0)),
+        }),
+      ).annotate({ identifier: "OrganizationTemplateUseForOrganizationDiscovery" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          is_default: S.optional(S.Boolean),
+          organization_deletion_behavior: S.optional(S.String),
+          connection_deletion_behavior: S.optional(S.String),
+          enforce_permission_ceiling: S.optional(S.Boolean),
+          enforce_self_assignment_restriction: S.optional(S.Boolean),
+          connection_profile_id: S.optional(S.String),
+          user_attribute_profile_id: S.optional(S.String),
+          allowed_strategies: S.optional(__S(1088, __c34, 0)),
+          invitation_landing_client_id: S.optional(S.String),
+          admin_roles_assignment: S.optional(__S(1216, __c38, 0)),
+          use_for_organization_discovery: S.optional(S.NullOr(__S(1729, __c54, 1))),
+          third_party_client_access: S.optional(__S(1696, __c53, 0)),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationTemplate" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          name: S.String,
+          client: __S(1792, __c56, 0),
+          navigation: S.optional(__S(1826, __c57, 2)),
+          pages: S.optional(__S(1830, __c57, 6)),
+          custom_code: S.optional(__S(1831, __c57, 7)),
+        }).pipe(T.Http({ method: "POST", uri: "/portals", code: 200 })),
+      ).annotate({ identifier: "CreatePortalRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token_endpoint_auth_method: S.Unknown,
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "PortalClientSecretPostRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          components: S.optional(__S(1824, __c57, 0)),
+        }),
+      ).annotate({ identifier: "Sidebar" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sidebar: S.optional(__S(1825, __c57, 1)),
+        }),
+      ).annotate({ identifier: "PortalNavigation" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          slug: S.String,
+          components: S.optional(__S(1827, __c57, 3)),
+        }),
+      ).annotate({ identifier: "PortalPage" });
+    case 5:
+      return S.Array(__S(1828, __c57, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          standard: S.optional(__S(1829, __c57, 5)),
+        }),
+      ).annotate({ identifier: "PortalPagesByType" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          head: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PortalCustomCode" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          token_endpoint_auth_method: S.Unknown,
+          client_id: S.String,
+        }),
+      ).annotate({ identifier: "PortalClientSecretPost" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          navigation: S.optional(__S(1826, __c57, 2)),
+          pages: S.optional(__S(1830, __c57, 6)),
+          slug: S.String,
+          client: S.optional(__S(1832, __c57, 8)),
+          custom_code: S.optional(__S(1831, __c57, 7)),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "Portal" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource: S.String,
+          consumer: S.String,
+          consumer_selector: S.String,
+          configuration: S.Unknown,
+        }).pipe(T.Http({ method: "POST", uri: "/rate-limit-policies", code: 200 })),
+      ).annotate({ identifier: "CreateRateLimitPolicyRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          resource: S.String,
+          consumer: S.String,
+          consumer_selector: S.String,
+          configuration: S.Unknown,
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRateLimitPolicyResponseContent" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          rules: __S(1954, __c61, 2),
+        }).pipe(T.Http({ method: "POST", uri: "/experimentation/segments", code: 200 })),
+      ).annotate({ identifier: "CreateSegmentRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            client_id: S.optional(S.Unknown),
+            connection: S.optional(S.Unknown),
+            connection_type: S.optional(S.Unknown),
+            organization_id: S.optional(S.Unknown),
+            domain: S.optional(S.Unknown),
+            device_type: S.optional(S.Unknown),
+            browser: S.optional(S.Unknown),
+            platform: S.optional(S.Unknown),
+            user_agent: S.optional(S.Unknown),
+            country: S.optional(S.Unknown),
+            region: S.optional(S.Unknown),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SegmentMatchConditions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.optional(__S(1952, __c61, 0)),
+          not_match: S.optional(__S(1952, __c61, 0)),
+        }),
+      ).annotate({ identifier: "SegmentRule" });
+    case 2:
+      return S.Array(__S(1953, __c61, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          type: S.String,
+          status: S.String,
+          rules: __S(1954, __c61, 2),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "CreateSegmentResponseContent" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          user_id: S.optional(__S(2050, __c64, 2)),
+          user_attributes: __S(2055, __c64, 7),
+        }).pipe(T.Http({ method: "POST", uri: "/user-attribute-profiles", code: 200 })),
+      ).annotate({ identifier: "CreateUserAttributeProfileRequest" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          user_id: S.optional(__S(2050, __c64, 2)),
+          user_attributes: S.optional(__S(2055, __c64, 7)),
+        }),
+      ).annotate({ identifier: "CreateUserAttributeProfileResponseContent" });
+  }
+}
 function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          oidc_mapping: S.optional(S.String),
+          saml_mapping: S.optional(__S(1216, __c38, 0)),
+          scim_mapping: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesUserIdMapping" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pingfederate: S.optional(__S(2048, __c64, 0)),
+          ad: S.optional(__S(2048, __c64, 0)),
+          adfs: S.optional(__S(2048, __c64, 0)),
+          waad: S.optional(__S(2048, __c64, 0)),
+          google_apps: S.optional(__S(2048, __c64, 0).pipe(T.Body("google-apps"))),
+          okta: S.optional(__S(2048, __c64, 0)),
+          oidc: S.optional(__S(2048, __c64, 0)),
+          samlp: S.optional(__S(2048, __c64, 0)),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesUserId" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          oidc_mapping: S.optional(S.String),
+          saml_mapping: S.optional(__S(1216, __c38, 0)),
+          scim_mapping: S.optional(S.String),
+          strategy_overrides: S.optional(__S(2049, __c64, 1)),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileUserId" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          mapping: S.String,
+          display_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileOidcMapping" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          oidc_mapping: S.optional(__S(2051, __c64, 3)),
+          saml_mapping: S.optional(__S(1216, __c38, 0)),
+          scim_mapping: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileStrategyOverridesMapping" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          pingfederate: S.optional(__S(2052, __c64, 4)),
+          ad: S.optional(__S(2052, __c64, 4)),
+          adfs: S.optional(__S(2052, __c64, 4)),
+          waad: S.optional(__S(2052, __c64, 4)),
+          google_apps: S.optional(__S(2052, __c64, 4).pipe(T.Body("google-apps"))),
+          okta: S.optional(__S(2052, __c64, 4)),
+          oidc: S.optional(__S(2052, __c64, 4)),
+          samlp: S.optional(__S(2052, __c64, 4)),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileStrategyOverrides" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          label: S.String,
+          profile_required: S.Boolean,
+          auth0_mapping: S.String,
+          oidc_mapping: S.optional(__S(2051, __c64, 3)),
+          saml_mapping: S.optional(__S(1216, __c38, 0)),
+          scim_mapping: S.optional(S.String),
+          strategy_overrides: S.optional(__S(2053, __c64, 5)),
+        }),
+      ).annotate({ identifier: "UserAttributeProfileUserAttributeAdditionalProperties" });
+    case 7:
+      return S.Record(S.String, __S(2054, __c64, 6));
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.String,
+          description: S.optional(S.String),
+          overrides: __S(992, __c31, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/experimentation/feature-flags/{id}/variations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateVariationRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          feature_flag_id: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          overrides: __S(992, __c31, 0),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "CreateVariationResponseContent" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          display_name: S.optional(S.String),
+          issuer: S.String,
+          jwks_uri: S.String,
+          mappings: S.optional(__S(2177, __c68, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/workload-identity-issuers", code: 200 })),
+      ).annotate({ identifier: "CreateWorkloadIdentityIssuerRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source_claim: S.String,
+          target_claim: S.String,
+        }),
+      ).annotate({ identifier: "WorkloadIdentityIssuerRequestMapping" });
+    case 1:
+      return S.Array(__S(2176, __c68, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.optional(S.String),
+          issuer: S.String,
+          jwks_uri: S.String,
+          mappings: __S(2177, __c68, 1),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "WorkloadIdentityIssuer" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/actions/modules/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteActionModuleRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteActionModuleResponse" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/agents/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAgentRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/client-profiles/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteClientProfileRequest" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/experimentation/experiments/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteExperimentRequest" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/experimentation/feature-flags/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteFeatureFlagRequest" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/keys/network-acls/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteKeysNetworkAclsRequest" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/metric-streams/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteMetricStreamRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          clients: __S(1216, __c38, 0),
+        }).pipe(T.Http({ method: "DELETE", uri: "/organizations/{id}/clients", code: 200 })),
+      ).annotate({ identifier: "DeleteOrganizationClientsRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          connection_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{id}/connections/{connection_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationConnectionRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          template_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{id}/organization-templates/{template_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationOrganizationTemplateRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/portals/{id}", code: 200 })),
+      ).annotate({ identifier: "DeletePortalRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/rate-limit-policies/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteRateLimitPolicyRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/experimentation/segments/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteSegmentRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/user-attribute-profiles/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteUserAttributeProfileRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          kid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/users/{id}/consent-signing-keys/{kid}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteUserConsentSigningKeyRequest" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          vid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/experimentation/feature-flags/{id}/variations/{vid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteVariationRequest" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          issuer_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteWorkloadIdentityIssuerRequest" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}", code: 200 })),
+      ).annotate({ identifier: "GetActionModuleRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}/actions", code: 200 })),
+      ).annotate({ identifier: "GetActionModuleActionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.String,
+            version: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ActionTriggerCompatibleTrigger" });
+    case 2:
+      return S.Array(__S(2817, __c88, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          version: S.optional(S.String),
+          status: S.optional(S.String),
+          runtimes: S.optional(__S(1216, __c38, 0)),
+          default_runtime: S.optional(S.String),
+          compatible_triggers: S.optional(__S(2818, __c88, 2)),
+          binding_policy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionTrigger" });
+    case 4:
+      return S.Array(__S(2819, __c88, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action_id: S.optional(S.String),
+          action_name: S.optional(S.String),
+          module_version_id: S.optional(S.String),
+          module_version_number: S.optional(S.Number),
+          supported_triggers: S.optional(__S(2820, __c88, 4)),
+        }),
+      ).annotate({ identifier: "ActionModuleAction" });
+    case 6:
+      return S.Array(__S(2821, __c88, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(2822, __c88, 6),
+          total: S.optional(S.Number),
+          page: S.optional(S.Number),
+          per_page: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetActionModuleActionsResponseContent" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/actions/modules", code: 200 })),
+      ).annotate({ identifier: "GetActionModulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          code: S.optional(S.String),
+          dependencies: S.optional(__S(801, __c25, 1)),
+          secrets: S.optional(__S(803, __c25, 3)),
+          actions_using_module_total: S.optional(S.Number),
+          all_changes_published: S.optional(S.Boolean),
+          latest_version_number: S.optional(S.Number),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionModuleListItem" });
+    case 2:
+      return S.Array(__S(2849, __c89, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          modules: __S(2850, __c89, 2),
+          total: S.optional(S.Number),
+          page: S.optional(S.Number),
+          per_page: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetActionModulesResponseContent" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          versionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/actions/modules/{id}/versions/{versionId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetActionModuleVersionRequest" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/actions/modules/{id}/versions", code: 200 })),
+      ).annotate({ identifier: "GetActionModuleVersionsRequest" });
+    case 1:
+      return S.Array(__S(928, __c29, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          versions: __S(2913, __c91, 1),
+          total: S.optional(S.Number),
+          page: S.optional(S.Number),
+          per_page: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetActionModuleVersionsResponseContent" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/agents/{id}", code: 200 })),
+      ).annotate({ identifier: "GetAgentRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/agents", code: 200 })),
+      ).annotate({ identifier: "GetAgentsRequest" });
+    case 1:
+      return S.Array(__S(1024, __c32, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          agents: __S(2977, __c93, 1),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListAgentsResponseContent" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/keys/network-acls", code: 200 })),
+      ).annotate({ identifier: "GetAllKeysNetworkAclsRequest" });
+    case 1:
+      return S.Array(__S(1376, __c43, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          keys: __S(3009, __c94, 1),
+        }),
+      ).annotate({ identifier: "GetAllKeysNetworkAclsResponseContent" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          q: S.optional(S.String.pipe(T.Query())),
+          parser: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          include_fields: S.optional(S.Boolean.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/client-grants/search", code: 200 })),
+      ).annotate({ identifier: "GetClientGrantsSearchRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          client_id: S.optional(S.String),
+          audience: S.optional(S.String),
+          scope: S.optional(__S(1216, __c38, 0)),
+          organization_usage: S.optional(S.String),
+          allow_any_organization: S.optional(S.Boolean),
+          default_for: S.optional(S.String),
+          is_system: S.optional(S.Boolean),
+          subject_type: S.optional(S.String),
+          authorization_details_types: S.optional(__S(1216, __c38, 0)),
+          allow_all_scopes: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClientGrantResponseContent" });
+    case 2:
+      return S.Array(__S(3041, __c95, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          client_grants: __S(3042, __c95, 2),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchClientGrantsResponseContent" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/client-profiles/{id}", code: 200 })),
+      ).annotate({ identifier: "GetClientProfileRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/client-profiles", code: 200 })),
+      ).annotate({ identifier: "GetClientProfilesRequest" });
+    case 1:
+      return S.Array(__S(1129, __c35, 9));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.optional(S.String),
+          client_profiles: __S(3105, __c97, 1),
+        }),
+      ).annotate({ identifier: "ListClientProfilesPaginatedResponseContent" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          q: S.optional(S.String.pipe(T.Query())),
+          parser: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          include_fields: S.optional(S.Boolean.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/clients/search", code: 200 })),
+      ).annotate({ identifier: "GetClientsSearchRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allow_delegated_access: S.optional(S.Boolean),
+          enforce_device_binding: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClientSessionTransferDelegationConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          can_create_session_transfer_token: S.optional(S.Boolean),
+          enforce_cascade_revocation: S.optional(S.Boolean),
+          allowed_authentication_methods: S.optional(S.NullOr(__S(1088, __c34, 0))),
+          enforce_device_binding: S.optional(S.String),
+          allow_refresh_token: S.optional(S.Boolean),
+          enforce_online_refresh_tokens: S.optional(S.Boolean),
+          delegation: S.optional(S.NullOr(__S(3137, __c98, 1))),
+        }),
+      ).annotate({ identifier: "ClientSessionTransferConfiguration" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            mode: S.optional(S.String),
+            selected_initiators: S.optional(__S(1088, __c34, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientOIDCBackchannelLogoutInitiators" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            include: S.optional(S.Boolean),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientOIDCBackchannelLogoutSessionMetadata" });
+    case 5:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            backchannel_logout_urls: S.optional(__S(1216, __c38, 0)),
+            backchannel_logout_initiators: S.optional(__S(3139, __c98, 3)),
+            backchannel_logout_session_metadata: S.optional(S.NullOr(__S(3140, __c98, 4))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientOIDCBackchannelLogoutSettings" });
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            lifetime_in_seconds: S.optional(S.Number),
+            secret_encoded: S.optional(S.Boolean),
+            scopes: S.optional(__S(992, __c31, 0)),
+            alg: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientJwtConfiguration" });
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            app_package_name: S.optional(S.String),
+            sha256_cert_fingerprints: S.optional(__S(1216, __c38, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientMobileAndroid" });
+    case 8:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            team_id: S.optional(S.String),
+            app_bundle_identifier: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientMobileiOS" });
+    case 9:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            android: S.optional(__S(3143, __c98, 7)),
+            ios: S.optional(__S(3144, __c98, 8)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientMobile" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "NativeSocialLoginApple" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          apple: S.optional(__S(3146, __c98, 10)),
+          facebook: S.optional(__S(3146, __c98, 10)),
+          google: S.optional(__S(3146, __c98, 10)),
+        }),
+      ).annotate({ identifier: "NativeSocialLogin" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FedCMLoginGoogle" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          google: S.optional(__S(3148, __c98, 12)),
+        }),
+      ).annotate({ identifier: "FedCMLogin" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.String,
+          scope: __S(1216, __c38, 0),
+        }),
+      ).annotate({ identifier: "ClientRefreshTokenPolicy" });
+    case 15:
+      return S.Array(__S(3150, __c98, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          rotation_type: S.String,
+          expiration_type: S.String,
+          leeway: S.optional(S.Number),
+          token_lifetime: S.optional(S.Number),
+          infinite_token_lifetime: S.optional(S.Boolean),
+          idle_token_lifetime: S.optional(S.Number),
+          infinite_idle_token_lifetime: S.optional(S.Boolean),
+          policies: S.optional(S.NullOr(__S(3151, __c98, 15))),
+        }),
+      ).annotate({ identifier: "ClientRefreshTokenConfiguration" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String,
+          flows: __S(1088, __c34, 0),
+        }),
+      ).annotate({ identifier: "ClientDefaultOrganization" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: __S(3201, __c100, 1),
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethodPrivateKeyJWT" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          claim: S.String,
+          pattern: S.String,
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederationRule" });
+    case 20:
+      return S.Array(__S(3155, __c98, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          issuer_id: S.optional(S.String),
+          rules: S.optional(__S(3156, __c98, 20)),
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethodWorkloadFederation" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          private_key_jwt: S.optional(__S(3154, __c98, 18)),
+          tls_client_auth: S.optional(__S(3154, __c98, 18)),
+          self_signed_tls_client_auth: S.optional(__S(3154, __c98, 18)),
+          workload_federation: S.optional(__S(3157, __c98, 21)),
+        }),
+      ).annotate({ identifier: "ClientAuthenticationMethod" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          required: S.optional(S.Boolean),
+          credentials: S.optional(__S(3201, __c100, 1)),
+        }),
+      ).annotate({ identifier: "ClientSignedRequestObjectWithCredentialId" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.String,
+          scopes: __S(1216, __c38, 0),
+        }),
+      ).annotate({ identifier: "TokenVaultPrivilegedAccessGrant" });
+    case 25:
+      return S.Array(__S(3160, __c98, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          credentials: __S(3201, __c100, 1),
+          ip_allowlist: S.optional(__S(1216, __c38, 0)),
+          grants: S.optional(__S(3161, __c98, 25)),
+        }),
+      ).annotate({ identifier: "ClientTokenVaultPrivilegedAccessWithCredentialId" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          allow_any_profile_of_type: S.optional(__S(1088, __c34, 0)),
+        }),
+      ).annotate({ identifier: "ClientTokenExchangeConfiguration" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+        }),
+      ).annotate({ identifier: "LinkedClientConfiguration" });
+    case 29:
+      return S.Array(__S(3164, __c98, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          initiate_login_uri_template: S.String,
+          user_attribute_profile_id: S.String,
+          connection_profile_id: S.String,
+          enable_client: S.Boolean,
+          enable_organization: S.Boolean,
+          linked_clients: S.optional(__S(3165, __c98, 29)),
+          okta_oin_client_id: S.String,
+          admin_login_domain: S.String,
+          oin_submission_id: S.optional(S.String),
+          okta_oin_listing_url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExpressConfiguration" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          sso_profiles: S.optional(__S(1216, __c38, 0)),
+          integration_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "B2bIntegrationConfiguration" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          connection_profile_id: S.optional(S.String),
+          user_attribute_profile_id: S.optional(S.String),
+          allowed_strategies: __S(1088, __c34, 0),
+          third_party_client_access: S.optional(__S(1696, __c53, 0)),
+          connection_deletion_behavior: S.String,
+          invitation_landing_client_id: S.optional(S.String),
+          enforce_permission_ceiling: S.optional(S.Boolean),
+          enforce_self_assignment_restriction: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClientMyOrganizationResponseConfiguration" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allow_streamlined_linking: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAccountLinkingConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+        }),
+      ).annotate({ identifier: "IdentityAssertionAuthorizationGrant" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            is_allowed: S.optional(S.Boolean),
+            allow_all_scopes: S.optional(S.Boolean),
+            allowed_scopes: S.optional(__S(1088, __c34, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientOidcSupport" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            client_id: S.optional(S.String),
+            created_at: S.optional(S.String),
+            updated_at: S.optional(S.String),
+            tenant: S.optional(S.String),
+            name: S.optional(S.String),
+            description: S.optional(S.String),
+            global: S.optional(S.Boolean),
+            app_type: S.optional(S.String),
+            logo_uri: S.optional(S.String),
+            is_first_party: S.optional(S.Boolean),
+            oidc_conformant: S.optional(S.Boolean),
+            callbacks: S.optional(__S(1216, __c38, 0)),
+            allowed_origins: S.optional(__S(1216, __c38, 0)),
+            web_origins: S.optional(__S(1216, __c38, 0)),
+            client_aliases: S.optional(__S(1216, __c38, 0)),
+            allowed_clients: S.optional(__S(1216, __c38, 0)),
+            allowed_logout_urls: S.optional(__S(1216, __c38, 0)),
+            session_transfer: S.optional(S.NullOr(__S(3138, __c98, 2))),
+            oidc_logout: S.optional(__S(3141, __c98, 5)),
+            grant_types: S.optional(__S(1216, __c38, 0)),
+            jwt_configuration: S.optional(__S(3142, __c98, 6)),
+            sso: S.optional(S.Boolean),
+            sso_disabled: S.optional(S.Boolean),
+            cross_origin_authentication: S.optional(S.Boolean),
+            cross_origin_loc: S.optional(S.String),
+            custom_login_page_on: S.optional(S.Boolean),
+            custom_login_page: S.optional(S.String),
+            custom_login_page_preview: S.optional(S.String),
+            form_template: S.optional(S.String),
+            token_endpoint_auth_method: S.optional(S.String),
+            is_token_endpoint_ip_header_trusted: S.optional(S.Boolean),
+            client_metadata: S.optional(__S(992, __c31, 0)),
+            mobile: S.optional(__S(3145, __c98, 9)),
+            initiate_login_uri: S.optional(S.String),
+            native_social_login: S.optional(__S(3147, __c98, 11)),
+            fedcm_login: S.optional(__S(3149, __c98, 13)),
+            refresh_token: S.optional(S.NullOr(__S(3152, __c98, 16))),
+            default_organization: S.optional(S.NullOr(__S(3153, __c98, 17))),
+            organization_usage: S.optional(S.String),
+            organization_require_behavior: S.optional(S.String),
+            organization_discovery_methods: S.optional(__S(1088, __c34, 0)),
+            client_authentication_methods: S.optional(S.NullOr(__S(3158, __c98, 22))),
+            require_pushed_authorization_requests: S.optional(S.Boolean),
+            require_proof_of_possession: S.optional(S.Boolean),
+            allow_personal_agent_browser_join: S.optional(S.Boolean),
+            signed_request_object: S.optional(__S(3159, __c98, 23)),
+            token_vault_privileged_access: S.optional(__S(3162, __c98, 26)),
+            compliance_level: S.optional(S.NullOr(S.String)),
+            skip_non_verifiable_callback_uri_confirmation_prompt: S.optional(S.Boolean),
+            token_exchange: S.optional(__S(3163, __c98, 27)),
+            par_request_expiry: S.optional(S.NullOr(S.Number)),
+            token_quota: S.optional(__S(3233, __c101, 1)),
+            express_configuration: S.optional(__S(3166, __c98, 30)),
+            b2b_integration_configuration: S.optional(__S(3167, __c98, 31)),
+            my_organization_configuration: S.optional(__S(3168, __c99, 0)),
+            google_account_linking: S.optional(__S(3169, __c99, 1)),
+            identity_assertion_authorization_grant: S.optional(__S(3170, __c99, 2)),
+            anonymous_sessions: S.optional(__S(3170, __c99, 2)),
+            enforce_anon_session_transfer_network_binding: S.optional(S.String),
+            third_party_security_mode: S.optional(S.String),
+            oidc_support: S.optional(__S(3171, __c99, 3)),
+            redirection_policy: S.optional(S.String),
+            resource_server_identifier: S.optional(S.String),
+            async_approval_notification_channels: S.optional(__S(1088, __c34, 0)),
+            external_metadata_type: S.optional(S.String),
+            external_metadata_created_by: S.optional(S.String),
+            external_metadata_status: S.optional(S.String),
+            agent_id: S.optional(S.String),
+            external_client_id: S.optional(S.String),
+            jwks_uri: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ClientSearchResponse" });
+    case 5:
+      return S.Array(__S(3172, __c99, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          clients: __S(3173, __c99, 5),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SearchClientsResponseContent" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CredentialId" });
+    case 1:
+      return S.Array(__S(3200, __c100, 0));
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enforce: S.optional(S.Boolean),
+          per_day: S.optional(S.Number),
+          per_hour: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TokenQuotaClientCredentials" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          client_credentials: __S(3232, __c101, 0),
+        }),
+      ).annotate({ identifier: "TokenQuota" });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/experimentation/experiments/{id}", code: 200 })),
+      ).annotate({ identifier: "GetExperimentRequest" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6684,17 +8629,17 @@ function __c64(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/experimentation/experiments", code: 200 })),
       ).annotate({ identifier: "GetExperimentsRequest" });
     case 1:
-      return S.Array(__S(195, __c6, 3));
+      return S.Array(__S(1251, __c39, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          experiments: __S(2049, __c64, 1),
+          experiments: __S(3297, __c103, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListExperimentsResponseContent" });
   }
 }
-function __c65(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6704,7 +8649,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagRequest" });
   }
 }
-function __c66(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6716,17 +8661,17 @@ function __c66(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/experimentation/feature-flags", code: 200 })),
       ).annotate({ identifier: "GetFeatureFlagsRequest" });
     case 1:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(__S(1314, __c41, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          feature_flags: __S(2113, __c66, 1),
+          feature_flags: __S(3361, __c105, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFeatureFlagsResponseContent" });
   }
 }
-function __c67(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6736,7 +8681,41 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetKeysNetworkAclsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/metric-streams/{id}", code: 200 })),
+      ).annotate({ identifier: "GetMetricStreamRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetMetricStreamResponse",
+      });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/metric-streams", code: 200 })),
+      ).annotate({ identifier: "GetMetricStreamsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          metric_streams: S.optional(__S(3457, __c108, 1)),
+          next: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListMetricStreamsResponseContent" });
+  }
+}
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6749,7 +8728,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetOrganizationClientRequest" });
   }
 }
-function __c69(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6762,13 +8741,13 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clients: __S(480, __c15, 0),
+          clients: __S(1536, __c48, 0),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationClientsResponseContent" });
   }
 }
-function __c70(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6785,7 +8764,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetOrganizationConnectionRequest" });
   }
 }
-function __c71(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6803,7 +8782,19 @@ function __c71(j: number): any {
       });
   }
 }
-function __c72(j: number): any {
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/organizations/{id}/organization-templates", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrganizationOrganizationTemplatesRequest" });
+  }
+}
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6835,17 +8826,17 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "RoleGroup" });
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(3649, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(2306, __c72, 2),
+          groups: __S(3650, __c114, 2),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationRoleGroupsResponseContent" });
   }
 }
-function __c73(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6870,107 +8861,68 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "RoleMember" });
     case 2:
-      return S.Array(__S(2337, __c73, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(2338, __c73, 2),
+          members: __S(3682, __c115, 2),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOrganizationRoleMembersResponseContent" });
   }
 }
-function __c74(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          code: S.String,
-          secrets: S.optional(__S(2465, __c77, 1)),
-          dependencies: S.optional(__S(2467, __c77, 3)),
-          api_version: S.optional(S.String),
-          publish: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/actions/modules", code: 200 })),
-      ).annotate({ identifier: "CreateActionModuleRequest" });
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/organization-templates/{id}", code: 200 })),
+      ).annotate({ identifier: "GetOrganizationTemplateRequest" });
   }
 }
-function __c75(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          version_number: S.optional(S.Number),
-          code: S.optional(S.String),
-          dependencies: S.optional(__S(2433, __c76, 1)),
-          secrets: S.optional(__S(2435, __c76, 3)),
-          created_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleVersionReference" });
+          id: S.String.pipe(T.Label()),
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/organization-templates/{id}/organizations", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrganizationTemplateOrganizationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          code: S.optional(S.String),
-          dependencies: S.optional(__S(2433, __c76, 1)),
-          secrets: S.optional(__S(2435, __c76, 3)),
-          actions_using_module_total: S.optional(S.Number),
-          all_changes_published: S.optional(S.Boolean),
-          latest_version_number: S.optional(S.Number),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          latest_version: S.optional(__S(2400, __c75, 0)),
+          next: S.optional(S.String),
+          organizations: __S(3201, __c100, 1),
         }),
-      ).annotate({ identifier: "CreateActionModuleResponseContent" });
+      ).annotate({ identifier: "ListTemplateOrganizationsPaginatedResponseContent" });
   }
 }
-function __c76(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionModuleDependency" });
+          from: S.optional(S.String.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/organization-templates", code: 200 })),
+      ).annotate({ identifier: "GetOrganizationTemplatesRequest" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(1730, __c54, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          updated_at: S.optional(S.String),
+          next: S.optional(S.String),
+          organization_templates: S.optional(__S(3777, __c118, 1)),
         }),
-      ).annotate({ identifier: "ActionModuleSecret" });
-    case 3:
-      return S.Array(__S(2434, __c76, 2));
+      ).annotate({ identifier: "ListOrganizationTemplatesPaginatedResponseContent" });
   }
 }
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ActionModuleSecretRequest" });
-    case 1:
-      return S.Array(__S(2464, __c77, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "ActionModuleDependencyRequest" });
-    case 3:
-      return S.Array(__S(2466, __c77, 2));
-  }
-}
-function __c78(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6980,7 +8932,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetPortalRequest" });
   }
 }
-function __c79(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6993,17 +8945,17 @@ function __c79(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rate-limit-policies", code: 200 })),
       ).annotate({ identifier: "GetRateLimitPoliciesRequest" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(1888, __c59, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rate_limit_policies: S.optional(__S(2529, __c79, 1)),
+          rate_limit_policies: __S(3841, __c120, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRateLimitPoliciesPaginatedResponseContent" });
   }
 }
-function __c80(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7013,7 +8965,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetRateLimitPolicyRequest" });
   }
 }
-function __c81(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7051,7 +9003,7 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "RefreshTokenResourceServer" });
     case 3:
-      return S.Array(__S(2594, __c81, 2));
+      return S.Array(__S(3906, __c122, 2));
     case 4:
       return S.suspend(() =>
         S.StructWithRest(
@@ -7061,24 +9013,24 @@ function __c81(j: number): any {
             created_at: S.optional(S.NullOr(S.Unknown)),
             idle_expires_at: S.optional(S.NullOr(S.Unknown)),
             expires_at: S.optional(S.NullOr(S.Unknown)),
-            device: S.optional(__S(2593, __c81, 1)),
+            device: S.optional(__S(3905, __c122, 1)),
             client_id: S.optional(S.String),
             session_id: S.optional(S.NullOr(S.String)),
             rotating: S.optional(S.Boolean),
-            resource_servers: S.optional(__S(2595, __c81, 3)),
-            refresh_token_metadata: S.optional(S.NullOr(__S(3680, __c115, 0))),
+            resource_servers: S.optional(__S(3907, __c122, 3)),
+            refresh_token_metadata: S.optional(S.NullOr(__S(992, __c31, 0))),
             last_exchanged_at: S.optional(S.NullOr(S.Unknown)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RefreshTokenResponseContent" });
     case 5:
-      return S.Array(__S(2596, __c81, 4));
+      return S.Array(__S(3908, __c122, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            refresh_tokens: S.optional(__S(2597, __c81, 5)),
+            refresh_tokens: __S(3909, __c122, 5),
             next: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -7086,7 +9038,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetRefreshTokensPaginatedResponseContent" });
   }
 }
-function __c82(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7108,7 +9060,7 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerScope" });
     case 2:
-      return S.Array(__S(2625, __c82, 1));
+      return S.Array(__S(3937, __c123, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7117,17 +9069,17 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerAccessTokenCustomClaimsMappingRule" });
     case 4:
-      return S.Array(__S(2627, __c82, 3));
+      return S.Array(__S(3939, __c123, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          custom_claims: S.optional(__S(2628, __c82, 4)),
+          custom_claims: S.optional(__S(3940, __c123, 4)),
         }),
       ).annotate({ identifier: "ResourceServerAccessTokenClaimsMapping" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          claims_mapping: S.optional(__S(2629, __c82, 5)),
+          claims_mapping: S.optional(__S(3941, __c123, 5)),
         }),
       ).annotate({ identifier: "ResourceServerAccessToken" });
     case 7:
@@ -7143,7 +9095,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           format: S.String,
-          encryption_key: __S(2631, __c82, 7),
+          encryption_key: __S(3943, __c123, 7),
         }),
       ).annotate({ identifier: "ResourceServerTokenEncryption" });
     case 9:
@@ -7168,9 +9120,9 @@ function __c82(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(2635, __c82, 11)),
-          client: S.optional(__S(2635, __c82, 11)),
-          anonymous_user: S.optional(__S(2635, __c82, 11)),
+          user: S.optional(__S(3947, __c123, 11)),
+          client: S.optional(__S(3947, __c123, 11)),
+          anonymous_user: S.optional(__S(3947, __c123, 11)),
         }),
       ).annotate({ identifier: "ResourceServerSubjectTypeAuthorization" });
     case 13:
@@ -7186,7 +9138,7 @@ function __c82(j: number): any {
           name: S.optional(S.String),
           is_system: S.optional(S.Boolean),
           identifier: S.optional(S.String),
-          scopes: S.optional(__S(2626, __c82, 2)),
+          scopes: S.optional(__S(3938, __c123, 2)),
           signing_alg: S.optional(S.String),
           allow_offline_access: S.optional(S.Boolean),
           allow_online_access: S.optional(S.Boolean),
@@ -7197,14 +9149,14 @@ function __c82(j: number): any {
           enforce_policies: S.optional(S.Boolean),
           token_lifetime_for_anonymous_access_tokens: S.optional(S.Number),
           token_dialect: S.optional(S.String),
-          access_token: S.optional(S.NullOr(__S(2630, __c82, 6))),
-          token_encryption: S.optional(S.NullOr(__S(2632, __c82, 8))),
+          access_token: S.optional(S.NullOr(__S(3942, __c123, 6))),
+          token_encryption: S.optional(S.NullOr(__S(3944, __c123, 8))),
           consent_policy: S.optional(S.NullOr(S.String)),
           require_consent_non_repudiation: S.optional(S.Boolean),
-          authorization_details: S.optional(S.NullOr(__S(2633, __c82, 9))),
-          proof_of_possession: S.optional(S.NullOr(__S(2634, __c82, 10))),
-          subject_type_authorization: S.optional(__S(2636, __c82, 12)),
-          authorization_policy: S.optional(S.NullOr(__S(2637, __c82, 13))),
+          authorization_details: S.optional(S.NullOr(__S(3945, __c123, 9))),
+          proof_of_possession: S.optional(S.NullOr(__S(3946, __c123, 10))),
+          subject_type_authorization: S.optional(__S(3948, __c123, 12)),
+          authorization_policy: S.optional(S.NullOr(__S(3949, __c123, 13))),
           client_id: S.optional(S.String),
           agent_subject_claims: S.optional(S.String),
           use_for_personal_agent_protocol: S.optional(S.Boolean),
@@ -7212,17 +9164,17 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "ResourceServerSearchResponse" });
     case 15:
-      return S.Array(__S(2638, __c82, 14));
+      return S.Array(__S(3950, __c123, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          resource_servers: __S(2639, __c82, 15),
+          resource_servers: __S(3951, __c123, 15),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchResourceServersResponseContent" });
   }
 }
-function __c83(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7245,7 +9197,7 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           logo_url: S.optional(S.String),
-          colors: S.optional(__S(2657, __c83, 1)),
+          colors: S.optional(__S(3969, __c124, 1)),
         }),
       ).annotate({ identifier: "OrganizationBranding" });
     case 3:
@@ -7255,8 +9207,8 @@ function __c83(j: number): any {
             id: S.optional(S.String),
             name: S.optional(S.String),
             display_name: S.optional(S.String),
-            branding: S.optional(__S(2658, __c83, 2)),
-            token_quota: S.optional(__S(1953, __c61, 1)),
+            branding: S.optional(__S(3970, __c124, 2)),
+            token_quota: S.optional(__S(3233, __c101, 1)),
             third_party_client_access: S.optional(S.String),
             is_app_entitlement_active: S.optional(S.Boolean),
           }),
@@ -7264,17 +9216,17 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "SearchOrganization" });
     case 4:
-      return S.Array(__S(2659, __c83, 3));
+      return S.Array(__S(3971, __c124, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(2660, __c83, 4),
+          organizations: __S(3972, __c124, 4),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchOrganizationsPaginatedResponseContent" });
   }
 }
-function __c84(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7284,7 +9236,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetSegmentRequest" });
   }
 }
-function __c85(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7296,17 +9248,17 @@ function __c85(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/experimentation/segments", code: 200 })),
       ).annotate({ identifier: "GetSegmentsRequest" });
     case 1:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(1955, __c61, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          segments: __S(2721, __c85, 1),
+          segments: __S(4033, __c126, 1),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSegmentsResponseContent" });
   }
 }
-function __c86(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7314,7 +9266,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetSupplementalSignalsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7327,7 +9279,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetSupplementalSignalsResponseContent" });
   }
 }
-function __c88(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7337,18 +9289,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetUserAttributeProfileRequest" });
   }
 }
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          module_version_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/rollback", code: 200 })),
-      ).annotate({ identifier: "CreateActionModuleRollbackRequest" });
-  }
-}
-function __c90(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7358,17 +9299,17 @@ function __c90(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/user-attribute-profiles", code: 200 })),
       ).annotate({ identifier: "GetUserAttributeProfilesRequest" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           next: S.optional(S.String),
-          user_attribute_profiles: S.optional(__S(2881, __c90, 1)),
+          user_attribute_profiles: __S(4161, __c130, 1),
         }),
       ).annotate({ identifier: "ListUserAttributeProfilesPaginatedResponseContent" });
   }
 }
-function __c91(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7380,14 +9321,14 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetUserAttributeProfileTemplateRequest" });
   }
 }
-function __c92(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          user_id: S.optional(__S(834, __c26, 2)),
-          user_attributes: S.optional(__S(839, __c26, 7)),
+          user_id: S.optional(__S(2050, __c64, 2)),
+          user_attributes: S.optional(__S(2055, __c64, 7)),
         }),
       ).annotate({ identifier: "UserAttributeProfileTemplate" });
     case 1:
@@ -7395,12 +9336,12 @@ function __c92(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           display_name: S.optional(S.String),
-          template: S.optional(__S(2944, __c92, 0)),
+          template: S.optional(__S(4224, __c132, 0)),
         }),
       ).annotate({ identifier: "GetUserAttributeProfileTemplateResponseContent" });
   }
 }
-function __c93(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7409,16 +9350,16 @@ function __c93(j: number): any {
         ),
       ).annotate({ identifier: "GetUserAttributeProfileTemplatesRequest" });
     case 1:
-      return S.Array(__S(2945, __c92, 1));
+      return S.Array(__S(4225, __c132, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          user_attribute_profile_templates: S.optional(__S(2977, __c93, 1)),
+          user_attribute_profile_templates: S.optional(__S(4257, __c133, 1)),
         }),
       ).annotate({ identifier: "ListUserAttributeProfileTemplateResponseContent" });
   }
 }
-function __c94(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7431,7 +9372,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetUserConsentSigningKeyRequest" });
   }
 }
-function __c95(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7444,7 +9385,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ConsentSigningKey" });
   }
 }
-function __c96(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7453,16 +9394,16 @@ function __c96(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users/{id}/consent-signing-keys", code: 200 })),
       ).annotate({ identifier: "GetUserConsentSigningKeysRequest" });
     case 1:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(4320, __c135, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(3073, __c96, 1),
+          keys: __S(4353, __c136, 1),
         }),
       ).annotate({ identifier: "ListUserConsentSigningKeysResponseContent" });
   }
 }
-function __c97(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7479,7 +9420,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetVariationRequest" });
   }
 }
-function __c98(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7494,388 +9435,13 @@ function __c98(j: number): any {
         ),
       ).annotate({ identifier: "GetVariationsRequest" });
     case 1:
-      return S.Array(__S(928, __c29, 0));
+      return S.Array(__S(2112, __c66, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          variations: __S(3137, __c98, 1),
+          variations: __S(4417, __c138, 1),
         }),
       ).annotate({ identifier: "ListVariationsResponseContent" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          issuer_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetWorkloadIdentityIssuerRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/workload-identity-issuers", code: 200 })),
-      ).annotate({ identifier: "GetWorkloadIdentityIssuersRequest" });
-    case 1:
-      return S.Array(__S(994, __c31, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next: S.optional(S.String),
-          workload_identity_issuers: __S(3201, __c100, 1),
-        }),
-      ).annotate({ identifier: "ListWorkloadIdentityIssuersPaginatedResponseContent" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/portals", code: 200 })),
-      ).annotate({ identifier: "ListPortalsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          slug: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "PortalSummary" });
-    case 2:
-      return S.Array(__S(3233, __c101, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          portals: __S(3234, __c101, 2),
-        }),
-      ).annotate({ identifier: "ListPortalsResponseContent" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/actions/modules/{id}/versions", code: 200 })),
-      ).annotate({ identifier: "CreateActionModuleVersionRequest" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          module_id: S.optional(S.String),
-          version_number: S.optional(S.Number),
-          code: S.optional(S.String),
-          secrets: S.optional(__S(2435, __c76, 3)),
-          dependencies: S.optional(__S(2433, __c76, 1)),
-          created_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateActionModuleVersionResponseContent" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ids: S.optional(__S(160, __c5, 0)),
-          user_id: S.optional(S.String),
-          client_id: S.optional(S.String),
-          audience: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/refresh-tokens/revoke", code: 200 })),
-      ).annotate({ identifier: "RevokeRefreshTokensRequest" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          code: S.optional(S.String),
-          secrets: S.optional(__S(2465, __c77, 1)),
-          dependencies: S.optional(__S(2467, __c77, 3)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/actions/modules/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateActionModuleRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          metadata: S.optional(S.NullOr(__S(3680, __c115, 0))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/agents/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateAgentRequest" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          client_configuration: S.optional(__S(103, __c3, 7)),
-          apply_policy: S.optional(__S(104, __c3, 8)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/client-profiles/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateClientProfileRequest" });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          authentication_flow: S.optional(S.String),
-          allocations: S.optional(__S(225, __c7, 1)),
-          default_config: S.optional(S.String),
-          levels: S.optional(__S(192, __c6, 0)),
-          status: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/experiments/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateExperimentRequest" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(289, __c9, 1)),
-          status: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/feature-flags/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateFeatureFlagRequest" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          client_id: S.String.pipe(T.Label()),
-          use_for_member_access: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/organizations/{id}/clients/{client_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateOrganizationClientRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.String,
-          use_for_member_access: S.Boolean,
-          client: S.optional(__S(448, __c14, 0)),
-        }),
-      ).annotate({ identifier: "UpdateOrganizationClientResponseContent" });
-  }
-}
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          connection_id: S.String.pipe(T.Label()),
-          organization_connection_name: S.optional(S.NullOr(S.String)),
-          assign_membership_on_login: S.optional(S.Boolean),
-          show_as_button: S.optional(S.Boolean),
-          is_signup_enabled: S.optional(S.Boolean),
-          organization_access_level: S.optional(S.NullOr(S.String)),
-          organization_member_access_level: S.optional(S.NullOr(S.String)),
-          is_enabled: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{id}/connections/{connection_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOrganizationConnectionRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          slug: S.optional(S.String),
-          name: S.optional(S.String),
-          client: S.optional(__S(640, __c20, 0)),
-          navigation: S.optional(S.NullOr(__S(610, __c19, 2))),
-          pages: S.optional(S.NullOr(__S(614, __c19, 6))),
-          custom_code: S.optional(S.NullOr(__S(615, __c19, 7))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/portals/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdatePortalRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          configuration: S.Unknown,
-        }).pipe(T.Http({ method: "PATCH", uri: "/rate-limit-policies/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateRateLimitPolicyRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          client_id: S.optional(S.String),
-          external_agent_id: S.optional(S.String),
-          metadata: S.optional(__S(3680, __c115, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
-      ).annotate({ identifier: "CreateAgentRequest" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agent_id: S.String,
-          name: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-          external_agent_id: S.optional(S.String),
-          metadata: __S(3680, __c115, 0),
-        }),
-      ).annotate({ identifier: "AgentResponseContent" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          rules: S.optional(__S(770, __c24, 2)),
-          status: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/experimentation/segments/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateSegmentRequest" });
-  }
-}
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          akamai_enabled: S.Boolean,
-        }).pipe(T.Http({ method: "PATCH", uri: "/supplemental-signals", code: 200 })),
-      ).annotate({ identifier: "UpdateSupplementalSignalsRequest" });
-  }
-}
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          user_id: S.optional(S.NullOr(__S(834, __c26, 2))),
-          user_attributes: S.optional(__S(839, __c26, 7)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/user-attribute-profiles/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateUserAttributeProfileRequest" });
-  }
-}
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          vid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.NullOr(S.String)),
-          overrides: S.optional(S.NullOr(__S(3680, __c115, 0))),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/experimentation/feature-flags/{id}/variations/{vid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateVariationRequest" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          issuer_id: S.String.pipe(T.Label()),
-          display_name: S.optional(S.NullOr(S.String)),
-          issuer: S.optional(S.String),
-          jwks_uri: S.optional(S.String),
-          mappings: S.optional(S.NullOr(__S(993, __c31, 1))),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/workload-identity-issuers/{issuer_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateWorkloadIdentityIssuerRequest" });
-  }
-}
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/experimentation/experiments/{id}/validate", code: 200 }),
-        ),
-      ).annotate({ identifier: "ValidateExperimentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "ExperimentValidationError" });
-    case 2:
-      return S.Array(__S(3905, __c122, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          is_valid: S.Boolean,
-          errors: __S(3906, __c122, 2),
-        }),
-      ).annotate({ identifier: "ValidateExperimentResponseContent" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

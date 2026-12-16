@@ -1,19 +1,3 @@
-import { InternalServerError } from "@distilled.cloud/core/errors";
-import type {
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  getAnn,
-  getProps,
-  hasPropAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import { declaredStatusClass, unwrapRedactedDeep } from "@distilled.cloud/core/protocol-rest";
 /**
  * AcmeProtocol -- hand-written.
  *
@@ -42,6 +26,23 @@ import { declaredStatusClass, unwrapRedactedDeep } from "@distilled.cloud/core/p
  * A failure that is not a problem document becomes core's class for its
  * status, which the service declares (`AcmeServiceErrors`).
  */
+
+import { InternalServerError } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  getAnn,
+  getProps,
+  hasPropAnn,
+  mapKeys,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import { declaredStatusClass, unwrapRedactedDeep } from "@distilled.cloud/core/protocol-rest";
 import {
   failUnlessLenient,
   isValidating,

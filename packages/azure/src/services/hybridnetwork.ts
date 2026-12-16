@@ -400,7 +400,7 @@ export interface ConfigurationValueWithSecretsInput {
   /** The value which indicates if configuration values are secrets */
   configurationType: ConfigurationValueWithSecretsInputConfigurationType;
   /** Name and value pairs that define the configuration value secrets. It can be a well formed escaped JSON string. */
-  secretConfigurationValue?: string | Redacted.Redacted<string> | undefined;
+  secretConfigurationValue?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type ConfigurationValueWithoutSecretsInputConfigurationGroupSchemaResourceReference =
@@ -483,7 +483,7 @@ export interface ConfigurationValueWithSecrets {
   /** The value which indicates if configuration values are secrets */
   configurationType: ConfigurationValueWithSecretsConfigurationType;
   /** Name and value pairs that define the configuration value secrets. It can be a well formed escaped JSON string. */
-  secretConfigurationValue?: string | Redacted.Redacted<string> | undefined;
+  secretConfigurationValue?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReference =
@@ -1118,7 +1118,7 @@ export interface NetworkFunctionValueWithSecrets {
   /** The role configuration override values from the user. */
   roleOverrideValues?: NetworkFunctionValueWithSecretsRoleOverrideValuesList | undefined;
   /** The JSON-serialized secret deployment values from the user. This contains secrets like passwords,keys etc */
-  secretDeploymentValues?: string | Redacted.Redacted<string> | undefined;
+  secretDeploymentValues?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReference =
@@ -2311,7 +2311,7 @@ export interface ArtifactManifestContainerCredential {
   /** The storage container name. */
   containerName?: string | undefined;
   /** The container SAS URI. */
-  containerSasUri?: string | Redacted.Redacted<string> | undefined;
+  containerSasUri?: Redacted.Redacted<string> | undefined;
   /** The UTC time when the container SAS expires. */
   expiry?: string | undefined;
 }
@@ -2323,7 +2323,7 @@ export interface ListArtifactManifestCredentialResponse {
   /** The username of the ACR scoped token (`AzureContainerRegistryScopedToken`). */
   username?: string | undefined;
   /** The ACR scoped token password (`AzureContainerRegistryScopedToken`). */
-  acrToken?: string | Redacted.Redacted<string> | undefined;
+  acrToken?: Redacted.Redacted<string> | undefined;
   /** The ACR login server URL (`AzureContainerRegistryScopedToken`). */
   acrServerUrl?: string | undefined;
   /** The repositories the token may push to (`AzureContainerRegistryScopedToken`). */
@@ -3128,7 +3128,7 @@ export interface NetworkFunctionValueWithSecretsInput {
   /** The role configuration override values from the user. */
   roleOverrideValues?: NetworkFunctionValueWithSecretsInputRoleOverrideValuesList | undefined;
   /** The JSON-serialized secret deployment values from the user. This contains secrets like passwords,keys etc */
-  secretDeploymentValues?: string | Redacted.Redacted<string> | undefined;
+  secretDeploymentValues?: Redacted.Redacted<string> | undefined;
 }
 /** The azure resource reference which is used for deployment. */
 export type NetworkFunctionValueWithoutSecretsInputNetworkFunctionDefinitionVersionResourceReference =

@@ -120,7 +120,7 @@ export interface ManagedDiskDetails {
   /** Account Type of the data to be transferred. */
   dataAccountType: ManagedDiskDetailsDataAccountType;
   /** Password for all the shares to be created on the device. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  sharePassword?: string | Redacted.Redacted<string> | undefined;
+  sharePassword?: Redacted.Redacted<string> | undefined;
   /** Resource Group Id of the compute disks. */
   resourceGroupId: string;
   /** Resource Id of the storage account that can be used to copy the vhd for staging. */
@@ -133,7 +133,7 @@ export interface StorageAccountDetails {
   /** Account Type of the data to be transferred. */
   dataAccountType: StorageAccountDetailsDataAccountType;
   /** Password for all the shares to be created on the device. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  sharePassword?: string | Redacted.Redacted<string> | undefined;
+  sharePassword?: Redacted.Redacted<string> | undefined;
   /** Storage Account Resource Id. */
   storageAccountId: string;
 }
@@ -341,7 +341,7 @@ export interface ImportDiskDetailsInput {
   /** The Base16-encoded MD5 hash of the manifest file on the disk. */
   manifestHash: string;
   /** BitLocker key used to encrypt the disk. */
-  bitLockerKey: string | Redacted.Redacted<string>;
+  bitLockerKey: Redacted.Redacted<string>;
 }
 /** Contains the map of disk serial number to the disk details for import jobs. */
 export type DataBoxCustomerDiskJobDetailsInputImportDiskDetailsCollectionMap = {
@@ -350,7 +350,7 @@ export type DataBoxCustomerDiskJobDetailsInputImportDiskDetailsCollectionMap = {
 /** Package carrier details. */
 export interface PackageCarrierDetails {
   /** Carrier Account Number of customer for customer disk. */
-  carrierAccountNumber?: string | Redacted.Redacted<string> | undefined;
+  carrierAccountNumber?: Redacted.Redacted<string> | undefined;
   /** Name of the carrier. */
   carrierName?: string | undefined;
   /** Tracking Id of shipment. */
@@ -445,7 +445,7 @@ export interface DataBoxHeavyJobDetailsInput {
   /** The expected size of the data, which needs to be transferred in this job, in terabytes. */
   expectedDataSizeInTeraBytes?: number | undefined;
   /** Set Device password for unlocking Databox Heavy. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
 }
 /** Details of the data to be imported into azure. */
 export type DataBoxJobDetailsInputDataImportDetailsList = Array<DataImportDetails>;
@@ -474,7 +474,7 @@ export interface DataBoxJobDetailsInput {
   /** The expected size of the data, which needs to be transferred in this job, in terabytes. */
   expectedDataSizeInTeraBytes?: number | undefined;
   /** Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
 }
 /** Job details. */
 export type JobDetailsInput =
@@ -965,7 +965,7 @@ export interface ImportDiskDetails {
   /** The Base16-encoded MD5 hash of the manifest file on the disk. */
   manifestHash: string;
   /** BitLocker key used to encrypt the disk. */
-  bitLockerKey: string | Redacted.Redacted<string>;
+  bitLockerKey: Redacted.Redacted<string>;
   /** Path to backed up manifest, only returned if enableManifestBackup is true. */
   backupManifestCloudPath?: string | undefined;
 }
@@ -1370,7 +1370,7 @@ export interface DataBoxHeavyJobDetails {
   /** Copy progress per account. */
   copyProgress?: DataBoxHeavyJobDetailsCopyProgressList | undefined;
   /** Set Device password for unlocking Databox Heavy. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
 }
 /** List of stages that run in the job. */
 export type DataBoxJobDetailsJobStagesList = Array<JobStages>;
@@ -1431,7 +1431,7 @@ export interface DataBoxJobDetails {
   /** Copy progress per storage account. */
   copyProgress?: DataBoxJobDetailsCopyProgressList | undefined;
   /** Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements : Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+ */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
 }
 /** Job details. */
 export type JobDetails =
@@ -1683,7 +1683,7 @@ export interface CustomerDiskJobSecrets {
   /** Contains the list of secrets object for that device. */
   diskSecrets?: CustomerDiskJobSecretsDiskSecretsList | undefined;
   /** Carrier Account Number of the customer */
-  carrierAccountNumber?: string | Redacted.Redacted<string> | undefined;
+  carrierAccountNumber?: Redacted.Redacted<string> | undefined;
 }
 /** Used to indicate what type of job secrets object. */
 export type DataBoxDiskJobSecretsJobSecretsType = "DataBoxDisk";
@@ -1736,7 +1736,7 @@ export interface ShareCredentialDetails {
   /** User name for the share. */
   userName?: string | undefined;
   /** Password for the share. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Access protocols supported on the device. */
   supportedAccessProtocols?: ShareCredentialDetailsSupportedAccessProtocolsList | undefined;
 }
@@ -1749,7 +1749,7 @@ export interface AccountCredentialDetails {
   /** Type of the account. */
   dataAccountType?: DataAccountType | undefined;
   /** Connection string of the account endpoint to use the account as a storage endpoint on the device. */
-  accountConnectionString?: string | Redacted.Redacted<string> | undefined;
+  accountConnectionString?: Redacted.Redacted<string> | undefined;
   /** Per share level unencrypted access credentials. */
   shareCredentialDetails?: AccountCredentialDetailsShareCredentialDetailsList | undefined;
 }
@@ -1760,7 +1760,7 @@ export interface DataBoxHeavySecret {
   /** Serial number of the assigned device. */
   deviceSerialNumber?: string | undefined;
   /** Password for out of the box experience on device. */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
   /** Network configuration of the appliance. */
   networkConfigurations?: DataBoxHeavySecretNetworkConfigurationsList | undefined;
   /** The base 64 encoded public key to authenticate with the device */
@@ -1792,7 +1792,7 @@ export interface DataBoxSecret {
   /** Serial number of the assigned device. */
   deviceSerialNumber?: string | undefined;
   /** Password for out of the box experience on device. */
-  devicePassword?: string | Redacted.Redacted<string> | undefined;
+  devicePassword?: Redacted.Redacted<string> | undefined;
   /** Network configuration of the appliance. */
   networkConfigurations?: DataBoxSecretNetworkConfigurationsList | undefined;
   /** The base 64 encoded public key to authenticate with the device */

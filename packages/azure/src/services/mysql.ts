@@ -496,7 +496,7 @@ export interface ImportSourceProperties {
   /** Uri of the import source storage. */
   storageUrl?: string | undefined;
   /** Sas token for accessing source storage. Read and list permissions are required for sas token. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** Relative path of data directory in storage. */
   dataDirPath?: string | undefined;
 }
@@ -505,7 +505,7 @@ export interface ServerPropertiesInput {
   /** The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). */
   administratorLogin?: string | undefined;
   /** The password of the administrator login (required for server creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of MySQL. 8.0.21 stands for MySQL 8.0, 5.7.44 stands for MySQL 5.7 */
   version?: ServerVersion | (string & {}) | undefined;
   /** availability Zone information of the server. */
@@ -684,7 +684,7 @@ export interface ServerProperties {
   /** The administrator's login name of a server. Can only be specified when the server is being created (and is required for creation). */
   administratorLogin?: string | undefined;
   /** The password of the administrator login (required for server creation). */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Major version of MySQL. 8.0.21 stands for MySQL 8.0, 5.7.44 stands for MySQL 5.7 */
   version?: ServerVersion | undefined;
   /** Major version and actual engine version */
@@ -2542,7 +2542,7 @@ export interface UpdateMaintenanceResponse {
 /** The properties that can be updated for a server. */
 export interface ServerPropertiesForUpdateInput {
   /** The password of the administrator login. */
-  administratorLoginPassword?: string | Redacted.Redacted<string> | undefined;
+  administratorLoginPassword?: Redacted.Redacted<string> | undefined;
   /** Server version. */
   version?: ServerVersion | (string & {}) | undefined;
   /** Storage related properties of a server. */

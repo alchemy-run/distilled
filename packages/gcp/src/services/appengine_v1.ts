@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The App Engine Admin API is not enabled for the calling project (HTTP 403 SERVICE_DISABLED). */
 export class ServiceDisabled
@@ -96,18 +128,26 @@ export class ServiceDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "has not been used in project" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type FirewallRuleActionEnum = "UNSPECIFIED_ACTION" | "ALLOW" | "DENY";
 /** A single firewall rule that is evaluated against incoming traffic and provides an action to take on matched requests. A positive integer between 1, Int32.MaxValue-1 that defines the order of rule evaluation. Rules with the lowest priority are evaluated first.A default rule at priority Int32.MaxValue matches all IPv4 and IPv6 traffic when no previous rule matches. Only the action of this rule can be modified by the user. */
 export interface FirewallRule {
+  /** An optional string description of this rule. This field has a maximum length of 400 characters. */
+  description?: string | undefined;
   priority?: number | undefined;
   /** The action to take on matched requests. */
   action?: FirewallRuleActionEnum | (string & {}) | undefined;
   /** IP address or range, defined using CIDR notation, of requests that this rule applies to. You can use the wildcard character "*" to match all IPs equivalent to "0/0" and "::/0" together. Examples: 192.168.1.1 or 192.168.0.0/16 or 2001:db8::/32 or 2001:0db8:0000:0042:0000:8a2e:0370:7334. Truncation will be silently performed on addresses which are not properly truncated. For example, 1.2.3.4/24 is accepted as the same address as 1.2.3.0/24. Similarly, for IPv6, 2001:db8::1/32 is accepted as the same address as 2001:db8::/32. */
   sourceRange?: string | undefined;
-  /** An optional string description of this rule. This field has a maximum length of 400 characters. */
-  description?: string | undefined;
 }
 export type FirewallRuleList = Array<FirewallRule>;
 /** Request message for Firewall.BatchUpdateIngressRules. */
@@ -116,6 +156,8 @@ export interface BatchUpdateIngressRulesRequest {
   ingressRules?: FirewallRuleList | undefined;
 }
 export interface BatchUpdateAppsFirewallIngressRulesRequest extends BatchUpdateIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall collection to set. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
 }
@@ -124,13 +166,26 @@ export interface BatchUpdateIngressRulesResponse {
   /** The full list of ingress FirewallRules for this application. */
   ingressRules?: FirewallRuleList | undefined;
 }
-export type ApplicationSslPolicyEnum = "SSL_POLICY_UNSPECIFIED" | "DEFAULT" | "MODERN";
-/** The feature specific settings to be used in the application. These define behaviors that are user configurable. */
-export interface FeatureSettings {
-  /** If true, use Container-Optimized OS (https://cloud.google.com/container-optimized-os/) base image for VMs, rather than a base Debian image. */
-  useContainerOptimizedOs?: boolean | undefined;
-  /** Boolean value indicating if split health checks should be used instead of the legacy health checks. At an app.yaml level, this means defaulting to 'readiness_check' and 'liveness_check' values instead of 'health_check' ones. Once the legacy 'health_check' behavior is deprecated, and this value is always true, this setting can be removed. */
-  splitHealthChecks?: boolean | undefined;
+export type ApplicationServingStatusEnum =
+  | "UNSPECIFIED"
+  | "SERVING"
+  | "USER_DISABLED"
+  | "SYSTEM_DISABLED";
+export type ApplicationDatabaseTypeEnum =
+  | "DATABASE_TYPE_UNSPECIFIED"
+  | "CLOUD_DATASTORE"
+  | "CLOUD_FIRESTORE"
+  | "CLOUD_DATASTORE_COMPATIBILITY";
+/** Identity-Aware Proxy */
+export interface IdentityAwareProxy {
+  /** OAuth2 client secret to use for the authentication flow.For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2_client_secret_sha256 field.@InputOnly */
+  oauth2ClientSecret?: Redacted.Redacted<string> | undefined;
+  /** Whether the serving infrastructure will authenticate and authorize all incoming requests.If true, the oauth2_client_id and oauth2_client_secret fields must be non-empty. */
+  enabled?: boolean | undefined;
+  /** Output only. Hex-encoded SHA-256 hash of the client secret.@OutputOnly */
+  oauth2ClientSecretSha256?: string | undefined;
+  /** OAuth2 client ID to use for the authentication flow. */
+  oauth2ClientId?: string | undefined;
 }
 /** Rules to match an HTTP request and dispatch that request to a service. */
 export interface UrlDispatchRule {
@@ -142,86 +197,84 @@ export interface UrlDispatchRule {
   path?: string | undefined;
 }
 export type UrlDispatchRuleList = Array<UrlDispatchRule>;
-export type ApplicationDatabaseTypeEnum =
-  | "DATABASE_TYPE_UNSPECIFIED"
-  | "CLOUD_DATASTORE"
-  | "CLOUD_FIRESTORE"
-  | "CLOUD_DATASTORE_COMPATIBILITY";
-/** Identity-Aware Proxy */
-export interface IdentityAwareProxy {
-  /** OAuth2 client ID to use for the authentication flow. */
-  oauth2ClientId?: string | undefined;
-  /** Whether the serving infrastructure will authenticate and authorize all incoming requests.If true, the oauth2_client_id and oauth2_client_secret fields must be non-empty. */
-  enabled?: boolean | undefined;
-  /** Output only. Hex-encoded SHA-256 hash of the client secret.@OutputOnly */
-  oauth2ClientSecretSha256?: string | undefined;
-  /** OAuth2 client secret to use for the authentication flow.For security reasons, this value cannot be retrieved via the API. Instead, the SHA-256 hash of the value is returned in the oauth2_client_secret_sha256 field.@InputOnly */
-  oauth2ClientSecret?: string | Redacted.Redacted<string> | undefined;
-}
-export type ApplicationServingStatusEnum =
-  | "UNSPECIFIED"
-  | "SERVING"
-  | "USER_DISABLED"
-  | "SYSTEM_DISABLED";
 export type DocumentMap = { [key: string]: unknown | undefined };
+export type ApplicationSslPolicyEnum = "SSL_POLICY_UNSPECIFIED" | "DEFAULT" | "MODERN";
+/** The feature specific settings to be used in the application. These define behaviors that are user configurable. */
+export interface FeatureSettings {
+  /** If true, use Container-Optimized OS (https://cloud.google.com/container-optimized-os/) base image for VMs, rather than a base Debian image. */
+  useContainerOptimizedOs?: boolean | undefined;
+  /** Boolean value indicating if split health checks should be used instead of the legacy health checks. At an app.yaml level, this means defaulting to 'readiness_check' and 'liveness_check' values instead of 'health_check' ones. Once the legacy 'health_check' behavior is deprecated, and this value is always true, this setting can be removed. */
+  splitHealthChecks?: boolean | undefined;
+}
 /** An Application resource contains the top-level configuration of an App Engine application. */
 export interface Application {
   /** Output only. The Google Container Registry domain used for storing managed build docker images for this application. */
   gcrDomain?: string | undefined;
-  /** Output only. Google Cloud Storage bucket that can be used by this application to store content.@OutputOnly */
-  defaultBucket?: string | undefined;
-  /** The SSL policy that will be applied to the application. If set to Modern it will restrict traffic with TLS < 1.2 and allow only Modern Ciphers suite */
-  sslPolicy?: ApplicationSslPolicyEnum | (string & {}) | undefined;
-  /** The feature specific settings to be used in the application. */
-  featureSettings?: FeatureSettings | undefined;
+  /** Serving status of this application. */
+  servingStatus?: ApplicationServingStatusEnum | (string & {}) | undefined;
+  /** Identifier of the Application resource. This identifier is equivalent to the project ID of the Google Cloud Platform project where you want to deploy your application. Example: myapp. */
+  id?: string | undefined;
+  /** The type of the Cloud Firestore or Cloud Datastore database associated with this application. */
+  databaseType?: ApplicationDatabaseTypeEnum | (string & {}) | undefined;
   /** Output only. Google Cloud Storage bucket that can be used for storing files associated with this application. This bucket is associated with the application and can be used by the gcloud deployment commands.@OutputOnly */
   codeBucket?: string | undefined;
-  /** Location from which this application runs. Application instances run out of the data centers in the specified location, which is also where all of the application's end user content is stored.Defaults to us-central.View the list of supported locations (https://cloud.google.com/appengine/docs/locations). */
-  locationId?: string | undefined;
-  /** Output only. Hostname used to reach this application, as resolved by App Engine.@OutputOnly */
-  defaultHostname?: string | undefined;
+  /** Output only. Google Cloud Storage bucket that can be used by this application to store content.@OutputOnly */
+  defaultBucket?: string | undefined;
+  iap?: IdentityAwareProxy | undefined;
   /** HTTP path dispatch rules for requests to the application that do not explicitly target a service or version. Rules are order-dependent. Up to 20 dispatch rules can be supported. */
   dispatchRules?: UrlDispatchRuleList | undefined;
+  /** Additional Google Generated Customer Metadata, this field won't be provided by default and can be requested by setting the IncludeExtraData field in GetApplicationRequest */
+  generatedCustomerMetadata?: DocumentMap | undefined;
+  /** Location from which this application runs. Application instances run out of the data centers in the specified location, which is also where all of the application's end user content is stored.Defaults to us-central.View the list of supported locations (https://cloud.google.com/appengine/docs/locations). */
+  locationId?: string | undefined;
+  /** The SSL policy that will be applied to the application. If set to Modern it will restrict traffic with TLS < 1.2 and allow only Modern Ciphers suite */
+  sslPolicy?: ApplicationSslPolicyEnum | (string & {}) | undefined;
+  /** The service account associated with the application. This is the app-level default identity. If no identity provided during create version, Admin API will fallback to this one. */
+  serviceAccount?: string | undefined;
+  /** The feature specific settings to be used in the application. */
+  featureSettings?: FeatureSettings | undefined;
+  name?: string | undefined;
+  /** Output only. Hostname used to reach this application, as resolved by App Engine.@OutputOnly */
+  defaultHostname?: string | undefined;
   /** Cookie expiration policy for this application. */
   defaultCookieExpiration?: string | undefined;
   /** Google Apps authentication domain that controls which users can access this application.Defaults to open access for any Google Account. */
   authDomain?: string | undefined;
-  /** Identifier of the Application resource. This identifier is equivalent to the project ID of the Google Cloud Platform project where you want to deploy your application. Example: myapp. */
-  id?: string | undefined;
-  /** The service account associated with the application. This is the app-level default identity. If no identity provided during create version, Admin API will fallback to this one. */
-  serviceAccount?: string | undefined;
-  /** The type of the Cloud Firestore or Cloud Datastore database associated with this application. */
-  databaseType?: ApplicationDatabaseTypeEnum | (string & {}) | undefined;
-  iap?: IdentityAwareProxy | undefined;
-  /** Serving status of this application. */
-  servingStatus?: ApplicationServingStatusEnum | (string & {}) | undefined;
-  /** Additional Google Generated Customer Metadata, this field won't be provided by default and can be requested by setting the IncludeExtraData field in GetApplicationRequest */
-  generatedCustomerMetadata?: DocumentMap | undefined;
-  name?: string | undefined;
 }
-export interface CreateAppsRequest extends Application {}
+export interface CreateAppsRequest extends Application {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMapList = Array<DocumentMap>;
 /** The Status type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each Status message contains three pieces of data: error code, error message, and error details.You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
-  response?: DocumentMap | undefined;
-  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the name should be a resource name ending with operations/{unique_id}. */
   name?: string | undefined;
+  /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
+  done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
+  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+}
+export type StringList = Array<string>;
+/** An SSL certificate obtained from a certificate authority. */
+export interface CertificateRawData {
+  /** PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE----- */
+  publicCertificate?: string | undefined;
+  /** Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly */
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 export type ManagedCertificateStatusEnum =
   | "MANAGEMENT_STATUS_UNSPECIFIED"
@@ -233,41 +286,35 @@ export type ManagedCertificateStatusEnum =
   | "FAILED_RETRYING_CAA_CHECKING";
 /** A certificate managed by App Engine. */
 export interface ManagedCertificate {
-  /** Time at which the certificate was last renewed. The renewal process is fully managed. Certificate renewal will automatically occur before the certificate expires. Renewal errors can be tracked via ManagementStatus.@OutputOnly */
-  lastRenewalTime?: string | undefined;
   /** Status of certificate management. Refers to the most recent certificate acquisition or renewal attempt.@OutputOnly */
   status?: ManagedCertificateStatusEnum | (string & {}) | undefined;
-}
-export type StringList = Array<string>;
-/** An SSL certificate obtained from a certificate authority. */
-export interface CertificateRawData {
-  /** PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE----- */
-  publicCertificate?: string | undefined;
-  /** Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  /** Time at which the certificate was last renewed. The renewal process is fully managed. Certificate renewal will automatically occur before the certificate expires. Renewal errors can be tracked via ManagementStatus.@OutputOnly */
+  lastRenewalTime?: string | undefined;
 }
 /** An SSL certificate that a user has been authorized to administer. A user is authorized to administer any certificate that applies to one of their authorized domains. */
 export interface AuthorizedCertificate {
-  /** Aggregate count of the domain mappings with this certificate mapped. This count includes domain mappings on applications for which the user does not have VIEWER permissions.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
-  domainMappingsCount?: number | undefined;
+  /** The user-specified display name of the certificate. This is not guaranteed to be unique. Example: My Certificate. */
+  displayName?: string | undefined;
   /** Output only. Full path to the AuthorizedCertificate resource in the API. Example: apps/myapp/authorizedCertificates/12345.@OutputOnly */
   name?: string | undefined;
+  /** Aggregate count of the domain mappings with this certificate mapped. This count includes domain mappings on applications for which the user does not have VIEWER permissions.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
+  domainMappingsCount?: number | undefined;
+  /** Output only. Relative name of the certificate. This is a unique value autogenerated on AuthorizedCertificate resource creation. Example: 12345.@OutputOnly */
+  id?: string | undefined;
+  /** Output only. Topmost applicable domains of this certificate. This certificate applies to these domains and their subdomains. Example: example.com.@OutputOnly */
+  domainNames?: StringList | undefined;
+  /** The SSL certificate serving the AuthorizedCertificate resource. This must be obtained independently from a certificate authority. */
+  certificateRawData?: CertificateRawData | undefined;
+  /** The time when this certificate expires. To update the renewal time on this certificate, upload an SSL certificate with a different expiration time using AuthorizedCertificates.UpdateAuthorizedCertificate.@OutputOnly */
+  expireTime?: string | undefined;
   /** Only applicable if this certificate is managed by App Engine. Managed certificates are tied to the lifecycle of a DomainMapping and cannot be updated or deleted via the AuthorizedCertificates API. If this certificate is manually administered by the user, this field will be empty.@OutputOnly */
   managedCertificate?: ManagedCertificate | undefined;
   /** Output only. The full paths to user visible Domain Mapping resources that have this certificate mapped. Example: apps/myapp/domainMappings/example.com.This may not represent the full list of mapped domain mappings if the user does not have VIEWER permissions on all of the applications that have this certificate mapped. See domain_mappings_count for a complete count.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
   visibleDomainMappings?: StringList | undefined;
-  /** The user-specified display name of the certificate. This is not guaranteed to be unique. Example: My Certificate. */
-  displayName?: string | undefined;
-  /** The SSL certificate serving the AuthorizedCertificate resource. This must be obtained independently from a certificate authority. */
-  certificateRawData?: CertificateRawData | undefined;
-  /** Output only. Topmost applicable domains of this certificate. This certificate applies to these domains and their subdomains. Example: example.com.@OutputOnly */
-  domainNames?: StringList | undefined;
-  /** Output only. Relative name of the certificate. This is a unique value autogenerated on AuthorizedCertificate resource creation. Example: 12345.@OutputOnly */
-  id?: string | undefined;
-  /** The time when this certificate expires. To update the renewal time on this certificate, upload an SSL certificate with a different expiration time using AuthorizedCertificates.UpdateAuthorizedCertificate.@OutputOnly */
-  expireTime?: string | undefined;
 }
 export interface CreateAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
@@ -281,60 +328,159 @@ export type SslSettingsSslManagementTypeEnum =
   | "MANUAL";
 /** SSL configuration for a DomainMapping resource. */
 export interface SslSettings {
-  /** SSL management type for this domain. If AUTOMATIC, a managed certificate is automatically provisioned. If MANUAL, certificate_id must be manually specified in order to configure SSL for this domain. */
-  sslManagementType?: SslSettingsSslManagementTypeEnum | (string & {}) | undefined;
   /** Output only. ID of the managed AuthorizedCertificate resource currently being provisioned, if applicable. Until the new managed certificate has been successfully provisioned, the previous SSL state will be preserved. Once the provisioning process completes, the certificate_id field will reflect the new managed certificate and this field will be left empty. To remove SSL support while there is still a pending managed certificate, clear the certificate_id field with an UpdateDomainMappingRequest.@OutputOnly */
   pendingManagedCertificateId?: string | undefined;
   /** ID of the AuthorizedCertificate resource configuring SSL for the application. Clearing this field will remove SSL support.By default, a managed certificate is automatically created for every domain mapping. To omit SSL support or to configure SSL manually, specify SslManagementType.MANUAL on a CREATE or UPDATE request. You must be authorized to administer the AuthorizedCertificate resource to manually map it to a DomainMapping resource. Example: 12345. */
   certificateId?: string | undefined;
+  /** SSL management type for this domain. If AUTOMATIC, a managed certificate is automatically provisioned. If MANUAL, certificate_id must be manually specified in order to configure SSL for this domain. */
+  sslManagementType?: SslSettingsSslManagementTypeEnum | (string & {}) | undefined;
 }
 export type ResourceRecordTypeEnum = "RECORD_TYPE_UNSPECIFIED" | "A" | "AAAA" | "CNAME";
 /** A DNS resource record. */
 export interface ResourceRecord {
   /** Relative name of the object affected by this record. Only applicable for CNAME records. Example: 'www'. */
   name?: string | undefined;
-  /** Resource record type. Example: AAAA. */
-  type?: ResourceRecordTypeEnum | (string & {}) | undefined;
   /** Data for this record. Values vary by record type, as defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1). */
   rrdata?: string | undefined;
+  /** Resource record type. Example: AAAA. */
+  type?: ResourceRecordTypeEnum | (string & {}) | undefined;
 }
 export type ResourceRecordList = Array<ResourceRecord>;
 /** A domain serving an App Engine application. */
 export interface DomainMapping {
-  /** Output only. Full path to the DomainMapping resource in the API. Example: apps/myapp/domainMapping/example.com.@OutputOnly */
-  name?: string | undefined;
   /** SSL configuration for this domain. If unconfigured, this domain will not serve with SSL. */
   sslSettings?: SslSettings | undefined;
-  /** Output only. The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping.@OutputOnly */
-  resourceRecords?: ResourceRecordList | undefined;
+  /** Output only. Full path to the DomainMapping resource in the API. Example: apps/myapp/domainMapping/example.com.@OutputOnly */
+  name?: string | undefined;
   /** Relative name of the domain serving the application. Example: example.com. */
   id?: string | undefined;
+  /** Output only. The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping.@OutputOnly */
+  resourceRecords?: ResourceRecordList | undefined;
 }
 export interface CreateAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
   overrideStrategy?: CreateAppsDomainMappingsOverrideStrategyEnum | (string & {}) | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
 export interface CreateAppsFirewallIngressRulesRequest extends FirewallRule {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Firewall collection in which to create a new rule. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
 }
-/** Third-party Python runtime library that is required by the application. */
-export interface Library {
-  /** Version of the library to select, or "latest". */
-  version?: string | undefined;
-  /** Name of the library. Example: "django". */
+export type EndpointsApiServiceRolloutStrategyEnum =
+  | "UNSPECIFIED_ROLLOUT_STRATEGY"
+  | "FIXED"
+  | "MANAGED";
+/** Google Cloud Endpoints (https://cloud.google.com/endpoints) configuration. The Endpoints API Service provides tooling for serving Open API and gRPC endpoints via an NGINX proxy. Only valid for App Engine Flexible environment deployments.The fields here refer to the name and configuration ID of a "service" resource in the Service Management API (https://cloud.google.com/service-management/overview). */
+export interface EndpointsApiService {
+  /** Endpoints rollout strategy. If FIXED, config_id must be specified. If MANAGED, config_id must be omitted. */
+  rolloutStrategy?: EndpointsApiServiceRolloutStrategyEnum | (string & {}) | undefined;
+  /** Endpoints service name which is the name of the "service" resource in the Service Management API. For example "myapi.endpoints.myproject.cloud.goog" */
   name?: string | undefined;
+  /** Endpoints service configuration ID as specified by the Service Management API. For example "2016-09-19r1".By default, the rollout strategy for Endpoints is RolloutStrategy.FIXED. This means that Endpoints starts up with a particular configuration ID. When a new configuration is rolled out, Endpoints must be given the new configuration ID. The config_id field is used to give the configuration ID and is required in this case.Endpoints also has a rollout strategy called RolloutStrategy.MANAGED. When using this, Endpoints fetches the latest configuration and does not need the configuration ID. In this case, config_id must be omitted. */
+  configId?: string | undefined;
+  /** Enable or disable trace sampling. By default, this is set to false for enabled. */
+  disableTraceSampling?: boolean | undefined;
 }
-export type LibraryList = Array<Library>;
-export type StringMap = { [key: string]: string | undefined };
+export type ApiConfigHandlerLoginEnum =
+  | "LOGIN_UNSPECIFIED"
+  | "LOGIN_OPTIONAL"
+  | "LOGIN_ADMIN"
+  | "LOGIN_REQUIRED";
+export type ApiConfigHandlerAuthFailActionEnum =
+  | "AUTH_FAIL_ACTION_UNSPECIFIED"
+  | "AUTH_FAIL_ACTION_REDIRECT"
+  | "AUTH_FAIL_ACTION_UNAUTHORIZED";
+export type ApiConfigHandlerSecurityLevelEnum =
+  | "SECURE_UNSPECIFIED"
+  | "SECURE_DEFAULT"
+  | "SECURE_NEVER"
+  | "SECURE_OPTIONAL"
+  | "SECURE_ALWAYS";
+/** Google Cloud Endpoints (https://cloud.google.com/endpoints) configuration for API handlers. */
+export interface ApiConfigHandler {
+  /** URL to serve the endpoint at. */
+  url?: string | undefined;
+  /** Level of login required to access this resource. Defaults to optional. */
+  login?: ApiConfigHandlerLoginEnum | (string & {}) | undefined;
+  /** Action to take when users access resources that require authentication. Defaults to redirect. */
+  authFailAction?: ApiConfigHandlerAuthFailActionEnum | (string & {}) | undefined;
+  /** Path to the script from the application root directory. */
+  script?: string | undefined;
+  /** Security (HTTPS) enforcement for this URL. */
+  securityLevel?: ApiConfigHandlerSecurityLevelEnum | (string & {}) | undefined;
+}
+export type VersionInboundServicesItemEnum =
+  | "INBOUND_SERVICE_UNSPECIFIED"
+  | "INBOUND_SERVICE_MAIL"
+  | "INBOUND_SERVICE_MAIL_BOUNCE"
+  | "INBOUND_SERVICE_XMPP_ERROR"
+  | "INBOUND_SERVICE_XMPP_MESSAGE"
+  | "INBOUND_SERVICE_XMPP_SUBSCRIBE"
+  | "INBOUND_SERVICE_XMPP_PRESENCE"
+  | "INBOUND_SERVICE_CHANNEL_PRESENCE"
+  | "INBOUND_SERVICE_WARMUP";
+export type VersionInboundServicesItemEnumList = Array<
+  VersionInboundServicesItemEnum | (string & {})
+>;
 /** A service with basic scaling will create an instance when the application receives a request. The instance will be turned down when the app becomes idle. Basic scaling is ideal for work that is intermittent or driven by user activity. */
 export interface BasicScaling {
-  /** Duration of time after the last request that an instance must wait before the instance is shut down. */
-  idleTimeout?: string | undefined;
   /** Maximum number of instances to create for this version. */
   maxInstances?: number | undefined;
+  /** Duration of time after the last request that an instance must wait before the instance is shut down. */
+  idleTimeout?: string | undefined;
+}
+/** Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances. */
+export interface LivenessCheck {
+  /** Number of consecutive failed checks required before considering the VM unhealthy. */
+  failureThreshold?: number | undefined;
+  /** Host header to send when performing a HTTP Liveness check. Example: "myapp.appspot.com" */
+  host?: string | undefined;
+  /** Number of consecutive successful checks required before considering the VM healthy. */
+  successThreshold?: number | undefined;
+  /** Time before the check is considered failed. */
+  timeout?: string | undefined;
+  /** The initial delay before starting to execute the checks. */
+  initialDelay?: string | undefined;
+  /** The request path. */
+  path?: string | undefined;
+  /** Interval between health checks. */
+  checkInterval?: string | undefined;
+}
+/** Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances. Only applicable for instances in App Engine flexible environment. */
+export interface HealthCheck {
+  /** Number of consecutive failed health checks required before an instance is restarted. */
+  restartThreshold?: number | undefined;
+  /** Interval between health checks. */
+  checkInterval?: string | undefined;
+  /** Host header to send when performing an HTTP health check. Example: "myapp.appspot.com" */
+  host?: string | undefined;
+  /** Time before the health check is considered failed. */
+  timeout?: string | undefined;
+  /** Whether to explicitly disable health checks for this instance. */
+  disableHealthCheck?: boolean | undefined;
+  /** Number of consecutive failed health checks required before removing traffic. */
+  unhealthyThreshold?: number | undefined;
+  /** Number of consecutive successful health checks required before receiving traffic. */
+  healthyThreshold?: number | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+/** A service with manual scaling runs continuously, allowing you to perform complex initialization and rely on the state of its memory over time. */
+export interface ManualScaling {
+  /** Number of instances to assign to the service at the start. This number can later be altered by using the Modules API (https://cloud.google.com/appengine/docs/python/modules/functions) set_num_instances() function. */
+  instances?: number | undefined;
+}
+export type VersionServingStatusEnum = "SERVING_STATUS_UNSPECIFIED" | "SERVING" | "STOPPED";
+/** Runtime settings for the App Engine flexible environment. */
+export interface FlexibleRuntimeSettings {
+  /** The operating system of the application runtime. */
+  operatingSystem?: string | undefined;
+  /** The runtime version of an App Engine flexible application. */
+  runtimeVersion?: string | undefined;
 }
 export type VersionAppEngineBundledServicesItemEnum =
   | "BUNDLED_SERVICE_TYPE_UNSPECIFIED"
@@ -356,184 +502,17 @@ export type VersionAppEngineBundledServicesItemEnum =
 export type VersionAppEngineBundledServicesItemEnumList = Array<
   VersionAppEngineBundledServicesItemEnum | (string & {})
 >;
-/** Runtime settings for the App Engine flexible environment. */
-export interface FlexibleRuntimeSettings {
-  /** The operating system of the application runtime. */
-  operatingSystem?: string | undefined;
-  /** The runtime version of an App Engine flexible application. */
-  runtimeVersion?: string | undefined;
-}
-/** A service with manual scaling runs continuously, allowing you to perform complex initialization and rely on the state of its memory over time. */
-export interface ManualScaling {
-  /** Number of instances to assign to the service at the start. This number can later be altered by using the Modules API (https://cloud.google.com/appengine/docs/python/modules/functions) set_num_instances() function. */
-  instances?: number | undefined;
-}
-/** Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances. */
-export interface LivenessCheck {
-  /** Number of consecutive failed checks required before considering the VM unhealthy. */
-  failureThreshold?: number | undefined;
-  /** Host header to send when performing a HTTP Liveness check. Example: "myapp.appspot.com" */
-  host?: string | undefined;
-  /** The request path. */
-  path?: string | undefined;
-  /** Time before the check is considered failed. */
-  timeout?: string | undefined;
-  /** Number of consecutive successful checks required before considering the VM healthy. */
-  successThreshold?: number | undefined;
-  /** The initial delay before starting to execute the checks. */
-  initialDelay?: string | undefined;
-  /** Interval between health checks. */
-  checkInterval?: string | undefined;
-}
-/** Volumes mounted within the app container. Only applicable in the App Engine flexible environment. */
-export interface Volume {
-  /** Unique name for the volume. */
-  name?: string | undefined;
-  /** Volume size in gigabytes. */
-  sizeGb?: number | undefined;
-  /** Underlying volume type, e.g. 'tmpfs'. */
-  volumeType?: string | undefined;
-}
-export type VolumeList = Array<Volume>;
-/** Machine resources for a version. */
-export interface Resources {
-  /** The name of the encryption key that is stored in Google Cloud KMS. Only should be used by Cloud Composer to encrypt the vm disk */
-  kmsKeyReference?: string | undefined;
-  /** User specified volumes. */
-  volumes?: VolumeList | undefined;
-  /** Memory (GB) needed. */
-  memoryGb?: number | undefined;
-  /** Disk size (GB) needed. */
-  diskGb?: number | undefined;
-  /** Number of CPU cores needed. */
-  cpu?: number | undefined;
-}
-export type NetworkInstanceIpModeEnum = "INSTANCE_IP_MODE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL";
-/** Extra network settings. Only applicable in the App Engine flexible environment. */
-export interface Network {
-  /** Google Compute Engine network where the virtual machines are created. Specify the short name, not the resource path.Defaults to default. */
-  name?: string | undefined;
-  /** List of ports, or port pairs, to forward from the virtual machine to the application container. Only applicable in the App Engine flexible environment. */
-  forwardedPorts?: StringList | undefined;
-  /** Google Cloud Platform sub-network where the virtual machines are created. Specify the short name, not the resource path.If a subnetwork name is specified, a network name will also be required unless it is for the default network. If the network that the instance is being created in is a Legacy network, then the IP address is allocated from the IPv4Range. If the network that the instance is being created in is an auto Subnet Mode Network, then only network name should be specified (not the subnetwork_name) and the IP address is created from the IPCidrRange of the subnetwork that exists in that zone for that network. If the network that the instance is being created in is a custom Subnet Mode Network, then the subnetwork_name must be specified and the IP address is created from the IPCidrRange of the subnetwork.If specified, the subnetwork must exist in the same region as the App Engine flexible environment application. */
-  subnetworkName?: string | undefined;
-  /** Tag to apply to the instance during creation. Only applicable in the App Engine flexible environment. */
-  instanceTag?: string | undefined;
-  /** Enable session affinity. Only applicable in the App Engine flexible environment. */
-  sessionAffinity?: boolean | undefined;
-  /** The IP mode for instances. Only applicable in the App Engine flexible environment. */
-  instanceIpMode?: NetworkInstanceIpModeEnum | (string & {}) | undefined;
-}
-/** Target scaling by request utilization. Only applicable in the App Engine flexible environment. */
-export interface RequestUtilization {
-  /** Target number of concurrent requests. */
-  targetConcurrentRequests?: number | undefined;
-  /** Target requests per second. */
-  targetRequestCountPerSecond?: number | undefined;
-}
-/** Target scaling by network usage. Only applicable in the App Engine flexible environment. */
-export interface NetworkUtilization {
-  /** Target packets sent per second. */
-  targetSentPacketsPerSecond?: number | undefined;
-  /** Target bytes received per second. */
-  targetReceivedBytesPerSecond?: number | undefined;
-  /** Target packets received per second. */
-  targetReceivedPacketsPerSecond?: number | undefined;
-  /** Target bytes sent per second. */
-  targetSentBytesPerSecond?: number | undefined;
-}
-/** Scheduler settings for standard environment. */
-export interface StandardSchedulerSettings {
-  /** Maximum number of instances to run for this version. Set to 2147483647 to disable max_instances configuration. */
-  maxInstances?: number | undefined;
-  /** Target CPU utilization ratio to maintain when scaling. */
-  targetCpuUtilization?: number | undefined;
-  /** Minimum number of instances to run for this version. Set to zero to disable min_instances configuration. */
-  minInstances?: number | undefined;
-  /** Target throughput utilization ratio to maintain when scaling */
-  targetThroughputUtilization?: number | undefined;
-}
-/** Target scaling by disk usage. Only applicable in the App Engine flexible environment. */
-export interface DiskUtilization {
-  /** Target ops written per second. */
-  targetWriteOpsPerSecond?: number | undefined;
-  /** Target bytes read per second. */
-  targetReadBytesPerSecond?: number | undefined;
-  /** Target ops read per seconds. */
-  targetReadOpsPerSecond?: number | undefined;
-  /** Target bytes written per second. */
-  targetWriteBytesPerSecond?: number | undefined;
-}
-/** Target scaling by CPU usage. */
-export interface CpuUtilization {
-  /** Target CPU utilization ratio to maintain when scaling. Must be between 0 and 1. */
-  targetUtilization?: number | undefined;
-  /** Period of time over which CPU utilization is calculated. */
-  aggregationWindowLength?: string | undefined;
-}
-/** Automatic scaling is based on request rate, response latencies, and other application metrics. */
-export interface AutomaticScaling {
-  /** Maximum number of instances that should be started to handle requests for this version. */
-  maxTotalInstances?: number | undefined;
-  /** Maximum amount of time that a request should wait in the pending queue before starting a new instance to handle it. */
-  maxPendingLatency?: string | undefined;
-  /** Target scaling by request utilization. */
-  requestUtilization?: RequestUtilization | undefined;
-  /** The time period that the Autoscaler (https://cloud.google.com/compute/docs/autoscaler/) should wait before it starts collecting information from a new instance. This prevents the autoscaler from collecting information when the instance is initializing, during which the collected usage would not be reliable. Only applicable in the App Engine flexible environment. */
-  coolDownPeriod?: string | undefined;
-  /** Target scaling by network usage. */
-  networkUtilization?: NetworkUtilization | undefined;
-  /** Minimum number of running instances that should be maintained for this version. */
-  minTotalInstances?: number | undefined;
-  /** Minimum amount of time a request should wait in the pending queue before starting a new instance to handle it. */
-  minPendingLatency?: string | undefined;
-  /** Minimum number of idle instances that should be maintained for this version. Only applicable for the default version of a service. */
-  minIdleInstances?: number | undefined;
-  /** Maximum number of idle instances that should be maintained for this version. */
-  maxIdleInstances?: number | undefined;
-  /** Scheduler settings for standard environment. */
-  standardSchedulerSettings?: StandardSchedulerSettings | undefined;
-  /** Target scaling by disk usage. */
-  diskUtilization?: DiskUtilization | undefined;
-  /** Target scaling by CPU usage. */
-  cpuUtilization?: CpuUtilization | undefined;
-  /** Number of concurrent requests an automatic scaling instance can accept before the scheduler spawns a new instance.Defaults to a runtime-specific value. */
-  maxConcurrentRequests?: number | undefined;
-}
-/** The entrypoint for the application. */
-export interface Entrypoint {
-  /** The format should be a shell command that can be fed to bash -c. */
-  shell?: string | undefined;
-}
-/** Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances. Only applicable for instances in App Engine flexible environment. */
-export interface HealthCheck {
-  /** Host header to send when performing an HTTP health check. Example: "myapp.appspot.com" */
-  host?: string | undefined;
-  /** Number of consecutive successful health checks required before receiving traffic. */
-  healthyThreshold?: number | undefined;
-  /** Interval between health checks. */
-  checkInterval?: string | undefined;
-  /** Time before the health check is considered failed. */
-  timeout?: string | undefined;
-  /** Number of consecutive failed health checks required before an instance is restarted. */
-  restartThreshold?: number | undefined;
-  /** Number of consecutive failed health checks required before removing traffic. */
-  unhealthyThreshold?: number | undefined;
-  /** Whether to explicitly disable health checks for this instance. */
-  disableHealthCheck?: boolean | undefined;
-}
 export type VpcAccessConnectorEgressSettingEnum =
   | "EGRESS_SETTING_UNSPECIFIED"
   | "ALL_TRAFFIC"
   | "PRIVATE_IP_RANGES";
 /** VPC access connector specification. */
 export interface VpcAccessConnector {
-  /** Full Serverless VPC Access Connector name e.g. projects/my-project/locations/us-central1/connectors/c1. */
-  name?: string | undefined;
   /** The egress setting for the connector, controlling what traffic is diverted through it. */
   egressSetting?: VpcAccessConnectorEgressSettingEnum | (string & {}) | undefined;
+  /** Full Serverless VPC Access Connector name e.g. projects/my-project/locations/us-central1/connectors/c1. */
+  name?: string | undefined;
 }
-export type VersionServingStatusEnum = "SERVING_STATUS_UNSPECIFIED" | "SERVING" | "STOPPED";
 export type ErrorHandlerErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "ERROR_CODE_DEFAULT"
@@ -542,56 +521,77 @@ export type ErrorHandlerErrorCodeEnum =
   | "ERROR_CODE_TIMEOUT";
 /** Custom static error page to be served when an error occurs. */
 export interface ErrorHandler {
-  /** Error condition this handler applies to. */
-  errorCode?: ErrorHandlerErrorCodeEnum | (string & {}) | undefined;
   /** Static file content to be served for this error. */
   staticFile?: string | undefined;
+  /** Error condition this handler applies to. */
+  errorCode?: ErrorHandlerErrorCodeEnum | (string & {}) | undefined;
   /** MIME type of file. Defaults to text/html. */
   mimeType?: string | undefined;
 }
 export type ErrorHandlerList = Array<ErrorHandler>;
 /** Readiness checking configuration for VM instances. Unhealthy instances are removed from traffic rotation. */
 export interface ReadinessCheck {
+  /** The request path. */
+  path?: string | undefined;
+  /** Interval between health checks. */
+  checkInterval?: string | undefined;
   /** Number of consecutive failed checks required before removing traffic. */
   failureThreshold?: number | undefined;
+  /** Host header to send when performing a HTTP Readiness check. Example: "myapp.appspot.com" */
+  host?: string | undefined;
+  /** Time before the check is considered failed. */
+  timeout?: string | undefined;
   /** A maximum time limit on application initialization, measured from moment the application successfully replies to a healthcheck until it is ready to serve traffic. */
   appStartTimeout?: string | undefined;
   /** Number of consecutive successful checks required before receiving traffic. */
   successThreshold?: number | undefined;
-  /** Time before the check is considered failed. */
-  timeout?: string | undefined;
-  /** Interval between health checks. */
-  checkInterval?: string | undefined;
-  /** Host header to send when performing a HTTP Readiness check. Example: "myapp.appspot.com" */
-  host?: string | undefined;
-  /** The request path. */
-  path?: string | undefined;
 }
-export type EndpointsApiServiceRolloutStrategyEnum =
-  | "UNSPECIFIED_ROLLOUT_STRATEGY"
-  | "FIXED"
-  | "MANAGED";
-/** Google Cloud Endpoints (https://cloud.google.com/endpoints) configuration. The Endpoints API Service provides tooling for serving Open API and gRPC endpoints via an NGINX proxy. Only valid for App Engine Flexible environment deployments.The fields here refer to the name and configuration ID of a "service" resource in the Service Management API (https://cloud.google.com/service-management/overview). */
-export interface EndpointsApiService {
-  /** Enable or disable trace sampling. By default, this is set to false for enabled. */
-  disableTraceSampling?: boolean | undefined;
-  /** Endpoints rollout strategy. If FIXED, config_id must be specified. If MANAGED, config_id must be omitted. */
-  rolloutStrategy?: EndpointsApiServiceRolloutStrategyEnum | (string & {}) | undefined;
-  /** Endpoints service configuration ID as specified by the Service Management API. For example "2016-09-19r1".By default, the rollout strategy for Endpoints is RolloutStrategy.FIXED. This means that Endpoints starts up with a particular configuration ID. When a new configuration is rolled out, Endpoints must be given the new configuration ID. The config_id field is used to give the configuration ID and is required in this case.Endpoints also has a rollout strategy called RolloutStrategy.MANAGED. When using this, Endpoints fetches the latest configuration and does not need the configuration ID. In this case, config_id must be omitted. */
-  configId?: string | undefined;
-  /** Endpoints service name which is the name of the "service" resource in the Service Management API. For example "myapi.endpoints.myproject.cloud.goog" */
+/** The entrypoint for the application. */
+export interface Entrypoint {
+  /** The format should be a shell command that can be fed to bash -c. */
+  shell?: string | undefined;
+}
+/** Third-party Python runtime library that is required by the application. */
+export interface Library {
+  /** Version of the library to select, or "latest". */
+  version?: string | undefined;
+  /** Name of the library. Example: "django". */
   name?: string | undefined;
+}
+export type LibraryList = Array<Library>;
+export type NetworkInstanceIpModeEnum = "INSTANCE_IP_MODE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL";
+/** Extra network settings. Only applicable in the App Engine flexible environment. */
+export interface Network {
+  /** Google Compute Engine network where the virtual machines are created. Specify the short name, not the resource path.Defaults to default. */
+  name?: string | undefined;
+  /** Enable session affinity. Only applicable in the App Engine flexible environment. */
+  sessionAffinity?: boolean | undefined;
+  /** The IP mode for instances. Only applicable in the App Engine flexible environment. */
+  instanceIpMode?: NetworkInstanceIpModeEnum | (string & {}) | undefined;
+  /** Tag to apply to the instance during creation. Only applicable in the App Engine flexible environment. */
+  instanceTag?: string | undefined;
+  /** Google Cloud Platform sub-network where the virtual machines are created. Specify the short name, not the resource path.If a subnetwork name is specified, a network name will also be required unless it is for the default network. If the network that the instance is being created in is a Legacy network, then the IP address is allocated from the IPv4Range. If the network that the instance is being created in is an auto Subnet Mode Network, then only network name should be specified (not the subnetwork_name) and the IP address is created from the IPCidrRange of the subnetwork that exists in that zone for that network. If the network that the instance is being created in is a custom Subnet Mode Network, then the subnetwork_name must be specified and the IP address is created from the IPCidrRange of the subnetwork.If specified, the subnetwork must exist in the same region as the App Engine flexible environment application. */
+  subnetworkName?: string | undefined;
+  /** List of ports, or port pairs, to forward from the virtual machine to the application container. Only applicable in the App Engine flexible environment. */
+  forwardedPorts?: StringList | undefined;
 }
 /** Single source file that is part of the version to be deployed. Each source file that is deployed must be specified separately. */
 export interface FileInfo {
-  /** URL source to use to fetch this file. Must be a URL to a resource in Google Cloud Storage in the form 'http(s)://storage.googleapis.com//'. */
-  sourceUrl?: string | undefined;
   /** The MIME type of the file.Defaults to the value from Google Cloud Storage. */
   mimeType?: string | undefined;
+  /** URL source to use to fetch this file. Must be a URL to a resource in Google Cloud Storage in the form 'http(s)://storage.googleapis.com//'. */
+  sourceUrl?: string | undefined;
   /** The SHA1 hash of the file, in hex. */
   sha1Sum?: string | undefined;
 }
 export type FileInfoMap = { [key: string]: FileInfo | undefined };
+/** Options for the build operations performed as a part of the version deployment. Only applicable for App Engine flexible environment when creating a version using source code directly. */
+export interface CloudBuildOptions {
+  /** Path to the yaml file used in deployment, used to determine runtime configuration details.Required for flexible environment builds.See https://cloud.google.com/appengine/docs/standard/python/config/appref for more details. */
+  appYamlPath?: string | undefined;
+  /** The Cloud Build timeout used as part of any dependent builds performed by version creation. Defaults to 10 minutes. */
+  cloudBuildTimeout?: string | undefined;
+}
 /** Docker image that is used to create a container and start a VM instance for the version that you deploy. Only applicable for instances running in the App Engine flexible environment. */
 export interface ContainerInfo {
   /** URI to the hosted container image in Google Container Registry. The URI must be fully qualified and include a tag or digest. Examples: "gcr.io/my-project/image:tag" or "gcr.io/my-project/image@digest" */
@@ -599,42 +599,122 @@ export interface ContainerInfo {
 }
 /** The zip file information for a zip deployment. */
 export interface ZipInfo {
-  /** An estimate of the number of files in a zip for a zip deployment. If set, must be greater than or equal to the actual number of files. Used for optimizing performance; if not provided, deployment may be slow. */
-  filesCount?: number | undefined;
   /** URL of the zip file to deploy from. Must be a URL to a resource in Google Cloud Storage in the form 'http(s)://storage.googleapis.com//'. */
   sourceUrl?: string | undefined;
-}
-/** Options for the build operations performed as a part of the version deployment. Only applicable for App Engine flexible environment when creating a version using source code directly. */
-export interface CloudBuildOptions {
-  /** The Cloud Build timeout used as part of any dependent builds performed by version creation. Defaults to 10 minutes. */
-  cloudBuildTimeout?: string | undefined;
-  /** Path to the yaml file used in deployment, used to determine runtime configuration details.Required for flexible environment builds.See https://cloud.google.com/appengine/docs/standard/python/config/appref for more details. */
-  appYamlPath?: string | undefined;
+  /** An estimate of the number of files in a zip for a zip deployment. If set, must be greater than or equal to the actual number of files. Used for optimizing performance; if not provided, deployment may be slow. */
+  filesCount?: number | undefined;
 }
 /** Code and application artifacts used to deploy a version to App Engine. */
 export interface Deployment {
   /** Manifest of the files stored in Google Cloud Storage that are included as part of this version. All files must be readable using the credentials supplied with this call. */
   files?: FileInfoMap | undefined;
+  /** Options for any Google Cloud Build builds created as a part of this deployment.These options will only be used if a new build is created, such as when deploying to the App Engine flexible environment using files or zip. */
+  cloudBuildOptions?: CloudBuildOptions | undefined;
   /** The Docker image for the container that runs the version. Only applicable for instances running in the App Engine flexible environment. */
   container?: ContainerInfo | undefined;
   /** The zip file for this deployment, if this is a zip deployment. */
   zip?: ZipInfo | undefined;
-  /** Options for any Google Cloud Build builds created as a part of this deployment.These options will only be used if a new build is created, such as when deploying to the App Engine flexible environment using files or zip. */
-  cloudBuildOptions?: CloudBuildOptions | undefined;
 }
-export type VersionInboundServicesItemEnum =
-  | "INBOUND_SERVICE_UNSPECIFIED"
-  | "INBOUND_SERVICE_MAIL"
-  | "INBOUND_SERVICE_MAIL_BOUNCE"
-  | "INBOUND_SERVICE_XMPP_ERROR"
-  | "INBOUND_SERVICE_XMPP_MESSAGE"
-  | "INBOUND_SERVICE_XMPP_SUBSCRIBE"
-  | "INBOUND_SERVICE_XMPP_PRESENCE"
-  | "INBOUND_SERVICE_CHANNEL_PRESENCE"
-  | "INBOUND_SERVICE_WARMUP";
-export type VersionInboundServicesItemEnumList = Array<
-  VersionInboundServicesItemEnum | (string & {})
->;
+/** Target scaling by request utilization. Only applicable in the App Engine flexible environment. */
+export interface RequestUtilization {
+  /** Target number of concurrent requests. */
+  targetConcurrentRequests?: number | undefined;
+  /** Target requests per second. */
+  targetRequestCountPerSecond?: number | undefined;
+}
+/** Target scaling by CPU usage. */
+export interface CpuUtilization {
+  /** Period of time over which CPU utilization is calculated. */
+  aggregationWindowLength?: string | undefined;
+  /** Target CPU utilization ratio to maintain when scaling. Must be between 0 and 1. */
+  targetUtilization?: number | undefined;
+}
+/** Target scaling by disk usage. Only applicable in the App Engine flexible environment. */
+export interface DiskUtilization {
+  /** Target ops written per second. */
+  targetWriteOpsPerSecond?: number | undefined;
+  /** Target bytes read per second. */
+  targetReadBytesPerSecond?: number | undefined;
+  /** Target bytes written per second. */
+  targetWriteBytesPerSecond?: number | undefined;
+  /** Target ops read per seconds. */
+  targetReadOpsPerSecond?: number | undefined;
+}
+/** Scheduler settings for standard environment. */
+export interface StandardSchedulerSettings {
+  /** Minimum number of instances to run for this version. Set to zero to disable min_instances configuration. */
+  minInstances?: number | undefined;
+  /** Maximum number of instances to run for this version. Set to 2147483647 to disable max_instances configuration. */
+  maxInstances?: number | undefined;
+  /** Target CPU utilization ratio to maintain when scaling. */
+  targetCpuUtilization?: number | undefined;
+  /** Target throughput utilization ratio to maintain when scaling */
+  targetThroughputUtilization?: number | undefined;
+}
+/** Target scaling by network usage. Only applicable in the App Engine flexible environment. */
+export interface NetworkUtilization {
+  /** Target packets sent per second. */
+  targetSentPacketsPerSecond?: number | undefined;
+  /** Target bytes sent per second. */
+  targetSentBytesPerSecond?: number | undefined;
+  /** Target bytes received per second. */
+  targetReceivedBytesPerSecond?: number | undefined;
+  /** Target packets received per second. */
+  targetReceivedPacketsPerSecond?: number | undefined;
+}
+/** Automatic scaling is based on request rate, response latencies, and other application metrics. */
+export interface AutomaticScaling {
+  /** Target scaling by request utilization. */
+  requestUtilization?: RequestUtilization | undefined;
+  /** Target scaling by CPU usage. */
+  cpuUtilization?: CpuUtilization | undefined;
+  /** Minimum amount of time a request should wait in the pending queue before starting a new instance to handle it. */
+  minPendingLatency?: string | undefined;
+  /** The time period that the Autoscaler (https://cloud.google.com/compute/docs/autoscaler/) should wait before it starts collecting information from a new instance. This prevents the autoscaler from collecting information when the instance is initializing, during which the collected usage would not be reliable. Only applicable in the App Engine flexible environment. */
+  coolDownPeriod?: string | undefined;
+  /** Target scaling by disk usage. */
+  diskUtilization?: DiskUtilization | undefined;
+  /** Scheduler settings for standard environment. */
+  standardSchedulerSettings?: StandardSchedulerSettings | undefined;
+  /** Minimum number of running instances that should be maintained for this version. */
+  minTotalInstances?: number | undefined;
+  /** Minimum number of idle instances that should be maintained for this version. Only applicable for the default version of a service. */
+  minIdleInstances?: number | undefined;
+  /** Maximum number of idle instances that should be maintained for this version. */
+  maxIdleInstances?: number | undefined;
+  /** Number of concurrent requests an automatic scaling instance can accept before the scheduler spawns a new instance.Defaults to a runtime-specific value. */
+  maxConcurrentRequests?: number | undefined;
+  /** Maximum number of instances that should be started to handle requests for this version. */
+  maxTotalInstances?: number | undefined;
+  /** Maximum amount of time that a request should wait in the pending queue before starting a new instance to handle it. */
+  maxPendingLatency?: string | undefined;
+  /** Target scaling by network usage. */
+  networkUtilization?: NetworkUtilization | undefined;
+}
+/** Volumes mounted within the app container. Only applicable in the App Engine flexible environment. */
+export interface Volume {
+  /** Underlying volume type, e.g. 'tmpfs'. */
+  volumeType?: string | undefined;
+  /** Unique name for the volume. */
+  name?: string | undefined;
+  /** Volume size in gigabytes. */
+  sizeGb?: number | undefined;
+}
+export type VolumeList = Array<Volume>;
+/** Machine resources for a version. */
+export interface Resources {
+  /** Number of CPU cores needed. */
+  cpu?: number | undefined;
+  /** User specified volumes. */
+  volumes?: VolumeList | undefined;
+  /** Disk size (GB) needed. */
+  diskGb?: number | undefined;
+  /** Memory (GB) needed. */
+  memoryGb?: number | undefined;
+  /** The name of the encryption key that is stored in Google Cloud KMS. Only should be used by Cloud Composer to encrypt the vm disk */
+  kmsKeyReference?: string | undefined;
+}
+export type VpcAccessVpcEgressEnum = "VPC_EGRESS_UNSPECIFIED" | "ALL_TRAFFIC" | "PRIVATE_IP_RANGES";
 /** Network interface key message. */
 export interface VpcNetworkInterface {
   /** Optional. The VPC network that the App Engine resource will be able to send traffic to. At least one of network or subnetwork must be specified. If both network and subnetwork are specified, the given VPC subnetwork must belong to the given VPC network. If network is not specified, it will be looked up from the subnetwork. Could be either a short name or a full path. e.g. {VPC_NETWORK} or projects/{HOST_PROJECT_ID}/global/networks/{VPC_NETWORK} */
@@ -645,41 +725,22 @@ export interface VpcNetworkInterface {
   tags?: StringList | undefined;
 }
 export type VpcNetworkInterfaceList = Array<VpcNetworkInterface>;
-export type VpcAccessVpcEgressEnum = "VPC_EGRESS_UNSPECIFIED" | "ALL_TRAFFIC" | "PRIVATE_IP_RANGES";
 /** VPC Access settings */
 export interface VpcAccess {
-  /** The Direct VPC configuration. Currently only single network interface is supported. */
-  networkInterfaces?: VpcNetworkInterfaceList | undefined;
   /** The traffic egress setting for the VPC network interface, controlling what traffic is diverted through it. */
   vpcEgress?: VpcAccessVpcEgressEnum | (string & {}) | undefined;
+  /** The Direct VPC configuration. Currently only single network interface is supported. */
+  networkInterfaces?: VpcNetworkInterfaceList | undefined;
 }
-export type ApiConfigHandlerSecurityLevelEnum =
-  | "SECURE_UNSPECIFIED"
-  | "SECURE_DEFAULT"
-  | "SECURE_NEVER"
-  | "SECURE_OPTIONAL"
-  | "SECURE_ALWAYS";
-export type ApiConfigHandlerLoginEnum =
+export type UrlMapLoginEnum =
   | "LOGIN_UNSPECIFIED"
   | "LOGIN_OPTIONAL"
   | "LOGIN_ADMIN"
   | "LOGIN_REQUIRED";
-export type ApiConfigHandlerAuthFailActionEnum =
-  | "AUTH_FAIL_ACTION_UNSPECIFIED"
-  | "AUTH_FAIL_ACTION_REDIRECT"
-  | "AUTH_FAIL_ACTION_UNAUTHORIZED";
-/** Google Cloud Endpoints (https://cloud.google.com/endpoints) configuration for API handlers. */
-export interface ApiConfigHandler {
-  /** URL to serve the endpoint at. */
-  url?: string | undefined;
-  /** Security (HTTPS) enforcement for this URL. */
-  securityLevel?: ApiConfigHandlerSecurityLevelEnum | (string & {}) | undefined;
-  /** Level of login required to access this resource. Defaults to optional. */
-  login?: ApiConfigHandlerLoginEnum | (string & {}) | undefined;
+/** Uses Google Cloud Endpoints to handle requests. */
+export interface ApiEndpointHandler {
   /** Path to the script from the application root directory. */
-  script?: string | undefined;
-  /** Action to take when users access resources that require authentication. Defaults to redirect. */
-  authFailAction?: ApiConfigHandlerAuthFailActionEnum | (string & {}) | undefined;
+  scriptPath?: string | undefined;
 }
 export type UrlMapSecurityLevelEnum =
   | "SECURE_UNSPECIFIED"
@@ -687,163 +748,157 @@ export type UrlMapSecurityLevelEnum =
   | "SECURE_NEVER"
   | "SECURE_OPTIONAL"
   | "SECURE_ALWAYS";
-export type UrlMapLoginEnum =
-  | "LOGIN_UNSPECIFIED"
-  | "LOGIN_OPTIONAL"
-  | "LOGIN_ADMIN"
-  | "LOGIN_REQUIRED";
-/** Executes a script to handle the request that matches the URL pattern. */
-export interface ScriptHandler {
-  /** Path to the script from the application root directory. */
-  scriptPath?: string | undefined;
-}
 /** Files served directly to the user for a given URL, such as images, CSS stylesheets, or JavaScript source files. Static file handlers describe which files in the application directory are static files, and which URLs serve them. */
 export interface StaticFilesHandler {
-  /** Regular expression that matches the file paths for all files that should be referenced by this handler. */
-  uploadPathRegex?: string | undefined;
+  /** MIME type used to serve all files served by this handler.Defaults to file-specific MIME types, which are derived from each file's filename extension. */
+  mimeType?: string | undefined;
+  /** Time a static file served by this handler should be cached by web proxies and browsers. */
+  expiration?: string | undefined;
   /** Whether files should also be uploaded as code data. By default, files declared in static file handlers are uploaded as static data and are only served to end users; they cannot be read by the application. If enabled, uploads are charged against both your code and static data storage resource quotas. */
   applicationReadable?: boolean | undefined;
   /** Path to the static files matched by the URL pattern, from the application root directory. The path can refer to text matched in groupings in the URL pattern. */
   path?: string | undefined;
   /** HTTP headers to use for all responses from these URLs. */
   httpHeaders?: StringMap | undefined;
-  /** Time a static file served by this handler should be cached by web proxies and browsers. */
-  expiration?: string | undefined;
-  /** MIME type used to serve all files served by this handler.Defaults to file-specific MIME types, which are derived from each file's filename extension. */
-  mimeType?: string | undefined;
   /** Whether this handler should match the request if the file referenced by the handler does not exist. */
   requireMatchingFile?: boolean | undefined;
+  /** Regular expression that matches the file paths for all files that should be referenced by this handler. */
+  uploadPathRegex?: string | undefined;
 }
-/** Uses Google Cloud Endpoints to handle requests. */
-export type ApiEndpointHandler = ScriptHandler;
+/** Executes a script to handle the request that matches the URL pattern. */
+export type ScriptHandler = ApiEndpointHandler;
+export type UrlMapAuthFailActionEnum =
+  | "AUTH_FAIL_ACTION_UNSPECIFIED"
+  | "AUTH_FAIL_ACTION_REDIRECT"
+  | "AUTH_FAIL_ACTION_UNAUTHORIZED";
 export type UrlMapRedirectHttpResponseCodeEnum =
   | "REDIRECT_HTTP_RESPONSE_CODE_UNSPECIFIED"
   | "REDIRECT_HTTP_RESPONSE_CODE_301"
   | "REDIRECT_HTTP_RESPONSE_CODE_302"
   | "REDIRECT_HTTP_RESPONSE_CODE_303"
   | "REDIRECT_HTTP_RESPONSE_CODE_307";
-export type UrlMapAuthFailActionEnum =
-  | "AUTH_FAIL_ACTION_UNSPECIFIED"
-  | "AUTH_FAIL_ACTION_REDIRECT"
-  | "AUTH_FAIL_ACTION_UNAUTHORIZED";
 /** URL pattern and description of how the URL should be handled. App Engine can handle URLs by executing application code or by serving static files uploaded with the version, such as images, CSS, or JavaScript. */
 export interface UrlMap {
-  /** Security (HTTPS) enforcement for this URL. */
-  securityLevel?: UrlMapSecurityLevelEnum | (string & {}) | undefined;
   /** Level of login required to access this resource. Not supported for Node.js in the App Engine standard environment. */
   login?: UrlMapLoginEnum | (string & {}) | undefined;
-  /** Executes a script to handle the requests that match this URL pattern. Only the auto value is supported for Node.js in the App Engine standard environment, for example "script": "auto". */
-  script?: ScriptHandler | undefined;
-  /** Returns the contents of a file, such as an image, as the response. */
-  staticFiles?: StaticFilesHandler | undefined;
   /** Uses API Endpoints to handle requests. */
-  apiEndpoint?: ScriptHandler | undefined;
+  apiEndpoint?: ApiEndpointHandler | undefined;
+  /** Security (HTTPS) enforcement for this URL. */
+  securityLevel?: UrlMapSecurityLevelEnum | (string & {}) | undefined;
   /** URL prefix. Uses regular expression syntax, which means regexp special characters must be escaped, but should not contain groupings. All URLs that begin with this prefix are handled by this handler, using the portion of the URL after the prefix as part of the file path. */
   urlRegex?: string | undefined;
-  /** 30x code to use when performing redirects for the secure field. Defaults to 302. */
-  redirectHttpResponseCode?: UrlMapRedirectHttpResponseCodeEnum | (string & {}) | undefined;
+  /** Returns the contents of a file, such as an image, as the response. */
+  staticFiles?: StaticFilesHandler | undefined;
+  /** Executes a script to handle the requests that match this URL pattern. Only the auto value is supported for Node.js in the App Engine standard environment, for example "script": "auto". */
+  script?: ApiEndpointHandler | undefined;
   /** Action to take when users access resources that require authentication. Defaults to redirect. */
   authFailAction?: UrlMapAuthFailActionEnum | (string & {}) | undefined;
+  /** 30x code to use when performing redirects for the secure field. Defaults to 302. */
+  redirectHttpResponseCode?: UrlMapRedirectHttpResponseCodeEnum | (string & {}) | undefined;
 }
 export type UrlMapList = Array<UrlMap>;
 /** A Version resource is a specific set of source code and configuration files that are deployed into a service. */
 export interface Version {
-  /** The Google Compute Engine zones that are supported by this version in the App Engine flexible environment. Deprecated. */
-  zones?: StringList | undefined;
-  /** Time that this version was created.@OutputOnly */
-  createTime?: string | undefined;
-  /** Configuration for third-party Python runtime libraries that are required by the application.Only returned in GET requests if view=FULL is set. */
-  libraries?: LibraryList | undefined;
-  /** Metadata settings that are supplied to this version to enable beta runtime features. */
-  betaSettings?: StringMap | undefined;
-  /** Allows App Engine second generation runtimes to access the legacy bundled services. */
-  appEngineApis?: boolean | undefined;
-  /** Desired runtime. Example: python27. */
-  runtime?: string | undefined;
-  /** Output only. Full path to the Version resource in the API. Example: apps/myapp/services/default/versions/v1.@OutputOnly */
-  name?: string | undefined;
+  /** Cloud Endpoints configuration.If endpoints_api_service is set, the Cloud Endpoints Extensible Service Proxy will be provided to serve the API implemented by the app. */
+  endpointsApiService?: EndpointsApiService | undefined;
+  /** Additional Google Generated Customer Metadata, this field won't be provided by default and can be requested by setting the IncludeExtraData field in GetVersionRequest */
+  generatedCustomerMetadata?: DocumentMap | undefined;
+  /** Serving configuration for Google Cloud Endpoints (https://cloud.google.com/endpoints).Only returned in GET requests if view=FULL is set. */
+  apiConfig?: ApiConfigHandler | undefined;
+  /** Before an application can receive email or XMPP messages, the application must be configured to enable the service. */
+  inboundServices?: VersionInboundServicesItemEnumList | undefined;
+  /** The path or name of the app's main executable. */
+  runtimeMainExecutablePath?: string | undefined;
   /** A service with basic scaling will create an instance when the application receives a request. The instance will be turned down when the app becomes idle. Basic scaling is ideal for work that is intermittent or driven by user activity. */
   basicScaling?: BasicScaling | undefined;
-  /** Output only. Total size in bytes of all the files that are included in this version and currently hosted on the App Engine disk.@OutputOnly */
-  diskUsageBytes?: string | undefined;
-  /** Environment variables available to the application.Only returned in GET requests if view=FULL is set. */
-  envVariables?: StringMap | undefined;
-  /** List of specific App Engine Bundled Services that are enabled for this Version. */
-  appEngineBundledServices?: VersionAppEngineBundledServicesItemEnumList | undefined;
-  /** Output only. Serving URL for this version. Example: "https://myversion-dot-myservice-dot-myapp.appspot.com"@OutputOnly */
-  versionUrl?: string | undefined;
-  /** Relative name of the version within the service. Example: v1. Version names can contain only lowercase letters, numbers, or hyphens. Reserved names: "default", "latest", and any name with the prefix "ah-". */
-  id?: string | undefined;
-  /** Output only. Email address of the user who created this version.@OutputOnly */
-  createdBy?: string | undefined;
-  /** Settings for App Engine flexible runtimes. */
-  flexibleRuntimeSettings?: FlexibleRuntimeSettings | undefined;
-  /** A service with manual scaling runs continuously, allowing you to perform complex initialization and rely on the state of its memory over time. Manually scaled versions are sometimes referred to as "backends". */
-  manualScaling?: ManualScaling | undefined;
   /** Configures liveness health checking for instances. Unhealthy instances are stopped and replaced with new instances */
   livenessCheck?: LivenessCheck | undefined;
-  /** Machine resources for this version. Only applicable in the App Engine flexible environment. */
-  resources?: Resources | undefined;
-  /** Extra network settings. Only applicable in the App Engine flexible environment. */
-  network?: Network | undefined;
-  /** Automatic scaling is based on request rate, response latencies, and other application metrics. Instances are dynamically created and destroyed as needed in order to handle traffic. */
-  automaticScaling?: AutomaticScaling | undefined;
-  /** The entrypoint for the application. */
-  entrypoint?: Entrypoint | undefined;
-  /** The version of the API in the given runtime environment. Please see the app.yaml reference for valid values at https://cloud.google.com/appengine/docs/standard//config/appref */
-  runtimeApiVersion?: string | undefined;
+  /** The Google Compute Engine zones that are supported by this version in the App Engine flexible environment. Deprecated. */
+  zones?: StringList | undefined;
   /** Configures health checking for instances. Unhealthy instances are stopped and replaced with new instances. Only applicable in the App Engine flexible environment. */
   healthCheck?: HealthCheck | undefined;
-  /** Whether multiple requests can be dispatched to this version at once. */
-  threadsafe?: boolean | undefined;
-  /** Enables VPC connectivity for standard apps. */
-  vpcAccessConnector?: VpcAccessConnector | undefined;
+  /** The channel of the runtime to use. Only available for some runtimes. Defaults to the default channel. */
+  runtimeChannel?: string | undefined;
+  /** Metadata settings that are supplied to this version to enable beta runtime features. */
+  betaSettings?: StringMap | undefined;
+  /** A service with manual scaling runs continuously, allowing you to perform complex initialization and rely on the state of its memory over time. Manually scaled versions are sometimes referred to as "backends". */
+  manualScaling?: ManualScaling | undefined;
+  /** Output only. Email address of the user who created this version.@OutputOnly */
+  createdBy?: string | undefined;
+  /** Output only. Full path to the Version resource in the API. Example: apps/myapp/services/default/versions/v1.@OutputOnly */
+  name?: string | undefined;
   /** Current serving status of this version. Only the versions with a SERVING status create instances and can be billed.SERVING_STATUS_UNSPECIFIED is an invalid value. Defaults to SERVING. */
   servingStatus?: VersionServingStatusEnum | (string & {}) | undefined;
   /** Duration that static files should be cached by web proxies and browsers. Only applicable if the corresponding StaticFilesHandler (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#StaticFilesHandler) does not specify its own expiration time.Only returned in GET requests if view=FULL is set. */
   defaultExpiration?: string | undefined;
-  /** Files that match this pattern will not be built into this version. Only applicable for Go runtimes.Only returned in GET requests if view=FULL is set. */
-  nobuildFilesRegex?: string | undefined;
+  /** Settings for App Engine flexible runtimes. */
+  flexibleRuntimeSettings?: FlexibleRuntimeSettings | undefined;
+  /** List of specific App Engine Bundled Services that are enabled for this Version. */
+  appEngineBundledServices?: VersionAppEngineBundledServicesItemEnumList | undefined;
+  /** Allows App Engine second generation runtimes to access the legacy bundled services. */
+  appEngineApis?: boolean | undefined;
+  /** Enables VPC connectivity for standard apps. */
+  vpcAccessConnector?: VpcAccessConnector | undefined;
+  /** The version of the API in the given runtime environment. Please see the app.yaml reference for valid values at https://cloud.google.com/appengine/docs/standard//config/appref */
+  runtimeApiVersion?: string | undefined;
   /** Custom static error pages. Limited to 10KB per page.Only returned in GET requests if view=FULL is set. */
   errorHandlers?: ErrorHandlerList | undefined;
-  /** Configures readiness health checking for instances. Unhealthy instances are not put into the backend traffic rotation. */
-  readinessCheck?: ReadinessCheck | undefined;
-  /** App Engine execution environment for this version.Defaults to standard. */
-  env?: string | undefined;
-  /** Cloud Endpoints configuration.If endpoints_api_service is set, the Cloud Endpoints Extensible Service Proxy will be provided to serve the API implemented by the app. */
-  endpointsApiService?: EndpointsApiService | undefined;
-  /** Code and application artifacts that make up this version.Only returned in GET requests if view=FULL is set. */
-  deployment?: Deployment | undefined;
-  /** Additional Google Generated Customer Metadata, this field won't be provided by default and can be requested by setting the IncludeExtraData field in GetVersionRequest */
-  generatedCustomerMetadata?: DocumentMap | undefined;
   /** Instance class that is used to run this version. Valid values are: AutomaticScaling: F1, F2, F4, F4_1G ManualScaling or BasicScaling: B1, B2, B4, B8, B4_1GDefaults to F1 for AutomaticScaling and B1 for ManualScaling or BasicScaling. */
   instanceClass?: string | undefined;
-  /** Before an application can receive email or XMPP messages, the application must be configured to enable the service. */
-  inboundServices?: VersionInboundServicesItemEnumList | undefined;
   /** Whether to deploy this version in a container on a virtual machine. */
   vm?: boolean | undefined;
   /** The identity that the deployed version will run as. Admin API will use the App Engine Appspot service account as default if this field is neither provided in app.yaml file nor through CLI flag. */
   serviceAccount?: string | undefined;
-  /** The channel of the runtime to use. Only available for some runtimes. Defaults to the default channel. */
-  runtimeChannel?: string | undefined;
+  /** Configures readiness health checking for instances. Unhealthy instances are not put into the backend traffic rotation. */
+  readinessCheck?: ReadinessCheck | undefined;
+  /** The entrypoint for the application. */
+  entrypoint?: Entrypoint | undefined;
+  /** Relative name of the version within the service. Example: v1. Version names can contain only lowercase letters, numbers, or hyphens. Reserved names: "default", "latest", and any name with the prefix "ah-". */
+  id?: string | undefined;
+  /** Environment variables available to the application.Only returned in GET requests if view=FULL is set. */
+  envVariables?: StringMap | undefined;
+  /** Configuration for third-party Python runtime libraries that are required by the application.Only returned in GET requests if view=FULL is set. */
+  libraries?: LibraryList | undefined;
+  /** Time that this version was created.@OutputOnly */
+  createTime?: string | undefined;
+  /** Extra network settings. Only applicable in the App Engine flexible environment. */
+  network?: Network | undefined;
+  /** Code and application artifacts that make up this version.Only returned in GET requests if view=FULL is set. */
+  deployment?: Deployment | undefined;
+  /** Automatic scaling is based on request rate, response latencies, and other application metrics. Instances are dynamically created and destroyed as needed in order to handle traffic. */
+  automaticScaling?: AutomaticScaling | undefined;
+  /** App Engine execution environment for this version.Defaults to standard. */
+  env?: string | undefined;
+  /** Machine resources for this version. Only applicable in the App Engine flexible environment. */
+  resources?: Resources | undefined;
   /** Enables VPC access connectivity for standard apps. */
   vpcAccess?: VpcAccess | undefined;
-  /** Serving configuration for Google Cloud Endpoints (https://cloud.google.com/endpoints).Only returned in GET requests if view=FULL is set. */
-  apiConfig?: ApiConfigHandler | undefined;
-  /** Environment variables available to the build environment.Only returned in GET requests if view=FULL is set. */
-  buildEnvVariables?: StringMap | undefined;
-  /** The path or name of the app's main executable. */
-  runtimeMainExecutablePath?: string | undefined;
+  /** Whether multiple requests can be dispatched to this version at once. */
+  threadsafe?: boolean | undefined;
   /** An ordered list of URL-matching patterns that should be applied to incoming requests. The first matching URL handles the request and other request handlers are not attempted.Only returned in GET requests if view=FULL is set. */
   handlers?: UrlMapList | undefined;
+  /** Output only. Serving URL for this version. Example: "https://myversion-dot-myservice-dot-myapp.appspot.com"@OutputOnly */
+  versionUrl?: string | undefined;
+  /** Desired runtime. Example: python27. */
+  runtime?: string | undefined;
+  /** Files that match this pattern will not be built into this version. Only applicable for Go runtimes.Only returned in GET requests if view=FULL is set. */
+  nobuildFilesRegex?: string | undefined;
+  /** Environment variables available to the build environment.Only returned in GET requests if view=FULL is set. */
+  buildEnvVariables?: StringMap | undefined;
+  /** Output only. Total size in bytes of all the files that are included in this version and currently hosted on the App Engine disk.@OutputOnly */
+  diskUsageBytes?: string | undefined;
 }
 export interface CreateAppsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent resource to create this version under. Example: apps/myapp/services/default. */
   appsId: string;
   /** Part of `parent`. See documentation of `appsId`. */
   servicesId: string;
 }
 export interface CreateProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   projectsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
@@ -856,8 +911,10 @@ export type CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnu
   | "STRICT"
   | "OVERRIDE";
 export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
-  /** Part of `parent`. See documentation of `projectsId`. */
-  applicationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
   overrideStrategy?:
     | CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnum
@@ -865,8 +922,8 @@ export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extend
     | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
+  /** Part of `parent`. See documentation of `projectsId`. */
+  applicationsId: string;
 }
 /** Request message for Instances.DebugInstance. */
 export interface DebugInstanceRequest {
@@ -874,128 +931,154 @@ export interface DebugInstanceRequest {
   sshKey?: string | undefined;
 }
 export interface DebugAppsServicesVersionsInstancesRequest extends DebugInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  versionsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  instancesId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  instancesId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  versionsId: string;
 }
 export interface DebugProjectsLocationsApplicationsServicesVersionsInstancesRequest extends DebugInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  versionsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  instancesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  versionsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  instancesId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   projectsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
 }
 export interface DeleteAppsAuthorizedCertificatesRequest {
-  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
+  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
+  appsId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteAppsDomainMappingsRequest {
-  /** Part of `name`. See documentation of `appsId`. */
-  domainMappingsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  domainMappingsId: string;
 }
 export interface DeleteAppsFirewallIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   ingressRulesId: string;
   /** Part of `name`. Name of the Firewall resource to delete. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
 }
 export interface DeleteAppsServicesRequest {
-  /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  servicesId: string;
 }
 export interface DeleteAppsServicesVersionsRequest {
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
+  appsId: string;
 }
 export interface DeleteAppsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
   /** Part of `name`. See documentation of `appsId`. */
   instancesId: string;
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
-  appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
+  appsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
+  projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
-  projectsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
-  projectsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
+  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
+  projectsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
-  projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
+  projectsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesVersionsRequest {
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   versionsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsServicesVersionsInstancesRequest {
-  /** Part of `name`. See documentation of `projectsId`. */
-  instancesId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
+  servicesId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  versionsId: string;
+  instancesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  servicesId: string;
+  versionsId: string;
 }
 /** Request message for Versions.ExportAppImage. */
 export interface ExportAppImageRequest {
@@ -1003,22 +1086,26 @@ export interface ExportAppImageRequest {
   destinationRepository?: string | undefined;
 }
 export interface ExportAppImageAppsServicesVersionsRequest extends ExportAppImageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  servicesId: string;
   /** Part of `name`. Required. Name of the App Engine version resource. Format: apps/{app}/services/{service}/versions/{version} */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
 }
 export interface ExportAppImageProjectsLocationsApplicationsServicesVersionsRequest extends ExportAppImageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  versionsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  versionsId: string;
+  applicationsId: string;
   /** Part of `name`. Required. Name of the App Engine version resource. Format: apps/{app}/services/{service}/versions/{version} */
   projectsId: string;
 }
@@ -1027,6 +1114,8 @@ export type GetAppsIncludeExtraDataEnum =
   | "INCLUDE_EXTRA_DATA_NONE"
   | "INCLUDE_GOOGLE_GENERATED_METADATA";
 export interface GetAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Options to include extra data */
   includeExtraData?: GetAppsIncludeExtraDataEnum | (string & {}) | undefined;
   /** Part of `name`. Required. Name of the Application resource to get. Example: apps/myapp. */
@@ -1034,64 +1123,67 @@ export interface GetAppsRequest {
 }
 export type GetAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface GetAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
   appsId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  authorizedCertificatesId: string;
   /** Controls the set of fields returned in the GET response. */
   view?: GetAppsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  authorizedCertificatesId: string;
 }
 export interface GetAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
 }
 export interface GetAppsFirewallIngressRulesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall resource to retrieve. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   ingressRulesId: string;
 }
 export interface GetAppsLocationsRequest {
-  /** Part of `name`. See documentation of `appsId`. */
-  locationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Resource name for the location. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  locationsId: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: "projects/example-project/locations/us-east1" */
-  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** The canonical id for this location. For example: "us-east1". */
   locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: "projects/example-project/locations/us-east1" */
+  name?: string | undefined;
 }
 export interface GetAppsOperationsRequest {
-  /** Part of `name`. The name of the operation resource. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   operationsId: string;
+  /** Part of `name`. The name of the operation resource. */
+  appsId: string;
 }
 export interface GetAppsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   servicesId: string;
-}
-export type DoubleMap = { [key: string]: number | undefined };
-export type TrafficSplitShardByEnum = "UNSPECIFIED" | "COOKIE" | "IP" | "RANDOM";
-/** Traffic routing configuration for versions within a single service. Traffic splits define how traffic directed to the service is assigned to versions. */
-export interface TrafficSplit {
-  /** Mapping from version IDs within the service to fractional (0.000, 1] allocations of traffic for that version. Each version can be specified only once, but some versions in the service may not have any traffic allocation. Services that have traffic allocated cannot be deleted until either the service is deleted or their traffic allocation is removed. Allocations must sum to 1. Up to two decimal place precision is supported for IP-based splits and up to three decimal places is supported for cookie-based splits. */
-  allocations?: DoubleMap | undefined;
-  /** Mechanism used to determine which version a request is sent to. The traffic selection algorithm will be stable for either type until allocations are changed. */
-  shardBy?: TrafficSplitShardByEnum | (string & {}) | undefined;
 }
 export type NetworkSettingsIngressTrafficAllowedEnum =
   | "INGRESS_TRAFFIC_ALLOWED_UNSPECIFIED"
@@ -1103,10 +1195,21 @@ export interface NetworkSettings {
   /** The ingress settings for version or service. */
   ingressTrafficAllowed?: NetworkSettingsIngressTrafficAllowedEnum | (string & {}) | undefined;
 }
+export type TrafficSplitShardByEnum = "UNSPECIFIED" | "COOKIE" | "IP" | "RANDOM";
+export type DoubleMap = { [key: string]: number | undefined };
+/** Traffic routing configuration for versions within a single service. Traffic splits define how traffic directed to the service is assigned to versions. */
+export interface TrafficSplit {
+  /** Mechanism used to determine which version a request is sent to. The traffic selection algorithm will be stable for either type until allocations are changed. */
+  shardBy?: TrafficSplitShardByEnum | (string & {}) | undefined;
+  /** Mapping from version IDs within the service to fractional (0.000, 1] allocations of traffic for that version. Each version can be specified only once, but some versions in the service may not have any traffic allocation. Services that have traffic allocated cannot be deleted until either the service is deleted or their traffic allocation is removed. Allocations must sum to 1. Up to two decimal place precision is supported for IP-based splits and up to three decimal places is supported for cookie-based splits. */
+  allocations?: DoubleMap | undefined;
+}
 /** A Service resource is a logical component of an application that can share state and communicate in a secure fashion with other services. For example, an application that handles customer requests might include separate services to handle tasks such as backend data analysis or API requests from mobile devices. Each service has a collection of versions that define a specific set of code used to implement the functionality of that service. */
 export interface Service {
   /** Additional Google Generated Customer Metadata, this field won't be provided by default and can be requested by setting the IncludeExtraData field in GetServiceRequest */
   generatedCustomerMetadata?: DocumentMap | undefined;
+  /** Ingress settings for this service. Will apply to all versions. */
+  networkSettings?: NetworkSettings | undefined;
   /** Output only. Full path to the Service resource in the API. Example: apps/myapp/services/default.@OutputOnly */
   name?: string | undefined;
   /** Output only. Relative name of the service within the application. Example: default.@OutputOnly */
@@ -1115,29 +1218,31 @@ export interface Service {
   labels?: StringMap | undefined;
   /** Mapping that defines fractional HTTP traffic diversion to different versions within the service. */
   split?: TrafficSplit | undefined;
-  /** Ingress settings for this service. Will apply to all versions. */
-  networkSettings?: NetworkSettings | undefined;
 }
 export type GetAppsServicesVersionsViewEnum = "BASIC" | "FULL";
 export interface GetAppsServicesVersionsRequest {
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  servicesId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  versionsId: string;
   /** Controls the set of fields returned in the Get response. */
   view?: GetAppsServicesVersionsViewEnum | (string & {}) | undefined;
-  /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  versionsId: string;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1. */
+  appsId: string;
 }
 export interface GetAppsServicesVersionsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
   /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
+  instancesId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
-  instancesId: string;
+  servicesId: string;
 }
 export type InstanceVmLivenessEnum =
   | "LIVENESS_STATE_UNSPECIFIED"
@@ -1149,45 +1254,47 @@ export type InstanceVmLivenessEnum =
 export type InstanceAvailabilityEnum = "UNSPECIFIED" | "RESIDENT" | "DYNAMIC";
 /** An Instance resource is the computing unit that App Engine uses to automatically scale an application. */
 export interface Instance {
-  /** Output only. The liveness health check of this instance. Only applicable for instances in App Engine flexible environment. */
-  vmLiveness?: InstanceVmLivenessEnum | undefined;
-  /** Output only. Zone where the virtual machine is located. Only applicable for instances in App Engine flexible environment. */
-  vmZoneName?: string | undefined;
-  /** Output only. Number of requests since this instance was started. */
-  requests?: number | undefined;
-  /** Output only. Virtual machine ID of this instance. Only applicable for instances in App Engine flexible environment. */
-  vmId?: string | undefined;
-  /** Output only. The IP address of this instance. Only applicable for instances in App Engine flexible environment. */
-  vmIp?: string | undefined;
-  /** Output only. Relative name of the instance within the version. Example: instance-1. */
-  id?: string | undefined;
-  /** Output only. Time that this instance was started.@OutputOnly */
-  startTime?: string | undefined;
-  /** Output only. Availability of the instance. */
-  availability?: InstanceAvailabilityEnum | undefined;
-  /** Output only. Name of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
-  vmName?: string | undefined;
+  /** Output only. Whether this instance is in debug mode. Only applicable for instances in App Engine flexible environment. */
+  vmDebugEnabled?: boolean | undefined;
   /** Output only. Number of errors since this instance was started. */
   errors?: number | undefined;
+  /** Output only. The IP address of this instance. Only applicable for instances in App Engine flexible environment. */
+  vmIp?: string | undefined;
   /** Output only. Total memory in use (bytes). */
   memoryUsage?: string | undefined;
+  /** Output only. Time that this instance was started.@OutputOnly */
+  startTime?: string | undefined;
+  /** Output only. Zone where the virtual machine is located. Only applicable for instances in App Engine flexible environment. */
+  vmZoneName?: string | undefined;
+  /** Output only. The liveness health check of this instance. Only applicable for instances in App Engine flexible environment. */
+  vmLiveness?: InstanceVmLivenessEnum | undefined;
+  /** Output only. Number of requests since this instance was started. */
+  requests?: number | undefined;
+  /** Output only. Status of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
+  vmStatus?: string | undefined;
+  /** Output only. App Engine release this instance is running on. */
+  appEngineRelease?: string | undefined;
+  /** Output only. Availability of the instance. */
+  availability?: InstanceAvailabilityEnum | undefined;
+  /** Output only. Virtual machine ID of this instance. Only applicable for instances in App Engine flexible environment. */
+  vmId?: string | undefined;
+  /** Output only. Average latency (ms) over the last minute. */
+  averageLatency?: number | undefined;
+  /** Output only. Name of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
+  vmName?: string | undefined;
   /** Output only. Full path to the Instance resource in the API. Example: apps/myapp/services/default/versions/v1/instances/instance-1. */
   name?: string | undefined;
   /** Output only. Average queries per second (QPS) over the last minute. */
   qps?: number | undefined;
-  /** Output only. Whether this instance is in debug mode. Only applicable for instances in App Engine flexible environment. */
-  vmDebugEnabled?: boolean | undefined;
-  /** Output only. Status of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
-  vmStatus?: string | undefined;
-  /** Output only. Average latency (ms) over the last minute. */
-  averageLatency?: number | undefined;
-  /** Output only. App Engine release this instance is running on. */
-  appEngineRelease?: string | undefined;
+  /** Output only. Relative name of the instance within the version. Example: instance-1. */
+  id?: string | undefined;
 }
 export type GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Controls the set of fields returned in the GET response. */
   view?: GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
@@ -1200,25 +1307,29 @@ export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
   locationsId: string;
 }
 export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
   projectsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
 }
 export type ListAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface ListAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Controls the set of fields returned in the LIST response. */
   view?: ListAppsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
 }
 export type AuthorizedCertificateList = Array<AuthorizedCertificate>;
 /** Response message for AuthorizedCertificates.ListAuthorizedCertificates. */
@@ -1229,19 +1340,21 @@ export interface ListAuthorizedCertificatesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  appsId: string;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  appsId: string;
 }
 /** A domain that a user has been authorized to administer. To authorize use of a domain, verify ownership via Search Console (https://search.google.com/search-console/welcome). */
 export interface AuthorizedDomain {
-  /** Full path to the AuthorizedDomain resource in the API. Example: apps/myapp/authorizedDomains/example.com.@OutputOnly */
-  name?: string | undefined;
   /** Fully qualified domain name of the domain authorized for use. Example: example.com. */
   id?: string | undefined;
+  /** Full path to the AuthorizedDomain resource in the API. Example: apps/myapp/authorizedDomains/example.com.@OutputOnly */
+  name?: string | undefined;
 }
 export type AuthorizedDomainList = Array<AuthorizedDomain>;
 /** Response message for AuthorizedDomains.ListAuthorizedDomains. */
@@ -1252,10 +1365,12 @@ export interface ListAuthorizedDomainsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsDomainMappingsRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
 }
@@ -1268,29 +1383,33 @@ export interface ListDomainMappingsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsFirewallIngressRulesRequest {
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
-  /** A valid IP Address. If set, only rules matching this address will be returned. The first returned rule will be the rule that fires on requests from this IP. */
-  matchingAddress?: string | undefined;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Name of the Firewall collection to retrieve. Example: apps/myapp/firewall/ingressRules. */
   appsId: string;
+  /** A valid IP Address. If set, only rules matching this address will be returned. The first returned rule will be the rule that fires on requests from this IP. */
+  matchingAddress?: string | undefined;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 /** Response message for Firewall.ListIngressRules. */
 export interface ListIngressRulesResponse {
-  /** The ingress FirewallRules for this application. */
-  ingressRules?: FirewallRuleList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** The ingress FirewallRules for this application. */
+  ingressRules?: FirewallRuleList | undefined;
 }
 export interface ListAppsLocationsRequest {
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The resource that owns the locations collection, if applicable. */
   appsId: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. */
@@ -1299,22 +1418,24 @@ export interface ListAppsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAppsOperationsRequest {
-  /** The standard list filter. */
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** Part of `name`. The name of the operation's parent resource. */
   appsId: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -1327,33 +1448,37 @@ export interface ListOperationsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListAppsServicesRequest {
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  appsId: string;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
 }
 export type ServiceList = Array<Service>;
 /** Response message for Services.ListServices. */
 export interface ListServicesResponse {
-  /** The services belonging to the requested application. */
-  services?: ServiceList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** The services belonging to the requested application. */
+  services?: ServiceList | undefined;
 }
 export type ListAppsServicesVersionsViewEnum = "BASIC" | "FULL";
 export interface ListAppsServicesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
-  /** Part of `parent`. Required. Name of the parent Service resource. Example: apps/myapp/services/default. */
-  appsId: string;
   /** Controls the set of fields returned in the List response. */
   view?: ListAppsServicesVersionsViewEnum | (string & {}) | undefined;
   /** Part of `parent`. See documentation of `appsId`. */
   servicesId: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Service resource. Example: apps/myapp/services/default. */
+  appsId: string;
 }
 export type VersionList = Array<Version>;
 /** Response message for Versions.ListVersions. */
@@ -1364,37 +1489,37 @@ export interface ListVersionsResponse {
   versions?: VersionList | undefined;
 }
 export interface ListAppsServicesVersionsInstancesRequest {
-  /** Part of `parent`. Required. Name of the parent Version resource. Example: apps/myapp/services/default/versions/v1. */
-  appsId: string;
-  /** Part of `parent`. See documentation of `appsId`. */
-  versionsId: string;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
-  /** Part of `parent`. See documentation of `appsId`. */
-  servicesId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** Part of `parent`. See documentation of `appsId`. */
+  versionsId: string;
+  /** Part of `parent`. See documentation of `appsId`. */
+  servicesId: string;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
+  /** Part of `parent`. Required. Name of the parent Version resource. Example: apps/myapp/services/default/versions/v1. */
+  appsId: string;
 }
 export type InstanceList = Array<Instance>;
 /** Response message for Instances.ListInstances. */
 export interface ListInstancesResponse {
-  /** The instances belonging to the requested version. */
-  instances?: InstanceList | undefined;
   /** Continuation token for fetching the next page of results. */
   nextPageToken?: string | undefined;
+  /** The instances belonging to the requested version. */
+  instances?: InstanceList | undefined;
 }
 export type ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest {
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
   /** Controls the set of fields returned in the LIST response. */
   view?:
     | ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum
@@ -1402,46 +1527,56 @@ export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest 
     | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Part of `parent`. See documentation of `projectsId`. */
-  locationsId: string;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   projectsId: string;
+  /** Part of `parent`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   locationsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
 }
 export type ListRuntimesAppsEnvironmentEnum = "ENVIRONMENT_UNSPECIFIED" | "STANDARD" | "FLEXIBLE";
 export interface ListRuntimesAppsRequest {
-  /** Optional. The environment of the Application. */
-  environment?: ListRuntimesAppsEnvironmentEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
+  /** Optional. The environment of the Application. */
+  environment?: ListRuntimesAppsEnvironmentEnum | (string & {}) | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: A full date, with non-zero year, month, and day values. A month and day, with a zero year (for example, an anniversary). A year on its own, with a zero month and a zero day. A year and month, with a zero day (for example, a credit card expiration date).Related types: google.type.TimeOfDay google.type.DateTime google.protobuf.Timestamp */
 export interface Appengine_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
 export type RuntimeEnvironmentEnum = "ENVIRONMENT_UNSPECIFIED" | "STANDARD" | "FLEXIBLE";
 export type RuntimeStageEnum =
@@ -1455,24 +1590,24 @@ export type RuntimeStageEnum =
   | "END_OF_SUPPORT";
 /** Runtime versions for App Engine. */
 export interface Runtime {
-  /** Date when Runtime is end of support. */
-  endOfSupportDate?: Appengine_Date | undefined;
-  /** Date when Runtime is deprecated. */
-  deprecationDate?: Appengine_Date | undefined;
-  /** The name of the runtime, e.g., 'go113', 'nodejs12', etc. */
-  name?: string | undefined;
-  /** Date when Runtime is decommissioned. */
-  decommissionedDate?: Appengine_Date | undefined;
-  /** The environment of the runtime. */
-  environment?: RuntimeEnvironmentEnum | undefined;
-  /** Warning messages, e.g., a deprecation warning. */
-  warnings?: StringList | undefined;
   /** User-friendly display name, e.g. 'Node.js 12', etc. */
   displayName?: string | undefined;
+  /** Date when Runtime is decommissioned. */
+  decommissionedDate?: Appengine_Date | undefined;
+  /** The name of the runtime, e.g., 'go113', 'nodejs12', etc. */
+  name?: string | undefined;
+  /** Date when Runtime is deprecated. */
+  deprecationDate?: Appengine_Date | undefined;
   /** Supported operating systems for the runtime, e.g., 'ubuntu22', etc. */
   supportedOperatingSystems?: StringList | undefined;
+  /** The environment of the runtime. */
+  environment?: RuntimeEnvironmentEnum | undefined;
+  /** Date when Runtime is end of support. */
+  endOfSupportDate?: Appengine_Date | undefined;
   /** The stage of life this runtime is in, e.g., BETA, GA, etc. */
   stage?: RuntimeStageEnum | undefined;
+  /** Warning messages, e.g., a deprecation warning. */
+  warnings?: StringList | undefined;
 }
 export type RuntimeList = Array<Runtime>;
 /** Response message for Applications.ListRuntimes. */
@@ -1483,120 +1618,144 @@ export interface ListRuntimesResponse {
   runtimes?: RuntimeList | undefined;
 }
 export interface PatchAppsRequest extends Application {
-  /** Part of `name`. Required. Name of the Application resource to update. Example: apps/myapp. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
+  /** Part of `name`. Required. Name of the Application resource to update. Example: apps/myapp. */
+  appsId: string;
 }
 export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  authorizedCertificatesId: string;
   /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
   appsId: string;
-  /** Part of `name`. See documentation of `appsId`. */
-  authorizedCertificatesId: string;
 }
 export interface PatchAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
-  /** Part of `name`. See documentation of `appsId`. */
-  domainMappingsId: string;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  domainMappingsId: string;
 }
 export interface PatchAppsFirewallIngressRulesRequest extends FirewallRule {
-  /** Part of `name`. See documentation of `appsId`. */
-  ingressRulesId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Name of the Firewall resource to update. Example: apps/myapp/firewall/ingressRules/100. */
   appsId: string;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  ingressRulesId: string;
 }
 export interface PatchAppsServicesRequest extends Service {
-  /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/services/default. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  servicesId: string;
   /** Set to true to gradually shift traffic to one or more versions that you specify. By default, traffic is shifted immediately. For gradual traffic migration, the target versions must be located within instances that are configured for both warmup requests (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#InboundServiceType) and automatic scaling (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#AutomaticScaling). You must specify the shardBy (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services#ShardBy) field in the Service resource. Gradual traffic migration is not supported in the App Engine flexible environment. For examples, see Migrating and Splitting Traffic (https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic). */
   migrateTraffic?: boolean | undefined;
 }
 export interface PatchAppsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/services/default/versions/1. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
-  servicesId: string;
-  /** Part of `name`. See documentation of `appsId`. */
   versionsId: string;
   /** Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
+  /** Part of `name`. See documentation of `appsId`. */
+  servicesId: string;
 }
 export interface PatchProjectsLocationsApplicationsRequest extends Application {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the Application resource to update. Example: apps/myapp. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
 }
 export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
-  updateMask?: string | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
+  authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  authorizedCertificatesId: string;
+  locationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
-  projectsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
+  projectsId: string;
 }
 export interface PatchProjectsLocationsApplicationsServicesRequest extends Service {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Set to true to gradually shift traffic to one or more versions that you specify. By default, traffic is shifted immediately. For gradual traffic migration, the target versions must be located within instances that are configured for both warmup requests (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#InboundServiceType) and automatic scaling (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#AutomaticScaling). You must specify the shardBy (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services#ShardBy) field in the Service resource. Gradual traffic migration is not supported in the App Engine flexible environment. For examples, see Migrating and Splitting Traffic (https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic). */
+  migrateTraffic?: boolean | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/services/default. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
   servicesId: string;
-  /** Set to true to gradually shift traffic to one or more versions that you specify. By default, traffic is shifted immediately. For gradual traffic migration, the target versions must be located within instances that are configured for both warmup requests (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#InboundServiceType) and automatic scaling (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions#AutomaticScaling). You must specify the shardBy (https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services#ShardBy) field in the Service resource. Gradual traffic migration is not supported in the App Engine flexible environment. For examples, see Migrating and Splitting Traffic (https://cloud.google.com/appengine/docs/admin-api/migrating-splitting-traffic). */
-  migrateTraffic?: boolean | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
-}
-export interface PatchProjectsLocationsApplicationsServicesVersionsRequest extends Version {
-  /** Standard field mask for the set of fields to be updated. */
-  updateMask?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
+}
+export interface PatchProjectsLocationsApplicationsServicesVersionsRequest extends Version {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  versionsId: string;
+  /** Standard field mask for the set of fields to be updated. */
+  updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/services/default/versions/1. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  versionsId: string;
+  servicesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  servicesId: string;
 }
 /** Request message for 'Applications.RepairApplication'. */
 export interface RepairApplicationRequest {}
 export interface RepairAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the application to repair. Example: apps/myapp */
   appsId: string;
   /** Request body */
@@ -3002,6 +3161,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(102, __c3, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
           }),
@@ -3026,232 +3186,242 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          rolloutStrategy: S.optional(S.String),
           name: S.optional(S.String),
+          configId: S.optional(S.String),
+          disableTraceSampling: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Library" });
+      ).annotate({ identifier: "EndpointsApiService" });
     case 1:
-      return S.Array(__S(64, __c2, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          idleTimeout: S.optional(S.String),
+          url: S.optional(S.String),
+          login: S.optional(S.String),
+          authFailAction: S.optional(S.String),
+          script: S.optional(S.String),
+          securityLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApiConfigHandler" });
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           maxInstances: S.optional(S.Number),
+          idleTimeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "BasicScaling" });
-    case 3:
-      return S.Array(S.String);
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failureThreshold: S.optional(S.Number),
+          host: S.optional(S.String),
+          successThreshold: S.optional(S.Number),
+          timeout: S.optional(S.String),
+          initialDelay: S.optional(S.String),
+          path: S.optional(S.String),
+          checkInterval: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LivenessCheck" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          restartThreshold: S.optional(S.Number),
+          checkInterval: S.optional(S.String),
+          host: S.optional(S.String),
+          timeout: S.optional(S.String),
+          disableHealthCheck: S.optional(S.Boolean),
+          unhealthyThreshold: S.optional(S.Number),
+          healthyThreshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HealthCheck" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          instances: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ManualScaling" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           operatingSystem: S.optional(S.String),
           runtimeVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlexibleRuntimeSettings" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          instances: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ManualScaling" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          failureThreshold: S.optional(S.Number),
-          host: S.optional(S.String),
-          path: S.optional(S.String),
-          timeout: S.optional(S.String),
-          successThreshold: S.optional(S.Number),
-          initialDelay: S.optional(S.String),
-          checkInterval: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LivenessCheck" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          sizeGb: S.optional(S.Number),
-          volumeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Volume" });
     case 8:
-      return S.Array(__S(71, __c2, 7));
+      return S.suspend(() =>
+        S.Struct({
+          egressSetting: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VpcAccessConnector" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          kmsKeyReference: S.optional(S.String),
-          volumes: S.optional(__S(72, __c2, 8)),
-          memoryGb: S.optional(S.Number),
-          diskGb: S.optional(S.Number),
-          cpu: S.optional(S.Number),
+          staticFile: S.optional(S.String),
+          errorCode: S.optional(S.String),
+          mimeType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Resources" });
+      ).annotate({ identifier: "ErrorHandler" });
     case 10:
+      return S.Array(__S(73, __c2, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          checkInterval: S.optional(S.String),
+          failureThreshold: S.optional(S.Number),
+          host: S.optional(S.String),
+          timeout: S.optional(S.String),
+          appStartTimeout: S.optional(S.String),
+          successThreshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ReadinessCheck" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          shell: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Entrypoint" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Library" });
+    case 14:
+      return S.Array(__S(77, __c2, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          forwardedPorts: S.optional(__S(2368, __c74, 0)),
-          subnetworkName: S.optional(S.String),
-          instanceTag: S.optional(S.String),
           sessionAffinity: S.optional(S.Boolean),
           instanceIpMode: S.optional(S.String),
+          instanceTag: S.optional(S.String),
+          subnetworkName: S.optional(S.String),
+          forwardedPorts: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "Network" });
-    case 11:
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          mimeType: S.optional(S.String),
+          sourceUrl: S.optional(S.String),
+          sha1Sum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FileInfo" });
+    case 17:
+      return S.Record(S.String, __S(80, __c2, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          appYamlPath: S.optional(S.String),
+          cloudBuildTimeout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudBuildOptions" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContainerInfo" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          sourceUrl: S.optional(S.String),
+          filesCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ZipInfo" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          files: S.optional(__S(81, __c2, 17)),
+          cloudBuildOptions: S.optional(__S(82, __c2, 18)),
+          container: S.optional(__S(83, __c2, 19)),
+          zip: S.optional(__S(84, __c2, 20)),
+        }),
+      ).annotate({ identifier: "Deployment" });
+    case 22:
       return S.suspend(() =>
         S.Struct({
           targetConcurrentRequests: S.optional(S.Number),
           targetRequestCountPerSecond: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RequestUtilization" });
-    case 12:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          targetSentPacketsPerSecond: S.optional(S.Number),
-          targetReceivedBytesPerSecond: S.optional(S.Number),
-          targetReceivedPacketsPerSecond: S.optional(S.Number),
-          targetSentBytesPerSecond: S.optional(S.Number),
+          aggregationWindowLength: S.optional(S.String),
+          targetUtilization: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NetworkUtilization" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          maxInstances: S.optional(S.Number),
-          targetCpuUtilization: S.optional(S.Number),
-          minInstances: S.optional(S.Number),
-          targetThroughputUtilization: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "StandardSchedulerSettings" });
-    case 14:
+      ).annotate({ identifier: "CpuUtilization" });
+    case 24:
       return S.suspend(() =>
         S.Struct({
           targetWriteOpsPerSecond: S.optional(S.Number),
           targetReadBytesPerSecond: S.optional(S.Number),
-          targetReadOpsPerSecond: S.optional(S.Number),
           targetWriteBytesPerSecond: S.optional(S.Number),
+          targetReadOpsPerSecond: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DiskUtilization" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          targetUtilization: S.optional(S.Number),
-          aggregationWindowLength: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CpuUtilization" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          maxTotalInstances: S.optional(S.Number),
-          maxPendingLatency: S.optional(S.String),
-          requestUtilization: S.optional(__S(75, __c2, 11)),
-          coolDownPeriod: S.optional(S.String),
-          networkUtilization: S.optional(__S(76, __c2, 12)),
-          minTotalInstances: S.optional(S.Number),
-          minPendingLatency: S.optional(S.String),
-          minIdleInstances: S.optional(S.Number),
-          maxIdleInstances: S.optional(S.Number),
-          standardSchedulerSettings: S.optional(__S(77, __c2, 13)),
-          diskUtilization: S.optional(__S(78, __c2, 14)),
-          cpuUtilization: S.optional(__S(79, __c2, 15)),
-          maxConcurrentRequests: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AutomaticScaling" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          shell: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Entrypoint" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          healthyThreshold: S.optional(S.Number),
-          checkInterval: S.optional(S.String),
-          timeout: S.optional(S.String),
-          restartThreshold: S.optional(S.Number),
-          unhealthyThreshold: S.optional(S.Number),
-          disableHealthCheck: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "HealthCheck" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          egressSetting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpcAccessConnector" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          errorCode: S.optional(S.String),
-          staticFile: S.optional(S.String),
-          mimeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorHandler" });
-    case 21:
-      return S.Array(__S(84, __c2, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          failureThreshold: S.optional(S.Number),
-          appStartTimeout: S.optional(S.String),
-          successThreshold: S.optional(S.Number),
-          timeout: S.optional(S.String),
-          checkInterval: S.optional(S.String),
-          host: S.optional(S.String),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReadinessCheck" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          disableTraceSampling: S.optional(S.Boolean),
-          rolloutStrategy: S.optional(S.String),
-          configId: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndpointsApiService" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          sourceUrl: S.optional(S.String),
-          mimeType: S.optional(S.String),
-          sha1Sum: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FileInfo" });
     case 25:
-      return S.Record(S.String, __S(88, __c2, 24));
+      return S.suspend(() =>
+        S.Struct({
+          minInstances: S.optional(S.Number),
+          maxInstances: S.optional(S.Number),
+          targetCpuUtilization: S.optional(S.Number),
+          targetThroughputUtilization: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "StandardSchedulerSettings" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(S.String),
+          targetSentPacketsPerSecond: S.optional(S.Number),
+          targetSentBytesPerSecond: S.optional(S.Number),
+          targetReceivedBytesPerSecond: S.optional(S.Number),
+          targetReceivedPacketsPerSecond: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ContainerInfo" });
+      ).annotate({ identifier: "NetworkUtilization" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          filesCount: S.optional(S.Number),
-          sourceUrl: S.optional(S.String),
+          requestUtilization: S.optional(__S(86, __c2, 22)),
+          cpuUtilization: S.optional(__S(87, __c2, 23)),
+          minPendingLatency: S.optional(S.String),
+          coolDownPeriod: S.optional(S.String),
+          diskUtilization: S.optional(__S(88, __c2, 24)),
+          standardSchedulerSettings: S.optional(__S(89, __c2, 25)),
+          minTotalInstances: S.optional(S.Number),
+          minIdleInstances: S.optional(S.Number),
+          maxIdleInstances: S.optional(S.Number),
+          maxConcurrentRequests: S.optional(S.Number),
+          maxTotalInstances: S.optional(S.Number),
+          maxPendingLatency: S.optional(S.String),
+          networkUtilization: S.optional(__S(90, __c2, 26)),
         }),
-      ).annotate({ identifier: "ZipInfo" });
+      ).annotate({ identifier: "AutomaticScaling" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          cloudBuildTimeout: S.optional(S.String),
-          appYamlPath: S.optional(S.String),
+          volumeType: S.optional(S.String),
+          name: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CloudBuildOptions" });
+      ).annotate({ identifier: "Volume" });
     case 29:
+      return S.Array(__S(92, __c2, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(89, __c2, 25)),
-          container: S.optional(__S(90, __c2, 26)),
-          zip: S.optional(__S(91, __c2, 27)),
-          cloudBuildOptions: S.optional(__S(92, __c2, 28)),
+          cpu: S.optional(S.Number),
+          volumes: S.optional(__S(93, __c2, 29)),
+          diskGb: S.optional(S.Number),
+          memoryGb: S.optional(S.Number),
+          kmsKeyReference: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Deployment" });
-    case 30:
+      ).annotate({ identifier: "Resources" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           network: S.optional(S.String),
@@ -3259,58 +3429,48 @@ function __c2(j: number): any {
           tags: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "VpcNetworkInterface" });
-    case 31:
-      return S.Array(__S(94, __c2, 30));
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          networkInterfaces: S.optional(__S(95, __c2, 31)),
-          vpcEgress: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpcAccess" });
+      return S.Array(__S(95, __c2, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          securityLevel: S.optional(S.String),
-          login: S.optional(S.String),
-          script: S.optional(S.String),
-          authFailAction: S.optional(S.String),
+          vpcEgress: S.optional(S.String),
+          networkInterfaces: S.optional(__S(96, __c3, 0)),
         }),
-      ).annotate({ identifier: "ApiConfigHandler" });
+      ).annotate({ identifier: "VpcAccess" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           scriptPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ScriptHandler" });
+      ).annotate({ identifier: "ApiEndpointHandler" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uploadPathRegex: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          expiration: S.optional(S.String),
           applicationReadable: S.optional(S.Boolean),
           path: S.optional(S.String),
           httpHeaders: S.optional(__S(32, __c1, 0)),
-          expiration: S.optional(S.String),
-          mimeType: S.optional(S.String),
           requireMatchingFile: S.optional(S.Boolean),
+          uploadPathRegex: S.optional(S.String),
         }),
       ).annotate({ identifier: "StaticFilesHandler" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          securityLevel: S.optional(S.String),
           login: S.optional(S.String),
-          script: S.optional(__S(98, __c3, 2)),
-          staticFiles: S.optional(__S(99, __c3, 3)),
           apiEndpoint: S.optional(__S(98, __c3, 2)),
+          securityLevel: S.optional(S.String),
           urlRegex: S.optional(S.String),
-          redirectHttpResponseCode: S.optional(S.String),
+          staticFiles: S.optional(__S(99, __c3, 3)),
+          script: S.optional(__S(98, __c3, 2)),
           authFailAction: S.optional(S.String),
+          redirectHttpResponseCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "UrlMap" });
     case 5:
@@ -3318,50 +3478,50 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          endpointsApiService: S.optional(__S(64, __c2, 0)),
+          generatedCustomerMetadata: S.optional(__S(2144, __c67, 0)),
+          apiConfig: S.optional(__S(65, __c2, 1)),
+          inboundServices: S.optional(__S(66, __c2, 2)),
+          runtimeMainExecutablePath: S.optional(S.String),
+          basicScaling: S.optional(__S(67, __c2, 3)),
+          livenessCheck: S.optional(__S(68, __c2, 4)),
           zones: S.optional(__S(2368, __c74, 0)),
-          createTime: S.optional(S.String),
-          libraries: S.optional(__S(65, __c2, 1)),
+          healthCheck: S.optional(__S(69, __c2, 5)),
+          runtimeChannel: S.optional(S.String),
           betaSettings: S.optional(__S(32, __c1, 0)),
-          appEngineApis: S.optional(S.Boolean),
-          runtime: S.optional(S.String),
-          name: S.optional(S.String),
-          basicScaling: S.optional(__S(66, __c2, 2)),
-          diskUsageBytes: S.optional(S.String),
-          envVariables: S.optional(__S(32, __c1, 0)),
-          appEngineBundledServices: S.optional(__S(67, __c2, 3)),
-          versionUrl: S.optional(S.String),
-          id: S.optional(S.String),
+          manualScaling: S.optional(__S(70, __c2, 6)),
           createdBy: S.optional(S.String),
-          flexibleRuntimeSettings: S.optional(__S(68, __c2, 4)),
-          manualScaling: S.optional(__S(69, __c2, 5)),
-          livenessCheck: S.optional(__S(70, __c2, 6)),
-          resources: S.optional(__S(73, __c2, 9)),
-          network: S.optional(__S(74, __c2, 10)),
-          automaticScaling: S.optional(__S(80, __c2, 16)),
-          entrypoint: S.optional(__S(81, __c2, 17)),
-          runtimeApiVersion: S.optional(S.String),
-          healthCheck: S.optional(__S(82, __c2, 18)),
-          threadsafe: S.optional(S.Boolean),
-          vpcAccessConnector: S.optional(__S(83, __c2, 19)),
+          name: S.optional(S.String),
           servingStatus: S.optional(S.String),
           defaultExpiration: S.optional(S.String),
-          nobuildFilesRegex: S.optional(S.String),
-          errorHandlers: S.optional(__S(85, __c2, 21)),
-          readinessCheck: S.optional(__S(86, __c2, 22)),
-          env: S.optional(S.String),
-          endpointsApiService: S.optional(__S(87, __c2, 23)),
-          deployment: S.optional(__S(93, __c2, 29)),
-          generatedCustomerMetadata: S.optional(__S(2144, __c67, 0)),
+          flexibleRuntimeSettings: S.optional(__S(71, __c2, 7)),
+          appEngineBundledServices: S.optional(__S(66, __c2, 2)),
+          appEngineApis: S.optional(S.Boolean),
+          vpcAccessConnector: S.optional(__S(72, __c2, 8)),
+          runtimeApiVersion: S.optional(S.String),
+          errorHandlers: S.optional(__S(74, __c2, 10)),
           instanceClass: S.optional(S.String),
-          inboundServices: S.optional(__S(67, __c2, 3)),
           vm: S.optional(S.Boolean),
           serviceAccount: S.optional(S.String),
-          runtimeChannel: S.optional(S.String),
-          vpcAccess: S.optional(__S(96, __c3, 0)),
-          apiConfig: S.optional(__S(97, __c3, 1)),
-          buildEnvVariables: S.optional(__S(32, __c1, 0)),
-          runtimeMainExecutablePath: S.optional(S.String),
+          readinessCheck: S.optional(__S(75, __c2, 11)),
+          entrypoint: S.optional(__S(76, __c2, 12)),
+          id: S.optional(S.String),
+          envVariables: S.optional(__S(32, __c1, 0)),
+          libraries: S.optional(__S(78, __c2, 14)),
+          createTime: S.optional(S.String),
+          network: S.optional(__S(79, __c2, 15)),
+          deployment: S.optional(__S(85, __c2, 21)),
+          automaticScaling: S.optional(__S(91, __c2, 27)),
+          env: S.optional(S.String),
+          resources: S.optional(__S(94, __c2, 30)),
+          vpcAccess: S.optional(__S(97, __c3, 1)),
+          threadsafe: S.optional(S.Boolean),
           handlers: S.optional(__S(101, __c3, 5)),
+          versionUrl: S.optional(S.String),
+          runtime: S.optional(S.String),
+          nobuildFilesRegex: S.optional(S.String),
+          buildEnvVariables: S.optional(__S(32, __c1, 0)),
+          diskUsageBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "Version" });
   }
@@ -3373,6 +3533,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectsId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
@@ -3396,10 +3557,11 @@ function __c5(j: number): any {
         S.Extend(
           __S(2467, __c77, 3),
           S.Struct({
-            applicationsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
+            projectsId: S.String.pipe(T.Label()),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
-            projectsId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3418,10 +3580,11 @@ function __c6(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            versionsId: S.String.pipe(T.Label()),
+            instancesId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
-            instancesId: S.String.pipe(T.Label()),
-            versionsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3450,12 +3613,13 @@ function __c8(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
-            locationsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             versionsId: S.String.pipe(T.Label()),
-            applicationsId: S.String.pipe(T.Label()),
-            servicesId: S.String.pipe(T.Label()),
             instancesId: S.String.pipe(T.Label()),
+            locationsId: S.String.pipe(T.Label()),
+            servicesId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3474,8 +3638,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3497,8 +3662,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domainMappingsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3514,6 +3680,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           ingressRulesId: S.String.pipe(T.Label()),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3531,8 +3698,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          servicesId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          servicesId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3548,9 +3716,10 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
           versionsId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3566,10 +3735,11 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
           instancesId: S.String.pipe(T.Label()),
-          appsId: S.String.pipe(T.Label()),
           versionsId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3585,10 +3755,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          projectsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
-          projectsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3606,10 +3777,11 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
-          projectsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
+          projectsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3625,10 +3797,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
-          projectsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
+          projectsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3644,10 +3817,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
-          applicationsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
+          applicationsId: S.String.pipe(T.Label()),
           versionsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3664,12 +3838,13 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          instancesId: S.String.pipe(T.Label()),
-          applicationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
-          locationsId: S.String.pipe(T.Label()),
-          versionsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
+          applicationsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
+          instancesId: S.String.pipe(T.Label()),
+          versionsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3689,9 +3864,10 @@ function __c21(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            servicesId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
-            servicesId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3720,10 +3896,11 @@ function __c23(j: number): any {
         S.Extend(
           __S(704, __c22, 0),
           S.Struct({
-            locationsId: S.String.pipe(T.Label()),
-            applicationsId: S.String.pipe(T.Label()),
-            servicesId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             versionsId: S.String.pipe(T.Label()),
+            locationsId: S.String.pipe(T.Label()),
+            servicesId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3743,6 +3920,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           includeExtraData: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3760,9 +3938,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
-          authorizedCertificatesId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
+          authorizedCertificatesId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3778,6 +3957,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3795,6 +3975,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           ingressRulesId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3812,8 +3993,9 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3829,11 +4011,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
           metadata: S.optional(__S(2144, __c67, 0)),
+          labels: S.optional(__S(32, __c1, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -3843,8 +4025,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           operationsId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3860,6 +4043,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           servicesId: S.String.pipe(T.Label()),
         }).pipe(
@@ -3875,29 +4059,29 @@ function __c31(j: number): any {
 function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allocations: S.optional(__S(1024, __c32, 0)),
-          shardBy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrafficSplit" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           ingressTrafficAllowed: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkSettings" });
+    case 1:
+      return S.Record(S.String, S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          shardBy: S.optional(S.String),
+          allocations: S.optional(__S(1025, __c32, 1)),
+        }),
+      ).annotate({ identifier: "TrafficSplit" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           generatedCustomerMetadata: S.optional(__S(2144, __c67, 0)),
+          networkSettings: S.optional(__S(1024, __c32, 0)),
           name: S.optional(S.String),
           id: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
-          split: S.optional(__S(1025, __c32, 1)),
-          networkSettings: S.optional(__S(1026, __c32, 2)),
+          split: S.optional(__S(1026, __c32, 2)),
         }),
       ).annotate({ identifier: "Service" });
   }
@@ -3907,10 +4091,11 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
           versionsId: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3926,10 +4111,11 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           versionsId: S.String.pipe(T.Label()),
-          servicesId: S.String.pipe(T.Label()),
-          appsId: S.String.pipe(T.Label()),
           instancesId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
+          servicesId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3945,23 +4131,23 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vmLiveness: S.optional(S.String),
-          vmZoneName: S.optional(S.String),
-          requests: S.optional(S.Number),
-          vmId: S.optional(S.String),
-          vmIp: S.optional(S.String),
-          id: S.optional(S.String),
-          startTime: S.optional(S.String),
-          availability: S.optional(S.String),
-          vmName: S.optional(S.String),
+          vmDebugEnabled: S.optional(S.Boolean),
           errors: S.optional(S.Number),
+          vmIp: S.optional(S.String),
           memoryUsage: S.optional(S.String),
+          startTime: S.optional(S.String),
+          vmZoneName: S.optional(S.String),
+          vmLiveness: S.optional(S.String),
+          requests: S.optional(S.Number),
+          vmStatus: S.optional(S.String),
+          appEngineRelease: S.optional(S.String),
+          availability: S.optional(S.String),
+          vmId: S.optional(S.String),
+          averageLatency: S.optional(S.Number),
+          vmName: S.optional(S.String),
           name: S.optional(S.String),
           qps: S.optional(S.Number),
-          vmDebugEnabled: S.optional(S.Boolean),
-          vmStatus: S.optional(S.String),
-          averageLatency: S.optional(S.Number),
-          appEngineRelease: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -3971,6 +4157,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
@@ -3991,9 +4178,10 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
-          applicationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
+          applicationsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4010,10 +4198,11 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4042,9 +4231,10 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          appsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4060,8 +4250,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           id: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthorizedDomain" });
     case 1:
@@ -4080,8 +4270,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4111,10 +4302,11 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          matchingAddress: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          matchingAddress: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4126,8 +4318,8 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ingressRules: S.optional(__S(1696, __c53, 0)),
           nextPageToken: S.optional(S.String),
+          ingressRules: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "ListIngressRulesResponse" });
   }
@@ -4137,9 +4329,10 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(2368, __c74, 0).pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4155,8 +4348,8 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(1441, __c45, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -4166,11 +4359,12 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4196,8 +4390,9 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4212,8 +4407,8 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(1505, __c47, 1)),
           nextPageToken: S.optional(S.String),
+          services: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
@@ -4223,11 +4418,12 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          appsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           servicesId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4252,11 +4448,12 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
-          versionsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          servicesId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          versionsId: S.String.pipe(T.Label()),
+          servicesId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4270,8 +4467,8 @@ function __c49(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(1569, __c49, 1)),
           nextPageToken: S.optional(S.String),
+          instances: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -4281,12 +4478,13 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectsId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          projectsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4302,11 +4500,12 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
-          locationsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4330,6 +4529,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1664, __c52, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4353,10 +4553,10 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          description: S.optional(S.String),
           priority: S.optional(S.Number),
           action: S.optional(S.String),
           sourceRange: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "FirewallRule" });
   }
@@ -4366,11 +4566,12 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          projectsId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          projectsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4386,8 +4587,9 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          environment: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4399,23 +4601,23 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
           day: S.optional(S.Number),
           month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Appengine_Date" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endOfSupportDate: S.optional(__S(1793, __c56, 1)),
-          deprecationDate: S.optional(__S(1793, __c56, 1)),
-          name: S.optional(S.String),
-          decommissionedDate: S.optional(__S(1793, __c56, 1)),
-          environment: S.optional(S.String),
-          warnings: S.optional(__S(2368, __c74, 0)),
           displayName: S.optional(S.String),
+          decommissionedDate: S.optional(__S(1793, __c56, 1)),
+          name: S.optional(S.String),
+          deprecationDate: S.optional(__S(1793, __c56, 1)),
           supportedOperatingSystems: S.optional(__S(2368, __c74, 0)),
+          environment: S.optional(S.String),
+          endOfSupportDate: S.optional(__S(1793, __c56, 1)),
           stage: S.optional(S.String),
+          warnings: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "Runtime" });
     case 3:
@@ -4436,8 +4638,9 @@ function __c57(j: number): any {
         S.Extend(
           __S(2116, __c66, 4),
           S.Struct({
-            appsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4456,9 +4659,10 @@ function __c58(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            authorizedCertificatesId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
-            authorizedCertificatesId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4477,9 +4681,10 @@ function __c59(j: number): any {
         S.Extend(
           __S(2467, __c77, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            domainMappingsId: S.String.pipe(T.Label()),
             appsId: S.String.pipe(T.Label()),
+            domainMappingsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4498,9 +4703,10 @@ function __c60(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
-            ingressRulesId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            ingressRulesId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4519,9 +4725,10 @@ function __c61(j: number): any {
         S.Extend(
           __S(1027, __c32, 3),
           S.Struct({
-            servicesId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
+            servicesId: S.String.pipe(T.Label()),
             migrateTraffic: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -4541,10 +4748,11 @@ function __c62(j: number): any {
         S.Extend(
           __S(102, __c3, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
-            servicesId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            servicesId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4563,10 +4771,11 @@ function __c63(j: number): any {
         S.Extend(
           __S(2116, __c66, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             projectsId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            applicationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4585,11 +4794,12 @@ function __c64(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
-            locationsId: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            applicationsId: S.String.pipe(T.Label()),
-            projectsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             authorizedCertificatesId: S.String.pipe(T.Label()),
+            projectsId: S.String.pipe(T.Label()),
+            locationsId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4605,7 +4815,12 @@ function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(2116, __c66, 4), S.Struct({})).pipe(
+        S.Extend(
+          __S(2116, __c66, 4),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({ method: "POST", uri: "v1/apps", baseUrl: "https://appengine.googleapis.com/" }),
         ),
       ).annotate({ identifier: "CreateAppsRequest" });
@@ -4616,10 +4831,12 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useContainerOptimizedOs: S.optional(S.Boolean),
-          splitHealthChecks: S.optional(S.Boolean),
+          oauth2ClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          enabled: S.optional(S.Boolean),
+          oauth2ClientSecretSha256: S.optional(S.String),
+          oauth2ClientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FeatureSettings" });
+      ).annotate({ identifier: "IdentityAwareProxy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4633,32 +4850,30 @@ function __c66(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          oauth2ClientId: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          oauth2ClientSecretSha256: S.optional(S.String),
-          oauth2ClientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          useContainerOptimizedOs: S.optional(S.Boolean),
+          splitHealthChecks: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "IdentityAwareProxy" });
+      ).annotate({ identifier: "FeatureSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           gcrDomain: S.optional(S.String),
-          defaultBucket: S.optional(S.String),
-          sslPolicy: S.optional(S.String),
-          featureSettings: S.optional(__S(2112, __c66, 0)),
+          servingStatus: S.optional(S.String),
+          id: S.optional(S.String),
+          databaseType: S.optional(S.String),
           codeBucket: S.optional(S.String),
-          locationId: S.optional(S.String),
-          defaultHostname: S.optional(S.String),
+          defaultBucket: S.optional(S.String),
+          iap: S.optional(__S(2112, __c66, 0)),
           dispatchRules: S.optional(__S(2114, __c66, 2)),
+          generatedCustomerMetadata: S.optional(__S(2144, __c67, 0)),
+          locationId: S.optional(S.String),
+          sslPolicy: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          featureSettings: S.optional(__S(2115, __c66, 3)),
+          name: S.optional(S.String),
+          defaultHostname: S.optional(S.String),
           defaultCookieExpiration: S.optional(S.String),
           authDomain: S.optional(S.String),
-          id: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          databaseType: S.optional(S.String),
-          iap: S.optional(__S(2115, __c66, 3)),
-          servingStatus: S.optional(S.String),
-          generatedCustomerMetadata: S.optional(__S(2144, __c67, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
   }
@@ -4676,18 +4891,18 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(2176, __c68, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(2176, __c68, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(2144, __c67, 0)),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(2144, __c67, 0)),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          response: S.optional(__S(2144, __c67, 0)),
           error: S.optional(__S(2177, __c68, 1)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -4700,11 +4915,12 @@ function __c69(j: number): any {
         S.Extend(
           __S(2467, __c77, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
-            projectsId: S.String.pipe(T.Label()),
-            applicationsId: S.String.pipe(T.Label()),
             domainMappingsId: S.String.pipe(T.Label()),
+            applicationsId: S.String.pipe(T.Label()),
+            projectsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4723,12 +4939,13 @@ function __c70(j: number): any {
         S.Extend(
           __S(1027, __c32, 3),
           S.Struct({
-            projectsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
-            servicesId: S.String.pipe(T.Label()),
             migrateTraffic: S.optional(S.Boolean.pipe(T.Query())),
-            applicationsId: S.String.pipe(T.Label()),
+            projectsId: S.String.pipe(T.Label()),
+            servicesId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            applicationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4747,12 +4964,13 @@ function __c71(j: number): any {
         S.Extend(
           __S(102, __c3, 6),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
-            projectsId: S.String.pipe(T.Label()),
             versionsId: S.String.pipe(T.Label()),
-            locationsId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            projectsId: S.String.pipe(T.Label()),
             servicesId: S.String.pipe(T.Label()),
+            locationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4769,6 +4987,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           body: S.optional(__S(320, __c10, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -4788,6 +5007,7 @@ function __c73(j: number): any {
         S.Extend(
           __S(2402, __c75, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4811,29 +5031,29 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastRenewalTime: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedCertificate" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           publicCertificate: S.optional(S.String),
           privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CertificateRawData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          lastRenewalTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ManagedCertificate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domainMappingsCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          managedCertificate: S.optional(__S(2400, __c75, 0)),
-          visibleDomainMappings: S.optional(__S(2368, __c74, 0)),
           displayName: S.optional(S.String),
-          certificateRawData: S.optional(__S(2401, __c75, 1)),
-          domainNames: S.optional(__S(2368, __c74, 0)),
+          name: S.optional(S.String),
+          domainMappingsCount: S.optional(S.Number),
           id: S.optional(S.String),
+          domainNames: S.optional(__S(2368, __c74, 0)),
+          certificateRawData: S.optional(__S(2400, __c75, 0)),
           expireTime: S.optional(S.String),
+          managedCertificate: S.optional(__S(2401, __c75, 1)),
+          visibleDomainMappings: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "AuthorizedCertificate" });
   }
@@ -4845,6 +5065,7 @@ function __c76(j: number): any {
         S.Extend(
           __S(2467, __c77, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
@@ -4863,17 +5084,17 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sslManagementType: S.optional(S.String),
           pendingManagedCertificateId: S.optional(S.String),
           certificateId: S.optional(S.String),
+          sslManagementType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SslSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          type: S.optional(S.String),
           rrdata: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRecord" });
     case 2:
@@ -4881,10 +5102,10 @@ function __c77(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           sslSettings: S.optional(__S(2464, __c77, 0)),
-          resourceRecords: S.optional(__S(2466, __c77, 2)),
+          name: S.optional(S.String),
           id: S.optional(S.String),
+          resourceRecords: S.optional(__S(2466, __c77, 2)),
         }),
       ).annotate({ identifier: "DomainMapping" });
   }
@@ -4896,6 +5117,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(

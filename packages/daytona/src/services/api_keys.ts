@@ -35,7 +35,12 @@ export class ApiKeyAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The api key does not exist (HTTP 404). */
 export class ApiKeyNotFound
@@ -46,7 +51,12 @@ export class ApiKeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Managing API keys with an API key (the manage:api_keys permission) is not enabled for this organization; Daytona enables it on request. Sign in as a user instead (HTTP 403). */
 export class ManagedApiKeysNotEnabled
@@ -57,7 +67,12 @@ export class ManagedApiKeysNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Managing API keys with an API key is not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateApiKeyRequestPermissionsItem =
   | "write:registries"
@@ -123,7 +138,7 @@ export interface ApiKeyResponse {
   /** The name of the API key */
   name: string;
   /** The API key value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */
@@ -177,7 +192,7 @@ export interface ApiKeyList {
   /** The name of the API key */
   name: string;
   /** The masked API key value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** When the API key was created */
   createdAt: string;
   /** The list of organization resource permissions assigned to the API key */

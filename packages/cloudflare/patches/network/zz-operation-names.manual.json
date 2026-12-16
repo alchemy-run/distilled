@@ -1,0 +1,35 @@
+{
+  "description": "Operation names the spec does not give: 6 share one SDK name with another operation of the module (network.routes.cidr.create, network.routes.cidr.edit, network.routes.cidr.delete). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteCreateATunnelRoute",
+      "path": "/shapes/com.cloudflare.network#CreateRoute"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteDeleteATunnelRoute",
+      "path": "/shapes/com.cloudflare.network#DeleteRoute"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteUpdateATunnelRoute",
+      "path": "/shapes/com.cloudflare.network#EditRoute"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteDeleteATunnelRouteWithCidr",
+      "path": "/shapes/com.cloudflare.network#DeleteRouteByNetwork"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteUpdateATunnelRouteWithCidr",
+      "path": "/shapes/com.cloudflare.network#EditRouteByNetwork"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.network#TunnelRouteCreateATunnelRouteWithCidr",
+      "path": "/shapes/com.cloudflare.network#CreateRouteByNetwork"
+    }
+  ]
+}

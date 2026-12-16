@@ -44,7 +44,12 @@ export class WorkflowPermissionsRestrictedByOrganization
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/errors": { includes: "disabled by the organization" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The names of the custom labels to add to the runner. */
 export type AddCustomLabelsToSelfHostedRunnerForOrgRequestLabelsList = Array<string>;
@@ -977,7 +982,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1018,7 +1023,7 @@ export type AuthenticationTokenRepositorySelection = "all" | "selected";
 /** Authentication Token */
 export interface AuthenticationToken {
   /** The token used for authentication */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The time this token expires */
   expires_at: string;
   permissions?: unknown | undefined;
@@ -2709,7 +2714,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -3237,7 +3242,7 @@ export interface RunnerApplication {
   download_url: string;
   filename: string;
   /** A short lived bearer token used to download the runner, if needed. */
-  temp_download_token?: string | Redacted.Redacted<string> | undefined;
+  temp_download_token?: Redacted.Redacted<string> | undefined;
   sha256_checksum?: string | undefined;
 }
 export type ListRunnerApplicationsForOrgResponseBodyList = Array<RunnerApplication>;

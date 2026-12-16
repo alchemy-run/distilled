@@ -77,7 +77,7 @@ export interface FileSystemExternalS3FileSystem {
   /** AWS access key. */
   awsAccessKey?: string | undefined;
   /** AWS secret key. */
-  awsSecretKey?: string | Redacted.Redacted<string> | undefined;
+  awsSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS endpoint. */
   awsEndpoint?: string | undefined;
   /** AWS region. */
@@ -103,11 +103,11 @@ export type IcebergConnector = HiveConnector;
 export type DeltaLakeConnector = HiveConnector;
 export interface PostgresqlConnectionOnPremise {
   /** Connection to the Postgresql. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Postgresql user. */
   userName?: string | undefined;
   /** Password of the Postgresql user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface PostgresqlConnectionConnectionManager {
   /** Connection ID. */
@@ -131,11 +131,11 @@ export interface PostgresqlConnector {
 }
 export interface ClickhouseConnectionOnPremise {
   /** Connection to the Clickhouse. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Clickhouse user. */
   userName?: string | undefined;
   /** Password of the Clickhouse user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface ClickhouseConnection {
@@ -157,11 +157,11 @@ export interface TPCHConnector {
 export type TPCDSConnector = TPCHConnector;
 export interface OracleConnectionOnPremise {
   /** Connection to the Oracle. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Oracle user. */
   userName?: string | undefined;
   /** Password of the Oracle user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface OracleConnection {
   /** Connection configured manually. */
@@ -175,11 +175,11 @@ export interface OracleConnector {
 }
 export interface SQLServerConnectionOnPremise {
   /** Connection to the SQLServer. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the SQLServer user. */
   userName?: string | undefined;
   /** Password of the SQLServer user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface SQLServerConnection {
   /** Connection configured manually. */
@@ -194,11 +194,11 @@ export interface SQLServerConnector {
 export type HudiConnector = HiveConnector;
 export interface MysqlConnectionOnPremise {
   /** Connection to the MySQL. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the MySQL user. */
   userName?: string | undefined;
   /** Password of the MySQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MysqlConnectionConnectionManager {
   /** Connection ID. */
@@ -220,11 +220,11 @@ export interface MysqlConnector {
 }
 export interface GreenplumConnectionOnPremise {
   /** Connection to the Greenplum/Cloudberry. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Greenplum/Cloudberry user. */
   userName?: string | undefined;
   /** Password of the Greenplum/Cloudberry user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type GreenplumConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface GreenplumConnection {

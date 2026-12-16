@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: OfflineEvaluationError | Error400BodyMap | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -65,12 +68,15 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | OfflineEvaluationError
     | DatasetConflictResponse
     | DatasetExportError
     | TraceExportError
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -91,7 +97,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: OfflineEvaluationError | Error400BodyMap | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -111,7 +120,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: OfflineEvaluationError | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -127,7 +139,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TraceMetricsRangeTooLong | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `sessions` - sessions * `tool_calls` - tool_calls * `user_identity` - user_identity * `trace_structure` - trace_structure */
@@ -780,6 +795,8 @@ export interface CreateAiObservabilitySessionsPersonRequest {
   session_ids: CreateAiObservabilitySessionsPersonRequestSessionIdsList;
 }
 export interface TracePerson {
+  /** The person's UUID: the person the distinct id maps to, else the person UUID stored on the event, which the people list uses for a person captured without a profile. Null when neither is known. */
+  id: string | null;
   distinctId: string;
   label: string;
 }
@@ -803,13 +820,19 @@ export interface CreateAiObservabilitySessionsPreviewRequest {
   /** The IDs of the sessions on a page of the list, from 1 to 100. Items come back in this order, once per ID. A session ID is at most 400 characters, the longest the sessions list hands out. */
   session_ids: CreateAiObservabilitySessionsPreviewRequestSessionIdsList;
 }
-export type TracePreviewMissingReason = "too_large" | "timed_out";
+export type TracePreviewMissingReason =
+  | "too_large"
+  | "timed_out"
+  | "not_stored"
+  | "no_generation"
+  | "not_captured"
+  | "no_message";
 export interface SessionPreview {
   /** The session the title belongs to. */
   sessionId: string;
-  /** The session's title: the user's message its first trace answered, cut at 200 characters. The first trace is the one whose first event came earliest, ties broken by trace id. Null when there is nothing to show, when the AI events retention no longer holds the session, or when the message could not be read and `inputMissingReason` says why. */
+  /** The session's title: the user's message its first trace answered, cut at 200 characters. The first trace is the one whose first event came earliest, ties broken by trace id. Null when there is none, and `inputMissingReason` says why. */
   input: string | null;
-  /** Why `input` is null: `too_large` when the message is too large to preview, `timed_out` when the page ran out of time before reading it. Set only when `input` is null. Null with a null `input` means there is nothing to show. */
+  /** Why `input` is null: `too_large` when it is too large to preview, `timed_out` when the page ran out of time before reading it, `not_stored` when the AI events store holds no event of the trace (past its retention), `no_generation` when the trace has no generation and no trace-level state to preview, `not_captured` when the event sent no value for this side, `no_message` when the input holds no user message with text. `not_stored` also covers a session the AI events store no longer holds. Set only when `input` is null. Null with a null `input` when the input could not be read or the requester may not see it. */
   inputMissingReason: TracePreviewMissingReason | null;
 }
 /** One title per requested session, in the order requested. A session that is not found has a null title. */
@@ -1071,13 +1094,13 @@ export interface CreateAiObservabilityTracesPreviewRequest {
 export interface TracePreview {
   /** The trace the preview belongs to. */
   traceId: string;
-  /** The user's message the trace answered, cut at 200 characters. Null when there is nothing to show, or when it could not be read and `inputMissingReason` says why. */
+  /** The user's message the trace answered, cut at 200 characters. Null when there is none, and `inputMissingReason` says why. */
   input: string | null;
-  /** The trace's answer, cut at 200 characters. Null when there is nothing to show, or when it could not be read and `outputMissingReason` says why. */
+  /** The trace's answer, cut at 200 characters. Null when there is none, and `outputMissingReason` says why. */
   output: string | null;
-  /** Why `input` is null: `too_large` when the message is too large to preview, `timed_out` when the page ran out of time before reading it. Set only when `input` is null. Null with a null `input` means there is nothing to show. */
+  /** Why `input` is null: `too_large` when it is too large to preview, `timed_out` when the page ran out of time before reading it, `not_stored` when the AI events store holds no event of the trace (past its retention), `no_generation` when the trace has no generation and no trace-level state to preview, `not_captured` when the event sent no value for this side, `no_message` when the input holds no user message with text. Set only when `input` is null. Null with a null `input` when the input could not be read or the requester may not see it. */
   inputMissingReason: TracePreviewMissingReason | null;
-  /** Why `output` is null: `too_large` when the answer is too large to preview, `timed_out` when the page ran out of time before reading it. Set only when `output` is null. Null with a null `output` means there is nothing to show. */
+  /** Why `output` is null: `too_large` when it is too large to preview, `timed_out` when the page ran out of time before reading it, `not_stored` when the AI events store holds no event of the trace (past its retention), `no_generation` when the trace has no generation and no trace-level state to preview, `not_captured` when the event sent no value for this side, `no_message` when the output holds no answer. Set only when `output` is null. Null with a null `output` when the output could not be read or the requester may not see it. */
   outputMissingReason: TracePreviewMissingReason | null;
 }
 /** One preview per requested trace, in the order requested. A trace that is not found previews as nulls. */
@@ -1100,9 +1123,9 @@ export interface CreateAiObservabilityTracesSentimentRequest {
 }
 export type TraceSentimentLabelEnum = "positive" | "neutral" | "negative";
 export interface TraceSentiment {
-  /** The trace's sentiment, from the average of its latest sentiment result per generation. Neutral when neither positive nor negative beats neutral by a clear margin. */
+  /** The trace's sentiment. Negative when any generation's latest sentiment result is negative. Otherwise the average of those results, neutral when neither positive nor negative beats neutral by a clear margin. */
   label: TraceSentimentLabelEnum;
-  /** The average score of the label, from 0 to 1. */
+  /** The score of the label, from 0 to 1: the strongest negative score when the trace is negative, otherwise the average score of the label. */
   score: number;
 }
 export interface TraceSentimentItem {
@@ -1184,15 +1207,16 @@ export interface CreateAiObservabilityTracesTurnRequest {
 }
 export type TraceTurnInput = TraceMessagesSide | TraceJsonSide;
 export type TraceTurnOutput = TraceMessagesSide | TraceJsonSide;
+export type TraceSideUnreadReason = "too_large" | "timed_out";
 export interface TraceTurn {
   /** What the trace added to the conversation: the user's message and what followed it, without the history earlier turns carry. Null when it could not be read or there is nothing to show. */
   input: TraceTurnInput | null;
   /** The trace's answer, with the hidden steps that led to it. Null when it could not be read or there is nothing to show. */
   output: TraceTurnOutput | null;
   /** Why `input` is null or cut: `too_large` when part of it is too large to read, `timed_out` when the page ran out of time before reading it. Null with a null `input` means there is nothing to show. */
-  inputMissingReason: TracePreviewMissingReason | null;
+  inputMissingReason: TraceSideUnreadReason | null;
   /** Why `output` is null or cut: `too_large` when part of it is too large to read, `timed_out` when the page ran out of time before reading it. Null with a null `output` means there is nothing to show. */
-  outputMissingReason: TracePreviewMissingReason | null;
+  outputMissingReason: TraceSideUnreadReason | null;
   /** The trace the turn belongs to. */
   traceId: string;
 }
@@ -1458,6 +1482,43 @@ export interface LatestClusterRun {
   /** The newest scheduled run of one enabled traces job: the default traces job when it has a run, else the oldest enabled traces job that has one. Null unless the status is `ok`. */
   run: ClusterRunSummary | null;
 }
+export interface GetAiObservabilityClusterTrendRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export type ClusteringAnalysisLevelEnum = "trace" | "generation";
+export type ClusterTrendGroupStatus = "New" | "Returning" | "Continuing" | "Disappeared";
+export interface ClusterTrendGroup {
+  id: string;
+  title: string;
+  description: string;
+  firstSeen: string;
+  count: number;
+  /** Percentage of the day's full sample in this group, including unassigned items in the denominator. */
+  share: number;
+  /** Share on the previous clustered day for this job and scope. */
+  previousShare: number | null;
+  /** Difference from the previous share in percentage points. */
+  change: number | null;
+  status: ClusterTrendGroupStatus | null;
+}
+export type ClusterTrendDayGroupsList = Array<ClusterTrendGroup>;
+export interface ClusterTrendDay {
+  jobId: string;
+  jobName: string;
+  analysisLevel: ClusteringAnalysisLevelEnum;
+  runId: string;
+  day: string;
+  sampled: number;
+  unassigned: number;
+  clustered: boolean;
+  previousDay: string | null;
+  groups: ClusterTrendDayGroupsList;
+}
+export type ClusterTrendHistoryDaysList = Array<ClusterTrendDay>;
+export interface ClusterTrendHistory {
+  days: ClusterTrendHistoryDaysList;
+}
 export interface GetAiObservabilityErrorRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1491,6 +1552,8 @@ export interface ErrorListItem {
   occurrences: number;
   /** How far occurrences moved from the period of the same length before the date range, such as `+40%` or `was 0`. Null when the range has no previous period. */
   changeLabel: string | null;
+  /** How many events raised the error in the period of the same length before the date range. Null when the range has no previous period. */
+  previousOccurrences: number | null;
   /** `bad` when the error is increasing, `good` when it is decreasing, `neutral` otherwise. */
   changeTone: TraceMetricChangeTone;
   /** `increasing` or `decreasing` when occurrences moved past the trend thresholds against the previous period, `steady` otherwise. */
@@ -1506,14 +1569,14 @@ export interface ErrorListItem {
   /** The occurrences in each bucket of `bucketStarts`. */
   series: ErrorListItemSeriesList;
 }
-/** The start of each hour or day of the date range in the project's time zone, oldest first. */
+/** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
 export type ErrorGroupDetailBucketStartsList = Array<string>;
 /** The occurrences in each bucket of the period of the same length before the date range, one per bucket of `bucketStarts` in the same position. When the period's bounds give it a bucket more, its last bucket is left out. Empty when the range has no previous period. */
 export type ErrorGroupDetailPreviousSeriesList = Array<number>;
 export interface ErrorGroupDetail {
   /** The error as the errors list shows it. */
   item: ErrorListItem;
-  /** The start of each hour or day of the date range in the project's time zone, oldest first. */
+  /** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
   bucketStarts: ErrorGroupDetailBucketStartsList;
   /** Whether the last bucket ends after the date range or after now, so its counts cover only part of it. */
   lastBucketPartial: boolean;
@@ -1807,6 +1870,14 @@ export interface OfflineResultPayloadRead {
   /** Stored reasoning/error payload; null if unavailable. */
   data: OfflineEvaluationResultPayloadInput | null;
 }
+export interface GetAiObservabilityPatternFocusSnapshotRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  event_uuid: string;
+}
+export interface PatternRunFocus {
+  focus: string;
+}
 export interface GetAiObservabilityPeopleNewCountRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2020,6 +2091,8 @@ export interface ToolListItem {
   calls: number;
   /** How far calls moved from the period of the same length before the date range, such as `+40%` or `was 0`. Null when the range has no previous period. */
   changeLabel: string | null;
+  /** How many times generations called the tool in the period of the same length before the date range. Null when the range has no previous period. */
+  previousCalls: number | null;
   /** Always `neutral`, as more calls are neither good nor bad. */
   changeTone: TraceMetricChangeTone;
   /** How many traces called the tool in the date range. */
@@ -2039,14 +2112,14 @@ export interface ToolListItem {
   /** The calls in each bucket of `bucketStarts`. */
   series: ToolListItemSeriesList;
 }
-/** The start of each hour or day of the date range in the project's time zone, oldest first. */
+/** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
 export type ToolGroupDetailBucketStartsList = Array<string>;
 /** The calls in each bucket of the period of the same length before the date range, one per bucket of `bucketStarts` in the same position. When the period's bounds give it a bucket more, its last bucket is left out. Empty when the range has no previous period. */
 export type ToolGroupDetailPreviousSeriesList = Array<number>;
 export interface ToolGroupDetail {
   /** The tool as the tools list shows it. */
   item: ToolListItem;
-  /** The start of each hour or day of the date range in the project's time zone, oldest first. */
+  /** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
   bucketStarts: ToolGroupDetailBucketStartsList;
   /** Whether the last bucket ends after the date range or after now, so its counts cover only part of it. */
   lastBucketPartial: boolean;
@@ -2608,7 +2681,7 @@ export interface ErrorListCounts {
   /** The most occurrences of any one error in the selection, ignoring the view, so every page can scale its rows against the same largest error. 0 when the selection holds none. */
   maxOccurrences: number;
 }
-/** The start of each hour or day of the date range in the project's time zone, oldest first. */
+/** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
 export type ErrorListBucketStartsList = Array<string>;
 export type ErrorOrder = "occurrences" | "change" | "traces" | "users" | "last_seen";
 export interface ErrorList {
@@ -2622,7 +2695,7 @@ export interface ErrorList {
   results: ErrorListResultsList;
   /** How many errors the selection holds, and how many of them are increasing or decreasing. */
   counts: ErrorListCounts;
-  /** The start of each hour or day of the date range in the project's time zone, oldest first. */
+  /** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
   bucketStarts: ErrorListBucketStartsList;
   /** Whether the last bucket ends after the date range or after now, so its counts cover only part of it. */
   lastBucketPartial: boolean;
@@ -3089,7 +3162,7 @@ export interface ToolListCounts {
   /** The most calls of any one tool in the selection, ignoring the view, so every page can scale its rows against the same busiest tool. 0 when the selection holds none. */
   maxCalls: number;
 }
-/** The start of each hour or day of the date range in the project's time zone, oldest first. */
+/** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
 export type ToolListBucketStartsList = Array<string>;
 export type ToolOrder = "calls" | "change" | "traces" | "failure_rate" | "last_seen";
 export interface ToolList {
@@ -3103,7 +3176,7 @@ export interface ToolList {
   results: ToolListResultsList;
   /** How many tools the selection holds, and how many of them are failing. */
   counts: ToolListCounts;
-  /** The start of each hour or day of the date range in the project's time zone, oldest first. */
+  /** The start of each bucket (five minutes, an hour or a day) of the date range in the project's time zone, oldest first. */
   bucketStarts: ToolListBucketStartsList;
   /** Whether the last bucket ends after the date range or after now, so its counts cover only part of it. */
   lastBucketPartial: boolean;
@@ -3112,7 +3185,11 @@ export interface ToolList {
   /** The order the tools are sorted by: the one the request asked for, or calls when it asked for none. */
   order: ToolOrder;
 }
-export type ListAiObservabilityTracesRequestView = "errors" | "feedback" | "needs_review";
+export type ListAiObservabilityTracesRequestView =
+  | "errors"
+  | "feedback"
+  | "needs_review"
+  | "negative_sentiment";
 export interface ListAiObservabilityTracesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -3142,7 +3219,7 @@ export interface ListAiObservabilityTracesRequest {
   search?: string | undefined;
   /** Lists only traces where any event called the tool with this name. A listed trace keeps its other events. */
   tool?: string | undefined;
-  /** `errors` lists only traces with an error, `feedback` only traces with user feedback, and `needs_review` only traces that errored and have no saved human review. The counts ignore it. * `errors` - errors * `feedback` - feedback * `needs_review` - needs_review */
+  /** `errors` lists only traces with an error, `feedback` only traces with user feedback, `needs_review` only traces that errored and have no saved human review, and `negative_sentiment` only traces with a user message a sentiment evaluation classified as negative. The counts ignore it. * `errors` - errors * `feedback` - feedback * `needs_review` - needs_review * `negative_sentiment` - negative_sentiment */
   view?: ListAiObservabilityTracesRequestView | (string & {}) | undefined;
 }
 /** The tools the trace's steps called, each once, in the order first called. */
@@ -3181,6 +3258,8 @@ export interface TraceListCounts {
   feedback: number;
   /** How many of them have an error and have no saved human review. */
   needsReview: number;
+  /** How many of them have a user message a sentiment evaluation classified as negative. Null when the project has never had a sentiment evaluation. */
+  negativeSentiment: number | null;
 }
 export interface TraceList {
   /** A page of traces, newest first. */
@@ -3200,9 +3279,11 @@ export interface ListAiObservabilityTracesMetricsRequest {
   /** Whether to leave out events from the project's test accounts. Defaults to the project's own setting for filtering test accounts. */
   filter_test_accounts?: boolean | undefined;
 }
-export type TraceMetricBucketSize = "hour" | "day";
-/** The start of each hour or day of the date range in the project's time zone, oldest first, with no gaps. */
+export type TraceMetricBucketSize = "five_minutes" | "hour" | "day";
+/** The start of each bucket (five minutes, an hour or a day, as `bucketSize` says) of the date range in the project's time zone, oldest first, with no gaps. */
 export type TraceMetricsBucketStartsList = Array<string>;
+/** Whether each bucket holds no traces, lining up with `bucketStarts`. A tile's value in an empty bucket is null or zero. */
+export type TraceMetricsEmptyBucketsList = Array<boolean>;
 export type TraceMetricKey =
   | "cost"
   | "users"
@@ -3263,8 +3344,10 @@ export interface TraceMetrics {
   previousDateTo: string;
   /** The width of each bucket. */
   bucketSize: TraceMetricBucketSize;
-  /** The start of each hour or day of the date range in the project's time zone, oldest first, with no gaps. */
+  /** The start of each bucket (five minutes, an hour or a day, as `bucketSize` says) of the date range in the project's time zone, oldest first, with no gaps. */
   bucketStarts: TraceMetricsBucketStartsList;
+  /** Whether each bucket holds no traces, lining up with `bucketStarts`. A tile's value in an empty bucket is null or zero. */
+  emptyBuckets: TraceMetricsEmptyBucketsList;
   /** Whether the last bucket ends after the date range or after now, so its counts cover only part of it. */
   lastBucketPartial: boolean;
   /** One tile for each metric. */
@@ -4560,6 +4643,24 @@ export const getAiObservabilityClusterRunsLatest: API.OperationMethod<
   span: "GetAiObservabilityClusterRunsLatest",
 }));
 
+export type GetAiObservabilityClusterTrendError = PosthogOpError;
+/** Daily cluster shares and changes for the project's enrolled clustering jobs. */
+export const getAiObservabilityClusterTrend: API.OperationMethod<
+  GetAiObservabilityClusterTrendRequest,
+  ClusterTrendHistory,
+  GetAiObservabilityClusterTrendError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1632, __c51, 0) as any as S.Schema<GetAiObservabilityClusterTrendRequest>,
+  output: __S(1637, __c51, 5) as any as S.Schema<ClusterTrendHistory>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAiObservabilityClusterTrend",
+}));
+
 export type GetAiObservabilityErrorError =
   | BadRequest
   | Forbidden
@@ -4573,8 +4674,8 @@ export const getAiObservabilityError: API.OperationMethod<
   GetAiObservabilityErrorError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetAiObservabilityErrorRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<ErrorGroupDetail>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetAiObservabilityErrorRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<ErrorGroupDetail>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4595,8 +4696,8 @@ export const getAiObservabilityErrorsNewCount: API.OperationMethod<
   GetAiObservabilityErrorsNewCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetAiObservabilityErrorsNewCountRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<ErrorNewCount>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetAiObservabilityErrorsNewCountRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<ErrorNewCount>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4613,7 +4714,7 @@ export const getAiObservabilityInstrumentationChecklist: API.OperationMethod<
   GetAiObservabilityInstrumentationChecklistError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetAiObservabilityInstrumentationChecklistRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetAiObservabilityInstrumentationChecklistRequest>,
   output: __S(2179, __c68, 3) as any as S.Schema<InstrumentationChecklist>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -4634,8 +4735,8 @@ export const getAiObservabilityOfflineExperiment: API.OperationMethod<
   GetAiObservabilityOfflineExperimentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetAiObservabilityOfflineExperimentRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<OfflineExperimentRead>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetAiObservabilityOfflineExperimentRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<OfflineExperimentRead>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4655,8 +4756,8 @@ export const getAiObservabilityOfflineExperimentsItem: API.OperationMethod<
   GetAiObservabilityOfflineExperimentsItemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetAiObservabilityOfflineExperimentsItemRequest>,
-  output: __S(1952, __c61, 0) as any as S.Schema<OfflineItemRead>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetAiObservabilityOfflineExperimentsItemRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<OfflineItemRead>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4677,11 +4778,11 @@ export const getAiObservabilityOfflineExperimentsItemsPayload: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1984,
-    __c62,
+    2016,
+    __c63,
     0,
   ) as any as S.Schema<GetAiObservabilityOfflineExperimentsItemsPayloadRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<OfflineItemPayloadRead>,
+  output: __S(2017, __c63, 1) as any as S.Schema<OfflineItemPayloadRead>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4702,11 +4803,11 @@ export const getAiObservabilityOfflineExperimentsResultCell: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2016,
-    __c63,
+    2048,
+    __c64,
     0,
   ) as any as S.Schema<GetAiObservabilityOfflineExperimentsResultCellRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<OfflineResultCells>,
+  output: __S(2049, __c64, 1) as any as S.Schema<OfflineResultCells>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4727,17 +4828,34 @@ export const getAiObservabilityOfflineExperimentsResultsPayload: API.OperationMe
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2112,
-    __c66,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<GetAiObservabilityOfflineExperimentsResultsPayloadRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<OfflineResultPayloadRead>,
+  output: __S(2209, __c69, 1) as any as S.Schema<OfflineResultPayloadRead>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAiObservabilityOfflineExperimentsResultsPayload",
+}));
+
+export type GetAiObservabilityPatternFocusSnapshotError = NotFound | PosthogOpError;
+export const getAiObservabilityPatternFocusSnapshot: API.OperationMethod<
+  GetAiObservabilityPatternFocusSnapshotRequest,
+  PatternRunFocus,
+  GetAiObservabilityPatternFocusSnapshotError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<GetAiObservabilityPatternFocusSnapshotRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<PatternRunFocus>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAiObservabilityPatternFocusSnapshot",
 }));
 
 export type GetAiObservabilityPeopleNewCountError = BadRequest | Forbidden | PosthogOpError;
@@ -4748,8 +4866,8 @@ export const getAiObservabilityPeopleNewCount: API.OperationMethod<
   GetAiObservabilityPeopleNewCountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetAiObservabilityPeopleNewCountRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<PeopleNewCount>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetAiObservabilityPeopleNewCountRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<PeopleNewCount>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4766,8 +4884,8 @@ export const getAiObservabilityPerson: API.OperationMethod<
   GetAiObservabilityPersonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetAiObservabilityPersonRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<PersonListItem>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetAiObservabilityPersonRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<PersonListItem>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4784,8 +4902,8 @@ export const getAiObservabilitySession: API.OperationMethod<
   GetAiObservabilitySessionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetAiObservabilitySessionRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<SessionListItem>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetAiObservabilitySessionRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<SessionListItem>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4802,8 +4920,8 @@ export const getAiObservabilitySessionsTurn: API.OperationMethod<
   GetAiObservabilitySessionsTurnError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetAiObservabilitySessionsTurnRequest>,
-  output: __S(2403, __c75, 3) as any as S.Schema<SessionTurnPage>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetAiObservabilitySessionsTurnRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<SessionTurnPage>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4825,8 +4943,8 @@ export const getAiObservabilityTool: API.OperationMethod<
   GetAiObservabilityToolError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetAiObservabilityToolRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<ToolGroupDetail>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetAiObservabilityToolRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<ToolGroupDetail>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4843,8 +4961,8 @@ export const getAiObservabilityTrace: API.OperationMethod<
   GetAiObservabilityTraceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetAiObservabilityTraceRequest>,
-  output: __S(2567, __c80, 7) as any as S.Schema<Trace>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetAiObservabilityTraceRequest>,
+  output: __S(2631, __c82, 7) as any as S.Schema<Trace>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4861,8 +4979,8 @@ export const getAiObservabilityTracesCluster: API.OperationMethod<
   GetAiObservabilityTracesClusterError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetAiObservabilityTracesClusterRequest>,
-  output: __S(2595, __c81, 3) as any as S.Schema<TraceClusters>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetAiObservabilityTracesClusterRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<TraceClusters>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4879,8 +4997,8 @@ export const getAiObservabilityTracesDistributedTrace: API.OperationMethod<
   GetAiObservabilityTracesDistributedTraceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GetAiObservabilityTracesDistributedTraceRequest>,
-  output: __S(2628, __c82, 4) as any as S.Schema<TraceDistributedTraces>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetAiObservabilityTracesDistributedTraceRequest>,
+  output: __S(2692, __c84, 4) as any as S.Schema<TraceDistributedTraces>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4897,8 +5015,8 @@ export const getAiObservabilityTracesEvaluation: API.OperationMethod<
   GetAiObservabilityTracesEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetAiObservabilityTracesEvaluationRequest>,
-  output: __S(2662, __c83, 6) as any as S.Schema<TraceEvaluationResults>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetAiObservabilityTracesEvaluationRequest>,
+  output: __S(2790, __c87, 6) as any as S.Schema<TraceEvaluationResults>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4915,7 +5033,7 @@ export const getAiObservabilityTracesExport: API.OperationMethod<
   GetAiObservabilityTracesExportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetAiObservabilityTracesExportRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetAiObservabilityTracesExportRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<TraceExport>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -4937,8 +5055,8 @@ export const getAiObservabilityTracesExportsContent: API.OperationMethod<
   GetAiObservabilityTracesExportsContentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetAiObservabilityTracesExportsContentRequest>,
-  output: __S(2786, __c87, 2) as any as S.Schema<TraceExportFile>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetAiObservabilityTracesExportsContentRequest>,
+  output: __S(2850, __c89, 2) as any as S.Schema<TraceExportFile>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4955,8 +5073,8 @@ export const getAiObservabilityTracesFeedback: API.OperationMethod<
   GetAiObservabilityTracesFeedbackError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<GetAiObservabilityTracesFeedbackRequest>,
-  output: __S(2858, __c89, 10) as any as S.Schema<TraceFeedback>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetAiObservabilityTracesFeedbackRequest>,
+  output: __S(2922, __c91, 10) as any as S.Schema<TraceFeedback>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4973,8 +5091,8 @@ export const getAiObservabilityTracesNode: API.OperationMethod<
   GetAiObservabilityTracesNodeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetAiObservabilityTracesNodeRequest>,
-  output: __S(2883, __c90, 3) as any as S.Schema<TraceNodeDetail>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetAiObservabilityTracesNodeRequest>,
+  output: __S(2947, __c92, 3) as any as S.Schema<TraceNodeDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4991,8 +5109,8 @@ export const getAiObservabilityTracesNodesDatasetItem: API.OperationMethod<
   GetAiObservabilityTracesNodesDatasetItemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetAiObservabilityTracesNodesDatasetItemRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<TraceNodeDatasetItem>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetAiObservabilityTracesNodesDatasetItemRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<TraceNodeDatasetItem>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5009,8 +5127,8 @@ export const getAiObservabilityTracesNodesRaw: API.OperationMethod<
   GetAiObservabilityTracesNodesRawError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetAiObservabilityTracesNodesRawRequest>,
-  output: __S(2818, __c88, 2) as any as S.Schema<TraceNodeRaw>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetAiObservabilityTracesNodesRawRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<TraceNodeRaw>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5027,8 +5145,8 @@ export const getAiObservabilityTracesPullRequest: API.OperationMethod<
   GetAiObservabilityTracesPullRequestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetAiObservabilityTracesPullRequestRequest>,
-  output: __S(2978, __c93, 2) as any as S.Schema<TracePullRequestLookup>,
+  input: __S(3040, __c95, 0) as any as S.Schema<GetAiObservabilityTracesPullRequestRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<TracePullRequestLookup>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5045,8 +5163,8 @@ export const getAiObservabilityTracesReview: API.OperationMethod<
   GetAiObservabilityTracesReviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetAiObservabilityTracesReviewRequest>,
-  output: __S(2436, __c76, 4) as any as S.Schema<TraceReviewStatus>,
+  input: __S(3072, __c96, 0) as any as S.Schema<GetAiObservabilityTracesReviewRequest>,
+  output: __S(2500, __c78, 4) as any as S.Schema<TraceReviewStatus>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5067,7 +5185,7 @@ export const getAiObservabilityTracesSummary: API.OperationMethod<
   GetAiObservabilityTracesSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetAiObservabilityTracesSummaryRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<GetAiObservabilityTracesSummaryRequest>,
   output: __S(1188, __c37, 4) as any as S.Schema<TraceSummary>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -5085,7 +5203,7 @@ export const getDataset: API.OperationMethod<
   GetDatasetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<GetDatasetRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetDatasetRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<DatasetRead>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -5103,7 +5221,7 @@ export const getDatasetItem: API.OperationMethod<
   GetDatasetItemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetDatasetItemRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<GetDatasetItemRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<DatasetItemRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -5121,7 +5239,7 @@ export const getDatasetsExport: API.OperationMethod<
   GetDatasetsExportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetDatasetsExportRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<GetDatasetsExportRequest>,
   output: __S(1344, __c42, 0) as any as S.Schema<DatasetExportRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -5139,7 +5257,7 @@ export const getDatasetsExportsContent: API.OperationMethod<
   GetDatasetsExportsContentError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetDatasetsExportsContentRequest>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetDatasetsExportsContentRequest>,
   output: __S(2752, __c86, 0) as any as S.Schema<GetDatasetsExportsContentResponse>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -5157,8 +5275,8 @@ export const getDatasetsRetention: API.OperationMethod<
   GetDatasetsRetentionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetDatasetsRetentionRequest>,
-  output: __S(3234, __c101, 2) as any as S.Schema<DatasetRetentionRead>,
+  input: __S(3296, __c103, 0) as any as S.Schema<GetDatasetsRetentionRequest>,
+  output: __S(3298, __c103, 2) as any as S.Schema<DatasetRetentionRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5179,8 +5297,8 @@ export const listAiObservabilityErrors: API.OperationMethod<
   ListAiObservabilityErrorsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<ListAiObservabilityErrorsRequest>,
-  output: __S(3267, __c102, 3) as any as S.Schema<ErrorList>,
+  input: __S(3328, __c104, 0) as any as S.Schema<ListAiObservabilityErrorsRequest>,
+  output: __S(3331, __c104, 3) as any as S.Schema<ErrorList>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5200,8 +5318,8 @@ export const listAiObservabilityOfflineExperiments: API.OperationMethod<
   ListAiObservabilityOfflineExperimentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<ListAiObservabilityOfflineExperimentsRequest>,
-  output: __S(3298, __c103, 2) as any as S.Schema<OfflineExperimentPage>,
+  input: __S(3360, __c105, 0) as any as S.Schema<ListAiObservabilityOfflineExperimentsRequest>,
+  output: __S(3362, __c105, 2) as any as S.Schema<OfflineExperimentPage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5221,8 +5339,8 @@ export const listAiObservabilityOfflineExperimentsItems: API.OperationMethod<
   ListAiObservabilityOfflineExperimentsItemsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ListAiObservabilityOfflineExperimentsItemsRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<OfflineItemPage>,
+  input: __S(3392, __c106, 0) as any as S.Schema<ListAiObservabilityOfflineExperimentsItemsRequest>,
+  output: __S(3394, __c106, 2) as any as S.Schema<OfflineItemPage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5243,11 +5361,11 @@ export const listAiObservabilityOfflineExperimentsItemsResults: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3360,
-    __c105,
+    3424,
+    __c107,
     0,
   ) as any as S.Schema<ListAiObservabilityOfflineExperimentsItemsResultsRequest>,
-  output: __S(3363, __c105, 3) as any as S.Schema<OfflineResultPage>,
+  output: __S(3427, __c107, 3) as any as S.Schema<OfflineResultPage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5268,11 +5386,11 @@ export const listAiObservabilityOfflineExperimentsScorerSummaries: API.Operation
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3392,
-    __c106,
+    3456,
+    __c108,
     0,
   ) as any as S.Schema<ListAiObservabilityOfflineExperimentsScorerSummariesRequest>,
-  output: __S(3394, __c106, 2) as any as S.Schema<OfflineSummaryPage>,
+  output: __S(3458, __c108, 2) as any as S.Schema<OfflineSummaryPage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5292,8 +5410,8 @@ export const listAiObservabilityOfflineScorersHistory: API.OperationMethod<
   ListAiObservabilityOfflineScorersHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<ListAiObservabilityOfflineScorersHistoryRequest>,
-  output: __S(3459, __c108, 3) as any as S.Schema<OfflineHistoryPage>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ListAiObservabilityOfflineScorersHistoryRequest>,
+  output: __S(3555, __c111, 3) as any as S.Schema<OfflineHistoryPage>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5310,8 +5428,8 @@ export const listAiObservabilityPeople: API.OperationMethod<
   ListAiObservabilityPeopleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<ListAiObservabilityPeopleRequest>,
-  output: __S(3491, __c109, 3) as any as S.Schema<PersonList>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ListAiObservabilityPeopleRequest>,
+  output: __S(3587, __c112, 3) as any as S.Schema<PersonList>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5328,8 +5446,8 @@ export const listAiObservabilitySessions: API.OperationMethod<
   ListAiObservabilitySessionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListAiObservabilitySessionsRequest>,
-  output: __S(3554, __c111, 2) as any as S.Schema<SessionList>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ListAiObservabilitySessionsRequest>,
+  output: __S(3618, __c113, 2) as any as S.Schema<SessionList>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5350,8 +5468,8 @@ export const listAiObservabilityTools: API.OperationMethod<
   ListAiObservabilityToolsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ListAiObservabilityToolsRequest>,
-  output: __S(3587, __c112, 3) as any as S.Schema<ToolList>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ListAiObservabilityToolsRequest>,
+  output: __S(3651, __c114, 3) as any as S.Schema<ToolList>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5368,8 +5486,8 @@ export const listAiObservabilityTraces: API.OperationMethod<
   ListAiObservabilityTracesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ListAiObservabilityTracesRequest>,
-  output: __S(3620, __c113, 4) as any as S.Schema<TraceList>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ListAiObservabilityTracesRequest>,
+  output: __S(3684, __c115, 4) as any as S.Schema<TraceList>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5382,15 +5500,15 @@ export type ListAiObservabilityTracesMetricsError =
   | BadRequest
   | UnprocessableEntity
   | PosthogOpError;
-/** Six metrics for the project's traces in a date range, each compared with the period right before it, and the same metrics for each hour or day of the range. */
+/** Six metrics for the project's traces in a date range, each compared with the period right before it, and the same metrics for each bucket of the range: five minutes, an hour or a day, by the range's length. */
 export const listAiObservabilityTracesMetrics: API.OperationMethod<
   ListAiObservabilityTracesMetricsRequest,
   TraceMetrics,
   ListAiObservabilityTracesMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ListAiObservabilityTracesMetricsRequest>,
-  output: __S(3653, __c114, 5) as any as S.Schema<TraceMetrics>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ListAiObservabilityTracesMetricsRequest>,
+  output: __S(3718, __c116, 6) as any as S.Schema<TraceMetrics>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5407,8 +5525,8 @@ export const listDatasetItems: API.OperationMethod<
   ListDatasetItemsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ListDatasetItemsRequest>,
-  output: __S(3713, __c116, 1) as any as S.Schema<PaginatedDatasetItemReadList>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ListDatasetItemsRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<PaginatedDatasetItemReadList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5425,8 +5543,8 @@ export const listDatasetItemsVersions: API.OperationMethod<
   ListDatasetItemsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListDatasetItemsVersionsRequest>,
-  output: __S(3713, __c116, 1) as any as S.Schema<PaginatedDatasetItemReadList>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ListDatasetItemsVersionsRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<PaginatedDatasetItemReadList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5443,8 +5561,8 @@ export const listDatasets: API.OperationMethod<
   ListDatasetsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListDatasetsRequest>,
-  output: __S(3778, __c118, 2) as any as S.Schema<PaginatedDatasetReadList>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ListDatasetsRequest>,
+  output: __S(3842, __c120, 2) as any as S.Schema<PaginatedDatasetReadList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5461,8 +5579,8 @@ export const listDatasetsRevisions: API.OperationMethod<
   ListDatasetsRevisionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListDatasetsRevisionsRequest>,
-  output: __S(3811, __c119, 3) as any as S.Schema<PaginatedDatasetRevisionReadList>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ListDatasetsRevisionsRequest>,
+  output: __S(3875, __c121, 3) as any as S.Schema<PaginatedDatasetRevisionReadList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5479,8 +5597,8 @@ export const listLlmAnalyticsPersonalSpend: API.OperationMethod<
   ListLlmAnalyticsPersonalSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ListLlmAnalyticsPersonalSpendRequest>,
-  output: __S(3864, __c120, 24) as any as S.Schema<ListLlmAnalyticsPersonalSpendResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ListLlmAnalyticsPersonalSpendRequest>,
+  output: __S(3960, __c123, 24) as any as S.Schema<ListLlmAnalyticsPersonalSpendResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5497,7 +5615,7 @@ export const restoreDataset: API.OperationMethod<
   RestoreDatasetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<RestoreDatasetRequest>,
+  input: __S(3968, __c124, 0) as any as S.Schema<RestoreDatasetRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<DatasetRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -5515,7 +5633,7 @@ export const restoreDatasetItem: API.OperationMethod<
   RestoreDatasetItemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RestoreDatasetItemRequest>,
+  input: __S(4000, __c125, 0) as any as S.Schema<RestoreDatasetItemRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<DatasetItemRead>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -5538,11 +5656,11 @@ export const updateAiObservabilityOfflineExperimentsItemsPartial: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4032,
+    __c126,
     0,
   ) as any as S.Schema<UpdateAiObservabilityOfflineExperimentsItemsPartialRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<OfflineRevision>,
+  output: __S(4064, __c127, 0) as any as S.Schema<OfflineRevision>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5564,11 +5682,11 @@ export const updateAiObservabilityOfflineExperimentsItemsPayloadPartial: API.Ope
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4032,
-    __c126,
+    4096,
+    __c128,
     0,
   ) as any as S.Schema<UpdateAiObservabilityOfflineExperimentsItemsPayloadPartialRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<OfflineRevision>,
+  output: __S(4064, __c127, 0) as any as S.Schema<OfflineRevision>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5590,11 +5708,11 @@ export const updateAiObservabilityOfflineExperimentsPartial: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4064,
-    __c127,
+    4128,
+    __c129,
     0,
   ) as any as S.Schema<UpdateAiObservabilityOfflineExperimentsPartialRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<OfflineExperimentRead>,
+  output: __S(1889, __c59, 1) as any as S.Schema<OfflineExperimentRead>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5616,11 +5734,11 @@ export const updateAiObservabilityOfflineExperimentsResultsPartial: API.Operatio
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4096,
-    __c128,
+    4160,
+    __c130,
     0,
   ) as any as S.Schema<UpdateAiObservabilityOfflineExperimentsResultsPartialRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<OfflineRevision>,
+  output: __S(4064, __c127, 0) as any as S.Schema<OfflineRevision>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5642,11 +5760,11 @@ export const updateAiObservabilityOfflineExperimentsResultsPayloadPartial: API.O
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4128,
-    __c129,
+    4192,
+    __c131,
     0,
   ) as any as S.Schema<UpdateAiObservabilityOfflineExperimentsResultsPayloadPartialRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<OfflineRevision>,
+  output: __S(4064, __c127, 0) as any as S.Schema<OfflineRevision>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5663,7 +5781,7 @@ export const updateDatasetItemsPartial: API.OperationMethod<
   UpdateDatasetItemsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateDatasetItemsPartialRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<UpdateDatasetItemsPartialRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<DatasetItemRead>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -5686,7 +5804,7 @@ export const updateDatasetsPartial: API.OperationMethod<
   UpdateDatasetsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<UpdateDatasetsPartialRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateDatasetsPartialRequest>,
   output: __S(320, __c10, 0) as any as S.Schema<DatasetRead>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
@@ -6307,6 +6425,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.NullOr(S.String),
           distinctId: S.String,
           label: S.String,
         }),
@@ -7066,6 +7185,61 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/ai_observability/cluster_trends/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiObservabilityClusterTrendRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          description: S.String,
+          firstSeen: S.String,
+          count: S.Number,
+          share: S.Number,
+          previousShare: S.NullOr(S.Number),
+          change: S.NullOr(S.Number),
+          status: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ClusterTrendGroup" });
+    case 2:
+      return S.Array(__S(1633, __c51, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          jobId: S.String,
+          jobName: S.String,
+          analysisLevel: S.String,
+          runId: S.String,
+          day: S.String,
+          sampled: S.Number,
+          unassigned: S.Number,
+          clustered: S.Boolean,
+          previousDay: S.NullOr(S.String),
+          groups: __S(1634, __c51, 2),
+        }),
+      ).annotate({ identifier: "ClusterTrendDay" });
+    case 4:
+      return S.Array(__S(1635, __c51, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          days: __S(1636, __c51, 4),
+        }),
+      ).annotate({ identifier: "ClusterTrendHistory" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
@@ -7084,21 +7258,21 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          item: __S(1696, __c53, 0),
+          item: __S(1728, __c54, 0),
           bucketStarts: __S(288, __c9, 0),
           lastBucketPartial: S.Boolean,
-          previousSeries: __S(1664, __c52, 0),
+          previousSeries: __S(1696, __c53, 0),
         }),
       ).annotate({ identifier: "ErrorGroupDetail" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7107,18 +7281,19 @@ function __c53(j: number): any {
           message: S.String,
           occurrences: S.Number,
           changeLabel: S.NullOr(S.String),
+          previousOccurrences: S.NullOr(S.Number),
           changeTone: S.String,
           trend: S.String,
           traces: S.Number,
           users: S.Number,
           models: __S(288, __c9, 0),
           lastSeen: S.String,
-          series: __S(1664, __c52, 0),
+          series: __S(1696, __c53, 0),
         }),
       ).annotate({ identifier: "ErrorListItem" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7141,7 +7316,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityErrorsNewCountRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7151,7 +7326,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ErrorNewCount" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7168,7 +7343,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityInstrumentationChecklistRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7185,7 +7360,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityOfflineExperimentRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7206,7 +7381,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           suite_has_score: S.optional(S.NullOr(S.Boolean)),
-          experiment_score: S.optional(S.NullOr(__S(1856, __c58, 0))),
+          experiment_score: S.optional(S.NullOr(__S(1888, __c59, 0))),
           updated_at: S.optional(S.NullOr(S.String)),
           closed_item_count: S.optional(S.NullOr(S.Number)),
           created_by: S.NullOr(__S(256, __c8, 0)),
@@ -7237,7 +7412,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "OfflineExperimentRead" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7255,7 +7430,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityOfflineExperimentsItemRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7278,10 +7453,10 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "OfflineResultCell" });
     case 1:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(1952, __c61, 0));
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7300,12 +7475,12 @@ function __c61(j: number): any {
           accepted_at: S.String,
           payload_state: S.String,
           payload_expires_at: S.NullOr(S.String),
-          results: __S(1921, __c60, 1),
+          results: __S(1953, __c61, 1),
         }),
       ).annotate({ identifier: "OfflineItemRead" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7335,7 +7510,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "OfflineItemPayloadRead" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7355,19 +7530,19 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scorer_versions: __S(2048, __c64, 0),
-          results: __S(1921, __c60, 1),
+          scorer_versions: __S(2080, __c65, 0),
+          results: __S(1953, __c61, 1),
         }),
       ).annotate({ identifier: "OfflineResultCells" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2112, __c66, 0));
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7385,36 +7560,6 @@ function __c65(j: number): any {
           config: S.Unknown,
         }),
       ).annotate({ identifier: "OfflineScorerVersionRead" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          result_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAiObservabilityOfflineExperimentsResultsPayloadRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          revision: S.optional(S.Number),
-          deleted_at: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          payload_state: S.String,
-          payload_expires_at: S.NullOr(S.String),
-          available: S.Boolean,
-          data: S.NullOr(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "OfflineResultPayloadRead" });
   }
 }
 function __c67(j: number): any {
@@ -7469,6 +7614,59 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          result_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiObservabilityOfflineExperimentsResultsPayloadRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          revision: S.optional(S.Number),
+          deleted_at: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          payload_state: S.String,
+          payload_expires_at: S.NullOr(S.String),
+          available: S.Boolean,
+          data: S.NullOr(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "OfflineResultPayloadRead" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          event_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/ai_observability/pattern_focus_snapshots/{event_uuid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiObservabilityPatternFocusSnapshotRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          focus: S.String,
+        }),
+      ).annotate({ identifier: "PatternRunFocus" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           filter_test_accounts: S.optional(S.Boolean.pipe(T.Query())),
@@ -7488,7 +7686,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityPeopleNewCountRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7509,7 +7707,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityPersonRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7526,7 +7724,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "PersonListItem" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7544,7 +7742,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetAiObservabilitySessionRequest" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7559,7 +7757,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "TraceNodeStats" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7569,14 +7767,14 @@ function __c74(j: number): any {
           lastSeen: S.String,
           durationMs: S.NullOr(S.Number),
           turnCount: S.Number,
-          totals: __S(2336, __c73, 0),
+          totals: __S(2400, __c75, 0),
           erroredTurns: S.Number,
           totalsPartial: S.Boolean,
         }),
       ).annotate({ identifier: "SessionListItem" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7603,7 +7801,7 @@ function __c75(j: number): any {
           name: S.NullOr(S.String),
           createdAt: S.String,
           sessionId: S.NullOr(S.String),
-          totals: __S(2336, __c73, 0),
+          totals: __S(2400, __c75, 0),
           hasError: S.Boolean,
           errorCount: S.Number,
           totalsPartial: S.Boolean,
@@ -7612,24 +7810,24 @@ function __c75(j: number): any {
           firstError: S.NullOr(S.String),
           toolsCalled: __S(288, __c9, 0),
           isSupportTrace: S.Boolean,
-          review: S.NullOr(__S(2436, __c76, 4)),
+          review: S.NullOr(__S(2500, __c78, 4)),
           waitSlow: S.Boolean,
           silenceBeforeMs: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "SessionTurn" });
     case 2:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2402, __c75, 2),
+          items: __S(2466, __c77, 2),
           previousCursor: S.NullOr(S.String),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SessionTurnPage" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7640,14 +7838,14 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "TraceHumanReviewScore" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           reviewedBy: S.NullOr(S.String),
           reviewedAt: S.String,
           comment: S.NullOr(S.String),
-          scores: __S(2433, __c76, 1),
+          scores: __S(2497, __c78, 1),
         }),
       ).annotate({ identifier: "TraceHumanReview" });
     case 3:
@@ -7661,13 +7859,13 @@ function __c76(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          review: S.NullOr(__S(2434, __c76, 2)),
-          queue: S.NullOr(__S(2435, __c76, 3)),
+          review: S.NullOr(__S(2498, __c78, 2)),
+          queue: S.NullOr(__S(2499, __c78, 3)),
         }),
       ).annotate({ identifier: "TraceReviewStatus" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7691,15 +7889,15 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          item: __S(2496, __c78, 0),
+          item: __S(2560, __c80, 0),
           bucketStarts: __S(288, __c9, 0),
           lastBucketPartial: S.Boolean,
-          previousSeries: __S(1664, __c52, 0),
+          previousSeries: __S(1696, __c53, 0),
         }),
       ).annotate({ identifier: "ToolGroupDetail" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7708,6 +7906,7 @@ function __c78(j: number): any {
           name: S.String,
           calls: S.Number,
           changeLabel: S.NullOr(S.String),
+          previousCalls: S.NullOr(S.Number),
           changeTone: S.String,
           traces: S.Number,
           failureRate: S.NullOr(S.Number),
@@ -7716,12 +7915,12 @@ function __c78(j: number): any {
           isFailing: S.Boolean,
           onlyToolShare: S.Number,
           lastSeen: S.String,
-          series: __S(1664, __c52, 0),
+          series: __S(1696, __c53, 0),
         }),
       ).annotate({ identifier: "ToolListItem" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7739,10 +7938,10 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityTraceRequest" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2561, __c80, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2625, __c82, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7751,13 +7950,13 @@ function __c80(j: number): any {
           name: S.String,
           label: S.String,
           model: S.NullOr(S.String),
-          stats: __S(2336, __c73, 0),
+          stats: __S(2400, __c75, 0),
           hasError: S.Boolean,
-          children: __S(2560, __c80, 0),
+          children: __S(2624, __c82, 0),
         }),
       ).annotate({ identifier: "TraceNode" });
     case 2:
-      return S.Array(__S(2561, __c80, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7771,7 +7970,7 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "TraceTimelineRow" });
     case 4:
-      return S.Array(__S(2563, __c80, 3));
+      return S.Array(__S(2627, __c82, 3));
     case 5:
       return S.Record(S.String, S.String);
     case 6:
@@ -7788,24 +7987,24 @@ function __c80(j: number): any {
           name: S.NullOr(S.String),
           createdAt: S.String,
           sessionId: S.NullOr(S.String),
-          totals: __S(2336, __c73, 0),
+          totals: __S(2400, __c75, 0),
           hasError: S.Boolean,
           errorCount: S.Number,
           totalsPartial: S.Boolean,
           costAndLatencyPartial: S.Boolean,
           person: S.NullOr(__S(768, __c24, 0)),
-          tree: __S(2562, __c80, 2),
-          timeline: __S(2564, __c80, 4),
+          tree: __S(2626, __c82, 2),
+          timeline: __S(2628, __c82, 4),
           totalMs: S.Number,
           threadNodeIds: __S(288, __c9, 0),
           defaultNodeId: S.String,
-          nodeIdsByAlias: __S(2565, __c80, 5),
-          git: S.NullOr(__S(2566, __c80, 6)),
+          nodeIdsByAlias: __S(2629, __c82, 5),
+          git: S.NullOr(__S(2630, __c82, 6)),
         }),
       ).annotate({ identifier: "Trace" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7836,16 +8035,16 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "TraceCluster" });
     case 2:
-      return S.Array(__S(2593, __c81, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(2594, __c81, 2),
+          clusters: __S(2658, __c83, 2),
         }),
       ).annotate({ identifier: "TraceClusters" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7876,91 +8075,14 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "StepDistributedTraceLink" });
     case 3:
-      return S.Array(__S(2626, __c82, 2));
+      return S.Array(__S(2690, __c84, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          trace: S.NullOr(__S(2625, __c82, 1)),
-          steps: __S(2627, __c82, 3),
+          trace: S.NullOr(__S(2689, __c84, 1)),
+          steps: __S(2691, __c84, 3),
         }),
       ).annotate({ identifier: "TraceDistributedTraces" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/ai_observability/traces/{id}/evaluations/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAiObservabilityTracesEvaluationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          evaluationId: S.NullOr(S.String),
-          evaluationName: S.String,
-          targetNodeId: S.String,
-          outcome: S.String,
-          label: S.String,
-          score: S.NullOr(S.Number),
-          reasoning: S.NullOr(S.String),
-          timestamp: S.String,
-          isBackfill: S.Boolean,
-        }),
-      ).annotate({ identifier: "TraceEvaluationResult" });
-    case 2:
-      return S.Array(__S(2657, __c83, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          nodeId: S.String,
-          outcome: S.String,
-        }),
-      ).annotate({ identifier: "TraceNodeEvaluationRollup" });
-    case 4:
-      return S.Array(__S(2659, __c83, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          passed: S.Number,
-          failed: S.Number,
-          unrated: S.Number,
-          nodes: __S(2660, __c83, 4),
-        }),
-      ).annotate({ identifier: "TraceEvaluationSummary" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(2658, __c83, 2),
-          summary: __S(2661, __c83, 5),
-        }),
-      ).annotate({ identifier: "TraceEvaluationResults" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          export_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/ai_observability/traces/{id}/exports/{export_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAiObservabilityTracesExportRequest" });
   }
 }
 function __c85(j: number): any {
@@ -7997,6 +8119,83 @@ function __c87(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/ai_observability/traces/{id}/evaluations/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiObservabilityTracesEvaluationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          evaluationId: S.NullOr(S.String),
+          evaluationName: S.String,
+          targetNodeId: S.String,
+          outcome: S.String,
+          label: S.String,
+          score: S.NullOr(S.Number),
+          reasoning: S.NullOr(S.String),
+          timestamp: S.String,
+          isBackfill: S.Boolean,
+        }),
+      ).annotate({ identifier: "TraceEvaluationResult" });
+    case 2:
+      return S.Array(__S(2785, __c87, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nodeId: S.String,
+          outcome: S.String,
+        }),
+      ).annotate({ identifier: "TraceNodeEvaluationRollup" });
+    case 4:
+      return S.Array(__S(2787, __c87, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          passed: S.Number,
+          failed: S.Number,
+          unrated: S.Number,
+          nodes: __S(2788, __c87, 4),
+        }),
+      ).annotate({ identifier: "TraceEvaluationSummary" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(2786, __c87, 2),
+          summary: __S(2789, __c87, 5),
+        }),
+      ).annotate({ identifier: "TraceEvaluationResults" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          export_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/ai_observability/traces/{id}/exports/{export_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAiObservabilityTracesExportRequest" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
           export_id: S.Number.pipe(T.Label()),
           purpose: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8008,18 +8207,18 @@ function __c87(j: number): any {
         ),
       ).annotate({ identifier: "GetAiObservabilityTracesExportsContentRequest" });
     case 1:
-      return S.Array(__S(2818, __c88, 2));
+      return S.Array(__S(2882, __c90, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trace: __S(2567, __c80, 7),
+          trace: __S(2631, __c82, 7),
           truncated: S.Boolean,
-          nodes: __S(2785, __c87, 1),
+          nodes: __S(2849, __c89, 1),
         }),
       ).annotate({ identifier: "TraceExportFile" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8036,7 +8235,7 @@ function __c88(j: number): any {
           uuid: S.String,
           timestamp: S.String,
           properties: __S(32, __c1, 0),
-          ioKeys: __S(2816, __c88, 0),
+          ioKeys: __S(2880, __c90, 0),
         }),
       ).annotate({ identifier: "TraceNodeEvent" });
     case 2:
@@ -8044,12 +8243,12 @@ function __c88(j: number): any {
         S.Struct({
           id: S.String,
           kind: S.String,
-          event: S.NullOr(__S(2817, __c88, 1)),
+          event: S.NullOr(__S(2881, __c90, 1)),
         }),
       ).annotate({ identifier: "TraceNodeRaw" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8076,7 +8275,7 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "TraceFeedbackScore" });
     case 2:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(2913, __c91, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8089,12 +8288,12 @@ function __c89(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          survey: __S(2851, __c89, 3),
+          survey: __S(2915, __c91, 3),
           timestamp: S.String,
         }),
       ).annotate({ identifier: "TraceUnansweredSurvey" });
     case 6:
-      return S.Array(__S(2853, __c89, 5));
+      return S.Array(__S(2917, __c91, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8107,27 +8306,27 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeId: S.String,
-          scores: __S(2850, __c89, 2),
+          scores: __S(2914, __c91, 2),
           responseCount: S.Number,
           total: S.Number,
         }),
       ).annotate({ identifier: "TraceStepFeedback" });
     case 9:
-      return S.Array(__S(2856, __c89, 8));
+      return S.Array(__S(2920, __c91, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          scores: __S(2850, __c89, 2),
-          responses: __S(2852, __c89, 4),
-          unanswered: __S(2854, __c89, 6),
+          scores: __S(2914, __c91, 2),
+          responses: __S(2916, __c91, 4),
+          unanswered: __S(2918, __c91, 6),
           surveyResponsesStatus: S.String,
-          summary: __S(2855, __c89, 7),
-          steps: __S(2857, __c89, 9),
+          summary: __S(2919, __c91, 7),
+          steps: __S(2921, __c91, 9),
         }),
       ).annotate({ identifier: "TraceFeedback" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8168,14 +8367,14 @@ function __c90(j: number): any {
           id: S.String,
           kind: S.String,
           error: S.NullOr(S.String),
-          metadata: __S(2881, __c90, 1),
-          event: S.NullOr(__S(2882, __c90, 2)),
+          metadata: __S(2945, __c92, 1),
+          event: S.NullOr(__S(2946, __c92, 2)),
           content: __S(1024, __c32, 0),
         }),
       ).annotate({ identifier: "TraceNodeDetail" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8206,7 +8405,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "TraceNodeDatasetItem" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8225,7 +8424,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityTracesNodesRawRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8253,12 +8452,12 @@ function __c93(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pullRequest: S.NullOr(__S(2977, __c93, 1)),
+          pullRequest: S.NullOr(__S(3041, __c95, 1)),
         }),
       ).annotate({ identifier: "TracePullRequestLookup" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8275,7 +8474,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetAiObservabilityTracesReviewRequest" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8290,37 +8489,6 @@ function __c95(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAiObservabilityTracesSummaryRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/datasets/{id}/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetDatasetRequest" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          dataset_item_id: S.String.pipe(T.Label()),
-          revision: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/dataset_items/{dataset_item_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDatasetItemRequest" });
   }
 }
 function __c98(j: number): any {
@@ -8349,6 +8517,37 @@ function __c99(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/datasets/{id}/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDatasetRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          dataset_item_id: S.String.pipe(T.Label()),
+          revision: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dataset_items/{dataset_item_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDatasetItemRequest" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
           export_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8360,7 +8559,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetDatasetsExportRequest" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8378,7 +8577,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetDatasetsExportsContentRequest" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8403,12 +8602,12 @@ function __c101(j: number): any {
           datasets_count: S.Number,
           revisions_count: S.Number,
           count: S.Number,
-          results: __S(3233, __c101, 1),
+          results: __S(3297, __c103, 1),
         }),
       ).annotate({ identifier: "DatasetRetentionRead" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8434,7 +8633,7 @@ function __c102(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityErrorsRequest" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1728, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8450,8 +8649,8 @@ function __c102(j: number): any {
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(3265, __c102, 1),
-          counts: __S(3266, __c102, 2),
+          results: __S(3329, __c104, 1),
+          counts: __S(3330, __c104, 2),
           bucketStarts: __S(288, __c9, 0),
           lastBucketPartial: S.Boolean,
           nothingCaptured: S.Boolean,
@@ -8460,7 +8659,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ErrorList" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8495,7 +8694,7 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityOfflineExperimentsRequest" });
     case 1:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(1889, __c59, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8503,12 +8702,12 @@ function __c103(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           next_cursor: S.NullOr(S.String),
-          results: __S(3297, __c103, 1),
+          results: __S(3361, __c105, 1),
         }),
       ).annotate({ identifier: "OfflineExperimentPage" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8527,7 +8726,7 @@ function __c104(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityOfflineExperimentsItemsRequest" });
     case 1:
-      return S.Array(__S(1952, __c61, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8535,13 +8734,13 @@ function __c104(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           next_cursor: S.NullOr(S.String),
-          results: __S(3329, __c104, 1),
-          scorer_versions: __S(2048, __c64, 0),
+          results: __S(3393, __c106, 1),
+          scorer_versions: __S(2080, __c65, 0),
         }),
       ).annotate({ identifier: "OfflineItemPage" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8578,11 +8777,11 @@ function __c105(j: number): any {
           accepted_at: S.String,
           payload_state: S.String,
           payload_expires_at: S.NullOr(S.String),
-          scorer: __S(2080, __c65, 0),
+          scorer: __S(2112, __c66, 0),
         }),
       ).annotate({ identifier: "OfflineResultRead" });
     case 2:
-      return S.Array(__S(3361, __c105, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8590,12 +8789,12 @@ function __c105(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           next_cursor: S.NullOr(S.String),
-          results: __S(3362, __c105, 2),
+          results: __S(3426, __c107, 2),
         }),
       ).annotate({ identifier: "OfflineResultPage" });
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8615,7 +8814,7 @@ function __c106(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityOfflineExperimentsScorerSummariesRequest" });
     case 1:
-      return S.Array(__S(3427, __c107, 3));
+      return S.Array(__S(3491, __c109, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8623,12 +8822,12 @@ function __c106(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           next_cursor: S.NullOr(S.String),
-          results: __S(3393, __c106, 1),
+          results: __S(3457, __c108, 1),
         }),
       ).annotate({ identifier: "OfflineSummaryPage" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8649,15 +8848,15 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "OfflineCategorySummary" });
     case 2:
-      return S.Array(__S(3425, __c107, 1));
+      return S.Array(__S(3489, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           not_requested_count: S.Number,
-          scorer: __S(2080, __c65, 0),
+          scorer: __S(2112, __c66, 0),
           observed_item_count: S.Number,
           result_count: S.Number,
-          status_counts: __S(3424, __c107, 0),
+          status_counts: __S(3488, __c109, 0),
           missing_result_count: S.Number,
           distinct_case_count: S.Number,
           items_with_case_key_count: S.Number,
@@ -8671,12 +8870,31 @@ function __c107(j: number): any {
           pass_count: S.NullOr(S.Number),
           fail_count: S.NullOr(S.Number),
           pass_rate: S.NullOr(S.Number),
-          categories: __S(3426, __c107, 2),
+          categories: __S(3490, __c109, 2),
         }),
       ).annotate({ identifier: "OfflineScorerSummary" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          result_id: S.String.pipe(T.Label()),
+          revision: S.Number.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AiObservabilityOfflineExperimentsResultsDestroyRequest" });
+  }
+}
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8715,12 +8933,12 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           breakdown_value: S.optional(S.NullOr(S.String)),
-          experiment: __S(1857, __c58, 1),
-          summary: S.NullOr(__S(3427, __c107, 3)),
+          experiment: __S(1889, __c59, 1),
+          summary: S.NullOr(__S(3491, __c109, 3)),
         }),
       ).annotate({ identifier: "OfflineHistoryPoint" });
     case 2:
-      return S.Array(__S(3457, __c108, 1));
+      return S.Array(__S(3553, __c111, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8728,12 +8946,12 @@ function __c108(j: number): any {
           previous: S.NullOr(S.String),
           count: S.Number,
           next_cursor: S.NullOr(S.String),
-          results: __S(3458, __c108, 2),
+          results: __S(3554, __c111, 2),
         }),
       ).annotate({ identifier: "OfflineHistoryPage" });
   }
 }
-function __c109(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8761,7 +8979,7 @@ function __c109(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityPeopleRequest" });
     case 1:
-      return S.Array(__S(2272, __c71, 0));
+      return S.Array(__S(2336, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8772,8 +8990,8 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          results: __S(3489, __c109, 1),
-          counts: __S(3490, __c109, 2),
+          results: __S(3585, __c112, 1),
+          counts: __S(3586, __c112, 2),
           lookbackDays: S.Number,
           needsIdentification: S.Boolean,
           order: S.String,
@@ -8783,26 +9001,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "PersonList" });
   }
 }
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          result_id: S.String.pipe(T.Label()),
-          revision: S.Number.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AiObservabilityOfflineExperimentsResultsDestroyRequest" });
-  }
-}
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8827,17 +9026,17 @@ function __c111(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilitySessionsRequest" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2432, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3553, __c111, 1),
+          items: __S(3617, __c113, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SessionList" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8863,7 +9062,7 @@ function __c112(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityToolsRequest" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(2560, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8878,8 +9077,8 @@ function __c112(j: number): any {
           count: S.Number,
           next: S.NullOr(S.String),
           previous: S.NullOr(S.String),
-          results: __S(3585, __c112, 1),
-          counts: __S(3586, __c112, 2),
+          results: __S(3649, __c114, 1),
+          counts: __S(3650, __c114, 2),
           bucketStarts: __S(288, __c9, 0),
           lastBucketPartial: S.Boolean,
           nothingCaptured: S.Boolean,
@@ -8888,7 +9087,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "ToolList" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8923,7 +9122,7 @@ function __c113(j: number): any {
           name: S.NullOr(S.String),
           createdAt: S.String,
           sessionId: S.NullOr(S.String),
-          totals: __S(2336, __c73, 0),
+          totals: __S(2400, __c75, 0),
           hasError: S.Boolean,
           errorCount: S.Number,
           totalsPartial: S.Boolean,
@@ -8932,11 +9131,11 @@ function __c113(j: number): any {
           firstError: S.NullOr(S.String),
           toolsCalled: __S(288, __c9, 0),
           isSupportTrace: S.Boolean,
-          review: S.NullOr(__S(2436, __c76, 4)),
+          review: S.NullOr(__S(2500, __c78, 4)),
         }),
       ).annotate({ identifier: "TraceListItem" });
     case 2:
-      return S.Array(__S(3617, __c113, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8944,19 +9143,20 @@ function __c113(j: number): any {
           errors: S.Number,
           feedback: S.Number,
           needsReview: S.Number,
+          negativeSentiment: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "TraceListCounts" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3618, __c113, 2),
-          counts: S.NullOr(__S(3619, __c113, 3)),
+          items: __S(3682, __c115, 2),
+          counts: S.NullOr(__S(3683, __c115, 3)),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TraceList" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8974,15 +9174,17 @@ function __c114(j: number): any {
         ),
       ).annotate({ identifier: "ListAiObservabilityTracesMetricsRequest" });
     case 1:
+      return S.Array(S.Boolean);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           p50Seconds: S.Number,
           p99Seconds: S.Number,
         }),
       ).annotate({ identifier: "TraceMetricLatencyQuantiles" });
-    case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
     case 3:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -8996,14 +9198,14 @@ function __c114(j: number): any {
           docsUrl: S.NullOr(S.String),
           setupLabel: S.NullOr(S.String),
           detail: S.NullOr(S.String),
-          latencyQuantiles: S.NullOr(__S(3649, __c114, 1)),
-          series: __S(3650, __c114, 2),
+          latencyQuantiles: S.NullOr(__S(3714, __c116, 2)),
+          series: __S(3715, __c116, 3),
           insightQuery: S.String,
         }),
       ).annotate({ identifier: "TraceMetricTile" });
-    case 4:
-      return S.Array(__S(3651, __c114, 3));
     case 5:
+      return S.Array(__S(3716, __c116, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           dateFrom: S.String,
@@ -9012,13 +9214,14 @@ function __c114(j: number): any {
           previousDateTo: S.String,
           bucketSize: S.String,
           bucketStarts: __S(288, __c9, 0),
+          emptyBuckets: __S(3713, __c116, 1),
           lastBucketPartial: S.Boolean,
-          tiles: __S(3652, __c114, 4),
+          tiles: __S(3717, __c116, 5),
         }),
       ).annotate({ identifier: "TraceMetrics" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9035,7 +9238,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "ListDatasetItemsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(384, __c12, 0));
@@ -9045,12 +9248,12 @@ function __c116(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(3712, __c116, 0),
+          results: __S(3776, __c118, 0),
         }),
       ).annotate({ identifier: "PaginatedDatasetItemReadList" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9069,7 +9272,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "ListDatasetItemsVersionsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9093,12 +9296,12 @@ function __c118(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(3777, __c118, 1),
+          results: __S(3841, __c120, 1),
         }),
       ).annotate({ identifier: "PaginatedDatasetReadList" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9130,19 +9333,38 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "DatasetRevisionRead" });
     case 2:
-      return S.Array(__S(3809, __c119, 1));
+      return S.Array(__S(3873, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(3810, __c119, 2),
+          results: __S(3874, __c121, 2),
         }),
       ).annotate({ identifier: "PaginatedDatasetRevisionReadList" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          result_id: S.String.pipe(T.Label()),
+          revision: S.Number.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AiObservabilityOfflineExperimentsResultsPayloadDestroyRequest" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9178,11 +9400,11 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ProductBreakdownRow" });
     case 3:
-      return S.Array(__S(3842, __c120, 2));
+      return S.Array(__S(3938, __c123, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3843, __c120, 3),
+          items: __S(3939, __c123, 3),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ProductBreakdown" });
@@ -9197,11 +9419,11 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ToolBreakdownRow" });
     case 6:
-      return S.Array(__S(3845, __c120, 5));
+      return S.Array(__S(3941, __c123, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3846, __c120, 6),
+          items: __S(3942, __c123, 6),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ToolBreakdown" });
@@ -9216,11 +9438,11 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ModelBreakdownRow" });
     case 9:
-      return S.Array(__S(3848, __c120, 8));
+      return S.Array(__S(3944, __c123, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3849, __c120, 9),
+          items: __S(3945, __c123, 9),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ModelBreakdown" });
@@ -9235,11 +9457,11 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "DayBreakdownRow" });
     case 12:
-      return S.Array(__S(3851, __c120, 11));
+      return S.Array(__S(3947, __c123, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3852, __c120, 12),
+          items: __S(3948, __c123, 12),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "DayBreakdown" });
@@ -9255,7 +9477,7 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "DayModelBreakdownRow" });
     case 15:
-      return S.Array(__S(3854, __c120, 14));
+      return S.Array(__S(3950, __c123, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -9273,11 +9495,11 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "BucketBreakdownRow" });
     case 17:
-      return S.Array(__S(3856, __c120, 16));
+      return S.Array(__S(3952, __c123, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3857, __c120, 17),
+          items: __S(3953, __c123, 17),
           bucket_minutes: S.Number,
           truncated: S.Boolean,
         }),
@@ -9292,36 +9514,36 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "TopTraceRow" });
     case 20:
-      return S.Array(__S(3859, __c120, 19));
+      return S.Array(__S(3955, __c123, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3860, __c120, 20),
+          items: __S(3956, __c123, 20),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "TopTraces" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          summary: __S(3841, __c120, 1),
-          by_product: __S(3844, __c120, 4),
-          by_tool: __S(3847, __c120, 7),
-          by_model: __S(3850, __c120, 10),
-          by_day: __S(3853, __c120, 13),
-          by_day_model: __S(3855, __c120, 15),
-          by_bucket: S.optional(__S(3858, __c120, 18)),
-          top_traces: __S(3861, __c120, 21),
+          summary: __S(3937, __c123, 1),
+          by_product: __S(3940, __c123, 4),
+          by_tool: __S(3943, __c123, 7),
+          by_model: __S(3946, __c123, 10),
+          by_day: __S(3949, __c123, 13),
+          by_day_model: __S(3951, __c123, 15),
+          by_bucket: S.optional(__S(3954, __c123, 18)),
+          top_traces: __S(3957, __c123, 21),
         }),
       ).annotate({ identifier: "PersonalSpendAnalysisResponse" });
     case 23:
-      return S.Array(__S(3862, __c120, 22));
+      return S.Array(__S(3958, __c123, 22));
     case 24:
-      return S.suspend(() => __S(3863, __c120, 23).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3959, __c123, 23).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLlmAnalyticsPersonalSpendResponse",
       });
   }
 }
-function __c121(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9338,26 +9560,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "RestoreDatasetRequest" });
   }
 }
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          result_id: S.String.pipe(T.Label()),
-          revision: S.Number.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AiObservabilityOfflineExperimentsResultsPayloadDestroyRequest" });
-  }
-}
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9376,7 +9579,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "RestoreDatasetItemRequest" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9399,7 +9602,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateAiObservabilityOfflineExperimentsItemsPartialRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9409,7 +9612,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "OfflineRevision" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9431,7 +9634,7 @@ function __c126(j: number): any {
       });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9449,7 +9652,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "UpdateAiObservabilityOfflineExperimentsPartialRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9471,7 +9674,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "UpdateAiObservabilityOfflineExperimentsResultsPartialRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9493,7 +9696,7 @@ function __c129(j: number): any {
       });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9514,7 +9717,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "UpdateDatasetItemsPartialRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -1,11 +1,3 @@
-import { TooManyRequests } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
 /**
  * StarburstGalaxyProtocol -- hand-written.
  *
@@ -25,6 +17,15 @@ import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
  *             plus 412 -> {@link PreconditionFailed}, then
  *             {@link UnknownStarburstGalaxyError}.
  */
+
+import { TooManyRequests } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

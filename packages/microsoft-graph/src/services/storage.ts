@@ -794,7 +794,7 @@ export interface SharePointMigrationContainerInfo {
   /** A valid URL with a SAS token for accessing the Azure blob storage container that contains the file content. Read-only. */
   dataContainerUri?: string | undefined;
   /** Provides the AES-256-CBC encryption key if files stored in Azure blob containers are encrypted. The key is Base64-encoded. Read-only. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** A valid URL with a SAS token for accessing the Azure blob storage container that contains the file metadata. Read-only. */
   metadataContainerUri?: string | undefined;
   odataType?: string | undefined;
@@ -2109,7 +2109,7 @@ export interface PasswordProfile {
   /** If true, at next sign-in, the user must perform a multifactor authentication (MFA) before being forced to change their password. The behavior is identical to forceChangePasswordNextSignIn except that the user is required to first perform a multifactor authentication before password change. After a password change, this property will be automatically reset to false. If not set, default is false. */
   forceChangePasswordNextSignInWithMfa?: boolean | null | undefined;
   /** The password for the user. This property is required when a user is created. It can be updated, but the user will be required to change the password on the next sign-in. The password must satisfy minimum requirements as specified by the user's passwordPolicies property. By default, a strong password is required. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 /** A list for the user to enumerate their past projects. Requires $select to retrieve. */
@@ -10922,7 +10922,7 @@ export const updateContainers: API.OperationMethod<
 }));
 
 export type UpdateContainerTypeRegistrationsError = MicrosoftGraphOpError;
-/** Create fileStorageContainerTypeRegistration Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant. For standard containers, billing must be valid for the registration to complete successfully. Settings can't be modified during registration. */
+/** Create fileStorageContainerTypeRegistration Create or replace a fileStorageContainerTypeRegistration object. This method registers a fileStorageContainerType in the tenant. For container type registration and application permission grant limits, see SharePoint Embedded limits. For standard containers, billing must be valid for the registration to complete successfully. Settings can't be modified during registration. */
 export const updateContainerTypeRegistrations: API.OperationMethod<
   UpdateContainerTypeRegistrationsRequest,
   UpdateContainerTypeRegistrationsResponse,

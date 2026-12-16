@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Coolify
  * Effect SDK.
@@ -12,7 +11,10 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Coolify keeps the wire's snake_case member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -23,6 +25,17 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const coolifySpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+
+  // Multipart file parts (`Blob` members) take the byte forms the multipart
+  // encoder sends as a file part; a `File` also sends its file name.
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
@@ -35,16 +48,12 @@ const coolifySpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (connection URIs, passwords, API keys): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (connection URIs, passwords, API keys): the schema member
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS

@@ -50,7 +50,7 @@ export interface CreateMCPTokenRequest {
 }
 export interface CreateMCPTokenResponse {
   TokenId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateSessionRequest {

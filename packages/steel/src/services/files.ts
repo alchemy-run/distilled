@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,29 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class PayloadTooLarge
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<PayloadTooLarge>()("PayloadTooLarge", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 413 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnsupportedMediaType
@@ -87,7 +115,10 @@ export class UnsupportedMediaType
     [{ status: 415 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface DeleteAllFilesRequest {
@@ -202,8 +233,8 @@ export const deleteAllFiles: API.OperationMethod<
   DeleteAllFilesError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DeleteAllFilesRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<DeleteAllFilesResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<DeleteAllFilesRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteAllFilesResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -220,8 +251,8 @@ export const deleteFile: API.OperationMethod<
   DeleteFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DeleteFileRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<DeleteFileResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteFileRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteFileResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -238,8 +269,8 @@ export const deleteGlobalFile: API.OperationMethod<
   DeleteGlobalFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteGlobalFileRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<DeleteGlobalFileResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<DeleteGlobalFileRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteGlobalFileResponse>,
   errors: [NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -248,17 +279,17 @@ export const deleteGlobalFile: API.OperationMethod<
   span: "DeleteGlobalFile",
 }));
 
-export type DownloadArchiveError = NotFound | Conflict | SteelOpError;
-/** Download archive Download all files from the session as a zip archive. */
+export type DownloadArchiveError = NotFound | Conflict | PayloadTooLarge | SteelOpError;
+/** Download archive Download session files as a ZIP archive. */
 export const downloadArchive: API.OperationMethod<
   DownloadArchiveRequest,
   DownloadArchiveResponse,
   DownloadArchiveError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DownloadArchiveRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DownloadArchiveResponse>,
-  errors: [NotFound, Conflict],
+  input: __S(48, __c12, 0) as any as S.Schema<DownloadArchiveRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DownloadArchiveResponse>,
+  errors: [NotFound, Conflict, PayloadTooLarge],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
   retry: Retry.Retry,
@@ -274,8 +305,8 @@ export const downloadFile: API.OperationMethod<
   DownloadFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DownloadFileRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DownloadFileResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<DownloadFileRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DownloadFileResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -292,8 +323,8 @@ export const downloadGlobalFile: API.OperationMethod<
   DownloadGlobalFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<DownloadGlobalFileRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<DownloadGlobalFileResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<DownloadGlobalFileRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<DownloadGlobalFileResponse>,
   errors: [NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -310,8 +341,8 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<MultipleFiles>,
+  input: __S(8, __c2, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<MultipleFiles>,
   errors: [NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -328,8 +359,8 @@ export const listGlobalFiles: API.OperationMethod<
   ListGlobalFilesError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListGlobalFilesRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<MultipleFiles>,
+  input: __S(20, __c5, 0) as any as S.Schema<ListGlobalFilesRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<MultipleFiles>,
   errors: [],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -351,8 +382,8 @@ export const uploadFile: API.OperationMethod<
   UploadFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UploadFileRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<FileDetails>,
+  input: __S(24, __c6, 0) as any as S.Schema<UploadFileRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<FileDetails>,
   errors: [BadRequest, NotFound, Conflict, UnsupportedMediaType],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -369,8 +400,8 @@ export const uploadGlobalFile: API.OperationMethod<
   UploadGlobalFileError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UploadGlobalFileRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<FileDetails>,
+  input: __S(28, __c7, 0) as any as S.Schema<UploadGlobalFileRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<FileDetails>,
   errors: [BadRequest, UnsupportedMediaType],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -416,24 +447,34 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{sessionId}/files", code: 200 })),
-      ).annotate({ identifier: "ListFilesRequest" });
+          path: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/files/{path}", code: 200 })),
+      ).annotate({ identifier: "DownloadGlobalFileRequest" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12, __c3, 0));
+      return S.suspend(() =>
+        S.Struct({
+          sessionId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{sessionId}/files", code: 200 })),
+      ).annotate({ identifier: "ListFilesRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(16, __c4, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8, __c2, 0),
+          data: __S(12, __c3, 0),
         }),
       ).annotate({ identifier: "MultipleFiles" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -445,7 +486,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "MultipleFilesDataItem" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -453,7 +494,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListGlobalFilesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -472,7 +513,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UploadFileRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -483,7 +524,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "UploadGlobalFileRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -493,13 +534,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteAllFilesRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAllFilesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -512,7 +553,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteFileRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -522,7 +563,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteGlobalFileRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -532,7 +573,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DownloadArchiveRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -543,7 +584,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DownloadArchiveResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -552,16 +593,6 @@ function __c13(j: number): any {
           path: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{sessionId}/files/{path}", code: 200 })),
       ).annotate({ identifier: "DownloadFileRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/files/{path}", code: 200 })),
-      ).annotate({ identifier: "DownloadGlobalFileRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

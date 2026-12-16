@@ -1,5 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Verify Polar webhook deliveries -- hand-written.
  *
@@ -13,8 +11,11 @@ import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
  *
  * @see https://polar.sh/docs/integrate/webhooks/delivery
  */
+
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { PolarWebhookPayloadParseError, PolarWebhookSignatureError } from "./errors.ts";
 
 /** Polar's SDKs reject deliveries more than five minutes off the clock. */
@@ -70,7 +71,7 @@ const keysOf = (secret: string): Uint8Array[] => {
 export const verifyEvent = Effect.fn("Polar.Webhooks.verifyEvent")(function* (
   options: VerifyEventOptions,
 ) {
-  const secret = reveal(options.secret);
+  const secret = Redacted.value(options.secret);
   yield* StandardWebhooks.verify({
     payload: options.payload,
     headers: {

@@ -1,0 +1,14 @@
+{
+  "description": "Align realtime_kit#AppsPost with distilled cloudflare/realtime-kit postApp",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateKitApp/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

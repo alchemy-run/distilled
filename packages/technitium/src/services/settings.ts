@@ -264,7 +264,7 @@ export interface SetDnsSettingsRequest {
   webServiceReverseProxyAddresses?: string | undefined;
   webServiceUseSelfSignedTlsCertificate?: boolean | undefined;
   webServiceTlsCertificatePath?: string | undefined;
-  webServiceTlsCertificatePassword?: string | Redacted.Redacted<string> | undefined;
+  webServiceTlsCertificatePassword?: Redacted.Redacted<string> | undefined;
   webServiceRealIpHeader?: string | undefined;
   webServiceCspFrameAncestorsHeader?: string | undefined;
   enableEDnsClientSubnetSourceAddress?: boolean | undefined;
@@ -287,9 +287,9 @@ export interface SetDnsSettingsRequest {
   dnsOverQuicPort?: number | undefined;
   dnsReverseProxyNetworkACL?: string | undefined;
   dnsTlsCertificatePath?: string | undefined;
-  dnsTlsCertificatePassword?: string | Redacted.Redacted<string> | undefined;
+  dnsTlsCertificatePassword?: Redacted.Redacted<string> | undefined;
   dnsOverHttpRealIpHeader?: string | undefined;
-  tsigKeys?: string | Redacted.Redacted<string> | undefined;
+  tsigKeys?: Redacted.Redacted<string> | undefined;
   recursion?: SetDnsSettingsRequestRecursion | (string & {}) | undefined;
   recursionNetworkACL?: string | undefined;
   randomizeName?: boolean | undefined;
@@ -324,7 +324,7 @@ export interface SetDnsSettingsRequest {
   proxyAddress?: string | undefined;
   proxyPort?: string | undefined;
   proxyUsername?: string | undefined;
-  proxyPassword?: string | Redacted.Redacted<string> | undefined;
+  proxyPassword?: Redacted.Redacted<string> | undefined;
   proxyBypass?: string | undefined;
   forwarders?: string | undefined;
   forwarderProtocol?: SetDnsSettingsRequestForwarderProtocol | (string & {}) | undefined;

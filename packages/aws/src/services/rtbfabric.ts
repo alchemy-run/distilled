@@ -422,10 +422,10 @@ export type ProtocolList = Protocol[];
 export interface ListenerConfig {
   protocols: Protocol[];
 }
-export type Base64EncodedCertificateChain = string | redacted.Redacted<string>;
-export type CertificateAuthorityCertificates = (string | redacted.Redacted<string>)[];
+export type Base64EncodedCertificateChain = redacted.Redacted<string>;
+export type CertificateAuthorityCertificates = redacted.Redacted<string>[];
 export interface TrustStoreConfiguration {
-  certificateAuthorityCertificates: (string | redacted.Redacted<string>)[];
+  certificateAuthorityCertificates: redacted.Redacted<string>[];
 }
 export type AutoScalingGroupName = string;
 export type AutoScalingGroupNameList = string[];
@@ -453,7 +453,7 @@ export interface EksEndpointsConfiguration {
   endpointsResourceName: string;
   endpointsResourceNamespace: string;
   clusterApiServerEndpointUri: string;
-  clusterApiServerCaCertificateChain: string | redacted.Redacted<string>;
+  clusterApiServerCaCertificateChain: redacted.Redacted<string>;
   clusterName: string;
   roleArn: string;
 }

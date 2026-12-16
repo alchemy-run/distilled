@@ -104,7 +104,7 @@ export interface GetUserActiveExtensionsResponseDataComponentValue {
   /** The y-coordinate where the extension is placed. */
   y?: number | undefined;
 }
-/** A dictionary that contains the data for a video-component extension. The dictionary always contains the keys 1 and 2, one for each component slot. The following fields contain the component's data for each key. */
+/** A dictionary that contains the data for a video-component extension. The dictionary always contains the keys 1, 2, and 3, one for each component slot. The following fields contain the component's data for each key. */
 export type GetUserActiveExtensionsResponseDataComponentMap = {
   [key: string]: GetUserActiveExtensionsResponseDataComponentValue | undefined;
 };
@@ -114,7 +114,7 @@ export interface GetUserActiveExtensionsResponseData {
   panel?: GetUserActiveExtensionsResponseDataPanelMap | undefined;
   /** A dictionary that contains the data for a video-overlay extension. The dictionary always contains the key 1, for the single overlay slot. The following fields contain the overlay's data for that key. */
   overlay?: GetUserActiveExtensionsResponseDataOverlayMap | undefined;
-  /** A dictionary that contains the data for a video-component extension. The dictionary always contains the keys 1 and 2, one for each component slot. The following fields contain the component's data for each key. */
+  /** A dictionary that contains the data for a video-component extension. The dictionary always contains the keys 1, 2, and 3, one for each component slot. The following fields contain the component's data for each key. */
   component?: GetUserActiveExtensionsResponseDataComponentMap | undefined;
 }
 export interface GetUserActiveExtensionsResponse {

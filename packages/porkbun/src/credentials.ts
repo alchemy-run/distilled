@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Porkbun credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * current credentials on every request (the protocol resolves it per
  * request on the calling fiber).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

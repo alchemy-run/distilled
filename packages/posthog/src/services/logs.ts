@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LogsSeriesBandsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -50,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +70,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +95,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LogsAnomalyScanError | LogsSeriesBandsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type FilterLogicalOperator = "AND" | "OR";
@@ -535,17 +553,17 @@ export interface AlertScheduleRestriction {
   /** Blocked local time windows when the alert must not run. Overlapping or identical windows are merged when saved. At most five windows before normalization; empty array clears quiet hours. */
   blocked_windows?: AlertScheduleRestrictionBlockedWindowsList | undefined;
 }
-/** * `single` - Single * `by_result_labels` - By result labels */
-export type GroupingModeEnum = "single" | "by_result_labels";
-/** Result labels whose values make a group, such as service_name. Empty for mode single, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+/** * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
+export type GroupingModeEnum = "single" | "by_result_labels" | "by_all_result_labels";
+/** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
 export type LogsAlertGroupingKeysList = Array<string>;
 /** * `degrade_visible` - Degrade visible */
 export type OnOverflowEnum = "degrade_visible";
 /** How a logs alert splits its results into instances. */
 export interface LogsAlertGrouping {
-  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. * `single` - Single * `by_result_labels` - By result labels */
+  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. by_all_result_labels keeps one instance per distinct set of all of a result's labels, and only metrics alerts accept it. * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
   mode: GroupingModeEnum | (string & {});
-  /** Result labels whose values make a group, such as service_name. Empty for mode single, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+  /** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
   keys?: LogsAlertGroupingKeysList | undefined;
   /** Most instances the alert keeps at once. Groups past it are not tracked, and the last message says how many were left out. */
   max_instances?: number | undefined;
@@ -554,7 +572,7 @@ export interface LogsAlertGrouping {
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type CreateLogsAlertRequestLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type CreateLogsAlertRequestAnnotationsMap = { [key: string]: string | undefined };
 export interface CreateLogsAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -585,7 +603,7 @@ export interface CreateLogsAlertRequest {
   grouping?: LogsAlertGrouping | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
   labels?: CreateLogsAlertRequestLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: CreateLogsAlertRequestAnnotationsMap | undefined;
   /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
   send_resolved?: boolean | undefined;
@@ -616,7 +634,7 @@ export type LogsAlertDestinationTypeEnum = "slack" | "webhook" | "teams" | "page
 export type LogsAlertConfigurationDestinationTypesList = Array<LogsAlertDestinationTypeEnum>;
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type LogsAlertConfigurationLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type LogsAlertConfigurationAnnotationsMap = { [key: string]: string | undefined };
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type LogsAlertConfigurationManagedViaMap = { [key: string]: string | undefined };
@@ -696,7 +714,7 @@ export interface LogsAlertConfiguration {
   grouping?: LogsAlertGrouping | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
   labels?: LogsAlertConfigurationLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: LogsAlertConfigurationAnnotationsMap | undefined;
   /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
   send_resolved?: boolean | undefined;
@@ -2364,7 +2382,7 @@ export type LogsAlertConfigurationDetailStateTimelineList = Array<LogsAlertState
 export type LogsAlertConfigurationDetailDestinationTypesList = Array<LogsAlertDestinationTypeEnum>;
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type LogsAlertConfigurationDetailLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type LogsAlertConfigurationDetailAnnotationsMap = { [key: string]: string | undefined };
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type LogsAlertConfigurationDetailManagedViaMap = { [key: string]: string | undefined };
@@ -2444,7 +2462,7 @@ export interface LogsAlertConfigurationDetail {
   grouping?: LogsAlertGrouping | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
   labels?: LogsAlertConfigurationDetailLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: LogsAlertConfigurationDetailAnnotationsMap | undefined;
   /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
   send_resolved?: boolean | undefined;
@@ -2782,7 +2800,7 @@ export interface LogsViewsDestroyRequest {
 export interface LogsViewsDestroyResponse {}
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type UpdateLogsAlertRequestLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type UpdateLogsAlertRequestAnnotationsMap = { [key: string]: string | undefined };
 export interface UpdateLogsAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2815,14 +2833,14 @@ export interface UpdateLogsAlertRequest {
   grouping?: LogsAlertGrouping | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
   labels?: UpdateLogsAlertRequestLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: UpdateLogsAlertRequestAnnotationsMap | undefined;
   /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
   send_resolved?: boolean | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
 export type UpdateLogsAlertsPartialRequestLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
 export type UpdateLogsAlertsPartialRequestAnnotationsMap = { [key: string]: string | undefined };
 export interface UpdateLogsAlertsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2855,7 +2873,7 @@ export interface UpdateLogsAlertsPartialRequest {
   grouping?: LogsAlertGrouping | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. Alert routes match on labels to send the alert to shared receivers. Only an alert the alerts platform evaluates can have labels. Any other alert reads as empty and rejects a value. Omit it on update to keep the current labels. A value replaces all of them. */
   labels?: UpdateLogsAlertsPartialRequestLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. Notifications show annotations. Only an alert the alerts platform evaluates can have annotations. Any other alert reads as empty and rejects a value. Omit it on update to keep the current annotations. A value replaces all of them. */
   annotations?: UpdateLogsAlertsPartialRequestAnnotationsMap | undefined;
   /** Whether the alert's destinations get a message when the alert resolves. Incident destinations such as PagerDuty always get the resolve, so their incidents close. Only an alert the alerts platform evaluates can turn it off. Any other alert reads as true and rejects false. Omit it on update to keep the current value. */
   send_resolved?: boolean | undefined;
@@ -3050,7 +3068,7 @@ export const createLogsAlert: API.OperationMethod<
 }));
 
 export type CreateLogsAlertsDestinationError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Create a notification destination for this alert. One HogFunction is created per alert event kind (firing, resolved, ...) atomically. A PagerDuty destination gets the incident opened and incident closed kinds instead. They follow every start and end of a firing, cooldown included, so each incident it opens is resolved. */
+/** Create a notification destination for this alert. The returned `id` identifies the destination; delete it by passing that `id` in `destination_ids`. The alerts platform sends the destination's message itself, so `hog_function_ids` is empty until someone customizes the message. A PagerDuty destination opens an incident when the alert starts firing and resolves it when the firing ends, cooldown included. Terraform providers older than 1.0.32 get a 400 with code `terraform_provider_upgrade_required` and nothing is created. */
 export const createLogsAlertsDestination: API.OperationMethod<
   CreateLogsAlertsDestinationRequest,
   LogsAlertCreatedDestinationResponse,

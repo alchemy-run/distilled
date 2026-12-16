@@ -1,4 +1,3 @@
-import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * A Prisma bucket's S3-compatible API with the credentials this SDK already
  * holds. `@distilled.cloud/prisma/management` re-exports it.
@@ -21,6 +20,8 @@ import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
  * }).pipe(Effect.provide(Management.layerS3({ bucketId })));
  * ```
  */
+
+import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 import type * as S3Credentials from "@distilled.cloud/s3/Credentials";
 import type * as S3Endpoint from "@distilled.cloud/s3/Endpoint";
 import * as Context from "effect/Context";
@@ -28,7 +29,6 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
-import * as Redacted from "effect/Redacted";
 import type { Credentials } from "./credentials.ts";
 
 /** The bucket key for the S3 API could not be created. */
@@ -50,9 +50,6 @@ export interface LayerS3Options {
   /** The access the bucket key grants. Default: `"read_write"`. */
   readonly role?: "read" | "read_write";
 }
-
-const reveal = (value: string | Redacted.Redacted<string>) =>
-  Redacted.isRedacted(value) ? value : Redacted.make(value);
 
 /**
  * `@distilled.cloud/s3`'s `Credentials` and `Endpoint`, and the bucket's
@@ -105,8 +102,8 @@ export const layerS3 = (
           ),
       );
       const keys: S3Credentials.ResolvedCredentials = {
-        accessKeyId: reveal(key.accessKeyId),
-        secretAccessKey: reveal(key.secretAccessKey),
+        accessKeyId: key.accessKeyId,
+        secretAccessKey: key.secretAccessKey,
         sessionToken: undefined,
         region: "auto",
       };

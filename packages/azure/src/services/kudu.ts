@@ -42,7 +42,12 @@ export class KuduDeploymentInProgress
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The deployment service could not write the package to the app's deployment storage (HTTP 400 `{"error":"BlobUploadFailedException: ... 403 (This request is not authorized to perform this operation using this permission.)"}`). A new app's identity is granted its storage role first, and the grant takes minutes to propagate; retry until it does. */
 export class KuduDeploymentStorageForbidden
@@ -56,7 +61,12 @@ export class KuduDeploymentStorageForbidden
       },
     ).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/error": { includes: "BlobUploadFailedException" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeployArtifactRequest {
   /** The site's SCM host: the default host name with `scm` after the first label (`my-app.scm.azurewebsites.net`, `my-app-abc123.scm.eastus-01.azurewebsites.net`). */

@@ -47,7 +47,13 @@ export class InteractionsEndpointUnverified
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidFormBody
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +64,13 @@ export class InvalidFormBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, code: 50035 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MissingPermissions
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +81,13 @@ export class MissingPermissions
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,12 +98,18 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddGroupDmUserRequest {
   channel_id: string;
   user_id: string;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   nick?: string | null | undefined;
 }
 export type ChannelTypes = 1 | 3 | 0 | 2 | 4 | 5 | 10 | 11 | 12 | 13 | 14 | 15;
@@ -195,7 +219,7 @@ export interface AddGuildMemberRequest {
   roles?: AddGuildMemberRequestRolesList | null | undefined;
   mute?: boolean | null | undefined;
   deaf?: boolean | null | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   flags?: number | null | undefined;
 }
 /** array of role object ids */
@@ -284,11 +308,11 @@ export interface BotPartnerSdkTokenRequest {
 export type ProvisionalTokenResponseScopesList = Array<string>;
 export interface ProvisionalTokenResponse {
   token_type: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope: string;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  id_token: Redacted.Redacted<string>;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   scopes?: ProvisionalTokenResponseScopesList | null | undefined;
   expires_at_s?: number | null | undefined;
 }
@@ -1816,7 +1840,7 @@ export interface CreateDeprecatedPinRequest {
   message_id: string;
 }
 export interface CreateDeprecatedPinResponse {}
-export type CreateDmRequestAccessTokensList = Array<string | Redacted.Redacted<string>>;
+export type CreateDmRequestAccessTokensList = Array<Redacted.Redacted<string>>;
 export type CreateDmRequestNicksMap = { [key: string]: string | null | undefined };
 export interface CreateDmRequest {
   recipient_id?: string | null | undefined;
@@ -2975,7 +2999,7 @@ export type CreateInteractionResponseRequestBody =
   | UpdateMessageInteractionCallbackRequest;
 export interface CreateInteractionResponseRequest {
   interaction_id: string;
-  interaction_token: string | Redacted.Redacted<string>;
+  interaction_token: Redacted.Redacted<string>;
   with_response?: boolean | undefined;
   body: CreateInteractionResponseRequestBody;
 }
@@ -3924,7 +3948,7 @@ export interface CreateOrJoinLobbyRequest {
   idle_timeout_seconds?: number | null | undefined;
   lobby_metadata?: CreateOrJoinLobbyRequestLobbyMetadataMap | null | undefined;
   member_metadata?: CreateOrJoinLobbyRequestMemberMetadataMap | null | undefined;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   flags?: CreateOrJoinLobbyRequestFlags | (number & {}) | null | undefined;
   name?: string | null | undefined;
 }
@@ -4042,7 +4066,7 @@ export interface GuildIncomingWebhookResponse {
   name: string;
   type: WebhookTypes;
   user?: UserResponse | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
 }
 export interface CrosspostMessageRequest {
@@ -4190,7 +4214,7 @@ export interface DeleteMyMessageReactionRequest {
 export interface DeleteMyMessageReactionResponse {}
 export interface DeleteOriginalWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   thread_id?: string | undefined;
 }
 export interface DeleteOriginalWebhookMessageResponse {}
@@ -4221,12 +4245,12 @@ export interface DeleteWebhookRequest {
 export interface DeleteWebhookResponse {}
 export interface DeleteWebhookByTokenRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
 }
 export interface DeleteWebhookByTokenResponse {}
 export interface DeleteWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   message_id: string;
   thread_id?: string | undefined;
 }
@@ -4336,7 +4360,7 @@ export interface GithubDiscussion {
 }
 export interface ExecuteGithubCompatibleWebhookRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   wait?: boolean | undefined;
   thread_id?: string | undefined;
   action?: string | null | undefined;
@@ -4386,7 +4410,7 @@ export interface WebhookSlackEmbed {
 export type ExecuteSlackCompatibleWebhookRequestAttachmentsList = Array<WebhookSlackEmbed>;
 export interface ExecuteSlackCompatibleWebhookRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   wait?: boolean | undefined;
   thread_id?: string | undefined;
   text?: string | null | undefined;
@@ -4448,7 +4472,7 @@ export type ExecuteWebhookRequestBody =
   | IncomingWebhookUpdateRequestPartial;
 export interface ExecuteWebhookRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   wait?: boolean | undefined;
   thread_id?: string | undefined;
   with_components?: boolean | undefined;
@@ -5380,7 +5404,7 @@ export interface OAuth2GetOpenIDConnectUserInfoResponse {
 }
 export interface GetOriginalWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   thread_id?: string | undefined;
 }
 export interface GetPublicKeysRequest {}
@@ -5511,7 +5535,7 @@ export type GetWebhookResponseBody =
 export type GetWebhookResponse = GetWebhookResponseBody;
 export interface GetWebhookByTokenRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
 }
 export type GetWebhookByTokenResponseBody =
   | ApplicationIncomingWebhookResponse
@@ -5520,7 +5544,7 @@ export type GetWebhookByTokenResponseBody =
 export type GetWebhookByTokenResponse = GetWebhookByTokenResponseBody;
 export interface GetWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   message_id: string;
   thread_id?: string | undefined;
 }
@@ -6108,14 +6132,14 @@ export type ApplicationIdentityProviderAuthType =
   | "PLAYSTATION_NETWORK_ID_TOKEN";
 export interface PartnerSdkTokenRequest {
   client_id: string;
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
-  external_auth_token: string | Redacted.Redacted<string>;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
+  external_auth_token: Redacted.Redacted<string>;
   external_auth_type: ApplicationIdentityProviderAuthType | (string & {});
 }
 export interface PartnerSdkUnmergeProvisionalAccountRequest {
   client_id: string;
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
-  external_auth_token: string | Redacted.Redacted<string>;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
+  external_auth_token: Redacted.Redacted<string>;
   external_auth_type: ApplicationIdentityProviderAuthType | (string & {});
 }
 export interface PartnerSdkUnmergeProvisionalAccountResponse {}
@@ -7093,7 +7117,7 @@ export type UpdateOriginalWebhookMessageRequestComponentsList =
 export type UpdateOriginalWebhookMessageRequestAttachmentsList = Array<MessageAttachmentRequest>;
 export interface UpdateOriginalWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   thread_id?: string | undefined;
   with_components?: boolean | undefined;
   content?: string | null | undefined;
@@ -7156,7 +7180,7 @@ export type UpdateWebhookResponseBody =
 export type UpdateWebhookResponse = UpdateWebhookResponseBody;
 export interface UpdateWebhookByTokenRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   name?: string | undefined;
   avatar?: string | null | undefined;
 }
@@ -7167,7 +7191,7 @@ export type UpdateWebhookByTokenResponseBody =
 export type UpdateWebhookByTokenResponse = UpdateWebhookByTokenResponseBody;
 export interface UpdateWebhookMessageRequest {
   webhook_id: string;
-  webhook_token: string | Redacted.Redacted<string>;
+  webhook_token: Redacted.Redacted<string>;
   message_id: string;
   thread_id?: string | undefined;
   with_components?: boolean | undefined;

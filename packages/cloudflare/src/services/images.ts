@@ -46,7 +46,13 @@ export class ImageAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ImageNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +63,13 @@ export class ImageNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ImagesAccessNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +80,13 @@ export class ImagesAccessNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidUploadFormat
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +97,13 @@ export class InvalidUploadFormat
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5415 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KeyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -90,7 +114,13 @@ export class KeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VariantAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -101,7 +131,13 @@ export class VariantAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VariantNameNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -112,7 +148,13 @@ export class VariantNameNotAllowed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VariantNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -123,17 +165,109 @@ export class VariantNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5401 }, { status: 404, message: { includes: "not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export interface CreateV1Request {
+export interface AbortImportRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** An optional custom unique identifier for your image. */
-  id?: string | undefined;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
+}
+/** How to handle objects that already exist at the destination. */
+export type SourcingkitConflictBehaviour = "skip" | "overwrite";
+/** A MIME type that can be excluded from migration. */
+export type SourcingkitAcceptableContentType =
+  | "image/jpeg"
+  | "image/png"
+  | "image/webp"
+  | "image/gif"
+  | "image/avif"
+  | "image/heic"
+  | "image/svg+xml";
+/** Content types to skip during migration. */
+export type AbortImportResponseExcludedContentTypes = Array<SourcingkitAcceptableContentType>;
+/** Current status of the migration. */
+export type SourcingkitMigrationStatus = "pending" | "processing" | "success" | "error" | "aborted";
+export interface AbortImportResponse {
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | null | undefined;
+  createdAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: AbortImportResponseExcludedContentTypes | null | undefined;
+  /** Migration unique identifier. */
+  id?: string | null | undefined;
+  /** Alias for pathPrefix (deprecated). */
+  imagesPathPrefix?: string | null | undefined;
+  /** Whether logging was stopped due to excessive log volume. */
+  logStopped?: boolean | null | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | null | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | null | undefined;
+  /** The source this migration imports from. */
+  sourceId?: string | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
+}
+export interface CheckImportSourceRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  sourceId: string;
+}
+/** Whether the connectivity check succeeded. */
+export type CheckImportSourceResponseConnectivityStatus = "ok" | "error";
+export interface CheckImportSourceResponse {
+  /** Machine-readable error code if connectivity failed. */
+  code?: string | null | undefined;
+  /** Whether the connectivity check succeeded. */
+  connectivityStatus?: CheckImportSourceResponseConnectivityStatus | null | undefined;
+  /** Human-readable error description if connectivity failed. */
+  reason?: string | null | undefined;
+}
+/** The cloud storage vendor of the source bucket. */
+export type SourcingkitVendor = "s3" | "r2";
+export interface CheckImportSourcePreRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Account identifier for the bucket (required for R2 vendor). */
+  account?: string | undefined;
+  /** The name of the storage bucket. */
+  bucket: string;
+  /** The region hint for the bucket (S3 only). */
+  region?: string | null | undefined;
+  /** Storage credentials for accessing the bucket. */
+  secret: unknown;
+  /** The cloud storage vendor of the source bucket. */
+  vendor: SourcingkitVendor | (string & {});
+}
+/** Whether the connectivity check succeeded. */
+export type CheckImportSourcePreResponseConnectivityStatus = "ok" | "error";
+export interface CheckImportSourcePreResponse {
+  /** Machine-readable error code if connectivity failed. */
+  code?: string | null | undefined;
+  /** Whether the connectivity check succeeded. */
+  connectivityStatus?: CheckImportSourcePreResponseConnectivityStatus | null | undefined;
+  /** Human-readable error description if connectivity failed. */
+  reason?: string | null | undefined;
+}
+export interface CreateImageRequest {
+  /** Account identifier tag. */
+  accountId: string;
   /** Can set the creator field with an internal user ID. */
   creator?: string | undefined;
   /** An image binary data. Only needed when type is uploading a file. */
-  file?: unknown | undefined;
+  file?: string | File | Blob | undefined;
+  /** An optional custom unique identifier for your image. */
+  id?: string | undefined;
   /** User modifiable key-value store. Can use used for keeping references to another system of record for managing images. */
   metadata?: unknown | undefined;
   /** Indicates whether the image requires a signature token for the access. */
@@ -141,15 +275,15 @@ export interface CreateV1Request {
   /** A URL to fetch an image from origin. Only needed when type is uploading from a URL. */
   url?: string | undefined;
 }
-export type V1CreateResponseVariantsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateV1Response {
-  /** Image unique identifier. */
-  id?: string | null | undefined;
+/** Object specifying available variants for an image. */
+export type ImageVariants = Array<string>;
+export interface CreateImageResponse {
   /** Can set the creator field with an internal user ID. */
   creator?: string | null | undefined;
   /** Image file name. */
   filename?: string | null | undefined;
+  /** Image unique identifier. */
+  id?: string | null | undefined;
   /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
   meta?: unknown | null | undefined;
   /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
@@ -157,305 +291,193 @@ export interface CreateV1Response {
   /** When the media item was uploaded. */
   uploaded?: string | null | undefined;
   /** Object specifying available variants for an image. */
-  variants?: V1CreateResponseVariantsList | null | undefined;
+  variants?: ImageVariants | null | undefined;
 }
-export type V1VariantsCreateRequestOptionsFit = "scale-down" | "contain" | "cover" | "crop" | "pad";
-export type V1VariantsCreateRequestOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsCreateRequestOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsCreateRequestOptionsFit | (string & {});
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsCreateRequestOptionsMetadata | (string & {});
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface CreateV1VariantRequest {
+/** Content types to skip during migration. */
+export type CreateImportRequestExcludedContentTypes = Array<
+  SourcingkitAcceptableContentType | (string & {})
+>;
+export interface CreateImportRequest {
   /** Account identifier tag. */
   accountId: string;
-  id: string;
-  /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsCreateRequestOptions;
-  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
-  neverRequireSignedURLs?: boolean | undefined;
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | (string & {}) | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: CreateImportRequestExcludedContentTypes | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | undefined;
+  /** The identifier of the source to migrate from. */
+  sourceId: string;
 }
-export type V1VariantsCreateResponseVariantOptionsFit =
-  | "scale-down"
-  | "contain"
-  | "cover"
-  | "crop"
-  | "pad";
-export type V1VariantsCreateResponseVariantOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsCreateResponseVariantOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsCreateResponseVariantOptionsFit;
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsCreateResponseVariantOptionsMetadata;
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface V1VariantsCreateResponseVariant {
-  id: string;
-  /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsCreateResponseVariantOptions;
-  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
-  neverRequireSignedURLs?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateV1VariantResponse {
-  variant?: V1VariantsCreateResponseVariant | null | undefined;
-}
-export interface CreateV2DirectUploadRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** Optional Image Custom ID. Up to 1024 chars. Can include any number of subpaths, and utf8 characters. Cannot start nor end with a / (forward slash). Cannot be a UUID. */
-  id?: string | undefined;
-  /** Can set the creator field with an internal user ID. */
-  creator?: string | undefined;
-  /** The date after which the upload will not be accepted. Minimum: Now + 2 minutes. Maximum: Now + 6 hours. */
-  expiry?: string | undefined;
-  /** User modifiable key-value store. Can be used for keeping references to another system of record, for managing images. */
-  metadata?: unknown | undefined;
-  /** Indicates whether the image requires a signature token to be accessed. */
-  requireSignedURLs?: boolean | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateV2DirectUploadResponse {
-  /** Image unique identifier. */
+/** Content types to skip during migration. */
+export type CreateImportResponseExcludedContentTypes = Array<SourcingkitAcceptableContentType>;
+export interface CreateImportResponse {
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | null | undefined;
+  createdAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: CreateImportResponseExcludedContentTypes | null | undefined;
+  /** Migration unique identifier. */
   id?: string | null | undefined;
-  /** The URL the unauthenticated upload can be performed to using a single HTTP POST (multipart/form-data) request. */
-  uploadURL?: string | null | undefined;
+  /** Alias for pathPrefix (deprecated). */
+  imagesPathPrefix?: string | null | undefined;
+  /** Whether logging was stopped due to excessive log volume. */
+  logStopped?: boolean | null | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | null | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | null | undefined;
+  /** The source this migration imports from. */
+  sourceId?: string | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
 }
-export interface DeleteV1Request {
+export interface CreateImportSourceRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** Image unique identifier. */
-  imageId: string;
+  /** Account identifier for the bucket (required for R2 vendor). */
+  account?: string | undefined;
+  /** The name of the storage bucket. */
+  bucket: string;
+  /** A human-readable name for the source. */
+  name: string;
+  /** Storage credentials for accessing the bucket. Shape depends on vendor. */
+  secret: unknown;
+  /** The cloud storage vendor of the source bucket. */
+  vendor: SourcingkitVendor | (string & {});
 }
-export type DeleteV1Response = unknown;
-export interface DeleteV1KeyRequest {
+export interface CreateImportSourceResponse {
+  /** The name of the storage bucket. */
+  bucket?: string | null | undefined;
+  /** When the source was created. */
+  createdAt?: string | null | undefined;
+  /** Source unique identifier. */
+  id?: string | null | undefined;
+  /** A human-readable name for the source. */
+  name?: string | null | undefined;
+  /** The region of the storage bucket (S3 sources only). */
+  region?: string | null | undefined;
+  /** When the source was last updated. */
+  updatedAt?: string | null | undefined;
+  /** The cloud storage vendor of the source bucket. */
+  vendor?: SourcingkitVendor | null | undefined;
+}
+export interface CreateKeyRequest {
   /** Account identifier tag. */
   accountId: string;
   signingKeyName: string;
 }
-export interface V1KeysDeleteResponseKeysItem {
+export interface ImageKeys {
   /** Key name. */
   name?: string | null | undefined;
   /** Key value. */
   value?: string | null | undefined;
 }
-export type V1KeysDeleteResponseKeysList = Array<V1KeysDeleteResponseKeysItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DeleteV1KeyResponse {
-  keys?: V1KeysDeleteResponseKeysList | null | undefined;
+export type CreateKeyResponseKeys = Array<ImageKeys>;
+export interface CreateKeyResponse {
+  keys?: CreateKeyResponseKeys | null | undefined;
 }
-export interface DeleteV1VariantRequest {
+export interface CreateV1DirectUploadRequest {
   /** Account identifier tag. */
   accountId: string;
-  variantId: string;
+  /** The date after which the upload will not be accepted. Minimum: Now + 2 minutes. Maximum: Now + 6 hours. */
+  expiry?: string | undefined;
 }
-export type DeleteV1VariantResponse = unknown;
-export interface GetV1Request {
+export interface CreateV1DirectUploadResponse {
+  /** Image unique identifier. */
+  id?: string | null | undefined;
+  /** The URL the unauthenticated upload can be performed to using a single HTTP POST (multipart/form-data) request. */
+  uploadURL?: string | null | undefined;
+}
+/** The fit property describes how the width and height dimensions should be interpreted. */
+export type ImageVariantFit = "scale-down" | "contain" | "cover" | "crop" | "pad";
+/** What EXIF data should be preserved in the output image. */
+export type ImageVariantSchemasMetadata = "keep" | "copyright" | "none";
+/** Allows you to define image resizing sizes for different use cases. */
+export interface ImageVariantOptions {
+  /** The fit property describes how the width and height dimensions should be interpreted. */
+  fit: ImageVariantFit | (string & {});
+  /** Maximum height in image pixels. */
+  height: number;
+  /** What EXIF data should be preserved in the output image. */
+  metadata: ImageVariantSchemasMetadata | (string & {});
+  /** Maximum width in image pixels. */
+  width: number;
+}
+export interface CreateVariantRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  id: string;
+  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
+  neverRequireSignedURLs?: boolean | undefined;
+  /** Allows you to define image resizing sizes for different use cases. */
+  options: ImageVariantOptions;
+}
+export interface ImageVariantDefinition {
+  id: string;
+  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
+  neverRequireSignedURLs?: boolean | null | undefined;
+  /** Allows you to define image resizing sizes for different use cases. */
+  options: ImageVariantOptions;
+}
+export interface CreateVariantResponse {
+  variant?: ImageVariantDefinition | null | undefined;
+}
+export interface DeleteImageRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Image unique identifier. */
   imageId: string;
 }
-export type V1GetResponseVariantsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetV1Response {
-  /** Image unique identifier. */
-  id?: string | null | undefined;
-  /** Can set the creator field with an internal user ID. */
-  creator?: string | null | undefined;
-  /** Image file name. */
-  filename?: string | null | undefined;
-  /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
-  meta?: unknown | null | undefined;
-  /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** When the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** Object specifying available variants for an image. */
-  variants?: V1GetResponseVariantsList | null | undefined;
-}
-export interface GetV1BlobRequest {
+export type DeleteImageResponse = unknown;
+export interface DeleteImportRequest {
   /** Account identifier tag. */
   accountId: string;
-  /** Image unique identifier. */
-  imageId: string;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
 }
-export interface GetV1BlobResponse {}
-export interface GetV1StatRequest {
+export type DeleteImportResponse = unknown;
+export interface DeleteImportSourceRequest {
   /** Account identifier tag. */
   accountId: string;
+  /** Sourcing kit resource identifier. */
+  sourceId: string;
 }
-export interface V1StatsGetResponseCount {
-  /** Cloudflare Images allowed usage. */
-  allowed?: number | null | undefined;
-  /** Cloudflare Images current usage. */
-  current?: number | null | undefined;
+export type DeleteImportSourceResponse = unknown;
+export interface DeleteKeyRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  signingKeyName: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetV1StatResponse {
-  count?: V1StatsGetResponseCount | null | undefined;
+export type DeleteKeyResponseKeys = Array<ImageKeys>;
+export interface DeleteKeyResponse {
+  keys?: DeleteKeyResponseKeys | null | undefined;
 }
-export interface GetV1VariantRequest {
+export interface DeleteVariantRequest {
   /** Account identifier tag. */
   accountId: string;
   variantId: string;
 }
-export type V1VariantsGetResponseVariantOptionsFit =
-  | "scale-down"
-  | "contain"
-  | "cover"
-  | "crop"
-  | "pad";
-export type V1VariantsGetResponseVariantOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsGetResponseVariantOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsGetResponseVariantOptionsFit;
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsGetResponseVariantOptionsMetadata;
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface V1VariantsGetResponseVariant {
-  id: string;
-  /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsGetResponseVariantOptions;
-  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
-  neverRequireSignedURLs?: boolean | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetV1VariantResponse {
-  variant?: V1VariantsGetResponseVariant | null | undefined;
-}
-export interface ListV1KeysRequest {
+export type DeleteVariantResponse = unknown;
+export interface EditConfigRequest {
   /** Account identifier tag. */
   accountId: string;
+  /** Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested. */
+  flexibleVariants?: boolean | undefined;
+  /** Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery. */
+  preserveContentCredentials?: boolean | undefined;
 }
-export type V1KeysListResponseKeysItem = V1KeysDeleteResponseKeysItem;
-export type V1KeysListResponseKeysList = Array<V1KeysDeleteResponseKeysItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListV1KeysResponse {
-  keys?: V1KeysListResponseKeysList | null | undefined;
+export interface EditConfigResponse {
+  /** Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested. */
+  flexibleVariants?: boolean | null | undefined;
+  /** Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery. */
+  preserveContentCredentials?: boolean | null | undefined;
 }
-export interface ListV1sRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set */
-  creator?: string | undefined;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Number of items per page. */
-  perPage?: number | undefined;
-}
-export type V1ListResponseImagesItemVariantsList = Array<string>;
-export interface V1ListResponseImagesItem {
-  /** Image unique identifier. */
-  id?: string | null | undefined;
-  /** Can set the creator field with an internal user ID. */
-  creator?: string | null | undefined;
-  /** Image file name. */
-  filename?: string | null | undefined;
-  /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
-  meta?: unknown | null | undefined;
-  /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** When the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** Object specifying available variants for an image. */
-  variants?: V1ListResponseImagesItemVariantsList | null | undefined;
-}
-export type V1ListResponseImagesList = Array<V1ListResponseImagesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListV1sResponse {
-  images?: V1ListResponseImagesList | null | undefined;
-}
-export interface ListV1VariantsRequest {
-  /** Account identifier tag. */
-  accountId: string;
-}
-export type V1VariantsListResponseVariantsHeroOptionsFit =
-  | "scale-down"
-  | "contain"
-  | "cover"
-  | "crop"
-  | "pad";
-export type V1VariantsListResponseVariantsHeroOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsListResponseVariantsHeroOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsListResponseVariantsHeroOptionsFit;
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsListResponseVariantsHeroOptionsMetadata;
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface V1VariantsListResponseVariantsHero {
-  id: string;
-  /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsListResponseVariantsHeroOptions;
-  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
-  neverRequireSignedURLs?: boolean | null | undefined;
-}
-export interface V1VariantsListResponseVariants {
-  hero?: V1VariantsListResponseVariantsHero | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListV1VariantsResponse {
-  variants?: V1VariantsListResponseVariants | null | undefined;
-}
-export interface V2ListRequestMeta {
-  /** Optional metadata filter(s). Multiple filters can be combined with AND logic. */
-  ltFieldGtLtOperatorGt__?: string | undefined;
-}
-export type V2ListRequestSortOrder = "asc" | "desc";
-export interface ListV2sRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** Continuation token to fetch next page. Passed as a query param when requesting List V2 api endpoint. */
-  continuationToken?: string | undefined;
-  /** Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set */
-  creator?: string | undefined;
-  meta?: V2ListRequestMeta | undefined;
-  /** Number of items per page */
-  perPage?: number | undefined;
-  /** Sorting order by upload time */
-  sortOrder?: V2ListRequestSortOrder | (string & {}) | undefined;
-}
-export type V2ListResponseImagesItemVariantsList = Array<string>;
-export interface V2ListResponseImagesItem {
-  /** Image unique identifier. */
-  id?: string | null | undefined;
-  /** Can set the creator field with an internal user ID. */
-  creator?: string | null | undefined;
-  /** Image file name. */
-  filename?: string | null | undefined;
-  /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
-  meta?: unknown | null | undefined;
-  /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
-  requireSignedURLs?: boolean | null | undefined;
-  /** When the media item was uploaded. */
-  uploaded?: string | null | undefined;
-  /** Object specifying available variants for an image. */
-  variants?: V2ListResponseImagesItemVariantsList | null | undefined;
-}
-export type V2ListResponseImagesList = Array<V2ListResponseImagesItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ListV2sResponse {
-  /** Continuation token to fetch next page. Passed as a query param when requesting List V2 api endpoint. */
-  continuationToken?: string | null | undefined;
-  images?: V2ListResponseImagesList | null | undefined;
-}
-export interface PatchV1Request {
+export interface EditImageRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Image unique identifier. */
@@ -467,15 +489,13 @@ export interface PatchV1Request {
   /** Indicates whether the image can be accessed using only its UID. If set to `true`, a signed token needs to be generated with a signing key to view the image. Returns a new UID on a change. No change if not specified. */
   requireSignedURLs?: boolean | undefined;
 }
-export type V1EditResponseVariantsList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchV1Response {
-  /** Image unique identifier. */
-  id?: string | null | undefined;
+export interface EditImageResponse {
   /** Can set the creator field with an internal user ID. */
   creator?: string | null | undefined;
   /** Image file name. */
   filename?: string | null | undefined;
+  /** Image unique identifier. */
+  id?: string | null | undefined;
   /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
   meta?: unknown | null | undefined;
   /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
@@ -483,392 +503,1375 @@ export interface PatchV1Response {
   /** When the media item was uploaded. */
   uploaded?: string | null | undefined;
   /** Object specifying available variants for an image. */
-  variants?: V1EditResponseVariantsList | null | undefined;
+  variants?: ImageVariants | null | undefined;
 }
-export type V1VariantsEditRequestOptionsFit = "scale-down" | "contain" | "cover" | "crop" | "pad";
-export type V1VariantsEditRequestOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsEditRequestOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsEditRequestOptionsFit | (string & {});
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsEditRequestOptionsMetadata | (string & {});
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface PatchV1VariantRequest {
+export interface EditVariantRequest {
   /** Account identifier tag. */
   accountId: string;
   variantId: string;
-  /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsEditRequestOptions;
   /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
   neverRequireSignedURLs?: boolean | undefined;
-}
-export type V1VariantsEditResponseVariantOptionsFit =
-  | "scale-down"
-  | "contain"
-  | "cover"
-  | "crop"
-  | "pad";
-export type V1VariantsEditResponseVariantOptionsMetadata = "keep" | "copyright" | "none";
-export interface V1VariantsEditResponseVariantOptions {
-  /** The fit property describes how the width and height dimensions should be interpreted. */
-  fit: V1VariantsEditResponseVariantOptionsFit;
-  /** Maximum height in image pixels. */
-  height: number;
-  /** What EXIF data should be preserved in the output image. */
-  metadata: V1VariantsEditResponseVariantOptionsMetadata;
-  /** Maximum width in image pixels. */
-  width: number;
-}
-export interface V1VariantsEditResponseVariant {
-  id: string;
   /** Allows you to define image resizing sizes for different use cases. */
-  options: V1VariantsEditResponseVariantOptions;
-  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
-  neverRequireSignedURLs?: boolean | null | undefined;
+  options: ImageVariantOptions;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchV1VariantResponse {
-  variant?: V1VariantsEditResponseVariant | null | undefined;
+export interface EditVariantResponse {
+  variant?: ImageVariantDefinition | null | undefined;
 }
-export interface PutV1KeyRequest {
+export interface GetConfigRequest {
   /** Account identifier tag. */
   accountId: string;
-  signingKeyName: string;
 }
-export type V1KeysUpdateResponseKeysItem = V1KeysDeleteResponseKeysItem;
-export type V1KeysUpdateResponseKeysList = Array<V1KeysDeleteResponseKeysItem>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PutV1KeyResponse {
-  keys?: V1KeysUpdateResponseKeysList | null | undefined;
+export interface GetConfigResponse {
+  /** Whether flexible variants are enabled. When `true`, hosted images can be transformed with options in the URL (for example `https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/w=400,sharpen=3`) instead of only through named variants. When `false` or absent, only named variants can be requested. */
+  flexibleVariants?: boolean | null | undefined;
+  /** Retain C2PA provenance metadata on images delivered from hosted Cloudflare Images. When enabled, Cloudflare keeps any existing Content Credentials in the source image and cryptographically signs the transformations it applies during delivery. */
+  preserveContentCredentials?: boolean | null | undefined;
 }
-export type CreateV1Error = ImagesAccessNotEnabled | CloudflareOpError;
-/** Upload an image to CF Images. Images up to 10 Megabytes can be uploaded using a single HTTP POST (multipart/form-data) request by sending an image file or passing a URL accessible to the API. */
-export const createV1: API.OperationMethod<
-  CreateV1Request,
-  CreateV1Response,
-  CreateV1Error,
+export interface GetFlowRequest {
+  /** Zone identifier. */
+  zoneId: string;
+}
+export type GetFlowResponseFlowFastlyProvider = "fastly";
+export type GetFlowResponseFlowFastlyType = "provider";
+export interface GetFlowResponseFlowFastly {
+  enabled: boolean;
+  provider: GetFlowResponseFlowFastlyProvider;
+  type: GetFlowResponseFlowFastlyType;
+  version: number;
+}
+export interface GetFlowResponseFlowCustomTransformation {
+  key: string;
+  value: string;
+}
+export type GetFlowResponseFlowCustomTransformations =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type GetFlowResponseFlowCustomTriggerAndTrigger = { [key: string]: unknown | undefined };
+export type GetFlowResponseFlowCustomTriggerAndTriggers =
+  Array<GetFlowResponseFlowCustomTriggerAndTrigger>;
+export type GetFlowResponseFlowCustomTriggerAndType = "and";
+export interface GetFlowResponseFlowCustomTriggerAnd {
+  triggers: GetFlowResponseFlowCustomTriggerAndTriggers;
+  type: GetFlowResponseFlowCustomTriggerAndType;
+}
+export type GetFlowResponseFlowCustomTriggerOrTrigger = { [key: string]: unknown | undefined };
+export type GetFlowResponseFlowCustomTriggerOrTriggers =
+  Array<GetFlowResponseFlowCustomTriggerOrTrigger>;
+export type GetFlowResponseFlowCustomTriggerOrType = "or";
+export interface GetFlowResponseFlowCustomTriggerOr {
+  triggers: GetFlowResponseFlowCustomTriggerOrTriggers;
+  type: GetFlowResponseFlowCustomTriggerOrType;
+}
+export type GetFlowResponseFlowCustomTriggerPaths = Array<string>;
+export type GetFlowResponseFlowCustomTriggerPathType = "path";
+export interface GetFlowResponseFlowCustomTriggerPath {
+  paths: GetFlowResponseFlowCustomTriggerPaths;
+  type: GetFlowResponseFlowCustomTriggerPathType;
+}
+export type GetFlowResponseFlowCustomTriggerExtensions = Array<string>;
+export type GetFlowResponseFlowCustomTriggerExtensionType = "extension";
+export interface GetFlowResponseFlowCustomTriggerExtension {
+  extensions: GetFlowResponseFlowCustomTriggerExtensions;
+  type: GetFlowResponseFlowCustomTriggerExtensionType;
+}
+export type GetFlowResponseFlowCustomTriggerQueryParam = GetFlowResponseFlowCustomTransformation;
+export type GetFlowResponseFlowCustomTriggerQueryParams =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type GetFlowResponseFlowCustomTriggerQueryParamType = "query-param";
+export interface GetFlowResponseCustomTriggerQueryParam {
+  params: GetFlowResponseFlowCustomTriggerQueryParams;
+  type: GetFlowResponseFlowCustomTriggerQueryParamType;
+}
+export type GetFlowResponseFlowCustomTrigger =
+  | GetFlowResponseFlowCustomTriggerAnd
+  | GetFlowResponseFlowCustomTriggerOr
+  | GetFlowResponseFlowCustomTriggerPath
+  | GetFlowResponseFlowCustomTriggerExtension
+  | GetFlowResponseCustomTriggerQueryParam;
+export type GetFlowResponseFlowCustomType = "custom";
+export interface GetFlowResponseFlowCustom {
+  enabled: boolean;
+  name: string;
+  transformations: GetFlowResponseFlowCustomTransformations;
+  trigger: GetFlowResponseFlowCustomTrigger;
+  type: GetFlowResponseFlowCustomType;
+}
+export type GetFlowResponseFlow = GetFlowResponseFlowFastly | GetFlowResponseFlowCustom;
+export type GetFlowResponseFlows = Array<GetFlowResponseFlow>;
+export type GetFlowResponseVersion = 2;
+export interface GetFlowResponse {
+  etag?: string | null | undefined;
+  flows: GetFlowResponseFlows;
+  version: GetFlowResponseVersion;
+}
+export interface GetImageRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Image unique identifier. */
+  imageId: string;
+}
+export interface GetImageResponse {
+  /** Can set the creator field with an internal user ID. */
+  creator?: string | null | undefined;
+  /** Image file name. */
+  filename?: string | null | undefined;
+  /** Image unique identifier. */
+  id?: string | null | undefined;
+  /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
+  meta?: unknown | null | undefined;
+  /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
+  requireSignedURLs?: boolean | null | undefined;
+  /** When the media item was uploaded. */
+  uploaded?: string | null | undefined;
+  /** Object specifying available variants for an image. */
+  variants?: ImageVariants | null | undefined;
+}
+export interface GetImageBlobRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Image unique identifier. */
+  imageId: string;
+}
+export interface GetImageBlobResponse {
+  result?: string | File | Blob | undefined;
+}
+export interface GetImageStatsRequest {
+  /** Account identifier tag. */
+  accountId: string;
+}
+export interface ImagesStatsCount {
+  /** Cloudflare Images allowed usage. */
+  allowed?: number | null | undefined;
+  /** Cloudflare Images current usage. */
+  current?: number | null | undefined;
+}
+export interface GetImageStatsResponse {
+  count?: ImagesStatsCount | null | undefined;
+}
+export interface GetImportRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
+}
+/** Content types to skip during migration. */
+export type GetImportResponseExcludedContentTypes = Array<SourcingkitAcceptableContentType>;
+export interface GetImportResponse {
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | null | undefined;
+  createdAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: GetImportResponseExcludedContentTypes | null | undefined;
+  /** Migration unique identifier. */
+  id?: string | null | undefined;
+  /** Alias for pathPrefix (deprecated). */
+  imagesPathPrefix?: string | null | undefined;
+  /** Whether logging was stopped due to excessive log volume. */
+  logStopped?: boolean | null | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | null | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | null | undefined;
+  /** The source this migration imports from. */
+  sourceId?: string | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
+}
+export interface GetImportLogsRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
+  /** Number of items to skip before returning results. */
+  offset?: number | undefined;
+  /** Maximum number of items to return. */
+  limit?: number | undefined;
+}
+/** The type of log entry. */
+export type SourcingkitMigrationLogType =
+  | "default"
+  | "importSkippedUnsupportedContentType"
+  | "importSkippedExcludedContentType"
+  | "importSkippedInvalidMedia"
+  | "importErrorRetryExhaustion"
+  | "importSkippedOversized"
+  | "migrationErrorFailedContinuation"
+  | "migrationStart"
+  | "migrationAbort"
+  | "migrationError"
+  | "migrationComplete"
+  | "importSkippedStorageClass";
+export interface SourcingkitMigrationLog {
+  createdAt?: string | null | undefined;
+  /** The type of log entry. */
+  logType?: SourcingkitMigrationLogType | null | undefined;
+  /** Log message detail. */
+  msg?: string | null | undefined;
+}
+export type GetImportLogsResponseLogs = Array<SourcingkitMigrationLog>;
+export interface GetImportLogsResponse {
+  logs?: GetImportLogsResponseLogs | null | undefined;
+}
+export interface GetImportProgressRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
+}
+export interface GetImportProgressResponse {
+  endedAt?: string | null | undefined;
+  /** Objects that failed to import. */
+  importErrorsCount?: number | null | undefined;
+  /** Objects successfully imported. */
+  importSuccessCount?: number | null | undefined;
+  /** Whether the counts are accurate or estimated. */
+  isAccurate?: boolean | null | undefined;
+  /** Total number of objects scanned in the source. */
+  scannedCount?: number | null | undefined;
+  /** Objects skipped due to existing images at destination. */
+  skippedConflictCount?: number | null | undefined;
+  /** Objects skipped because their content type was excluded. */
+  skippedExcludedContentTypeCount?: number | null | undefined;
+  /** Objects skipped because the media could not be decoded. */
+  skippedInvalidMediaCount?: number | null | undefined;
+  /** Objects skipped because their name is not valid. */
+  skippedInvalidNameCount?: number | null | undefined;
+  /** Objects skipped because they exceed the size limit. */
+  skippedOversizeCount?: number | null | undefined;
+  /** Objects skipped due to unsupported storage class. */
+  skippedStorageClassCount?: number | null | undefined;
+  /** Objects skipped because their content type is not supported. */
+  skippedUnsupportedContentTypeCount?: number | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
+}
+export interface GetImportSourceRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  sourceId: string;
+}
+export interface GetImportSourceResponse {
+  /** The name of the storage bucket. */
+  bucket?: string | null | undefined;
+  /** When the source was created. */
+  createdAt?: string | null | undefined;
+  /** Source unique identifier. */
+  id?: string | null | undefined;
+  /** A human-readable name for the source. */
+  name?: string | null | undefined;
+  /** The region of the storage bucket (S3 sources only). */
+  region?: string | null | undefined;
+  /** When the source was last updated. */
+  updatedAt?: string | null | undefined;
+  /** The cloud storage vendor of the source bucket. */
+  vendor?: SourcingkitVendor | null | undefined;
+}
+export interface GetV1VariantsFlatRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  variantId: string;
+}
+export interface GetV1VariantsFlatResponse {
+  id: string;
+  /** Indicates whether the variant can access an image without a signature, regardless of image access control. */
+  neverRequireSignedURLs?: boolean | null | undefined;
+  /** Allows you to define image resizing sizes for different use cases. */
+  options: ImageVariantOptions;
+}
+export interface GetVariantRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  variantId: string;
+}
+export interface GetVariantResponse {
+  variant?: ImageVariantDefinition | null | undefined;
+}
+/** Sorting order by upload time */
+export type ListImagesRequestSortOrder = "asc" | "desc";
+export interface ListImagesRequestMeta {
+  /** Optional metadata filter(s). Multiple filters can be combined with AND logic. **Operators:** - `eq`, `eq:string`, `eq:number`, `eq:boolean` - Exact match - `gt`, `gt:number` - Greater than (number only) - `gte`, `gte:number` - Greater than or equal (number only) - `lt`, `lt:number` - Less than (number only) - `lte`, `lte:number` - Less than or equal (number only) - `in`, `in:string`, `in:number` - Match any value in pipe-separated list **Examples:** - `meta.status[eq]=active` - `meta.priority[eq:number]=5` - `meta.enabled[eq:boolean]=true` - `meta.priority[gte:number]=1` - `meta.score[lt:number]=100` - `meta.region[in]=us-east|us-west|eu-west` **Note:** Filter consistency is not validated. Contradictory filters (e.g., `meta.priority[eq:number]=5&meta.priority[lte:number]=3`) will return zero results. */
+  fieldOperator__?: string | undefined;
+}
+export interface ListImagesRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Continuation token to fetch next page. Passed as a query param when requesting List V2 api endpoint. */
+  continuationToken?: string | undefined;
+  /** Number of items per page */
+  perPage?: number | undefined;
+  /** Sorting order by upload time */
+  sortOrder?: ListImagesRequestSortOrder | (string & {}) | undefined;
+  /** Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set */
+  creator?: string | undefined;
+  meta?: ListImagesRequestMeta | undefined;
+}
+export interface Image {
+  /** Can set the creator field with an internal user ID. */
+  creator?: string | null | undefined;
+  /** Image file name. */
+  filename?: string | null | undefined;
+  /** Image unique identifier. */
+  id?: string | null | undefined;
+  /** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes. */
+  meta?: unknown | null | undefined;
+  /** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image. */
+  requireSignedURLs?: boolean | null | undefined;
+  /** When the media item was uploaded. */
+  uploaded?: string | null | undefined;
+  /** Object specifying available variants for an image. */
+  variants?: ImageVariants | null | undefined;
+}
+export type ListImagesResponseImages = Array<Image>;
+export interface ListImagesResponse {
+  images?: ListImagesResponseImages | null | undefined;
+}
+export interface ListImportRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Number of items to skip before returning results. */
+  offset?: number | undefined;
+  /** Maximum number of items to return. */
+  limit?: number | undefined;
+}
+/** Content types to skip during migration. */
+export type SourcingkitMigrationExcludedContentTypes = Array<SourcingkitAcceptableContentType>;
+export interface SourcingkitMigration {
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | null | undefined;
+  createdAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: SourcingkitMigrationExcludedContentTypes | null | undefined;
+  /** Migration unique identifier. */
+  id?: string | null | undefined;
+  /** Alias for pathPrefix (deprecated). */
+  imagesPathPrefix?: string | null | undefined;
+  /** Whether logging was stopped due to excessive log volume. */
+  logStopped?: boolean | null | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | null | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | null | undefined;
+  /** The source this migration imports from. */
+  sourceId?: string | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
+}
+export type ListImportResponseMigrations = Array<SourcingkitMigration>;
+export interface ListImportResponse {
+  migrations?: ListImportResponseMigrations | null | undefined;
+}
+export interface ListImportSourcesRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Number of items to skip before returning results. */
+  offset?: number | undefined;
+  /** Maximum number of items to return. */
+  limit?: number | undefined;
+  /** Filter sources by name (partial match). */
+  name?: string | undefined;
+}
+export interface SourcingkitSource {
+  /** The name of the storage bucket. */
+  bucket?: string | null | undefined;
+  /** When the source was created. */
+  createdAt?: string | null | undefined;
+  /** Source unique identifier. */
+  id?: string | null | undefined;
+  /** A human-readable name for the source. */
+  name?: string | null | undefined;
+  /** The region of the storage bucket (S3 sources only). */
+  region?: string | null | undefined;
+  /** When the source was last updated. */
+  updatedAt?: string | null | undefined;
+  /** The cloud storage vendor of the source bucket. */
+  vendor?: SourcingkitVendor | null | undefined;
+}
+export type ListImportSourcesResponseSources = Array<SourcingkitSource>;
+export interface ListImportSourcesResponse {
+  sources?: ListImportSourcesResponseSources | null | undefined;
+}
+export interface ListKeysRequest {
+  /** Account identifier tag. */
+  accountId: string;
+}
+export type ListKeysResponseKeys = Array<ImageKeys>;
+export interface ListKeysResponse {
+  keys?: ListKeysResponseKeys | null | undefined;
+}
+export interface ListMetadataKeysRequest {
+  /** Account identifier tag. */
+  accountId: string;
+}
+export type ListMetadataKeysResponseKeys = Array<string>;
+export interface ListMetadataKeysResponse {
+  keys: ListMetadataKeysResponseKeys;
+  truncated: boolean;
+}
+export interface ListV1Request {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of items per page. */
+  perPage?: number | undefined;
+  /** Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set */
+  creator?: string | undefined;
+}
+export type ListV1ResponseImages = Array<Image>;
+export interface ListV1Response {
+  images?: ListV1ResponseImages | null | undefined;
+}
+export interface ListVariantsRequest {
+  /** Account identifier tag. */
+  accountId: string;
+}
+export type ImageVariantPublicRequestHero = ImageVariantDefinition;
+export interface ImageVariantPublicRequest {
+  hero?: ImageVariantDefinition | null | undefined;
+}
+export interface ListVariantsResponse {
+  variants?: ImageVariantPublicRequest | null | undefined;
+}
+export interface StartImportRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  migrationId: string;
+}
+/** Content types to skip during migration. */
+export type StartImportResponseExcludedContentTypes = Array<SourcingkitAcceptableContentType>;
+export interface StartImportResponse {
+  /** How to handle objects that already exist at the destination. */
+  conflictBehaviour?: SourcingkitConflictBehaviour | null | undefined;
+  createdAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Content types to skip during migration. */
+  excludedContentTypes?: StartImportResponseExcludedContentTypes | null | undefined;
+  /** Migration unique identifier. */
+  id?: string | null | undefined;
+  /** Alias for pathPrefix (deprecated). */
+  imagesPathPrefix?: string | null | undefined;
+  /** Whether logging was stopped due to excessive log volume. */
+  logStopped?: boolean | null | undefined;
+  /** Prefix to prepend to image custom IDs. */
+  pathPrefix?: string | null | undefined;
+  /** Only import objects under this prefix in the source bucket. */
+  rootDirectory?: string | null | undefined;
+  /** The source this migration imports from. */
+  sourceId?: string | null | undefined;
+  startedAt?: string | null | undefined;
+  /** Current status of the migration. */
+  status?: SourcingkitMigrationStatus | null | undefined;
+}
+export type UpdateFlowRequestFlowFastlyProvider = "fastly";
+export type UpdateFlowRequestFlowFastlyType = "provider";
+export interface UpdateFlowRequestFlowFastly {
+  enabled: boolean;
+  provider: UpdateFlowRequestFlowFastlyProvider;
+  type: UpdateFlowRequestFlowFastlyType;
+  version: number;
+}
+export type UpdateFlowRequestFlowCustomTransformation = GetFlowResponseFlowCustomTransformation;
+export type UpdateFlowRequestFlowCustomTransformations =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type UpdateFlowRequestFlowCustomTriggerAndTrigger = { [key: string]: unknown | undefined };
+export type UpdateFlowRequestFlowCustomTriggerAndTriggers =
+  Array<UpdateFlowRequestFlowCustomTriggerAndTrigger>;
+export type UpdateFlowRequestFlowCustomTriggerAndType = "and";
+export interface UpdateFlowRequestFlowCustomTriggerAnd {
+  triggers: UpdateFlowRequestFlowCustomTriggerAndTriggers;
+  type: UpdateFlowRequestFlowCustomTriggerAndType;
+}
+export type UpdateFlowRequestFlowCustomTriggerOrTrigger = { [key: string]: unknown | undefined };
+export type UpdateFlowRequestFlowCustomTriggerOrTriggers =
+  Array<UpdateFlowRequestFlowCustomTriggerOrTrigger>;
+export type UpdateFlowRequestFlowCustomTriggerOrType = "or";
+export interface UpdateFlowRequestFlowCustomTriggerOr {
+  triggers: UpdateFlowRequestFlowCustomTriggerOrTriggers;
+  type: UpdateFlowRequestFlowCustomTriggerOrType;
+}
+export type UpdateFlowRequestFlowCustomTriggerPaths = Array<string>;
+export type UpdateFlowRequestFlowCustomTriggerPathType = "path";
+export interface UpdateFlowRequestFlowCustomTriggerPath {
+  paths: UpdateFlowRequestFlowCustomTriggerPaths;
+  type: UpdateFlowRequestFlowCustomTriggerPathType;
+}
+export type UpdateFlowRequestFlowCustomTriggerExtensions = Array<string>;
+export type UpdateFlowRequestFlowCustomTriggerExtensionType = "extension";
+export interface UpdateFlowRequestFlowCustomTriggerExtension {
+  extensions: UpdateFlowRequestFlowCustomTriggerExtensions;
+  type: UpdateFlowRequestFlowCustomTriggerExtensionType;
+}
+export type UpdateFlowRequestFlowCustomTriggerQueryParam = GetFlowResponseFlowCustomTransformation;
+export type UpdateFlowRequestFlowCustomTriggerQueryParams =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type UpdateFlowRequestFlowCustomTriggerQueryParamType = "query-param";
+export interface UpdateFlowRequestCustomTriggerQueryParam {
+  params: UpdateFlowRequestFlowCustomTriggerQueryParams;
+  type: UpdateFlowRequestFlowCustomTriggerQueryParamType;
+}
+export type UpdateFlowRequestFlowCustomTrigger =
+  | UpdateFlowRequestFlowCustomTriggerAnd
+  | UpdateFlowRequestFlowCustomTriggerOr
+  | UpdateFlowRequestFlowCustomTriggerPath
+  | UpdateFlowRequestFlowCustomTriggerExtension
+  | UpdateFlowRequestCustomTriggerQueryParam;
+export type UpdateFlowRequestFlowCustomType = "custom";
+export interface UpdateFlowRequestFlowCustom {
+  enabled: boolean;
+  name: string;
+  transformations: UpdateFlowRequestFlowCustomTransformations;
+  trigger: UpdateFlowRequestFlowCustomTrigger;
+  type: UpdateFlowRequestFlowCustomType;
+}
+export type UpdateFlowRequestFlow = UpdateFlowRequestFlowFastly | UpdateFlowRequestFlowCustom;
+export type UpdateFlowRequestFlows = Array<UpdateFlowRequestFlow>;
+export type UpdateFlowRequestVersion = 2;
+export interface UpdateFlowRequest {
+  /** Zone identifier. */
+  zoneId: string;
+  etag?: string | undefined;
+  flows: UpdateFlowRequestFlows;
+  version: UpdateFlowRequestVersion | (number & {});
+}
+export type UpdateFlowResponseFlowFastlyProvider = "fastly";
+export type UpdateFlowResponseFlowFastlyType = "provider";
+export interface UpdateFlowResponseFlowFastly {
+  enabled: boolean;
+  provider: UpdateFlowResponseFlowFastlyProvider;
+  type: UpdateFlowResponseFlowFastlyType;
+  version: number;
+}
+export type UpdateFlowResponseFlowCustomTransformation = GetFlowResponseFlowCustomTransformation;
+export type UpdateFlowResponseFlowCustomTransformations =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type UpdateFlowResponseFlowCustomTriggerAndTrigger = { [key: string]: unknown | undefined };
+export type UpdateFlowResponseFlowCustomTriggerAndTriggers =
+  Array<UpdateFlowResponseFlowCustomTriggerAndTrigger>;
+export type UpdateFlowResponseFlowCustomTriggerAndType = "and";
+export interface UpdateFlowResponseFlowCustomTriggerAnd {
+  triggers: UpdateFlowResponseFlowCustomTriggerAndTriggers;
+  type: UpdateFlowResponseFlowCustomTriggerAndType;
+}
+export type UpdateFlowResponseFlowCustomTriggerOrTrigger = { [key: string]: unknown | undefined };
+export type UpdateFlowResponseFlowCustomTriggerOrTriggers =
+  Array<UpdateFlowResponseFlowCustomTriggerOrTrigger>;
+export type UpdateFlowResponseFlowCustomTriggerOrType = "or";
+export interface UpdateFlowResponseFlowCustomTriggerOr {
+  triggers: UpdateFlowResponseFlowCustomTriggerOrTriggers;
+  type: UpdateFlowResponseFlowCustomTriggerOrType;
+}
+export type UpdateFlowResponseFlowCustomTriggerPaths = Array<string>;
+export type UpdateFlowResponseFlowCustomTriggerPathType = "path";
+export interface UpdateFlowResponseFlowCustomTriggerPath {
+  paths: UpdateFlowResponseFlowCustomTriggerPaths;
+  type: UpdateFlowResponseFlowCustomTriggerPathType;
+}
+export type UpdateFlowResponseFlowCustomTriggerExtensions = Array<string>;
+export type UpdateFlowResponseFlowCustomTriggerExtensionType = "extension";
+export interface UpdateFlowResponseFlowCustomTriggerExtension {
+  extensions: UpdateFlowResponseFlowCustomTriggerExtensions;
+  type: UpdateFlowResponseFlowCustomTriggerExtensionType;
+}
+export type UpdateFlowResponseFlowCustomTriggerQueryParam = GetFlowResponseFlowCustomTransformation;
+export type UpdateFlowResponseFlowCustomTriggerQueryParams =
+  Array<GetFlowResponseFlowCustomTransformation>;
+export type UpdateFlowResponseFlowCustomTriggerQueryParamType = "query-param";
+export interface UpdateFlowResponseCustomTriggerQueryParam {
+  params: UpdateFlowResponseFlowCustomTriggerQueryParams;
+  type: UpdateFlowResponseFlowCustomTriggerQueryParamType;
+}
+export type UpdateFlowResponseFlowCustomTrigger =
+  | UpdateFlowResponseFlowCustomTriggerAnd
+  | UpdateFlowResponseFlowCustomTriggerOr
+  | UpdateFlowResponseFlowCustomTriggerPath
+  | UpdateFlowResponseFlowCustomTriggerExtension
+  | UpdateFlowResponseCustomTriggerQueryParam;
+export type UpdateFlowResponseFlowCustomType = "custom";
+export interface UpdateFlowResponseFlowCustom {
+  enabled: boolean;
+  name: string;
+  transformations: UpdateFlowResponseFlowCustomTransformations;
+  trigger: UpdateFlowResponseFlowCustomTrigger;
+  type: UpdateFlowResponseFlowCustomType;
+}
+export type UpdateFlowResponseFlow = UpdateFlowResponseFlowFastly | UpdateFlowResponseFlowCustom;
+export type UpdateFlowResponseFlows = Array<UpdateFlowResponseFlow>;
+export type UpdateFlowResponseVersion = 2;
+export interface UpdateFlowResponse {
+  etag?: string | null | undefined;
+  flows: UpdateFlowResponseFlows;
+  version: UpdateFlowResponseVersion;
+}
+export interface UpdateImportSourceRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Sourcing kit resource identifier. */
+  sourceId: string;
+  /** Updated name for the source. */
+  name: string;
+}
+export interface UpdateImportSourceResponse {
+  /** The name of the storage bucket. */
+  bucket?: string | null | undefined;
+  /** When the source was created. */
+  createdAt?: string | null | undefined;
+  /** Source unique identifier. */
+  id?: string | null | undefined;
+  /** A human-readable name for the source. */
+  name?: string | null | undefined;
+  /** The region of the storage bucket (S3 sources only). */
+  region?: string | null | undefined;
+  /** When the source was last updated. */
+  updatedAt?: string | null | undefined;
+  /** The cloud storage vendor of the source bucket. */
+  vendor?: SourcingkitVendor | null | undefined;
+}
+export interface UploadImageDirectRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** Can set the creator field with an internal user ID. */
+  creator?: string | undefined;
+  /** The date after which the upload will not be accepted. Minimum: Now + 2 minutes. Maximum: Now + 6 hours. */
+  expiry?: string | undefined;
+  /** Optional Image Custom ID. Up to 1024 chars. Can include any number of subpaths, and utf8 characters. Cannot start nor end with a / (forward slash). Cannot be a UUID. */
+  id?: string | undefined;
+  /** User modifiable key-value store. Can be used for keeping references to another system of record, for managing images. */
+  metadata?: unknown | undefined;
+  /** Indicates whether the image requires a signature token to be accessed. */
+  requireSignedURLs?: boolean | undefined;
+}
+export interface UploadImageDirectResponse {
+  /** Image unique identifier. */
+  id?: string | null | undefined;
+  /** The URL the unauthenticated upload can be performed to using a single HTTP POST (multipart/form-data) request. */
+  uploadURL?: string | null | undefined;
+}
+export type AbortImportError = CloudflareOpError;
+/** Abort a migration Abort a running CF Images import. Already imported images will remain. */
+export const abortImport: API.OperationMethod<
+  AbortImportRequest,
+  AbortImportResponse,
+  AbortImportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<CreateV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<CreateV1Response>,
+  input: __S(784, __c49, 0) as any as S.Schema<AbortImportRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<AbortImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AbortImport",
+}));
+
+export type CheckImportSourceError = CloudflareOpError;
+/** Get source connectivity status Check whether a source can still access its S3 bucket. */
+export const checkImportSource: API.OperationMethod<
+  CheckImportSourceRequest,
+  CheckImportSourceResponse,
+  CheckImportSourceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c52, 0) as any as S.Schema<CheckImportSourceRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<CheckImportSourceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckImportSource",
+}));
+
+export type CheckImportSourcePreError = CloudflareOpError;
+/** Precheck source connectivity Check S3 credentials without saving a source. */
+export const checkImportSourcePre: API.OperationMethod<
+  CheckImportSourcePreRequest,
+  CheckImportSourcePreResponse,
+  CheckImportSourcePreError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CheckImportSourcePreRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<CheckImportSourcePreResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckImportSourcePre",
+}));
+
+export type CreateImageError = ImagesAccessNotEnabled | CloudflareOpError;
+/** Upload an image Upload an image to CF Images. Images up to 10 Megabytes can be uploaded using a single HTTP POST (multipart/form-data) request by sending an image file or passing a URL accessible to the API. */
+export const createImage: API.OperationMethod<
+  CreateImageRequest,
+  CreateImageResponse,
+  CreateImageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<CreateImageRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CreateImageResponse>,
   errors: [ImagesAccessNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateV1",
+  span: "CreateImage",
 }));
 
-export type CreateV1VariantError =
+export type CreateImportError = CloudflareOpError;
+/** Create a sourcing kit migration Create a pending CF Images import from a configured source. */
+export const createImport: API.OperationMethod<
+  CreateImportRequest,
+  CreateImportResponse,
+  CreateImportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<CreateImportRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<CreateImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateImport",
+}));
+
+export type CreateImportSourceError = CloudflareOpError;
+/** Create a sourcing kit source Configure an S3 source for CF Images imports. */
+export const createImportSource: API.OperationMethod<
+  CreateImportSourceRequest,
+  CreateImportSourceResponse,
+  CreateImportSourceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<CreateImportSourceRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<CreateImportSourceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateImportSource",
+}));
+
+export type CreateKeyError = ImagesAccessNotEnabled | CloudflareOpError;
+/** Create a new Signing Key Create a new CF Images signing key with specified name. Returns all keys available. */
+export const createKey: API.OperationMethod<
+  CreateKeyRequest,
+  CreateKeyResponse,
+  CreateKeyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<CreateKeyResponse>,
+  errors: [ImagesAccessNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateKey",
+}));
+
+export type CreateV1DirectUploadError = CloudflareOpError;
+/** Create authenticated direct upload URL V1 Direct uploads allow users to upload images without API keys. A common use case are web apps, client-side applications, or mobile devices where users upload content directly to Cloudflare Images. This method creates a one-time upload URL. Use the V2 endpoint for additional features such as custom IDs and metadata. */
+export const createV1DirectUpload: API.OperationMethod<
+  CreateV1DirectUploadRequest,
+  CreateV1DirectUploadResponse,
+  CreateV1DirectUploadError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<CreateV1DirectUploadRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<CreateV1DirectUploadResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateV1DirectUpload",
+}));
+
+export type CreateVariantError =
   | ImagesAccessNotEnabled
   | VariantNameNotAllowed
   | VariantAlreadyExists
   | CloudflareOpError;
-/** Create a CF Images variant that allows you to resize images for different use cases. */
-export const createV1Variant: API.OperationMethod<
-  CreateV1VariantRequest,
-  CreateV1VariantResponse,
-  CreateV1VariantError,
+/** Create a variant Create a CF Images variant that allows you to resize images for different use cases. */
+export const createVariant: API.OperationMethod<
+  CreateVariantRequest,
+  CreateVariantResponse,
+  CreateVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<CreateV1VariantRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<CreateV1VariantResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateVariantRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<CreateVariantResponse>,
   errors: [ImagesAccessNotEnabled, VariantNameNotAllowed, VariantAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateV1Variant",
+  span: "CreateVariant",
 }));
 
-export type CreateV2DirectUploadError =
-  | ImagesAccessNotEnabled
-  | ImageAlreadyExists
-  | InvalidUploadFormat
-  | CloudflareOpError;
-/** Direct uploads allow users to upload images without API keys. A common use case are web apps, client-side applications, or mobile devices where users upload content directly to Cloudflare Images. This method creates a draft record for a future image. It returns an upload URL and an image identifier. To verify if the image itself has been uploaded, send an image details request (accounts/:account_identifier/images/v1/:identifier), and check that the `draft: true` property is not present. */
-export const createV2DirectUpload: API.OperationMethod<
-  CreateV2DirectUploadRequest,
-  CreateV2DirectUploadResponse,
-  CreateV2DirectUploadError,
+export type DeleteImageError = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
+/** Delete image Delete an image on Cloudflare Images. On success, all copies of the image are deleted and purged from cache. */
+export const deleteImage: API.OperationMethod<
+  DeleteImageRequest,
+  DeleteImageResponse,
+  DeleteImageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateV2DirectUploadRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateV2DirectUploadResponse>,
-  errors: [ImagesAccessNotEnabled, ImageAlreadyExists, InvalidUploadFormat],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateV2DirectUpload",
-}));
-
-export type DeleteV1Error = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
-/** Delete an image on Cloudflare Images. On success, all copies of the image are deleted and purged from cache. */
-export const deleteV1: API.OperationMethod<
-  DeleteV1Request,
-  DeleteV1Response,
-  DeleteV1Error,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteV1Request>,
-  output: __S(8, __c2, 0) as any as S.Schema<DeleteV1Response>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteImageResponse>,
   errors: [ImagesAccessNotEnabled, ImageNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteV1",
+  span: "DeleteImage",
 }));
 
-export type DeleteV1KeyError = ImagesAccessNotEnabled | KeyNotFound | CloudflareOpError;
-/** Delete a CF Images signing key with specified name. Returns all keys available. When the last key is removed, a new default signing key will be generated. */
-export const deleteV1Key: API.OperationMethod<
-  DeleteV1KeyRequest,
-  DeleteV1KeyResponse,
-  DeleteV1KeyError,
+export type DeleteImportError = CloudflareOpError;
+/** Delete a sourcing kit migration Delete a completed, failed, or aborted CF Images import. */
+export const deleteImport: API.OperationMethod<
+  DeleteImportRequest,
+  DeleteImportResponse,
+  DeleteImportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteV1KeyRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<DeleteV1KeyResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteImportRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteImport",
+}));
+
+export type DeleteImportSourceError = CloudflareOpError;
+/** Delete a sourcing kit source Delete a source configured for CF Images imports. Sources used by active imports cannot be deleted. */
+export const deleteImportSource: API.OperationMethod<
+  DeleteImportSourceRequest,
+  DeleteImportSourceResponse,
+  DeleteImportSourceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteImportSourceRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteImportSourceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteImportSource",
+}));
+
+export type DeleteKeyError = ImagesAccessNotEnabled | KeyNotFound | CloudflareOpError;
+/** Delete Signing Key Delete a CF Images signing key with specified name. Returns all keys available. When the last key is removed, a new default signing key will be generated. */
+export const deleteKey: API.OperationMethod<
+  DeleteKeyRequest,
+  DeleteKeyResponse,
+  DeleteKeyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteKeyRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<DeleteKeyResponse>,
   errors: [ImagesAccessNotEnabled, KeyNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteV1Key",
+  span: "DeleteKey",
 }));
 
-export type DeleteV1VariantError =
+export type DeleteVariantError =
   | ImagesAccessNotEnabled
   | VariantNameNotAllowed
   | VariantNotFound
   | CloudflareOpError;
-/** Delete a CF Images variant. This will purge the cache for all images associated with the variant. */
-export const deleteV1Variant: API.OperationMethod<
-  DeleteV1VariantRequest,
-  DeleteV1VariantResponse,
-  DeleteV1VariantError,
+/** Delete a variant Delete a CF Images variant. This will purge the cache for all images associated with the variant. */
+export const deleteVariant: API.OperationMethod<
+  DeleteVariantRequest,
+  DeleteVariantResponse,
+  DeleteVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteV1VariantRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<DeleteV1VariantResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteVariantRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteVariantResponse>,
   errors: [ImagesAccessNotEnabled, VariantNameNotAllowed, VariantNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteV1Variant",
+  span: "DeleteVariant",
 }));
 
-export type GetV1Error = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
-/** Fetch details for a CF Images image. */
-export const getV1: API.OperationMethod<
-  GetV1Request,
-  GetV1Response,
-  GetV1Error,
+export type EditConfigError = CloudflareOpError;
+/** Update Images account configuration Update account-level Cloudflare Images settings. Only the settings included in the request are changed. */
+export const editConfig: API.OperationMethod<
+  EditConfigRequest,
+  EditConfigResponse,
+  EditConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<GetV1Response>,
+  input: __S(336, __c21, 0) as any as S.Schema<EditConfigRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<EditConfigResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditConfig",
+}));
+
+export type EditImageError = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
+/** Update image Update a CF Images image's metadata, creator, or access control. On access control change, all copies of the image are purged from cache. */
+export const editImage: API.OperationMethod<
+  EditImageRequest,
+  EditImageResponse,
+  EditImageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<EditImageRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<EditImageResponse>,
   errors: [ImagesAccessNotEnabled, ImageNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV1",
+  span: "EditImage",
 }));
 
-export type GetV1BlobError = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
-/** Download an image from CF Images. For most images this will be the originally uploaded file. For larger images it can be a near-lossless version of the original. */
-export const getV1Blob: API.OperationMethod<
-  GetV1BlobRequest,
-  GetV1BlobResponse,
-  GetV1BlobError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetV1BlobRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetV1BlobResponse>,
-  errors: [ImagesAccessNotEnabled, ImageNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetV1Blob",
-}));
-
-export type GetV1StatError = ImagesAccessNotEnabled | CloudflareOpError;
-/** Fetch image statistics details for Cloudflare Images. The returned statistics detail storage usage, including the current image count vs this account's allowance. */
-export const getV1Stat: API.OperationMethod<
-  GetV1StatRequest,
-  GetV1StatResponse,
-  GetV1StatError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetV1StatRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<GetV1StatResponse>,
-  errors: [ImagesAccessNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetV1Stat",
-}));
-
-export type GetV1VariantError =
+export type EditVariantError =
   | ImagesAccessNotEnabled
   | VariantNameNotAllowed
   | VariantNotFound
   | CloudflareOpError;
-/** Fetch details for a CF Images variant. */
-export const getV1Variant: API.OperationMethod<
-  GetV1VariantRequest,
-  GetV1VariantResponse,
-  GetV1VariantError,
+/** Update a variant Update a CF Images variant. This will purge the cache for all images associated with the variant. */
+export const editVariant: API.OperationMethod<
+  EditVariantRequest,
+  EditVariantResponse,
+  EditVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetV1VariantRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<GetV1VariantResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<EditVariantRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<EditVariantResponse>,
   errors: [ImagesAccessNotEnabled, VariantNameNotAllowed, VariantNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV1Variant",
+  span: "EditVariant",
 }));
 
-export type ListV1KeysError = ImagesAccessNotEnabled | CloudflareOpError;
-/** List your CF Images signing keys. */
-export const listV1Keys: API.OperationMethod<
-  ListV1KeysRequest,
-  ListV1KeysResponse,
-  ListV1KeysError,
+export type GetConfigError = CloudflareOpError;
+/** Get Images account configuration Get account-level Cloudflare Images settings, such as flexible variants and Content Credentials preservation. Settings that are disabled may be omitted from the response. */
+export const getConfig: API.OperationMethod<
+  GetConfigRequest,
+  GetConfigResponse,
+  GetConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListV1KeysRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<ListV1KeysResponse>,
-  errors: [ImagesAccessNotEnabled],
+  input: __S(400, __c25, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<GetConfigResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListV1Keys",
+  span: "GetConfig",
 }));
 
-export type ListV1sError = ImagesAccessNotEnabled | CloudflareOpError;
-/** List up to 100 images with one request. Use the optional parameters below to get a specific range of images. */
-export const listV1s: API.OperationMethod<
-  ListV1sRequest,
-  ListV1sResponse,
-  ListV1sError,
+export type GetFlowError = CloudflareOpError;
+/** Get transformation flows Get the current transformation flows configuration for a zone. */
+export const getFlow: API.OperationMethod<
+  GetFlowRequest,
+  GetFlowResponse,
+  GetFlowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<ListV1sRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<ListV1sResponse>,
-  errors: [ImagesAccessNotEnabled],
+  input: __S(416, __c26, 0) as any as S.Schema<GetFlowRequest>,
+  output: __S(445, __c27, 13) as any as S.Schema<GetFlowResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListV1s",
+  span: "GetFlow",
 }));
 
-export type ListV1VariantsError = ImagesAccessNotEnabled | CloudflareOpError;
-/** List existing CF Images variants. */
-export const listV1Variants: API.OperationMethod<
-  ListV1VariantsRequest,
-  ListV1VariantsResponse,
-  ListV1VariantsError,
+export type GetImageError = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
+/** Image details Fetch details for a CF Images image. */
+export const getImage: API.OperationMethod<
+  GetImageRequest,
+  GetImageResponse,
+  GetImageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ListV1VariantsRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<ListV1VariantsResponse>,
-  errors: [ImagesAccessNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListV1Variants",
-}));
-
-export type ListV2sError = ImagesAccessNotEnabled | CloudflareOpError;
-/** List up to 10000 images from CF Images, with up to 1000 results per page. Use the optional parameters below to get a specific range of images. Pagination is supported via continuation_token. **Metadata Filtering (Optional):** You can optionally filter images by custom metadata fields using the `meta.<field>[<operator>]=<value>` syntax. **Supported Operators:** - `eq` / `eq:string` / `eq:number` / `eq:boolean` - Exact match - `gt` / `gt:number` - Greater than (number only) - `gte` / `gte:number` - Greater than or equal (number only) - `lt` / `lt:number` - Less than (number only) - `lte` / `lte:number` - Less than or equal (number only) - `in` / `in:string` / `in:number` - Match any value in list (pipe-separated) **Metadata Filter Constraints:** - Maximum 5 metadata filters per request - Maximum 5 levels of nesting (e.g., `meta.first.second.third.fourth.fifth`) - Maximum 10 elements for list operators ( `in`) - Supports string, number, and boolean value types - Range operators ( `gt`, `gte`, `lt`, `lte`) only accept numeric values **Filter Consistency:** Filters are combined with AND logic. The system does not validate whether filter combinations are logically consistent. For example, `meta.priority[eq:number]=5&meta.priority[lte:number]=3` will return zero results because no value can satisfy both conditions simultaneously. It is the caller's responsibility to ensure filter combinations make sense. **Examples:** */
-export const listV2s: API.OperationMethod<
-  ListV2sRequest,
-  ListV2sResponse,
-  ListV2sError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c14, 1) as any as S.Schema<ListV2sRequest>,
-  output: __S(58, __c14, 2) as any as S.Schema<ListV2sResponse>,
-  errors: [ImagesAccessNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListV2s",
-}));
-
-export type PatchV1Error = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
-/** Update a CF Images image's metadata, creator, or access control. On access control change, all copies of the image are purged from cache. */
-export const patchV1: API.OperationMethod<
-  PatchV1Request,
-  PatchV1Response,
-  PatchV1Error,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<PatchV1Request>,
-  output: __S(80, __c20, 0) as any as S.Schema<PatchV1Response>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<GetImageResponse>,
   errors: [ImagesAccessNotEnabled, ImageNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchV1",
+  span: "GetImage",
 }));
 
-export type PatchV1VariantError =
-  | ImagesAccessNotEnabled
-  | VariantNameNotAllowed
-  | VariantNotFound
-  | CloudflareOpError;
-/** Update a CF Images variant. This will purge the cache for all images associated with the variant. */
-export const patchV1Variant: API.OperationMethod<
-  PatchV1VariantRequest,
-  PatchV1VariantResponse,
-  PatchV1VariantError,
+export type GetImageBlobError = ImagesAccessNotEnabled | ImageNotFound | CloudflareOpError;
+/** Download image Download an image from CF Images. For most images this will be the originally uploaded file. For larger images it can be a near-lossless version of the original. */
+export const getImageBlob: API.OperationMethod<
+  GetImageBlobRequest,
+  GetImageBlobResponse,
+  GetImageBlobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<PatchV1VariantRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<PatchV1VariantResponse>,
-  errors: [ImagesAccessNotEnabled, VariantNameNotAllowed, VariantNotFound],
+  input: __S(464, __c29, 0) as any as S.Schema<GetImageBlobRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<GetImageBlobResponse>,
+  errors: [ImagesAccessNotEnabled, ImageNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchV1Variant",
+  span: "GetImageBlob",
 }));
 
-export type PutV1KeyError = ImagesAccessNotEnabled | CloudflareOpError;
-/** Create a new CF Images signing key with specified name. Returns all keys available. */
-export const putV1Key: API.OperationMethod<
-  PutV1KeyRequest,
-  PutV1KeyResponse,
-  PutV1KeyError,
+export type GetImageStatsError = ImagesAccessNotEnabled | CloudflareOpError;
+/** Images usage statistics Fetch image statistics details for Cloudflare Images. The returned statistics detail storage usage, including the current image count vs this account's allowance. */
+export const getImageStats: API.OperationMethod<
+  GetImageStatsRequest,
+  GetImageStatsResponse,
+  GetImageStatsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<PutV1KeyRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<PutV1KeyResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetImageStatsRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<GetImageStatsResponse>,
   errors: [ImagesAccessNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutV1Key",
+  span: "GetImageStats",
+}));
+
+export type GetImportError = CloudflareOpError;
+/** Get sourcing kit migration Get the configuration and status of a CF Images import. */
+export const getImport: API.OperationMethod<
+  GetImportRequest,
+  GetImportResponse,
+  GetImportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<GetImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImport",
+}));
+
+export type GetImportLogsError = CloudflareOpError;
+/** List migration logs List log entries for a CF Images import. */
+export const getImportLogs: API.OperationMethod<
+  GetImportLogsRequest,
+  GetImportLogsResponse,
+  GetImportLogsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c32, 0) as any as S.Schema<GetImportLogsRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<GetImportLogsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImportLogs",
+}));
+
+export type GetImportProgressError = CloudflareOpError;
+/** Get migration progress Get progress and object counts for a CF Images import. */
+export const getImportProgress: API.OperationMethod<
+  GetImportProgressRequest,
+  GetImportProgressResponse,
+  GetImportProgressError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(528, __c33, 0) as any as S.Schema<GetImportProgressRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<GetImportProgressResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImportProgress",
+}));
+
+export type GetImportSourceError = CloudflareOpError;
+/** Get sourcing kit source Get details of a source configured for CF Images imports. */
+export const getImportSource: API.OperationMethod<
+  GetImportSourceRequest,
+  GetImportSourceResponse,
+  GetImportSourceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c34, 0) as any as S.Schema<GetImportSourceRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<GetImportSourceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImportSource",
+}));
+
+export type GetV1VariantsFlatError = CloudflareOpError;
+/** Variant details (flat) Fetch details for a single variant with properties at the top level of the result. */
+export const getV1VariantsFlat: API.OperationMethod<
+  GetV1VariantsFlatRequest,
+  GetV1VariantsFlatResponse,
+  GetV1VariantsFlatError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<GetV1VariantsFlatRequest>,
+  output: __S(561, __c35, 1) as any as S.Schema<GetV1VariantsFlatResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV1VariantsFlat",
+}));
+
+export type GetVariantError =
+  | ImagesAccessNotEnabled
+  | VariantNameNotAllowed
+  | VariantNotFound
+  | CloudflareOpError;
+/** Variant details Fetch details for a CF Images variant. */
+export const getVariant: API.OperationMethod<
+  GetVariantRequest,
+  GetVariantResponse,
+  GetVariantError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c36, 0) as any as S.Schema<GetVariantRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<GetVariantResponse>,
+  errors: [ImagesAccessNotEnabled, VariantNameNotAllowed, VariantNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVariant",
+}));
+
+export type ListImagesError = ImagesAccessNotEnabled | CloudflareOpError;
+/** List images V2 List up to 10000 images from CF Images, with up to 1000 results per page. Use the optional parameters below to get a specific range of images. Pagination is supported via continuation_token. **Metadata Filtering (Optional):** You can optionally filter images by custom metadata fields using the `meta.<field>[<operator>]=<value>` syntax. **Supported Operators:** - `eq` / `eq:string` / `eq:number` / `eq:boolean` - Exact match - `gt` / `gt:number` - Greater than (number only) - `gte` / `gte:number` - Greater than or equal (number only) - `lt` / `lt:number` - Less than (number only) - `lte` / `lte:number` - Less than or equal (number only) - `in` / `in:string` / `in:number` - Match any value in list (pipe-separated) **Metadata Filter Constraints:** - Maximum 5 metadata filters per request - Maximum 5 levels of nesting (e.g., `meta.first.second.third.fourth.fifth`) - Maximum 10 elements for list operators (`in`) - Supports string, number, and boolean value types - Range operators (`gt`, `gte`, `lt`, `lte`) only accept numeric values **Filter Consistency:** Filters are combined with AND logic. The system does not validate whether filter combinations are logically consistent. For example, `meta.priority[eq:number]=5&meta.priority[lte:number]=3` will return zero results because no value can satisfy both conditions simultaneously. It is the caller's responsibility to ensure filter combinations make sense. **Examples:** ``` # List all images /images/v2 # Filter by metadata [eq] /images/v2?meta.status[eq:string]=active # Filter by metadata [in] /images/v2?meta.status[in]=pending|deleted|flagged # Filter by metadata [in:number] /images/v2?meta.ratings[in:number]=4|5 # Filter by metadata range [gte:number] /images/v2?meta.priority[gte:number]=1 # Filter by bounded range /images/v2?meta.priority[gte:number]=1&meta.priority[lte:number]=5 # Filter by nested metadata /images/v2?meta.region.name[eq]=eu-west # Combine metadata filters with creator /images/v2?meta.status[eq]=active&creator=user123 # Multiple metadata filters (AND logic) /images/v2?meta.status[eq]=active&meta.priority[eq:number]=5 ``` */
+export const listImages: API.OperationMethod<
+  ListImagesRequest,
+  ListImagesResponse,
+  ListImagesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(593, __c37, 1) as any as S.Schema<ListImagesRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<ListImagesResponse>,
+  errors: [ImagesAccessNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListImages",
+}));
+
+export type ListImportError = CloudflareOpError;
+/** List sourcing kit migrations List CF Images imports. */
+export const listImport: API.OperationMethod<
+  ListImportRequest,
+  ListImportResponse,
+  ListImportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(624, __c39, 0) as any as S.Schema<ListImportRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<ListImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListImport",
+}));
+
+export type ListImportSourcesError = CloudflareOpError;
+/** List sourcing kit sources List sources configured for CF Images imports. */
+export const listImportSources: API.OperationMethod<
+  ListImportSourcesRequest,
+  ListImportSourcesResponse,
+  ListImportSourcesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<ListImportSourcesRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<ListImportSourcesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListImportSources",
+}));
+
+export type ListKeysError = ImagesAccessNotEnabled | CloudflareOpError;
+/** List Signing Keys List your CF Images signing keys. */
+export const listKeys: API.OperationMethod<
+  ListKeysRequest,
+  ListKeysResponse,
+  ListKeysError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(656, __c41, 0) as any as S.Schema<ListKeysRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<ListKeysResponse>,
+  errors: [ImagesAccessNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListKeys",
+}));
+
+export type ListMetadataKeysError = CloudflareOpError;
+/** List image metadata keys Lists filterable metadata keys used by images for an account. */
+export const listMetadataKeys: API.OperationMethod<
+  ListMetadataKeysRequest,
+  ListMetadataKeysResponse,
+  ListMetadataKeysError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<ListMetadataKeysRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<ListMetadataKeysResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMetadataKeys",
+}));
+
+export type ListV1Error = ImagesAccessNotEnabled | CloudflareOpError;
+/** List images List up to 100 images with one request. Use the optional parameters below to get a specific range of images. */
+export const listV1: API.OperationMethod<
+  ListV1Request,
+  ListV1Response,
+  ListV1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(688, __c43, 0) as any as S.Schema<ListV1Request>,
+  output: __S(610, __c38, 2) as any as S.Schema<ListV1Response>,
+  errors: [ImagesAccessNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListV1",
+}));
+
+export type ListVariantsError = ImagesAccessNotEnabled | CloudflareOpError;
+/** List variants List existing CF Images variants. */
+export const listVariants: API.OperationMethod<
+  ListVariantsRequest,
+  ListVariantsResponse,
+  ListVariantsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c44, 0) as any as S.Schema<ListVariantsRequest>,
+  output: __S(706, __c44, 2) as any as S.Schema<ListVariantsResponse>,
+  errors: [ImagesAccessNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVariants",
+}));
+
+export type StartImportError = CloudflareOpError;
+/** Start a migration Start a pending CF Images import. */
+export const startImport: API.OperationMethod<
+  StartImportRequest,
+  StartImportResponse,
+  StartImportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(720, __c45, 0) as any as S.Schema<StartImportRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<StartImportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartImport",
+}));
+
+export type UpdateFlowError = CloudflareOpError;
+/** Update transformation flows Replace the entire transformation flows configuration for a zone. */
+export const updateFlow: API.OperationMethod<
+  UpdateFlowRequest,
+  UpdateFlowResponse,
+  UpdateFlowError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c46, 0) as any as S.Schema<UpdateFlowRequest>,
+  output: __S(445, __c27, 13) as any as S.Schema<UpdateFlowResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateFlow",
+}));
+
+export type UpdateImportSourceError = CloudflareOpError;
+/** Update a sourcing kit source Rename a source configured for CF Images imports. */
+export const updateImportSource: API.OperationMethod<
+  UpdateImportSourceRequest,
+  UpdateImportSourceResponse,
+  UpdateImportSourceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(752, __c47, 0) as any as S.Schema<UpdateImportSourceRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<UpdateImportSourceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateImportSource",
+}));
+
+export type UploadImageDirectError =
+  | ImagesAccessNotEnabled
+  | ImageAlreadyExists
+  | InvalidUploadFormat
+  | CloudflareOpError;
+/** Create authenticated direct upload URL V2 Direct uploads allow users to upload images without API keys. A common use case are web apps, client-side applications, or mobile devices where users upload content directly to Cloudflare Images. This method creates a draft record for a future image. It returns an upload URL and an image identifier. To verify if the image itself has been uploaded, send an image details request (accounts/:account_identifier/images/v1/:identifier), and check that the `draft: true` property is not present. */
+export const uploadImageDirect: API.OperationMethod<
+  UploadImageDirectRequest,
+  UploadImageDirectResponse,
+  UploadImageDirectError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<UploadImageDirectRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<UploadImageDirectResponse>,
+  errors: [ImagesAccessNotEnabled, ImageAlreadyExists, InvalidUploadFormat],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UploadImageDirect",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -878,29 +1881,21 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String),
-          creator: S.optional(S.String),
-          expiry: S.optional(S.String),
-          metadata: S.optional(S.Unknown),
-          requireSignedURLs: S.optional(S.Boolean),
+          account: S.optional(S.String),
+          bucket: S.String,
+          region: S.optional(S.NullOr(S.String)),
+          secret: S.Unknown,
+          vendor: S.String,
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/images/v2/direct_upload",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources/connectivity-precheck",
               code: 200,
-              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV2DirectUploadRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          uploadURL: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV2DirectUploadResponse" });
+      ).annotate({ identifier: "CheckImportSourcePreRequest" });
   }
 }
 function __c1(j: number): any {
@@ -909,25 +1904,29 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          imageId: S.String.pipe(T.Label("image_id")),
+          creator: S.optional(S.String),
+          file: S.optional(S.String.pipe(T.FormDataFile())),
+          id: S.optional(S.String),
+          metadata: S.optional(S.Unknown),
+          requireSignedURLs: S.optional(S.Boolean),
+          url: S.optional(S.String),
         })
           .pipe(
             T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/images/v1/{image_id}",
+              method: "POST",
+              uri: "/accounts/{account_id}/images/v1",
               code: 200,
+              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1Request" });
+      ).annotate({ identifier: "CreateImageRequest" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1Response" });
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -935,18 +1934,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          signingKeyName: S.String.pipe(T.Label("signing_key_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/images/v1/keys/{signing_key_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1KeyRequest" });
+          creator: S.optional(S.NullOr(S.String)),
+          filename: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          meta: S.optional(S.NullOr(S.Unknown)),
+          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
+          uploaded: S.optional(S.NullOr(S.String)),
+          variants: S.optional(S.NullOr(__S(32, __c2, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateImageResponse" });
   }
 }
 function __c4(j: number): any {
@@ -954,18 +1950,22 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "V1KeysDeleteResponseKeysItem" });
-    case 1:
-      return S.Array(__S(16, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          keys: S.optional(S.NullOr(__S(17, __c4, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1KeyResponse" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          conflictBehaviour: S.optional(S.String),
+          excludedContentTypes: S.optional(__S(800, __c50, 0)),
+          pathPrefix: S.optional(S.String),
+          rootDirectory: S.optional(S.String),
+          sourceId: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateImportRequest" });
   }
 }
 function __c5(j: number): any {
@@ -974,17 +1974,21 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          variantId: S.String.pipe(T.Label("variant_id")),
+          account: S.optional(S.String),
+          bucket: S.String,
+          name: S.String,
+          secret: S.Unknown,
+          vendor: S.String,
         })
           .pipe(
             T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
+              method: "POST",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV1VariantRequest" });
+      ).annotate({ identifier: "CreateImportSourceRequest" });
   }
 }
 function __c6(j: number): any {
@@ -992,240 +1996,18 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          imageId: S.String.pipe(T.Label("image_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/images/v1/{image_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1Request" });
+          bucket: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateImportSourceResponse" });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          imageId: S.String.pipe(T.Label("image_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/images/v1/{image_id}/blob",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1BlobRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "GetV1BlobResponse",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/stats", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1StatRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allowed: S.optional(S.NullOr(S.Number)),
-          current: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "V1StatsGetResponseCount" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.NullOr(__S(33, __c8, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1StatResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          variantId: S.String.pipe(T.Label("variant_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV1VariantRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/keys", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1KeysRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          creator: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1sRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          images: S.optional(S.NullOr(__S(49, __c12, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1sResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          creator: S.optional(S.NullOr(S.String)),
-          filename: S.optional(S.NullOr(S.String)),
-          meta: S.optional(S.NullOr(S.Unknown)),
-          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
-          uploaded: S.optional(S.NullOr(S.String)),
-          variants: S.optional(S.NullOr(__S(76, __c19, 0))),
-        }),
-      ).annotate({ identifier: "V1ListResponseImagesItem" });
-    case 1:
-      return S.Array(__S(48, __c12, 0));
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/variants", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1VariantsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hero: S.optional(S.NullOr(__S(89, __c22, 1))),
-        }),
-      ).annotate({ identifier: "V1VariantsListResponseVariants" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          variants: S.optional(S.NullOr(__S(53, __c13, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV1VariantsResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ltFieldGtLtOperatorGt__: S.optional(
-            S.String.pipe(T.Body("&lt;field&gt;[&lt;operator&gt;]")),
-          ),
-        }),
-      ).annotate({ identifier: "V2ListRequestMeta" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          continuationToken: S.optional(S.String.pipe(T.Query("continuation_token"))),
-          creator: S.optional(S.String.pipe(T.Query())),
-          meta: S.optional(__S(56, __c14, 0).pipe(T.DeepQuery("meta"))),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          sortOrder: S.optional(S.String.pipe(T.Query("sort_order"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v2", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV2sRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          continuationToken: S.optional(S.NullOr(S.String).pipe(T.Body("continuation_token"))),
-          images: S.optional(S.NullOr(__S(49, __c12, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListV2sResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          imageId: S.String.pipe(T.Label("image_id")),
-          creator: S.optional(S.String),
-          metadata: S.optional(S.Unknown),
-          requireSignedURLs: S.optional(S.Boolean),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/images/v1/{image_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchV1Request" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          variantId: S.String.pipe(T.Label("variant_id")),
-          options: __S(88, __c22, 0),
-          neverRequireSignedURLs: S.optional(S.Boolean),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchV1VariantRequest" });
-  }
-}
-function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1241,74 +2023,76 @@ function __c17(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutV1KeyRequest" });
+      ).annotate({ identifier: "CreateKeyRequest" });
   }
 }
-function __c18(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ImageKeys" });
+    case 1:
+      return S.Array(__S(128, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          keys: S.optional(S.NullOr(__S(129, __c8, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateKeyResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String),
-          creator: S.optional(S.String),
-          file: S.optional(S.Unknown),
-          metadata: S.optional(S.Unknown),
-          requireSignedURLs: S.optional(S.Boolean),
-          url: S.optional(S.String),
+          expiry: S.optional(S.String),
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/images/v1",
+              uri: "/accounts/{account_id}/images/v1/direct_upload",
               code: 200,
-              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1Request" });
+      ).annotate({ identifier: "CreateV1DirectUploadRequest" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c20(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          creator: S.optional(S.NullOr(S.String)),
-          filename: S.optional(S.NullOr(S.String)),
-          meta: S.optional(S.NullOr(S.Unknown)),
-          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
-          uploaded: S.optional(S.NullOr(S.String)),
-          variants: S.optional(S.NullOr(__S(76, __c19, 0))),
+          uploadURL: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1Response" });
+      ).annotate({ identifier: "CreateV1DirectUploadResponse" });
   }
 }
-function __c21(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.String,
-          options: __S(88, __c22, 0),
           neverRequireSignedURLs: S.optional(S.Boolean),
+          options: __S(192, __c12, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/images/v1/variants", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1VariantRequest" });
+      ).annotate({ identifier: "CreateVariantRequest" });
   }
 }
-function __c22(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1318,15 +2102,163 @@ function __c22(j: number): any {
           metadata: S.String,
           width: S.Number,
         }),
-      ).annotate({ identifier: "V1VariantsCreateRequestOptions" });
-    case 1:
+      ).annotate({ identifier: "ImageVariantOptions" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          variant: S.optional(S.NullOr(__S(224, __c14, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateVariantResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          options: __S(88, __c22, 0),
           neverRequireSignedURLs: S.optional(S.NullOr(S.Boolean)),
+          options: __S(192, __c12, 0),
         }),
-      ).annotate({ identifier: "V1VariantsCreateResponseVariant" });
+      ).annotate({ identifier: "ImageVariantDefinition" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          imageId: S.String.pipe(T.Label("image_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/images/v1/{image_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteImageRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteImageResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteImportRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sourceId: S.String.pipe(T.Label("source_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteImportSourceRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          signingKeyName: S.String.pipe(T.Label("signing_key_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/images/v1/keys/{signing_key_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteKeyRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          variantId: S.String.pipe(T.Label("variant_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteVariantRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          flexibleVariants: S.optional(S.Boolean.pipe(T.Body("flexible_variants"))),
+          preserveContentCredentials: S.optional(
+            S.Boolean.pipe(T.Body("preserve_content_credentials")),
+          ),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/accounts/{account_id}/images/v1/config", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditConfigRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flexibleVariants: S.optional(S.NullOr(S.Boolean).pipe(T.Body("flexible_variants"))),
+          preserveContentCredentials: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("preserve_content_credentials")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditConfigResponse" });
   }
 }
 function __c23(j: number): any {
@@ -1334,9 +2266,746 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(S.NullOr(__S(89, __c22, 1))),
+          accountId: S.String.pipe(T.Label("account_id")),
+          imageId: S.String.pipe(T.Label("image_id")),
+          creator: S.optional(S.String),
+          metadata: S.optional(S.Unknown),
+          requireSignedURLs: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/images/v1/{image_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditImageRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          variantId: S.String.pipe(T.Label("variant_id")),
+          neverRequireSignedURLs: S.optional(S.Boolean),
+          options: __S(192, __c12, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditVariantRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/config", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetConfigRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/images/v1/flows", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetFlowRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          provider: S.String,
+          type: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowFastly" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowCustomTransformation" });
+    case 2:
+      return S.Array(__S(433, __c27, 1));
+    case 3:
+      return S.Record(S.String, S.Unknown);
+    case 4:
+      return S.Array(__S(435, __c27, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          triggers: __S(436, __c27, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowCustomTriggerAnd" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          paths: __S(32, __c2, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowCustomTriggerPath" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          extensions: __S(32, __c2, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowCustomTriggerExtension" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          params: __S(434, __c27, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseCustomTriggerQueryParam" });
+    case 9:
+      return S.Union([
+        __S(437, __c27, 5),
+        __S(437, __c27, 5),
+        __S(438, __c27, 6),
+        __S(439, __c27, 7),
+        __S(440, __c27, 8),
+      ]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          name: S.String,
+          transformations: __S(434, __c27, 2),
+          trigger: __S(441, __c27, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetFlowResponseFlowCustom" });
+    case 11:
+      return S.Union([__S(432, __c27, 0), __S(442, __c27, 10)]);
+    case 12:
+      return S.Array(__S(443, __c27, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.NullOr(S.String)),
+          flows: __S(444, __c27, 12),
+          version: S.Number,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV1VariantResponse" });
+      ).annotate({ identifier: "GetFlowResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          imageId: S.String.pipe(T.Label("image_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v1/{image_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImageRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          imageId: S.String.pipe(T.Label("image_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v1/{image_id}/blob",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImageBlobRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImageBlobResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/stats", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImageStatsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allowed: S.optional(S.NullOr(S.Number)),
+          current: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImagesStatsCount" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(__S(481, __c30, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImageStatsResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/logs",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportLogsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String)),
+          logType: S.optional(S.NullOr(S.String)),
+          msg: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SourcingkitMigrationLog" });
+    case 2:
+      return S.Array(__S(513, __c32, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          logs: S.optional(S.NullOr(__S(514, __c32, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportLogsResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportProgressRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endedAt: S.optional(S.NullOr(S.String)),
+          importErrorsCount: S.optional(S.NullOr(S.Number)),
+          importSuccessCount: S.optional(S.NullOr(S.Number)),
+          isAccurate: S.optional(S.NullOr(S.Boolean)),
+          scannedCount: S.optional(S.NullOr(S.Number)),
+          skippedConflictCount: S.optional(S.NullOr(S.Number)),
+          skippedExcludedContentTypeCount: S.optional(S.NullOr(S.Number)),
+          skippedInvalidMediaCount: S.optional(S.NullOr(S.Number)),
+          skippedInvalidNameCount: S.optional(S.NullOr(S.Number)),
+          skippedOversizeCount: S.optional(S.NullOr(S.Number)),
+          skippedStorageClassCount: S.optional(S.NullOr(S.Number)),
+          skippedUnsupportedContentTypeCount: S.optional(S.NullOr(S.Number)),
+          startedAt: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportProgressResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sourceId: S.String.pipe(T.Label("source_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetImportSourceRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          variantId: S.String.pipe(T.Label("variant_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}/flat",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetV1VariantsFlatRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          neverRequireSignedURLs: S.optional(S.NullOr(S.Boolean)),
+          options: __S(192, __c12, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetV1VariantsFlatResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          variantId: S.String.pipe(T.Label("variant_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v1/variants/{variant_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetVariantRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fieldOperator__: S.optional(S.String.pipe(T.Body("<field>[<operator>]"))),
+        }),
+      ).annotate({ identifier: "ListImagesRequestMeta" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          continuationToken: S.optional(S.String.pipe(T.Query("continuation_token"))),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          sortOrder: S.optional(S.String.pipe(T.Query("sort_order"))),
+          creator: S.optional(S.String.pipe(T.Query())),
+          meta: S.optional(__S(592, __c37, 0).pipe(T.DeepQuery("meta"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v2", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImagesRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creator: S.optional(S.NullOr(S.String)),
+          filename: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          meta: S.optional(S.NullOr(S.Unknown)),
+          requireSignedURLs: S.optional(S.NullOr(S.Boolean)),
+          uploaded: S.optional(S.NullOr(S.String)),
+          variants: S.optional(S.NullOr(__S(32, __c2, 0))),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 1:
+      return S.Array(__S(608, __c38, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          images: S.optional(S.NullOr(__S(609, __c38, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImagesResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conflictBehaviour: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String)),
+          endedAt: S.optional(S.NullOr(S.String)),
+          excludedContentTypes: S.optional(S.NullOr(__S(800, __c50, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          imagesPathPrefix: S.optional(S.NullOr(S.String)),
+          logStopped: S.optional(S.NullOr(S.Boolean)),
+          pathPrefix: S.optional(S.NullOr(S.String)),
+          rootDirectory: S.optional(S.NullOr(S.String)),
+          sourceId: S.optional(S.NullOr(S.String)),
+          startedAt: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SourcingkitMigration" });
+    case 2:
+      return S.Array(__S(625, __c39, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          migrations: S.optional(S.NullOr(__S(626, __c39, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImportResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImportSourcesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bucket: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SourcingkitSource" });
+    case 2:
+      return S.Array(__S(641, __c40, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sources: S.optional(S.NullOr(__S(642, __c40, 2))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImportSourcesResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/keys", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListKeysRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/metadata/keys",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMetadataKeysRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          keys: __S(32, __c2, 0),
+          truncated: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMetadataKeysResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          creator: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListV1Request" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1/variants", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVariantsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hero: S.optional(S.NullOr(__S(224, __c14, 0))),
+        }),
+      ).annotate({ identifier: "ImageVariantPublicRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          variants: S.optional(S.NullOr(__S(705, __c44, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVariantsResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/start",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "StartImportRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          etag: S.optional(S.String),
+          flows: __S(444, __c27, 12),
+          version: S.Number,
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/images/v1/flows", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateFlowRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sourceId: S.String.pipe(T.Label("source_id")),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateImportSourceRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          creator: S.optional(S.String),
+          expiry: S.optional(S.String),
+          id: S.optional(S.String),
+          metadata: S.optional(S.Unknown),
+          requireSignedURLs: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/images/v2/direct_upload",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UploadImageDirectRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          migrationId: S.String.pipe(T.Label("migration_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/abort",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AbortImportRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          conflictBehaviour: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String)),
+          endedAt: S.optional(S.NullOr(S.String)),
+          excludedContentTypes: S.optional(S.NullOr(__S(800, __c50, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          imagesPathPrefix: S.optional(S.NullOr(S.String)),
+          logStopped: S.optional(S.NullOr(S.Boolean)),
+          pathPrefix: S.optional(S.NullOr(S.String)),
+          rootDirectory: S.optional(S.NullOr(S.String)),
+          sourceId: S.optional(S.NullOr(S.String)),
+          startedAt: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AbortImportResponse" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sourceId: S.String.pipe(T.Label("source_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}/connectivity",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckImportSourceRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          connectivityStatus: S.optional(S.NullOr(S.String)),
+          reason: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckImportSourceResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -247,7 +247,7 @@ export interface CommunicationServicesLinkNotificationHubRequest {
   /** The resource ID of the notification hub */
   resourceId: string;
   /** Connection string for the notification hub */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 /** A notification hub that has been linked to the communication service */
 export interface LinkedNotificationHub {
@@ -886,9 +886,9 @@ export interface CommunicationServiceKeys {
   /** The secondary access key. */
   secondaryKey?: string | undefined;
   /** CommunicationService connection string constructed via the primaryKey */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** CommunicationService connection string constructed via the secondaryKey */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface ListDomainByEmailServiceResourceRequest {
   /** The ID of the target subscription. The value must be an UUID. */

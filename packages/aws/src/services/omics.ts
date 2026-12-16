@@ -1142,9 +1142,11 @@ export type RunStatusMessage = string;
 export type RunFailureReason = string;
 export type EngineLogStream = string;
 export type RunLogStream = string;
+export type ManifestLogStream = string;
 export interface RunLogLocation {
   engineLogStream?: string | undefined;
   runLogStream?: string | undefined;
+  manifestLogStream?: string | undefined;
 }
 export type RunUuid = string;
 export interface ConfigurationDetails {
@@ -1270,6 +1272,8 @@ export interface GetRunTaskResponse {
   failureReason?: string | undefined;
   imageDetails?: ImageDetails | undefined;
   uuid?: string | undefined;
+  networkingMode?: string | undefined;
+  configuration?: ConfigurationDetails | undefined;
 }
 export interface GetS3AccessPolicyRequest {
   s3AccessPointArn: string;
@@ -9061,7 +9065,11 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetRunRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ engineLogStream: S.optional(S.String), runLogStream: S.optional(S.String) }),
+        S.Struct({
+          engineLogStream: S.optional(S.String),
+          runLogStream: S.optional(S.String),
+          manifestLogStream: S.optional(S.String),
+        }),
       ).annotate({ identifier: "RunLogLocation" });
     case 2:
       return S.suspend(() =>
@@ -9223,6 +9231,8 @@ function __c97(j: number): any {
           failureReason: S.optional(S.String),
           imageDetails: S.optional(__S(777, __c97, 1)),
           uuid: S.optional(S.String),
+          networkingMode: S.optional(S.String),
+          configuration: S.optional(__S(752, __c94, 0)),
         }),
       ).annotate({ identifier: "GetRunTaskResponse" });
   }

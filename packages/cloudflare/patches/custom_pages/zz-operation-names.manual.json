@@ -1,0 +1,95 @@
+{
+  "description": "Operation names the spec does not give: 18 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAnAccountListCustomPages",
+      "path": "/shapes/com.cloudflare.custom_pages#ListCustomPagesForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAnAccountGetACustomPage",
+      "path": "/shapes/com.cloudflare.custom_pages#GetCustomPageForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAnAccountUpdateACustomPage",
+      "path": "/shapes/com.cloudflare.custom_pages#UpdateCustomPageForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAnAccountListCustomAssets",
+      "path": "/shapes/com.cloudflare.custom_pages#ListAssetsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAnAccountCreateACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#CreateAssetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAnAccountDeleteACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#DeleteAssetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAnAccountGetACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#GetAssetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAnAccountUpdateACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#UpdateAssetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAnAccountCreatePreviewToken",
+      "path": "/shapes/com.cloudflare.custom_pages#CreatePreviewTokenForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAZoneListCustomPages",
+      "path": "/shapes/com.cloudflare.custom_pages#ListCustomPagesForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAZoneGetACustomPage",
+      "path": "/shapes/com.cloudflare.custom_pages#GetCustomPageForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAZoneUpdateACustomPage",
+      "path": "/shapes/com.cloudflare.custom_pages#UpdateCustomPageForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAZoneListCustomAssets",
+      "path": "/shapes/com.cloudflare.custom_pages#ListAssetsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAZoneCreateACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#CreateAssetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAZoneDeleteACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#DeleteAssetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAZoneGetACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#GetAssetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomAssetsForAZoneUpdateACustomAsset",
+      "path": "/shapes/com.cloudflare.custom_pages#UpdateAssetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.custom_pages#CustomPagesForAZoneCreatePreviewToken",
+      "path": "/shapes/com.cloudflare.custom_pages#CreatePreviewTokenForZone"
+    }
+  ]
+}

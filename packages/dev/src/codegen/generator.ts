@@ -1,3 +1,20 @@
+/**
+ * The generic smithy→SDK service generator (dev-time only).
+ *
+ * One driver compiles a Smithy JSON model into an Effect SDK service module.
+ * Everything provider-specific arrives through {@link SdkSpec}: import
+ * header, trait vocabulary (which trait ids mean payload/file/nullable/…),
+ * the `T.*` pipe expressions to emit for each binding, how operations are
+ * declared (protocol/retry/error names), and naming policies. The driver
+ * owns the pipeline: operation discovery, reachability, topological order,
+ * schema/interface emission, error classes, pagination validation, and
+ * operation consts.
+ *
+ * A provider's `scripts/generate.ts` reduces to: load models (its own
+ * pipeline — docs-derived specs, patches, …), define its {@link SdkSpec},
+ * call {@link generateService} per model, write files.
+ */
+
 import type { PaginatedTrait } from "@distilled.cloud/core/pagination";
 import { booleanStringEnums, STRING_ENCODED_TRAIT } from "./boolean-string-enums.ts";
 import {
@@ -20,22 +37,6 @@ import {
   STREAM_WHEN_TRAIT,
   streamsOutput,
 } from "./members.ts";
-/**
- * The generic smithy→SDK service generator (dev-time only).
- *
- * One driver compiles a Smithy JSON model into an Effect SDK service module.
- * Everything provider-specific arrives through {@link SdkSpec}: import
- * header, trait vocabulary (which trait ids mean payload/file/nullable/…),
- * the `T.*` pipe expressions to emit for each binding, how operations are
- * declared (protocol/retry/error names), and naming policies. The driver
- * owns the pipeline: operation discovery, reachability, topological order,
- * schema/interface emission, error classes, pagination validation, and
- * operation consts.
- *
- * A provider's `scripts/generate.ts` reduces to: load models (its own
- * pipeline — docs-derived specs, patches, …), define its {@link SdkSpec},
- * call {@link generateService} per model, write files.
- */
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
 import {
   collectOperations,
@@ -61,6 +62,7 @@ import {
 } from "./telemetry.ts";
 
 const PAGINATED_TRAIT = "smithy.api#paginated";
+const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
 /**
  * Error categories, derived from the STANDARD Smithy error traits.
@@ -199,7 +201,7 @@ const responseFieldLines = (
   categories: readonly string[],
   body: string = "S.Unknown",
 ): string[] => {
-  const declared = new Set(fields.map((line) => line.match(/^\s*"?([\w$]+)"?\??:/)?.[1]));
+  const declared = new Set(fields.map((line) => parseFieldLine(line)?.name));
   const out: string[] = [];
   if (!declared.has("body")) out.push(`  body: ${PURE}S.optional(${body}),`);
   if (!declared.has("headers")) {
@@ -209,6 +211,206 @@ const responseFieldLines = (
     out.push(`  retryAfter: ${PURE}S.optional(S.Duration),`);
   }
   return out;
+};
+
+const stripPure = (expr: string): string => expr.replaceAll(PURE, "").trim();
+
+const splitTopLevel = (raw: string): string[] => {
+  const parts: string[] = [];
+  let depth = 0;
+  let quote: string | undefined;
+  let start = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i]!;
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = undefined;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+    } else if (ch === "(" || ch === "[" || ch === "{" || ch === "<") {
+      depth++;
+    } else if (ch === ")" || ch === "]" || ch === "}" || ch === ">") {
+      depth--;
+    } else if (ch === "," && depth === 0) {
+      const part = raw.slice(start, i).trim();
+      if (part) parts.push(part);
+      start = i + 1;
+    }
+  }
+  const tail = raw.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+};
+
+const parseFieldLine = (
+  line: string,
+): { readonly name: string; readonly expr: string } | undefined => {
+  const trimmed = line.trim();
+  let name: string;
+  let rest: string;
+  if (trimmed.startsWith('"')) {
+    const qm = trimmed.match(/^("(?:\\.|[^"\\])*")\s*:\s*([\s\S]+?),?\s*$/);
+    if (!qm) return undefined;
+    try {
+      const parsed = JSON.parse(qm[1]!);
+      if (typeof parsed !== "string") return undefined;
+      name = parsed;
+    } catch {
+      return undefined;
+    }
+    rest = qm[2]!;
+  } else {
+    const im = trimmed.match(/^([A-Za-z_$][\w$]*)\s*:\s*([\s\S]+?),?\s*$/);
+    if (!im) return undefined;
+    name = im[1]!;
+    rest = im[2]!;
+  }
+  return { name, expr: stripPure(rest) };
+};
+
+const isSimpleTypeAtom = (type: string): boolean => /^[A-Za-z_][\w.]*$/.test(type);
+
+const schemaExprToTsType = (
+  raw: string,
+  emittedNames: ReadonlySet<string>,
+): { readonly type: string; readonly usesDuration: boolean } | undefined => {
+  const expr = stripPure(raw);
+  const cast = expr.match(/^S\.Unknown\s+as\s+any\s+as\s+S\.Schema<(.+)>$/);
+  if (cast) return { type: cast[1]!, usesDuration: false };
+  switch (expr) {
+    case "S.String":
+      return { type: "string", usesDuration: false };
+    case "S.Number":
+    case "S.Int":
+      return { type: "number", usesDuration: false };
+    case "S.Boolean":
+      return { type: "boolean", usesDuration: false };
+    case "S.Unknown":
+      return { type: "unknown", usesDuration: false };
+    case "S.Null":
+      return { type: "null", usesDuration: false };
+    case "S.Undefined":
+      return { type: "undefined", usesDuration: false };
+    case "S.Void":
+      return { type: "void", usesDuration: false };
+    case "S.Date":
+      return { type: "Date", usesDuration: false };
+    case "S.Duration":
+      return { type: "Duration.Duration", usesDuration: true };
+  }
+  const lit = expr.match(/^S\.Literal\(([\s\S]+)\)$/);
+  if (lit) {
+    const v = lit[1]!.trim();
+    if (/^(?:"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?|true|false)$/.test(v)) {
+      return { type: v, usesDuration: false };
+    }
+  }
+  const lits = expr.match(/^S\.Literals\(\[([\s\S]+)\]\)$/);
+  if (lits) {
+    const items = splitTopLevel(lits[1]!);
+    if (
+      items.length > 0 &&
+      items.every((v) => /^(?:"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?|true|false)$/.test(v))
+    ) {
+      return { type: items.join(" | "), usesDuration: false };
+    }
+  }
+  const nullOr = expr.match(/^S\.NullOr\(([\s\S]+)\)$/);
+  if (nullOr) {
+    const inner = schemaExprToTsType(nullOr[1]!, emittedNames);
+    if (inner) return { type: `${inner.type} | null`, usesDuration: inner.usesDuration };
+  }
+  const susp = expr.match(/^S\.suspend\(\(\)\s*=>\s*([\s\S]+)\)$/);
+  if (susp) {
+    return schemaExprToTsType(susp[1]!, emittedNames);
+  }
+  const union = expr.match(/^S\.Union\(\[([\s\S]+)\]\)$/);
+  if (union) {
+    const items = splitTopLevel(union[1]!);
+    const mapped = items.map((item) => schemaExprToTsType(item, emittedNames));
+    if (mapped.length > 0 && mapped.every((m) => m !== undefined)) {
+      return {
+        type: mapped.map((m) => m!.type).join(" | "),
+        usesDuration: mapped.some((m) => m!.usesDuration),
+      };
+    }
+  }
+  const arr = expr.match(/^S\.Array\(([\s\S]+)\)$/);
+  if (arr) {
+    const inner = schemaExprToTsType(arr[1]!, emittedNames);
+    if (inner) {
+      const elem = isSimpleTypeAtom(inner.type) ? inner.type : `(${inner.type})`;
+      return { type: `readonly ${elem}[]`, usesDuration: inner.usesDuration };
+    }
+  }
+  const rec = expr.match(/^S\.Record\(([\s\S]+)\)$/);
+  if (rec) {
+    const args = splitTopLevel(rec[1]!);
+    if (args.length === 2) {
+      const k = schemaExprToTsType(args[0]!, emittedNames);
+      const v = schemaExprToTsType(args[1]!, emittedNames);
+      if (k && v) {
+        const type =
+          k.type === "string" || k.type === "number" || k.type === "symbol"
+            ? `{ readonly [key: ${k.type}]: ${v.type} }`
+            : `{ readonly [K in ${k.type}]: ${v.type} }`;
+        return {
+          type,
+          usesDuration: k.usesDuration || v.usesDuration,
+        };
+      }
+    }
+  }
+  if (emittedNames.has(expr)) {
+    return { type: expr, usesDuration: false };
+  }
+  return undefined;
+};
+
+/**
+ * Derive a class-body `declare readonly` line from an emitted error field line.
+ * Generated service files import untyped `@distilled.cloud/core/schema-lite`
+ * builders (`S.String: any`, `S.optional: AnyFn`, …), so without explicit
+ * member declarations every field on a generated `S.TaggedError` subclass leaks
+ * `any`. Deriving from the emitted field expression ensures overrides (such as
+ * `errors.field` emitting `S.Literal(...)` for an error-only Smithy shape) stay
+ * sound and never reference unemitted type declarations.
+ */
+const errorFieldMember = (
+  line: string,
+  opts: {
+    readonly bodyType?: string;
+    readonly emittedNames: ReadonlySet<string>;
+  },
+): { readonly line: string; readonly usesDuration: boolean } | undefined => {
+  const parsed = parseFieldLine(line);
+  if (!parsed) return undefined;
+  const { name } = parsed;
+  // Classes may not declare a field named `constructor` (TS18006, even quoted).
+  if (name === "constructor") return undefined;
+  let { expr } = parsed;
+  let optional = false;
+  const opt = expr.match(/^S\.optional\(([\s\S]+)\)$/);
+  if (opt) {
+    optional = true;
+    expr = stripPure(opt[1]!);
+  }
+  if (name === "body" && opts.bodyType !== undefined) {
+    return {
+      line: `  declare readonly ${tsKey(name)}${optional ? "?" : ""}: ${opts.bodyType};`,
+      usesDuration: false,
+    };
+  }
+  const resolved = schemaExprToTsType(expr, opts.emittedNames) ?? {
+    type: "unknown",
+    usesDuration: false,
+  };
+  return {
+    line: `  declare readonly ${tsKey(name)}${optional ? "?" : ""}: ${resolved.type};`,
+    usesDuration: resolved.usesDuration,
+  };
 };
 
 /** A member's resolved binding. The four generic kinds plus provider extras. */
@@ -993,9 +1195,33 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     tsRefFn: (target: string) => string,
   ): string | undefined =>
     (binaryBody(info) ? "BinaryStream" : rawUploadBody(info) ? "RawBody" : undefined) ??
+    secretTsType(info, tsRefFn) ??
     spec.memberTsType?.(info, tsRefFn) ??
     (spec.extraBindings ?? []).find((b) => b.binding === info.binding && b.tsType !== undefined)
       ?.tsType;
+
+  /**
+   * A secret is `Redacted`, in a request and in a response alike: the caller
+   * wraps what it sends (the protocol unwraps it for the wire), and the
+   * protocol wraps what it decodes (core `sensitive.ts`). That covers the
+   * values core redacts: strings, enums and untyped values. A secret whose
+   * shape is a structure, a list or a number keeps its own type.
+   */
+  const secretTsType = (
+    info: EmittedMember,
+    tsRefFn: (target: string) => string,
+  ): string | undefined =>
+    SENSITIVE_TRAIT in info.traits && redactable(info.target)
+      ? `Redacted.Redacted<${tsRefFn(info.target)}>${info.nullable ? " | null" : ""}`
+      : undefined;
+
+  /** A value core's `sensitive.ts` wraps in `Redacted`. */
+  const redactable = (rawTarget: string): boolean => {
+    const target = canon(rawTarget);
+    if (target === "smithy.api#String" || target === "smithy.api#Document") return true;
+    const type = (shapes[target] as { type?: string } | undefined)?.type;
+    return type === "string" || type === "enum" || type === "document";
+  };
 
   const memberExpr = (info: EmittedMember, selfIdx: number): string => {
     const binary = binaryBody(info);
@@ -1097,9 +1323,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   // Set when any error carries CATEGORY_TRAIT, so the header only imports
   // the category module when something actually uses it.
   let usesCategories = false;
+  let usesDuration = false;
   const errorIds = collectOpErrorIds(selected, shapes);
   const errorIdSet = new Set(errorIds);
   const errorNames = new Set(errorIds.map(local));
+  const emittedNames = new Set(order.filter((id) => !errorIdSet.has(id)).map(local));
 
   const shapeDocs = spec.shapeDocs ?? true;
 
@@ -1125,6 +1353,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           ]);
     const categoryNames = errorCategories(d.traits);
     const members: string[] = [];
+    let bodyType: string | undefined;
     if (spec.errors?.responseFields ?? true) {
       // A documented body is typed, with the raw text of a non-JSON response
       // (an HTML error page from a proxy) as the other case. The schema is
@@ -1136,10 +1365,17 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             .map((t) => `S.suspend(() => ${ref(t, Number.MAX_SAFE_INTEGER)})`)
             .join(", ")}, S.String])`
         : undefined;
+      const hadBody = fields.some((line) => parseFieldLine(line)?.name === "body");
       fields.push(...responseFieldLines(fields, categoryNames, body));
-      if (body !== undefined && !(d.members && "body" in d.members)) {
-        members.push(`  declare readonly body?: ${bodies.map(tsRef).join(" | ")} | string;`);
+      if (body !== undefined && !hadBody) {
+        bodyType = `${bodies.map(tsRef).join(" | ")} | string`;
       }
+    }
+    for (const fieldLine of fields) {
+      const member = errorFieldMember(fieldLine, { bodyType, emittedNames });
+      if (!member) continue;
+      if (member.usesDuration) usesDuration = true;
+      members.push(member.line);
     }
     const matchers = spec.errorMatchersTrait ? d.traits?.[spec.errorMatchersTrait] : undefined;
     const categories = categoryNames.map((n) => `C.with${n}`);
@@ -1999,8 +2235,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     // Core's body schemas: `BinaryStream` for a binary download, `RawBody`
     // for a binary upload.
     const streamTypes = CORE_BODY_SCHEMAS.filter((name) => new RegExp(`\\b${name}\\b`).test(text));
-    if (telemetryImports.size === 0 && streamTypes.length === 0) return text;
+    const needsDuration = usesDuration && !text.includes('from "effect/Duration"');
+    if (telemetryImports.size === 0 && streamTypes.length === 0 && !needsDuration) return text;
     const line =
+      (needsDuration ? `import type * as Duration from "effect/Duration";\n` : "") +
       [...telemetryImports]
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([ns, mod]) => `import * as ${ns} from "${mod}";\n`)
@@ -2015,9 +2253,22 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   };
   const code = withImport(header + telemetryConst + out.join("\n") + "\n");
   return {
-    code: spec.postProcess?.(code) ?? code,
+    code: withRedactedImport(spec.postProcess?.(code) ?? code),
     operations: selected.length,
   };
+};
+
+/**
+ * A module that names `Redacted` (a secret, see `secretTsType`) imports it, whether or not the SDK's own
+ * `postProcess` adds the import.
+ */
+const withRedactedImport = (code: string): string => {
+  if (!code.includes("Redacted.Redacted<") || /from "effect\/Redacted";/.test(code)) return code;
+  const last = [...code.matchAll(/^import [^;]*;\n/gm)].pop();
+  const line = `import type * as Redacted from "effect/Redacted";\n`;
+  if (last === undefined) return line + code;
+  const at = last.index! + last[0].length;
+  return code.slice(0, at) + line + code.slice(at);
 };
 
 // Re-exported so provider specs can be written against the same helpers the

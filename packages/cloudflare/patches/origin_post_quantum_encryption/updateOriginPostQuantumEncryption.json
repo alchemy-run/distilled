@@ -1,0 +1,20 @@
+{
+  "description": "Align origin_post_quantum_encryption#Update with distilled cloudflare/origin-post-quantum-encryption putOriginPostQuantumEncryption",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#UpdateOriginPostQuantumEncryption/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.origin_post_quantum_encryption#InvalidZoneIdentifier"
+        },
+        {
+          "target": "com.cloudflare.origin_post_quantum_encryption#InvalidSettingValue"
+        },
+        {
+          "target": "com.cloudflare.origin_post_quantum_encryption#Forbidden"
+        }
+      ]
+    }
+  ]
+}

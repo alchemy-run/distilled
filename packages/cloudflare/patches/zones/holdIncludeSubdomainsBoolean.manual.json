@@ -13,7 +13,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#PatchHoldResponse/members/include_subdomains/target",
+      "path": "/shapes/com.cloudflare.zones#EditHoldResponse/members/include_subdomains/target",
       "value": "smithy.api#Document"
     },
     {

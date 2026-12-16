@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Type of matcher. One of "equals", "startsWith", or "endsWith". */
 export type CreateCustomEnvironmentRequestBranchMatcherType = "equals" | "startsWith" | "endsWith";
@@ -177,7 +207,7 @@ export interface CreateSharedEnvVariableRequestEvsItem {
   /** The name of the Shared Environment Variable */
   key: string;
   /** The value of the Shared Environment Variable */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A comment to add context on what this Shared Environment Variable is for */
   comment?: string | undefined;
 }
@@ -285,7 +315,7 @@ export interface CreateSharedEnvVariableResponseCreatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type CreateSharedEnvVariableResponseCreatedList =
   Array<CreateSharedEnvVariableResponseCreatedItem>;
@@ -644,7 +674,7 @@ export interface GetSharedEnvVarResponse {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSharedEnvVariableRequest {
   search?: string | undefined;
@@ -744,7 +774,7 @@ export interface ListSharedEnvVariableResponseDataItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type ListSharedEnvVariableResponseDataList = Array<ListSharedEnvVariableResponseDataItem>;
 /** This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data. */
@@ -962,7 +992,7 @@ export interface UpdateSharedEnvVariableRequestUpdatesValue {
   /** The name of the Shared Environment Variable */
   key?: string | undefined;
   /** The value of the Shared Environment Variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The target environment of the Shared Environment Variable */
   target?: UpdateSharedEnvVariableRequestUpdatesValueTargetList | undefined;
   /** Associate a Shared Environment Variable to projects. */
@@ -1113,7 +1143,7 @@ export interface UpdateSharedEnvVariableResponseUpdatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateSharedEnvVariableResponseUpdatedList =
   Array<UpdateSharedEnvVariableResponseUpdatedItem>;

@@ -32,7 +32,7 @@ export interface CreateEventsubSubscriptionRequestTransport {
   /** The callback URL where the notifications are sent. The URL must use the HTTPS protocol and port 443. See [Processing an event](https://dev.twitch.tv/docs/eventsub/handling-webhook-events.md#processing-an-event). Specify this field only if *method* is set to **webhook**. **NOTE**: Redirects are not followed. */
   callback?: string | undefined;
   /** The secret used to verify the signature. The secret must be an ASCII string that's a minimum of 10 characters long and a maximum of 100 characters long. For information about how the secret is used, see [Verifying the event message](https://dev.twitch.tv/docs/eventsub/handling-webhook-events.md#verifying-the-event-message). Specify this field only if *method* is set to **webhook**. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** An ID that identifies the WebSocket to send notifications to. When you connect to EventSub using WebSockets, the server returns the ID in the Welcome message. Specify this field only if *method* is set to **websocket**. */
   session_id?: string | undefined;
   /** An ID that identifies the conduit to send notifications to. When you create a conduit, the server returns the conduit ID. Specify this field only if *method* is set to **conduit**. */

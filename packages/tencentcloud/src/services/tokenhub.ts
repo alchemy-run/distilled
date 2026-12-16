@@ -205,7 +205,7 @@ export interface DeleteTokenPlanApiKeyResponse {
 export interface DescribeApiKeyRequest {
   Platform: string;
   ApiKeyId?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -222,7 +222,7 @@ export type QuotaInfoList = Array<QuotaInfo>;
 export interface DescribeApiKeyResponse {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   Platform?: string | undefined;
   Uin?: string | undefined;
@@ -263,7 +263,7 @@ export interface DescribeApiKeyListRequest {
 export interface ApiKeyDetail {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   Platform?: string | undefined;
   Uin?: string | undefined;
@@ -569,7 +569,7 @@ export interface DescribeTokenPlanApiKeyRequest {
 }
 export interface TokenPlanApiKeyInfo {
   ApiKeyId?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   TeamId?: string | undefined;
   AppId?: string | undefined;
@@ -612,7 +612,7 @@ export interface DescribeTokenPlanApiKeyListRequest {
 }
 export interface TokenPlanApiKeyListItem {
   ApiKeyId?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   TeamId?: string | undefined;
   AppId?: string | undefined;
@@ -644,7 +644,7 @@ export interface DescribeTokenPlanApiKeySecretRequest {
 }
 export interface DescribeTokenPlanApiKeySecretResponse {
   ApiKeyId?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTokenPlanApiKeyUsageDetailRequest {

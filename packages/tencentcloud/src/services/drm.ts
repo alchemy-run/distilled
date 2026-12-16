@@ -123,7 +123,7 @@ export interface DescribeDRMLicenseRequest {
 }
 export interface DescribeDRMLicenseResponse {
   ContentId?: string | undefined;
-  TXEncryptionToken?: string | Redacted.Redacted<string> | undefined;
+  TXEncryptionToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeFairPlayPemRequest {
@@ -170,7 +170,7 @@ export interface GenerateTDRMKeyRequest {
 }
 export interface GenerateTDRMKeyResponse {
   ContentId?: string | undefined;
-  TXEncryptionToken?: string | Redacted.Redacted<string> | undefined;
+  TXEncryptionToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyFairPlayPemRequest {
@@ -205,7 +205,7 @@ export type DrmOutputObjectList = Array<DrmOutputObject>;
 export interface StartEncryptionRequest {
   CosEndPoint: string;
   CosSecretId: string;
-  CosSecretKey: string | Redacted.Redacted<string>;
+  CosSecretKey: Redacted.Redacted<string>;
   DrmType: string;
   SourceObject: DrmSourceObject;
   OutputObjects: DrmOutputObjectList;

@@ -972,7 +972,7 @@ export interface VICredential {
   /** Gets or sets username to connect with the vCenter. */
   username?: string | undefined;
   /** Gets or sets the password to connect with the vCenter. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Describes the properties of a VCenter. */
 export interface VCenterPropertiesInput {
@@ -1399,9 +1399,9 @@ export interface GuestCredential {
   /** Gets or sets username to connect with the guest. */
   username?: string | undefined;
   /** Gets or sets the password to connect with the guest. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Private key used to authenticate to a virtual machine through ssh. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** HTTP Proxy configuration for the VM. */
 export interface HttpProxyConfiguration {
@@ -1674,7 +1674,7 @@ export interface WindowsConfiguration {
   /** Sets domain username. */
   domainUsername?: string | undefined;
   /** Sets domain user password. */
-  domainUserPassword?: string | Redacted.Redacted<string> | undefined;
+  domainUserPassword?: Redacted.Redacted<string> | undefined;
   /** Sets work group name that vm should join. */
   workGroupName?: string | undefined;
   /** Sets product id of the vm. */
@@ -1695,7 +1695,7 @@ export interface OsProfileForVMInstance {
   /** Gets or sets administrator username. */
   adminUsername?: string | undefined;
   /** Sets administrator password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the guestId. */
   guestId?: string | undefined;
   /** Gets or sets the type of the os. */
@@ -2402,7 +2402,7 @@ export interface OsProfileForVMInstanceInput {
   /** Gets or sets administrator username. */
   adminUsername?: string | undefined;
   /** Sets administrator password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the guestId. */
   guestId?: string | undefined;
   /** Gets or sets the type of the os. */

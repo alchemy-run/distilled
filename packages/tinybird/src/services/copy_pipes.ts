@@ -34,7 +34,7 @@ export interface CreatePipeNodeCopyRequest {
   pipe: string;
   node: string;
   /** Auth token. Ensure it has the `PIPE:CREATE` and `DATASOURCE:APPEND` scopes on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Name or the id of the target Data Source. */
   target_datasource?: string | undefined;
   /** Optional. A crontab expression. */
@@ -63,7 +63,7 @@ export type ResumePipeCopyResponse = ResumePipeCopyResponseBodyMap;
 export interface RunPipeCopyRequest {
   pipe: string;
   /** Auth token. Ensure it has the `PIPE:READ` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. The value of the parameters to run the Copy with. They are regular URL query parameters. */
   parameters?: string | undefined;
   /** Optional. One of 'append' or 'replace'. Default is 'append'. */
@@ -75,7 +75,7 @@ export interface UpdatePipeNodeCopyRequest {
   pipe: string;
   node: string;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. Name or the id of the target Data Source. */
   target_datasource?: string | undefined;
   /** Optional. A crontab expression. If schedule_cron='None' the schedule will be removed from the copy pipe, if it was defined */

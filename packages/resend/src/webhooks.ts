@@ -1,5 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -22,8 +20,12 @@ import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
  * if (event.type === "email.bounced") event.data.bounce.type;
  * ```
  */
+
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { ResendWebhookPayloadParseError, ResendWebhookSignatureError } from "./errors.ts";
 import type { WebhookEvent } from "./services/webhook_events.ts";
 
@@ -97,9 +99,9 @@ export const verifySignature = ({
   headers,
   secret,
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
-}: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError> =>
+}: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
-    const key = StandardWebhooks.secretKey(reveal(secret));
+    const key = StandardWebhooks.secretKey(Redacted.value(secret));
     if (key === undefined) {
       return yield* signatureError("Resend webhook secret is not a whsec_ base64 secret");
     }
@@ -131,7 +133,11 @@ const payloadParseError = (message: string, cause?: unknown) =>
  */
 export const constructEvent = (
   options: ConstructEventOptions,
-): Effect.Effect<WebhookEvent, ResendWebhookSignatureError | ResendWebhookPayloadParseError> =>
+): Effect.Effect<
+  WebhookEvent,
+  ResendWebhookSignatureError | ResendWebhookPayloadParseError,
+  TimingSafeEqual
+> =>
   Effect.gen(function* () {
     yield* verifySignature(options);
     const parsed: unknown = yield* Effect.try({

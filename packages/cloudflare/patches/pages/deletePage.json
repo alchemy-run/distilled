@@ -1,0 +1,17 @@
+{
+  "description": "Align pages#ProjectsDelete with distilled cloudflare/pages deleteProject",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#DeletePage/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#ProjectNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -239,13 +239,13 @@ export interface CreateMountSessionRequest {
 }
 export type Ipv4Address = string;
 export type Ipv6Address = string;
-export type MountToken = string | redacted.Redacted<string>;
+export type MountToken = redacted.Redacted<string>;
 export interface MountSessionEndpoint {
   availabilityZoneId?: string | undefined;
   ipv4Address?: string | undefined;
   ipv6Address?: string | undefined;
   port?: number | undefined;
-  mountToken?: string | redacted.Redacted<string> | undefined;
+  mountToken?: redacted.Redacted<string> | undefined;
   issuedAt?: Date | undefined;
 }
 export type MountSessionEndpoints = MountSessionEndpoint[];

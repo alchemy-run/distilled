@@ -26,12 +26,12 @@ const TELEMETRY = {
 
 export interface AssociateCvvRequest {
   /** The token to associate the CVV with. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The value of the CVV you wish to associate with the token. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   cvv?: string | undefined;
 }
 export interface ServerToServerTokenizationResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   firstSix: string;
   lastFour: string;
   referenceNumber: string;
@@ -51,7 +51,7 @@ export interface ExtractCardRequest {
 }
 export interface ExtractCardResponse {
   /** The token representing the extracted card. Use this token in the cards endpoint to complete the checkout. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The first six digits of the extracted card number. */
   firstSix: string;
   /** The last four digits of the extracted card number. */

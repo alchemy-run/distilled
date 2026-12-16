@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -56,7 +59,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -72,7 +78,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -88,7 +97,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The type of embed for a lesson */
@@ -202,11 +214,11 @@ export interface CourseLessonVideoAsset {
   /** The signed playback ID of the Mux asset */
   signed_playback_id: string | null;
   /** The signed storyboard playback token of the Mux asset */
-  signed_storyboard_playback_token: string | Redacted.Redacted<string> | null;
+  signed_storyboard_playback_token: Redacted.Redacted<string> | null;
   /** The signed thumbnail playback token of the Mux asset */
-  signed_thumbnail_playback_token: string | Redacted.Redacted<string> | null;
+  signed_thumbnail_playback_token: Redacted.Redacted<string> | null;
   /** The signed video playback token of the Mux asset */
-  signed_video_playback_token: string | Redacted.Redacted<string> | null;
+  signed_video_playback_token: Redacted.Redacted<string> | null;
   /** The status of the Mux asset */
   status: MuxAssetStatuses;
   /** The datetime the mux asset was last updated. */

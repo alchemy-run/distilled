@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * E2B webhook verification -- hand-written.
  *
@@ -21,12 +18,17 @@ import { reveal } from "@distilled.cloud/core/redacted";
  * });
  * ```
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import { Crypto } from "@distilled.cloud/core/crypto";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
   type WebhookSecret,
 } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { E2BWebhookSignatureError } from "./errors.ts";
 
 export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
@@ -52,7 +54,7 @@ const fail = (message: string, cause?: unknown) =>
 export const verifySignature = /*@__PURE__*/ Effect.fn("E2B.Webhooks.verifySignature")(function* (
   options: VerifySignatureOptions,
 ) {
-  const secret = reveal(options.secret);
+  const secret = Redacted.value(options.secret);
   if (secret === "") return yield* fail("The webhook secret is empty");
   if (!options.signature) return yield* fail("The e2b-signature header is missing");
   const prefix = encoder.encode(secret);
@@ -67,7 +69,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("E2B.Webhooks.verifySigna
     ),
   );
   const expected = encoder.encode(toBase64(digest).replace(/=+$/, ""));
-  if (!timingSafeEqual(expected, encoder.encode(options.signature))) {
+  const timingSafeEqual = yield* TimingSafeEqual;
+  const same = yield* timingSafeEqual(expected, encoder.encode(options.signature));
+  if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }
 });

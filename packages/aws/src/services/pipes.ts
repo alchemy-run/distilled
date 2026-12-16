@@ -155,12 +155,12 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type PipeName = string;
-export type PipeDescription = string | redacted.Redacted<string>;
+export type PipeDescription = redacted.Redacted<string>;
 export type RequestedPipeState = string;
 export type ArnOrUrl = string;
-export type EventPattern = string | redacted.Redacted<string>;
+export type EventPattern = redacted.Redacted<string>;
 export interface Filter {
-  Pattern?: string | redacted.Redacted<string> | undefined;
+  Pattern?: redacted.Redacted<string> | undefined;
 }
 export type FilterList = Filter[];
 export interface FilterCriteria {
@@ -205,37 +205,37 @@ export interface PipeSourceSqsQueueParameters {
 }
 export type SecretManagerArn = string;
 export type MQBrokerAccessCredentials = { BasicAuth: string };
-export type MQBrokerQueueName = string | redacted.Redacted<string>;
+export type MQBrokerQueueName = redacted.Redacted<string>;
 export interface PipeSourceActiveMQBrokerParameters {
   Credentials: MQBrokerAccessCredentials;
-  QueueName: string | redacted.Redacted<string>;
+  QueueName: redacted.Redacted<string>;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
 }
-export type URI = string | redacted.Redacted<string>;
+export type URI = redacted.Redacted<string>;
 export interface PipeSourceRabbitMQBrokerParameters {
   Credentials: MQBrokerAccessCredentials;
-  QueueName: string | redacted.Redacted<string>;
-  VirtualHost?: string | redacted.Redacted<string> | undefined;
+  QueueName: redacted.Redacted<string>;
+  VirtualHost?: redacted.Redacted<string> | undefined;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
 }
-export type KafkaTopicName = string | redacted.Redacted<string>;
+export type KafkaTopicName = redacted.Redacted<string>;
 export type MSKStartPosition = string;
 export type MSKAccessCredentials =
   | { SaslScram512Auth: string; ClientCertificateTlsAuth?: undefined }
   | { SaslScram512Auth?: undefined; ClientCertificateTlsAuth: string };
 export interface PipeSourceManagedStreamingKafkaParameters {
-  TopicName: string | redacted.Redacted<string>;
+  TopicName: redacted.Redacted<string>;
   StartingPosition?: string | undefined;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
-  ConsumerGroupID?: string | redacted.Redacted<string> | undefined;
+  ConsumerGroupID?: redacted.Redacted<string> | undefined;
   Credentials?: MSKAccessCredentials | undefined;
 }
 export type SelfManagedKafkaStartPosition = string;
-export type EndpointString = string | redacted.Redacted<string>;
-export type KafkaBootstrapServers = (string | redacted.Redacted<string>)[];
+export type EndpointString = redacted.Redacted<string>;
+export type KafkaBootstrapServers = redacted.Redacted<string>[];
 export type SelfManagedKafkaAccessConfigurationCredentials =
   | {
       BasicAuth: string;
@@ -261,21 +261,21 @@ export type SelfManagedKafkaAccessConfigurationCredentials =
       SaslScram256Auth?: undefined;
       ClientCertificateTlsAuth: string;
     };
-export type SubnetId = string | redacted.Redacted<string>;
-export type SubnetIds = (string | redacted.Redacted<string>)[];
-export type SecurityGroupId = string | redacted.Redacted<string>;
-export type SecurityGroupIds = (string | redacted.Redacted<string>)[];
+export type SubnetId = redacted.Redacted<string>;
+export type SubnetIds = redacted.Redacted<string>[];
+export type SecurityGroupId = redacted.Redacted<string>;
+export type SecurityGroupIds = redacted.Redacted<string>[];
 export interface SelfManagedKafkaAccessConfigurationVpc {
-  Subnets?: (string | redacted.Redacted<string>)[] | undefined;
-  SecurityGroup?: (string | redacted.Redacted<string>)[] | undefined;
+  Subnets?: redacted.Redacted<string>[] | undefined;
+  SecurityGroup?: redacted.Redacted<string>[] | undefined;
 }
 export interface PipeSourceSelfManagedKafkaParameters {
-  TopicName: string | redacted.Redacted<string>;
+  TopicName: redacted.Redacted<string>;
   StartingPosition?: string | undefined;
-  AdditionalBootstrapServers?: (string | redacted.Redacted<string>)[] | undefined;
+  AdditionalBootstrapServers?: redacted.Redacted<string>[] | undefined;
   BatchSize?: number | undefined;
   MaximumBatchingWindowInSeconds?: number | undefined;
-  ConsumerGroupID?: string | redacted.Redacted<string> | undefined;
+  ConsumerGroupID?: redacted.Redacted<string> | undefined;
   Credentials?: SelfManagedKafkaAccessConfigurationCredentials | undefined;
   ServerRootCaCertificate?: string | undefined;
   Vpc?: SelfManagedKafkaAccessConfigurationVpc | undefined;
@@ -291,26 +291,22 @@ export interface PipeSourceParameters {
   SelfManagedKafkaParameters?: PipeSourceSelfManagedKafkaParameters | undefined;
 }
 export type OptionalArn = string;
-export type InputTemplate = string | redacted.Redacted<string>;
-export type PathParameter = string | redacted.Redacted<string>;
-export type PathParameterList = (string | redacted.Redacted<string>)[];
+export type InputTemplate = redacted.Redacted<string>;
+export type PathParameter = redacted.Redacted<string>;
+export type PathParameterList = redacted.Redacted<string>[];
 export type HeaderKey = string;
-export type HeaderValue = string | redacted.Redacted<string>;
-export type HeaderParametersMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type HeaderValue = redacted.Redacted<string>;
+export type HeaderParametersMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type QueryStringKey = string;
-export type QueryStringValue = string | redacted.Redacted<string>;
-export type QueryStringParametersMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type QueryStringValue = redacted.Redacted<string>;
+export type QueryStringParametersMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface PipeEnrichmentHttpParameters {
-  PathParameterValues?: (string | redacted.Redacted<string>)[] | undefined;
-  HeaderParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  QueryStringParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  PathParameterValues?: redacted.Redacted<string>[] | undefined;
+  HeaderParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  QueryStringParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface PipeEnrichmentParameters {
-  InputTemplate?: string | redacted.Redacted<string> | undefined;
+  InputTemplate?: redacted.Redacted<string> | undefined;
   HttpParameters?: PipeEnrichmentHttpParameters | undefined;
 }
 export type PipeTargetInvocationType = string;
@@ -320,51 +316,51 @@ export interface PipeTargetLambdaFunctionParameters {
 export interface PipeTargetStateMachineParameters {
   InvocationType?: string | undefined;
 }
-export type KinesisPartitionKey = string | redacted.Redacted<string>;
+export type KinesisPartitionKey = redacted.Redacted<string>;
 export interface PipeTargetKinesisStreamParameters {
-  PartitionKey: string | redacted.Redacted<string>;
+  PartitionKey: redacted.Redacted<string>;
 }
 export type ArnOrJsonPath = string;
 export type LimitMin1 = number;
 export type LaunchType = string;
-export type Subnet = string | redacted.Redacted<string>;
-export type Subnets = (string | redacted.Redacted<string>)[];
-export type SecurityGroup = string | redacted.Redacted<string>;
-export type SecurityGroups = (string | redacted.Redacted<string>)[];
+export type Subnet = redacted.Redacted<string>;
+export type Subnets = redacted.Redacted<string>[];
+export type SecurityGroup = redacted.Redacted<string>;
+export type SecurityGroups = redacted.Redacted<string>[];
 export type AssignPublicIp = string;
 export interface AwsVpcConfiguration {
-  Subnets: (string | redacted.Redacted<string>)[];
-  SecurityGroups?: (string | redacted.Redacted<string>)[] | undefined;
+  Subnets: redacted.Redacted<string>[];
+  SecurityGroups?: redacted.Redacted<string>[] | undefined;
   AssignPublicIp?: string | undefined;
 }
 export interface NetworkConfiguration {
   awsvpcConfiguration?: AwsVpcConfiguration | undefined;
 }
-export type CapacityProvider = string | redacted.Redacted<string>;
+export type CapacityProvider = redacted.Redacted<string>;
 export type CapacityProviderStrategyItemWeight = number;
 export type CapacityProviderStrategyItemBase = number;
 export interface CapacityProviderStrategyItem {
-  capacityProvider: string | redacted.Redacted<string>;
+  capacityProvider: redacted.Redacted<string>;
   weight?: number | undefined;
   base?: number | undefined;
 }
 export type CapacityProviderStrategy = CapacityProviderStrategyItem[];
 export type PlacementConstraintType = string;
-export type PlacementConstraintExpression = string | redacted.Redacted<string>;
+export type PlacementConstraintExpression = redacted.Redacted<string>;
 export interface PlacementConstraint {
   type?: string | undefined;
-  expression?: string | redacted.Redacted<string> | undefined;
+  expression?: redacted.Redacted<string> | undefined;
 }
 export type PlacementConstraints = PlacementConstraint[];
 export type PlacementStrategyType = string;
-export type PlacementStrategyField = string | redacted.Redacted<string>;
+export type PlacementStrategyField = redacted.Redacted<string>;
 export interface PlacementStrategy {
   type?: string | undefined;
-  field?: string | redacted.Redacted<string> | undefined;
+  field?: redacted.Redacted<string> | undefined;
 }
 export type PlacementStrategies = PlacementStrategy[];
 export type PropagateTags = string;
-export type ReferenceId = string | redacted.Redacted<string>;
+export type ReferenceId = redacted.Redacted<string>;
 export type StringList = string[];
 export interface EcsEnvironmentVariable {
   name?: string | undefined;
@@ -413,10 +409,10 @@ export interface EcsTaskOverride {
   TaskRoleArn?: string | undefined;
 }
 export type TagKey = string;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export interface PipeTargetEcsTaskParameters {
@@ -432,7 +428,7 @@ export interface PipeTargetEcsTaskParameters {
   PlacementConstraints?: PlacementConstraint[] | undefined;
   PlacementStrategy?: PlacementStrategy[] | undefined;
   PropagateTags?: string | undefined;
-  ReferenceId?: string | redacted.Redacted<string> | undefined;
+  ReferenceId?: redacted.Redacted<string> | undefined;
   Overrides?: EcsTaskOverride | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -477,52 +473,50 @@ export interface PipeTargetBatchJobParameters {
   DependsOn?: BatchJobDependency[] | undefined;
   Parameters?: { [key: string]: string | undefined } | undefined;
 }
-export type MessageGroupId = string | redacted.Redacted<string>;
-export type MessageDeduplicationId = string | redacted.Redacted<string>;
+export type MessageGroupId = redacted.Redacted<string>;
+export type MessageDeduplicationId = redacted.Redacted<string>;
 export interface PipeTargetSqsQueueParameters {
-  MessageGroupId?: string | redacted.Redacted<string> | undefined;
-  MessageDeduplicationId?: string | redacted.Redacted<string> | undefined;
+  MessageGroupId?: redacted.Redacted<string> | undefined;
+  MessageDeduplicationId?: redacted.Redacted<string> | undefined;
 }
 export interface PipeTargetHttpParameters {
-  PathParameterValues?: (string | redacted.Redacted<string>)[] | undefined;
-  HeaderParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  QueryStringParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  PathParameterValues?: redacted.Redacted<string>[] | undefined;
+  HeaderParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  QueryStringParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type SecretManagerArnOrJsonPath = string;
-export type Database = string | redacted.Redacted<string>;
-export type DbUser = string | redacted.Redacted<string>;
-export type StatementName = string | redacted.Redacted<string>;
-export type Sql = string | redacted.Redacted<string>;
-export type Sqls = (string | redacted.Redacted<string>)[];
+export type Database = redacted.Redacted<string>;
+export type DbUser = redacted.Redacted<string>;
+export type StatementName = redacted.Redacted<string>;
+export type Sql = redacted.Redacted<string>;
+export type Sqls = redacted.Redacted<string>[];
 export interface PipeTargetRedshiftDataParameters {
   SecretManagerArn?: string | undefined;
-  Database: string | redacted.Redacted<string>;
-  DbUser?: string | redacted.Redacted<string> | undefined;
-  StatementName?: string | redacted.Redacted<string> | undefined;
+  Database: redacted.Redacted<string>;
+  DbUser?: redacted.Redacted<string> | undefined;
+  StatementName?: redacted.Redacted<string> | undefined;
   WithEvent?: boolean | undefined;
-  Sqls: (string | redacted.Redacted<string>)[];
+  Sqls: redacted.Redacted<string>[];
 }
-export type SageMakerPipelineParameterName = string | redacted.Redacted<string>;
-export type SageMakerPipelineParameterValue = string | redacted.Redacted<string>;
+export type SageMakerPipelineParameterName = redacted.Redacted<string>;
+export type SageMakerPipelineParameterValue = redacted.Redacted<string>;
 export interface SageMakerPipelineParameter {
-  Name: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type SageMakerPipelineParameterList = SageMakerPipelineParameter[];
 export interface PipeTargetSageMakerPipelineParameters {
   PipelineParameterList?: SageMakerPipelineParameter[] | undefined;
 }
-export type EventBridgeEndpointId = string | redacted.Redacted<string>;
-export type EventBridgeDetailType = string | redacted.Redacted<string>;
-export type EventBridgeEventSource = string | redacted.Redacted<string>;
+export type EventBridgeEndpointId = redacted.Redacted<string>;
+export type EventBridgeDetailType = redacted.Redacted<string>;
+export type EventBridgeEventSource = redacted.Redacted<string>;
 export type EventBridgeEventResourceList = string[];
 export type JsonPath = string;
 export interface PipeTargetEventBridgeEventBusParameters {
-  EndpointId?: string | redacted.Redacted<string> | undefined;
-  DetailType?: string | redacted.Redacted<string> | undefined;
-  Source?: string | redacted.Redacted<string> | undefined;
+  EndpointId?: redacted.Redacted<string> | undefined;
+  DetailType?: redacted.Redacted<string> | undefined;
+  Source?: redacted.Redacted<string> | undefined;
   Resources?: string[] | undefined;
   Time?: string | undefined;
 }
@@ -578,7 +572,7 @@ export interface PipeTargetTimestreamParameters {
   MultiMeasureMappings?: MultiMeasureMapping[] | undefined;
 }
 export interface PipeTargetParameters {
-  InputTemplate?: string | redacted.Redacted<string> | undefined;
+  InputTemplate?: redacted.Redacted<string> | undefined;
   LambdaFunctionParameters?: PipeTargetLambdaFunctionParameters | undefined;
   StepFunctionStateMachineParameters?: PipeTargetStateMachineParameters | undefined;
   KinesisStreamParameters?: PipeTargetKinesisStreamParameters | undefined;
@@ -593,7 +587,7 @@ export interface PipeTargetParameters {
   TimestreamParameters?: PipeTargetTimestreamParameters | undefined;
 }
 export type RoleArn = string;
-export type TagMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type TagMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type S3OutputFormat = string;
 export interface S3LogDestinationParameters {
   BucketName: string;
@@ -622,7 +616,7 @@ export interface PipeLogConfigurationParameters {
 export type KmsKeyIdentifier = string;
 export interface CreatePipeRequest {
   Name: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DesiredState?: string | undefined;
   Source: string;
   SourceParameters?: PipeSourceParameters | undefined;
@@ -631,7 +625,7 @@ export interface CreatePipeRequest {
   Target: string;
   TargetParameters?: PipeTargetParameters | undefined;
   RoleArn: string;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LogConfiguration?: PipeLogConfigurationParameters | undefined;
   KmsKeyIdentifier?: string | undefined;
 }
@@ -683,7 +677,7 @@ export interface PipeLogConfiguration {
 export interface DescribePipeResponse {
   Arn?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DesiredState?: string | undefined;
   CurrentState?: string | undefined;
   StateReason?: string | undefined;
@@ -694,14 +688,14 @@ export interface DescribePipeResponse {
   Target?: string | undefined;
   TargetParameters?: PipeTargetParameters | undefined;
   RoleArn?: string | undefined;
-  Tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   CreationTime?: Date | undefined;
   LastModifiedTime?: Date | undefined;
   LogConfiguration?: PipeLogConfiguration | undefined;
   KmsKeyIdentifier?: string | undefined;
 }
 export type ResourceArn = string;
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export type LimitMax100 = number;
 export interface ListPipesRequest {
   NamePrefix?: string | undefined;
@@ -709,7 +703,7 @@ export interface ListPipesRequest {
   CurrentState?: string | undefined;
   SourcePrefix?: string | undefined;
   TargetPrefix?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   Limit?: number | undefined;
 }
 export interface Pipe {
@@ -727,13 +721,13 @@ export interface Pipe {
 export type PipeList = Pipe[];
 export interface ListPipesResponse {
   Pipes?: Pipe[] | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartPipeRequest {
   Name: string;
@@ -759,7 +753,7 @@ export interface StopPipeResponse {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | redacted.Redacted<string> | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type TagKeyList = string[];
@@ -824,7 +818,7 @@ export interface UpdatePipeSourceParameters {
 }
 export interface UpdatePipeRequest {
   Name: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DesiredState?: string | undefined;
   SourceParameters?: UpdatePipeSourceParameters | undefined;
   Enrichment?: string | undefined;

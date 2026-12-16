@@ -135,6 +135,8 @@ export interface TracingAggregationQueryBody {
   compareFilter?: CompareFilter | undefined;
   /** Filter by service names. */
   serviceNames?: TracingAggregationQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Property filters applied to spans in both windows. */
   filterGroup?: TracingAggregationQueryBodyFilterGroupList | undefined;
   /** Max rows to return, ordered by total_duration_nano DESC. Defaults to 100; hard max 5000. Keep this small to bound the response size -- a high value on high-cardinality span names (e.g. untemplated URL paths) returns a very large payload. Prefer narrowing with `serviceNames`/`filterGroup` over raising the limit. */
@@ -234,6 +236,8 @@ export interface TracingAttributeBreakdownQueryBody {
   compareFilter?: CompareFilter | undefined;
   /** Filter by service names. */
   serviceNames?: TracingAttributeBreakdownQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Property filters scoping the spans the breakdown runs over (e.g. only error spans). */
   filterGroup?: TracingAttributeBreakdownQueryBodyFilterGroupList | undefined;
 }
@@ -302,6 +306,8 @@ export interface TracingCountBody {
   dateRange?: TracingDateRange | undefined;
   /** Filter by service names. */
   serviceNames?: TracingCountBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Filter by OTel span status codes (0 Unset, 1 OK, 2 Error) -- not HTTP status codes. Use [2] to select error spans. */
   statusCodes?: TracingCountBodyStatusCodesList | undefined;
   /** Property filters for the count. Either a flat list of filters or a nested filter group. */
@@ -330,6 +336,8 @@ export interface TracingDurationHistogramQueryBody {
   dateRange?: TracingDateRange | undefined;
   /** Filter by service names. */
   serviceNames?: TracingDurationHistogramQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Filter by OTel span status codes (0 Unset, 1 OK, 2 Error) -- not HTTP status codes. Use [2] to select error spans. */
   statusCodes?: TracingDurationHistogramQueryBodyStatusCodesList | undefined;
   /** Property filters for the query. */
@@ -472,6 +480,8 @@ export interface TracingTimeseriesQueryBody {
   dateRange?: TracingDateRange | undefined;
   /** Filter by service names. */
   serviceNames?: TracingTimeseriesQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Filter by OTel span status codes (0 Unset, 1 OK, 2 Error) -- not HTTP status codes. Use [2] to select error spans. */
   statusCodes?: TracingTimeseriesQueryBodyStatusCodesList | undefined;
   /** Property filters for the query. */
@@ -516,6 +526,8 @@ export interface TracingQueryBody {
   dateRange?: TracingDateRange | undefined;
   /** Filter by service names. */
   serviceNames?: TracingQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Filter by OTel span status codes (0 Unset, 1 OK, 2 Error) -- not HTTP status codes. Use [2] to select error spans. */
   statusCodes?: TracingQueryBodyStatusCodesList | undefined;
   /** Column to order by. Defaults to timestamp. Ordering by timestamp paginates via the keyset cursor ('after'); ordering by duration paginates via 'offset'. * `timestamp` - timestamp * `duration` - duration */
@@ -766,6 +778,8 @@ export interface TracingSparklineQueryBody {
   dateRange?: TracingDateRange | undefined;
   /** Filter by service names. */
   serviceNames?: TracingSparklineQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Filter by OTel span status codes (0 Unset, 1 OK, 2 Error) -- not HTTP status codes. Use [2] to select error spans. */
   statusCodes?: TracingSparklineQueryBodyStatusCodesList | undefined;
   /** Property filters for the query. */
@@ -1074,6 +1088,8 @@ export interface TracingTreeQueryBody {
   compareFilter?: CompareFilter | undefined;
   /** Filter by service names. */
   serviceNames?: TracingTreeQueryBodyServiceNamesList | undefined;
+  /** Only include spans whose session id equals this value, read from any of the project's session id attribute keys on span or resource attributes. An empty value matches no spans, and null means no session scope. */
+  sessionId?: string | null | undefined;
   /** Additional property filters applied to spans in both windows. */
   filterGroup?: TracingTreeQueryBodyFilterGroupList | undefined;
 }
@@ -2110,6 +2126,7 @@ function __c5(j: number): any {
         S.Struct({
           dateRange: S.optional(__S(528, __c33, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           statusCodes: S.optional(__S(656, __c41, 0)),
           filterGroup: S.optional(__S(545, __c34, 1)),
         }),
@@ -2154,6 +2171,7 @@ function __c6(j: number): any {
         S.Struct({
           dateRange: S.optional(__S(528, __c33, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           statusCodes: S.optional(__S(656, __c41, 0)),
           orderBy: S.optional(S.String),
           orderDirection: S.optional(S.String),
@@ -2596,6 +2614,7 @@ function __c13(j: number): any {
           dateRange: S.optional(__S(528, __c33, 0)),
           compareFilter: S.optional(__S(512, __c32, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           filterGroup: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "TracingTreeQueryBody" });
@@ -3027,6 +3046,7 @@ function __c31(j: number): any {
           dateRange: S.optional(__S(528, __c33, 0)),
           compareFilter: S.optional(__S(512, __c32, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           filterGroup: S.optional(__S(545, __c34, 1)),
           limit: S.optional(S.Number),
           offset: S.optional(S.Number),
@@ -3214,6 +3234,7 @@ function __c39(j: number): any {
           dateRange: S.optional(__S(528, __c33, 0)),
           compareFilter: S.optional(__S(512, __c32, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           filterGroup: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "TracingAttributeBreakdownQueryBody" });
@@ -3288,6 +3309,7 @@ function __c42(j: number): any {
         S.Struct({
           dateRange: S.optional(__S(528, __c33, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           statusCodes: S.optional(__S(656, __c41, 0)),
           filterGroup: S.optional(S.Unknown),
         }),
@@ -3334,6 +3356,7 @@ function __c44(j: number): any {
         S.Struct({
           dateRange: S.optional(__S(528, __c33, 0)),
           serviceNames: S.optional(__S(64, __c4, 0)),
+          sessionId: S.optional(S.NullOr(S.String)),
           statusCodes: S.optional(__S(656, __c41, 0)),
           filterGroup: S.optional(__S(545, __c34, 1)),
           rootSpans: S.optional(S.Boolean),

@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: SystemErrorResponse | UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -60,7 +63,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -80,7 +86,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: SystemErrorResponse | UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PreconditionFailed
@@ -96,7 +105,10 @@ export class PreconditionFailed
     [{ status: 412 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: UnauthorizedResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class WebhookAddressInUse
@@ -111,7 +123,9 @@ export class WebhookAddressInUse
     [{ status: 400, message: { includes: "webhook with this address already exists" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: SystemErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateSigningKeyRequest {}
@@ -121,7 +135,7 @@ export interface SigningKey {
   /** Time at which the object was created. Measured in seconds since the Unix epoch. */
   created_at: string;
   /** A Base64 encoded private key that can be used with the RS256 algorithm when creating a [JWT](https://jwt.io/). **Note that this value is only returned once when creating a URL signing key.** */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface SigningKeyResponse {
   data: SigningKey;
@@ -140,7 +154,7 @@ export interface Webhook {
   /** Time at which the webhook was created, as an ISO 8601 UTC datetime. */
   created_at: string;
   /** Secret used to verify that webhook payloads were sent by Mux. **Note that this value is only returned once when creating a webhook.** */
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface WebhookResponse {
   data: Webhook;

@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type AuthTokenStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING" | "DELETING";
 /** Auth token for the cluster. */
@@ -90,7 +122,7 @@ export interface AuthToken {
   /** Identifier. Name of the auth token. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token} */
   name?: string | undefined;
   /** Output only. The service generated authentication token used to connect to the Redis cluster. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Output only. Create time of the auth token. */
   createTime?: string | undefined;
   /** Output only. State of the auth token. */
@@ -102,6 +134,8 @@ export interface AddAuthTokenRequest {
   authToken?: AuthToken | undefined;
 }
 export interface AddAuthTokenProjectsLocationsClustersTokenAuthUsersRequest extends AddAuthTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the token auth user resource that this auth token will be added for. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user} */
   tokenAuthUser: string;
 }
@@ -109,25 +143,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** { `createTime`: The time the operation was created. `endTime`: The time the operation finished running. `target`: Server-defined resource path for the target of the operation. `verb`: Name of the verb executed by the operation. `statusDetail`: Human-readable status of the operation, if any. `cancelRequested`: Identifies whether the user has requested cancellation of the operation. Operations that have successfully been cancelled have Operation.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`. `apiVersion`: API version used to start the operation. } */
-  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** { `createTime`: The time the operation was created. `endTime`: The time the operation finished running. `target`: Server-defined resource path for the target of the operation. `verb`: Name of the verb executed by the operation. `statusDetail`: Human-readable status of the operation, if any. `cancelRequested`: Identifies whether the user has requested cancellation of the operation. Operations that have successfully been cancelled have Operation.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`. `apiVersion`: API version used to start the operation. } */
+  metadata?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Request message for AddTokenAuthUser. */
 export interface AddTokenAuthUserRequest {
@@ -135,6 +169,8 @@ export interface AddTokenAuthUserRequest {
   tokenAuthUser?: string | undefined;
 }
 export interface AddTokenAuthUserProjectsLocationsClustersRequest extends AddTokenAuthUserRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The cluster resource that this token auth user will be added for. Format: projects/{project}/locations/{location}/clusters/{cluster} */
   cluster: string;
 }
@@ -146,10 +182,14 @@ export interface BackupClusterRequest {
   backupId?: string | undefined;
 }
 export interface BackupProjectsLocationsClustersRequest extends BackupClusterRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis cluster resource name using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
@@ -157,12 +197,13 @@ export interface CancelProjectsLocationsOperationsRequest {
 export interface Empty {}
 /** A single ACL rule which defines the policy for a user. */
 export interface AclRule {
-  /** Required. The rule to be applied to the username. Ex: "on >password123 ~* +@all" The format of the rule is defined by Redis OSS: https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/ */
-  rule?: string | undefined;
   /** Required. Specifies the IAM user or service account to be added to the ACL policy. This username will be directly set on the Redis OSS. */
   username?: string | undefined;
+  /** Required. The rule to be applied to the username. Ex: "on >password123 ~* +@all" The format of the rule is defined by Redis OSS: https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/ */
+  rule?: string | undefined;
 }
 export type AclRuleList = Array<AclRule>;
+export type AclPolicyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "UPDATING" | "DELETING";
 export type AclPolicyRevisionStatusStateEnum =
   | "STATE_UNSPECIFIED"
   | "APPLYING"
@@ -170,14 +211,14 @@ export type AclPolicyRevisionStatusStateEnum =
   | "FAILED";
 /** AclPolicyRevisionStatus stores the per-revision status for an attached cluster. */
 export interface AclPolicyRevisionStatus {
+  /** Output only. AclPolicyRevision state. */
+  state?: AclPolicyRevisionStatusStateEnum | (string & {}) | undefined;
   /** Output only. The resource name of the ACL policy revision this status refers to. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{revision}" */
   aclPolicyRevision?: string | undefined;
   /** Output only. Human-readable error message providing more details for FAILED states. */
   errorMessage?: string | undefined;
   /** Output only. The revision number of the ACL policy revision this status refers to. */
   aclPolicyRevisionNumber?: string | undefined;
-  /** Output only. AclPolicyRevision state. */
-  state?: AclPolicyRevisionStatusStateEnum | (string & {}) | undefined;
 }
 export type AclPolicyRevisionStatusList = Array<AclPolicyRevisionStatus>;
 /** ClusterAclPolicyAttachment stores the ACL policy status for an attached cluster for the revisions successfully applied, under application or failed. */
@@ -188,33 +229,128 @@ export interface ClusterAclPolicyAttachment {
   aclPolicyRevisionStatuses?: AclPolicyRevisionStatusList | undefined;
 }
 export type ClusterAclPolicyAttachmentList = Array<ClusterAclPolicyAttachment>;
-export type AclPolicyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "UPDATING" | "DELETING";
 /** The ACL policy resource. */
 export interface AclPolicy {
-  /** Identifier. Full resource path of the ACL policy. */
-  name?: string | undefined;
-  /** Output only. The timestamp that the ACL policy was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp that the ACL policy was created. */
-  createTime?: string | undefined;
   /** Output only. Etag for the ACL policy. */
   etag?: string | undefined;
   /** Required. The ACL rules within the ACL policy. */
   rules?: AclRuleList | undefined;
+  /** Output only. The timestamp that the ACL policy was last updated. */
+  updateTime?: string | undefined;
+  /** Identifier. Full resource path of the ACL policy. */
+  name?: string | undefined;
+  /** Output only. The timestamp that the ACL policy was created. */
+  createTime?: string | undefined;
+  /** Output only. The state of the ACL policy. */
+  state?: AclPolicyStateEnum | (string & {}) | undefined;
   /** Output only. Deprecated: Used in drift resolution. */
   version?: string | undefined;
   /** Output only. The ACL policy attachment status for each attached cluster. */
   clusterAclPolicyAttachments?: ClusterAclPolicyAttachmentList | undefined;
-  /** Output only. The state of the ACL policy. */
-  state?: AclPolicyStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsAclPoliciesRequest extends AclPolicy {
-  /** Required. The logical name of the ACL policy in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the customer project / location */
-  aclPolicyId?: string | undefined;
-  /** Required. The resource name of the cluster location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Idempotent request UUID. . */
   requestId?: string | undefined;
+  /** Required. The resource name of the cluster location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
+  parent: string;
+  /** Required. The logical name of the ACL policy in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the customer project / location */
+  aclPolicyId?: string | undefined;
+}
+export type RDBConfigRdbSnapshotPeriodEnum =
+  | "SNAPSHOT_PERIOD_UNSPECIFIED"
+  | "ONE_HOUR"
+  | "SIX_HOURS"
+  | "TWELVE_HOURS"
+  | "TWENTY_FOUR_HOURS";
+/** Configuration of the RDB based persistence. */
+export interface RDBConfig {
+  /** Optional. Period between RDB snapshots. */
+  rdbSnapshotPeriod?: RDBConfigRdbSnapshotPeriodEnum | (string & {}) | undefined;
+  /** Optional. The time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. If not provided, the current time will be used. */
+  rdbSnapshotStartTime?: string | undefined;
+}
+export type AOFConfigAppendFsyncEnum = "APPEND_FSYNC_UNSPECIFIED" | "NO" | "EVERYSEC" | "ALWAYS";
+/** Configuration of the AOF based persistence. */
+export interface AOFConfig {
+  /** Optional. fsync configuration. */
+  appendFsync?: AOFConfigAppendFsyncEnum | (string & {}) | undefined;
+}
+export type ClusterPersistenceConfigModeEnum =
+  | "PERSISTENCE_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "RDB"
+  | "AOF";
+/** Configuration of the persistence functionality. */
+export interface ClusterPersistenceConfig {
+  /** Optional. RDB configuration. This field will be ignored if mode is not RDB. */
+  rdbConfig?: RDBConfig | undefined;
+  /** Optional. AOF configuration. This field will be ignored if mode is not AOF. */
+  aofConfig?: AOFConfig | undefined;
+  /** Optional. The mode of persistence. */
+  mode?: ClusterPersistenceConfigModeEnum | (string & {}) | undefined;
+}
+export interface PscConfig {
+  /** Required. The network where the IP address of the discovery endpoint will be reserved, in the form of projects/{network_project}/global/networks/{network_id}. */
+  network?: string | undefined;
+}
+/** Endpoints on each network, for Redis clients to connect to the cluster. */
+export interface DiscoveryEndpoint {
+  /** Output only. The port number of the exposed Redis endpoint. */
+  port?: number | undefined;
+  /** Output only. Address of the exposed Redis endpoint used by clients to connect to the service. The address could be either IP or hostname. */
+  address?: string | undefined;
+  /** Output only. Customer configuration for where the endpoint is created and accessed from. */
+  pscConfig?: PscConfig | undefined;
+}
+export type DiscoveryEndpointList = Array<DiscoveryEndpoint>;
+export type StringList = Array<string>;
+export type ZoneDistributionConfigModeEnum =
+  | "ZONE_DISTRIBUTION_MODE_UNSPECIFIED"
+  | "MULTI_ZONE"
+  | "SINGLE_ZONE";
+/** Zone distribution config for allocation of cluster resources. */
+export interface ZoneDistributionConfig {
+  /** Optional. Specify the zones of a multi-zone cluster where Redis Cluster allocates resources. This flag isn't applicable for single-zone clusters. */
+  zones?: StringList | undefined;
+  /** Optional. When SINGLE ZONE distribution is selected, zone field would be used to allocate all resources in that zone. This is not applicable to MULTI_ZONE, and would be ignored for MULTI_ZONE clusters. */
+  zone?: string | undefined;
+  /** Optional. The mode of zone distribution. Defaults to MULTI_ZONE, when not specified. */
+  mode?: ZoneDistributionConfigModeEnum | (string & {}) | undefined;
+  /** Output only. The exact list of zones where the cluster currently has active VMs. */
+  activeZones?: StringList | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+export type PscConnectionConnectionTypeEnum =
+  | "CONNECTION_TYPE_UNSPECIFIED"
+  | "CONNECTION_TYPE_DISCOVERY"
+  | "CONNECTION_TYPE_PRIMARY"
+  | "CONNECTION_TYPE_READER";
+export type PscConnectionPscConnectionStatusEnum =
+  | "PSC_CONNECTION_STATUS_UNSPECIFIED"
+  | "PSC_CONNECTION_STATUS_ACTIVE"
+  | "PSC_CONNECTION_STATUS_NOT_FOUND";
+/** Details of consumer resources in a PSC connection. */
+export interface PscConnection {
+  /** Required. The IP allocated on the consumer network for the PSC forwarding rule. */
+  address?: string | undefined;
+  /** Required. The consumer network where the IP address resides, in the form of projects/{project_id}/global/networks/{network_id}. */
+  network?: string | undefined;
+  /** Required. The URI of the consumer side forwarding rule. Example: projects/{projectNumOrId}/regions/us-east1/forwardingRules/{resourceId}. */
+  forwardingRule?: string | undefined;
+  /** Required. The service attachment which is the target of the PSC connection, in the form of projects/{project-id}/regions/{region}/serviceAttachments/{service-attachment-id}. */
+  serviceAttachment?: string | undefined;
+  /** Output only. Type of the PSC connection. */
+  connectionType?: PscConnectionConnectionTypeEnum | (string & {}) | undefined;
+  /** Optional. Project ID of the consumer project where the forwarding rule is created in. */
+  projectId?: string | undefined;
+  /** Required. The PSC connection id of the forwarding rule connected to the service attachment. */
+  pscConnectionId?: string | undefined;
+  /** Output only. port will only be set for Primary/Reader or Discovery endpoint. */
+  port?: number | undefined;
+  /** Output only. The status of the PSC connection. Please note that this value is updated periodically. To get the latest status of a PSC connection, follow https://cloud.google.com/vpc/docs/configure-private-service-connect-services#endpoint-details. */
+  pscConnectionStatus?: PscConnectionPscConnectionStatusEnum | (string & {}) | undefined;
 }
 export type PscAutoConnectionPscConnectionStatusEnum =
   | "PSC_CONNECTION_STATUS_UNSPECIFIED"
@@ -227,59 +363,29 @@ export type PscAutoConnectionConnectionTypeEnum =
   | "CONNECTION_TYPE_READER";
 /** Details of consumer resources in a PSC connection that is created through Service Connectivity Automation. */
 export interface PscAutoConnection {
-  /** Output only. The status of the PSC connection. Please note that this value is updated periodically. Please use Private Service Connect APIs for the latest status. */
-  pscConnectionStatus?: PscAutoConnectionPscConnectionStatusEnum | (string & {}) | undefined;
-  /** Output only. Type of the PSC connection. */
-  connectionType?: PscAutoConnectionConnectionTypeEnum | (string & {}) | undefined;
-  /** Required. The consumer project_id where the forwarding rule is created from. */
-  projectId?: string | undefined;
   /** Output only. The service attachment which is the target of the PSC connection, in the form of projects/{project-id}/regions/{region}/serviceAttachments/{service-attachment-id}. */
   serviceAttachment?: string | undefined;
-  /** Output only. The URI of the consumer side forwarding rule. Example: projects/{projectNumOrId}/regions/us-east1/forwardingRules/{resourceId}. */
-  forwardingRule?: string | undefined;
   /** Output only. The IP allocated on the consumer network for the PSC forwarding rule. */
   address?: string | undefined;
   /** Required. The consumer network where the IP address resides, in the form of projects/{project_id}/global/networks/{network_id}. */
   network?: string | undefined;
   /** Output only. The PSC connection id of the forwarding rule connected to the service attachment. */
   pscConnectionId?: string | undefined;
-}
-export type PscConnectionConnectionTypeEnum =
-  | "CONNECTION_TYPE_UNSPECIFIED"
-  | "CONNECTION_TYPE_DISCOVERY"
-  | "CONNECTION_TYPE_PRIMARY"
-  | "CONNECTION_TYPE_READER";
-export type PscConnectionPscConnectionStatusEnum =
-  | "PSC_CONNECTION_STATUS_UNSPECIFIED"
-  | "PSC_CONNECTION_STATUS_ACTIVE"
-  | "PSC_CONNECTION_STATUS_NOT_FOUND";
-/** Details of consumer resources in a PSC connection. */
-export interface PscConnection {
-  /** Output only. Type of the PSC connection. */
-  connectionType?: PscConnectionConnectionTypeEnum | (string & {}) | undefined;
-  /** Required. The PSC connection id of the forwarding rule connected to the service attachment. */
-  pscConnectionId?: string | undefined;
-  /** Optional. Project ID of the consumer project where the forwarding rule is created in. */
+  /** Required. The consumer project_id where the forwarding rule is created from. */
   projectId?: string | undefined;
-  /** Required. The IP allocated on the consumer network for the PSC forwarding rule. */
-  address?: string | undefined;
-  /** Required. The service attachment which is the target of the PSC connection, in the form of projects/{project-id}/regions/{region}/serviceAttachments/{service-attachment-id}. */
-  serviceAttachment?: string | undefined;
-  /** Output only. The status of the PSC connection. Please note that this value is updated periodically. To get the latest status of a PSC connection, follow https://cloud.google.com/vpc/docs/configure-private-service-connect-services#endpoint-details. */
-  pscConnectionStatus?: PscConnectionPscConnectionStatusEnum | (string & {}) | undefined;
-  /** Output only. port will only be set for Primary/Reader or Discovery endpoint. */
-  port?: number | undefined;
-  /** Required. The consumer network where the IP address resides, in the form of projects/{project_id}/global/networks/{network_id}. */
-  network?: string | undefined;
-  /** Required. The URI of the consumer side forwarding rule. Example: projects/{projectNumOrId}/regions/us-east1/forwardingRules/{resourceId}. */
+  /** Output only. The status of the PSC connection. Please note that this value is updated periodically. Please use Private Service Connect APIs for the latest status. */
+  pscConnectionStatus?: PscAutoConnectionPscConnectionStatusEnum | (string & {}) | undefined;
+  /** Output only. The URI of the consumer side forwarding rule. Example: projects/{projectNumOrId}/regions/us-east1/forwardingRules/{resourceId}. */
   forwardingRule?: string | undefined;
+  /** Output only. Type of the PSC connection. */
+  connectionType?: PscAutoConnectionConnectionTypeEnum | (string & {}) | undefined;
 }
 /** Detailed information of each PSC connection. */
 export interface ConnectionDetail {
-  /** Detailed information of a PSC connection that is created through service connectivity automation. */
-  pscAutoConnection?: PscAutoConnection | undefined;
   /** Detailed information of a PSC connection that is created by the customer who owns the cluster. */
   pscConnection?: PscConnection | undefined;
+  /** Detailed information of a PSC connection that is created through service connectivity automation. */
+  pscAutoConnection?: PscAutoConnection | undefined;
 }
 export type ConnectionDetailList = Array<ConnectionDetail>;
 /** ClusterEndpoint consists of PSC connections that are created as a group in each VPC network for accessing the cluster. In each group, there shall be one connection for each service attachment in the cluster. */
@@ -288,17 +394,15 @@ export interface ClusterEndpoint {
   connections?: ConnectionDetailList | undefined;
 }
 export type ClusterEndpointList = Array<ClusterEndpoint>;
-/** Details of the applied ACL policy. */
-export interface AclPolicyInfo {
-  /** Output only. A list of status for various revisions of this ACL policy on the cluster. */
-  aclPolicyRevisionStatuses?: AclPolicyRevisionStatusList | undefined;
-  /** Output only. The revision number of the applied ACL policy revision. */
-  appliedAclPolicyRevisionNumber?: string | undefined;
-  /** Output only. The resource name of the applied ACL policy revision. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{revision}" */
-  appliedAclPolicyRevision?: string | undefined;
-  /** Output only. The resource name of the applied ACL policy. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}" */
-  appliedAclPolicy?: string | undefined;
-}
+export type ClusterAuthorizationModeEnum =
+  | "AUTH_MODE_UNSPECIFIED"
+  | "AUTH_MODE_IAM_AUTH"
+  | "AUTH_MODE_DISABLED"
+  | "AUTH_MODE_TOKEN_AUTH";
+export type ClusterTransitEncryptionModeEnum =
+  | "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"
+  | "TRANSIT_ENCRYPTION_MODE_DISABLED"
+  | "TRANSIT_ENCRYPTION_MODE_SERVER_AUTHENTICATION";
 export type ClusterNodeTypeEnum =
   | "NODE_TYPE_UNSPECIFIED"
   | "REDIS_SHARED_CORE_NANO"
@@ -308,22 +412,109 @@ export type ClusterNodeTypeEnum =
   | "REDIS_HIGHCPU_MEDIUM"
   | "REDIS_STANDARD_LARGE"
   | "REDIS_HIGHMEM_2XLARGE";
+export type PscServiceAttachmentConnectionTypeEnum =
+  | "CONNECTION_TYPE_UNSPECIFIED"
+  | "CONNECTION_TYPE_DISCOVERY"
+  | "CONNECTION_TYPE_PRIMARY"
+  | "CONNECTION_TYPE_READER";
+/** Configuration of a service attachment of the cluster, for creating PSC connections. */
+export interface PscServiceAttachment {
+  /** Output only. Type of a PSC connection targeting this service attachment. */
+  connectionType?: PscServiceAttachmentConnectionTypeEnum | (string & {}) | undefined;
+  /** Output only. Service attachment URI which your self-created PscConnection should use as target */
+  serviceAttachment?: string | undefined;
+}
+export type PscServiceAttachmentList = Array<PscServiceAttachment>;
+export type PscConfigList = Array<PscConfig>;
 export type ClusterServerCaModeEnum =
   | "SERVER_CA_MODE_UNSPECIFIED"
   | "SERVER_CA_MODE_GOOGLE_MANAGED_PER_INSTANCE_CA"
   | "SERVER_CA_MODE_GOOGLE_MANAGED_SHARED_CA"
   | "SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA";
-export type PscConnectionList = Array<PscConnection>;
+/** Backups that generated and managed by memorystore. */
+export interface ManagedBackupSource {
+  /** Optional. Example: //redis.googleapis.com/projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup} A shorter version (without the prefix) of the backup name is also supported, like projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup_id} In this case, it assumes the backup is under redis.googleapis.com. */
+  backup?: string | undefined;
+}
+/** Upcoming maintenance schedule. */
+export interface ClusterMaintenanceSchedule {
+  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
+  endTime?: string | undefined;
+  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
+  startTime?: string | undefined;
+}
+/** Details of the remote cluster associated with this cluster in a cross cluster replication setup. */
+export interface RemoteCluster {
+  /** Output only. The full resource path of the remote cluster in the format: projects//locations//clusters/ */
+  cluster?: string | undefined;
+  /** Output only. The unique identifier of the remote cluster. */
+  uid?: string | undefined;
+}
+export type RemoteClusterList = Array<RemoteCluster>;
+/** An output only view of all the member clusters participating in the cross cluster replication. */
+export interface Membership {
+  /** Output only. The primary cluster that acts as the source of replication for the secondary clusters. */
+  primaryCluster?: RemoteCluster | undefined;
+  /** Output only. The list of secondary clusters replicating from the primary cluster. */
+  secondaryClusters?: RemoteClusterList | undefined;
+}
+export type CrossClusterReplicationConfigClusterRoleEnum =
+  | "CLUSTER_ROLE_UNSPECIFIED"
+  | "NONE"
+  | "PRIMARY"
+  | "SECONDARY";
+/** Cross cluster replication config. */
+export interface CrossClusterReplicationConfig {
+  /** Output only. The last time cross cluster replication config was updated. */
+  updateTime?: string | undefined;
+  /** Details of the primary cluster that is used as the replication source for this secondary cluster. This field is only set for a secondary cluster. */
+  primaryCluster?: RemoteCluster | undefined;
+  /** Output only. An output only view of all the member clusters participating in the cross cluster replication. This view will be provided by every member cluster irrespective of its cluster role(primary or secondary). A primary cluster can provide information about all the secondary clusters replicating from it. However, a secondary cluster only knows about the primary cluster from which it is replicating. However, for scenarios, where the primary cluster is unavailable(e.g. regional outage), a GetCluster request can be sent to any other member cluster and this field will list all the member clusters participating in cross cluster replication. */
+  membership?: Membership | undefined;
+  /** Output only. The role of the cluster in cross cluster replication. */
+  clusterRole?: CrossClusterReplicationConfigClusterRoleEnum | (string & {}) | undefined;
+  /** List of secondary clusters that are replicating from this primary cluster. This field is only set for a primary cluster. */
+  secondaryClusters?: RemoteClusterList | undefined;
+}
+export type UpdateInfoTargetNodeTypeEnum =
+  | "NODE_TYPE_UNSPECIFIED"
+  | "REDIS_SHARED_CORE_NANO"
+  | "REDIS_HIGHMEM_MEDIUM"
+  | "REDIS_HIGHMEM_XLARGE"
+  | "REDIS_STANDARD_SMALL"
+  | "REDIS_HIGHCPU_MEDIUM"
+  | "REDIS_STANDARD_LARGE"
+  | "REDIS_HIGHMEM_2XLARGE";
+/** Represents information about an updating cluster. */
+export interface UpdateInfo {
+  /** Target node type for redis cluster. */
+  targetNodeType?: UpdateInfoTargetNodeTypeEnum | (string & {}) | undefined;
+  /** Target number of replica nodes per shard. */
+  targetReplicaCount?: number | undefined;
+  /** Target number of shards for redis cluster */
+  targetShardCount?: number | undefined;
+}
+/** Represents additional information about the state of the cluster. */
+export interface StateInfo {
+  /** Describes ongoing update on the cluster when cluster state is UPDATING. */
+  updateInfo?: UpdateInfo | undefined;
+}
+export type ClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING";
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
   /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
   hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
 }
 export type ClusterWeeklyMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -344,196 +535,28 @@ export interface ClusterWeeklyMaintenanceWindow {
 export type ClusterWeeklyMaintenanceWindowList = Array<ClusterWeeklyMaintenanceWindow>;
 /** Maintenance policy per cluster. */
 export interface ClusterMaintenancePolicy {
-  /** Output only. The time when the policy was created i.e. Maintenance Window or Deny Period was assigned. */
-  createTime?: string | undefined;
   /** Output only. The time when the policy was updated i.e. Maintenance Window or Deny Period was updated. */
   updateTime?: string | undefined;
   /** Optional. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_maintenance_window is expected to be one. */
   weeklyMaintenanceWindow?: ClusterWeeklyMaintenanceWindowList | undefined;
+  /** Output only. The time when the policy was created i.e. Maintenance Window or Deny Period was assigned. */
+  createTime?: string | undefined;
 }
-export type StringList = Array<string>;
-export type ZoneDistributionConfigModeEnum =
-  | "ZONE_DISTRIBUTION_MODE_UNSPECIFIED"
-  | "MULTI_ZONE"
-  | "SINGLE_ZONE";
-/** Zone distribution config for allocation of cluster resources. */
-export interface ZoneDistributionConfig {
-  /** Optional. Specify the zones of a multi-zone cluster where Redis Cluster allocates resources. This flag isn't applicable for single-zone clusters. */
-  zones?: StringList | undefined;
-  /** Optional. The mode of zone distribution. Defaults to MULTI_ZONE, when not specified. */
-  mode?: ZoneDistributionConfigModeEnum | (string & {}) | undefined;
-  /** Output only. The exact list of zones where the cluster currently has active VMs. */
-  activeZones?: StringList | undefined;
-  /** Optional. When SINGLE ZONE distribution is selected, zone field would be used to allocate all resources in that zone. This is not applicable to MULTI_ZONE, and would be ignored for MULTI_ZONE clusters. */
-  zone?: string | undefined;
+/** Details of the applied ACL policy. */
+export interface AclPolicyInfo {
+  /** Output only. The resource name of the applied ACL policy. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}" */
+  appliedAclPolicy?: string | undefined;
+  /** Output only. The resource name of the applied ACL policy revision. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{revision}" */
+  appliedAclPolicyRevision?: string | undefined;
+  /** Output only. The revision number of the applied ACL policy revision. */
+  appliedAclPolicyRevisionNumber?: string | undefined;
+  /** Output only. A list of status for various revisions of this ACL policy on the cluster. */
+  aclPolicyRevisionStatuses?: AclPolicyRevisionStatusList | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-/** Backups that generated and managed by memorystore. */
-export interface ManagedBackupSource {
-  /** Optional. Example: //redis.googleapis.com/projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup} A shorter version (without the prefix) of the backup name is also supported, like projects/{project}/locations/{location}/backupCollections/{collection}/backups/{backup_id} In this case, it assumes the backup is under redis.googleapis.com. */
-  backup?: string | undefined;
-}
-export type PscServiceAttachmentConnectionTypeEnum =
-  | "CONNECTION_TYPE_UNSPECIFIED"
-  | "CONNECTION_TYPE_DISCOVERY"
-  | "CONNECTION_TYPE_PRIMARY"
-  | "CONNECTION_TYPE_READER";
-/** Configuration of a service attachment of the cluster, for creating PSC connections. */
-export interface PscServiceAttachment {
-  /** Output only. Type of a PSC connection targeting this service attachment. */
-  connectionType?: PscServiceAttachmentConnectionTypeEnum | (string & {}) | undefined;
-  /** Output only. Service attachment URI which your self-created PscConnection should use as target */
-  serviceAttachment?: string | undefined;
-}
-export type PscServiceAttachmentList = Array<PscServiceAttachment>;
-export type AutomatedBackupConfigAutomatedBackupModeEnum =
-  | "AUTOMATED_BACKUP_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** This schedule allows the backup to be triggered at a fixed frequency (currently only daily is supported). */
-export interface FixedFrequencySchedule {
-  /** Required. The start time of every automated backup in UTC. It must be set to the start of an hour. This field is required. */
-  startTime?: TimeOfDay | undefined;
-}
-/** The automated backup config for a cluster. */
-export interface AutomatedBackupConfig {
-  /** Optional. The automated backup mode. If the mode is disabled, the other fields will be ignored. */
-  automatedBackupMode?: AutomatedBackupConfigAutomatedBackupModeEnum | (string & {}) | undefined;
-  /** Optional. How long to keep automated backups before the backups are deleted. The value should be between 1 day and 365 days. If not specified, the default value is 35 days. */
-  retention?: string | undefined;
-  /** Optional. Trigger automated backups at a fixed frequency. */
-  fixedFrequencySchedule?: FixedFrequencySchedule | undefined;
-}
-export type RDBConfigRdbSnapshotPeriodEnum =
-  | "SNAPSHOT_PERIOD_UNSPECIFIED"
-  | "ONE_HOUR"
-  | "SIX_HOURS"
-  | "TWELVE_HOURS"
-  | "TWENTY_FOUR_HOURS";
-/** Configuration of the RDB based persistence. */
-export interface RDBConfig {
-  /** Optional. The time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. If not provided, the current time will be used. */
-  rdbSnapshotStartTime?: string | undefined;
-  /** Optional. Period between RDB snapshots. */
-  rdbSnapshotPeriod?: RDBConfigRdbSnapshotPeriodEnum | (string & {}) | undefined;
-}
-export type ClusterPersistenceConfigModeEnum =
-  | "PERSISTENCE_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "RDB"
-  | "AOF";
-export type AOFConfigAppendFsyncEnum = "APPEND_FSYNC_UNSPECIFIED" | "NO" | "EVERYSEC" | "ALWAYS";
-/** Configuration of the AOF based persistence. */
-export interface AOFConfig {
-  /** Optional. fsync configuration. */
-  appendFsync?: AOFConfigAppendFsyncEnum | (string & {}) | undefined;
-}
-/** Configuration of the persistence functionality. */
-export interface ClusterPersistenceConfig {
-  /** Optional. RDB configuration. This field will be ignored if mode is not RDB. */
-  rdbConfig?: RDBConfig | undefined;
-  /** Optional. The mode of persistence. */
-  mode?: ClusterPersistenceConfigModeEnum | (string & {}) | undefined;
-  /** Optional. AOF configuration. This field will be ignored if mode is not AOF. */
-  aofConfig?: AOFConfig | undefined;
-}
-export type ClusterTransitEncryptionModeEnum =
-  | "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"
-  | "TRANSIT_ENCRYPTION_MODE_DISABLED"
-  | "TRANSIT_ENCRYPTION_MODE_SERVER_AUTHENTICATION";
-export type ClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING";
-/** Upcoming maintenance schedule. */
-export interface ClusterMaintenanceSchedule {
-  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
-  startTime?: string | undefined;
-  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
-  endTime?: string | undefined;
-}
-export type UpdateInfoTargetNodeTypeEnum =
-  | "NODE_TYPE_UNSPECIFIED"
-  | "REDIS_SHARED_CORE_NANO"
-  | "REDIS_HIGHMEM_MEDIUM"
-  | "REDIS_HIGHMEM_XLARGE"
-  | "REDIS_STANDARD_SMALL"
-  | "REDIS_HIGHCPU_MEDIUM"
-  | "REDIS_STANDARD_LARGE"
-  | "REDIS_HIGHMEM_2XLARGE";
-/** Represents information about an updating cluster. */
-export interface UpdateInfo {
-  /** Target number of shards for redis cluster */
-  targetShardCount?: number | undefined;
-  /** Target number of replica nodes per shard. */
-  targetReplicaCount?: number | undefined;
-  /** Target node type for redis cluster. */
-  targetNodeType?: UpdateInfoTargetNodeTypeEnum | (string & {}) | undefined;
-}
-/** Represents additional information about the state of the cluster. */
-export interface StateInfo {
-  /** Describes ongoing update on the cluster when cluster state is UPDATING. */
-  updateInfo?: UpdateInfo | undefined;
-}
-export interface PscConfig {
-  /** Required. The network where the IP address of the discovery endpoint will be reserved, in the form of projects/{network_project}/global/networks/{network_id}. */
-  network?: string | undefined;
-}
-export type PscConfigList = Array<PscConfig>;
 /** Backups stored in Cloud Storage buckets. The Cloud Storage buckets need to be the same region as the clusters. */
 export interface GcsBackupSource {
   /** Optional. URIs of the Cloud Storage objects to import. Example: gs://bucket1/object1, gs://bucket2/folder2/object2 */
   uris?: StringList | undefined;
-}
-/** Endpoints on each network, for Redis clients to connect to the cluster. */
-export interface DiscoveryEndpoint {
-  /** Output only. The port number of the exposed Redis endpoint. */
-  port?: number | undefined;
-  /** Output only. Address of the exposed Redis endpoint used by clients to connect to the service. The address could be either IP or hostname. */
-  address?: string | undefined;
-  /** Output only. Customer configuration for where the endpoint is created and accessed from. */
-  pscConfig?: PscConfig | undefined;
-}
-export type DiscoveryEndpointList = Array<DiscoveryEndpoint>;
-export type ClusterAuthorizationModeEnum =
-  | "AUTH_MODE_UNSPECIFIED"
-  | "AUTH_MODE_IAM_AUTH"
-  | "AUTH_MODE_DISABLED"
-  | "AUTH_MODE_TOKEN_AUTH";
-/** Details of the remote cluster associated with this cluster in a cross cluster replication setup. */
-export interface RemoteCluster {
-  /** Output only. The unique identifier of the remote cluster. */
-  uid?: string | undefined;
-  /** Output only. The full resource path of the remote cluster in the format: projects//locations//clusters/ */
-  cluster?: string | undefined;
-}
-export type RemoteClusterList = Array<RemoteCluster>;
-/** An output only view of all the member clusters participating in the cross cluster replication. */
-export interface Membership {
-  /** Output only. The list of secondary clusters replicating from the primary cluster. */
-  secondaryClusters?: RemoteClusterList | undefined;
-  /** Output only. The primary cluster that acts as the source of replication for the secondary clusters. */
-  primaryCluster?: RemoteCluster | undefined;
-}
-export type CrossClusterReplicationConfigClusterRoleEnum =
-  | "CLUSTER_ROLE_UNSPECIFIED"
-  | "NONE"
-  | "PRIMARY"
-  | "SECONDARY";
-/** Cross cluster replication config. */
-export interface CrossClusterReplicationConfig {
-  /** Output only. An output only view of all the member clusters participating in the cross cluster replication. This view will be provided by every member cluster irrespective of its cluster role(primary or secondary). A primary cluster can provide information about all the secondary clusters replicating from it. However, a secondary cluster only knows about the primary cluster from which it is replicating. However, for scenarios, where the primary cluster is unavailable(e.g. regional outage), a GetCluster request can be sent to any other member cluster and this field will list all the member clusters participating in cross cluster replication. */
-  membership?: Membership | undefined;
-  /** Details of the primary cluster that is used as the replication source for this secondary cluster. This field is only set for a secondary cluster. */
-  primaryCluster?: RemoteCluster | undefined;
-  /** Output only. The last time cross cluster replication config was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The role of the cluster in cross cluster replication. */
-  clusterRole?: CrossClusterReplicationConfigClusterRoleEnum | (string & {}) | undefined;
-  /** List of secondary clusters that are replicating from this primary cluster. This field is only set for a primary cluster. */
-  secondaryClusters?: RemoteClusterList | undefined;
 }
 export type EncryptionInfoKmsKeyPrimaryStateEnum =
   | "KMS_KEY_STATE_UNSPECIFIED"
@@ -560,102 +583,123 @@ export interface EncryptionInfo {
   /** Output only. Type of encryption. */
   encryptionType?: EncryptionInfoEncryptionTypeEnum | (string & {}) | undefined;
 }
+export type AutomatedBackupConfigAutomatedBackupModeEnum =
+  | "AUTOMATED_BACKUP_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+/** This schedule allows the backup to be triggered at a fixed frequency (currently only daily is supported). */
+export interface FixedFrequencySchedule {
+  /** Required. The start time of every automated backup in UTC. It must be set to the start of an hour. This field is required. */
+  startTime?: TimeOfDay | undefined;
+}
+/** The automated backup config for a cluster. */
+export interface AutomatedBackupConfig {
+  /** Optional. How long to keep automated backups before the backups are deleted. The value should be between 1 day and 365 days. If not specified, the default value is 35 days. */
+  retention?: string | undefined;
+  /** Optional. The automated backup mode. If the mode is disabled, the other fields will be ignored. */
+  automatedBackupMode?: AutomatedBackupConfigAutomatedBackupModeEnum | (string & {}) | undefined;
+  /** Optional. Trigger automated backups at a fixed frequency. */
+  fixedFrequencySchedule?: FixedFrequencySchedule | undefined;
+}
+export type PscConnectionList = Array<PscConnection>;
 /** A cluster instance. */
 export interface Cluster {
-  /** Optional. A list of cluster endpoints. */
-  clusterEndpoints?: ClusterEndpointList | undefined;
-  /** Output only. The timestamp associated with the cluster creation request. */
-  createTime?: string | undefined;
-  /** Output only. Details of the applied ACL policy. */
-  aclPolicyInfo?: AclPolicyInfo | undefined;
-  /** Output only. System assigned, unique identifier for the cluster. */
-  uid?: string | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. This field can be used to trigger self service update to indicate the desired maintenance version. The input to this field can be determined by the available_maintenance_versions field. */
-  maintenanceVersion?: string | undefined;
-  /** Optional. The type of a redis node in the cluster. NodeType determines the underlying machine-type of a redis node. */
-  nodeType?: ClusterNodeTypeEnum | (string & {}) | undefined;
-  /** Output only. Redis memory size in GB for the entire cluster rounded up to the next integer. */
-  sizeGb?: number | undefined;
-  /** Optional. Server CA mode for the cluster. */
-  serverCaMode?: ClusterServerCaModeEnum | (string & {}) | undefined;
-  /** Output only. The list of PSC connections that are auto-created through service connectivity automation. */
-  pscConnections?: PscConnectionList | undefined;
-  /** Optional. ClusterMaintenancePolicy determines when to allow or deny updates. */
-  maintenancePolicy?: ClusterMaintenancePolicy | undefined;
-  /** Optional. Input only. Rotate the server certificates. */
-  rotateServerCertificate?: boolean | undefined;
-  /** Optional. If true, cluster endpoints that are created and registered by customers can be deleted asynchronously. That is, such a cluster endpoint can be de-registered before the forwarding rules in the cluster endpoint are deleted. */
-  asyncClusterEndpointsDeletionEnabled?: boolean | undefined;
-  /** Optional. The number of replica nodes per shard. */
-  replicaCount?: number | undefined;
-  /** Output only. Precise value of redis memory size in GB for the entire cluster. */
-  preciseSizeGb?: number | undefined;
-  /** Optional. This config will be used to determine how the customer wants us to distribute cluster resources within the region. */
-  zoneDistributionConfig?: ZoneDistributionConfig | undefined;
-  /** Optional. Labels to represent user-provided metadata. */
-  labels?: StringMap | undefined;
-  /** Optional. Backups generated and managed by memorystore service. */
-  managedBackupSource?: ManagedBackupSource | undefined;
-  /** Optional. Input only. Ondemand maintenance for the cluster. This field can be used to trigger ondemand critical update on the cluster. */
-  ondemandMaintenance?: boolean | undefined;
-  /** Optional. Output only. The backup collection full resource name. Example: projects/{project}/locations/{location}/backupCollections/{collection} */
-  backupCollection?: string | undefined;
-  /** Output only. Service attachment details to configure Psc connections */
-  pscServiceAttachments?: PscServiceAttachmentList | undefined;
-  /** Optional. Key/Value pairs of customer overrides for mutable Redis Configs */
-  redisConfigs?: StringMap | undefined;
-  /** Optional. Output only. Deprecated: Indicates whether the ACL rules applied to the cluster are in sync. */
-  aclPolicyInSync?: boolean | undefined;
-  /** Optional. The automated backup config for the cluster. */
-  automatedBackupConfig?: AutomatedBackupConfig | undefined;
-  /** Optional. The ACL policy to be applied to the cluster. */
-  aclPolicy?: string | undefined;
-  /** Required. Identifier. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` */
-  name?: string | undefined;
-  /** Optional. Input only. Simulate a maintenance event. */
-  simulateMaintenanceEvent?: boolean | undefined;
-  /** Optional. The delete operation will fail when the value is set to true. */
-  deletionProtectionEnabled?: boolean | undefined;
-  /** Optional. Persistence config (RDB, AOF) for the cluster. */
-  persistenceConfig?: ClusterPersistenceConfig | undefined;
-  /** Optional. Number of shards for the Redis cluster. */
-  shardCount?: number | undefined;
-  /** Optional. The in-transit encryption for the Redis cluster. If not provided, encryption is disabled for the cluster. */
-  transitEncryptionMode?: ClusterTransitEncryptionModeEnum | (string & {}) | undefined;
-  /** Output only. The current state of this cluster. Can be CREATING, READY, UPDATING, DELETING and SUSPENDED */
-  state?: ClusterStateEnum | (string & {}) | undefined;
-  /** Output only. This field represents the actual maintenance version of the cluster. */
-  effectiveMaintenanceVersion?: string | undefined;
   /** Optional. Immutable. Deprecated, do not use. */
   allowFewerZonesDeployment?: boolean | undefined;
-  /** Output only. ClusterMaintenanceSchedule Output only Published maintenance schedule. */
-  maintenanceSchedule?: ClusterMaintenanceSchedule | undefined;
-  /** Optional. The KMS key used to encrypt the at-rest data of the cluster. */
-  kmsKey?: string | undefined;
-  /** Output only. Additional information about the current state of the cluster. */
-  stateInfo?: StateInfo | undefined;
-  /** Optional. Each PscConfig configures the consumer network where IPs will be designated to the cluster for client access through Private Service Connect Automation. Currently, only one PscConfig is supported. */
-  pscConfigs?: PscConfigList | undefined;
-  /** Output only. This field is used to determine the available maintenance versions for the self service update. */
-  availableMaintenanceVersions?: StringList | undefined;
-  /** Optional. Backups stored in Cloud Storage buckets. The Cloud Storage buckets need to be the same region as the clusters. Read permission is required to import from the provided Cloud Storage objects. */
-  gcsSource?: GcsBackupSource | undefined;
+  /** Optional. Persistence config (RDB, AOF) for the cluster. */
+  persistenceConfig?: ClusterPersistenceConfig | undefined;
+  /** Optional. If true, cluster endpoints that are created and registered by customers can be deleted asynchronously. That is, such a cluster endpoint can be de-registered before the forwarding rules in the cluster endpoint are deleted. */
+  asyncClusterEndpointsDeletionEnabled?: boolean | undefined;
   /** Output only. Endpoints created on each given network, for Redis clients to connect to the cluster. Currently only one discovery endpoint is supported. */
   discoveryEndpoints?: DiscoveryEndpointList | undefined;
+  /** Optional. This config will be used to determine how the customer wants us to distribute cluster resources within the region. */
+  zoneDistributionConfig?: ZoneDistributionConfig | undefined;
   /** Optional. Customer-managed CA pool for the cluster. Only applicable for BYOCA i.e. if server_ca_mode is SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA. Format: "projects/{project}/locations/{region}/caPools/{ca_pool}". */
   serverCaPool?: string | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
+  /** Optional. Labels to represent user-provided metadata. */
+  labels?: StringMap | undefined;
+  /** Optional. A list of cluster endpoints. */
+  clusterEndpoints?: ClusterEndpointList | undefined;
   /** Optional. The authorization mode of the Redis cluster. If not provided, auth feature is disabled for the cluster. */
   authorizationMode?: ClusterAuthorizationModeEnum | (string & {}) | undefined;
+  /** Optional. The in-transit encryption for the Redis cluster. If not provided, encryption is disabled for the cluster. */
+  transitEncryptionMode?: ClusterTransitEncryptionModeEnum | (string & {}) | undefined;
+  /** Optional. The type of a redis node in the cluster. NodeType determines the underlying machine-type of a redis node. */
+  nodeType?: ClusterNodeTypeEnum | (string & {}) | undefined;
+  /** Optional. Output only. Deprecated: Indicates whether the ACL rules applied to the cluster are in sync. */
+  aclPolicyInSync?: boolean | undefined;
+  /** Output only. Service attachment details to configure Psc connections */
+  pscServiceAttachments?: PscServiceAttachmentList | undefined;
+  /** Optional. Each PscConfig configures the consumer network where IPs will be designated to the cluster for client access through Private Service Connect Automation. Currently, only one PscConfig is supported. */
+  pscConfigs?: PscConfigList | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Server CA mode for the cluster. */
+  serverCaMode?: ClusterServerCaModeEnum | (string & {}) | undefined;
+  /** Optional. Backups generated and managed by memorystore service. */
+  managedBackupSource?: ManagedBackupSource | undefined;
+  /** Optional. This field can be used to trigger self service update to indicate the desired maintenance version. The input to this field can be determined by the available_maintenance_versions field. */
+  maintenanceVersion?: string | undefined;
+  /** Output only. This field represents the actual maintenance version of the cluster. */
+  effectiveMaintenanceVersion?: string | undefined;
+  /** Output only. ClusterMaintenanceSchedule Output only Published maintenance schedule. */
+  maintenanceSchedule?: ClusterMaintenanceSchedule | undefined;
+  /** Optional. The delete operation will fail when the value is set to true. */
+  deletionProtectionEnabled?: boolean | undefined;
+  /** Output only. Precise value of redis memory size in GB for the entire cluster. */
+  preciseSizeGb?: number | undefined;
   /** Optional. Cross cluster replication config. */
   crossClusterReplicationConfig?: CrossClusterReplicationConfig | undefined;
+  /** Output only. Additional information about the current state of the cluster. */
+  stateInfo?: StateInfo | undefined;
+  /** Required. Identifier. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` */
+  name?: string | undefined;
+  /** Output only. Redis memory size in GB for the entire cluster rounded up to the next integer. */
+  sizeGb?: number | undefined;
+  /** Optional. The KMS key used to encrypt the at-rest data of the cluster. */
+  kmsKey?: string | undefined;
+  /** Optional. The number of replica nodes per shard. */
+  replicaCount?: number | undefined;
+  /** Output only. The current state of this cluster. Can be CREATING, READY, UPDATING, DELETING and SUSPENDED */
+  state?: ClusterStateEnum | (string & {}) | undefined;
+  /** Output only. System assigned, unique identifier for the cluster. */
+  uid?: string | undefined;
+  /** Optional. Output only. The backup collection full resource name. Example: projects/{project}/locations/{location}/backupCollections/{collection} */
+  backupCollection?: string | undefined;
+  /** Optional. Number of shards for the Redis cluster. */
+  shardCount?: number | undefined;
+  /** Optional. ClusterMaintenancePolicy determines when to allow or deny updates. */
+  maintenancePolicy?: ClusterMaintenancePolicy | undefined;
+  /** Optional. Input only. Simulate a maintenance event. */
+  simulateMaintenanceEvent?: boolean | undefined;
+  /** Optional. The ACL policy to be applied to the cluster. */
+  aclPolicy?: string | undefined;
+  /** Optional. Input only. Ondemand maintenance for the cluster. This field can be used to trigger ondemand critical update on the cluster. */
+  ondemandMaintenance?: boolean | undefined;
+  /** Optional. Input only. Rotate the server certificates. */
+  rotateServerCertificate?: boolean | undefined;
+  /** Output only. Details of the applied ACL policy. */
+  aclPolicyInfo?: AclPolicyInfo | undefined;
+  /** Optional. Backups stored in Cloud Storage buckets. The Cloud Storage buckets need to be the same region as the clusters. Read permission is required to import from the provided Cloud Storage objects. */
+  gcsSource?: GcsBackupSource | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
   /** Output only. Encryption information of the data at rest of the cluster. */
   encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. This field is used to determine the available maintenance versions for the self service update. */
+  availableMaintenanceVersions?: StringList | undefined;
+  /** Optional. The automated backup config for the cluster. */
+  automatedBackupConfig?: AutomatedBackupConfig | undefined;
+  /** Output only. The timestamp associated with the cluster creation request. */
+  createTime?: string | undefined;
+  /** Output only. The list of PSC connections that are auto-created through service connectivity automation. */
+  pscConnections?: PscConnectionList | undefined;
+  /** Optional. Key/Value pairs of customer overrides for mutable Redis Configs */
+  redisConfigs?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsClustersRequest extends Cluster {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The logical name of the Redis cluster in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the customer project / location */
   clusterId?: string | undefined;
   /** Optional. Idempotent request UUID. */
@@ -663,41 +707,6 @@ export interface CreateProjectsLocationsClustersRequest extends Cluster {
   /** Required. The resource name of the cluster location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
   parent: string;
 }
-export type InstanceSuspensionReasonsItemEnum =
-  | "SUSPENSION_REASON_UNSPECIFIED"
-  | "CUSTOMER_MANAGED_KEY_ISSUE";
-export type InstanceSuspensionReasonsItemEnumList = Array<
-  InstanceSuspensionReasonsItemEnum | (string & {})
->;
-export type InstanceReadReplicasModeEnum =
-  | "READ_REPLICAS_MODE_UNSPECIFIED"
-  | "READ_REPLICAS_DISABLED"
-  | "READ_REPLICAS_ENABLED";
-export type PersistenceConfigPersistenceModeEnum =
-  | "PERSISTENCE_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "RDB";
-export type PersistenceConfigRdbSnapshotPeriodEnum =
-  | "SNAPSHOT_PERIOD_UNSPECIFIED"
-  | "ONE_HOUR"
-  | "SIX_HOURS"
-  | "TWELVE_HOURS"
-  | "TWENTY_FOUR_HOURS";
-/** Configuration of the persistence functionality. */
-export interface PersistenceConfig {
-  /** Optional. Controls whether Persistence features are enabled. If not provided, the existing value will be used. */
-  persistenceMode?: PersistenceConfigPersistenceModeEnum | (string & {}) | undefined;
-  /** Output only. The next time that a snapshot attempt is scheduled to occur. */
-  rdbNextSnapshotTime?: string | undefined;
-  /** Optional. Date and time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. If not provided, the current time will be used. */
-  rdbSnapshotStartTime?: string | undefined;
-  /** Optional. Period between RDB snapshots. Snapshots will be attempted every period starting from the provided snapshot start time. For example, a start time of 01/01/2033 06:45 and SIX_HOURS snapshot period will do nothing until 01/01/2033, and then trigger snapshots every day at 06:45, 12:45, 18:45, and 00:45 the next day, and so on. If not provided, TWENTY_FOUR_HOURS will be used as default. */
-  rdbSnapshotPeriod?: PersistenceConfigRdbSnapshotPeriodEnum | (string & {}) | undefined;
-}
-export type InstanceTransitEncryptionModeEnum =
-  | "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"
-  | "SERVER_AUTHENTICATION"
-  | "DISABLED";
 /** Node specific properties. */
 export interface NodeInfo {
   /** Output only. Location of the node. */
@@ -706,32 +715,57 @@ export interface NodeInfo {
   id?: string | undefined;
 }
 export type NodeInfoList = Array<NodeInfo>;
-export type InstanceTierEnum = "TIER_UNSPECIFIED" | "BASIC" | "STANDARD_HA";
-/** Upcoming maintenance schedule. If no maintenance is scheduled, fields are not populated. */
-export interface MaintenanceSchedule {
-  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
-  endTime?: string | undefined;
-  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
-  scheduleDeadlineTime?: string | undefined;
-  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
-  startTime?: string | undefined;
-  /** If the scheduled maintenance can be rescheduled, default is true. */
-  canReschedule?: boolean | undefined;
-}
-export type InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "UPDATING"
-  | "DELETING"
-  | "REPAIRING"
-  | "MAINTENANCE"
-  | "IMPORTING"
-  | "FAILING_OVER";
 export type InstanceConnectModeEnum =
   | "CONNECT_MODE_UNSPECIFIED"
   | "DIRECT_PEERING"
   | "PRIVATE_SERVICE_ACCESS";
+export type PersistenceConfigRdbSnapshotPeriodEnum =
+  | "SNAPSHOT_PERIOD_UNSPECIFIED"
+  | "ONE_HOUR"
+  | "SIX_HOURS"
+  | "TWELVE_HOURS"
+  | "TWENTY_FOUR_HOURS";
+export type PersistenceConfigPersistenceModeEnum =
+  | "PERSISTENCE_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "RDB";
+/** Configuration of the persistence functionality. */
+export interface PersistenceConfig {
+  /** Optional. Period between RDB snapshots. Snapshots will be attempted every period starting from the provided snapshot start time. For example, a start time of 01/01/2033 06:45 and SIX_HOURS snapshot period will do nothing until 01/01/2033, and then trigger snapshots every day at 06:45, 12:45, 18:45, and 00:45 the next day, and so on. If not provided, TWENTY_FOUR_HOURS will be used as default. */
+  rdbSnapshotPeriod?: PersistenceConfigRdbSnapshotPeriodEnum | (string & {}) | undefined;
+  /** Optional. Controls whether Persistence features are enabled. If not provided, the existing value will be used. */
+  persistenceMode?: PersistenceConfigPersistenceModeEnum | (string & {}) | undefined;
+  /** Optional. Date and time that the first snapshot was/will be attempted, and to which future snapshots will be aligned. If not provided, the current time will be used. */
+  rdbSnapshotStartTime?: string | undefined;
+  /** Output only. The next time that a snapshot attempt is scheduled to occur. */
+  rdbNextSnapshotTime?: string | undefined;
+}
+export type InstanceReadReplicasModeEnum =
+  | "READ_REPLICAS_MODE_UNSPECIFIED"
+  | "READ_REPLICAS_DISABLED"
+  | "READ_REPLICAS_ENABLED";
+export type InstanceSuspensionReasonsItemEnum =
+  | "SUSPENSION_REASON_UNSPECIFIED"
+  | "CUSTOMER_MANAGED_KEY_ISSUE";
+export type InstanceSuspensionReasonsItemEnumList = Array<
+  InstanceSuspensionReasonsItemEnum | (string & {})
+>;
+export type InstanceTierEnum = "TIER_UNSPECIFIED" | "BASIC" | "STANDARD_HA";
+export type InstanceTransitEncryptionModeEnum =
+  | "TRANSIT_ENCRYPTION_MODE_UNSPECIFIED"
+  | "SERVER_AUTHENTICATION"
+  | "DISABLED";
+/** Upcoming maintenance schedule. If no maintenance is scheduled, fields are not populated. */
+export interface MaintenanceSchedule {
+  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
+  startTime?: string | undefined;
+  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
+  scheduleDeadlineTime?: string | undefined;
+  /** If the scheduled maintenance can be rescheduled, default is true. */
+  canReschedule?: boolean | undefined;
+  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
+  endTime?: string | undefined;
+}
 export type WeeklyMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
   | "MONDAY"
@@ -753,151 +787,177 @@ export interface WeeklyMaintenanceWindow {
 export type WeeklyMaintenanceWindowList = Array<WeeklyMaintenanceWindow>;
 /** Maintenance policy for an instance. */
 export interface MaintenancePolicy {
-  /** Optional. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_window is expected to be one. */
-  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
+  /** Output only. The time when the policy was created. */
+  createTime?: string | undefined;
   /** Output only. The time when the policy was last updated. */
   updateTime?: string | undefined;
   /** Optional. Description of what this policy is for. Create/Update methods return INVALID_ARGUMENT if the length is greater than 512. */
   description?: string | undefined;
-  /** Output only. The time when the policy was created. */
-  createTime?: string | undefined;
+  /** Optional. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_window is expected to be one. */
+  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
 }
+export type InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "UPDATING"
+  | "DELETING"
+  | "REPAIRING"
+  | "MAINTENANCE"
+  | "IMPORTING"
+  | "FAILING_OVER";
 /** TlsCertificate Resource */
 export interface TlsCertificate {
-  /** Sha1 Fingerprint of the certificate. */
-  sha1Fingerprint?: string | undefined;
-  /** Output only. The time when the certificate was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2020-05-18T00:00:00.094Z`. */
-  createTime?: string | undefined;
+  /** Serial number, as extracted from the certificate. */
+  serialNumber?: string | undefined;
   /** Output only. The time when the certificate expires in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2020-05-18T00:00:00.094Z`. */
   expireTime?: string | undefined;
   /** PEM representation. */
   cert?: string | undefined;
-  /** Serial number, as extracted from the certificate. */
-  serialNumber?: string | undefined;
+  /** Sha1 Fingerprint of the certificate. */
+  sha1Fingerprint?: string | undefined;
+  /** Output only. The time when the certificate was created in [RFC 3339](https://tools.ietf.org/html/rfc3339) format, for example `2020-05-18T00:00:00.094Z`. */
+  createTime?: string | undefined;
 }
 export type TlsCertificateList = Array<TlsCertificate>;
 /** A Memorystore for Redis instance. */
 export interface Instance {
-  /** Optional. Redis configuration parameters, according to [Redis configuration](https://redis.io/docs/latest/operate/oss_and_stack/management/config/). Currently, the only supported parameters are: Redis version 3.2 and newer: * maxmemory-policy * notify-keyspace-events Redis version 4.0 and newer: * activedefrag * lfu-decay-time * lfu-log-factor * maxmemory-gb Redis version 5.0 and newer: * stream-node-max-bytes * stream-node-max-entries */
-  redisConfigs?: StringMap | undefined;
-  /** Output only. The current zone where the Redis primary node is located. In basic tier, this will always be the same as [location_id]. In standard tier, this can be the zone of any node in the instance. */
-  currentLocationId?: string | undefined;
-  /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Redis instances are managed and addressed at regional level so location_id here refers to a GCP region; however, users may choose which specific zone (or collection of zones for cross-zone instances) an instance should be provisioned in. Refer to location_id and alternative_location_id fields for more details. */
-  name?: string | undefined;
-  /** Optional. reasons that causes instance in "SUSPENDED" state. */
-  suspensionReasons?: InstanceSuspensionReasonsItemEnumList | undefined;
-  /** Optional. The KMS key reference that the customer provides when trying to create the instance. */
-  customerManagedKey?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Optional. Read replicas mode for the instance. Defaults to READ_REPLICAS_DISABLED. */
-  readReplicasMode?: InstanceReadReplicasModeEnum | (string & {}) | undefined;
-  /** Optional. The number of replica nodes. The valid range for the Standard Tier with read replicas enabled is [1-5] and defaults to 2. If read replicas are not enabled for a Standard Tier instance, the only valid value is 1 and the default is 1. The valid value for basic tier is 0 and the default is also 0. */
-  replicaCount?: number | undefined;
-  /** Optional. Persistence configuration parameters */
-  persistenceConfig?: PersistenceConfig | undefined;
-  /** Output only. Hostname or IP address of the exposed readonly Redis endpoint. Standard tier only. Targets all healthy replica nodes in instance. Replication is asynchronous and replica nodes will exhibit some lag behind the primary. Write requests must target 'host'. */
-  readEndpoint?: string | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
-  /** Optional. The TLS mode of the Redis instance. If not provided, TLS is disabled for the instance. */
-  transitEncryptionMode?: InstanceTransitEncryptionModeEnum | (string & {}) | undefined;
-  /** Output only. The port number of the exposed Redis endpoint. */
-  port?: number | undefined;
-  /** Output only. Info per node. */
-  nodes?: NodeInfoList | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. Cloud IAM identity used by import / export operations to transfer data to/from Cloud Storage. Format is "serviceAccount:". The value may change over time for a given instance so should be checked before each import/export operation. */
-  persistenceIamIdentity?: string | undefined;
-  /** Optional. Indicates whether OSS Redis AUTH is enabled for the instance. If set to "true" AUTH is enabled on the instance. Default value is "false" meaning AUTH is disabled. */
-  authEnabled?: boolean | undefined;
-  /** Optional. The full name of the Google Compute Engine [network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. If left unspecified, the `default` network will be used. */
-  authorizedNetwork?: string | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Required. The service tier of the instance. */
-  tier?: InstanceTierEnum | (string & {}) | undefined;
-  /** Output only. Hostname or IP address of the exposed Redis endpoint used by clients to connect to the service. */
-  host?: string | undefined;
   /** Optional. If specified, at least one node will be provisioned in this zone in addition to the zone specified in location_id. Only applicable to standard tier. If provided, it must be a different zone from the one provided in [location_id]. Additional nodes beyond the first 2 will be placed in zones selected by the service. */
   alternativeLocationId?: string | undefined;
-  /** Output only. Date and time of upcoming maintenance events which have been scheduled. */
-  maintenanceSchedule?: MaintenanceSchedule | undefined;
-  /** Optional. Additional IP range for node placement. Required when enabling read replicas on an existing instance. For DIRECT_PEERING mode value must be a CIDR range of size /28, or "auto". For PRIVATE_SERVICE_ACCESS mode value must be the name of an allocated address range associated with the private service access connection, or "auto". */
-  secondaryIpRange?: string | undefined;
-  /** Output only. The current state of this instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** Output only. Additional information about the current status of this instance, if available. */
-  statusMessage?: string | undefined;
-  /** Resource labels to represent user provided metadata */
-  labels?: StringMap | undefined;
-  /** Optional. The self service update maintenance version. The version is date based such as "20210712_00_00". */
-  maintenanceVersion?: string | undefined;
+  /** Output only. Info per node. */
+  nodes?: NodeInfoList | undefined;
+  /** Output only. The port number of the exposed Redis endpoint. */
+  port?: number | undefined;
   /** Optional. The network connect mode of the Redis instance. If not provided, the connect mode defaults to DIRECT_PEERING. */
   connectMode?: InstanceConnectModeEnum | (string & {}) | undefined;
-  /** Optional. The version of Redis software. If not provided, the default version will be used. Currently, the supported values are: * `REDIS_3_2` for Redis 3.2 compatibility * `REDIS_4_0` for Redis 4.0 compatibility * `REDIS_5_0` for Redis 5.0 compatibility * `REDIS_6_X` for Redis 6.x compatibility * `REDIS_7_0` for Redis 7.0 compatibility (default) * `REDIS_7_2` for Redis 7.2 compatibility */
-  redisVersion?: string | undefined;
-  /** Optional. The maintenance policy for the instance. If not provided, maintenance events can be performed at any time. */
-  maintenancePolicy?: MaintenancePolicy | undefined;
-  /** Optional. For DIRECT_PEERING mode, the CIDR range of internal addresses that are reserved for this instance. Range must be unique and non-overlapping with existing subnets in an authorized network. For PRIVATE_SERVICE_ACCESS mode, the name of one allocated IP address ranges associated with this private service access connection. If not provided, the service will choose an unused /29 block, for example, 10.0.0.0/29 or 192.168.0.0/29. For READ_REPLICAS_ENABLED the default block size is /28. */
-  reservedIpRange?: string | undefined;
-  /** Required. Redis memory size in GiB. */
-  memorySizeGb?: number | undefined;
+  /** Optional. Persistence configuration parameters */
+  persistenceConfig?: PersistenceConfig | undefined;
   /** An arbitrary and optional user-provided name for the instance. */
   displayName?: string | undefined;
-  /** Output only. The port number of the exposed readonly redis endpoint. Standard tier only. Write requests should target 'port'. */
-  readEndpointPort?: number | undefined;
-  /** Optional. The available maintenance versions that an instance could update to. */
-  availableMaintenanceVersions?: StringList | undefined;
-  /** Optional. The zone where the instance will be provisioned. If not provided, the service will choose a zone from the specified region for the instance. For standard tier, additional nodes will be added across multiple zones for protection against zonal failures. If specified, at least one node will be provisioned in this zone. */
-  locationId?: string | undefined;
+  /** Optional. The number of replica nodes. The valid range for the Standard Tier with read replicas enabled is [1-5] and defaults to 2. If read replicas are not enabled for a Standard Tier instance, the only valid value is 1 and the default is 1. The valid value for basic tier is 0 and the default is also 0. */
+  replicaCount?: number | undefined;
+  /** Optional. Read replicas mode for the instance. Defaults to READ_REPLICAS_DISABLED. */
+  readReplicasMode?: InstanceReadReplicasModeEnum | (string & {}) | undefined;
+  /** Resource labels to represent user provided metadata */
+  labels?: StringMap | undefined;
+  /** Output only. The current zone where the Redis primary node is located. In basic tier, this will always be the same as [location_id]. In standard tier, this can be the zone of any node in the instance. */
+  currentLocationId?: string | undefined;
+  /** Optional. reasons that causes instance in "SUSPENDED" state. */
+  suspensionReasons?: InstanceSuspensionReasonsItemEnumList | undefined;
+  /** Optional. Redis configuration parameters, according to [Redis configuration](https://redis.io/docs/latest/operate/oss_and_stack/management/config/). Currently, the only supported parameters are: Redis version 3.2 and newer: * maxmemory-policy * notify-keyspace-events Redis version 4.0 and newer: * activedefrag * lfu-decay-time * lfu-log-factor * maxmemory-gb Redis version 5.0 and newer: * stream-node-max-bytes * stream-node-max-entries */
+  redisConfigs?: StringMap | undefined;
+  /** Required. The service tier of the instance. */
+  tier?: InstanceTierEnum | (string & {}) | undefined;
+  /** Optional. Additional IP range for node placement. Required when enabling read replicas on an existing instance. For DIRECT_PEERING mode value must be a CIDR range of size /28, or "auto". For PRIVATE_SERVICE_ACCESS mode value must be the name of an allocated address range associated with the private service access connection, or "auto". */
+  secondaryIpRange?: string | undefined;
+  /** Required. Redis memory size in GiB. */
+  memorySizeGb?: number | undefined;
+  /** Output only. Hostname or IP address of the exposed Redis endpoint used by clients to connect to the service. */
+  host?: string | undefined;
+  /** Optional. The TLS mode of the Redis instance. If not provided, TLS is disabled for the instance. */
+  transitEncryptionMode?: InstanceTransitEncryptionModeEnum | (string & {}) | undefined;
+  /** Output only. Hostname or IP address of the exposed readonly Redis endpoint. Standard tier only. Targets all healthy replica nodes in instance. Replication is asynchronous and replica nodes will exhibit some lag behind the primary. Write requests must target 'host'. */
+  readEndpoint?: string | undefined;
+  /** Optional. The full name of the Google Compute Engine [network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. If left unspecified, the `default` network will be used. */
+  authorizedNetwork?: string | undefined;
+  /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Redis instances are managed and addressed at regional level so location_id here refers to a GCP region; however, users may choose which specific zone (or collection of zones for cross-zone instances) an instance should be provisioned in. Refer to location_id and alternative_location_id fields for more details. */
+  name?: string | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. The self service update maintenance version. The version is date based such as "20210712_00_00". */
+  maintenanceVersion?: string | undefined;
+  /** Output only. Date and time of upcoming maintenance events which have been scheduled. */
+  maintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** Optional. For DIRECT_PEERING mode, the CIDR range of internal addresses that are reserved for this instance. Range must be unique and non-overlapping with existing subnets in an authorized network. For PRIVATE_SERVICE_ACCESS mode, the name of one allocated IP address ranges associated with this private service access connection. If not provided, the service will choose an unused /29 block, for example, 10.0.0.0/29 or 192.168.0.0/29. For READ_REPLICAS_ENABLED the default block size is /28. */
+  reservedIpRange?: string | undefined;
+  /** Optional. The maintenance policy for the instance. If not provided, maintenance events can be performed at any time. */
+  maintenancePolicy?: MaintenancePolicy | undefined;
+  /** Output only. The current state of this instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Output only. Additional information about the current status of this instance, if available. */
+  statusMessage?: string | undefined;
+  /** Output only. Cloud IAM identity used by import / export operations to transfer data to/from Cloud Storage. Format is "serviceAccount:". The value may change over time for a given instance so should be checked before each import/export operation. */
+  persistenceIamIdentity?: string | undefined;
   /** Output only. List of server CA certificates for the instance. */
   serverCaCerts?: TlsCertificateList | undefined;
+  /** Optional. The zone where the instance will be provisioned. If not provided, the service will choose a zone from the specified region for the instance. For standard tier, additional nodes will be added across multiple zones for protection against zonal failures. If specified, at least one node will be provisioned in this zone. */
+  locationId?: string | undefined;
+  /** Optional. The KMS key reference that the customer provides when trying to create the instance. */
+  customerManagedKey?: string | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. The port number of the exposed readonly redis endpoint. Standard tier only. Write requests should target 'port'. */
+  readEndpointPort?: number | undefined;
+  /** Optional. Indicates whether OSS Redis AUTH is enabled for the instance. If set to "true" AUTH is enabled on the instance. Default value is "false" meaning AUTH is disabled. */
+  authEnabled?: boolean | undefined;
+  /** Optional. The version of Redis software. If not provided, the default version will be used. Currently, the supported values are: * `REDIS_3_2` for Redis 3.2 compatibility * `REDIS_4_0` for Redis 4.0 compatibility * `REDIS_5_0` for Redis 5.0 compatibility * `REDIS_6_X` for Redis 6.x compatibility * `REDIS_7_0` for Redis 7.0 compatibility (default) * `REDIS_7_2` for Redis 7.2 compatibility */
+  redisVersion?: string | undefined;
+  /** Optional. The available maintenance versions that an instance could update to. */
+  availableMaintenanceVersions?: StringList | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The logical name of the Redis instance in the customer project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter. * Must be unique within the customer project / location */
   instanceId?: string | undefined;
   /** Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region. */
   parent: string;
 }
 export interface DeleteProjectsLocationsAclPoliciesRequest {
-  /** Required. Redis ACL policy resource name using the form: `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}` where `location_id` refers to a Google Cloud region. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Etag of the ACL policy. If this is different from the server's etag, the request will fail with an ABORTED error. */
   etag?: string | undefined;
   /** Optional. Idempotent request UUID. */
   requestId?: string | undefined;
+  /** Required. Redis ACL policy resource name using the form: `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}` where `location_id` refers to a Google Cloud region. */
+  name: string;
 }
 export interface DeleteProjectsLocationsBackupCollectionsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Idempotent request UUID. */
+  requestId?: string | undefined;
   /** Required. Redis backup resource name using the form: `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}/backups/{backup_id}` */
   name: string;
-  /** Optional. Idempotent request UUID. */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersRequest {
-  /** Optional. Idempotent request UUID. */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis cluster resource name using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
+  /** Optional. Idempotent request UUID. */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersTokenAuthUsersRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set to true, any child auth tokens of this user will also be deleted. Otherwise, the request will only work if the user has no auth tokens. */
-  force?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the token auth user to delete. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user} */
   name: string;
+  /** Optional. If set to true, any child auth tokens of this user will also be deleted. Otherwise, the request will only work if the user has no auth tokens. */
+  force?: boolean | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersTokenAuthUsersAuthTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the token auth user resource that this auth token will be deleted from. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token} */
   name: string;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
@@ -907,6 +967,8 @@ export interface ExportBackupRequest {
   gcsBucket?: string | undefined;
 }
 export interface ExportProjectsLocationsBackupCollectionsBackupsRequest extends ExportBackupRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis backup resource name using the form: `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}/backups/{backup_id}` */
   name: string;
 }
@@ -926,6 +988,8 @@ export interface ExportInstanceRequest {
   outputConfig?: OutputConfig | undefined;
 }
 export interface ExportProjectsLocationsInstancesRequest extends ExportInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
@@ -939,10 +1003,14 @@ export interface FailoverInstanceRequest {
   dataProtectionMode?: FailoverInstanceRequestDataProtectionModeEnum | (string & {}) | undefined;
 }
 export interface FailoverProjectsLocationsInstancesRequest extends FailoverInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
 export interface GetAuthStringProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
@@ -952,6 +1020,8 @@ export interface InstanceAuthString {
   authString?: string | undefined;
 }
 export interface GetCertificateAuthorityProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis cluster certificate authority resource name using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}/certificateAuthority` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
@@ -966,20 +1036,22 @@ export interface ManagedCertificateAuthority {
 }
 /** Redis cluster certificate authority */
 export interface CertificateAuthority {
-  managedServerCa?: ManagedCertificateAuthority | undefined;
   /** Identifier. Unique name of the resource in this scope including project, location and cluster using the form: `projects/{project}/locations/{location}/clusters/{cluster}/certificateAuthority` */
   name?: string | undefined;
+  managedServerCa?: ManagedCertificateAuthority | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Full resource name for the region. For example: "projects/example-project/locations/us-east1". */
   name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Output only. The set of available zones in the location. The map is keyed by the lowercase ID of each zone, as defined by Compute Engine. These keys can be specified in `location_id` or `alternative_location_id` fields when creating a Redis instance. */
   metadata?: DocumentMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
@@ -988,56 +1060,63 @@ export interface Location {
   locationId?: string | undefined;
 }
 export interface GetProjectsLocationsAclPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis ACL policy resource name using the form: `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
 export interface GetProjectsLocationsAclPoliciesRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis ACL policy revision resource name using the form: `projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}/revisions/{revision_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
 /** The ACL policy revision resource. */
 export interface AclPolicyRevision {
-  /** Output only. The snapshot of the ACL policy at the time of revision creation. */
-  snapshot?: AclPolicy | undefined;
   /** Output only. A list of clusters that are attached to this ACL policy revision. */
   attachedClusters?: StringList | undefined;
-  /** Output only. The revision number of the ACL policy revision. */
-  revisionNumber?: string | undefined;
-  /** Identifier. The name of the ACL policy revision. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{revision}" */
-  name?: string | undefined;
   /** Output only. The timestamp that the revision was created. */
   createTime?: string | undefined;
+  /** Identifier. The name of the ACL policy revision. Format: "projects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{revision}" */
+  name?: string | undefined;
+  /** Output only. The snapshot of the ACL policy at the time of revision creation. */
+  snapshot?: AclPolicy | undefined;
+  /** Output only. The revision number of the ACL policy revision. */
+  revisionNumber?: string | undefined;
 }
 export interface GetProjectsLocationsBackupCollectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis backupCollection resource name using the form: `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
 /** BackupCollection of a cluster. */
 export interface BackupCollection {
+  /** Output only. Total number of backups in the backup collection. */
+  totalBackupCount?: string | undefined;
+  /** Identifier. Full resource path of the backup collection. */
+  name?: string | undefined;
+  /** Output only. The full resource path of the cluster the backup collection belongs to. Example: projects/{project}/locations/{location}/clusters/{cluster} */
+  cluster?: string | undefined;
   /** Output only. The cluster uid of the backup collection. */
   clusterUid?: string | undefined;
   /** Output only. The time when the backup collection was created. */
   createTime?: string | undefined;
   /** Output only. The last time a backup was created in the backup collection. */
   lastBackupTime?: string | undefined;
-  /** Output only. The KMS key used to encrypt the backups under this backup collection. */
-  kmsKey?: string | undefined;
-  /** Identifier. Full resource path of the backup collection. */
-  name?: string | undefined;
-  /** Output only. System assigned unique identifier of the backup collection. */
-  uid?: string | undefined;
-  /** Output only. Total number of backups in the backup collection. */
-  totalBackupCount?: string | undefined;
   /** Output only. Total size of all backups in the backup collection. */
   totalBackupSizeBytes?: string | undefined;
-  /** Output only. The full resource path of the cluster the backup collection belongs to. Example: projects/{project}/locations/{location}/clusters/{cluster} */
-  cluster?: string | undefined;
+  /** Output only. System assigned unique identifier of the backup collection. */
+  uid?: string | undefined;
+  /** Output only. The KMS key used to encrypt the backups under this backup collection. */
+  kmsKey?: string | undefined;
 }
 export interface GetProjectsLocationsBackupCollectionsBackupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis backup resource name using the form: `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}/backups/{backup_id}` */
   name: string;
 }
-export type BackupBackupTypeEnum = "BACKUP_TYPE_UNSPECIFIED" | "ON_DEMAND" | "AUTOMATED";
 export type BackupNodeTypeEnum =
   | "NODE_TYPE_UNSPECIFIED"
   | "REDIS_SHARED_CORE_NANO"
@@ -1055,52 +1134,57 @@ export type BackupStateEnum =
   | "SUSPENDED";
 /** Backup is consisted of multiple backup files. */
 export interface BackupFile {
-  /** Output only. Size of the backup file in bytes. */
-  sizeBytes?: string | undefined;
-  /** Output only. e.g: .rdb */
-  fileName?: string | undefined;
   /** Output only. The time when the backup file was created. */
   createTime?: string | undefined;
+  /** Output only. e.g: .rdb */
+  fileName?: string | undefined;
+  /** Output only. Size of the backup file in bytes. */
+  sizeBytes?: string | undefined;
 }
 export type BackupFileList = Array<BackupFile>;
+export type BackupBackupTypeEnum = "BACKUP_TYPE_UNSPECIFIED" | "ON_DEMAND" | "AUTOMATED";
 /** Backup of a cluster. */
 export interface Backup {
-  /** Output only. System assigned unique identifier of the backup. */
-  uid?: string | undefined;
   /** Identifier. Full resource path of the backup. the last part of the name is the backup id with the following format: [YYYYMMDDHHMMSS]_[Shorted Cluster UID] OR customer specified while backup cluster. Example: 20240515123000_1234 */
   name?: string | undefined;
-  /** Output only. Number of replicas for the cluster. */
-  replicaCount?: number | undefined;
   /** Output only. Total size of the backup in bytes. */
   totalSizeBytes?: string | undefined;
-  /** Output only. Type of the backup. */
-  backupType?: BackupBackupTypeEnum | undefined;
   /** Output only. Node type of the cluster. */
   nodeType?: BackupNodeTypeEnum | undefined;
-  /** Output only. State of the backup. */
-  state?: BackupStateEnum | undefined;
-  /** Output only. The time when the backup was created. */
-  createTime?: string | undefined;
-  /** Output only. The time when the backup will expire. */
-  expireTime?: string | undefined;
-  /** Output only. Cluster uid of this backup. */
-  clusterUid?: string | undefined;
-  /** Output only. Number of shards for the cluster. */
-  shardCount?: number | undefined;
-  /** Output only. List of backup files of the backup. */
-  backupFiles?: BackupFileList | undefined;
   /** Output only. Cluster resource path of this backup. */
   cluster?: string | undefined;
-  /** Output only. Encryption information of the backup. */
-  encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. Number of shards for the cluster. */
+  shardCount?: number | undefined;
+  /** Output only. Number of replicas for the cluster. */
+  replicaCount?: number | undefined;
   /** Output only. redis-7.2, valkey-7.5 */
   engineVersion?: string | undefined;
+  /** Output only. State of the backup. */
+  state?: BackupStateEnum | undefined;
+  /** Output only. The time when the backup will expire. */
+  expireTime?: string | undefined;
+  /** Output only. System assigned unique identifier of the backup. */
+  uid?: string | undefined;
+  /** Output only. List of backup files of the backup. */
+  backupFiles?: BackupFileList | undefined;
+  /** Output only. The time when the backup was created. */
+  createTime?: string | undefined;
+  /** Output only. Cluster uid of this backup. */
+  clusterUid?: string | undefined;
+  /** Output only. Encryption information of the backup. */
+  encryptionInfo?: EncryptionInfo | undefined;
+  /** Output only. Type of the backup. */
+  backupType?: BackupBackupTypeEnum | undefined;
 }
 export interface GetProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis cluster resource name using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
 export interface GetProjectsLocationsClustersTokenAuthUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of token auth user for a token based auth enabled cluster. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user} */
   name: string;
 }
@@ -1118,18 +1202,26 @@ export interface TokenAuthUser {
   state?: TokenAuthUserStateEnum | undefined;
 }
 export interface GetProjectsLocationsClustersTokenAuthUsersAuthTokensRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of auth token for a token based auth enabled cluster. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token} */
   name: string;
 }
 export interface GetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetSharedRegionalCertificateAuthorityProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Regional certificate authority resource name using the form: `projects/{project_id}/locations/{location_id}/sharedRegionalCertificateAuthority` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
@@ -1143,10 +1235,10 @@ export interface RegionalManagedCertificateAuthority {
 }
 /** Shared regional certificate authority */
 export interface SharedRegionalCertificateAuthority {
-  /** Identifier. Unique name of the resource in this scope including project and location using the form: `projects/{project}/locations/{location}/sharedRegionalCertificateAuthority` */
-  name?: string | undefined;
   /** CA certificate chains for redis managed server authentication. */
   managedServerCa?: RegionalManagedCertificateAuthority | undefined;
+  /** Identifier. Unique name of the resource in this scope including project and location using the form: `projects/{project}/locations/{location}/sharedRegionalCertificateAuthority` */
+  name?: string | undefined;
 }
 /** The Cloud Storage location for the input content */
 export interface GcsSource {
@@ -1164,20 +1256,24 @@ export interface ImportInstanceRequest {
   inputConfig?: InputConfig | undefined;
 }
 export interface ImportProjectsLocationsInstancesRequest extends ImportInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -1188,10 +1284,12 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAclPoliciesRequest {
-  /** Required. The resource name of the ACL policy location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more ACL policies left to be queried. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the ACL policy location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
+  parent: string;
   /** Optional. The `next_page_token` value returned from a previous `ListAclPolicies` request, if any. */
   pageToken?: string | undefined;
 }
@@ -1200,12 +1298,14 @@ export type AclPolicyList = Array<AclPolicy>;
 export interface ListAclPoliciesResponse {
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A list of ACL policies in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. */
   aclPolicies?: AclPolicyList | undefined;
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAclPoliciesRevisionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The `next_page_token` value returned from a previous `ListAclPolicyRevisions` request, if any. */
   pageToken?: string | undefined;
   /** Required. The name of the ACL policy to list revisions for. Format: "projects/{project_id}/locations/{location_id}/aclPolicies/{acl_policy_id}" */
@@ -1216,18 +1316,20 @@ export interface ListProjectsLocationsAclPoliciesRevisionsRequest {
 export type AclPolicyRevisionList = Array<AclPolicyRevision>;
 /** Response for `ListAclPolicyRevisions`. */
 export interface ListAclPolicyRevisionsResponse {
-  /** A list of ACL policy revisions. */
-  aclPolicyRevisions?: AclPolicyRevisionList | undefined;
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
+  /** A list of ACL policy revisions. */
+  aclPolicyRevisions?: AclPolicyRevisionList | undefined;
 }
 export interface ListProjectsLocationsBackupCollectionsRequest {
-  /** Required. The resource name of the backupCollection location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the backupCollection location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
+  parent: string;
   /** Optional. The `next_page_token` value returned from a previous [ListBackupCollections] request, if any. */
   pageToken?: string | undefined;
 }
@@ -1236,18 +1338,20 @@ export type BackupCollectionList = Array<BackupCollection>;
 export interface ListBackupCollectionsResponse {
   /** A list of backupCollections in the project. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. If in such an aggregated query a location is unavailable, a placeholder backupCollection entry is included in the response with the `name` field set to a value of the form `projects/{project_id}/locations/{location_id}/backupCollections/`- and the `status` field set to ERROR and `status_message` field set to "location not available for ListBackupCollections". */
   backupCollections?: BackupCollectionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsBackupCollectionsBackupsRequest {
-  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
-  pageSize?: number | undefined;
-  /** Optional. The `next_page_token` value returned from a previous [ListBackupCollections] request, if any. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the backupCollection using the form: `projects/{project_id}/locations/{location_id}/backupCollections/{backup_collection_id}` */
   parent: string;
+  /** Optional. The `next_page_token` value returned from a previous [ListBackupCollections] request, if any. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
+  pageSize?: number | undefined;
 }
 export type BackupList = Array<Backup>;
 /** Response for `ListBackups`. */
@@ -1260,68 +1364,76 @@ export interface ListBackupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
+  pageSize?: number | undefined;
   /** The `next_page_token` value returned from a previous `ListClusters` request, if any. */
   pageToken?: string | undefined;
   /** Required. The resource name of the cluster location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a Google Cloud region. */
   parent: string;
-  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
-  pageSize?: number | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** Response for `ListClusters`. */
 export interface ListClustersResponse {
-  /** A list of Redis clusters in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. If in such an aggregated query a location is unavailable, a placeholder Redis entry is included in the response with the `name` field set to a value of the form `projects/{project_id}/locations/{location_id}/clusters/`- and the `status` field set to ERROR and `status_message` field set to "location not available for ListClusters". */
-  clusters?: ClusterList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** A list of Redis clusters in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. If in such an aggregated query a location is unavailable, a placeholder Redis entry is included in the response with the `name` field set to a value of the form `projects/{project_id}/locations/{location_id}/clusters/`- and the `status` field set to ERROR and `status_message` field set to "location not available for ListClusters". */
+  clusters?: ClusterList | undefined;
 }
 export interface ListProjectsLocationsClustersTokenAuthUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource that this token based auth user will be listed for. Format: projects/{project}/locations/{location}/clusters/{cluster} */
   parent: string;
-  /** Optional. Sort results by a defined order. */
-  orderBy?: string | undefined;
-  /** Optional. Expression for filtering results. */
-  filter?: string | undefined;
   /** Optional. The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's The maximum value is 1000; values above 1000 will be coerced to 1000. `next_page_token` to determine if there are more clusters left to be queried. */
   pageSize?: number | undefined;
+  /** Optional. Expression for filtering results. */
+  filter?: string | undefined;
   /** Optional. The `next_page_token` value returned from a previous [ListTokenAuthUsers] request, if any. */
   pageToken?: string | undefined;
+  /** Optional. Sort results by a defined order. */
+  orderBy?: string | undefined;
 }
 export type TokenAuthUserList = Array<TokenAuthUser>;
 /** Response message for ListTokenAuthUsers. */
 export interface ListTokenAuthUsersResponse {
-  /** A list of token auth users in the project. */
-  tokenAuthUsers?: TokenAuthUserList | undefined;
   /** Unordered list. Token auth users that could not be reached. */
   unreachable?: StringList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** A list of token auth users in the project. */
+  tokenAuthUsers?: TokenAuthUserList | undefined;
 }
 export interface ListProjectsLocationsClustersTokenAuthUsersAuthTokensRequest {
-  /** Optional. The maximum number of items to return. The maximum value is 1000; values above 1000 will be coerced to 1000. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Expression for filtering results. */
+  filter?: string | undefined;
   /** Required. The parent resource that this auth token will be listed for. Format: projects/{project}/locations/{location}/clusters/{cluster}/tokenAuthUsers/{token_auth_user} */
   parent: string;
+  /** Optional. The maximum number of items to return. The maximum value is 1000; values above 1000 will be coerced to 1000. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more clusters left to be queried. */
+  pageSize?: number | undefined;
   /** Optional. Sort results by a defined order. */
   orderBy?: string | undefined;
   /** Optional. The `next_page_token` value returned from a previous [ListTokenAuthUsers] request, if any. */
   pageToken?: string | undefined;
-  /** Optional. Expression for filtering results. */
-  filter?: string | undefined;
 }
 export type AuthTokenList = Array<AuthToken>;
 /** Response message for ListAuthTokens. */
 export interface ListAuthTokensResponse {
+  /** Unordered list. Auth tokens that could not be reached. */
+  unreachable?: StringList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
   /** A list of auth tokens in the project. */
   authTokens?: AuthTokenList | undefined;
-  /** Unordered list. Auth tokens that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the page_size value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. */
   pageSize?: number | undefined;
   /** The `next_page_token` value returned from a previous ListInstances request, if any. */
@@ -1340,44 +1452,52 @@ export interface ListInstancesResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
 }
 export interface PatchProjectsLocationsAclPoliciesRequest extends Omit<AclPolicy, "name"> {
-  /** Identifier. Full resource path of the ACL policy. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Mask of fields to be updated. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from `AclPolicy`: * `rules` */
   updateMask?: string | undefined;
+  /** Identifier. Full resource path of the ACL policy. */
+  name: string;
   /** Optional. Idempotent request UUID. */
   requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsClustersRequest extends Omit<Cluster, "name"> {
-  /** Optional. Idempotent request UUID. */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` */
   name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Cluster: * `size_gb` * `replica_count` * `cluster_endpoints` */
   updateMask?: string | undefined;
+  /** Optional. Idempotent request UUID. */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Instance: * `displayName` * `labels` * `memorySizeGb` * `redisConfig` * `replica_count` */
   updateMask?: string | undefined;
   /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Redis instances are managed and addressed at regional level so location_id here refers to a GCP region; however, users may choose which specific zone (or collection of zones for cross-zone instances) an instance should be provisioned in. Refer to location_id and alternative_location_id fields for more details. */
@@ -1389,15 +1509,17 @@ export type RescheduleClusterMaintenanceRequestRescheduleTypeEnum =
   | "SPECIFIC_TIME";
 /** Request for rescheduling a cluster maintenance. */
 export interface RescheduleClusterMaintenanceRequest {
-  /** Optional. Timestamp when the maintenance shall be rescheduled to if reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`. */
-  scheduleTime?: string | undefined;
   /** Required. If reschedule type is SPECIFIC_TIME, must set up schedule_time as well. */
   rescheduleType?:
     | RescheduleClusterMaintenanceRequestRescheduleTypeEnum
     | (string & {})
     | undefined;
+  /** Optional. Timestamp when the maintenance shall be rescheduled to if reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`. */
+  scheduleTime?: string | undefined;
 }
 export interface RescheduleClusterMaintenanceProjectsLocationsClustersRequest extends RescheduleClusterMaintenanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis Cluster instance resource name using the form: `projects/{project_id}/locations/{location_id}/clusters/{cluster_id}` where `location_id` refers to a Google Cloud region. */
   name: string;
 }
@@ -1408,12 +1530,14 @@ export type RescheduleMaintenanceRequestRescheduleTypeEnum =
   | "SPECIFIC_TIME";
 /** Request for RescheduleMaintenance. */
 export interface RescheduleMaintenanceRequest {
-  /** Optional. Timestamp when the maintenance shall be rescheduled to if reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`. */
-  scheduleTime?: string | undefined;
   /** Required. If reschedule type is SPECIFIC_TIME, must set up schedule_time as well. */
   rescheduleType?: RescheduleMaintenanceRequestRescheduleTypeEnum | (string & {}) | undefined;
+  /** Optional. Timestamp when the maintenance shall be rescheduled to if reschedule_type=SPECIFIC_TIME, in RFC 3339 format, for example `2012-11-15T16:19:00.094Z`. */
+  scheduleTime?: string | undefined;
 }
 export interface RescheduleMaintenanceProjectsLocationsInstancesRequest extends RescheduleMaintenanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
@@ -1423,6 +1547,8 @@ export interface UpgradeInstanceRequest {
   redisVersion?: string | undefined;
 }
 export interface UpgradeProjectsLocationsInstancesRequest extends UpgradeInstanceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Redis instance resource name using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` where `location_id` refers to a GCP region. */
   name: string;
 }
@@ -2476,6 +2602,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(42, __c1, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             instanceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2492,32 +2619,32 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          persistenceMode: S.optional(S.String),
-          rdbNextSnapshotTime: S.optional(S.String),
-          rdbSnapshotStartTime: S.optional(S.String),
-          rdbSnapshotPeriod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PersistenceConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeInfo" });
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          rdbSnapshotPeriod: S.optional(S.String),
+          persistenceMode: S.optional(S.String),
+          rdbSnapshotStartTime: S.optional(S.String),
+          rdbNextSnapshotTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PersistenceConfig" });
     case 3:
-      return S.Array(__S(34, __c1, 2));
+      return S.Array(S.String);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          scheduleDeadlineTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          scheduleDeadlineTime: S.optional(S.String),
           canReschedule: S.optional(S.Boolean),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceSchedule" });
     case 5:
@@ -2533,20 +2660,20 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          weeklyMaintenanceWindow: S.optional(__S(38, __c1, 6)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
+          weeklyMaintenanceWindow: S.optional(__S(38, __c1, 6)),
         }),
       ).annotate({ identifier: "MaintenancePolicy" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sha1Fingerprint: S.optional(S.String),
-          createTime: S.optional(S.String),
+          serialNumber: S.optional(S.String),
           expireTime: S.optional(S.String),
           cert: S.optional(S.String),
-          serialNumber: S.optional(S.String),
+          sha1Fingerprint: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TlsCertificate" });
     case 9:
@@ -2554,44 +2681,44 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          redisConfigs: S.optional(__S(2016, __c63, 0)),
-          currentLocationId: S.optional(S.String),
-          name: S.optional(S.String),
-          suspensionReasons: S.optional(__S(32, __c1, 0)),
-          customerManagedKey: S.optional(S.String),
-          tags: S.optional(__S(2016, __c63, 0)),
-          readReplicasMode: S.optional(S.String),
-          replicaCount: S.optional(S.Number),
-          persistenceConfig: S.optional(__S(33, __c1, 1)),
-          readEndpoint: S.optional(S.String),
-          createTime: S.optional(S.String),
-          transitEncryptionMode: S.optional(S.String),
-          port: S.optional(S.Number),
-          nodes: S.optional(__S(35, __c1, 3)),
-          satisfiesPzs: S.optional(S.Boolean),
-          persistenceIamIdentity: S.optional(S.String),
-          authEnabled: S.optional(S.Boolean),
-          authorizedNetwork: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          tier: S.optional(S.String),
-          host: S.optional(S.String),
           alternativeLocationId: S.optional(S.String),
-          maintenanceSchedule: S.optional(__S(36, __c1, 4)),
-          secondaryIpRange: S.optional(S.String),
-          state: S.optional(S.String),
-          statusMessage: S.optional(S.String),
-          labels: S.optional(__S(2016, __c63, 0)),
-          maintenanceVersion: S.optional(S.String),
+          nodes: S.optional(__S(33, __c1, 1)),
+          port: S.optional(S.Number),
           connectMode: S.optional(S.String),
-          redisVersion: S.optional(S.String),
-          maintenancePolicy: S.optional(__S(39, __c1, 7)),
-          reservedIpRange: S.optional(S.String),
-          memorySizeGb: S.optional(S.Number),
+          persistenceConfig: S.optional(__S(34, __c1, 2)),
           displayName: S.optional(S.String),
-          readEndpointPort: S.optional(S.Number),
-          availableMaintenanceVersions: S.optional(__S(1984, __c62, 0)),
-          locationId: S.optional(S.String),
+          replicaCount: S.optional(S.Number),
+          readReplicasMode: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
+          currentLocationId: S.optional(S.String),
+          suspensionReasons: S.optional(__S(35, __c1, 3)),
+          redisConfigs: S.optional(__S(2016, __c63, 0)),
+          tier: S.optional(S.String),
+          secondaryIpRange: S.optional(S.String),
+          memorySizeGb: S.optional(S.Number),
+          host: S.optional(S.String),
+          transitEncryptionMode: S.optional(S.String),
+          readEndpoint: S.optional(S.String),
+          authorizedNetwork: S.optional(S.String),
+          name: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          maintenanceVersion: S.optional(S.String),
+          maintenanceSchedule: S.optional(__S(36, __c1, 4)),
+          reservedIpRange: S.optional(S.String),
+          maintenancePolicy: S.optional(__S(39, __c1, 7)),
+          state: S.optional(S.String),
+          tags: S.optional(__S(2016, __c63, 0)),
+          statusMessage: S.optional(S.String),
+          persistenceIamIdentity: S.optional(S.String),
           serverCaCerts: S.optional(__S(41, __c1, 9)),
+          locationId: S.optional(S.String),
+          customerManagedKey: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          readEndpointPort: S.optional(S.Number),
+          authEnabled: S.optional(S.Boolean),
+          redisVersion: S.optional(S.String),
+          availableMaintenanceVersions: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -2601,9 +2728,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
         ),
@@ -2615,8 +2743,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
         ),
@@ -2628,8 +2757,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
         ),
@@ -2641,9 +2771,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
         ),
@@ -2655,6 +2786,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2667,6 +2799,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2679,6 +2812,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2699,6 +2833,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(288, __c9, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2730,6 +2865,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(321, __c10, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2765,6 +2901,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(384, __c12, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2782,6 +2919,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2804,6 +2942,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2812,8 +2951,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          managedServerCa: S.optional(__S(482, __c15, 2)),
           name: S.optional(S.String),
+          managedServerCa: S.optional(__S(482, __c15, 2)),
         }),
       ).annotate({ identifier: "CertificateAuthority" });
   }
@@ -2841,6 +2980,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2853,8 +2993,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2016, __c63, 0)),
           name: S.optional(S.String),
+          labels: S.optional(__S(2016, __c63, 0)),
           metadata: S.optional(__S(1280, __c40, 0)),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
@@ -2867,6 +3007,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2879,6 +3020,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2891,11 +3033,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snapshot: S.optional(__S(1892, __c59, 4)),
           attachedClusters: S.optional(__S(1984, __c62, 0)),
-          revisionNumber: S.optional(S.String),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          snapshot: S.optional(__S(1892, __c59, 4)),
+          revisionNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclPolicyRevision" });
   }
@@ -2905,6 +3047,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2917,15 +3060,15 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          totalBackupCount: S.optional(S.String),
+          name: S.optional(S.String),
+          cluster: S.optional(S.String),
           clusterUid: S.optional(S.String),
           createTime: S.optional(S.String),
           lastBackupTime: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          name: S.optional(S.String),
-          uid: S.optional(S.String),
-          totalBackupCount: S.optional(S.String),
           totalBackupSizeBytes: S.optional(S.String),
-          cluster: S.optional(S.String),
+          uid: S.optional(S.String),
+          kmsKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupCollection" });
   }
@@ -2935,6 +3078,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2947,9 +3091,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
-          fileName: S.optional(S.String),
           createTime: S.optional(S.String),
+          fileName: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackupFile" });
     case 1:
@@ -2957,21 +3101,21 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
           name: S.optional(S.String),
-          replicaCount: S.optional(S.Number),
           totalSizeBytes: S.optional(S.String),
-          backupType: S.optional(S.String),
           nodeType: S.optional(S.String),
-          state: S.optional(S.String),
-          createTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          clusterUid: S.optional(S.String),
-          shardCount: S.optional(S.Number),
-          backupFiles: S.optional(__S(769, __c24, 1)),
           cluster: S.optional(S.String),
-          encryptionInfo: S.optional(__S(2080, __c65, 0)),
+          shardCount: S.optional(S.Number),
+          replicaCount: S.optional(S.Number),
           engineVersion: S.optional(S.String),
+          state: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          uid: S.optional(S.String),
+          backupFiles: S.optional(__S(769, __c24, 1)),
+          createTime: S.optional(S.String),
+          clusterUid: S.optional(S.String),
+          encryptionInfo: S.optional(__S(2080, __c65, 0)),
+          backupType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
   }
@@ -2981,6 +3125,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -2993,6 +3138,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3016,6 +3162,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3028,6 +3175,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3040,6 +3188,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3052,6 +3201,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3060,8 +3210,8 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           managedServerCa: S.optional(__S(482, __c15, 2)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SharedRegionalCertificateAuthority" });
   }
@@ -3085,6 +3235,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1025, __c32, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3102,11 +3253,12 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extraLocationTypes: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3131,8 +3283,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3148,8 +3301,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1984, __c62, 0)),
           aclPolicies: S.optional(__S(1089, __c34, 1)),
+          unreachable: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "ListAclPoliciesResponse" });
   }
@@ -3159,6 +3312,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -3175,9 +3329,9 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aclPolicyRevisions: S.optional(__S(1121, __c35, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1984, __c62, 0)),
+          nextPageToken: S.optional(S.String),
+          aclPolicyRevisions: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "ListAclPolicyRevisionsResponse" });
   }
@@ -3187,8 +3341,9 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3204,8 +3359,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backupCollections: S.optional(__S(1153, __c36, 1)),
-          unreachable: S.optional(__S(1984, __c62, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "ListBackupCollectionsResponse" });
   }
@@ -3215,9 +3370,10 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3251,6 +3407,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1216, __c38, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tokenAuthUser: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3289,19 +3446,19 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(1312, __c41, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
           error: S.optional(__S(1313, __c41, 1)),
-          metadata: S.optional(__S(1280, __c40, 0)),
           response: S.optional(__S(1280, __c40, 0)),
+          metadata: S.optional(__S(1280, __c40, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3311,9 +3468,10 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3327,9 +3485,9 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: S.optional(__S(1345, __c42, 1)),
-          unreachable: S.optional(__S(1984, __c62, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1984, __c62, 0)),
+          clusters: S.optional(__S(1345, __c42, 1)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -3339,11 +3497,12 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3357,9 +3516,9 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokenAuthUsers: S.optional(__S(1377, __c43, 1)),
           unreachable: S.optional(__S(1984, __c62, 0)),
           nextPageToken: S.optional(S.String),
+          tokenAuthUsers: S.optional(__S(1377, __c43, 1)),
         }),
       ).annotate({ identifier: "ListTokenAuthUsersResponse" });
   }
@@ -3369,11 +3528,12 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3387,9 +3547,9 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1984, __c62, 0)),
           nextPageToken: S.optional(S.String),
           authTokens: S.optional(__S(1409, __c44, 1)),
-          unreachable: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "ListAuthTokensResponse" });
   }
@@ -3399,6 +3559,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3427,11 +3588,12 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3445,9 +3607,9 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          operations: S.optional(__S(1473, __c46, 1)),
           unreachable: S.optional(__S(1984, __c62, 0)),
           nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(1473, __c46, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3459,8 +3621,9 @@ function __c47(j: number): any {
         S.Extend(
           __S(1892, __c59, 4),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3476,9 +3639,10 @@ function __c48(j: number): any {
         S.Extend(
           __S(2144, __c67, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://redis.googleapis.com/" }),
@@ -3493,6 +3657,7 @@ function __c49(j: number): any {
         S.Extend(
           __S(42, __c1, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3509,6 +3674,7 @@ function __c50(j: number): any {
         S.Extend(
           __S(1632, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3526,8 +3692,8 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scheduleTime: S.optional(S.String),
           rescheduleType: S.optional(S.String),
+          scheduleTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "RescheduleClusterMaintenanceRequest" });
   }
@@ -3539,6 +3705,7 @@ function __c52(j: number): any {
         S.Extend(
           __S(1632, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3564,6 +3731,7 @@ function __c53(j: number): any {
         S.Extend(
           __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             cluster: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3589,6 +3757,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3615,6 +3784,7 @@ function __c55(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3632,6 +3802,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3656,9 +3827,10 @@ function __c58(j: number): any {
         S.Extend(
           __S(1892, __c59, 4),
           S.Struct({
-            aclPolicyId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            aclPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3675,8 +3847,8 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rule: S.optional(S.String),
           username: S.optional(S.String),
+          rule: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclRule" });
     case 1:
@@ -3693,14 +3865,14 @@ function __c59(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           etag: S.optional(S.String),
           rules: S.optional(__S(1889, __c59, 1)),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          state: S.optional(S.String),
           version: S.optional(S.String),
           clusterAclPolicyAttachments: S.optional(__S(1891, __c59, 3)),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclPolicy" });
   }
@@ -3710,10 +3882,10 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
           aclPolicyRevision: S.optional(S.String),
           errorMessage: S.optional(S.String),
           aclPolicyRevisionNumber: S.optional(S.String),
-          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclPolicyRevisionStatus" });
     case 1:
@@ -3727,6 +3899,7 @@ function __c61(j: number): any {
         S.Extend(
           __S(2144, __c67, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -3758,10 +3931,10 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minutes: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-          seconds: S.optional(S.Number),
           hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
   }
@@ -3784,90 +3957,93 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pscConnectionStatus: S.optional(S.String),
-          connectionType: S.optional(S.String),
-          projectId: S.optional(S.String),
-          serviceAttachment: S.optional(S.String),
-          forwardingRule: S.optional(S.String),
-          address: S.optional(S.String),
-          network: S.optional(S.String),
-          pscConnectionId: S.optional(S.String),
+          rdbSnapshotPeriod: S.optional(S.String),
+          rdbSnapshotStartTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PscAutoConnection" });
+      ).annotate({ identifier: "RDBConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectionType: S.optional(S.String),
-          pscConnectionId: S.optional(S.String),
-          projectId: S.optional(S.String),
-          address: S.optional(S.String),
-          serviceAttachment: S.optional(S.String),
-          pscConnectionStatus: S.optional(S.String),
-          port: S.optional(S.Number),
-          network: S.optional(S.String),
-          forwardingRule: S.optional(S.String),
+          appendFsync: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PscConnection" });
+      ).annotate({ identifier: "AOFConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pscAutoConnection: S.optional(__S(2112, __c66, 0)),
-          pscConnection: S.optional(__S(2113, __c66, 1)),
+          rdbConfig: S.optional(__S(2112, __c66, 0)),
+          aofConfig: S.optional(__S(2113, __c66, 1)),
+          mode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ConnectionDetail" });
+      ).annotate({ identifier: "ClusterPersistenceConfig" });
     case 3:
-      return S.Array(__S(2114, __c66, 2));
+      return S.suspend(() =>
+        S.Struct({
+          network: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          connections: S.optional(__S(2115, __c66, 3)),
+          port: S.optional(S.Number),
+          address: S.optional(S.String),
+          pscConfig: S.optional(__S(2115, __c66, 3)),
         }),
-      ).annotate({ identifier: "ClusterEndpoint" });
+      ).annotate({ identifier: "DiscoveryEndpoint" });
     case 5:
       return S.Array(__S(2116, __c66, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          aclPolicyRevisionStatuses: S.optional(__S(1921, __c60, 1)),
-          appliedAclPolicyRevisionNumber: S.optional(S.String),
-          appliedAclPolicyRevision: S.optional(S.String),
-          appliedAclPolicy: S.optional(S.String),
+          zones: S.optional(__S(1984, __c62, 0)),
+          zone: S.optional(S.String),
+          mode: S.optional(S.String),
+          activeZones: S.optional(__S(1984, __c62, 0)),
         }),
-      ).annotate({ identifier: "AclPolicyInfo" });
+      ).annotate({ identifier: "ZoneDistributionConfig" });
     case 7:
-      return S.Array(__S(2113, __c66, 1));
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          network: S.optional(S.String),
+          forwardingRule: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          connectionType: S.optional(S.String),
+          projectId: S.optional(S.String),
+          pscConnectionId: S.optional(S.String),
+          port: S.optional(S.Number),
+          pscConnectionStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PscConnection" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(__S(2048, __c64, 0)),
-          day: S.optional(S.String),
+          serviceAttachment: S.optional(S.String),
+          address: S.optional(S.String),
+          network: S.optional(S.String),
+          pscConnectionId: S.optional(S.String),
+          projectId: S.optional(S.String),
+          pscConnectionStatus: S.optional(S.String),
+          forwardingRule: S.optional(S.String),
+          connectionType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ClusterWeeklyMaintenanceWindow" });
+      ).annotate({ identifier: "PscAutoConnection" });
     case 9:
-      return S.Array(__S(2120, __c66, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          weeklyMaintenanceWindow: S.optional(__S(2121, __c66, 9)),
+          pscConnection: S.optional(__S(2119, __c66, 7)),
+          pscAutoConnection: S.optional(__S(2120, __c66, 8)),
         }),
-      ).annotate({ identifier: "ClusterMaintenancePolicy" });
+      ).annotate({ identifier: "ConnectionDetail" });
+    case 10:
+      return S.Array(__S(2121, __c66, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          zones: S.optional(__S(1984, __c62, 0)),
-          mode: S.optional(S.String),
-          activeZones: S.optional(__S(1984, __c62, 0)),
-          zone: S.optional(S.String),
+          connections: S.optional(__S(2122, __c66, 10)),
         }),
-      ).annotate({ identifier: "ZoneDistributionConfig" });
+      ).annotate({ identifier: "ClusterEndpoint" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          backup: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ManagedBackupSource" });
+      return S.Array(__S(2123, __c66, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -3878,111 +4054,108 @@ function __c66(j: number): any {
     case 14:
       return S.Array(__S(2125, __c66, 13));
     case 15:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(__S(2048, __c64, 0)),
-        }),
-      ).annotate({ identifier: "FixedFrequencySchedule" });
+      return S.Array(__S(2115, __c66, 3));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          automatedBackupMode: S.optional(S.String),
-          retention: S.optional(S.String),
-          fixedFrequencySchedule: S.optional(__S(2127, __c66, 15)),
+          backup: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutomatedBackupConfig" });
+      ).annotate({ identifier: "ManagedBackupSource" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          rdbSnapshotStartTime: S.optional(S.String),
-          rdbSnapshotPeriod: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RDBConfig" });
+      ).annotate({ identifier: "ClusterMaintenanceSchedule" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          appendFsync: S.optional(S.String),
+          cluster: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AOFConfig" });
+      ).annotate({ identifier: "RemoteCluster" });
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          rdbConfig: S.optional(__S(2129, __c66, 17)),
-          mode: S.optional(S.String),
-          aofConfig: S.optional(__S(2130, __c66, 18)),
-        }),
-      ).annotate({ identifier: "ClusterPersistenceConfig" });
+      return S.Array(__S(2130, __c66, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          primaryCluster: S.optional(__S(2130, __c66, 18)),
+          secondaryClusters: S.optional(__S(2131, __c66, 19)),
         }),
-      ).annotate({ identifier: "ClusterMaintenanceSchedule" });
+      ).annotate({ identifier: "Membership" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          targetShardCount: S.optional(S.Number),
-          targetReplicaCount: S.optional(S.Number),
-          targetNodeType: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          primaryCluster: S.optional(__S(2130, __c66, 18)),
+          membership: S.optional(__S(2132, __c66, 20)),
+          clusterRole: S.optional(S.String),
+          secondaryClusters: S.optional(__S(2131, __c66, 19)),
         }),
-      ).annotate({ identifier: "UpdateInfo" });
+      ).annotate({ identifier: "CrossClusterReplicationConfig" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          updateInfo: S.optional(__S(2133, __c66, 21)),
+          targetNodeType: S.optional(S.String),
+          targetReplicaCount: S.optional(S.Number),
+          targetShardCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "StateInfo" });
+      ).annotate({ identifier: "UpdateInfo" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          network: S.optional(S.String),
+          updateInfo: S.optional(__S(2134, __c66, 22)),
         }),
-      ).annotate({ identifier: "PscConfig" });
+      ).annotate({ identifier: "StateInfo" });
     case 24:
-      return S.Array(__S(2135, __c66, 23));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(2048, __c64, 0)),
+          day: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterWeeklyMaintenanceWindow" });
     case 25:
+      return S.Array(__S(2136, __c66, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          updateTime: S.optional(S.String),
+          weeklyMaintenanceWindow: S.optional(__S(2137, __c66, 25)),
+          createTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterMaintenancePolicy" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          appliedAclPolicy: S.optional(S.String),
+          appliedAclPolicyRevision: S.optional(S.String),
+          appliedAclPolicyRevisionNumber: S.optional(S.String),
+          aclPolicyRevisionStatuses: S.optional(__S(1921, __c60, 1)),
+        }),
+      ).annotate({ identifier: "AclPolicyInfo" });
+    case 28:
       return S.suspend(() =>
         S.Struct({
           uris: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "GcsBackupSource" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.optional(S.Number),
-          address: S.optional(S.String),
-          pscConfig: S.optional(__S(2135, __c66, 23)),
-        }),
-      ).annotate({ identifier: "DiscoveryEndpoint" });
-    case 27:
-      return S.Array(__S(2138, __c66, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          uid: S.optional(S.String),
-          cluster: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemoteCluster" });
     case 29:
-      return S.Array(__S(2140, __c66, 28));
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(__S(2048, __c64, 0)),
+        }),
+      ).annotate({ identifier: "FixedFrequencySchedule" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          secondaryClusters: S.optional(__S(2141, __c66, 29)),
-          primaryCluster: S.optional(__S(2140, __c66, 28)),
+          retention: S.optional(S.String),
+          automatedBackupMode: S.optional(S.String),
+          fixedFrequencySchedule: S.optional(__S(2141, __c66, 29)),
         }),
-      ).annotate({ identifier: "Membership" });
+      ).annotate({ identifier: "AutomatedBackupConfig" });
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          membership: S.optional(__S(2142, __c66, 30)),
-          primaryCluster: S.optional(__S(2140, __c66, 28)),
-          updateTime: S.optional(S.String),
-          clusterRole: S.optional(S.String),
-          secondaryClusters: S.optional(__S(2141, __c66, 29)),
-        }),
-      ).annotate({ identifier: "CrossClusterReplicationConfig" });
+      return S.Array(__S(2119, __c66, 7));
   }
 }
 function __c67(j: number): any {
@@ -3990,52 +4163,52 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clusterEndpoints: S.optional(__S(2117, __c66, 5)),
-          createTime: S.optional(S.String),
-          aclPolicyInfo: S.optional(__S(2118, __c66, 6)),
-          uid: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          maintenanceVersion: S.optional(S.String),
-          nodeType: S.optional(S.String),
-          sizeGb: S.optional(S.Number),
-          serverCaMode: S.optional(S.String),
-          pscConnections: S.optional(__S(2119, __c66, 7)),
-          maintenancePolicy: S.optional(__S(2122, __c66, 10)),
-          rotateServerCertificate: S.optional(S.Boolean),
-          asyncClusterEndpointsDeletionEnabled: S.optional(S.Boolean),
-          replicaCount: S.optional(S.Number),
-          preciseSizeGb: S.optional(S.Number),
-          zoneDistributionConfig: S.optional(__S(2123, __c66, 11)),
-          labels: S.optional(__S(2016, __c63, 0)),
-          managedBackupSource: S.optional(__S(2124, __c66, 12)),
-          ondemandMaintenance: S.optional(S.Boolean),
-          backupCollection: S.optional(S.String),
-          pscServiceAttachments: S.optional(__S(2126, __c66, 14)),
-          redisConfigs: S.optional(__S(2016, __c63, 0)),
-          aclPolicyInSync: S.optional(S.Boolean),
-          automatedBackupConfig: S.optional(__S(2128, __c66, 16)),
-          aclPolicy: S.optional(S.String),
-          name: S.optional(S.String),
-          simulateMaintenanceEvent: S.optional(S.Boolean),
-          deletionProtectionEnabled: S.optional(S.Boolean),
-          persistenceConfig: S.optional(__S(2131, __c66, 19)),
-          shardCount: S.optional(S.Number),
-          transitEncryptionMode: S.optional(S.String),
-          state: S.optional(S.String),
-          effectiveMaintenanceVersion: S.optional(S.String),
           allowFewerZonesDeployment: S.optional(S.Boolean),
-          maintenanceSchedule: S.optional(__S(2132, __c66, 20)),
-          kmsKey: S.optional(S.String),
-          stateInfo: S.optional(__S(2134, __c66, 22)),
-          pscConfigs: S.optional(__S(2136, __c66, 24)),
-          availableMaintenanceVersions: S.optional(__S(1984, __c62, 0)),
-          gcsSource: S.optional(__S(2137, __c66, 25)),
-          discoveryEndpoints: S.optional(__S(2139, __c66, 27)),
+          persistenceConfig: S.optional(__S(2114, __c66, 2)),
+          asyncClusterEndpointsDeletionEnabled: S.optional(S.Boolean),
+          discoveryEndpoints: S.optional(__S(2117, __c66, 5)),
+          zoneDistributionConfig: S.optional(__S(2118, __c66, 6)),
           serverCaPool: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
+          labels: S.optional(__S(2016, __c63, 0)),
+          clusterEndpoints: S.optional(__S(2124, __c66, 12)),
           authorizationMode: S.optional(S.String),
-          crossClusterReplicationConfig: S.optional(__S(2143, __c66, 31)),
+          transitEncryptionMode: S.optional(S.String),
+          nodeType: S.optional(S.String),
+          aclPolicyInSync: S.optional(S.Boolean),
+          pscServiceAttachments: S.optional(__S(2126, __c66, 14)),
+          pscConfigs: S.optional(__S(2127, __c66, 15)),
+          satisfiesPzi: S.optional(S.Boolean),
+          serverCaMode: S.optional(S.String),
+          managedBackupSource: S.optional(__S(2128, __c66, 16)),
+          maintenanceVersion: S.optional(S.String),
+          effectiveMaintenanceVersion: S.optional(S.String),
+          maintenanceSchedule: S.optional(__S(2129, __c66, 17)),
+          deletionProtectionEnabled: S.optional(S.Boolean),
+          preciseSizeGb: S.optional(S.Number),
+          crossClusterReplicationConfig: S.optional(__S(2133, __c66, 21)),
+          stateInfo: S.optional(__S(2135, __c66, 23)),
+          name: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
+          kmsKey: S.optional(S.String),
+          replicaCount: S.optional(S.Number),
+          state: S.optional(S.String),
+          uid: S.optional(S.String),
+          backupCollection: S.optional(S.String),
+          shardCount: S.optional(S.Number),
+          maintenancePolicy: S.optional(__S(2138, __c66, 26)),
+          simulateMaintenanceEvent: S.optional(S.Boolean),
+          aclPolicy: S.optional(S.String),
+          ondemandMaintenance: S.optional(S.Boolean),
+          rotateServerCertificate: S.optional(S.Boolean),
+          aclPolicyInfo: S.optional(__S(2139, __c66, 27)),
+          gcsSource: S.optional(__S(2140, __c66, 28)),
+          satisfiesPzs: S.optional(S.Boolean),
           encryptionInfo: S.optional(__S(2080, __c65, 0)),
+          availableMaintenanceVersions: S.optional(__S(1984, __c62, 0)),
+          automatedBackupConfig: S.optional(__S(2142, __c66, 30)),
+          createTime: S.optional(S.String),
+          pscConnections: S.optional(__S(2143, __c66, 31)),
+          redisConfigs: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "Cluster" });
   }

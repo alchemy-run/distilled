@@ -1,0 +1,468 @@
+{
+  "description": "openapi.json leaves out GET /zones/{zone_id}/firewall/access_rules/rules/{rule_id}, which the SDK exported as getAccessRuleForZone before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/firewall/subresources/access_rules/methods/get/index.md (the {accounts_or_zones} page; openapi.json keeps only the account route). An unauthenticated call on 2026-12-13 answers 9106 (missing auth headers) on GET /zones/{id}/firewall/access_rules/rules/{rule_id}, while a made-up route under the same prefix (GET /zones/{id}/firewall/no-such-route-xyz) answers 10404 No route for that URI, so the route exists. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForZone",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.firewall#GetAccessRuleForZoneRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.firewall#GetAccessRuleResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/zones/{zone_id}/firewall/access_rules/rules/{rule_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Fetches the details of an IP Access rule defined.",
+          "smithy.api#readonly": {}
+        },
+        "errors": [
+          {
+            "target": "com.cloudflare.firewall#AccessRuleNotFound"
+          },
+          {
+            "target": "com.cloudflare.firewall#Forbidden"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForZoneRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "zone_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "rule_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Unique identifier for a rule.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The unique identifier of the IP Access rule.",
+              "smithy.api#required": {}
+            }
+          },
+          "allowed_modes": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseAllowedModesList",
+            "traits": {
+              "smithy.api#documentation": "The available actions that a rule can apply to a matched request.",
+              "smithy.api#required": {}
+            }
+          },
+          "configuration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfiguration",
+            "traits": {
+              "smithy.api#documentation": "The rule configuration.",
+              "smithy.api#required": {}
+            }
+          },
+          "mode": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseMode",
+            "traits": {
+              "smithy.api#documentation": "The action to apply to a matched request.",
+              "smithy.api#required": {}
+            }
+          },
+          "created_on": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The timestamp of when the rule was created."
+            }
+          },
+          "modified_on": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The timestamp of when the rule was last modified."
+            }
+          },
+          "notes": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "An informative summary of the rule, typically used as a reminder or explanation."
+            }
+          },
+          "scope": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseScope",
+            "traits": {
+              "smithy.api#documentation": "All zones owned by the user will have the rule applied."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {},
+          "smithy.api#documentation": "Unwrapped `result` payload of the Cloudflare v4 response envelope."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseAllowedModesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.cloudflare.firewall#AccessRulesGetResponseAllowedModesItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseAllowedModesItem",
+      "value": {
+        "type": "enum",
+        "members": {
+          "BLOCK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "block"
+            }
+          },
+          "CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "challenge"
+            }
+          },
+          "WHITELIST": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "whitelist"
+            }
+          },
+          "JS_CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "js_challenge"
+            }
+          },
+          "MANAGED_CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "managed_challenge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfiguration",
+      "value": {
+        "type": "union",
+        "members": {
+          "AccessRuleIPConfiguration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleIPConfiguration"
+          },
+          "IPV6Configuration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationIPV6Configuration"
+          },
+          "AccessRuleCIDRConfiguration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleCIDRConfiguration"
+          },
+          "ASNConfiguration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationASNConfiguration"
+          },
+          "CountryConfiguration": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationCountryConfiguration"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleIPConfiguration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "target": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleIPConfigurationTarget",
+            "traits": {
+              "smithy.api#documentation": "The configuration target. You must set the target to `ip` when specifying an IP address in the rule."
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The IP address to match. This address will be compared to the IP address of incoming requests."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleIPConfigurationTarget",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ip"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationIPV6Configuration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "target": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationIPV6ConfigurationTarget",
+            "traits": {
+              "smithy.api#documentation": "The configuration target. You must set the target to `ip6` when specifying an IPv6 address in the rule."
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The IPv6 address to match."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationIPV6ConfigurationTarget",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IP6": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ip6"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleCIDRConfiguration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "target": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleCIDRConfigurationTarget",
+            "traits": {
+              "smithy.api#documentation": "The configuration target. You must set the target to `ip_range` when specifying an IP address range in the rule."
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The IP address range to match. You can only use prefix lengths `/16` and `/24` for IPv4 ranges, and prefix lengths `/32`, `/48`, and `/64` for IPv6 ranges."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationAccessRuleCIDRConfigurationTarget",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IP_RANGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ip_range"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationASNConfiguration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "target": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationASNConfigurationTarget",
+            "traits": {
+              "smithy.api#documentation": "The configuration target. You must set the target to `asn` when specifying an Autonomous System Number (ASN) in the rule."
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The AS number to match."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationASNConfigurationTarget",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ASN": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "asn"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationCountryConfiguration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "target": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseConfigurationCountryConfigurationTarget",
+            "traits": {
+              "smithy.api#documentation": "The configuration target. You must set the target to `country` when specifying a country code in the rule."
+            }
+          },
+          "value": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to [IP Access rules: Parameters](https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseConfigurationCountryConfigurationTarget",
+      "value": {
+        "type": "enum",
+        "members": {
+          "COUNTRY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "country"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseMode",
+      "value": {
+        "type": "enum",
+        "members": {
+          "BLOCK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "block"
+            }
+          },
+          "CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "challenge"
+            }
+          },
+          "WHITELIST": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "whitelist"
+            }
+          },
+          "JS_CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "js_challenge"
+            }
+          },
+          "MANAGED_CHALLENGE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "managed_challenge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseScope",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Defines an identifier."
+            }
+          },
+          "email": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The contact email address of the user."
+            }
+          },
+          "type": {
+            "target": "com.cloudflare.firewall#AccessRulesGetResponseScopeType",
+            "traits": {
+              "smithy.api#documentation": "Defines the scope of the rule."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.firewall#AccessRulesGetResponseScopeType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "USER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "user"
+            }
+          },
+          "ORGANIZATION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "organization"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Align intel#AttackSurfaceReportIssueTypesGet with distilled cloudflare/intel getAttackSurfaceReportIssueType",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.intel#ListAttackSurfaceReportIssueTypes/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

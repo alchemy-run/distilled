@@ -1,6 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * UniFi credentials -- hand-written.
  *
@@ -33,6 +30,10 @@ import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-h
  * a console is fine until a console-hosted call needs one: only that call
  * fails.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

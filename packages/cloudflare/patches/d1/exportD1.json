@@ -1,0 +1,20 @@
+{
+  "description": "Align d1#DatabaseExport with distilled cloudflare/d1 exportDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#ExportD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#InvalidRequest"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-import type { ShapeMap } from "./graph.ts";
 /**
  * Operation-level smithy helpers for the SDK generators (dev-time only).
  */
+
+import type { ShapeMap } from "./graph.ts";
 import { local } from "./naming.ts";
 
 export interface OpEntry {

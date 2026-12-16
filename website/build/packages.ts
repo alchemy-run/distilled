@@ -2,6 +2,7 @@
  * The published `@distilled.cloud/*` catalogue, read from
  * `packages/*\/package.json` at build time.
  */
+
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -75,6 +76,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "namespacelabs",
       "daytona",
       "e2b",
+      "agent37",
       "steel",
       "browserbase",
       "limrun",
@@ -83,6 +85,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "sproutboat",
       "coolify",
       "dokploy",
+      "clowder",
       "expo-eas",
       "kubernetes",
       "docker",
@@ -111,6 +114,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "iceberg",
       "starburst-galaxy",
       "turso",
+      "motherduck",
       "clickhouse-cloud",
       "tinybird",
       "convex",
@@ -140,6 +144,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "coinbase",
       "coinflow",
       "polymarket",
+      "kalshi",
       "questrade",
       "mercury",
       "polar",
@@ -162,6 +167,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "launchdarkly",
       "growthbook",
       "vanta",
+      "braintrust",
     ],
   ],
   [
@@ -195,9 +201,12 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     "Developer tools",
     [
       "github",
+      "gitlab",
       "bitbucket",
       "jira",
+      "confluence",
       "forgejo",
+      "circleci",
       "entire",
       "npm",
       "clawhub",
@@ -214,12 +223,14 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "exa",
       "opencode",
       "executor",
+      "radar",
     ],
   ],
   [
     "Business & analytics",
     [
       "notion",
+      "attio",
       "squarespace",
       "porkbun",
       "metabase",
@@ -261,6 +272,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   reddit:
     "reddit advertising marketing api campaigns ad groups ads reporting audiences pixels catalogs conversions",
   neon: "postgres serverless",
+  braintrust: "ai observability evals traces prompts datasets experiments llm proxy",
+  circleci: "ci cd continuous integration pipelines workflows jobs builds orbs runners",
   clawhub: "openclaw skills plugins templates registry catalog packages",
   "mcp-registry": "model context protocol mcp servers registry catalog directory discovery",
   supabase: "postgres auth storage",
@@ -270,6 +283,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   s3: "aws object storage buckets r2 tigris minio s3-compatible",
   iceberg: "apache rest catalog lakehouse tables basin polaris",
   "starburst-galaxy": "trino sql query engine data lake",
+  motherduck: "duckdb warehouse analytics dives flights",
   turso: "sqlite libsql",
   "clickhouse-cloud": "olap analytics clickpipes clickstack postgres",
   tinybird: "clickhouse olap analytics real-time events api endpoints",
@@ -288,8 +302,10 @@ export const SEARCH_HINTS: Record<string, string> = {
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
   github: "git repos actions",
+  gitlab: "git repos merge requests pipelines ci cd runners issues",
   bitbucket: "git repos pull requests pipelines atlassian",
   jira: "issues projects jql agile atlassian",
+  confluence: "wiki pages spaces docs atlassian",
   forgejo: "git gitea",
   executor: "mcp agents apps tools self-hosted",
   npm: "registry packages publish javascript node trusted publishing",
@@ -297,6 +313,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   multica: "ai coding agents issues task board squads skills runtimes self-hosted",
   auth0: "auth oidc",
   clerk: "auth users platform applications",
+  attio: "crm records companies people deals lists pipelines notes tasks",
   workos: "auth sso",
   okta: "auth sso",
   "microsoft-graph": "entra azure ad active directory microsoft 365 office",
@@ -315,7 +332,10 @@ export const SEARCH_HINTS: Record<string, string> = {
   coinbase: "crypto",
   coinflow: "payments payouts checkout stablecoin crypto",
   polymarket: "prediction markets crypto order book clob trading",
+  kalshi: "prediction markets event contracts perpetuals perps trading cftc",
   questrade: "brokerage trading stocks options market data canada",
+  radar:
+    "location geofencing geocoding maps routing tracking trips beacons fraud geo-compliance geolocation token",
   mercury: "banking",
   polar: "payments open source",
   whop: "payments",
@@ -345,6 +365,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   namespacelabs: "namespace nsc compute devbox ci runners",
   daytona: "sandboxes dev environments agents code execution computer use",
   e2b: "sandboxes agents code interpreter firecracker",
+  agent37: "sandboxes agents instances hermes claude code harness",
   steel: "headless browsers agents scraping captcha",
   browserbase: "headless browsers agents scraping stagehand playwright",
   limrun: "ios android simulator emulator xcode gradle macos devices mobile testing",
@@ -354,6 +375,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   celld: "workers runtime nodes",
   rivet: "actors durable objects",
   dokploy: "paas self-hosted deploy docker compose traefik",
+  clowder: "paas self-hosted deploy docker compose uncloud kubernetes buckets s3",
   kubernetes: "k8s",
   proxmox: "pve virtualization vms lxc qemu kvm containers self-hosted",
   "expo-eas": "react native builds",

@@ -1,0 +1,22 @@
+{
+  "description": "File facts the page gives in prose (https://www.agent37.com/docs/agents-api/files). `PUT /v1/files/content` takes the file as its body: \"writes the **raw request body** to `path`. [...] It is not multipart: the body is the file's exact bytes.\" The OpenAPI converter flattens only JSON, form and multipart bodies, so the raw payload member and the body media type are added here, as packages/fly-io does for Sprites' writeFile.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#WriteFileRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The file's exact bytes."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.agent#WriteFile/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    }
+  ]
+}

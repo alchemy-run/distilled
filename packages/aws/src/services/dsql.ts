@@ -154,7 +154,7 @@ export class ValidationException
         identifier: "ValidationExceptionReason",
       }),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(61, __c15, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(121, __c15, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -175,6 +175,20 @@ export interface MultiRegionProperties {
   clusters?: string[] | undefined;
 }
 export type PolicyDocument = string;
+export type RecoveryPeriodInDays = number;
+export type ClusterIdentifier = string;
+export interface Timespec {
+  seconds: number;
+  nanoseconds?: number | undefined;
+}
+export type PointInTimeTarget =
+  | { timestamp: Date; timespec?: undefined }
+  | { timestamp?: undefined; timespec: Timespec };
+export interface PointInTimeSource {
+  sourceClusterIdentifier: string;
+  target: PointInTimeTarget;
+}
+export type ClusterSource = { pointInTime: PointInTimeSource };
 export type MetricGroup = "STATEMENT_STATISTICS" | (string & {});
 export interface MetricGroupRequest {
   metricGroup: MetricGroup;
@@ -188,6 +202,8 @@ export interface CreateClusterInput {
   clientToken?: string | undefined;
   multiRegionProperties?: MultiRegionProperties | undefined;
   policy?: string | undefined;
+  recoveryPeriodInDays?: number | undefined;
+  source?: ClusterSource | undefined;
   metricGroups?: MetricGroupRequest[] | undefined;
   bypassPolicyLockoutSafetyCheck?: boolean | undefined;
 }
@@ -219,6 +235,15 @@ export interface EncryptionDetails {
   encryptionStatus: EncryptionStatus;
 }
 export type Endpoint = string;
+export interface RecoveryDetails {
+  earliestRecoverableTime?: Date | undefined;
+  recoveryPeriodInDays: number;
+  recoverableUntil?: Date | undefined;
+}
+export interface PointInTimeSourceDetails {
+  sourceClusterArn: string;
+}
+export type ClusterSourceDetails = { pointInTime: PointInTimeSourceDetails };
 export interface MetricGroupResponse {
   metricGroup: MetricGroup;
 }
@@ -232,6 +257,8 @@ export interface CreateClusterOutput {
   encryptionDetails?: EncryptionDetails | undefined;
   deletionProtectionEnabled: boolean;
   endpoint?: string | undefined;
+  recoveryDetails?: RecoveryDetails | undefined;
+  source?: ClusterSourceDetails | undefined;
   metricGroups?: MetricGroupResponse[] | undefined;
 }
 export type KinesisStreamArn = string;
@@ -302,8 +329,27 @@ export interface DeleteStreamOutput {
   status: StreamStatus;
   creationTime: Date;
 }
+export type IncludeDeleted = boolean;
 export interface GetClusterInput {
   identifier: string;
+  includeDeleted?: boolean | undefined;
+}
+export type ClusterDeletionTime = Date;
+export type CreationProgressPercent = number;
+export type ClusterStatusReasonCode =
+  | "SOURCE_CMK_INACCESSIBLE"
+  | "CLUSTER_CMK_INACCESSIBLE"
+  | "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE"
+  | "REMOTE_CLUSTER_CMK_INACCESSIBLE"
+  | "SOURCE_TIME_OUT_OF_RANGE"
+  | "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE"
+  | "REMOTE_SOURCE_CLUSTER_ID_MISMATCH"
+  | "REMOTE_SOURCE_TIME_MISMATCH"
+  | "REMOTE_SOURCE_PRESENCE_MISMATCH"
+  | "INTERNAL_ERROR"
+  | (string & {});
+export interface ClusterStatusReason {
+  error: ClusterStatusReasonCode;
 }
 export interface GetClusterOutput {
   identifier: string;
@@ -311,10 +357,15 @@ export interface GetClusterOutput {
   status: ClusterStatus;
   creationTime: Date;
   deletionProtectionEnabled: boolean;
+  deletionTime?: Date | undefined;
   multiRegionProperties?: MultiRegionProperties | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   encryptionDetails?: EncryptionDetails | undefined;
   endpoint?: string | undefined;
+  recoveryDetails?: RecoveryDetails | undefined;
+  source?: ClusterSourceDetails | undefined;
+  creationProgressPercent?: number | undefined;
+  statusReason?: ClusterStatusReason | undefined;
   metricGroups?: MetricGroupResponse[] | undefined;
 }
 export interface GetClusterPolicyInput {
@@ -368,6 +419,7 @@ export type NextToken = string;
 export interface ListClustersInput {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
+  includeDeleted?: boolean | undefined;
 }
 export interface ClusterSummary {
   identifier: string;
@@ -429,6 +481,7 @@ export interface UpdateClusterInput {
   kmsEncryptionKey?: string | undefined;
   clientToken?: string | undefined;
   multiRegionProperties?: MultiRegionProperties | undefined;
+  recoveryPeriodInDays?: number | undefined;
   metricGroups?: MetricGroupRequest[] | undefined;
 }
 export interface UpdateClusterOutput {
@@ -451,6 +504,7 @@ export interface ValidationExceptionField {
 export type ValidationExceptionFieldList = ValidationExceptionField[];
 export type CreateClusterError =
   | ConflictException
+  | ResourceNotFoundException
   | ServiceQuotaExceededException
   | ValidationException
   | AccessDeniedException
@@ -492,6 +546,18 @@ export type CreateClusterError =
  *
  * - Each peer cluster: exact ARN of each specified peer cluster
  *
+ * ### dsql:UpdateClusterRecoveryConfiguration
+ *
+ * With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+ *
+ * Resources: `arn:aws:dsql:region:account-id:cluster/*`
+ *
+ * ### dsql:CreateClusterFromSource
+ *
+ * With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify `source`.
+ *
+ * Resources: exact ARN of the source cluster
+ *
  * ### dsql:PutWitnessRegion
  *
  * When specifying `multiRegionProperties.witnessRegion`, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.
@@ -508,9 +574,9 @@ export const createCluster: API.OperationMethod<
   CreateClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<CreateClusterInput>,
-  output: __S(65, __c16, 1) as any as S.Schema<CreateClusterOutput>,
-  errors: [ConflictException, ServiceQuotaExceededException],
+  input: __S(132, __c16, 4) as any as S.Schema<CreateClusterInput>,
+  output: __S(133, __c16, 5) as any as S.Schema<CreateClusterOutput>,
+  errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
     InternalServerException,
@@ -534,7 +600,7 @@ export type CreateStreamError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.
+ * Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.
  *
  * **Required permissions**
  *
@@ -546,7 +612,7 @@ export type CreateStreamError =
  *
  * ### iam:PassRole
  *
- * Permission to pass the IAM role specified in the target definition to the service.
+ * Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.
  *
  * Resources: ARN of the IAM role specified in `targetDefinition.kinesis.roleArn`
  *
@@ -562,8 +628,8 @@ export const createStream: API.OperationMethod<
   CreateStreamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<CreateStreamInput>,
-  output: __S(85, __c21, 1) as any as S.Schema<CreateStreamOutput>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateStreamInput>,
+  output: __S(169, __c21, 1) as any as S.Schema<CreateStreamOutput>,
   errors: [ConflictException, ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -595,8 +661,8 @@ export const deleteCluster: API.OperationMethod<
   DeleteClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<DeleteClusterInput>,
-  output: __S(96, __c24, 0) as any as S.Schema<DeleteClusterOutput>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteClusterInput>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteClusterOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -629,7 +695,7 @@ export const deleteClusterPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteClusterPolicyInput>,
-  output: __S(4, __c1, 0) as any as S.Schema<DeleteClusterPolicyOutput>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteClusterPolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -661,8 +727,8 @@ export const deleteStream: API.OperationMethod<
   DeleteStreamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteStreamInput>,
-  output: __S(9, __c2, 1) as any as S.Schema<DeleteStreamOutput>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteStreamInput>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteStreamOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -693,8 +759,8 @@ export const getCluster: API.OperationMethod<
   GetClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetClusterInput>,
-  output: __S(13, __c3, 1) as any as S.Schema<GetClusterOutput>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetClusterInput>,
+  output: __S(26, __c3, 2) as any as S.Schema<GetClusterOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -725,8 +791,8 @@ export const getClusterPolicy: API.OperationMethod<
   GetClusterPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetClusterPolicyInput>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetClusterPolicyOutput>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetClusterPolicyInput>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetClusterPolicyOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -757,8 +823,8 @@ export const getStream: API.OperationMethod<
   GetStreamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetStreamInput>,
-  output: __S(22, __c5, 2) as any as S.Schema<GetStreamOutput>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetStreamInput>,
+  output: __S(42, __c5, 2) as any as S.Schema<GetStreamOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -789,8 +855,8 @@ export const getVpcEndpointServiceName: API.OperationMethod<
   GetVpcEndpointServiceNameError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetVpcEndpointServiceNameInput>,
-  output: __S(25, __c6, 1) as any as S.Schema<GetVpcEndpointServiceNameOutput>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetVpcEndpointServiceNameInput>,
+  output: __S(49, __c6, 1) as any as S.Schema<GetVpcEndpointServiceNameOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -822,8 +888,8 @@ export const listClusters: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<ListClustersInput>,
-  output: __S(31, __c7, 3) as any as S.Schema<ListClustersOutput>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListClustersInput>,
+  output: __S(59, __c7, 3) as any as S.Schema<ListClustersOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -861,8 +927,8 @@ export const listStreams: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   StreamSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<ListStreamsInput>,
-  output: __S(35, __c8, 3) as any as S.Schema<ListStreamsOutput>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListStreamsInput>,
+  output: __S(67, __c8, 3) as any as S.Schema<ListStreamsOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -899,8 +965,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListTagsForResourceInput>,
-  output: __S(37, __c9, 1) as any as S.Schema<ListTagsForResourceOutput>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListTagsForResourceInput>,
+  output: __S(73, __c9, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -932,8 +998,8 @@ export const putClusterPolicy: API.OperationMethod<
   PutClusterPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<PutClusterPolicyInput>,
-  output: __S(4, __c1, 0) as any as S.Schema<PutClusterPolicyOutput>,
+  input: __S(80, __c10, 0) as any as S.Schema<PutClusterPolicyInput>,
+  output: __S(8, __c1, 0) as any as S.Schema<PutClusterPolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -965,8 +1031,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(48, __c12, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<TagResourceInput>,
+  output: __S(96, __c12, 0) as any as S.Schema<TagResourceResponse>,
   errors: [ResourceNotFoundException, ServiceQuotaExceededException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -997,8 +1063,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<UntagResourceInput>,
-  output: __S(48, __c12, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UntagResourceInput>,
+  output: __S(96, __c12, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1022,7 +1088,9 @@ export type UpdateClusterError =
   | ThrottlingException
   | CommonErrors;
 /**
- * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With the *multiRegionProperties* parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.
+ * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With the *multiRegionProperties* parameter, you can set the witness Region and peer clusters of a multi-Region cluster.
+ *
+ * *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
  *
  * Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.
  *
@@ -1031,6 +1099,12 @@ export type UpdateClusterError =
  * ### dsql:UpdateCluster
  *
  * Permission to update a DSQL cluster.
+ *
+ * Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
+ *
+ * ### dsql:UpdateClusterRecoveryConfiguration
+ *
+ * With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
  *
  * Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
  *
@@ -1084,8 +1158,8 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<UpdateClusterInput>,
-  output: __S(96, __c24, 0) as any as S.Schema<UpdateClusterOutput>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateClusterInput>,
+  output: __S(192, __c24, 0) as any as S.Schema<UpdateClusterOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1165,7 +1239,10 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ identifier: S.String.pipe(T.HttpLabel("identifier")) }).pipe(
+        S.Struct({
+          identifier: S.String.pipe(T.HttpLabel("identifier")),
+          includeDeleted: S.optional(S.Boolean).pipe(T.HttpQuery("include-deleted")),
+        }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/cluster/{identifier}" }),
             svc,
@@ -1177,6 +1254,10 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "GetClusterInput" });
     case 1:
+      return S.suspend(() => S.Struct({ error: S.String })).annotate({
+        identifier: "ClusterStatusReason",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
@@ -1184,11 +1265,16 @@ function __c3(j: number): any {
           status: S.String,
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           deletionProtectionEnabled: S.Boolean,
-          multiRegionProperties: S.optional(__S(76, __c19, 0)),
-          tags: S.optional(__S(80, __c20, 0)),
-          encryptionDetails: S.optional(__S(68, __c17, 0)),
+          deletionTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          multiRegionProperties: S.optional(__S(152, __c19, 0)),
+          tags: S.optional(__S(160, __c20, 0)),
+          encryptionDetails: S.optional(__S(136, __c17, 0)),
           endpoint: S.optional(S.String),
-          metricGroups: S.optional(__S(78, __c19, 2)),
+          recoveryDetails: S.optional(__S(137, __c17, 1)),
+          source: S.optional(__S(139, __c17, 3)),
+          creationProgressPercent: S.optional(S.Number),
+          statusReason: S.optional(__S(25, __c3, 1)),
+          metricGroups: S.optional(__S(154, __c19, 2)),
         }),
       ).annotate({ identifier: "GetClusterOutput" });
   }
@@ -1246,9 +1332,9 @@ function __c5(j: number): any {
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ordering: S.String,
           format: S.String,
-          targetDefinition: S.optional(__S(89, __c22, 1)),
-          statusReason: S.optional(__S(21, __c5, 1)),
-          tags: S.optional(__S(80, __c20, 0)),
+          targetDefinition: S.optional(__S(177, __c22, 1)),
+          statusReason: S.optional(__S(41, __c5, 1)),
+          tags: S.optional(__S(160, __c20, 0)),
         }),
       ).annotate({ identifier: "GetStreamOutput" });
   }
@@ -1281,6 +1367,7 @@ function __c7(j: number): any {
         S.Struct({
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("max-results")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("next-token")),
+          includeDeleted: S.optional(S.Boolean).pipe(T.HttpQuery("include-deleted")),
         }).pipe(T.all(T.Http({ method: "GET", uri: "/cluster" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListClustersInput" });
     case 1:
@@ -1288,10 +1375,10 @@ function __c7(j: number): any {
         identifier: "ClusterSummary",
       });
     case 2:
-      return S.Array(__S(29, __c7, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), clusters: __S(30, __c7, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), clusters: __S(58, __c7, 2) }),
       ).annotate({ identifier: "ListClustersOutput" });
   }
 }
@@ -1325,10 +1412,10 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "StreamSummary" });
     case 2:
-      return S.Array(__S(33, __c8, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), streams: __S(34, __c8, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), streams: __S(66, __c8, 2) }),
       ).annotate({ identifier: "ListStreamsOutput" });
   }
 }
@@ -1348,7 +1435,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceInput" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(80, __c20, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(160, __c20, 0)) })).annotate({
         identifier: "ListTagsForResourceOutput",
       });
   }
@@ -1382,7 +1469,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(80, __c20, 0),
+          tags: __S(160, __c20, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -1408,7 +1495,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(72, __c18, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(144, __c18, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -1431,8 +1518,9 @@ function __c14(j: number): any {
           deletionProtectionEnabled: S.optional(S.Boolean),
           kmsEncryptionKey: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          multiRegionProperties: S.optional(__S(76, __c19, 0)),
-          metricGroups: S.optional(__S(78, __c19, 2)),
+          multiRegionProperties: S.optional(__S(152, __c19, 0)),
+          recoveryPeriodInDays: S.optional(S.Number),
+          metricGroups: S.optional(__S(154, __c19, 2)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/cluster/{identifier}" }),
@@ -1453,36 +1541,57 @@ function __c15(j: number): any {
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(120, __c15, 0));
   }
 }
 function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ seconds: S.Number, nanoseconds: S.optional(S.Number) }),
+      ).annotate({ identifier: "Timespec" });
+    case 1:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({
+          timestamp: /*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")),
+        }),
+        /*@__PURE__*/ S.Struct({ timespec: __S(128, __c16, 0) }),
+      ]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ sourceClusterIdentifier: S.String, target: __S(129, __c16, 1) }),
+      ).annotate({ identifier: "PointInTimeSource" });
+    case 3:
+      return S.Union([/*@__PURE__*/ S.Struct({ pointInTime: __S(130, __c16, 2) })]);
+    case 4:
+      return S.suspend(() =>
         S.Struct({
           deletionProtectionEnabled: S.optional(S.Boolean),
           kmsEncryptionKey: S.optional(S.String),
-          tags: S.optional(__S(80, __c20, 0)),
+          tags: S.optional(__S(160, __c20, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          multiRegionProperties: S.optional(__S(76, __c19, 0)),
+          multiRegionProperties: S.optional(__S(152, __c19, 0)),
           policy: S.optional(S.String),
-          metricGroups: S.optional(__S(78, __c19, 2)),
+          recoveryPeriodInDays: S.optional(S.Number),
+          source: S.optional(__S(131, __c16, 3)),
+          metricGroups: S.optional(__S(154, __c19, 2)),
           bypassPolicyLockoutSafetyCheck: S.optional(S.Boolean),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/cluster" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateClusterInput" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
           arn: S.String,
           status: S.String,
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          multiRegionProperties: S.optional(__S(76, __c19, 0)),
-          encryptionDetails: S.optional(__S(68, __c17, 0)),
+          multiRegionProperties: S.optional(__S(152, __c19, 0)),
+          encryptionDetails: S.optional(__S(136, __c17, 0)),
           deletionProtectionEnabled: S.Boolean,
           endpoint: S.optional(S.String),
-          metricGroups: S.optional(__S(78, __c19, 2)),
+          recoveryDetails: S.optional(__S(137, __c17, 1)),
+          source: S.optional(__S(139, __c17, 3)),
+          metricGroups: S.optional(__S(154, __c19, 2)),
         }),
       ).annotate({ identifier: "CreateClusterOutput" });
   }
@@ -1497,6 +1606,20 @@ function __c17(j: number): any {
           encryptionStatus: S.String,
         }),
       ).annotate({ identifier: "EncryptionDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          earliestRecoverableTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          recoveryPeriodInDays: S.Number,
+          recoverableUntil: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "RecoveryDetails" });
+    case 2:
+      return S.suspend(() => S.Struct({ sourceClusterArn: S.String })).annotate({
+        identifier: "PointInTimeSourceDetails",
+      });
+    case 3:
+      return S.Union([/*@__PURE__*/ S.Struct({ pointInTime: __S(138, __c17, 2) })]);
   }
 }
 function __c18(j: number): any {
@@ -1509,14 +1632,14 @@ function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ witnessRegion: S.optional(S.String), clusters: S.optional(__S(72, __c18, 0)) }),
+        S.Struct({ witnessRegion: S.optional(S.String), clusters: S.optional(__S(144, __c18, 0)) }),
       ).annotate({ identifier: "MultiRegionProperties" });
     case 1:
       return S.suspend(() => S.Struct({ metricGroup: S.String })).annotate({
         identifier: "MetricGroupRequest",
       });
     case 2:
-      return S.Array(__S(77, __c19, 1));
+      return S.Array(__S(153, __c19, 1));
   }
 }
 function __c20(j: number): any {
@@ -1531,10 +1654,10 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterIdentifier: S.String.pipe(T.HttpLabel("clusterIdentifier")),
-          targetDefinition: __S(89, __c22, 1),
+          targetDefinition: __S(177, __c22, 1),
           ordering: S.String,
           format: S.String,
-          tags: S.optional(__S(80, __c20, 0)),
+          tags: S.optional(__S(160, __c20, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -1568,7 +1691,7 @@ function __c22(j: number): any {
         identifier: "KinesisTargetDefinition",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ kinesis: __S(88, __c22, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ kinesis: __S(176, __c22, 0) })]);
   }
 }
 function __c23(j: number): any {

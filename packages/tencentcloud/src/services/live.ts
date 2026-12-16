@@ -344,6 +344,7 @@ export interface CreateAvatarEditingLiveRequest {
   ChannelId: string;
   ImageUrl: string;
   EditingType?: string | undefined;
+  PublishCdnUrl?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -351,6 +352,7 @@ export interface CreateAvatarEditingLiveResponse {
   LiveId?: string | undefined;
   Status?: string | undefined;
   ChannelId?: string | undefined;
+  RelayTaskId?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateAvatarRealtimeSessionRequest {
@@ -1124,8 +1126,8 @@ export interface VideoRedrawCosInfo {
   Bucket?: string | undefined;
   Dir?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface VideoRedrawTaskInfo {
   Style?: string | undefined;
@@ -2641,7 +2643,7 @@ export interface DescribeLivePlayAuthKeyRequest {
 export interface PlayAuthKeyInfo {
   DomainName?: string | undefined;
   Enable?: number | undefined;
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   AuthBackKey?: string | undefined;
 }
@@ -2731,8 +2733,8 @@ export interface DescribeLivePushAuthKeyRequest {
 export interface PushAuthKeyInfo {
   DomainName?: string | undefined;
   Enable?: number | undefined;
-  MasterAuthKey?: string | Redacted.Redacted<string> | undefined;
-  BackupAuthKey?: string | Redacted.Redacted<string> | undefined;
+  MasterAuthKey?: Redacted.Redacted<string> | undefined;
+  BackupAuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
 }
 export interface DescribeLivePushAuthKeyResponse {
@@ -2850,7 +2852,7 @@ export interface SnapshotTemplateInfo {
   CosPrefix?: string | null | undefined;
   CosFileName?: string | null | undefined;
   CosSecretId?: string | undefined;
-  CosSecretKey?: string | Redacted.Redacted<string> | undefined;
+  CosSecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface DescribeLiveSnapshotTemplateResponse {
   Template?: SnapshotTemplateInfo | undefined;
@@ -4226,7 +4228,7 @@ export interface ModifyLiveDomainCertBindingsRequest {
   DomainInfos: LiveCertDomainInfoList;
   CloudCertId?: string | undefined;
   CertificatePublicKey?: string | undefined;
-  CertificatePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  CertificatePrivateKey?: Redacted.Redacted<string> | undefined;
   CertificateAlias?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -4272,7 +4274,7 @@ export interface ModifyLivePadTemplateResponse {
 export interface ModifyLivePlayAuthKeyRequest {
   DomainName: string;
   Enable?: number | undefined;
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   AuthBackKey?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -4321,8 +4323,8 @@ export interface ModifyLivePullStreamTaskResponse {
 export interface ModifyLivePushAuthKeyRequest {
   DomainName: string;
   Enable?: number | undefined;
-  MasterAuthKey?: string | Redacted.Redacted<string> | undefined;
-  BackupAuthKey?: string | Redacted.Redacted<string> | undefined;
+  MasterAuthKey?: Redacted.Redacted<string> | undefined;
+  BackupAuthKey?: Redacted.Redacted<string> | undefined;
   AuthDelta?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -12833,6 +12835,7 @@ function __c114(j: number): any {
           ChannelId: S.String,
           ImageUrl: S.String,
           EditingType: S.optional(S.String),
+          PublishCdnUrl: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateAvatarEditingLive" }),
@@ -12844,6 +12847,7 @@ function __c114(j: number): any {
           LiveId: S.optional(S.String),
           Status: S.optional(S.String),
           ChannelId: S.optional(S.String),
+          RelayTaskId: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAvatarEditingLiveResponse" });

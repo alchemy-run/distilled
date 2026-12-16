@@ -17,6 +17,7 @@ export * as appcomplianceautomation from "./appcomplianceautomation.ts";
 export * as appconfiguration_data from "./appconfiguration-data.ts";
 export * as appconfiguration from "./appconfiguration.ts";
 export * as applicationinsights from "./applicationinsights.ts";
+export * as applink from "./applink.ts";
 export * as appplatform from "./appplatform.ts";
 export * as artifactsigning_data from "./artifactsigning-data.ts";
 export * as attestation_data from "./attestation-data.ts";

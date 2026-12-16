@@ -228,14 +228,14 @@ export interface Authentication {
   providerType?: AuthenticationProviderType | undefined;
   value?: string | undefined;
 }
-export type SensitiveEmailAddress = string | redacted.Redacted<string>;
+export type SensitiveEmailAddress = redacted.Redacted<string>;
 export interface Actor {
   identifier?: string | undefined;
   uris?: string[] | undefined;
   authentication?: Authentication | undefined;
   description?: string | undefined;
   enableEmailMfa?: boolean | undefined;
-  mfaForwardingAddress?: string | redacted.Redacted<string> | undefined;
+  mfaForwardingAddress?: redacted.Redacted<string> | undefined;
 }
 export type ActorList = Actor[];
 export interface IntegratedDocument {
@@ -258,13 +258,9 @@ export interface IntegratedRepository {
   branch?: string | undefined;
 }
 export type IntegratedRepositoryList = IntegratedRepository[];
-export type CaCertificatePem = string | redacted.Redacted<string>;
+export type CaCertificatePem = redacted.Redacted<string>;
 export type CaCertificateSource =
-  | {
-      inlinePem: string | redacted.Redacted<string>;
-      artifactId?: undefined;
-      s3Location?: undefined;
-    }
+  | { inlinePem: redacted.Redacted<string>; artifactId?: undefined; s3Location?: undefined }
   | { inlinePem?: undefined; artifactId: string; s3Location?: undefined }
   | { inlinePem?: undefined; artifactId?: undefined; s3Location: string };
 export interface TrustedCaCertificate {
@@ -1170,10 +1166,10 @@ export interface GitHubIntegrationInput {
   targetUrl?: string | undefined;
   installationId?: string | undefined;
 }
-export type AccessToken = string | redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
 export type GitLabTokenType = "PERSONAL" | "GROUP" | (string & {});
 export interface GitLabIntegrationInput {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   targetUrl?: string | undefined;
   tokenType: GitLabTokenType;
   groupId?: string | undefined;
@@ -1347,7 +1343,7 @@ export type IpAddressType = "IPV4" | "IPV6" | "DUAL_STACK" | (string & {});
 export type MaxIpv4AddressesPerEni = number;
 export type PortRange = string;
 export type PortRanges = string[];
-export type CertificateChain = string | redacted.Redacted<string>;
+export type CertificateChain = redacted.Redacted<string>;
 export type ResourceConfigDnsResolution = "PUBLIC" | "IN_VPC" | (string & {});
 export interface ServiceManagedInput {
   hostAddress: string;
@@ -1357,13 +1353,13 @@ export interface ServiceManagedInput {
   ipAddressType?: IpAddressType | undefined;
   ipv4AddressesPerEni?: number | undefined;
   portRanges?: string[] | undefined;
-  certificate?: string | redacted.Redacted<string> | undefined;
+  certificate?: redacted.Redacted<string> | undefined;
   dnsResolution?: ResourceConfigDnsResolution | undefined;
 }
 export type ResourceConfigurationId = string;
 export interface SelfManagedInput {
   resourceConfigurationId: string;
-  certificate?: string | redacted.Redacted<string> | undefined;
+  certificate?: redacted.Redacted<string> | undefined;
 }
 export type PrivateConnectionMode =
   | { serviceManaged: ServiceManagedInput; selfManaged?: undefined }
@@ -1633,11 +1629,11 @@ export type SecurityRequirementArtifactFormat =
   | "DOCX"
   | "DOC"
   | (string & {});
-export type SecurityRequirementDocumentContent = Uint8Array | redacted.Redacted<Uint8Array>;
+export type SecurityRequirementDocumentContent = redacted.Redacted<Uint8Array>;
 export interface SecurityRequirementArtifact {
   name: string;
   format: SecurityRequirementArtifactFormat;
-  content: Uint8Array | redacted.Redacted<Uint8Array>;
+  content: redacted.Redacted<Uint8Array>;
 }
 export type SecurityRequirementArtifactList = SecurityRequirementArtifact[];
 export type ImportSource = { documents: SecurityRequirementArtifact[] };
@@ -1650,13 +1646,13 @@ export interface ImportSecurityRequirementsOutput {
   importStatus: SecurityRequirementPackImportStatus;
 }
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export interface InitiateProviderRegistrationInput {
   provider: Provider;
   targetUrl?: string | undefined;
   organizationName?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
 }
 export type Location = string;
 export interface InitiateProviderRegistrationOutput {
@@ -1672,13 +1668,13 @@ export interface ListActorMessagesInput {
   pentestId: string;
   actorIdentifier: string;
 }
-export type SensitiveMessageSender = string | redacted.Redacted<string>;
-export type SensitiveMessageSubject = string | redacted.Redacted<string>;
-export type SensitiveMessageBody = string | redacted.Redacted<string>;
+export type SensitiveMessageSender = redacted.Redacted<string>;
+export type SensitiveMessageSubject = redacted.Redacted<string>;
+export type SensitiveMessageBody = redacted.Redacted<string>;
 export interface ActorMessage {
-  sender?: string | redacted.Redacted<string> | undefined;
-  subject?: string | redacted.Redacted<string> | undefined;
-  body?: string | redacted.Redacted<string> | undefined;
+  sender?: redacted.Redacted<string> | undefined;
+  subject?: redacted.Redacted<string> | undefined;
+  body?: redacted.Redacted<string> | undefined;
   receivedAt?: Date | undefined;
 }
 export type ActorMessageList = ActorMessage[];
@@ -2608,11 +2604,11 @@ export interface UpdateIntegrationInput {
   integrationId: string;
   webhookAction: WebhookAction;
 }
-export type WebhookSecret = string | redacted.Redacted<string>;
+export type WebhookSecret = redacted.Redacted<string>;
 export interface UpdateIntegrationOutput {
   integrationId: string;
   webhookUrl?: string | undefined;
-  secret?: string | redacted.Redacted<string> | undefined;
+  secret?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePentestInput {
   pentestId: string;
@@ -2650,7 +2646,7 @@ export interface UpdatePentestOutput {
 }
 export interface UpdatePrivateConnectionCertificateInput {
   privateConnectionName: string;
-  certificate: string | redacted.Redacted<string>;
+  certificate: redacted.Redacted<string>;
 }
 export interface UpdatePrivateConnectionCertificateOutput {
   name: string;

@@ -45,6 +45,18 @@ export interface ConnectorRefInput {
   ConnectorId?: string | undefined;
 }
 export type ConnectorRefInputList = Array<ConnectorRefInput>;
+export interface CapabilityBlock {
+  Type: string;
+  Text?: string | undefined;
+  Url?: string | undefined;
+  Alt?: string | undefined;
+  Poster?: string | undefined;
+  DurationSeconds?: number | undefined;
+}
+export type CapabilityBlockList = Array<CapabilityBlock>;
+export interface CapabilityIntro {
+  Blocks?: CapabilityBlockList | undefined;
+}
 export interface CreateAgentRequest {
   AgentName: string;
   Description?: string | undefined;
@@ -54,6 +66,7 @@ export interface CreateAgentRequest {
   ConnectorSet?: ConnectorRefInputList | undefined;
   AccountId?: string | undefined;
   MemoryEnabled?: boolean | undefined;
+  CapabilityIntro?: CapabilityIntro | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -79,6 +92,65 @@ export interface CreateAgentResponse {
   RoutingSet?: RoutingItemList | undefined;
   A2AConfig?: A2AConfig | undefined;
   AccountId?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateAgentMemoryEditRequest {
+  AgentId: string;
+  VersionId: string;
+  Scope: string;
+  Instruction: string;
+  ClientToken?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateAgentMemoryEditResponse {
+  Scope?: string | undefined;
+  Status?: string | undefined;
+  FailureReason?: string | undefined;
+  CreatedTime?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateAgentMemoryEvolutionReviewRequest {
+  AgentId: string;
+  VersionId: string;
+  EvolutionId: string;
+  Decision: string;
+  Reason?: string | undefined;
+  ClientToken?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface MemberRef {
+  UserId?: string | null | undefined;
+  UserIdType?: string | null | undefined;
+  DisplayName?: string | null | undefined;
+}
+export interface CreateAgentMemoryEvolutionReviewResponse {
+  EvolutionId?: string | undefined;
+  ReviewId?: string | undefined;
+  Status?: string | undefined;
+  AcceptedChangeCount?: number | undefined;
+  RejectedChangeCount?: number | undefined;
+  Reviewer?: MemberRef | undefined;
+  CreatedTime?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateAgentMemoryImportRequest {
+  AgentId: string;
+  VersionId: string;
+  Scope: string;
+  Content: string;
+  ClientToken?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateAgentMemoryImportResponse {
+  ImportId?: string | undefined;
+  Scope?: string | undefined;
+  Status?: string | undefined;
+  SegmentCount?: number | undefined;
+  SubmittedCount?: number | undefined;
+  CreatedTime?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateAgentSessionRequest {
@@ -160,7 +232,7 @@ export interface TargetOptions {
   ChannelId?: string | null | undefined;
   Url?: string | null | undefined;
   Headers?: HeaderList | null | undefined;
-  Secret?: string | Redacted.Redacted<string> | null | undefined;
+  Secret?: Redacted.Redacted<string> | null | undefined;
   RecipientIdSet?: StringList | null | undefined;
 }
 export interface DeliveryTarget {
@@ -277,6 +349,143 @@ export interface DescribeAgentListResponse {
   AgentSet?: AgentItemList | undefined;
   RequestId?: string | undefined;
 }
+export interface DescribeAgentMemoryEvolutionRequest {
+  AgentId: string;
+  VersionId: string;
+  EvolutionId: string;
+  Offset?: number | undefined;
+  Limit?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface MemoryEvolutionSource {
+  Domain?: string | null | undefined;
+  Topic?: string | null | undefined;
+}
+export type MemoryEvolutionSourceList = Array<MemoryEvolutionSource>;
+export interface MemoryEvolutionSide {
+  Candidate?: string | null | undefined;
+  Statement?: string | null | undefined;
+  SupportCount?: number | null | undefined;
+}
+export type MemoryEvolutionSideList = Array<MemoryEvolutionSide>;
+export interface MemoryEvolutionConflict {
+  ConflictGroupId?: string | null | undefined;
+  Point?: string | null | undefined;
+  SideSet?: MemoryEvolutionSideList | null | undefined;
+  DefaultCandidate?: string | null | undefined;
+  ChosenCandidate?: string | null | undefined;
+  Confirmed?: boolean | null | undefined;
+}
+export type MemoryEvolutionConflictList = Array<MemoryEvolutionConflict>;
+export interface MemoryEvolutionChange {
+  ChangeId?: string | null | undefined;
+  Operation?: string | null | undefined;
+  Domain?: string | null | undefined;
+  Topic?: string | null | undefined;
+  Title?: string | null | undefined;
+  Body?: string | null | undefined;
+  Rationale?: string | null | undefined;
+  SupportCount?: number | null | undefined;
+  Rejected?: boolean | null | undefined;
+  RejectReason?: string | null | undefined;
+  SourceSet?: MemoryEvolutionSourceList | null | undefined;
+  ConflictGroupSet?: MemoryEvolutionConflictList | null | undefined;
+}
+export type MemoryEvolutionChangeList = Array<MemoryEvolutionChange>;
+export interface MemoryEvolutionReview {
+  ReviewId?: string | null | undefined;
+  Decision?: string | null | undefined;
+  Reason?: string | null | undefined;
+  Reviewer?: MemberRef | null | undefined;
+  Result?: string | null | undefined;
+  CreatedTime?: string | null | undefined;
+}
+export type MemoryEvolutionReviewList = Array<MemoryEvolutionReview>;
+export interface DescribeAgentMemoryEvolutionResponse {
+  EvolutionId?: string | undefined;
+  VersionName?: string | undefined;
+  Status?: string | undefined;
+  ReviewStatus?: string | undefined;
+  EffectStatus?: string | undefined;
+  CreatedTime?: string | undefined;
+  ExpiredTime?: string | undefined;
+  UnconfirmedConflictGroupCount?: number | undefined;
+  RejectedChangeCount?: number | undefined;
+  TotalCount?: number | undefined;
+  ChangeSet?: MemoryEvolutionChangeList | undefined;
+  ChangesUnavailable?: boolean | undefined;
+  ReviewHistorySet?: MemoryEvolutionReviewList | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeAgentMemoryEvolutionListRequest {
+  AgentId: string;
+  VersionId: string;
+  Status?: string | undefined;
+  Offset?: number | undefined;
+  Limit?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface MemoryEvolution {
+  EvolutionId?: string | null | undefined;
+  Status?: string | null | undefined;
+  ReviewStatus?: string | null | undefined;
+  EffectStatus?: string | null | undefined;
+  ChangeCount?: number | null | undefined;
+  RejectedChangeCount?: number | null | undefined;
+  UnconfirmedConflictGroupCount?: number | null | undefined;
+  CreatedTime?: string | null | undefined;
+  ExpiredTime?: string | null | undefined;
+}
+export type MemoryEvolutionList = Array<MemoryEvolution>;
+export interface DescribeAgentMemoryEvolutionListResponse {
+  TotalCount?: number | undefined;
+  EvolutionSet?: MemoryEvolutionList | undefined;
+  RequestId?: string | undefined;
+}
+export interface DescribeAgentMemorySummaryRequest {
+  AgentId: string;
+  VersionId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface MemoryEditStatus {
+  Status?: string | null | undefined;
+  FailureReason?: string | null | undefined;
+  EntriesWritten?: number | null | undefined;
+  InstructionDigest?: string | null | undefined;
+  Operator?: MemberRef | null | undefined;
+  CreatedTime?: string | null | undefined;
+  FinishedTime?: string | null | undefined;
+}
+export interface MemoryImportStatus {
+  ImportId?: string | null | undefined;
+  Status?: string | null | undefined;
+  SegmentCount?: number | null | undefined;
+  SubmittedCount?: number | null | undefined;
+  SucceededCount?: number | null | undefined;
+  FailedCount?: number | null | undefined;
+  Operator?: MemberRef | null | undefined;
+  CreatedTime?: string | null | undefined;
+  FinishedTime?: string | null | undefined;
+}
+export interface MemoryScopeSummary {
+  Visible?: boolean | null | undefined;
+  Summary?: string | null | undefined;
+  GeneratedTime?: string | null | undefined;
+  SummaryUnavailable?: boolean | null | undefined;
+  LatestEdit?: MemoryEditStatus | null | undefined;
+  LatestImport?: MemoryImportStatus | null | undefined;
+}
+export interface DescribeAgentMemorySummaryResponse {
+  AgentId?: string | undefined;
+  VersionId?: string | undefined;
+  MemoryEnabled?: boolean | undefined;
+  AgentMemory?: MemoryScopeSummary | undefined;
+  UserMemory?: MemoryScopeSummary | undefined;
+  RequestId?: string | undefined;
+}
 export interface DescribeAgentSessionRequest {
   SessionId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -364,6 +573,7 @@ export interface AgentVersionItem {
   SessionCount?: number | null | undefined;
   CreatedTime?: string | null | undefined;
   ModifiedTime?: string | null | undefined;
+  Description?: string | null | undefined;
 }
 export type AgentVersionItemList = Array<AgentVersionItem>;
 export interface DescribeAgentVersionListResponse {
@@ -525,6 +735,35 @@ export interface DescribeExternalAgentListResponse {
   ExternalAgentSet?: ExternalAgentInfoList | undefined;
   RequestId?: string | undefined;
 }
+export interface DescribeMemoryEvolutionReviewListRequest {
+  Filters?: FilterList | undefined;
+  Offset?: number | undefined;
+  Limit?: number | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface MemoryEvolutionTodo {
+  EvolutionId?: string | null | undefined;
+  Status?: string | null | undefined;
+  ReviewStatus?: string | null | undefined;
+  EffectStatus?: string | null | undefined;
+  ChangeCount?: number | null | undefined;
+  RejectedChangeCount?: number | null | undefined;
+  UnconfirmedConflictGroupCount?: number | null | undefined;
+  CreatedTime?: string | null | undefined;
+  ExpiredTime?: string | null | undefined;
+  AgentId?: string | null | undefined;
+  AgentName?: string | null | undefined;
+  VersionId?: string | null | undefined;
+  VersionName?: string | null | undefined;
+}
+export type MemoryEvolutionTodoList = Array<MemoryEvolutionTodo>;
+export interface DescribeMemoryEvolutionReviewListResponse {
+  TotalCount?: number | undefined;
+  ExpiringSoonCount?: number | undefined;
+  ReviewSet?: MemoryEvolutionTodoList | undefined;
+  RequestId?: string | undefined;
+}
 export interface DescribeMessageEventListRequest {
   SessionId: string;
   AgentId: string;
@@ -541,9 +780,17 @@ export interface TokenUsage {
   TotalTokens?: number | null | undefined;
   Scope?: string | null | undefined;
 }
+export interface MessageEventContentBlock {
+  Type?: string | undefined;
+  Text?: string | undefined;
+  ArtifactId?: string | undefined;
+  FileName?: string | undefined;
+}
+export type MessageEventContentBlockList = Array<MessageEventContentBlock>;
 export interface MessageEventMessage {
   Content?: string | null | undefined;
   TokenUsage?: TokenUsage | null | undefined;
+  ContentBlockSet?: MessageEventContentBlockList | undefined;
 }
 export interface MessageEventToolCall {
   ToolCallId?: string | null | undefined;
@@ -746,6 +993,8 @@ export interface SkillItem {
   SkillVersion?: string | null | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
+  Status?: string | undefined;
+  ScanStatus?: string | undefined;
 }
 export type SkillItemList = Array<SkillItem>;
 export type SkillCounts = ExpertCounts;
@@ -760,7 +1009,7 @@ export interface DescribeUserAccessTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeUserAccessTokenResponse {
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   TokenType?: string | undefined;
   ExpiresIn?: number | undefined;
   RequestId?: string | undefined;
@@ -825,6 +1074,30 @@ export interface ModifyAgentA2AConfigResponse {
   ModifiedTime?: string | undefined;
   RoutingSet?: RoutingItemList | undefined;
   A2AConfig?: A2AConfig | undefined;
+  RequestId?: string | undefined;
+}
+export interface MemoryConflictDecision {
+  ConflictGroupId?: string | null | undefined;
+  Candidate?: string | null | undefined;
+}
+export type MemoryConflictDecisionList = Array<MemoryConflictDecision>;
+export interface ModifyAgentMemoryEvolutionChangeRequest {
+  AgentId: string;
+  VersionId: string;
+  EvolutionId: string;
+  ChangeId: string;
+  Title?: string | undefined;
+  Body?: string | undefined;
+  Rejected?: boolean | undefined;
+  RejectReason?: string | undefined;
+  ConflictDecisionSet?: MemoryConflictDecisionList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyAgentMemoryEvolutionChangeResponse {
+  Change?: MemoryEvolutionChange | undefined;
+  UnconfirmedConflictGroupCount?: number | undefined;
+  RejectedChangeCount?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyAgentRoutingRequest {
@@ -909,6 +1182,28 @@ export interface UnbindExternalAgentResponse {
   Status?: string | null | undefined;
   RequestId?: string | undefined;
 }
+export interface UploadSessionAttachmentRequest {
+  SessionId: string;
+  FileName?: string | undefined;
+  FileContent?: string | undefined;
+  FileSize?: number | undefined;
+  ArtifactId?: string | undefined;
+  ContentType?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UploadHeader {
+  Name?: string | null | undefined;
+  Value?: string | null | undefined;
+}
+export type UploadHeaderList = Array<UploadHeader>;
+export interface UploadSessionAttachmentResponse {
+  ArtifactId?: string | undefined;
+  UploadUrl?: string | null | undefined;
+  UploadHeaders?: UploadHeaderList | null | undefined;
+  UploadExpiredTime?: string | null | undefined;
+  RequestId?: string | undefined;
+}
 export type BindExternalAgentError = TencentCloudOpError;
 export const bindExternalAgent: API.OperationMethod<
   BindExternalAgentRequest,
@@ -933,14 +1228,65 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<CreateAgentResponse>,
+  input: __S(19, __c1, 3) as any as S.Schema<CreateAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CreateAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAgent",
+}));
+
+export type CreateAgentMemoryEditError = TencentCloudOpError;
+export const createAgentMemoryEdit: API.OperationMethod<
+  CreateAgentMemoryEditRequest,
+  CreateAgentMemoryEditResponse,
+  CreateAgentMemoryEditError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<CreateAgentMemoryEditRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<CreateAgentMemoryEditResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentMemoryEdit",
+}));
+
+export type CreateAgentMemoryEvolutionReviewError = TencentCloudOpError;
+export const createAgentMemoryEvolutionReview: API.OperationMethod<
+  CreateAgentMemoryEvolutionReviewRequest,
+  CreateAgentMemoryEvolutionReviewResponse,
+  CreateAgentMemoryEvolutionReviewError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<CreateAgentMemoryEvolutionReviewRequest>,
+  output: __S(481, __c30, 1) as any as S.Schema<CreateAgentMemoryEvolutionReviewResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentMemoryEvolutionReview",
+}));
+
+export type CreateAgentMemoryImportError = TencentCloudOpError;
+export const createAgentMemoryImport: API.OperationMethod<
+  CreateAgentMemoryImportRequest,
+  CreateAgentMemoryImportResponse,
+  CreateAgentMemoryImportError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<CreateAgentMemoryImportRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<CreateAgentMemoryImportResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentMemoryImport",
 }));
 
 export type CreateAgentSessionError = TencentCloudOpError;
@@ -950,8 +1296,8 @@ export const createAgentSession: API.OperationMethod<
   CreateAgentSessionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CreateAgentSessionRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<CreateAgentSessionResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<CreateAgentSessionRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<CreateAgentSessionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -967,8 +1313,8 @@ export const createAgentVersion: API.OperationMethod<
   CreateAgentVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<CreateAgentVersionRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<CreateAgentVersionResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<CreateAgentVersionRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<CreateAgentVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -984,8 +1330,8 @@ export const createAgentVersionFromSource: API.OperationMethod<
   CreateAgentVersionFromSourceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<CreateAgentVersionFromSourceRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<CreateAgentVersionFromSourceResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateAgentVersionFromSourceRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<CreateAgentVersionFromSourceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1001,8 +1347,8 @@ export const createScheduledTask: API.OperationMethod<
   CreateScheduledTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CreateScheduledTaskRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<CreateScheduledTaskResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<CreateScheduledTaskRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<CreateScheduledTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1018,8 +1364,8 @@ export const deleteAgent: API.OperationMethod<
   DeleteAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DeleteAgentRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<DeleteAgentResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<DeleteAgentRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<DeleteAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1035,8 +1381,8 @@ export const deleteScheduledTask: API.OperationMethod<
   DeleteScheduledTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DeleteScheduledTaskRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<DeleteScheduledTaskResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<DeleteScheduledTaskRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<DeleteScheduledTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1052,8 +1398,8 @@ export const deleteSessionArtifactList: API.OperationMethod<
   DeleteSessionArtifactListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<DeleteSessionArtifactListRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<DeleteSessionArtifactListResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteSessionArtifactListRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<DeleteSessionArtifactListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1069,8 +1415,8 @@ export const describeAgent: API.OperationMethod<
   DescribeAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DescribeAgentRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<DescribeAgentResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DescribeAgentRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DescribeAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1086,14 +1432,65 @@ export const describeAgentList: API.OperationMethod<
   DescribeAgentListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DescribeAgentListRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<DescribeAgentListResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DescribeAgentListRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<DescribeAgentListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DescribeAgentList",
+}));
+
+export type DescribeAgentMemoryEvolutionError = TencentCloudOpError;
+export const describeAgentMemoryEvolution: API.OperationMethod<
+  DescribeAgentMemoryEvolutionRequest,
+  DescribeAgentMemoryEvolutionResponse,
+  DescribeAgentMemoryEvolutionError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<DescribeAgentMemoryEvolutionRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<DescribeAgentMemoryEvolutionResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeAgentMemoryEvolution",
+}));
+
+export type DescribeAgentMemoryEvolutionListError = TencentCloudOpError;
+export const describeAgentMemoryEvolutionList: API.OperationMethod<
+  DescribeAgentMemoryEvolutionListRequest,
+  DescribeAgentMemoryEvolutionListResponse,
+  DescribeAgentMemoryEvolutionListError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<DescribeAgentMemoryEvolutionListRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<DescribeAgentMemoryEvolutionListResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeAgentMemoryEvolutionList",
+}));
+
+export type DescribeAgentMemorySummaryError = TencentCloudOpError;
+export const describeAgentMemorySummary: API.OperationMethod<
+  DescribeAgentMemorySummaryRequest,
+  DescribeAgentMemorySummaryResponse,
+  DescribeAgentMemorySummaryError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<DescribeAgentMemorySummaryRequest>,
+  output: __S(212, __c13, 4) as any as S.Schema<DescribeAgentMemorySummaryResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeAgentMemorySummary",
 }));
 
 export type DescribeAgentSessionError = TencentCloudOpError;
@@ -1103,8 +1500,8 @@ export const describeAgentSession: API.OperationMethod<
   DescribeAgentSessionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DescribeAgentSessionRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DescribeAgentSessionResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DescribeAgentSessionRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<DescribeAgentSessionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1120,8 +1517,8 @@ export const describeAgentSessionList: API.OperationMethod<
   DescribeAgentSessionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DescribeAgentSessionListRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<DescribeAgentSessionListResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DescribeAgentSessionListRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<DescribeAgentSessionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1137,8 +1534,8 @@ export const describeAgentVersion: API.OperationMethod<
   DescribeAgentVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DescribeAgentVersionRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DescribeAgentVersionResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DescribeAgentVersionRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DescribeAgentVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1154,8 +1551,8 @@ export const describeAgentVersionList: API.OperationMethod<
   DescribeAgentVersionListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DescribeAgentVersionListRequest>,
-  output: __S(83, __c10, 3) as any as S.Schema<DescribeAgentVersionListResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DescribeAgentVersionListRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<DescribeAgentVersionListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1171,8 +1568,8 @@ export const describeBuiltinModelList: API.OperationMethod<
   DescribeBuiltinModelListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DescribeBuiltinModelListRequest>,
-  output: __S(91, __c11, 3) as any as S.Schema<DescribeBuiltinModelListResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DescribeBuiltinModelListRequest>,
+  output: __S(307, __c19, 3) as any as S.Schema<DescribeBuiltinModelListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1188,8 +1585,8 @@ export const describeConnectorList: API.OperationMethod<
   DescribeConnectorListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DescribeConnectorListRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<DescribeConnectorListResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DescribeConnectorListRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<DescribeConnectorListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1205,8 +1602,8 @@ export const describeExpertList: API.OperationMethod<
   DescribeExpertListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DescribeExpertListRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<DescribeExpertListResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DescribeExpertListRequest>,
+  output: __S(339, __c21, 3) as any as S.Schema<DescribeExpertListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1222,8 +1619,8 @@ export const describeExternalAgent: API.OperationMethod<
   DescribeExternalAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DescribeExternalAgentRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<DescribeExternalAgentResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DescribeExternalAgentRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<DescribeExternalAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1239,14 +1636,31 @@ export const describeExternalAgentList: API.OperationMethod<
   DescribeExternalAgentListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DescribeExternalAgentListRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<DescribeExternalAgentListResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DescribeExternalAgentListRequest>,
+  output: __S(403, __c25, 3) as any as S.Schema<DescribeExternalAgentListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DescribeExternalAgentList",
+}));
+
+export type DescribeMemoryEvolutionReviewListError = TencentCloudOpError;
+export const describeMemoryEvolutionReviewList: API.OperationMethod<
+  DescribeMemoryEvolutionReviewListRequest,
+  DescribeMemoryEvolutionReviewListResponse,
+  DescribeMemoryEvolutionReviewListError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c26, 0) as any as S.Schema<DescribeMemoryEvolutionReviewListRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<DescribeMemoryEvolutionReviewListResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeMemoryEvolutionReviewList",
 }));
 
 export type DescribeMessageEventListError = TencentCloudOpError;
@@ -1256,8 +1670,8 @@ export const describeMessageEventList: API.OperationMethod<
   DescribeMessageEventListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DescribeMessageEventListRequest>,
-  output: __S(166, __c20, 6) as any as S.Schema<DescribeMessageEventListResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DescribeMessageEventListRequest>,
+  output: __S(440, __c27, 8) as any as S.Schema<DescribeMessageEventListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1273,8 +1687,8 @@ export const describeScheduledTask: API.OperationMethod<
   DescribeScheduledTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DescribeScheduledTaskRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<DescribeScheduledTaskResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeScheduledTaskRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<DescribeScheduledTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1290,8 +1704,8 @@ export const describeScheduledTaskList: API.OperationMethod<
   DescribeScheduledTaskListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DescribeScheduledTaskListRequest>,
-  output: __S(179, __c22, 3) as any as S.Schema<DescribeScheduledTaskListResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeScheduledTaskListRequest>,
+  output: __S(467, __c29, 3) as any as S.Schema<DescribeScheduledTaskListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1307,8 +1721,8 @@ export const describeScheduledTaskLog: API.OperationMethod<
   DescribeScheduledTaskLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DescribeScheduledTaskLogRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<DescribeScheduledTaskLogResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DescribeScheduledTaskLogRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<DescribeScheduledTaskLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1324,8 +1738,8 @@ export const describeScheduledTaskLogList: API.OperationMethod<
   DescribeScheduledTaskLogListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeScheduledTaskLogListRequest>,
-  output: __S(196, __c24, 4) as any as S.Schema<DescribeScheduledTaskLogListResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<DescribeScheduledTaskLogListRequest>,
+  output: __S(532, __c33, 4) as any as S.Schema<DescribeScheduledTaskLogListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1341,8 +1755,8 @@ export const describeSessionArtifactDownloadUrl: API.OperationMethod<
   DescribeSessionArtifactDownloadUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DescribeSessionArtifactDownloadUrlRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<DescribeSessionArtifactDownloadUrlResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DescribeSessionArtifactDownloadUrlRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<DescribeSessionArtifactDownloadUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1358,8 +1772,8 @@ export const describeSessionArtifactList: API.OperationMethod<
   DescribeSessionArtifactListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribeSessionArtifactListRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<DescribeSessionArtifactListResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DescribeSessionArtifactListRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<DescribeSessionArtifactListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1375,8 +1789,8 @@ export const describeSkillList: API.OperationMethod<
   DescribeSkillListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeSkillListRequest>,
-  output: __S(219, __c27, 3) as any as S.Schema<DescribeSkillListResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DescribeSkillListRequest>,
+  output: __S(579, __c36, 3) as any as S.Schema<DescribeSkillListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1392,8 +1806,8 @@ export const describeUserAccessToken: API.OperationMethod<
   DescribeUserAccessTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DescribeUserAccessTokenRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<DescribeUserAccessTokenResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DescribeUserAccessTokenRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<DescribeUserAccessTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1409,8 +1823,8 @@ export const migrateAgentSession: API.OperationMethod<
   MigrateAgentSessionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<MigrateAgentSessionRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<MigrateAgentSessionResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<MigrateAgentSessionRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<MigrateAgentSessionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1426,8 +1840,8 @@ export const modifyAgent: API.OperationMethod<
   ModifyAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ModifyAgentRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ModifyAgentResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ModifyAgentRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<ModifyAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1443,14 +1857,31 @@ export const modifyAgentA2AConfig: API.OperationMethod<
   ModifyAgentA2AConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(266, __c33, 2) as any as S.Schema<ModifyAgentA2AConfigRequest>,
-  output: __S(267, __c33, 3) as any as S.Schema<ModifyAgentA2AConfigResponse>,
+  input: __S(642, __c40, 2) as any as S.Schema<ModifyAgentA2AConfigRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<ModifyAgentA2AConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyAgentA2AConfig",
+}));
+
+export type ModifyAgentMemoryEvolutionChangeError = TencentCloudOpError;
+export const modifyAgentMemoryEvolutionChange: API.OperationMethod<
+  ModifyAgentMemoryEvolutionChangeRequest,
+  ModifyAgentMemoryEvolutionChangeResponse,
+  ModifyAgentMemoryEvolutionChangeError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(658, __c41, 2) as any as S.Schema<ModifyAgentMemoryEvolutionChangeRequest>,
+  output: __S(659, __c41, 3) as any as S.Schema<ModifyAgentMemoryEvolutionChangeResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyAgentMemoryEvolutionChange",
 }));
 
 export type ModifyAgentRoutingError = TencentCloudOpError;
@@ -1460,8 +1891,8 @@ export const modifyAgentRouting: API.OperationMethod<
   ModifyAgentRoutingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ModifyAgentRoutingRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ModifyAgentRoutingResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ModifyAgentRoutingRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<ModifyAgentRoutingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1477,8 +1908,8 @@ export const modifyAgentVersion: API.OperationMethod<
   ModifyAgentVersionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ModifyAgentVersionRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<ModifyAgentVersionResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ModifyAgentVersionRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<ModifyAgentVersionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1494,8 +1925,8 @@ export const modifyScheduledTask: API.OperationMethod<
   ModifyScheduledTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<ModifyScheduledTaskRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<ModifyScheduledTaskResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ModifyScheduledTaskRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<ModifyScheduledTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1511,8 +1942,8 @@ export const triggerScheduledTask: API.OperationMethod<
   TriggerScheduledTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<TriggerScheduledTaskRequest>,
-  output: __S(297, __c37, 1) as any as S.Schema<TriggerScheduledTaskResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<TriggerScheduledTaskRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<TriggerScheduledTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1528,14 +1959,31 @@ export const unbindExternalAgent: API.OperationMethod<
   UnbindExternalAgentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<UnbindExternalAgentRequest>,
-  output: __S(305, __c38, 1) as any as S.Schema<UnbindExternalAgentResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<UnbindExternalAgentRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<UnbindExternalAgentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnbindExternalAgent",
+}));
+
+export type UploadSessionAttachmentError = TencentCloudOpError;
+export const uploadSessionAttachment: API.OperationMethod<
+  UploadSessionAttachmentRequest,
+  UploadSessionAttachmentResponse,
+  UploadSessionAttachmentError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<UploadSessionAttachmentRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<UploadSessionAttachmentResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UploadSessionAttachment",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1571,14 +2019,34 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Type: S.String,
+          Text: S.optional(S.String),
+          Url: S.optional(S.String),
+          Alt: S.optional(S.String),
+          Poster: S.optional(S.String),
+          DurationSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CapabilityBlock" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Blocks: S.optional(__S(17, __c1, 1)),
+        }),
+      ).annotate({ identifier: "CapabilityIntro" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           AgentName: S.String,
           Description: S.optional(S.String),
           AvatarUrl: S.optional(S.String),
           Model: S.optional(S.String),
           Manifest: S.optional(S.String),
-          ConnectorSet: S.optional(__S(25, __c3, 1)),
+          ConnectorSet: S.optional(__S(65, __c4, 1)),
           AccountId: S.optional(S.String),
           MemoryEnabled: S.optional(S.Boolean),
+          CapabilityIntro: S.optional(__S(18, __c1, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1595,44 +2063,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AgentId: S.optional(S.String),
-          AgentName: S.optional(S.String),
-          Description: S.optional(S.String),
-          AvatarUrl: S.optional(S.String),
-          IsDebug: S.optional(S.Boolean),
-          CreatedTime: S.optional(S.String),
-          ModifiedTime: S.optional(S.String),
-          RoutingSet: S.optional(__S(33, __c4, 1)),
-          A2AConfig: S.optional(__S(34, __c4, 2)),
-          AccountId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAgentResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ConnectorId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConnectorRefInput" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           VersionId: S.optional(S.NullOr(S.String)),
           Weight: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "RoutingItem" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(32, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1644,14 +2080,125 @@ function __c4(j: number): any {
       ).annotate({ identifier: "A2AConfig" });
   }
 }
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.optional(S.String),
+          AgentName: S.optional(S.String),
+          Description: S.optional(S.String),
+          AvatarUrl: S.optional(S.String),
+          IsDebug: S.optional(S.Boolean),
+          CreatedTime: S.optional(S.String),
+          ModifiedTime: S.optional(S.String),
+          RoutingSet: S.optional(__S(33, __c2, 1)),
+          A2AConfig: S.optional(__S(34, __c2, 2)),
+          AccountId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConnectorId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectorRefInput" });
+    case 1:
+      return S.Array(__S(64, __c4, 0));
+  }
+}
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DeleteScheduledTask",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteScheduledTaskRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SessionId: S.optional(S.String),
+          ArtifactIds: S.optional(__S(880, __c55, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DeleteSessionArtifactList",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSessionArtifactListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DeletedCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteSessionArtifactListResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DescribeAgent",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeAgentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.optional(S.String),
+          AgentName: S.optional(S.String),
+          Description: S.optional(S.String),
+          AvatarUrl: S.optional(S.String),
+          IsDebug: S.optional(S.Boolean),
+          CreatedTime: S.optional(S.String),
+          ModifiedTime: S.optional(S.String),
+          ActiveSessionCount: S.optional(S.Number),
+          RoutingSet: S.optional(__S(33, __c2, 1)),
+          A2AConfig: S.optional(__S(34, __c2, 2)),
+          AccountId: S.optional(S.String),
+          CreatorUin: S.optional(S.String),
+          MemoryEnabled: S.optional(S.Boolean),
+          MemoryEvolutionEnabled: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAgentResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           SortBy: S.optional(S.String),
           SortDirection: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -1687,32 +2234,251 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "AgentItem" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AgentSet: S.optional(__S(42, __c5, 2)),
+          AgentSet: S.optional(__S(130, __c8, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAgentListResponse" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.NullOr(S.String)),
-          Values: S.optional(S.NullOr(__S(344, __c43, 0))),
+          Values: S.optional(S.NullOr(__S(880, __c55, 0))),
           ExactMatch: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(144, __c9, 0));
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          EvolutionId: S.String,
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DescribeAgentMemoryEvolution",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeAgentMemoryEvolutionRequest" });
+    case 1:
+      return S.Array(__S(182, __c11, 6));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ReviewId: S.optional(S.NullOr(S.String)),
+          Decision: S.optional(S.NullOr(S.String)),
+          Reason: S.optional(S.NullOr(S.String)),
+          Reviewer: S.optional(S.NullOr(__S(496, __c31, 0))),
+          Result: S.optional(S.NullOr(S.String)),
+          CreatedTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionReview" });
+    case 3:
+      return S.Array(__S(162, __c10, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          EvolutionId: S.optional(S.String),
+          VersionName: S.optional(S.String),
+          Status: S.optional(S.String),
+          ReviewStatus: S.optional(S.String),
+          EffectStatus: S.optional(S.String),
+          CreatedTime: S.optional(S.String),
+          ExpiredTime: S.optional(S.String),
+          UnconfirmedConflictGroupCount: S.optional(S.Number),
+          RejectedChangeCount: S.optional(S.Number),
+          TotalCount: S.optional(S.Number),
+          ChangeSet: S.optional(__S(161, __c10, 1)),
+          ChangesUnavailable: S.optional(S.Boolean),
+          ReviewHistorySet: S.optional(__S(163, __c10, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAgentMemoryEvolutionResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Domain: S.optional(S.NullOr(S.String)),
+          Topic: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionSource" });
+    case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Candidate: S.optional(S.NullOr(S.String)),
+          Statement: S.optional(S.NullOr(S.String)),
+          SupportCount: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionSide" });
+    case 3:
+      return S.Array(__S(178, __c11, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ConflictGroupId: S.optional(S.NullOr(S.String)),
+          Point: S.optional(S.NullOr(S.String)),
+          SideSet: S.optional(S.NullOr(__S(179, __c11, 3))),
+          DefaultCandidate: S.optional(S.NullOr(S.String)),
+          ChosenCandidate: S.optional(S.NullOr(S.String)),
+          Confirmed: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionConflict" });
+    case 5:
+      return S.Array(__S(180, __c11, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          ChangeId: S.optional(S.NullOr(S.String)),
+          Operation: S.optional(S.NullOr(S.String)),
+          Domain: S.optional(S.NullOr(S.String)),
+          Topic: S.optional(S.NullOr(S.String)),
+          Title: S.optional(S.NullOr(S.String)),
+          Body: S.optional(S.NullOr(S.String)),
+          Rationale: S.optional(S.NullOr(S.String)),
+          SupportCount: S.optional(S.NullOr(S.Number)),
+          Rejected: S.optional(S.NullOr(S.Boolean)),
+          RejectReason: S.optional(S.NullOr(S.String)),
+          SourceSet: S.optional(S.NullOr(__S(177, __c11, 1))),
+          ConflictGroupSet: S.optional(S.NullOr(__S(181, __c11, 5))),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionChange" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          Status: S.optional(S.String),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DescribeAgentMemoryEvolutionList",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeAgentMemoryEvolutionListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          EvolutionId: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          ReviewStatus: S.optional(S.NullOr(S.String)),
+          EffectStatus: S.optional(S.NullOr(S.String)),
+          ChangeCount: S.optional(S.NullOr(S.Number)),
+          RejectedChangeCount: S.optional(S.NullOr(S.Number)),
+          UnconfirmedConflictGroupCount: S.optional(S.NullOr(S.Number)),
+          CreatedTime: S.optional(S.NullOr(S.String)),
+          ExpiredTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryEvolution" });
+    case 2:
+      return S.Array(__S(193, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          EvolutionSet: S.optional(__S(194, __c12, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAgentMemoryEvolutionListResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "DescribeAgentMemorySummary",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeAgentMemorySummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.NullOr(S.String)),
+          FailureReason: S.optional(S.NullOr(S.String)),
+          EntriesWritten: S.optional(S.NullOr(S.Number)),
+          InstructionDigest: S.optional(S.NullOr(S.String)),
+          Operator: S.optional(S.NullOr(__S(496, __c31, 0))),
+          CreatedTime: S.optional(S.NullOr(S.String)),
+          FinishedTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryEditStatus" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ImportId: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          SegmentCount: S.optional(S.NullOr(S.Number)),
+          SubmittedCount: S.optional(S.NullOr(S.Number)),
+          SucceededCount: S.optional(S.NullOr(S.Number)),
+          FailedCount: S.optional(S.NullOr(S.Number)),
+          Operator: S.optional(S.NullOr(__S(496, __c31, 0))),
+          CreatedTime: S.optional(S.NullOr(S.String)),
+          FinishedTime: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryImportStatus" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Visible: S.optional(S.NullOr(S.Boolean)),
+          Summary: S.optional(S.NullOr(S.String)),
+          GeneratedTime: S.optional(S.NullOr(S.String)),
+          SummaryUnavailable: S.optional(S.NullOr(S.Boolean)),
+          LatestEdit: S.optional(S.NullOr(__S(209, __c13, 1))),
+          LatestImport: S.optional(S.NullOr(__S(210, __c13, 2))),
+        }),
+      ).annotate({ identifier: "MemoryScopeSummary" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.optional(S.String),
+          VersionId: S.optional(S.String),
+          MemoryEnabled: S.optional(S.Boolean),
+          AgentMemory: S.optional(__S(211, __c13, 3)),
+          UserMemory: S.optional(__S(211, __c13, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAgentMemorySummaryResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1739,7 +2505,7 @@ function __c7(j: number): any {
           Status: S.optional(S.String),
           Creator: S.optional(S.String),
           Source: S.optional(S.String),
-          EndpointSet: S.optional(__S(153, __c19, 1)),
+          EndpointSet: S.optional(__S(801, __c50, 1)),
           CreatedTime: S.optional(S.String),
           ModifiedTime: S.optional(S.String),
           RequestId: S.optional(S.String),
@@ -1747,7 +2513,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DescribeAgentSessionResponse" });
   }
 }
-function __c8(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1756,7 +2522,7 @@ function __c8(j: number): any {
           Limit: S.optional(S.Number),
           SortBy: S.optional(S.String),
           SortDirection: S.optional(S.String),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1783,18 +2549,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "SessionItem" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SessionSet: S.optional(__S(66, __c8, 2)),
+          SessionSet: S.optional(__S(242, __c15, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAgentSessionListResponse" });
   }
 }
-function __c9(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1830,7 +2596,38 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DescribeAgentVersionResponse" });
   }
 }
-function __c10(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          Scope: S.String,
+          Instruction: S.String,
+          ClientToken: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "CreateAgentMemoryEdit",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentMemoryEditRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Scope: S.optional(S.String),
+          Status: S.optional(S.String),
+          FailureReason: S.optional(S.String),
+          CreatedTime: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentMemoryEditResponse" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1838,7 +2635,7 @@ function __c10(j: number): any {
           AgentId: S.String,
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1860,28 +2657,29 @@ function __c10(j: number): any {
           SessionCount: S.optional(S.NullOr(S.Number)),
           CreatedTime: S.optional(S.NullOr(S.String)),
           ModifiedTime: S.optional(S.NullOr(S.String)),
+          Description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AgentVersionItem" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AgentVersionSet: S.optional(__S(82, __c10, 2)),
+          AgentVersionSet: S.optional(__S(290, __c18, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAgentVersionListResponse" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           AccountId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -1903,36 +2701,36 @@ function __c11(j: number): any {
           SupportsToolCall: S.optional(S.NullOr(S.Boolean)),
           SupportsImages: S.optional(S.NullOr(S.Boolean)),
           SupportsThinking: S.optional(S.NullOr(S.Boolean)),
-          ThinkingLevels: S.optional(S.NullOr(__S(344, __c43, 0))),
+          ThinkingLevels: S.optional(S.NullOr(__S(880, __c55, 0))),
           DefaultThinkingLevel: S.optional(S.NullOr(S.String)),
           CanDisableThinking: S.optional(S.NullOr(S.Boolean)),
           DescriptionZh: S.optional(S.NullOr(S.String)),
           DescriptionEn: S.optional(S.NullOr(S.String)),
-          Tags: S.optional(S.NullOr(__S(344, __c43, 0))),
-          Clients: S.optional(S.NullOr(__S(344, __c43, 0))),
+          Tags: S.optional(S.NullOr(__S(880, __c55, 0))),
+          Clients: S.optional(S.NullOr(__S(880, __c55, 0))),
           ServiceEndpoint: S.optional(S.NullOr(S.String)),
           Status: S.optional(S.NullOr(S.String)),
           AgentCount: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "BuiltinModel" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(305, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          BuiltinModelSet: S.optional(__S(90, __c11, 2)),
+          BuiltinModelSet: S.optional(__S(306, __c19, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBuiltinModelListResponse" });
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
           Offset: S.optional(S.Number),
@@ -1959,7 +2757,7 @@ function __c12(j: number): any {
           EnterpriseId: S.optional(S.String),
           Type: S.optional(S.String),
           ServiceUrl: S.optional(S.String),
-          AuthModes: S.optional(__S(344, __c43, 0)),
+          AuthModes: S.optional(__S(880, __c55, 0)),
           LatestVersionNo: S.optional(S.Number),
           Status: S.optional(S.String),
           CreatorId: S.optional(S.String),
@@ -1970,24 +2768,24 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ConnectorInfo" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ConnectorSet: S.optional(__S(98, __c12, 2)),
+          ConnectorSet: S.optional(__S(322, __c20, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeConnectorListResponse" });
   }
 }
-function __c13(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Source: S.String,
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2015,20 +2813,20 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ExpertItem" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ExpertSet: S.optional(__S(106, __c13, 2)),
-          Counts: S.optional(S.NullOr(__S(112, __c14, 0))),
+          ExpertSet: S.optional(__S(338, __c21, 2)),
+          Counts: S.optional(S.NullOr(__S(352, __c22, 0))),
           MaxBindings: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeExpertListResponse" });
   }
 }
-function __c14(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2040,7 +2838,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ExpertCounts" });
   }
 }
-function __c15(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2067,13 +2865,13 @@ function __c15(j: number): any {
           Bound: S.optional(S.NullOr(S.Boolean)),
           IconUrl: S.optional(S.String),
           A2AVersion: S.optional(S.String),
-          A2ASkillSet: S.optional(__S(129, __c16, 1)),
+          A2ASkillSet: S.optional(__S(385, __c24, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeExternalAgentResponse" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2084,16 +2882,16 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "A2ASkillItem" });
     case 1:
-      return S.Array(__S(128, __c16, 0));
+      return S.Array(__S(384, __c24, 0));
   }
 }
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AgentId: S.String,
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           DescribeExternalAgentList: S.optional(S.String),
@@ -2119,62 +2917,70 @@ function __c17(j: number): any {
           IconUrl: S.optional(S.NullOr(S.String)),
           A2AVersion: S.optional(S.NullOr(S.String)),
           LatestVersionName: S.optional(S.NullOr(S.String)),
-          A2ASkillSet: S.optional(S.NullOr(__S(129, __c16, 1))),
+          A2ASkillSet: S.optional(S.NullOr(__S(385, __c24, 1))),
         }),
       ).annotate({ identifier: "ExternalAgentInfo" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ExternalAgentSet: S.optional(__S(138, __c17, 2)),
+          ExternalAgentSet: S.optional(__S(402, __c25, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeExternalAgentListResponse" });
   }
 }
-function __c18(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AgentId: S.String,
-          VersionId: S.optional(S.String),
-          MetricEntry: S.optional(S.String),
+          Filters: S.optional(__S(145, __c9, 1)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
             service: "workbuddyenterprise",
             version: "2026-07-09",
-            action: "CreateAgentSession",
+            action: "DescribeMemoryEvolutionReviewList",
           }),
         ),
-      ).annotate({ identifier: "CreateAgentSessionRequest" });
+      ).annotate({ identifier: "DescribeMemoryEvolutionReviewListRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SessionId: S.optional(S.String),
-          EndpointSet: S.optional(__S(153, __c19, 1)),
+          EvolutionId: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.String)),
+          ReviewStatus: S.optional(S.NullOr(S.String)),
+          EffectStatus: S.optional(S.NullOr(S.String)),
+          ChangeCount: S.optional(S.NullOr(S.Number)),
+          RejectedChangeCount: S.optional(S.NullOr(S.Number)),
+          UnconfirmedConflictGroupCount: S.optional(S.NullOr(S.Number)),
+          CreatedTime: S.optional(S.NullOr(S.String)),
+          ExpiredTime: S.optional(S.NullOr(S.String)),
+          AgentId: S.optional(S.NullOr(S.String)),
+          AgentName: S.optional(S.NullOr(S.String)),
+          VersionId: S.optional(S.NullOr(S.String)),
+          VersionName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryEvolutionTodo" });
+    case 2:
+      return S.Array(__S(417, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          ExpiringSoonCount: S.optional(S.Number),
+          ReviewSet: S.optional(__S(418, __c26, 2)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateAgentSessionResponse" });
+      ).annotate({ identifier: "DescribeMemoryEvolutionReviewListResponse" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EndpointType: S.optional(S.NullOr(S.String)),
-          Url: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ChatEndpoint" });
-    case 1:
-      return S.Array(__S(152, __c19, 0));
-  }
-}
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2183,7 +2989,7 @@ function __c20(j: number): any {
           AgentId: S.String,
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           SubAgentId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -2206,11 +3012,23 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          Type: S.optional(S.String),
+          Text: S.optional(S.String),
+          ArtifactId: S.optional(S.String),
+          FileName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MessageEventContentBlock" });
+    case 3:
+      return S.Array(__S(434, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           Content: S.optional(S.NullOr(S.String)),
-          TokenUsage: S.optional(S.NullOr(__S(161, __c20, 1))),
+          TokenUsage: S.optional(S.NullOr(__S(433, __c27, 1))),
+          ContentBlockSet: S.optional(__S(435, __c27, 3)),
         }),
       ).annotate({ identifier: "MessageEventMessage" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           ToolCallId: S.optional(S.NullOr(S.String)),
@@ -2229,29 +3047,29 @@ function __c20(j: number): any {
           ParentToolCallId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MessageEventToolCall" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           Sequence: S.optional(S.NullOr(S.Number)),
           EventType: S.optional(S.NullOr(S.String)),
           OccurredAt: S.optional(S.NullOr(S.String)),
-          Message: S.optional(S.NullOr(__S(162, __c20, 2))),
-          ToolCall: S.optional(S.NullOr(__S(163, __c20, 3))),
+          Message: S.optional(S.NullOr(__S(436, __c27, 4))),
+          ToolCall: S.optional(S.NullOr(__S(437, __c27, 5))),
         }),
       ).annotate({ identifier: "MessageEvent" });
-    case 5:
-      return S.Array(__S(164, __c20, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(438, __c27, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          MessageEventSet: S.optional(__S(165, __c20, 5)),
+          MessageEventSet: S.optional(__S(439, __c27, 7)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMessageEventListResponse" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,23 +3098,23 @@ function __c21(j: number): any {
           NextRunTime: S.optional(S.NullOr(S.String)),
           CreatedTime: S.optional(S.NullOr(S.String)),
           ModifiedTime: S.optional(S.NullOr(S.String)),
-          AgentConfig: S.optional(S.NullOr(__S(328, __c41, 0))),
+          AgentConfig: S.optional(S.NullOr(__S(896, __c56, 0))),
           EffectiveStart: S.optional(S.String),
           EffectiveEnd: S.optional(S.String),
-          DeliveryTargetSet: S.optional(__S(340, __c42, 4)),
+          DeliveryTargetSet: S.optional(__S(916, __c57, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeScheduledTaskResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2318,22 +3136,69 @@ function __c22(j: number): any {
           LastRunTime: S.optional(S.NullOr(S.String)),
           NextRunTime: S.optional(S.NullOr(S.String)),
           CreatedTime: S.optional(S.NullOr(S.String)),
-          AgentConfig: S.optional(S.NullOr(__S(328, __c41, 0))),
+          AgentConfig: S.optional(S.NullOr(__S(896, __c56, 0))),
         }),
       ).annotate({ identifier: "ScheduledTaskSummary" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ScheduledTaskSet: S.optional(__S(178, __c22, 2)),
+          ScheduledTaskSet: S.optional(__S(466, __c29, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeScheduledTaskListResponse" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          EvolutionId: S.String,
+          Decision: S.String,
+          Reason: S.optional(S.String),
+          ClientToken: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "CreateAgentMemoryEvolutionReview",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentMemoryEvolutionReviewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          EvolutionId: S.optional(S.String),
+          ReviewId: S.optional(S.String),
+          Status: S.optional(S.String),
+          AcceptedChangeCount: S.optional(S.Number),
+          RejectedChangeCount: S.optional(S.Number),
+          Reviewer: S.optional(__S(496, __c31, 0)),
+          CreatedTime: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentMemoryEvolutionReviewResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserId: S.optional(S.NullOr(S.String)),
+          UserIdType: S.optional(S.NullOr(S.String)),
+          DisplayName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemberRef" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2373,7 +3238,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DescribeScheduledTaskLogResponse" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2382,7 +3247,7 @@ function __c24(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           WithStats: S.optional(S.Boolean),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2410,7 +3275,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ScheduledTaskLogSummary" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2424,14 +3289,14 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ScheduledTaskLogSet: S.optional(__S(194, __c24, 2)),
-          Stats: S.optional(__S(195, __c24, 3)),
+          ScheduledTaskLogSet: S.optional(__S(530, __c33, 2)),
+          Stats: S.optional(__S(531, __c33, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeScheduledTaskLogListResponse" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2460,7 +3325,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DescribeSessionArtifactDownloadUrlResponse" });
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2468,7 +3333,7 @@ function __c26(j: number): any {
           SessionId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2495,24 +3360,24 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "SessionArtifactDetail" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ArtifactSet: S.optional(__S(210, __c26, 2)),
+          ArtifactSet: S.optional(__S(562, __c35, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSessionArtifactListResponse" });
   }
 }
-function __c27(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Source: S.String,
-          Filters: S.optional(__S(49, __c6, 1)),
+          Filters: S.optional(__S(145, __c9, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           AccountId: S.optional(S.String),
@@ -2540,22 +3405,24 @@ function __c27(j: number): any {
           SkillVersion: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
+          Status: S.optional(S.String),
+          ScanStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "SkillItem" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SkillSet: S.optional(__S(218, __c27, 2)),
-          Counts: S.optional(S.NullOr(__S(112, __c14, 0))),
+          SkillSet: S.optional(__S(578, __c36, 2)),
+          Counts: S.optional(S.NullOr(__S(352, __c22, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSkillListResponse" });
   }
 }
-function __c28(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2580,7 +3447,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DescribeUserAccessTokenResponse" });
   }
 }
-function __c29(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2607,49 +3474,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "MigrateAgentSessionResponse" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AgentId: S.String,
-          Manifest: S.String,
-          Model: S.optional(S.String),
-          Description: S.optional(S.String),
-          SandboxTemplateId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "workbuddyenterprise",
-            version: "2026-07-09",
-            action: "CreateAgentVersion",
-          }),
-        ),
-      ).annotate({ identifier: "CreateAgentVersionRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VersionId: S.optional(S.String),
-          AgentId: S.optional(S.String),
-          VersionName: S.optional(S.String),
-          VersionType: S.optional(S.String),
-          Description: S.optional(S.String),
-          Model: S.optional(S.String),
-          Manifest: S.optional(S.String),
-          Status: S.optional(S.String),
-          CreatedTime: S.optional(S.String),
-          ModifiedTime: S.optional(S.String),
-          SandboxTemplateId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAgentVersionResponse" });
-  }
-}
-function __c32(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2671,7 +3496,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ModifyAgentRequest" });
   }
 }
-function __c33(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2679,18 +3504,18 @@ function __c33(j: number): any {
           A2ASkillId: S.optional(S.NullOr(S.String)),
           Name: S.optional(S.NullOr(S.String)),
           Description: S.optional(S.NullOr(S.String)),
-          Tags: S.optional(S.NullOr(__S(344, __c43, 0))),
-          Examples: S.optional(S.NullOr(__S(344, __c43, 0))),
+          Tags: S.optional(S.NullOr(__S(880, __c55, 0))),
+          Examples: S.optional(S.NullOr(__S(880, __c55, 0))),
         }),
       ).annotate({ identifier: "A2ASkillInput" });
     case 1:
-      return S.Array(__S(264, __c33, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           AgentId: S.String,
           A2AEnabled: S.optional(S.Boolean),
-          A2ASkillSet: S.optional(__S(265, __c33, 1)),
+          A2ASkillSet: S.optional(__S(641, __c40, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2710,20 +3535,96 @@ function __c33(j: number): any {
           IsDebug: S.optional(S.Boolean),
           CreatedTime: S.optional(S.String),
           ModifiedTime: S.optional(S.String),
-          RoutingSet: S.optional(__S(33, __c4, 1)),
-          A2AConfig: S.optional(__S(34, __c4, 2)),
+          RoutingSet: S.optional(__S(33, __c2, 1)),
+          A2AConfig: S.optional(__S(34, __c2, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyAgentA2AConfigResponse" });
   }
 }
-function __c34(j: number): any {
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConflictGroupId: S.optional(S.NullOr(S.String)),
+          Candidate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MemoryConflictDecision" });
+    case 1:
+      return S.Array(__S(656, __c41, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.String,
+          EvolutionId: S.String,
+          ChangeId: S.String,
+          Title: S.optional(S.String),
+          Body: S.optional(S.String),
+          Rejected: S.optional(S.Boolean),
+          RejectReason: S.optional(S.String),
+          ConflictDecisionSet: S.optional(__S(657, __c41, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "ModifyAgentMemoryEvolutionChange",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyAgentMemoryEvolutionChangeRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Change: S.optional(__S(182, __c11, 6)),
+          UnconfirmedConflictGroupCount: S.optional(S.Number),
+          RejectedChangeCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyAgentMemoryEvolutionChangeResponse" });
+  }
+}
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AgentId: S.String,
-          RoutingSet: __S(33, __c4, 1),
+          VersionId: S.String,
+          Scope: S.String,
+          Content: S.String,
+          ClientToken: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "CreateAgentMemoryImport",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentMemoryImportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ImportId: S.optional(S.String),
+          Scope: S.optional(S.String),
+          Status: S.optional(S.String),
+          SegmentCount: S.optional(S.Number),
+          SubmittedCount: S.optional(S.Number),
+          CreatedTime: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentMemoryImportResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          RoutingSet: __S(33, __c2, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2735,7 +3636,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyAgentRoutingRequest" });
   }
 }
-function __c35(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2746,7 +3647,7 @@ function __c35(j: number): any {
           Model: S.optional(S.String),
           Description: S.optional(S.String),
           SandboxTemplateId: S.optional(S.String),
-          ConnectorSet: S.optional(__S(25, __c3, 1)),
+          ConnectorSet: S.optional(__S(65, __c4, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2758,7 +3659,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ModifyAgentVersionRequest" });
   }
 }
-function __c36(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2766,12 +3667,12 @@ function __c36(j: number): any {
           TaskId: S.String,
           TaskName: S.optional(S.String),
           Description: S.optional(S.String),
-          AgentConfig: S.optional(__S(328, __c41, 0)),
+          AgentConfig: S.optional(__S(896, __c56, 0)),
           CronExpr: S.optional(S.String),
           Status: S.optional(S.String),
           EffectiveStart: S.optional(S.String),
           EffectiveEnd: S.optional(S.String),
-          DeliveryTargetSet: S.optional(__S(340, __c42, 4)),
+          DeliveryTargetSet: S.optional(__S(916, __c57, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2783,7 +3684,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ModifyScheduledTaskRequest" });
   }
 }
-function __c37(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2808,7 +3709,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "TriggerScheduledTaskResponse" });
   }
 }
-function __c38(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2835,7 +3736,130 @@ function __c38(j: number): any {
       ).annotate({ identifier: "UnbindExternalAgentResponse" });
   }
 }
-function __c39(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SessionId: S.String,
+          FileName: S.optional(S.String),
+          FileContent: S.optional(S.String),
+          FileSize: S.optional(S.Number),
+          ArtifactId: S.optional(S.String),
+          ContentType: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "UploadSessionAttachment",
+          }),
+        ),
+      ).annotate({ identifier: "UploadSessionAttachmentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.NullOr(S.String)),
+          Value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UploadHeader" });
+    case 2:
+      return S.Array(__S(769, __c48, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ArtifactId: S.optional(S.String),
+          UploadUrl: S.optional(S.NullOr(S.String)),
+          UploadHeaders: S.optional(S.NullOr(__S(770, __c48, 2))),
+          UploadExpiredTime: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UploadSessionAttachmentResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          VersionId: S.optional(S.String),
+          MetricEntry: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "CreateAgentSession",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentSessionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SessionId: S.optional(S.String),
+          EndpointSet: S.optional(__S(801, __c50, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentSessionResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EndpointType: S.optional(S.NullOr(S.String)),
+          Url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatEndpoint" });
+    case 1:
+      return S.Array(__S(800, __c50, 0));
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AgentId: S.String,
+          Manifest: S.String,
+          Model: S.optional(S.String),
+          Description: S.optional(S.String),
+          SandboxTemplateId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "workbuddyenterprise",
+            version: "2026-07-09",
+            action: "CreateAgentVersion",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentVersionRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VersionId: S.optional(S.String),
+          AgentId: S.optional(S.String),
+          VersionName: S.optional(S.String),
+          VersionType: S.optional(S.String),
+          Description: S.optional(S.String),
+          Model: S.optional(S.String),
+          Manifest: S.optional(S.String),
+          Status: S.optional(S.String),
+          CreatedTime: S.optional(S.String),
+          ModifiedTime: S.optional(S.String),
+          SandboxTemplateId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentVersionResponse" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2857,19 +3881,19 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateAgentVersionFromSourceRequest" });
   }
 }
-function __c40(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TaskName: S.String,
-          AgentConfig: __S(328, __c41, 0),
+          AgentConfig: __S(896, __c56, 0),
           CronExpr: S.String,
           Description: S.optional(S.String),
           FrequencyType: S.optional(S.String),
           EffectiveStart: S.optional(S.String),
           EffectiveEnd: S.optional(S.String),
-          DeliveryTargetSet: S.optional(__S(340, __c42, 4)),
+          DeliveryTargetSet: S.optional(__S(916, __c57, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2891,7 +3915,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateScheduledTaskResponse" });
   }
 }
-function __c41(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2902,7 +3932,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "AgentConfig" });
   }
 }
-function __c42(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2912,16 +3942,16 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "Header" });
     case 1:
-      return S.Array(__S(336, __c42, 0));
+      return S.Array(__S(912, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ChannelType: S.optional(S.NullOr(S.String)),
           ChannelId: S.optional(S.NullOr(S.String)),
           Url: S.optional(S.NullOr(S.String)),
-          Headers: S.optional(S.NullOr(__S(337, __c42, 1))),
+          Headers: S.optional(S.NullOr(__S(913, __c57, 1))),
           Secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          RecipientIdSet: S.optional(S.NullOr(__S(344, __c43, 0))),
+          RecipientIdSet: S.optional(S.NullOr(__S(880, __c55, 0))),
         }),
       ).annotate({ identifier: "TargetOptions" });
     case 3:
@@ -2929,20 +3959,14 @@ function __c42(j: number): any {
         S.Struct({
           Type: S.optional(S.NullOr(S.String)),
           Enabled: S.optional(S.NullOr(S.Boolean)),
-          Options: S.optional(S.NullOr(__S(338, __c42, 2))),
+          Options: S.optional(S.NullOr(__S(914, __c57, 2))),
         }),
       ).annotate({ identifier: "DeliveryTarget" });
     case 4:
-      return S.Array(__S(339, __c42, 3));
+      return S.Array(__S(915, __c57, 3));
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c44(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2959,7 +3983,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteAgentRequest" });
   }
 }
-function __c45(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2967,85 +3991,6 @@ function __c45(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteAgentResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "workbuddyenterprise",
-            version: "2026-07-09",
-            action: "DeleteScheduledTask",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteScheduledTaskRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SessionId: S.optional(S.String),
-          ArtifactIds: S.optional(__S(344, __c43, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "workbuddyenterprise",
-            version: "2026-07-09",
-            action: "DeleteSessionArtifactList",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSessionArtifactListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DeletedCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteSessionArtifactListResponse" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AgentId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "workbuddyenterprise",
-            version: "2026-07-09",
-            action: "DescribeAgent",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeAgentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AgentId: S.optional(S.String),
-          AgentName: S.optional(S.String),
-          Description: S.optional(S.String),
-          AvatarUrl: S.optional(S.String),
-          IsDebug: S.optional(S.Boolean),
-          CreatedTime: S.optional(S.String),
-          ModifiedTime: S.optional(S.String),
-          ActiveSessionCount: S.optional(S.Number),
-          RoutingSet: S.optional(__S(33, __c4, 1)),
-          A2AConfig: S.optional(__S(34, __c4, 2)),
-          AccountId: S.optional(S.String),
-          CreatorUin: S.optional(S.String),
-          MemoryEnabled: S.optional(S.Boolean),
-          MemoryEvolutionEnabled: S.optional(S.Boolean),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeAgentResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

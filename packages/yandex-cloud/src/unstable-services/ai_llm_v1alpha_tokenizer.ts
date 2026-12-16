@@ -39,7 +39,7 @@ export interface Token {
   /** An internal token identifier. */
   id: string;
   /** The textual representation of the token. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** Indicates whether the token is special or not. Special tokens define the model's behavior and are not visible to users. */
   special: boolean;
 }

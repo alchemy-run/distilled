@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -55,7 +58,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ExchangeOidcTokenRequest {
@@ -65,7 +71,7 @@ export interface ExchangeOidcTokenRequest {
 export type ExchangeOidcTokenResponseTokenType = "oidc";
 export interface ExchangeOidcTokenResponse {
   token_type: ExchangeOidcTokenResponseTokenType;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   created: string;
   expires: string;
 }

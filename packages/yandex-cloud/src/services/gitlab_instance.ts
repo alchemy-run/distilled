@@ -364,7 +364,7 @@ export interface UpdateInstanceRequest {
   /** ID of approval rules for the instance. */
   approvalRulesId?: string | undefined;
   /** Token of approval rules for the instance. */
-  approvalRulesToken?: string | Redacted.Redacted<string> | undefined;
+  approvalRulesToken?: Redacted.Redacted<string> | undefined;
   /** Disk size in bytes. */
   diskSize?: string | undefined;
   /** Field mask that specifies which attributes of the trail are going to be updated. */

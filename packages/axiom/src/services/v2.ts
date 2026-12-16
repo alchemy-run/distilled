@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DashboardError | DatasetsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DashboardError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -68,14 +74,17 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(144, __c18, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(160, __c20, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -85,7 +94,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(144, __c18, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(160, __c20, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
           S.String,
@@ -96,7 +105,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | DashboardError | DatasetsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -108,7 +120,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** array<string> of dataset names for which the annotation appears on charts */
 export type CreateAnnotationRequestDatasetsList = Array<string>;
@@ -323,7 +341,35 @@ export interface CreateAPITokenResponse {
   orgCapabilities: OrgCapabilities;
   samlAuthenticated?: boolean | undefined;
   viewCapabilities?: ViewCapabilities | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+}
+export interface CreateCorrelationRequest {
+  /** Name of the logs dataset. Omit this field when the correlation group has no logs dataset. */
+  logsDataset?: string | undefined;
+  /** Name of the metrics dataset. Omit this field when the correlation group has no metrics dataset. */
+  metricsDataset?: string | undefined;
+  /** Display name of the correlation group. */
+  name: string;
+  /** Slug of the correlation group. On update, a value different from the slug in the path renames the group. Use lowercase letters, numbers, hyphens, and underscores. */
+  slug: string;
+  /** Name of the traces dataset. Omit this field when the correlation group has no traces dataset. */
+  tracesDataset?: string | undefined;
+}
+export interface Correlation {
+  /** Time the correlation group was created, in RFC 3339 format. */
+  createdAt: string;
+  /** Name of the logs dataset. Omitted when the correlation group has no logs dataset. */
+  logsDataset?: string | undefined;
+  /** Name of the metrics dataset. Omitted when the correlation group has no metrics dataset. */
+  metricsDataset?: string | undefined;
+  /** Display name of the correlation group. */
+  name: string;
+  /** Slug of the correlation group. Use lowercase letters, numbers, hyphens, and underscores. */
+  slug: string;
+  /** Name of the traces dataset. Omitted when the correlation group has no traces dataset. */
+  tracesDataset?: string | undefined;
+  /** Time the correlation group was last changed, in RFC 3339 format. */
+  updatedAt: string;
 }
 export type TimeSeriesChartType = "TimeSeries";
 /** Controls how empty intervals are rendered in time series charts. `auto` infers from the query, `null` leaves gaps, `span` connects adjacent points, `zero` fills with zero. */
@@ -1399,6 +1445,11 @@ export interface DeleteAPITokenRequest {
   id: string;
 }
 export interface DeleteAPITokenResponse {}
+export interface DeleteCorrelationRequest {
+  /** Slug of the correlation group. */
+  slug: string;
+}
+export interface DeleteCorrelationResponse {}
 export interface DeleteDashboardRequest {
   uid: string;
 }
@@ -1480,6 +1531,10 @@ export interface APIToken {
 export interface GetAPITokensRequest {}
 export type GetAPITokensResponseBodyList = Array<APIToken>;
 export type GetAPITokensResponse = GetAPITokensResponseBodyList;
+export interface GetCorrelationRequest {
+  /** Slug of the correlation group. */
+  slug: string;
+}
 export type GetDashboardRequestExclude = "labels";
 export interface GetDashboardRequest {
   uid: string;
@@ -1763,6 +1818,9 @@ export interface VirtualFieldWithId {
 }
 export type GetVirtualFieldsResponseBodyList = Array<VirtualFieldWithId>;
 export type GetVirtualFieldsResponse = GetVirtualFieldsResponseBodyList;
+export interface ListCorrelationsRequest {}
+export type ListCorrelationsResponseBodyList = Array<Correlation>;
+export type ListCorrelationsResponse = ListCorrelationsResponseBodyList;
 export type ListDashboardsRequestExclude = "labels";
 export type ListDashboardsRequestLabelIdsList = Array<string>;
 export interface ListDashboardsRequest {
@@ -1874,7 +1932,7 @@ export interface ProvisionOrgResponse {
   id: string;
   name: string;
   /** Full-permission API token the agent uses to create datasets, ingest, and query. Returned once and never retrievable again. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateAPIToken2 {
   datasetCapabilities?: DatasetCapabilities | undefined;
@@ -1914,7 +1972,7 @@ export interface RegenerateAPITokenResponse {
   orgCapabilities: OrgCapabilities;
   samlAuthenticated?: boolean | undefined;
   viewCapabilities?: ViewCapabilities | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type ReplaceLabelAssignmentsRequestLabelIdsList = Array<string>;
 export interface ReplaceLabelAssignmentsRequest {
@@ -1940,6 +1998,18 @@ export interface UpdateAnnotationRequest {
   type?: string | undefined;
   /** URL relevant for the event marked by the annotation. For example, link to GitHub pull request. */
   url?: string | undefined;
+}
+export interface UpdateCorrelationRequest {
+  /** Current slug of the correlation group. */
+  slug: string;
+  /** Name of the logs dataset. Omit this field when the correlation group has no logs dataset. */
+  logsDataset?: string | undefined;
+  /** Name of the metrics dataset. Omit this field when the correlation group has no metrics dataset. */
+  metricsDataset?: string | undefined;
+  /** Display name of the correlation group. */
+  name: string;
+  /** Name of the traces dataset. Omit this field when the correlation group has no traces dataset. */
+  tracesDataset?: string | undefined;
 }
 /** Existing label IDs; replaces assignments when supplied, clears with [], and preserves them when omitted or null. */
 export type UpdateDashboardRequestLabelIdsList = Array<string>;
@@ -2144,8 +2214,8 @@ export const createAnnotation: API.OperationMethod<
   CreateAnnotationError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<CreateAnnotationRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<Annotation>,
+  input: __S(448, __c56, 0) as any as S.Schema<CreateAnnotationRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<Annotation>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2162,14 +2232,32 @@ export const createAPIToken: API.OperationMethod<
   CreateAPITokenError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<CreateAPITokenRequest>,
-  output: __S(560, __c70, 0) as any as S.Schema<CreateAPITokenResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<CreateAPITokenRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<CreateAPITokenResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAPIToken",
+}));
+
+export type CreateCorrelationError = BadRequest | Conflict | AxiomOpError;
+/** Creates a correlation group. Use a slug that no other correlation group uses, and assign each dataset to only one group. Include at least one of `logsDataset`, `tracesDataset`, and `metricsDataset`. */
+export const createCorrelation: API.OperationMethod<
+  CreateCorrelationRequest,
+  Correlation,
+  CreateCorrelationError,
+  AxiomOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(664, __c83, 0) as any as S.Schema<CreateCorrelationRequest>,
+  output: __S(672, __c84, 0) as any as S.Schema<Correlation>,
+  errors: [BadRequest, Conflict],
+  serviceErrors: AxiomServiceErrors,
+  protocol: AxiomProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateCorrelation",
 }));
 
 export type CreateDashboardError = BadRequest | Conflict | AxiomOpError;
@@ -2180,8 +2268,8 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<CreateDashboardRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DashboardWriteResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<CreateDashboardRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<DashboardWriteResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2198,8 +2286,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(672, __c84, 0) as any as S.Schema<CreateGroupResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(744, __c93, 0) as any as S.Schema<CreateGroupResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2216,8 +2304,8 @@ export const createLabel: API.OperationMethod<
   CreateLabelError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<CreateLabelRequest>,
-  output: __S(696, __c87, 0) as any as S.Schema<LabelSummary>,
+  input: __S(16, __c2, 0) as any as S.Schema<CreateLabelRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<LabelSummary>,
   errors: [BadRequest, Conflict],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2234,8 +2322,8 @@ export const createMapField: API.OperationMethod<
   CreateMapFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateMapFieldRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<MapField>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateMapFieldRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<MapField>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2248,8 +2336,8 @@ export type CreateOrgError = BadRequest | AxiomOpError;
 /** Creates an organization on the Personal plan with the authenticated user as its owner. Requires a personal access token (PAT). */
 export const createOrg: API.OperationMethod<CreateOrgRequest, Org, CreateOrgError, AxiomOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(24, __c3, 0) as any as S.Schema<CreateOrgRequest>,
-    output: __S(34, __c4, 2) as any as S.Schema<Org>,
+    input: __S(48, __c6, 0) as any as S.Schema<CreateOrgRequest>,
+    output: __S(58, __c7, 2) as any as S.Schema<Org>,
     errors: [BadRequest],
     serviceErrors: AxiomServiceErrors,
     protocol: AxiomProtocol,
@@ -2266,8 +2354,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<CreateRoleResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<CreateRoleResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2284,8 +2372,8 @@ export const createStarred: API.OperationMethod<
   CreateStarredError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateStarredRequest>,
-  output: __S(69, __c8, 5) as any as S.Schema<CreateStarredResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateStarredRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<CreateStarredResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2302,8 +2390,8 @@ export const createView: API.OperationMethod<
   CreateViewError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreateViewRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<View>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateViewRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<View>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2320,8 +2408,8 @@ export const createVirtualField: API.OperationMethod<
   CreateVirtualFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateVirtualFieldRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<CreateVirtualFieldResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateVirtualFieldRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<CreateVirtualFieldResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2338,8 +2426,8 @@ export const deleteAnnotation: API.OperationMethod<
   DeleteAnnotationError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteAnnotationRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteAnnotationResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteAnnotationRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteAnnotationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2356,14 +2444,32 @@ export const deleteAPIToken: API.OperationMethod<
   DeleteAPITokenError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteAPITokenRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteAPITokenResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteAPITokenRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteAPITokenResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAPIToken",
+}));
+
+export type DeleteCorrelationError = NotFound | AxiomOpError;
+/** Deletes a correlation group. Reuse its slug and datasets in a new group. */
+export const deleteCorrelation: API.OperationMethod<
+  DeleteCorrelationRequest,
+  DeleteCorrelationResponse,
+  DeleteCorrelationError,
+  AxiomOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(152, __c19, 0) as any as S.Schema<DeleteCorrelationRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteCorrelationResponse>,
+  errors: [NotFound],
+  serviceErrors: AxiomServiceErrors,
+  protocol: AxiomProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteCorrelation",
 }));
 
 export type DeleteDashboardError = NotFound | AxiomOpError;
@@ -2374,8 +2480,8 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteDashboardRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteDashboardResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DeleteDashboardRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteDashboardResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2392,8 +2498,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteGroupResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteGroupResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2410,8 +2516,8 @@ export const deleteLabel: API.OperationMethod<
   DeleteLabelError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteLabelRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteLabelResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteLabelRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteLabelResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2428,8 +2534,8 @@ export const deleteMapField: API.OperationMethod<
   DeleteMapFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteMapFieldRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteMapFieldResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteMapFieldRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteMapFieldResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2446,8 +2552,8 @@ export const deleteRole: API.OperationMethod<
   DeleteRoleError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteRoleRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteRoleResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteRoleRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteRoleResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2464,8 +2570,8 @@ export const deleteStarred: API.OperationMethod<
   DeleteStarredError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteStarredRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteStarredResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteStarredRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteStarredResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2482,8 +2588,8 @@ export const deleteView: API.OperationMethod<
   DeleteViewError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteViewRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteViewResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteViewRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteViewResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2500,8 +2606,8 @@ export const deleteVirtualField: API.OperationMethod<
   DeleteVirtualFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteVirtualFieldRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeleteVirtualFieldResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteVirtualFieldRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteVirtualFieldResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2518,8 +2624,8 @@ export const getAnnotation: API.OperationMethod<
   GetAnnotationError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetAnnotationRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<Annotation>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetAnnotationRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<Annotation>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2536,8 +2642,8 @@ export const getAnnotations: API.OperationMethod<
   GetAnnotationsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetAnnotationsRequest>,
-  output: __S(210, __c26, 2) as any as S.Schema<GetAnnotationsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetAnnotationsRequest>,
+  output: __S(242, __c30, 2) as any as S.Schema<GetAnnotationsResponse>,
   errors: [BadRequest],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2554,8 +2660,8 @@ export const getAPIToken: API.OperationMethod<
   GetAPITokenError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetAPITokenRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<APIToken>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetAPITokenRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<APIToken>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2572,14 +2678,32 @@ export const getAPITokens: API.OperationMethod<
   GetAPITokensError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetAPITokensRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<GetAPITokensResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetAPITokensRequest>,
+  output: __S(266, __c33, 2) as any as S.Schema<GetAPITokensResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPITokens",
+}));
+
+export type GetCorrelationError = NotFound | AxiomOpError;
+/** Retrieves a correlation group by its slug. */
+export const getCorrelation: API.OperationMethod<
+  GetCorrelationRequest,
+  Correlation,
+  GetCorrelationError,
+  AxiomOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c34, 0) as any as S.Schema<GetCorrelationRequest>,
+  output: __S(672, __c84, 0) as any as S.Schema<Correlation>,
+  errors: [NotFound],
+  serviceErrors: AxiomServiceErrors,
+  protocol: AxiomProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCorrelation",
 }));
 
 export type GetDashboardError = NotFound | AxiomOpError;
@@ -2590,8 +2714,8 @@ export const getDashboard: API.OperationMethod<
   GetDashboardError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetDashboardRequest>,
-  output: __S(646, __c80, 6) as any as S.Schema<DashboardResource>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetDashboardRequest>,
+  output: __S(726, __c90, 6) as any as S.Schema<DashboardResource>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2608,8 +2732,8 @@ export const getFieldForDataset: API.OperationMethod<
   GetFieldForDatasetError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetFieldForDatasetRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<DatasetField>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetFieldForDatasetRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<DatasetField>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2626,8 +2750,8 @@ export const getFieldsForDataset: API.OperationMethod<
   GetFieldsForDatasetError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetFieldsForDatasetRequest>,
-  output: __S(266, __c33, 2) as any as S.Schema<GetFieldsForDatasetResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetFieldsForDatasetRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<GetFieldsForDatasetResponse>,
   errors: [BadRequest, Forbidden, NotFound, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2644,8 +2768,8 @@ export const getGroupById: API.OperationMethod<
   GetGroupByIdError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetGroupByIdRequest>,
-  output: __S(672, __c84, 0) as any as S.Schema<GetGroupByIdResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<GetGroupByIdRequest>,
+  output: __S(744, __c93, 0) as any as S.Schema<GetGroupByIdResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2662,8 +2786,8 @@ export const getLabel: API.OperationMethod<
   GetLabelError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetLabelRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<LabelDetails>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetLabelRequest>,
+  output: __S(321, __c40, 1) as any as S.Schema<LabelDetails>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2680,8 +2804,8 @@ export const getMapFields: API.OperationMethod<
   GetMapFieldsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetMapFieldsRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<GetMapFieldsResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetMapFieldsRequest>,
+  output: __S(352, __c44, 0) as any as S.Schema<GetMapFieldsResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2698,8 +2822,8 @@ export const getMonitor: API.OperationMethod<
   GetMonitorError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetMonitorRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<GetMonitorResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetMonitorRequest>,
+  output: __S(361, __c45, 1) as any as S.Schema<GetMonitorResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2712,8 +2836,8 @@ export type GetOrgError = NotFound | AxiomOpError;
 /** Retrieves an organization the authenticated user is a member of, including its plan and license limits. Requires a personal access token (PAT). */
 export const getOrg: API.OperationMethod<GetOrgRequest, Org, GetOrgError, AxiomOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(328, __c41, 0) as any as S.Schema<GetOrgRequest>,
-    output: __S(34, __c4, 2) as any as S.Schema<Org>,
+    input: __S(368, __c46, 0) as any as S.Schema<GetOrgRequest>,
+    output: __S(58, __c7, 2) as any as S.Schema<Org>,
     errors: [NotFound],
     serviceErrors: AxiomServiceErrors,
     protocol: AxiomProtocol,
@@ -2730,8 +2854,8 @@ export const getOrgs: API.OperationMethod<
   GetOrgsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetOrgsRequest>,
-  output: __S(338, __c42, 2) as any as S.Schema<GetOrgsResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetOrgsRequest>,
+  output: __S(378, __c47, 2) as any as S.Schema<GetOrgsResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2748,8 +2872,8 @@ export const getRoleById: API.OperationMethod<
   GetRoleByIdError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetRoleByIdRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<GetRoleByIdResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetRoleByIdRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<GetRoleByIdResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2766,8 +2890,8 @@ export const getStarred: API.OperationMethod<
   GetStarredError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetStarredRequest>,
-  output: __S(69, __c8, 5) as any as S.Schema<GetStarredResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<GetStarredRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<GetStarredResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2784,8 +2908,8 @@ export const getStarredQueries: API.OperationMethod<
   GetStarredQueriesError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<GetStarredQueriesRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<GetStarredQueriesResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetStarredQueriesRequest>,
+  output: __S(402, __c50, 2) as any as S.Schema<GetStarredQueriesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2798,8 +2922,8 @@ export type GetViewError = NotFound | AxiomOpError;
 /** Retrieves a view by its name. */
 export const getView: API.OperationMethod<GetViewRequest, View, GetViewError, AxiomOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(368, __c46, 0) as any as S.Schema<GetViewRequest>,
-    output: __S(80, __c10, 0) as any as S.Schema<View>,
+    input: __S(408, __c51, 0) as any as S.Schema<GetViewRequest>,
+    output: __S(104, __c13, 0) as any as S.Schema<View>,
     errors: [NotFound],
     serviceErrors: AxiomServiceErrors,
     protocol: AxiomProtocol,
@@ -2816,8 +2940,8 @@ export const getViews: API.OperationMethod<
   GetViewsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetViewsRequest>,
-  output: __S(378, __c47, 2) as any as S.Schema<GetViewsResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetViewsRequest>,
+  output: __S(418, __c52, 2) as any as S.Schema<GetViewsResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2834,8 +2958,8 @@ export const getVirtualField: API.OperationMethod<
   GetVirtualFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetVirtualFieldRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<GetVirtualFieldResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetVirtualFieldRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<GetVirtualFieldResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2852,14 +2976,32 @@ export const getVirtualFields: API.OperationMethod<
   GetVirtualFieldsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetVirtualFieldsRequest>,
-  output: __S(394, __c49, 2) as any as S.Schema<GetVirtualFieldsResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<GetVirtualFieldsRequest>,
+  output: __S(434, __c54, 2) as any as S.Schema<GetVirtualFieldsResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVirtualFields",
+}));
+
+export type ListCorrelationsError = AxiomOpError;
+/** Lists correlation groups in the organization, sorted by name. The list is empty when the organization has none. */
+export const listCorrelations: API.OperationMethod<
+  ListCorrelationsRequest,
+  ListCorrelationsResponse,
+  ListCorrelationsError,
+  AxiomOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(440, __c55, 0) as any as S.Schema<ListCorrelationsRequest>,
+  output: __S(442, __c55, 2) as any as S.Schema<ListCorrelationsResponse>,
+  errors: [],
+  serviceErrors: AxiomServiceErrors,
+  protocol: AxiomProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCorrelations",
 }));
 
 export type ListDashboardsError = BadRequest | AxiomOpError;
@@ -2870,8 +3012,8 @@ export const listDashboards: API.OperationMethod<
   ListDashboardsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<ListDashboardsRequest>,
-  output: __S(402, __c50, 2) as any as S.Schema<ListDashboardsResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<ListDashboardsRequest>,
+  output: __S(474, __c59, 2) as any as S.Schema<ListDashboardsResponse>,
   errors: [BadRequest],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2888,8 +3030,8 @@ export const listGroups: API.OperationMethod<
   ListGroupsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(410, __c51, 2) as any as S.Schema<ListGroupsResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(482, __c60, 2) as any as S.Schema<ListGroupsResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2906,8 +3048,8 @@ export const listLabelAssignments: API.OperationMethod<
   ListLabelAssignmentsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<ListLabelAssignmentsRequest>,
-  output: __S(418, __c52, 2) as any as S.Schema<ListLabelAssignmentsResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<ListLabelAssignmentsRequest>,
+  output: __S(490, __c61, 2) as any as S.Schema<ListLabelAssignmentsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2924,8 +3066,8 @@ export const listLabels: API.OperationMethod<
   ListLabelsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<ListLabelsRequest>,
-  output: __S(434, __c54, 2) as any as S.Schema<ListLabelsResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<ListLabelsRequest>,
+  output: __S(506, __c63, 2) as any as S.Schema<ListLabelsResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2942,8 +3084,8 @@ export const listRoles: API.OperationMethod<
   ListRolesError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<ListRolesRequest>,
-  output: __S(466, __c58, 2) as any as S.Schema<ListRolesResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<ListRolesRequest>,
+  output: __S(514, __c64, 2) as any as S.Schema<ListRolesResponse>,
   errors: [],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2960,8 +3102,8 @@ export const patchDashboardChart: API.OperationMethod<
   PatchDashboardChartError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(473, __c59, 1) as any as S.Schema<PatchDashboardChartRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DashboardWriteResponse>,
+  input: __S(521, __c65, 1) as any as S.Schema<PatchDashboardChartRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<DashboardWriteResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2978,8 +3120,8 @@ export const provisionOrg: API.OperationMethod<
   ProvisionOrgError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<ProvisionOrgRequest>,
-  output: __S(481, __c60, 1) as any as S.Schema<ProvisionOrgResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<ProvisionOrgRequest>,
+  output: __S(529, __c66, 1) as any as S.Schema<ProvisionOrgResponse>,
   errors: [BadRequest],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -2996,8 +3138,8 @@ export const regenerateAPIToken: API.OperationMethod<
   RegenerateAPITokenError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(489, __c61, 1) as any as S.Schema<RegenerateAPITokenRequest>,
-  output: __S(560, __c70, 0) as any as S.Schema<RegenerateAPITokenResponse>,
+  input: __S(537, __c67, 1) as any as S.Schema<RegenerateAPITokenRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<RegenerateAPITokenResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3019,8 +3161,8 @@ export const replaceLabelAssignments: API.OperationMethod<
   ReplaceLabelAssignmentsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<ReplaceLabelAssignmentsRequest>,
-  output: __S(424, __c53, 0) as any as S.Schema<LabelAssignmentResult>,
+  input: __S(544, __c68, 0) as any as S.Schema<ReplaceLabelAssignmentsRequest>,
+  output: __S(496, __c62, 0) as any as S.Schema<LabelAssignmentResult>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3037,14 +3179,32 @@ export const updateAnnotation: API.OperationMethod<
   UpdateAnnotationError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<UpdateAnnotationRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<Annotation>,
+  input: __S(552, __c69, 0) as any as S.Schema<UpdateAnnotationRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<Annotation>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAnnotation",
+}));
+
+export type UpdateCorrelationError = BadRequest | NotFound | Conflict | AxiomOpError;
+/** Replaces a correlation group. The slug in the path is the current slug. A different slug in the body renames the group. Dataset fields are replaced, so a dataset kind omitted from the body is removed. */
+export const updateCorrelation: API.OperationMethod<
+  UpdateCorrelationRequest,
+  Correlation,
+  UpdateCorrelationError,
+  AxiomOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(584, __c73, 0) as any as S.Schema<UpdateCorrelationRequest>,
+  output: __S(672, __c84, 0) as any as S.Schema<Correlation>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: AxiomServiceErrors,
+  protocol: AxiomProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCorrelation",
 }));
 
 export type UpdateDashboardError = BadRequest | Conflict | AxiomOpError;
@@ -3055,8 +3215,8 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<UpdateDashboardRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DashboardWriteResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<UpdateDashboardRequest>,
+  output: __S(728, __c91, 0) as any as S.Schema<DashboardWriteResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3073,8 +3233,8 @@ export const updateFieldForDataset: API.OperationMethod<
   UpdateFieldForDatasetError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<UpdateFieldForDatasetRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<DatasetField>,
+  input: __S(600, __c75, 0) as any as S.Schema<UpdateFieldForDatasetRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<DatasetField>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3091,8 +3251,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(672, __c84, 0) as any as S.Schema<UpdateGroupResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(744, __c93, 0) as any as S.Schema<UpdateGroupResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3109,8 +3269,8 @@ export const updateLabel: API.OperationMethod<
   UpdateLabelError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<UpdateLabelRequest>,
-  output: __S(696, __c87, 0) as any as S.Schema<LabelSummary>,
+  input: __S(616, __c77, 0) as any as S.Schema<UpdateLabelRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<LabelSummary>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3127,8 +3287,8 @@ export const updateMapFields: API.OperationMethod<
   UpdateMapFieldsError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<UpdateMapFieldsRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<UpdateMapFieldsResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<UpdateMapFieldsRequest>,
+  output: __S(352, __c44, 0) as any as S.Schema<UpdateMapFieldsResponse>,
   errors: [NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3141,8 +3301,8 @@ export type UpdateOrgError = NotFound | AxiomOpError;
 /** Renames an organization and returns the updated organization. Requires a personal access token (PAT) of an owner of the organization. */
 export const updateOrg: API.OperationMethod<UpdateOrgRequest, Org, UpdateOrgError, AxiomOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(576, __c72, 0) as any as S.Schema<UpdateOrgRequest>,
-    output: __S(34, __c4, 2) as any as S.Schema<Org>,
+    input: __S(632, __c79, 0) as any as S.Schema<UpdateOrgRequest>,
+    output: __S(58, __c7, 2) as any as S.Schema<Org>,
     errors: [NotFound],
     serviceErrors: AxiomServiceErrors,
     protocol: AxiomProtocol,
@@ -3159,8 +3319,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<UpdateRoleResponse>,
+  input: __S(640, __c80, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<UpdateRoleResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3177,8 +3337,8 @@ export const updateStarred: API.OperationMethod<
   UpdateStarredError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<UpdateStarredRequest>,
-  output: __S(69, __c8, 5) as any as S.Schema<UpdateStarredResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<UpdateStarredRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<UpdateStarredResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3195,8 +3355,8 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<UpdateViewRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<View>,
+  input: __S(656, __c82, 0) as any as S.Schema<UpdateViewRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<View>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3213,8 +3373,8 @@ export const updateVirtualField: API.OperationMethod<
   UpdateVirtualFieldError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<UpdateVirtualFieldRequest>,
-  output: __S(96, __c12, 0) as any as S.Schema<UpdateVirtualFieldResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<UpdateVirtualFieldRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<UpdateVirtualFieldResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3231,8 +3391,8 @@ export const vacuumDataset: API.OperationMethod<
   VacuumDatasetError,
   AxiomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<VacuumDatasetRequest>,
-  output: __S(617, __c77, 1) as any as S.Schema<JobCreateResponse>,
+  input: __S(688, __c86, 0) as any as S.Schema<VacuumDatasetRequest>,
+  output: __S(689, __c86, 1) as any as S.Schema<JobCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: AxiomServiceErrors,
   protocol: AxiomProtocol,
@@ -3272,6 +3432,46 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          color: S.optional(__S(704, __c88, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/labels", code: 200 })),
+      ).annotate({ identifier: "CreateLabelRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dashboards: S.Number,
+          datasets: S.Number,
+          monitors: S.Number,
+          notifiers: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "LabelResourcesCount" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          color: __S(704, __c88, 0),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          name: S.String,
+          resources_count: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "LabelSummary" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           dataset_id: S.String.pipe(T.Label()),
           name: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/datasets/{dataset_id}/mapfields", code: 200 })),
@@ -3284,7 +3484,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "MapField" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3295,7 +3495,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateOrgRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Boolean);
@@ -3306,9 +3506,9 @@ function __c4(j: number): any {
           billingPeriodEnd: S.optional(S.String),
           billingPeriodStart: S.optional(S.String),
           defaultEdgeDeployment: S.optional(S.String),
-          edgeDeployments: S.optional(__S(456, __c57, 0)),
+          edgeDeployments: S.optional(__S(464, __c58, 0)),
           expiresAt: S.optional(S.NullOr(S.String)),
-          features: S.optional(__S(32, __c4, 0)),
+          features: S.optional(__S(56, __c7, 0)),
           id: S.String,
           issuedAt: S.optional(S.String),
           issuedTo: S.optional(S.String),
@@ -3325,7 +3525,7 @@ function __c4(j: number): any {
           storageAllowanceGB: S.optional(S.Number),
           tier: S.String,
           validFrom: S.optional(S.String),
-          withAuths: S.optional(__S(456, __c57, 0)),
+          withAuths: S.optional(__S(464, __c58, 0)),
         }),
       ).annotate({ identifier: "License" });
     case 2:
@@ -3335,7 +3535,7 @@ function __c4(j: number): any {
           firstFailedPayment: S.optional(S.String),
           id: S.String,
           lastUsageSync: S.String,
-          license: __S(33, __c4, 1),
+          license: __S(57, __c7, 1),
           metaCreated: S.optional(S.String),
           metaModified: S.optional(S.String),
           metaVersion: S.optional(S.String),
@@ -3349,53 +3549,53 @@ function __c4(j: number): any {
       ).annotate({ identifier: "Org" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetCapabilities: S.optional(__S(554, __c69, 2)),
+          datasetCapabilities: S.optional(__S(570, __c71, 2)),
           description: S.optional(S.String),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          orgCapabilities: S.optional(__S(555, __c69, 3)),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
+          orgCapabilities: S.optional(__S(571, __c71, 3)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/rbac/roles", code: 200 })),
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetCapabilities: S.optional(__S(554, __c69, 2)),
+          datasetCapabilities: S.optional(__S(570, __c71, 2)),
           description: S.optional(S.String),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          orgCapabilities: S.optional(__S(555, __c69, 3)),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
+          orgCapabilities: S.optional(__S(571, __c71, 3)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
           id: S.String,
         }),
       ).annotate({ identifier: "CreateRoleResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dataset: S.optional(S.String),
           kind: S.String,
-          metadata: __S(64, __c8, 0),
+          metadata: __S(88, __c11, 0),
           name: S.String,
-          query: __S(68, __c8, 4),
+          query: __S(92, __c11, 4),
           who: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/apl-starred-queries", code: 200 })),
       ).annotate({ identifier: "CreateStarredRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -3407,7 +3607,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "APLRequestWithOptionsDefaultOrder" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3434,12 +3634,12 @@ function __c8(j: number): any {
           apl: S.String,
           cursor: S.optional(S.String),
           defaultLimit: S.optional(S.Number),
-          defaultOrder: S.optional(__S(66, __c8, 2)),
+          defaultOrder: S.optional(__S(90, __c11, 2)),
           endTime: S.optional(S.String),
           includeCursor: S.optional(S.Boolean),
           includeCursorField: S.optional(S.Boolean),
-          libraries: S.optional(__S(456, __c57, 0)),
-          queryOptions: S.optional(__S(67, __c8, 3)),
+          libraries: S.optional(__S(464, __c58, 0)),
+          queryOptions: S.optional(__S(91, __c11, 3)),
           startTime: S.optional(S.String),
           variables: S.optional(S.Unknown),
         }),
@@ -3449,22 +3649,22 @@ function __c8(j: number): any {
         S.Struct({
           dataset: S.optional(S.String),
           kind: S.String,
-          metadata: __S(64, __c8, 0),
+          metadata: __S(88, __c11, 0),
           name: S.String,
-          query: __S(68, __c8, 4),
+          query: __S(92, __c11, 4),
           who: S.String,
           id: S.String,
         }),
       ).annotate({ identifier: "CreateStarredResponse" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aplQuery: S.String,
-          datasets: S.optional(__S(456, __c57, 0)),
+          datasets: S.optional(__S(464, __c58, 0)),
           description: S.optional(S.String),
           edgeDeployment: S.optional(S.String),
           edgeDeploymentUrl: S.optional(S.String),
@@ -3475,13 +3675,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateViewRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aplQuery: S.String,
-          datasets: S.optional(__S(456, __c57, 0)),
+          datasets: S.optional(__S(464, __c58, 0)),
           description: S.optional(S.String),
           edgeDeployment: S.optional(S.String),
           edgeDeploymentUrl: S.optional(S.String),
@@ -3492,7 +3692,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "View" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3507,7 +3707,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateVirtualFieldRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3523,7 +3723,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateVirtualFieldResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3533,13 +3733,13 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAnnotationResponse" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3549,27 +3749,17 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteAPITokenRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v2/dashboards/uid/{uid}", code: 200 })),
-      ).annotate({ identifier: "DeleteDashboardRequest" });
+          slug: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/correlations/{slug}", code: 200 })),
+      ).annotate({ identifier: "DeleteCorrelationRequest" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v2/rbac/groups/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteGroupRequest" });
-  }
-}
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,7 +3770,27 @@ function __c18(j: number): any {
       ).annotate({ identifier: "Error403Body" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/dashboards/uid/{uid}", code: 200 })),
+      ).annotate({ identifier: "DeleteDashboardRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v2/rbac/groups/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteGroupRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3590,7 +3800,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteLabelRequest" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3607,7 +3817,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteMapFieldRequest" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3617,7 +3827,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteRoleRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3627,7 +3837,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteStarredRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3637,7 +3847,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3647,7 +3857,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteVirtualFieldRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3657,26 +3867,26 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetAnnotationRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(456, __c57, 0).pipe(T.Query())),
-          types: S.optional(__S(456, __c57, 0).pipe(T.Query())),
+          datasets: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+          types: S.optional(__S(464, __c58, 0).pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/annotations", code: 200 })),
       ).annotate({ identifier: "GetAnnotationsRequest" });
     case 1:
-      return S.Array(__S(448, __c56, 0));
+      return S.Array(__S(456, __c57, 0));
     case 2:
-      return S.suspend(() => __S(209, __c26, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(241, __c30, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAnnotationsResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3686,41 +3896,51 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetAPITokenRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           apiLastUsed: S.optional(S.NullOr(S.String)),
           auditIdentity: S.optional(S.String),
-          datasetCapabilities: __S(554, __c69, 2),
+          datasetCapabilities: __S(570, __c71, 2),
           description: S.optional(S.String),
           expiresAt: S.optional(S.NullOr(S.String)),
           id: S.String,
           ingestLastUsed: S.optional(S.NullOr(S.String)),
           name: S.String,
-          orgCapabilities: __S(555, __c69, 3),
+          orgCapabilities: __S(571, __c71, 3),
           samlAuthenticated: S.optional(S.Boolean),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
         }),
       ).annotate({ identifier: "APIToken" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/tokens", code: 200 })),
       ).annotate({ identifier: "GetAPITokensRequest" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(256, __c32, 0));
     case 2:
-      return S.suspend(() => __S(233, __c29, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(265, __c33, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAPITokensResponse",
       });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/correlations/{slug}", code: 200 })),
+      ).annotate({ identifier: "GetCorrelationRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3731,7 +3951,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetDashboardRequest" });
   }
 }
-function __c31(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3744,7 +3964,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetFieldForDatasetRequest" });
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3758,7 +3978,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DatasetField" });
   }
 }
-function __c33(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3767,14 +3987,14 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/datasets/{dataset_id}/fields", code: 200 })),
       ).annotate({ identifier: "GetFieldsForDatasetRequest" });
     case 1:
-      return S.Array(__S(256, __c32, 0));
+      return S.Array(__S(296, __c37, 0));
     case 2:
-      return S.suspend(() => __S(265, __c33, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(305, __c38, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetFieldsForDatasetResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3784,7 +4004,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetGroupByIdRequest" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3795,23 +4015,23 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assigned_resources: __S(288, __c36, 0),
-          color: __S(656, __c82, 0),
+          assigned_resources: __S(328, __c41, 0),
+          color: __S(704, __c88, 0),
           description: S.optional(S.NullOr(S.String)),
           id: S.String,
           name: S.String,
-          resources_count: __S(688, __c86, 0),
+          resources_count: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "LabelDetails" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(296, __c37, 0));
+      return S.Array(__S(336, __c42, 0));
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3824,7 +4044,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "LabelAssignedResource" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3834,15 +4054,15 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetMapFieldsRequest" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(456, __c57, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(464, __c58, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetMapFieldsResponse",
       });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3867,7 +4087,7 @@ function __c40(j: number): any {
           lookbackDays: S.optional(S.Number),
           mplQuery: S.optional(S.String),
           name: S.String,
-          notifierIds: S.optional(__S(456, __c57, 0)),
+          notifierIds: S.optional(__S(464, __c58, 0)),
           notifyByGroup: S.optional(S.Boolean),
           notifyEveryRun: S.optional(S.Boolean),
           operator: S.optional(S.String),
@@ -3884,18 +4104,18 @@ function __c40(j: number): any {
           createdAt: S.optional(S.String),
           createdBy: S.optional(S.String),
           createdByAgent: S.optional(S.Boolean),
-          datasets: S.optional(__S(456, __c57, 0)),
+          datasets: S.optional(__S(464, __c58, 0)),
           id: S.String,
-          labelIds: __S(456, __c57, 0),
-          labelNames: __S(456, __c57, 0),
-          labels: S.optional(__S(633, __c79, 1)),
+          labelIds: __S(464, __c58, 0),
+          labelNames: __S(464, __c58, 0),
+          labels: S.optional(__S(713, __c89, 1)),
           lastError: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetMonitorResponse" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3905,21 +4125,21 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetOrgRequest" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/orgs", code: 200 })),
       ).annotate({ identifier: "GetOrgsRequest" });
     case 1:
-      return S.Array(__S(34, __c4, 2));
+      return S.Array(__S(58, __c7, 2));
     case 2:
-      return S.suspend(() => __S(337, __c42, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(377, __c47, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetOrgsResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,7 +4149,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetRoleByIdRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3939,7 +4159,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetStarredRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3952,14 +4172,14 @@ function __c45(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/apl-starred-queries", code: 200 })),
       ).annotate({ identifier: "GetStarredQueriesRequest" });
     case 1:
-      return S.Array(__S(69, __c8, 5));
+      return S.Array(__S(93, __c11, 5));
     case 2:
-      return S.suspend(() => __S(361, __c45, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(401, __c50, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetStarredQueriesResponse",
       });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3969,21 +4189,21 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetViewRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/views", code: 200 })),
       ).annotate({ identifier: "GetViewsRequest" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(104, __c13, 0));
     case 2:
-      return S.suspend(() => __S(377, __c47, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(417, __c52, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetViewsResponse",
       });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3993,7 +4213,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetVirtualFieldRequest" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4002,86 +4222,10 @@ function __c49(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/vfields", code: 200 })),
       ).annotate({ identifier: "GetVirtualFieldsRequest" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
-    case 2:
-      return S.suspend(() => __S(393, __c49, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetVirtualFieldsResponse",
-      });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          exclude: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(456, __c57, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/dashboards", code: 200 })),
-      ).annotate({ identifier: "ListDashboardsRequest" });
-    case 1:
-      return S.Array(__S(646, __c80, 6));
-    case 2:
-      return S.suspend(() => __S(401, __c50, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListDashboardsResponse",
-      });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/rbac/groups", code: 200 })),
-      ).annotate({ identifier: "ListGroupsRequest" });
-    case 1:
-      return S.Array(__S(672, __c84, 0));
-    case 2:
-      return S.suspend(() => __S(409, __c51, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListGroupsResponse",
-      });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          targets: __S(288, __c36, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/labels/assignments", code: 200 })),
-      ).annotate({ identifier: "ListLabelAssignmentsRequest" });
-    case 1:
-      return S.Array(__S(424, __c53, 0));
-    case 2:
-      return S.suspend(() => __S(417, __c52, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListLabelAssignmentsResponse",
-      });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          labelIds: __S(456, __c57, 0),
-          target: __S(296, __c37, 0),
-        }),
-      ).annotate({ identifier: "LabelAssignmentResult" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/labels", code: 200 })),
-      ).annotate({ identifier: "ListLabelsRequest" });
-    case 1:
-      return S.Array(__S(696, __c87, 0));
+      return S.Array(__S(120, __c15, 0));
     case 2:
       return S.suspend(() => __S(433, __c54, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListLabelsResponse",
+        identifier: "GetVirtualFieldsResponse",
       });
   }
 }
@@ -4089,8 +4233,22 @@ function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/correlations", code: 200 })),
+      ).annotate({ identifier: "ListCorrelationsRequest" });
+    case 1:
+      return S.Array(__S(672, __c84, 0));
+    case 2:
+      return S.suspend(() => __S(441, __c55, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListCorrelationsResponse",
+      });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
-          datasets: __S(456, __c57, 0),
+          datasets: __S(464, __c58, 0),
           description: S.optional(S.String),
           endTime: S.optional(S.String),
           time: S.optional(S.String),
@@ -4101,12 +4259,12 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CreateAnnotationRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasets: __S(456, __c57, 0),
+          datasets: __S(464, __c58, 0),
           description: S.optional(S.String),
           endTime: S.optional(S.NullOr(S.String)),
           id: S.String,
@@ -4118,27 +4276,103 @@ function __c56(j: number): any {
       ).annotate({ identifier: "Annotation" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          exclude: S.optional(S.String.pipe(T.Query())),
+          labelIds: S.optional(__S(464, __c58, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/dashboards", code: 200 })),
+      ).annotate({ identifier: "ListDashboardsRequest" });
+    case 1:
+      return S.Array(__S(726, __c90, 6));
+    case 2:
+      return S.suspend(() => __S(473, __c59, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListDashboardsResponse",
+      });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/rbac/groups", code: 200 })),
+      ).annotate({ identifier: "ListGroupsRequest" });
+    case 1:
+      return S.Array(__S(744, __c93, 0));
+    case 2:
+      return S.suspend(() => __S(481, __c60, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListGroupsResponse",
+      });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          targets: __S(328, __c41, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/labels/assignments", code: 200 })),
+      ).annotate({ identifier: "ListLabelAssignmentsRequest" });
+    case 1:
+      return S.Array(__S(496, __c62, 0));
+    case 2:
+      return S.suspend(() => __S(489, __c61, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListLabelAssignmentsResponse",
+      });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          labelIds: __S(464, __c58, 0),
+          target: __S(336, __c42, 0),
+        }),
+      ).annotate({ identifier: "LabelAssignmentResult" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/labels", code: 200 })),
+      ).annotate({ identifier: "ListLabelsRequest" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+    case 2:
+      return S.suspend(() => __S(505, __c63, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListLabelsResponse",
+      });
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/rbac/roles", code: 200 })),
       ).annotate({ identifier: "ListRolesRequest" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
-      return S.suspend(() => __S(465, __c58, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(513, __c64, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRolesResponse",
       });
   }
 }
-function __c59(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -4147,7 +4381,7 @@ function __c59(j: number): any {
         S.Struct({
           uid: S.String.pipe(T.Label()),
           chartId: S.String.pipe(T.Label()),
-          chart: __S(472, __c59, 0),
+          chart: __S(520, __c65, 0),
           message: S.optional(S.String),
           overwrite: S.optional(S.Boolean),
           version: S.optional(S.Number),
@@ -4157,7 +4391,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PatchDashboardChartRequest" });
   }
 }
-function __c60(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4179,17 +4413,17 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ProvisionOrgResponse" });
   }
 }
-function __c61(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetCapabilities: S.optional(__S(554, __c69, 2)),
+          datasetCapabilities: S.optional(__S(570, __c71, 2)),
           description: S.optional(S.String),
           expiresAt: S.optional(S.NullOr(S.String)),
           name: S.String,
-          orgCapabilities: S.optional(__S(555, __c69, 3)),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
+          orgCapabilities: S.optional(__S(571, __c71, 3)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
         }),
       ).annotate({ identifier: "CreateAPIToken2" });
     case 1:
@@ -4197,30 +4431,30 @@ function __c61(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           existingTokenExpiresAt: S.String,
-          newToken: S.optional(__S(488, __c61, 0)),
+          newToken: S.optional(__S(536, __c67, 0)),
           newTokenExpiresAt: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/tokens/{id}/regenerate", code: 200 })),
       ).annotate({ identifier: "RegenerateAPITokenRequest" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labelIds: __S(456, __c57, 0),
-          target: __S(296, __c37, 0),
+          labelIds: __S(464, __c58, 0),
+          target: __S(336, __c42, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/labels/assignments", code: 200 })),
       ).annotate({ identifier: "ReplaceLabelAssignmentsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          datasets: S.optional(__S(456, __c57, 0)),
+          datasets: S.optional(__S(464, __c58, 0)),
           description: S.optional(S.String),
           endTime: S.optional(S.String),
           time: S.optional(S.String),
@@ -4231,14 +4465,113 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateAnnotationRequest" });
   }
 }
-function __c64(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datasetCapabilities: S.optional(__S(570, __c71, 2)),
+          description: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          orgCapabilities: S.optional(__S(571, __c71, 3)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/tokens", code: 200 })),
+      ).annotate({ identifier: "CreateAPITokenRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ingest: S.optional(__S(568, __c71, 0)),
+          query: S.optional(__S(568, __c71, 0)),
+          share: S.optional(__S(568, __c71, 0)),
+          starredQueries: S.optional(__S(568, __c71, 0)),
+          trim: S.optional(__S(568, __c71, 0)),
+          vacuum: S.optional(__S(568, __c71, 0)),
+          virtualFields: S.optional(__S(568, __c71, 0)),
+        }),
+      ).annotate({ identifier: "DatasetCapabilitiesValue" });
+    case 2:
+      return S.Record(S.String, __S(569, __c71, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: S.optional(__S(568, __c71, 0)),
+          apiTokens: S.optional(__S(568, __c71, 0)),
+          auditLog: S.optional(__S(568, __c71, 0)),
+          billing: S.optional(__S(568, __c71, 0)),
+          dashboards: S.optional(__S(568, __c71, 0)),
+          datasets: S.optional(__S(568, __c71, 0)),
+          endpoints: S.optional(__S(568, __c71, 0)),
+          integrations: S.optional(__S(568, __c71, 0)),
+          labels: S.optional(__S(568, __c71, 0)),
+          monitors: S.optional(__S(568, __c71, 0)),
+          notifiers: S.optional(__S(568, __c71, 0)),
+          rbac: S.optional(__S(568, __c71, 0)),
+          sharedAccessKeys: S.optional(__S(568, __c71, 0)),
+          users: S.optional(__S(568, __c71, 0)),
+          views: S.optional(__S(568, __c71, 0)),
+        }),
+      ).annotate({ identifier: "OrgCapabilities" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(__S(568, __c71, 0)),
+          share: S.optional(__S(568, __c71, 0)),
+        }),
+      ).annotate({ identifier: "ViewCapabilitiesValue" });
+    case 5:
+      return S.Record(S.String, __S(572, __c71, 4));
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          apiLastUsed: S.optional(S.NullOr(S.String)),
+          auditIdentity: S.optional(S.String),
+          datasetCapabilities: __S(570, __c71, 2),
+          description: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          ingestLastUsed: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          orgCapabilities: __S(571, __c71, 3),
+          samlAuthenticated: S.optional(S.Boolean),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateAPITokenResponse" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String.pipe(T.Label()),
+          logsDataset: S.optional(S.String),
+          metricsDataset: S.optional(S.String),
+          name: S.String,
+          tracesDataset: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/v2/correlations/{slug}", code: 200 })),
+      ).annotate({ identifier: "UpdateCorrelationRequest" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uid: S.String.pipe(T.Label()),
-          dashboard: __S(645, __c80, 5),
-          labelIds: S.optional(__S(456, __c57, 0)),
+          dashboard: __S(725, __c90, 5),
+          labelIds: S.optional(__S(464, __c58, 0)),
           message: S.optional(S.String),
           overwrite: S.optional(S.Boolean),
           version: S.optional(S.Unknown),
@@ -4246,7 +4579,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateDashboardRequest" });
   }
 }
-function __c65(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4264,130 +4597,45 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateFieldForDatasetRequest" });
   }
 }
-function __c66(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          roles: S.optional(__S(456, __c57, 0)),
+          roles: S.optional(__S(464, __c58, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/rbac/groups/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c67(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          color: S.optional(__S(656, __c82, 0)),
+          color: S.optional(__S(704, __c88, 0)),
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v2/labels/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateLabelRequest" });
   }
 }
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datasetCapabilities: S.optional(__S(554, __c69, 2)),
-          description: S.optional(S.String),
-          expiresAt: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          orgCapabilities: S.optional(__S(555, __c69, 3)),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/tokens", code: 200 })),
-      ).annotate({ identifier: "CreateAPITokenRequest" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ingest: S.optional(__S(552, __c69, 0)),
-          query: S.optional(__S(552, __c69, 0)),
-          share: S.optional(__S(552, __c69, 0)),
-          starredQueries: S.optional(__S(552, __c69, 0)),
-          trim: S.optional(__S(552, __c69, 0)),
-          vacuum: S.optional(__S(552, __c69, 0)),
-          virtualFields: S.optional(__S(552, __c69, 0)),
-        }),
-      ).annotate({ identifier: "DatasetCapabilitiesValue" });
-    case 2:
-      return S.Record(S.String, __S(553, __c69, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(__S(552, __c69, 0)),
-          apiTokens: S.optional(__S(552, __c69, 0)),
-          auditLog: S.optional(__S(552, __c69, 0)),
-          billing: S.optional(__S(552, __c69, 0)),
-          dashboards: S.optional(__S(552, __c69, 0)),
-          datasets: S.optional(__S(552, __c69, 0)),
-          endpoints: S.optional(__S(552, __c69, 0)),
-          integrations: S.optional(__S(552, __c69, 0)),
-          labels: S.optional(__S(552, __c69, 0)),
-          monitors: S.optional(__S(552, __c69, 0)),
-          notifiers: S.optional(__S(552, __c69, 0)),
-          rbac: S.optional(__S(552, __c69, 0)),
-          sharedAccessKeys: S.optional(__S(552, __c69, 0)),
-          users: S.optional(__S(552, __c69, 0)),
-          views: S.optional(__S(552, __c69, 0)),
-        }),
-      ).annotate({ identifier: "OrgCapabilities" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(__S(552, __c69, 0)),
-          share: S.optional(__S(552, __c69, 0)),
-        }),
-      ).annotate({ identifier: "ViewCapabilitiesValue" });
-    case 5:
-      return S.Record(S.String, __S(556, __c69, 4));
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          apiLastUsed: S.optional(S.NullOr(S.String)),
-          auditIdentity: S.optional(S.String),
-          datasetCapabilities: __S(554, __c69, 2),
-          description: S.optional(S.String),
-          expiresAt: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          ingestLastUsed: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          orgCapabilities: __S(555, __c69, 3),
-          samlAuthenticated: S.optional(S.Boolean),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateAPITokenResponse" });
-  }
-}
-function __c71(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          body: __S(456, __c57, 0).pipe(T.HttpBody()),
+          body: __S(464, __c58, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/datasets/{dataset_id}/mapfields", code: 200 })),
       ).annotate({ identifier: "UpdateMapFieldsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4398,23 +4646,23 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateOrgRequest" });
   }
 }
-function __c73(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          datasetCapabilities: S.optional(__S(554, __c69, 2)),
+          datasetCapabilities: S.optional(__S(570, __c71, 2)),
           description: S.optional(S.String),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          orgCapabilities: S.optional(__S(555, __c69, 3)),
-          viewCapabilities: S.optional(__S(557, __c69, 5)),
+          orgCapabilities: S.optional(__S(571, __c71, 3)),
+          viewCapabilities: S.optional(__S(573, __c71, 5)),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/rbac/roles/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRoleRequest" });
   }
 }
-function __c74(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4422,22 +4670,22 @@ function __c74(j: number): any {
           id: S.String.pipe(T.Label()),
           dataset: S.optional(S.String),
           kind: S.String,
-          metadata: __S(64, __c8, 0),
+          metadata: __S(88, __c11, 0),
           name: S.String,
-          query: __S(68, __c8, 4),
+          query: __S(92, __c11, 4),
           who: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v2/apl-starred-queries/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateStarredRequest" });
   }
 }
-function __c75(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           aplQuery: S.String,
-          datasets: S.optional(__S(456, __c57, 0)),
+          datasets: S.optional(__S(464, __c58, 0)),
           description: S.optional(S.String),
           edgeDeployment: S.optional(S.String),
           edgeDeploymentUrl: S.optional(S.String),
@@ -4448,7 +4696,37 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UpdateViewRequest" });
   }
 }
-function __c76(j: number): any {
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          logsDataset: S.optional(S.String),
+          metricsDataset: S.optional(S.String),
+          name: S.String,
+          slug: S.String,
+          tracesDataset: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/correlations", code: 200 })),
+      ).annotate({ identifier: "CreateCorrelationRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String,
+          logsDataset: S.optional(S.String),
+          metricsDataset: S.optional(S.String),
+          name: S.String,
+          slug: S.String,
+          tracesDataset: S.optional(S.String),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "Correlation" });
+  }
+}
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4464,7 +4742,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateVirtualFieldRequest" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4480,13 +4758,13 @@ function __c77(j: number): any {
       ).annotate({ identifier: "JobCreateResponse" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dashboard: __S(645, __c80, 5),
-          labelIds: S.optional(__S(456, __c57, 0)),
+          dashboard: __S(725, __c90, 5),
+          labelIds: S.optional(__S(464, __c58, 0)),
           message: S.optional(S.String),
           overwrite: S.optional(S.Boolean),
           uid: S.optional(S.String),
@@ -4495,22 +4773,33 @@ function __c78(j: number): any {
       ).annotate({ identifier: "CreateDashboardRequest" });
   }
 }
-function __c79(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          color: __S(656, __c82, 0),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LabelColor" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          color: __S(704, __c88, 0),
           description: S.optional(S.NullOr(S.String)),
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "Label" });
     case 1:
-      return S.Array(__S(632, __c79, 0));
+      return S.Array(__S(712, __c89, 0));
   }
 }
-function __c80(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -4530,7 +4819,7 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "LayoutItem" });
     case 2:
-      return S.Array(__S(641, __c80, 1));
+      return S.Array(__S(721, __c90, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4540,16 +4829,16 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "Section" });
     case 4:
-      return S.Array(__S(643, __c80, 3));
+      return S.Array(__S(723, __c90, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           owner: S.String,
           description: S.optional(S.String),
-          charts: __S(640, __c80, 0),
-          layout: __S(642, __c80, 2),
-          sections: S.optional(__S(644, __c80, 4)),
+          charts: __S(720, __c90, 0),
+          layout: __S(722, __c90, 2),
+          sections: S.optional(__S(724, __c90, 4)),
           refreshTime: S.Number,
           schemaVersion: S.Number,
           against: S.optional(S.String),
@@ -4564,11 +4853,11 @@ function __c80(j: number): any {
         S.Struct({
           createdAt: S.optional(S.NullOr(S.String)),
           createdBy: S.optional(S.NullOr(S.String)),
-          dashboard: __S(645, __c80, 5),
+          dashboard: __S(725, __c90, 5),
           id: S.String,
-          labelIds: __S(456, __c57, 0),
-          labelNames: S.optional(__S(456, __c57, 0)),
-          labels: S.optional(__S(633, __c79, 1)),
+          labelIds: __S(464, __c58, 0),
+          labelNames: S.optional(__S(464, __c58, 0)),
+          labels: S.optional(__S(713, __c89, 1)),
           type: S.String,
           uid: S.String,
           updatedAt: S.optional(S.NullOr(S.String)),
@@ -4579,95 +4868,44 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DashboardResource" });
   }
 }
-function __c81(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dashboard: __S(646, __c80, 6),
+          dashboard: __S(726, __c90, 6),
           overwritten: S.optional(S.Boolean),
           status: S.String,
         }),
       ).annotate({ identifier: "DashboardWriteResponse" });
   }
 }
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "LabelColor" });
-  }
-}
-function __c83(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          roles: S.optional(__S(456, __c57, 0)),
+          roles: S.optional(__S(464, __c58, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/rbac/groups", code: 200 })),
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c84(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           isManaged: S.optional(S.Boolean),
-          members: S.optional(__S(456, __c57, 0)),
+          members: S.optional(__S(464, __c58, 0)),
           name: S.String,
-          roles: S.optional(__S(456, __c57, 0)),
+          roles: S.optional(__S(464, __c58, 0)),
           id: S.String,
         }),
       ).annotate({ identifier: "CreateGroupResponse" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          color: S.optional(__S(656, __c82, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/labels", code: 200 })),
-      ).annotate({ identifier: "CreateLabelRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dashboards: S.Number,
-          datasets: S.Number,
-          monitors: S.Number,
-          notifiers: S.Number,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "LabelResourcesCount" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          color: __S(656, __c82, 0),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          name: S.String,
-          resources_count: __S(688, __c86, 0),
-        }),
-      ).annotate({ identifier: "LabelSummary" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

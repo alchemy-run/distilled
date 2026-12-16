@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * TinybirdProtocol -- the shared bearer-REST protocol instantiated for
  * Tinybird.
@@ -14,6 +12,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * return the raw bytes, and a JSON body the reference does not type comes
  * back as read.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

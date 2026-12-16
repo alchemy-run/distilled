@@ -43,6 +43,8 @@ export interface CheckUserSubscriptionResponseDataItem {
   gifter_login?: string | undefined;
   /** The gifter's display name. The object includes this field only if `is_gift` is **true**. */
   gifter_name?: string | undefined;
+  /** A Boolean value that determines whether the subscription is in a free trial. Is **true** while the user is in the free trial period, and **false** once the user pays for the subscription. */
+  is_free_trial?: boolean | undefined;
   /** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
   is_gift?: boolean | undefined;
   /** The type of subscription. Possible values: - `1000`: Tier 1 - `2000`: Tier 2 - `3000`: Tier 3 */
@@ -80,6 +82,8 @@ export interface GetBroadcasterSubscriptionsResponseDataItem {
   gifter_login?: string | undefined;
   /** The gifter's display name. Is an empty string if `is_gift` is **false**. */
   gifter_name?: string | undefined;
+  /** A Boolean value that determines whether the subscription is in a free trial. Is **true** while the user is in the free trial period, and **false** once the user pays for the subscription. */
+  is_free_trial?: boolean | undefined;
   /** A Boolean value that determines whether the subscription is a gift subscription. Is **true** if the subscription was gifted. */
   is_gift?: boolean | undefined;
   /** The name of the subscription. */
@@ -177,6 +181,7 @@ function __c0(j: number): any {
           gifter_id: S.optional(S.String),
           gifter_login: S.optional(S.String),
           gifter_name: S.optional(S.String),
+          is_free_trial: S.optional(S.Boolean),
           is_gift: S.optional(S.Boolean),
           tier: S.optional(S.String),
         }),
@@ -214,6 +219,7 @@ function __c1(j: number): any {
           gifter_id: S.optional(S.String),
           gifter_login: S.optional(S.String),
           gifter_name: S.optional(S.String),
+          is_free_trial: S.optional(S.Boolean),
           is_gift: S.optional(S.Boolean),
           plan_name: S.optional(S.String),
           tier: S.optional(S.String),

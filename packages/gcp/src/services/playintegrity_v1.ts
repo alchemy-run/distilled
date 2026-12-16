@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,16 +106,132 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Request to decode the integrity token. */
 export interface DecodeIntegrityTokenRequest {
   /** Encoded integrity token. */
-  integrityToken?: string | Redacted.Redacted<string> | undefined;
+  integrityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DecodeIntegrityTokenV1Request extends DecodeIntegrityTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app the attached integrity token belongs to. */
   packageName: string;
+}
+export type DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnum =
+  | "UNKNOWN"
+  | "MEETS_BASIC_INTEGRITY"
+  | "MEETS_DEVICE_INTEGRITY"
+  | "MEETS_STRONG_INTEGRITY"
+  | "MEETS_VIRTUAL_INTEGRITY";
+export type DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnumList =
+  Array<DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnum>;
+export type RecentDeviceActivityDeviceActivityLevelEnum =
+  | "DEVICE_ACTIVITY_LEVEL_UNSPECIFIED"
+  | "UNEVALUATED"
+  | "LEVEL_1"
+  | "LEVEL_2"
+  | "LEVEL_3"
+  | "LEVEL_4";
+/** Recent device activity can help developers identify devices that have exhibited hyperactive attestation activity, which could be a sign of an attack or token farming. */
+export interface RecentDeviceActivity {
+  /** Required. Indicates the activity level of the device. */
+  deviceActivityLevel?: RecentDeviceActivityDeviceActivityLevelEnum | undefined;
+}
+/** Contains information about the device for which the integrity token was generated, e.g. Android SDK version. */
+export interface DeviceAttributes {
+  /** Android SDK version of the device, as defined in the public Android documentation: https://developer.android.com/reference/android/os/Build.VERSION_CODES. It won't be set if a necessary requirement was missed. For example DeviceIntegrity did not meet the minimum bar. */
+  sdkVersion?: number | undefined;
+}
+export type DeviceIntegrityDeviceRecognitionVerdictItemEnum =
+  | "UNKNOWN"
+  | "MEETS_BASIC_INTEGRITY"
+  | "MEETS_DEVICE_INTEGRITY"
+  | "MEETS_STRONG_INTEGRITY"
+  | "MEETS_VIRTUAL_INTEGRITY";
+export type DeviceIntegrityDeviceRecognitionVerdictItemEnumList =
+  Array<DeviceIntegrityDeviceRecognitionVerdictItemEnum>;
+/** Contains the recall bits values. */
+export interface Values {
+  /** Required. First recall bit value. */
+  bitFirst?: boolean | undefined;
+  /** Required. Second recall bit value. */
+  bitSecond?: boolean | undefined;
+  /** Required. Third recall bit value. */
+  bitThird?: boolean | undefined;
+}
+/** Contains the recall bits write dates. */
+export interface WriteDates {
+  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the first bit. Note that this value won't be set if the first bit is false. */
+  yyyymmFirst?: number | undefined;
+  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the third bit. Note that this value won't be set if the third bit is false. */
+  yyyymmThird?: number | undefined;
+  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the second bit. Note that this value won't be set if the second bit is false. */
+  yyyymmSecond?: number | undefined;
+}
+/** Contains the recall bits per device set by the developer. */
+export interface DeviceRecall {
+  /** Required. Contains the recall bits values. */
+  values?: Values | undefined;
+  /** Required. Contains the recall bits write dates. */
+  writeDates?: WriteDates | undefined;
+}
+/** Contains the device attestation information. */
+export interface DeviceIntegrity {
+  /** Contains legacy details about the integrity of the device the app is running on. Only for devices with Android version T or higher and only for apps opted in to the new verdicts. Only available during the transition period to the new verdicts system and will be removed afterwards. */
+  legacyDeviceRecognitionVerdict?:
+    | DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnumList
+    | undefined;
+  /** Details about the device activity of the device the app is running on. */
+  recentDeviceActivity?: RecentDeviceActivity | undefined;
+  /** Attributes of the device where the integrity token was generated. */
+  deviceAttributes?: DeviceAttributes | undefined;
+  /** Details about the integrity of the device the app is running on. */
+  deviceRecognitionVerdict?: DeviceIntegrityDeviceRecognitionVerdictItemEnumList | undefined;
+  /** Details about the device recall bits set by the developer. */
+  deviceRecall?: DeviceRecall | undefined;
+}
+/** Contains the integrity request information. */
+export interface RequestDetails {
+  /** Nonce that was provided in the request (which is base64 web-safe no-wrap). */
+  nonce?: string | undefined;
+  /** Required. Application package name this attestation was requested for. Note: This field makes no guarantees or promises on the caller integrity. For details on application integrity, check application_integrity. */
+  requestPackageName?: string | undefined;
+  /** Required. Timestamp, in milliseconds, of the integrity application request. */
+  timestampMillis?: string | undefined;
+  /** Request hash that was provided in the request. */
+  requestHash?: string | undefined;
+}
+/** Contains additional information generated for testing responses. */
+export interface TestingDetails {
+  /** Required. Indicates that the information contained in this payload is a testing response that is statically overridden for a tester. */
+  isTestingResponse?: boolean | undefined;
+}
+export type StringList = Array<string>;
+export type AppIntegrityAppRecognitionVerdictEnum =
+  | "UNKNOWN"
+  | "PLAY_RECOGNIZED"
+  | "UNRECOGNIZED_VERSION"
+  | "UNEVALUATED";
+/** Contains the application integrity information. */
+export interface AppIntegrity {
+  /** Package name of the application under attestation. Set iff app_recognition_verdict != UNEVALUATED. */
+  packageName?: string | undefined;
+  /** Version code of the application. Set iff app_recognition_verdict != UNEVALUATED. */
+  versionCode?: string | undefined;
+  /** The SHA256 hash of the requesting app's signing certificates (base64 web-safe encoded). Set iff app_recognition_verdict != UNEVALUATED. */
+  certificateSha256Digest?: StringList | undefined;
+  /** Required. Details about the app recognition verdict */
+  appRecognitionVerdict?: AppIntegrityAppRecognitionVerdictEnum | undefined;
 }
 export type AccountActivityActivityLevelEnum =
   | "ACTIVITY_LEVEL_UNSPECIFIED"
@@ -117,103 +257,6 @@ export interface AccountDetails {
   /** Required. Details about the licensing status of the user for the app in the scope. */
   appLicensingVerdict?: AccountDetailsAppLicensingVerdictEnum | undefined;
 }
-export type RecentDeviceActivityDeviceActivityLevelEnum =
-  | "DEVICE_ACTIVITY_LEVEL_UNSPECIFIED"
-  | "UNEVALUATED"
-  | "LEVEL_1"
-  | "LEVEL_2"
-  | "LEVEL_3"
-  | "LEVEL_4";
-/** Recent device activity can help developers identify devices that have exhibited hyperactive attestation activity, which could be a sign of an attack or token farming. */
-export interface RecentDeviceActivity {
-  /** Required. Indicates the activity level of the device. */
-  deviceActivityLevel?: RecentDeviceActivityDeviceActivityLevelEnum | undefined;
-}
-export type DeviceIntegrityDeviceRecognitionVerdictItemEnum =
-  | "UNKNOWN"
-  | "MEETS_BASIC_INTEGRITY"
-  | "MEETS_DEVICE_INTEGRITY"
-  | "MEETS_STRONG_INTEGRITY"
-  | "MEETS_VIRTUAL_INTEGRITY";
-export type DeviceIntegrityDeviceRecognitionVerdictItemEnumList =
-  Array<DeviceIntegrityDeviceRecognitionVerdictItemEnum>;
-/** Contains the recall bits values. */
-export interface Values {
-  /** Required. Second recall bit value. */
-  bitSecond?: boolean | undefined;
-  /** Required. First recall bit value. */
-  bitFirst?: boolean | undefined;
-  /** Required. Third recall bit value. */
-  bitThird?: boolean | undefined;
-}
-/** Contains the recall bits write dates. */
-export interface WriteDates {
-  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the second bit. Note that this value won't be set if the second bit is false. */
-  yyyymmSecond?: number | undefined;
-  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the first bit. Note that this value won't be set if the first bit is false. */
-  yyyymmFirst?: number | undefined;
-  /** Optional. Write time in YYYYMM format (in UTC, e.g. 202402) for the third bit. Note that this value won't be set if the third bit is false. */
-  yyyymmThird?: number | undefined;
-}
-/** Contains the recall bits per device set by the developer. */
-export interface DeviceRecall {
-  /** Required. Contains the recall bits values. */
-  values?: Values | undefined;
-  /** Required. Contains the recall bits write dates. */
-  writeDates?: WriteDates | undefined;
-}
-/** Contains information about the device for which the integrity token was generated, e.g. Android SDK version. */
-export interface DeviceAttributes {
-  /** Android SDK version of the device, as defined in the public Android documentation: https://developer.android.com/reference/android/os/Build.VERSION_CODES. It won't be set if a necessary requirement was missed. For example DeviceIntegrity did not meet the minimum bar. */
-  sdkVersion?: number | undefined;
-}
-export type DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnum =
-  | "UNKNOWN"
-  | "MEETS_BASIC_INTEGRITY"
-  | "MEETS_DEVICE_INTEGRITY"
-  | "MEETS_STRONG_INTEGRITY"
-  | "MEETS_VIRTUAL_INTEGRITY";
-export type DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnumList =
-  Array<DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnum>;
-/** Contains the device attestation information. */
-export interface DeviceIntegrity {
-  /** Details about the device activity of the device the app is running on. */
-  recentDeviceActivity?: RecentDeviceActivity | undefined;
-  /** Details about the integrity of the device the app is running on. */
-  deviceRecognitionVerdict?: DeviceIntegrityDeviceRecognitionVerdictItemEnumList | undefined;
-  /** Details about the device recall bits set by the developer. */
-  deviceRecall?: DeviceRecall | undefined;
-  /** Attributes of the device where the integrity token was generated. */
-  deviceAttributes?: DeviceAttributes | undefined;
-  /** Contains legacy details about the integrity of the device the app is running on. Only for devices with Android version T or higher and only for apps opted in to the new verdicts. Only available during the transition period to the new verdicts system and will be removed afterwards. */
-  legacyDeviceRecognitionVerdict?:
-    | DeviceIntegrityLegacyDeviceRecognitionVerdictItemEnumList
-    | undefined;
-}
-/** Contains additional information generated for testing responses. */
-export interface TestingDetails {
-  /** Required. Indicates that the information contained in this payload is a testing response that is statically overridden for a tester. */
-  isTestingResponse?: boolean | undefined;
-}
-/** Contains the integrity request information. */
-export interface RequestDetails {
-  /** Request hash that was provided in the request. */
-  requestHash?: string | undefined;
-  /** Nonce that was provided in the request (which is base64 web-safe no-wrap). */
-  nonce?: string | undefined;
-  /** Required. Application package name this attestation was requested for. Note: This field makes no guarantees or promises on the caller integrity. For details on application integrity, check application_integrity. */
-  requestPackageName?: string | undefined;
-  /** Required. Timestamp, in milliseconds, of the integrity application request. */
-  timestampMillis?: string | undefined;
-}
-export type EnvironmentDetailsPlayProtectVerdictEnum =
-  | "PLAY_PROTECT_VERDICT_UNSPECIFIED"
-  | "UNEVALUATED"
-  | "NO_ISSUES"
-  | "NO_DATA"
-  | "MEDIUM_RISK"
-  | "HIGH_RISK"
-  | "POSSIBLE_RISK";
 export type EnvironmentDetailsLocationSpoofingRiskVerdictItemEnum =
   | "LOCATION_SPOOFING_RISK_VERDICT_UNSPECIFIED"
   | "LOW_RISK_DEVICE"
@@ -241,48 +284,39 @@ export interface AppAccessRiskVerdict {
   /** List of detected app types signalled for App Access Risk. */
   appsDetected?: AppAccessRiskVerdictAppsDetectedItemEnumList | undefined;
 }
+export type EnvironmentDetailsPlayProtectVerdictEnum =
+  | "PLAY_PROTECT_VERDICT_UNSPECIFIED"
+  | "UNEVALUATED"
+  | "NO_ISSUES"
+  | "NO_DATA"
+  | "MEDIUM_RISK"
+  | "HIGH_RISK"
+  | "POSSIBLE_RISK";
 /** Contains information about the environment Play Integrity API runs in, e.g. Play Protect verdict. */
 export interface EnvironmentDetails {
-  /** The evaluation of Play Protect verdict. */
-  playProtectVerdict?: EnvironmentDetailsPlayProtectVerdictEnum | undefined;
   /** The evaluation of the Location Spoofing Risk verdict. */
   locationSpoofingRiskVerdict?:
     | EnvironmentDetailsLocationSpoofingRiskVerdictItemEnumList
     | undefined;
   /** The evaluation of the App Access Risk verdicts. */
   appAccessRiskVerdict?: AppAccessRiskVerdict | undefined;
-}
-export type AppIntegrityAppRecognitionVerdictEnum =
-  | "UNKNOWN"
-  | "PLAY_RECOGNIZED"
-  | "UNRECOGNIZED_VERSION"
-  | "UNEVALUATED";
-export type StringList = Array<string>;
-/** Contains the application integrity information. */
-export interface AppIntegrity {
-  /** Version code of the application. Set iff app_recognition_verdict != UNEVALUATED. */
-  versionCode?: string | undefined;
-  /** Required. Details about the app recognition verdict */
-  appRecognitionVerdict?: AppIntegrityAppRecognitionVerdictEnum | undefined;
-  /** The SHA256 hash of the requesting app's signing certificates (base64 web-safe encoded). Set iff app_recognition_verdict != UNEVALUATED. */
-  certificateSha256Digest?: StringList | undefined;
-  /** Package name of the application under attestation. Set iff app_recognition_verdict != UNEVALUATED. */
-  packageName?: string | undefined;
+  /** The evaluation of Play Protect verdict. */
+  playProtectVerdict?: EnvironmentDetailsPlayProtectVerdictEnum | undefined;
 }
 /** Contains basic app information and integrity signals like device attestation and licensing details. */
 export interface TokenPayloadExternal {
-  /** Required. Details about the Play Store account. */
-  accountDetails?: AccountDetails | undefined;
   /** Required. Details about the device integrity. */
   deviceIntegrity?: DeviceIntegrity | undefined;
-  /** Indicates that this payload is generated for testing purposes and contains any additional data that is linked with testing status. */
-  testingDetails?: TestingDetails | undefined;
   /** Required. Details about the integrity request. */
   requestDetails?: RequestDetails | undefined;
-  /** Details of the environment Play Integrity API runs in. */
-  environmentDetails?: EnvironmentDetails | undefined;
+  /** Indicates that this payload is generated for testing purposes and contains any additional data that is linked with testing status. */
+  testingDetails?: TestingDetails | undefined;
   /** Required. Details about the application integrity. */
   appIntegrity?: AppIntegrity | undefined;
+  /** Required. Details about the Play Store account. */
+  accountDetails?: AccountDetails | undefined;
+  /** Details of the environment Play Integrity API runs in. */
+  environmentDetails?: EnvironmentDetails | undefined;
 }
 /** Response containing the decoded integrity payload. */
 export interface DecodeIntegrityTokenResponse {
@@ -292,8 +326,15 @@ export interface DecodeIntegrityTokenResponse {
 /** Request to decode the PC integrity token. */
 export type DecodePcIntegrityTokenRequest = DecodeIntegrityTokenRequest;
 export interface DecodePcIntegrityTokenV1Request extends DecodeIntegrityTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Package name of the app the attached integrity token belongs to. */
   packageName: string;
+}
+/** Contains additional information generated for testing responses. */
+export interface PcTestingDetails {
+  /** Indicates that the information contained in this payload is a testing response that is statically overridden for a tester. */
+  isTestingResponse?: boolean | undefined;
 }
 export type PcAccountDetailsAppLicensingVerdictEnum =
   | "UNKNOWN"
@@ -305,10 +346,14 @@ export interface PcAccountDetails {
   /** Required. Details about the licensing status of the user for the app in the scope. */
   appLicensingVerdict?: PcAccountDetailsAppLicensingVerdictEnum | undefined;
 }
-/** Contains additional information generated for testing responses. */
-export interface PcTestingDetails {
-  /** Indicates that the information contained in this payload is a testing response that is statically overridden for a tester. */
-  isTestingResponse?: boolean | undefined;
+/** Contains the integrity request information. */
+export interface PcRequestDetails {
+  /** Required. Timestamp, of the integrity application request. */
+  requestTime?: string | undefined;
+  /** Request hash that was provided in the request. */
+  requestHash?: string | undefined;
+  /** Required. Application package name this attestation was requested for. Note: This field makes no guarantees or promises on the caller integrity. */
+  requestPackageName?: string | undefined;
 }
 export type PcDeviceIntegrityDeviceRecognitionVerdictItemEnum =
   | "DEVICE_RECOGNITION_VERDICT_UNSPECIFIED"
@@ -320,25 +365,16 @@ export interface PcDeviceIntegrity {
   /** Details about the integrity of the device the app is running on. */
   deviceRecognitionVerdict?: PcDeviceIntegrityDeviceRecognitionVerdictItemEnumList | undefined;
 }
-/** Contains the integrity request information. */
-export interface PcRequestDetails {
-  /** Required. Application package name this attestation was requested for. Note: This field makes no guarantees or promises on the caller integrity. */
-  requestPackageName?: string | undefined;
-  /** Request hash that was provided in the request. */
-  requestHash?: string | undefined;
-  /** Required. Timestamp, of the integrity application request. */
-  requestTime?: string | undefined;
-}
 /** Contains PC device attestation details. */
 export interface PcTokenPayloadExternal {
-  /** Details about the account information such as the licensing status. */
-  accountDetails?: PcAccountDetails | undefined;
   /** Indicates that this payload is generated for testing purposes and contains any additional data that is linked with testing status. */
   testingDetails?: PcTestingDetails | undefined;
-  /** Required. Details about the device integrity. */
-  deviceIntegrity?: PcDeviceIntegrity | undefined;
+  /** Details about the account information such as the licensing status. */
+  accountDetails?: PcAccountDetails | undefined;
   /** Required. Details about the integrity request. */
   requestDetails?: PcRequestDetails | undefined;
+  /** Required. Details about the device integrity. */
+  deviceIntegrity?: PcDeviceIntegrity | undefined;
 }
 /** Response containing the decoded PC integrity payload. */
 export interface DecodePcIntegrityTokenResponse {
@@ -347,12 +383,14 @@ export interface DecodePcIntegrityTokenResponse {
 }
 /** Request to write device recall bits. */
 export interface WriteDeviceRecallRequest {
-  /** Required. Integrity token obtained from calling Play Integrity API. */
-  integrityToken?: string | Redacted.Redacted<string> | undefined;
   /** Required. The new values for the device recall bits to be written. */
   newValues?: Values | undefined;
+  /** Required. Integrity token obtained from calling Play Integrity API. */
+  integrityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface WriteDeviceRecallRequest_ extends WriteDeviceRecallRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Package name of the app the attached integrity token belongs to. */
   packageName: string;
 }
@@ -425,6 +463,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -438,96 +477,96 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          activityLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccountActivity" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountActivity: S.optional(__S(1, __c0, 1)),
-          appLicensingVerdict: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AccountDetails" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           deviceActivityLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecentDeviceActivity" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          yyyymmSecond: S.optional(S.Number),
-          yyyymmFirst: S.optional(S.Number),
-          yyyymmThird: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "WriteDates" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(32, __c2, 0)),
-          writeDates: S.optional(__S(4, __c0, 4)),
-        }),
-      ).annotate({ identifier: "DeviceRecall" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           sdkVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeviceAttributes" });
-    case 7:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          recentDeviceActivity: S.optional(__S(3, __c0, 3)),
-          deviceRecognitionVerdict: S.optional(__S(17, __c1, 1)),
-          deviceRecall: S.optional(__S(5, __c0, 5)),
-          deviceAttributes: S.optional(__S(6, __c0, 6)),
+          yyyymmFirst: S.optional(S.Number),
+          yyyymmThird: S.optional(S.Number),
+          yyyymmSecond: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WriteDates" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(32, __c2, 0)),
+          writeDates: S.optional(__S(3, __c0, 3)),
+        }),
+      ).annotate({ identifier: "DeviceRecall" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           legacyDeviceRecognitionVerdict: S.optional(__S(17, __c1, 1)),
+          recentDeviceActivity: S.optional(__S(1, __c0, 1)),
+          deviceAttributes: S.optional(__S(2, __c0, 2)),
+          deviceRecognitionVerdict: S.optional(__S(17, __c1, 1)),
+          deviceRecall: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "DeviceIntegrity" });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          requestHash: S.optional(S.String),
           nonce: S.optional(S.String),
           requestPackageName: S.optional(S.String),
           timestampMillis: S.optional(S.String),
+          requestHash: S.optional(S.String),
         }),
       ).annotate({ identifier: "RequestDetails" });
+    case 7:
+      return S.Array(S.String);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          packageName: S.optional(S.String),
+          versionCode: S.optional(S.String),
+          certificateSha256Digest: S.optional(__S(7, __c0, 7)),
+          appRecognitionVerdict: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppIntegrity" });
     case 9:
+      return S.suspend(() =>
+        S.Struct({
+          activityLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccountActivity" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          accountActivity: S.optional(__S(9, __c0, 9)),
+          appLicensingVerdict: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AccountDetails" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           appsDetected: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "AppAccessRiskVerdict" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          playProtectVerdict: S.optional(S.String),
-          locationSpoofingRiskVerdict: S.optional(__S(17, __c1, 1)),
-          appAccessRiskVerdict: S.optional(__S(9, __c0, 9)),
-        }),
-      ).annotate({ identifier: "EnvironmentDetails" });
-    case 11:
-      return S.Array(S.String);
     case 12:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.String),
-          appRecognitionVerdict: S.optional(S.String),
-          certificateSha256Digest: S.optional(__S(11, __c0, 11)),
-          packageName: S.optional(S.String),
+          locationSpoofingRiskVerdict: S.optional(__S(17, __c1, 1)),
+          appAccessRiskVerdict: S.optional(__S(11, __c0, 11)),
+          playProtectVerdict: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AppIntegrity" });
+      ).annotate({ identifier: "EnvironmentDetails" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          accountDetails: S.optional(__S(2, __c0, 2)),
-          deviceIntegrity: S.optional(__S(7, __c0, 7)),
+          deviceIntegrity: S.optional(__S(5, __c0, 5)),
+          requestDetails: S.optional(__S(6, __c0, 6)),
           testingDetails: S.optional(__S(18, __c1, 2)),
-          requestDetails: S.optional(__S(8, __c0, 8)),
-          environmentDetails: S.optional(__S(10, __c0, 10)),
-          appIntegrity: S.optional(__S(12, __c0, 12)),
+          appIntegrity: S.optional(__S(8, __c0, 8)),
+          accountDetails: S.optional(__S(10, __c0, 10)),
+          environmentDetails: S.optional(__S(12, __c0, 12)),
         }),
       ).annotate({ identifier: "TokenPayloadExternal" });
     case 14:
@@ -561,8 +600,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bitSecond: S.optional(S.Boolean),
           bitFirst: S.optional(S.Boolean),
+          bitSecond: S.optional(S.Boolean),
           bitThird: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Values" });
@@ -575,6 +614,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(16, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -594,24 +634,24 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceRecognitionVerdict: S.optional(__S(17, __c1, 1)),
+          requestTime: S.optional(S.String),
+          requestHash: S.optional(S.String),
+          requestPackageName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PcDeviceIntegrity" });
+      ).annotate({ identifier: "PcRequestDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          requestPackageName: S.optional(S.String),
-          requestHash: S.optional(S.String),
-          requestTime: S.optional(S.String),
+          deviceRecognitionVerdict: S.optional(__S(17, __c1, 1)),
         }),
-      ).annotate({ identifier: "PcRequestDetails" });
+      ).annotate({ identifier: "PcDeviceIntegrity" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          accountDetails: S.optional(__S(49, __c3, 1)),
           testingDetails: S.optional(__S(18, __c1, 2)),
-          deviceIntegrity: S.optional(__S(50, __c3, 2)),
-          requestDetails: S.optional(__S(51, __c3, 3)),
+          accountDetails: S.optional(__S(49, __c3, 1)),
+          requestDetails: S.optional(__S(50, __c3, 2)),
+          deviceIntegrity: S.optional(__S(51, __c3, 3)),
         }),
       ).annotate({ identifier: "PcTokenPayloadExternal" });
     case 5:
@@ -627,8 +667,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          integrityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           newValues: S.optional(__S(32, __c2, 0)),
+          integrityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "WriteDeviceRecallRequest" });
     case 1:
@@ -636,6 +676,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(64, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             packageName: S.String.pipe(T.Label()),
           }),
         ).pipe(

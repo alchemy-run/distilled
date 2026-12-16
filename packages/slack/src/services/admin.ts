@@ -170,6 +170,74 @@ export interface AddWorkflowsCollaboratorResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
+export type AnalyticsChannelsActivityRequestPrivacy = "public" | "private" | "all";
+export type AnalyticsChannelsActivityRequestChannelIdsList = Array<string>;
+export interface AnalyticsChannelsActivityRequest {
+  /** The day to report on, as `YYYY-MM-DD` in UTC. Each metric counts that day's activity. Defaults to the most recent day with data. The response's `available_date_range` gives the earliest and latest days you can request. */
+  date?: string | undefined;
+  /** Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. A workspace-level token may only pass its own workspace. */
+  team_id?: string | undefined;
+  /** Which channels to include: `public` (the default), `private`, or `all`. `private` and `all` need permission to view private channel analytics. */
+  privacy?: AnalyticsChannelsActivityRequestPrivacy | (string & {}) | undefined;
+  /** Comma-separated list of channel IDs to return, up to 500. Use `admin.analytics.channels.metadata`, which supports searching by name, to find them. Slack Connect channels count as channels of each organization connected to them. IDs that are not channels of the token's organization or workspace, such as a channel of another organization, a group direct message, or an ID that is not a channel, are left out of the results, as are channels outside `team_id` or `privacy`. If none of the IDs is a channel of the token's organization or workspace, the method returns `invalid_arguments`. Omit to return every channel. */
+  channel_ids?: AnalyticsChannelsActivityRequestChannelIdsList | undefined;
+  /** Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. */
+  cursor?: string | undefined;
+  /** Maximum number of channels to return. Max allowed is 500. A page can hold fewer, even none, before the last one; keep paging while `response_metadata.next_cursor` is present. */
+  limit?: number | undefined;
+}
+/** The days this method has data for. `start_date` is the earliest `date` it accepts and `end_date` the most recent, which is also the default. */
+export interface AnalyticsChannelsActivityResponseAvailableDateRange {
+  /** The earliest day with data, as `YYYY-MM-DD` in UTC (inclusive). */
+  start_date: string;
+  /** The most recent day with data, as `YYYY-MM-DD` in UTC (inclusive). */
+  end_date: string;
+}
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export interface AnalyticsChannelsActivityResponseResponseMetadata {
+  /** Cursor for the next page -- pass as `cursor` on the next call. */
+  next_cursor?: string | undefined;
+}
+export interface AnalyticsChannelsActivityResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The day the metrics cover, as `YYYY-MM-DD` in UTC: the `date` argument, or the most recent day with data when it was omitted. */
+  date: string;
+  /** The days this method has data for. `start_date` is the earliest `date` it accepts and `end_date` the most recent, which is also the default. */
+  available_date_range: AnalyticsChannelsActivityResponseAvailableDateRange;
+  channels: unknown;
+  /** Total number of channels that match the request, across all pages. */
+  total_count: number;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
+}
+export type AnalyticsChannelsMetadataRequestPrivacy = "public" | "private" | "all";
+export interface AnalyticsChannelsMetadataRequest {
+  /** Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. A workspace-level token may only pass its own workspace. */
+  team_id?: string | undefined;
+  /** Which channels to include: `public` (the default), `private`, or `all`. `private` and `all` need permission to view private channel analytics. */
+  privacy?: AnalyticsChannelsMetadataRequestPrivacy | (string & {}) | undefined;
+  /** Space-delimited search terms matched against channel names. Only matching channels are returned. */
+  query?: string | undefined;
+  /** Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. */
+  cursor?: string | undefined;
+  /** Maximum number of channels to return. Max allowed is 500. A page can hold fewer, even none, before the last one; keep paging while `response_metadata.next_cursor` is present. */
+  limit?: number | undefined;
+}
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export type AnalyticsChannelsMetadataResponseResponseMetadata =
+  AnalyticsChannelsActivityResponseResponseMetadata;
+export interface AnalyticsChannelsMetadataResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The day the member counts and `date_last_message_posted` are as of, as `YYYY-MM-DD` in UTC: the most recent day with analytics data. */
+  date: string;
+  channels: unknown;
+  /** Total number of channels that match the request, across all pages. */
+  total_count: number;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
+}
 export type AnalyticsMembersActivityRequestMemberTypesItem =
   | "regular_members"
   | "single_channel_guests"
@@ -199,29 +267,23 @@ export interface AnalyticsMembersActivityRequest {
   limit?: number | undefined;
 }
 /** The days this method has data for. `start_date` is the earliest `date` it accepts and `end_date` the most recent, which is also the default. */
-export interface AnalyticsMembersActivityResponseAvailableDateRange {
-  /** The earliest day with data, as `YYYY-MM-DD` in UTC (inclusive). */
-  start_date: string;
-  /** The most recent day with data, as `YYYY-MM-DD` in UTC (inclusive). */
-  end_date: string;
-}
+export type AnalyticsMembersActivityResponseAvailableDateRange =
+  AnalyticsChannelsActivityResponseAvailableDateRange;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export interface AnalyticsMembersActivityResponseResponseMetadata {
-  /** Cursor for the next page -- pass as `cursor` on the next call. */
-  next_cursor?: string | undefined;
-}
+export type AnalyticsMembersActivityResponseResponseMetadata =
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsMembersActivityResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The day the metrics cover, as `YYYY-MM-DD` in UTC: the `date` argument, or the most recent day with data when it was omitted. */
   date: string;
   /** The days this method has data for. `start_date` is the earliest `date` it accepts and `end_date` the most recent, which is also the default. */
-  available_date_range: AnalyticsMembersActivityResponseAvailableDateRange;
+  available_date_range: AnalyticsChannelsActivityResponseAvailableDateRange;
   members: unknown;
   /** Total number of members that match the request, across all pages. */
   total_count: number;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export type AnalyticsMembersMetadataRequestMemberTypesItem =
   | "regular_members"
@@ -252,7 +314,7 @@ export interface AnalyticsMembersMetadataRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type AnalyticsMembersMetadataResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsMembersMetadataResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -260,7 +322,7 @@ export interface AnalyticsMembersMetadataResponse {
   /** Total number of members that match the request, across all pages. */
   total_count: number;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface AnalyticsMessagesActivityRequest {
   /** Channel ID for channel of the message activity to query. */
@@ -276,12 +338,12 @@ export interface AnalyticsMessagesActivityRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type AnalyticsMessagesActivityResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsMessagesActivityResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   message_activities: unknown;
 }
 export interface AnalyticsMessagesMetadataRequest {
@@ -296,7 +358,7 @@ export interface AnalyticsMessagesMetadataRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type AnalyticsMessagesMetadataResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsMessagesMetadataResponseMessagesItemReactionsItem {
   /** Name of the reaction emoji */
   name: string;
@@ -364,7 +426,7 @@ export interface AnalyticsMessagesMetadataResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   /** An array of message metadata */
   messages: AnalyticsMessagesMetadataResponseMessagesList;
 }
@@ -415,7 +477,7 @@ export type AnalyticsSlackbotSkillsResponseSkillUsageList =
   Array<AnalyticsSlackbotSkillsResponseSkillUsageItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type AnalyticsSlackbotSkillsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsSlackbotSkillsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -426,7 +488,7 @@ export interface AnalyticsSlackbotSkillsResponse {
   /** One row per user who used, added, or shared at least one skill on the date. When a page ends partway through a user's skills, the rest continue in a row with the same `user_id` at the start of the next page, so merge rows that share it. */
   skill_usage: AnalyticsSlackbotSkillsResponseSkillUsageList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface AnalyticsSlackbotToolsRequest {
   /** The date to retrieve the analytics data for, expressed as `YYYY-MM-DD` in UTC. If not provided, defaults to the latest date with available data. The response's `available_date_range` gives the earliest and latest dates you can request. */
@@ -465,7 +527,7 @@ export type AnalyticsSlackbotToolsResponseToolUsageList =
   Array<AnalyticsSlackbotToolsResponseToolUsageItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type AnalyticsSlackbotToolsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface AnalyticsSlackbotToolsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -476,7 +538,7 @@ export interface AnalyticsSlackbotToolsResponse {
   /** One row per user for whom Slackbot used at least one user-facing tool on the date. When a page ends partway through a user's tools, the rest continue in a row with the same `user_id` at the start of the next page, so merge rows that share it. */
   tool_usage: AnalyticsSlackbotToolsResponseToolUsageList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ApproveAppRequest {
   /** Auto-create an Admin-Approved App automation rule that pre-approves future child app installs from this manager app. */
@@ -823,7 +885,7 @@ export interface CreateUsergroupRequest {
   handle?: string | undefined;
   /** Optional purpose that describes what the usergroup is about */
   purpose?: string | undefined;
-  /** Configure whether or not this usergroup should be visible in the client */
+  /** Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`. */
   is_visible?: boolean | undefined;
 }
 export interface CreateUsergroupResponse {
@@ -960,7 +1022,7 @@ export interface GetEntitiesRequest {
   cursor?: string | undefined;
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type GetEntitiesResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type GetEntitiesResponseResponseMetadata = AnalyticsChannelsActivityResponseResponseMetadata;
 export interface GetEntitiesResponseEntitiesItem {
   /** The type of entity assigned to the policy. Informs the meaning of the entity_id. */
   entity_type: string;
@@ -975,7 +1037,7 @@ export interface GetEntitiesResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   /** Entities assigned to the policy */
   entities: GetEntitiesResponseEntitiesList;
   /** Count of entities under the policy and provided filter conditions */
@@ -1061,11 +1123,11 @@ export interface GetTeamsRequest {
   limit?: number | undefined;
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type GetTeamsResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type GetTeamsResponseResponseMetadata = AnalyticsChannelsActivityResponseResponseMetadata;
 export interface GetTeamsResponse {
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface InvalidateUsersSessionRequest {
   /** ID of the user that the session belongs to. */
@@ -1168,13 +1230,13 @@ export interface ListAppsActivitiesRequest {
 export type ListAppsActivitiesResponseActivitiesList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAppsActivitiesResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAppsActivitiesResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   activities: ListAppsActivitiesResponseActivitiesList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListAppsApprovedRequest {
   /** The maximum number of items to return. Must be between 1 - 1000 both inclusive. */
@@ -1189,13 +1251,13 @@ export interface ListAppsApprovedRequest {
 export type ListAppsApprovedResponseApprovedAppsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAppsApprovedResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAppsApprovedResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   approved_apps: ListAppsApprovedResponseApprovedAppsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListAppsMcpServersRequest {
   /** The maximum number of items to return. Must be between 1 - 1000 both inclusive. */
@@ -1220,13 +1282,13 @@ export interface ListAppsMcpServersResponseServersItem {
 export type ListAppsMcpServersResponseServersList = Array<ListAppsMcpServersResponseServersItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAppsMcpServersResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAppsMcpServersResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   servers: ListAppsMcpServersResponseServersList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListAppsMcpServersPermissionsRequest {
   /** Encoded ID of the app */
@@ -1259,13 +1321,13 @@ export interface ListAppsRequestsRequest {
 export type ListAppsRequestsResponseAppRequestsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAppsRequestsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAppsRequestsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   app_requests: ListAppsRequestsResponseAppRequestsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListAppsRestrictedRequest {
   /** The maximum number of items to return. Must be between 1 - 1000 both inclusive. */
@@ -1280,13 +1342,13 @@ export interface ListAppsRestrictedRequest {
 export type ListAppsRestrictedResponseRestrictedAppsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAppsRestrictedResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAppsRestrictedResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   restricted_apps: ListAppsRestrictedResponseRestrictedAppsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export type ListAssignmentsRequestRoleIdsList = Array<string>;
 export type ListAssignmentsRequestEntityIdsList = Array<string>;
@@ -1316,7 +1378,7 @@ export type ListAssignmentsResponseRoleAssignmentsList =
   Array<ListAssignmentsResponseRoleAssignmentsItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListAssignmentsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListAssignmentsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -1324,7 +1386,7 @@ export interface ListAssignmentsResponse {
   error?: string | undefined;
   role_assignments: ListAssignmentsResponseRoleAssignmentsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListBarriersRequest {
   /** The maximum number of items to return. Must be between 1 - 1000 both inclusive */
@@ -1334,12 +1396,13 @@ export interface ListBarriersRequest {
 }
 export type ListBarriersResponseBarriersList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type ListBarriersResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type ListBarriersResponseResponseMetadata =
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListBarriersResponse {
   ok: boolean;
   barriers: ListBarriersResponseBarriersList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListChannelsRequest {
   /** ID of the IDP group to list default channels for. */
@@ -1365,13 +1428,13 @@ export interface ListEmojiRequest {
 }
 export type ListEmojiResponseEmojiMap = { [key: string]: unknown | undefined };
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type ListEmojiResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type ListEmojiResponseResponseMetadata = AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListEmojiResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   emoji: ListEmojiResponseEmojiMap;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 /** Comma-separated array of app IDs to get functions for; max 50. */
 export type ListFunctionsRequestAppIdsList = Array<string>;
@@ -1390,13 +1453,13 @@ export interface ListFunctionsRequest {
 export type ListFunctionsResponseFunctionsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListFunctionsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListFunctionsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   functions: ListFunctionsResponseFunctionsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListGroupsRequest {
   channel_id: string;
@@ -1418,13 +1481,13 @@ export interface ListInviteRequestsRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListInviteRequestsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export type ListInviteRequestsResponseInviteRequestsList = Array<unknown>;
 export interface ListInviteRequestsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   invite_requests: ListInviteRequestsResponseInviteRequestsList;
 }
 export interface ListInviteRequestsApprovedRequest {
@@ -1437,13 +1500,13 @@ export interface ListInviteRequestsApprovedRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListInviteRequestsApprovedResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export type ListInviteRequestsApprovedResponseApprovedRequestsList = Array<unknown>;
 export interface ListInviteRequestsApprovedResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   approved_requests: ListInviteRequestsApprovedResponseApprovedRequestsList;
 }
 export interface ListInviteRequestsDeniedRequest {
@@ -1456,13 +1519,13 @@ export interface ListInviteRequestsDeniedRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListInviteRequestsDeniedResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export type ListInviteRequestsDeniedResponseDeniedRequestsList = Array<unknown>;
 export interface ListInviteRequestsDeniedResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   denied_requests: ListInviteRequestsDeniedResponseDeniedRequestsList;
 }
 export interface ListOriginalConnectedChannelInfoRequest {
@@ -1477,7 +1540,7 @@ export interface ListOriginalConnectedChannelInfoRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListOriginalConnectedChannelInfoResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export type ListOriginalConnectedChannelInfoResponseChannelsItemInternalTeamIdsList = Array<string>;
 export interface ListOriginalConnectedChannelInfoResponseChannelsItem {
   id: string;
@@ -1491,7 +1554,7 @@ export interface ListOriginalConnectedChannelInfoResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   channels: ListOriginalConnectedChannelInfoResponseChannelsList;
 }
 /** Only return skills in this built-in category. Cannot be combined with `custom_category_id`. */
@@ -1599,13 +1662,13 @@ export interface ListSlackbotSkillsResponseSkillsItem {
 export type ListSlackbotSkillsResponseSkillsList = Array<ListSlackbotSkillsResponseSkillsItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListSlackbotSkillsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListSlackbotSkillsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   skills: ListSlackbotSkillsResponseSkillsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListTeamsRequest {
   /** The maximum number of items to return. Must be a positive integer no larger than 1000. */
@@ -1632,13 +1695,13 @@ export interface ListTeamsResponseTeamsItem {
 }
 export type ListTeamsResponseTeamsList = Array<ListTeamsResponseTeamsItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type ListTeamsResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type ListTeamsResponseResponseMetadata = AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListTeamsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   teams: ListTeamsResponseTeamsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListTeamsAdminsRequest {
   /** The maximum number of items to return. */
@@ -1650,13 +1713,13 @@ export interface ListTeamsAdminsRequest {
 export type ListTeamsAdminsResponseAdminIdsList = Array<string>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListTeamsAdminsResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListTeamsAdminsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   admin_ids: ListTeamsAdminsResponseAdminIdsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListTeamsOwnersRequest {
   team_id: string;
@@ -1668,13 +1731,13 @@ export interface ListTeamsOwnersRequest {
 export type ListTeamsOwnersResponseOwnerIdsList = Array<string>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListTeamsOwnersResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListTeamsOwnersResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   owner_ids: ListTeamsOwnersResponseOwnerIdsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListUsersRequest {
   /** The ID (T1234) of a workspace. Filters results to just the specified workspace. */
@@ -1740,13 +1803,13 @@ export interface ListUsersResponseUsersItem {
 }
 export type ListUsersResponseUsersList = Array<ListUsersResponseUsersItem>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
-export type ListUsersResponseResponseMetadata = AnalyticsMembersActivityResponseResponseMetadata;
+export type ListUsersResponseResponseMetadata = AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListUsersResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   users: ListUsersResponseUsersList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 export interface ListUsersSessionRequest {
   /** The ID of the workspace you'd like active sessions for. If you pass a `team_id`, you'll need to pass a `user_id` as well. */
@@ -1760,7 +1823,7 @@ export interface ListUsersSessionRequest {
 }
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type ListUsersSessionResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface ListUsersSessionResponseActiveSessionsItemRecent {
   /** Type of device */
   device_hardware?: string | undefined;
@@ -1802,7 +1865,7 @@ export interface ListUsersSessionResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   /** Active user session data */
   active_sessions: ListUsersSessionResponseActiveSessionsList;
 }
@@ -1860,13 +1923,13 @@ export interface LookupConversationRequest {
 export type LookupConversationResponseChannelIdsList = Array<string>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type LookupConversationResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface LookupConversationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   channel_ids: LookupConversationResponseChannelIdsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 /** An array of function IDs to get permissions for */
 export type LookupFunctionsPermissionsRequestFunctionIdsList = Array<string>;
@@ -2198,7 +2261,7 @@ export interface SearchConversationRequest {
 export type SearchConversationResponseConversationsList = Array<string>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type SearchConversationResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface SearchConversationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
@@ -2210,7 +2273,7 @@ export interface SearchConversationResponse {
   /** A string representation of the error type */
   error?: string | undefined;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
 }
 /** Only include workflows where all of the provided user IDs are a manager/collaborator of that workflow */
 export type SearchWorkflowRequestCollaboratorIdsList = Array<string>;
@@ -2257,13 +2320,13 @@ export interface SearchWorkflowRequest {
 export type SearchWorkflowResponseWorkflowsList = Array<unknown>;
 /** Pagination metadata. An empty `next_cursor` means the last page. */
 export type SearchWorkflowResponseResponseMetadata =
-  AnalyticsMembersActivityResponseResponseMetadata;
+  AnalyticsChannelsActivityResponseResponseMetadata;
 export interface SearchWorkflowResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   workflows: SearchWorkflowResponseWorkflowsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
-  response_metadata?: AnalyticsMembersActivityResponseResponseMetadata | undefined;
+  response_metadata?: AnalyticsChannelsActivityResponseResponseMetadata | undefined;
   /** The total number of workflows that match this search criteria */
   total_found: number;
 }
@@ -2705,7 +2768,7 @@ export interface UpdateUsergroupRequest {
   handle?: string | undefined;
   /** The usergroup's purpose or description. */
   description?: string | undefined;
-  /** Configure whether or not this usergroup should be visible in the client. */
+  /** Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so `false` is rejected with `restricted_action`. */
   is_visible?: boolean | undefined;
 }
 /** List of user IDs who would exceed their channel limit */
@@ -2788,8 +2851,8 @@ export const addAssignments: API.OperationMethod<
   AddAssignmentsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<AddAssignmentsRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<AddAssignmentsResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<AddAssignmentsRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<AddAssignmentsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2806,8 +2869,8 @@ export const addChannels: API.OperationMethod<
   AddChannelsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<AddChannelsRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<AddChannelsResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<AddChannelsRequest>,
+  output: __S(528, __c66, 0) as any as S.Schema<AddChannelsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2824,7 +2887,7 @@ export const addEmoji: API.OperationMethod<
   AddEmojiError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<AddEmojiRequest>,
+  input: __S(624, __c78, 0) as any as S.Schema<AddEmojiRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AddEmojiResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -2842,7 +2905,7 @@ export const addGroup: API.OperationMethod<
   AddGroupError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<AddGroupRequest>,
+  input: __S(712, __c89, 0) as any as S.Schema<AddGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AddGroupResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -2860,7 +2923,7 @@ export const addTeams: API.OperationMethod<
   AddTeamsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(792, __c99, 0) as any as S.Schema<AddTeamsRequest>,
+  input: __S(816, __c102, 0) as any as S.Schema<AddTeamsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AddTeamsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -2871,15 +2934,15 @@ export const addTeams: API.OperationMethod<
 }));
 
 export type AddUsersError = SlackOpError;
-/** Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup, or the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `invalid_users` -- One or more users provided can not be added to the usergroup. - `user_not_found` -- One or more users provided are invalid or are not a member of the organization. - `member_count_would_exceed_visible_limit` -- The usergroup is visible and the member count would exceed the limit. - `cannot_modify_role_admin` -- The user does not have permission to modify the roles admin role. See https://docs.slack.dev/reference/methods/admin.usergroups.addUsers */
+/** Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup; the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM; or the usergroup is @admins or @owners, whose members follow workspace roles. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `invalid_users` -- One or more users provided can not be added to the usergroup. - `user_not_found` -- One or more users provided are invalid or are not a member of the organization. - `member_count_would_exceed_visible_limit` -- The usergroup is visible and the member count would exceed the limit. - `cannot_modify_role_admin` -- The user does not have permission to modify the roles admin role. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.addUsers */
 export const addUsers: API.OperationMethod<
   AddUsersRequest,
   AddUsersResponse,
   AddUsersError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(888, __c111, 0) as any as S.Schema<AddUsersRequest>,
-  output: __S(889, __c111, 1) as any as S.Schema<AddUsersResponse>,
+  input: __S(912, __c114, 0) as any as S.Schema<AddUsersRequest>,
+  output: __S(913, __c114, 1) as any as S.Schema<AddUsersResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2896,7 +2959,7 @@ export const addWorkflowsCollaborator: API.OperationMethod<
   AddWorkflowsCollaboratorError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(984, __c123, 0) as any as S.Schema<AddWorkflowsCollaboratorRequest>,
+  input: __S(1008, __c126, 0) as any as S.Schema<AddWorkflowsCollaboratorRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AddWorkflowsCollaboratorResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -2904,6 +2967,42 @@ export const addWorkflowsCollaborator: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AddWorkflowsCollaborator",
+}));
+
+export type AnalyticsChannelsActivityError = SlackOpError;
+/** Retrieves activity metrics for each channel of an organization or workspace for one day. Returns the same metrics as the channel analytics dashboard, sorted by channel ID. Required scopes -- user: `admin.analytics:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_arguments` -- Required arguments either were not provided or contain invalid values, including a `date` that is not a real calendar day. - `invalid_cursor` -- The `cursor` value is not valid. - `not_an_admin` -- The token's user is not an owner or admin, and does not have permission to access the analytics API. - `feature_not_available` -- The team's plan does not include analytics API access. - `private_channel_analytics_not_permitted` -- `privacy` is `private` or `all`, and the token's user may not view private channel analytics for the requested scope. - `team_not_on_org` -- `team_id` is not a workspace the token can access: it is not part of the token's organization, or the token is workspace-level and `team_id` is another workspace. - `date_before_created_date` -- `date` is before the team or organization was created. - `data_not_available_for_date` -- Analytics are not available for `date`. Call the method without `date` and use `available_date_range` from the response to find the supported days. - `analytics_unavailable` -- Analytics could not be found for the team. - `admin_analytics_disabled` -- Analytics are temporarily unavailable. Wait and try again. - `incomplete_analytics` -- The full set of results could not be retrieved. Wait and try again. - `rate_limited` -- The organization has made too many calls to this method in a short amount of time. Wait and try again. See https://docs.slack.dev/reference/methods/admin.analytics.channels.activity */
+export const analyticsChannelsActivity: API.OperationMethod<
+  AnalyticsChannelsActivityRequest,
+  AnalyticsChannelsActivityResponse,
+  AnalyticsChannelsActivityError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1104, __c138, 0) as any as S.Schema<AnalyticsChannelsActivityRequest>,
+  output: __S(1105, __c138, 1) as any as S.Schema<AnalyticsChannelsActivityResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AnalyticsChannelsActivity",
+}));
+
+export type AnalyticsChannelsMetadataError = SlackOpError;
+/** Retrieves metadata for each channel of an organization or workspace: name, topic, purpose, sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional search by name. Required scopes -- user: `admin.analytics:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_arguments` -- Required arguments either were not provided or contain invalid values. - `invalid_cursor` -- The `cursor` value is not valid. - `not_an_admin` -- The token's user is not an owner or admin, and does not have permission to access the analytics API. - `feature_not_available` -- The team's plan does not include analytics API access. - `private_channel_analytics_not_permitted` -- `privacy` is `private` or `all`, and the token's user may not view private channel analytics for the requested scope. - `team_not_on_org` -- `team_id` is not a workspace the token can access: it is not part of the token's organization, or the token is workspace-level and `team_id` is another workspace. - `analytics_unavailable` -- Analytics could not be found for the team. - `admin_analytics_disabled` -- Analytics are temporarily unavailable. Wait and try again. - `incomplete_analytics` -- The full set of results could not be retrieved. Wait and try again. - `rate_limited` -- The organization has made too many calls to this method in a short amount of time. Wait and try again. See https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata */
+export const analyticsChannelsMetadata: API.OperationMethod<
+  AnalyticsChannelsMetadataRequest,
+  AnalyticsChannelsMetadataResponse,
+  AnalyticsChannelsMetadataError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<AnalyticsChannelsMetadataRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<AnalyticsChannelsMetadataResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AnalyticsChannelsMetadata",
 }));
 
 export type AnalyticsMembersActivityError = SlackOpError;
@@ -2914,8 +3013,8 @@ export const analyticsMembersActivity: API.OperationMethod<
   AnalyticsMembersActivityError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1080, __c135, 0) as any as S.Schema<AnalyticsMembersActivityRequest>,
-  output: __S(1081, __c135, 1) as any as S.Schema<AnalyticsMembersActivityResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<AnalyticsMembersActivityRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<AnalyticsMembersActivityResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2932,8 +3031,8 @@ export const analyticsMembersMetadata: API.OperationMethod<
   AnalyticsMembersMetadataError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<AnalyticsMembersMetadataRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<AnalyticsMembersMetadataResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<AnalyticsMembersMetadataRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<AnalyticsMembersMetadataResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2950,8 +3049,8 @@ export const analyticsMessagesActivity: API.OperationMethod<
   AnalyticsMessagesActivityError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<AnalyticsMessagesActivityRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<AnalyticsMessagesActivityResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<AnalyticsMessagesActivityRequest>,
+  output: __S(305, __c38, 1) as any as S.Schema<AnalyticsMessagesActivityResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -2970,8 +3069,8 @@ export const analyticsMessagesMetadata: API.PaginatedOperationMethod<
   AnalyticsMessagesMetadataResponseMessagesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c26, 0) as any as S.Schema<AnalyticsMessagesMetadataRequest>,
-    output: __S(215, __c26, 7) as any as S.Schema<AnalyticsMessagesMetadataResponse>,
+    input: __S(352, __c44, 0) as any as S.Schema<AnalyticsMessagesMetadataRequest>,
+    output: __S(359, __c44, 7) as any as S.Schema<AnalyticsMessagesMetadataResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -2998,8 +3097,8 @@ export const analyticsSlackbotSkills: API.PaginatedOperationMethod<
   AnalyticsSlackbotSkillsResponseSkillUsageItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(296, __c37, 0) as any as S.Schema<AnalyticsSlackbotSkillsRequest>,
-    output: __S(301, __c37, 5) as any as S.Schema<AnalyticsSlackbotSkillsResponse>,
+    input: __S(360, __c45, 0) as any as S.Schema<AnalyticsSlackbotSkillsRequest>,
+    output: __S(365, __c45, 5) as any as S.Schema<AnalyticsSlackbotSkillsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3027,8 +3126,8 @@ export const analyticsSlackbotTools: API.PaginatedOperationMethod<
   AnalyticsSlackbotToolsResponseToolUsageItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<AnalyticsSlackbotToolsRequest>,
-    output: __S(333, __c41, 5) as any as S.Schema<AnalyticsSlackbotToolsResponse>,
+    input: __S(368, __c46, 0) as any as S.Schema<AnalyticsSlackbotToolsRequest>,
+    output: __S(373, __c46, 5) as any as S.Schema<AnalyticsSlackbotToolsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3054,7 +3153,7 @@ export const approveApp: API.OperationMethod<
   ApproveAppError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<ApproveAppRequest>,
+  input: __S(376, __c47, 0) as any as S.Schema<ApproveAppRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ApproveAppResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3072,7 +3171,7 @@ export const approveInviteRequest: API.OperationMethod<
   ApproveInviteRequestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ApproveInviteRequestRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<ApproveInviteRequestRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ApproveInviteRequestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3090,7 +3189,7 @@ export const appsRestrict: API.OperationMethod<
   AppsRestrictError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<AppsRestrictRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<AppsRestrictRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AppsRestrictResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3108,7 +3207,7 @@ export const archiveConversation: API.OperationMethod<
   ArchiveConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ArchiveConversationRequest>,
+  input: __S(416, __c52, 0) as any as S.Schema<ArchiveConversationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ArchiveConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3126,8 +3225,8 @@ export const assignEntities: API.OperationMethod<
   AssignEntitiesError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<AssignEntitiesRequest>,
-  output: __S(376, __c47, 0) as any as S.Schema<AssignEntitiesResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<AssignEntitiesRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<AssignEntitiesResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3144,7 +3243,7 @@ export const assignUser: API.OperationMethod<
   AssignUserError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<AssignUserRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<AssignUserRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<AssignUserResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3162,8 +3261,8 @@ export const bulkArchive: API.OperationMethod<
   BulkArchiveError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<BulkArchiveRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<BulkArchiveResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<BulkArchiveRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<BulkArchiveResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3180,8 +3279,8 @@ export const bulkDelete: API.OperationMethod<
   BulkDeleteError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<BulkDeleteRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<BulkDeleteResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<BulkDeleteRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<BulkDeleteResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3198,8 +3297,8 @@ export const bulkMove: API.OperationMethod<
   BulkMoveError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<BulkMoveRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<BulkMoveResponse>,
+  input: __S(480, __c60, 0) as any as S.Schema<BulkMoveRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<BulkMoveResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3209,15 +3308,15 @@ export const bulkMove: API.OperationMethod<
 }));
 
 export type BulkSetExcludeFromSlackAiError = SlackOpError;
-/** Exclude channels from Slack AI in bulk. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `action_already_in_progress` -- Another bulk action request is currently in progress - `internal_error` -- Something unexpected happened, try again in a little bit. Sorry for that! - `no_valid_channels` -- All input channels are invalid - `not_an_admin` -- This method is only accessible by org owners and Admins. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `two_factor_setup_required` -- Two factor authentication needs to be set up. - `restricted_action` -- User does not have permission to perform this action - `disallowed_action` -- This property cannot be set on DMs or MPDMs. - `toggle_check_failed` -- Excluding channels from Slack AI is not available for this team. - `restricted_plan_level` -- Excluding channels from Slack AI is only available to Enterprise+ customers. - `unsupported_environment_variant` -- Excluding channels from Slack AI is not available in this environment. See https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi */
+/** Exclude channels from Slack AI in bulk. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `action_already_in_progress` -- Another bulk action request is currently in progress - `internal_error` -- Something unexpected happened, try again in a little bit. Sorry for that! - `no_valid_channels` -- All input channels are invalid - `not_an_admin` -- This method is only accessible by org owners and Admins. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `two_factor_setup_required` -- Two factor authentication needs to be set up. - `restricted_action` -- User does not have permission to perform this action - `disallowed_action` -- This property cannot be set on DMs or MPDMs. - `restricted_plan_level` -- Excluding channels from Slack AI is only available to Enterprise+ customers. - `unsupported_environment_variant` -- Excluding channels from Slack AI is not available in this environment. See https://docs.slack.dev/reference/methods/admin.conversations.bulkSetExcludeFromSlackAi */
 export const bulkSetExcludeFromSlackAi: API.OperationMethod<
   BulkSetExcludeFromSlackAiRequest,
   BulkSetExcludeFromSlackAiResponse,
   BulkSetExcludeFromSlackAiError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<BulkSetExcludeFromSlackAiRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<BulkSetExcludeFromSlackAiResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<BulkSetExcludeFromSlackAiRequest>,
+  output: __S(456, __c57, 0) as any as S.Schema<BulkSetExcludeFromSlackAiResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3234,8 +3333,8 @@ export const bulkSetProperties: API.OperationMethod<
   BulkSetPropertiesError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<BulkSetPropertiesRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<BulkSetPropertiesResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<BulkSetPropertiesRequest>,
+  output: __S(497, __c62, 1) as any as S.Schema<BulkSetPropertiesResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3252,7 +3351,7 @@ export const cancelAppsRequest: API.OperationMethod<
   CancelAppsRequestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<CancelAppsRequestRequest>,
+  input: __S(504, __c63, 0) as any as S.Schema<CancelAppsRequestRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelAppsRequestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3270,7 +3369,7 @@ export const clearResolution: API.OperationMethod<
   ClearResolutionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<ClearResolutionRequest>,
+  input: __S(512, __c64, 0) as any as S.Schema<ClearResolutionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ClearResolutionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3288,7 +3387,7 @@ export const clearSettings: API.OperationMethod<
   ClearSettingsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<ClearSettingsRequest>,
+  input: __S(536, __c67, 0) as any as S.Schema<ClearSettingsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ClearSettingsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3306,8 +3405,8 @@ export const conversationsKick: API.OperationMethod<
   ConversationsKickError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<ConversationsKickRequest>,
-  output: __S(491, __c61, 3) as any as S.Schema<ConversationsKickResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<ConversationsKickRequest>,
+  output: __S(547, __c68, 3) as any as S.Schema<ConversationsKickResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3324,7 +3423,7 @@ export const convertToPrivate: API.OperationMethod<
   ConvertToPrivateError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<ConvertToPrivateRequest>,
+  input: __S(552, __c69, 0) as any as S.Schema<ConvertToPrivateRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ConvertToPrivateResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3342,7 +3441,7 @@ export const convertToPublic: API.OperationMethod<
   ConvertToPublicError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<ConvertToPublicRequest>,
+  input: __S(560, __c70, 0) as any as S.Schema<ConvertToPublicRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ConvertToPublicResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3360,8 +3459,8 @@ export const createBarrier: API.OperationMethod<
   CreateBarrierError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<CreateBarrierRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<CreateBarrierResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<CreateBarrierRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<CreateBarrierResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3378,8 +3477,8 @@ export const createConversation: API.OperationMethod<
   CreateConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<CreateConversationRequest>,
-  output: __S(545, __c68, 1) as any as S.Schema<CreateConversationResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<CreateConversationRequest>,
+  output: __S(585, __c73, 1) as any as S.Schema<CreateConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3396,8 +3495,8 @@ export const createForObjects: API.OperationMethod<
   CreateForObjectsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<CreateForObjectsRequest>,
-  output: __S(553, __c69, 1) as any as S.Schema<CreateForObjectsResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<CreateForObjectsRequest>,
+  output: __S(593, __c74, 1) as any as S.Schema<CreateForObjectsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3414,8 +3513,8 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(561, __c70, 1) as any as S.Schema<CreateTeamResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(601, __c75, 1) as any as S.Schema<CreateTeamResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3425,15 +3524,15 @@ export const createTeam: API.OperationMethod<
 }));
 
 export type CreateUsergroupError = SlackOpError;
-/** Create a new organizational usergroup. This method is only available to Enterprise Grid organizations. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user is not allowed to create usergroups. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `name_already_exists` -- The name specified is used by another usergroup and cannot be created. - `handle_already_exists` -- The handle specified is used by another usergroup or entity and cannot be created. - `missing_subteam_name` -- The name specified is empty. - `empty_name` -- The name specified is empty once invalid characters are removed. - `name_too_long` -- The name specified is longer than 100 characters. - `forbidden_name` -- The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used). - `handle_too_long` -- The handle specified is longer than 100 characters. - `forbidden_handle` -- The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used). - `bad_handle` -- The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen. - `description_too_long` -- The purpose specified is longer than 140 characters. See https://docs.slack.dev/reference/methods/admin.usergroups.create */
+/** Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user is not allowed to create usergroups, or tried to create a hidden usergroup on an Enterprise+ workspace. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `name_already_exists` -- The name specified is used by another usergroup and cannot be created. - `handle_already_exists` -- The handle specified is used by another usergroup or entity and cannot be created. - `missing_subteam_name` -- The name specified is empty. - `empty_name` -- The name specified is empty once invalid characters are removed. - `name_too_long` -- The name specified is longer than 100 characters. - `forbidden_name` -- The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used). - `handle_too_long` -- The handle specified is longer than 100 characters. - `forbidden_handle` -- The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used). - `bad_handle` -- The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen. - `description_too_long` -- The purpose specified is longer than 140 characters. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.create */
 export const createUsergroup: API.OperationMethod<
   CreateUsergroupRequest,
   CreateUsergroupResponse,
   CreateUsergroupError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<CreateUsergroupRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<CreateUsergroupResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<CreateUsergroupRequest>,
+  output: __S(609, __c76, 1) as any as S.Schema<CreateUsergroupResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3450,7 +3549,7 @@ export const deactivateUser: API.OperationMethod<
   DeactivateUserError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<DeactivateUserRequest>,
+  input: __S(616, __c77, 0) as any as S.Schema<DeactivateUserRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeactivateUserResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3468,7 +3567,7 @@ export const deleteBarrier: API.OperationMethod<
   DeleteBarrierError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<DeleteBarrierRequest>,
+  input: __S(632, __c79, 0) as any as S.Schema<DeleteBarrierRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeleteBarrierResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3486,7 +3585,7 @@ export const deleteConversation: API.OperationMethod<
   DeleteConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<DeleteConversationRequest>,
+  input: __S(640, __c80, 0) as any as S.Schema<DeleteConversationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeleteConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3504,7 +3603,7 @@ export const disconnectShared: API.OperationMethod<
   DisconnectSharedError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<DisconnectSharedRequest>,
+  input: __S(648, __c81, 0) as any as S.Schema<DisconnectSharedRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DisconnectSharedResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3522,7 +3621,7 @@ export const exportUsersUnsupportedVersion: API.OperationMethod<
   ExportUsersUnsupportedVersionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ExportUsersUnsupportedVersionRequest>,
+  input: __S(656, __c82, 0) as any as S.Schema<ExportUsersUnsupportedVersionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ExportUsersUnsupportedVersionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3533,15 +3632,15 @@ export const exportUsersUnsupportedVersion: API.OperationMethod<
 }));
 
 export type FetchUsergroupError = SlackOpError;
-/** Fetch an organizational usergroup. Required scopes -- user: `admin.usergroups:read` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user is not allowed to view the specified usergroup. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. See https://docs.slack.dev/reference/methods/admin.usergroups.fetch */
+/** Fetch an organizational usergroup. Required scopes -- user: `admin.usergroups:read` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user is not allowed to view the specified usergroup. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.fetch */
 export const fetchUsergroup: API.OperationMethod<
   FetchUsergroupRequest,
   FetchUsergroupResponse,
   FetchUsergroupError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<FetchUsergroupRequest>,
-  output: __S(625, __c78, 1) as any as S.Schema<FetchUsergroupResponse>,
+  input: __S(664, __c83, 0) as any as S.Schema<FetchUsergroupRequest>,
+  output: __S(665, __c83, 1) as any as S.Schema<FetchUsergroupResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3558,8 +3657,8 @@ export const getConversationPrefs: API.OperationMethod<
   GetConversationPrefsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<GetConversationPrefsRequest>,
-  output: __S(637, __c79, 5) as any as S.Schema<GetConversationPrefsResponse>,
+  input: __S(672, __c84, 0) as any as S.Schema<GetConversationPrefsRequest>,
+  output: __S(677, __c84, 5) as any as S.Schema<GetConversationPrefsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3576,8 +3675,8 @@ export const getCustomRetention: API.OperationMethod<
   GetCustomRetentionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<GetCustomRetentionRequest>,
-  output: __S(641, __c80, 1) as any as S.Schema<GetCustomRetentionResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<GetCustomRetentionRequest>,
+  output: __S(681, __c85, 1) as any as S.Schema<GetCustomRetentionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3596,8 +3695,8 @@ export const getEntities: API.PaginatedOperationMethod<
   GetEntitiesResponseEntitiesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(648, __c81, 0) as any as S.Schema<GetEntitiesRequest>,
-    output: __S(651, __c81, 3) as any as S.Schema<GetEntitiesResponse>,
+    input: __S(688, __c86, 0) as any as S.Schema<GetEntitiesRequest>,
+    output: __S(691, __c86, 3) as any as S.Schema<GetEntitiesResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3623,8 +3722,8 @@ export const getExpiration: API.OperationMethod<
   GetExpirationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<GetExpirationRequest>,
-  output: __S(658, __c82, 2) as any as S.Schema<GetExpirationResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<GetExpirationRequest>,
+  output: __S(698, __c87, 2) as any as S.Schema<GetExpirationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3641,8 +3740,8 @@ export const getFile: API.OperationMethod<
   GetFileError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<GetFileRequest>,
-  output: __S(665, __c83, 1) as any as S.Schema<GetFileResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<GetFileRequest>,
+  output: __S(705, __c88, 1) as any as S.Schema<GetFileResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3659,8 +3758,8 @@ export const getItem: API.OperationMethod<
   GetItemError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<GetItemRequest>,
-  output: __S(673, __c84, 1) as any as S.Schema<GetItemResponse>,
+  input: __S(720, __c90, 0) as any as S.Schema<GetItemRequest>,
+  output: __S(721, __c90, 1) as any as S.Schema<GetItemResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3677,8 +3776,8 @@ export const getSettings: API.OperationMethod<
   GetSettingsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(691, __c86, 3) as any as S.Schema<GetSettingsResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(739, __c92, 3) as any as S.Schema<GetSettingsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3695,8 +3794,8 @@ export const getTeams: API.OperationMethod<
   GetTeamsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<GetTeamsRequest>,
-  output: __S(705, __c88, 1) as any as S.Schema<GetTeamsResponse>,
+  input: __S(744, __c93, 0) as any as S.Schema<GetTeamsRequest>,
+  output: __S(745, __c93, 1) as any as S.Schema<GetTeamsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3713,7 +3812,7 @@ export const invalidateUsersSession: API.OperationMethod<
   InvalidateUsersSessionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<InvalidateUsersSessionRequest>,
+  input: __S(752, __c94, 0) as any as S.Schema<InvalidateUsersSessionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InvalidateUsersSessionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3731,7 +3830,7 @@ export const inviteConversation: API.OperationMethod<
   InviteConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<InviteConversationRequest>,
+  input: __S(760, __c95, 0) as any as S.Schema<InviteConversationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InviteConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3749,7 +3848,7 @@ export const inviteRequestsDeny: API.OperationMethod<
   InviteRequestsDenyError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<InviteRequestsDenyRequest>,
+  input: __S(768, __c96, 0) as any as S.Schema<InviteRequestsDenyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InviteRequestsDenyResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3767,7 +3866,7 @@ export const inviteUser: API.OperationMethod<
   InviteUserError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<InviteUserRequest>,
+  input: __S(776, __c97, 0) as any as S.Schema<InviteUserRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InviteUserResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3785,7 +3884,7 @@ export const linkObjects: API.OperationMethod<
   LinkObjectsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<LinkObjectsRequest>,
+  input: __S(784, __c98, 0) as any as S.Schema<LinkObjectsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<LinkObjectsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3805,8 +3904,8 @@ export const listAppsActivities: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c94, 0) as any as S.Schema<ListAppsActivitiesRequest>,
-    output: __S(753, __c94, 1) as any as S.Schema<ListAppsActivitiesResponse>,
+    input: __S(792, __c99, 0) as any as S.Schema<ListAppsActivitiesRequest>,
+    output: __S(793, __c99, 1) as any as S.Schema<ListAppsActivitiesResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3834,8 +3933,8 @@ export const listAppsApproved: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c96, 0) as any as S.Schema<ListAppsApprovedRequest>,
-    output: __S(769, __c96, 1) as any as S.Schema<ListAppsApprovedResponse>,
+    input: __S(808, __c101, 0) as any as S.Schema<ListAppsApprovedRequest>,
+    output: __S(809, __c101, 1) as any as S.Schema<ListAppsApprovedResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3863,8 +3962,8 @@ export const listAppsMcpServers: API.PaginatedOperationMethod<
   ListAppsMcpServersResponseServersItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(776, __c97, 0) as any as S.Schema<ListAppsMcpServersRequest>,
-    output: __S(779, __c97, 3) as any as S.Schema<ListAppsMcpServersResponse>,
+    input: __S(824, __c103, 0) as any as S.Schema<ListAppsMcpServersRequest>,
+    output: __S(827, __c103, 3) as any as S.Schema<ListAppsMcpServersResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3890,8 +3989,8 @@ export const listAppsMcpServersPermissions: API.OperationMethod<
   ListAppsMcpServersPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<ListAppsMcpServersPermissionsRequest>,
-  output: __S(785, __c98, 1) as any as S.Schema<ListAppsMcpServersPermissionsResponse>,
+  input: __S(832, __c104, 0) as any as S.Schema<ListAppsMcpServersPermissionsRequest>,
+  output: __S(833, __c104, 1) as any as S.Schema<ListAppsMcpServersPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -3908,7 +4007,7 @@ export const listAppsPermissions: API.OperationMethod<
   ListAppsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<ListAppsPermissionsRequest>,
+  input: __S(840, __c105, 0) as any as S.Schema<ListAppsPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ListAppsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -3928,8 +4027,8 @@ export const listAppsRequests: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(808, __c101, 0) as any as S.Schema<ListAppsRequestsRequest>,
-    output: __S(809, __c101, 1) as any as S.Schema<ListAppsRequestsResponse>,
+    input: __S(848, __c106, 0) as any as S.Schema<ListAppsRequestsRequest>,
+    output: __S(849, __c106, 1) as any as S.Schema<ListAppsRequestsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3957,8 +4056,8 @@ export const listAppsRestricted: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(816, __c102, 0) as any as S.Schema<ListAppsRestrictedRequest>,
-    output: __S(817, __c102, 1) as any as S.Schema<ListAppsRestrictedResponse>,
+    input: __S(856, __c107, 0) as any as S.Schema<ListAppsRestrictedRequest>,
+    output: __S(857, __c107, 1) as any as S.Schema<ListAppsRestrictedResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -3986,8 +4085,8 @@ export const listAssignments: API.PaginatedOperationMethod<
   ListAssignmentsResponseRoleAssignmentsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(824, __c103, 0) as any as S.Schema<ListAssignmentsRequest>,
-    output: __S(827, __c103, 3) as any as S.Schema<ListAssignmentsResponse>,
+    input: __S(864, __c108, 0) as any as S.Schema<ListAssignmentsRequest>,
+    output: __S(867, __c108, 3) as any as S.Schema<ListAssignmentsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4015,8 +4114,8 @@ export const listBarriers: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(832, __c104, 0) as any as S.Schema<ListBarriersRequest>,
-    output: __S(833, __c104, 1) as any as S.Schema<ListBarriersResponse>,
+    input: __S(872, __c109, 0) as any as S.Schema<ListBarriersRequest>,
+    output: __S(873, __c109, 1) as any as S.Schema<ListBarriersResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4042,8 +4141,8 @@ export const listChannels: API.OperationMethod<
   ListChannelsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<ListChannelsRequest>,
-  output: __S(841, __c105, 1) as any as S.Schema<ListChannelsResponse>,
+  input: __S(880, __c110, 0) as any as S.Schema<ListChannelsRequest>,
+  output: __S(881, __c110, 1) as any as S.Schema<ListChannelsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4060,8 +4159,8 @@ export const listEmoji: API.OperationMethod<
   ListEmojiError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<ListEmojiRequest>,
-  output: __S(849, __c106, 1) as any as S.Schema<ListEmojiResponse>,
+  input: __S(888, __c111, 0) as any as S.Schema<ListEmojiRequest>,
+  output: __S(889, __c111, 1) as any as S.Schema<ListEmojiResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4080,8 +4179,8 @@ export const listFunctions: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c108, 0) as any as S.Schema<ListFunctionsRequest>,
-    output: __S(865, __c108, 1) as any as S.Schema<ListFunctionsResponse>,
+    input: __S(904, __c113, 0) as any as S.Schema<ListFunctionsRequest>,
+    output: __S(905, __c113, 1) as any as S.Schema<ListFunctionsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4107,8 +4206,8 @@ export const listGroups: API.OperationMethod<
   ListGroupsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<ListGroupsResponse>,
+  input: __S(928, __c116, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(929, __c116, 1) as any as S.Schema<ListGroupsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4127,8 +4226,8 @@ export const listInviteRequests: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(880, __c110, 0) as any as S.Schema<ListInviteRequestsRequest>,
-    output: __S(881, __c110, 1) as any as S.Schema<ListInviteRequestsResponse>,
+    input: __S(936, __c117, 0) as any as S.Schema<ListInviteRequestsRequest>,
+    output: __S(937, __c117, 1) as any as S.Schema<ListInviteRequestsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4156,8 +4255,8 @@ export const listInviteRequestsApproved: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(904, __c113, 0) as any as S.Schema<ListInviteRequestsApprovedRequest>,
-    output: __S(905, __c113, 1) as any as S.Schema<ListInviteRequestsApprovedResponse>,
+    input: __S(944, __c118, 0) as any as S.Schema<ListInviteRequestsApprovedRequest>,
+    output: __S(945, __c118, 1) as any as S.Schema<ListInviteRequestsApprovedResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4185,8 +4284,8 @@ export const listInviteRequestsDenied: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c114, 0) as any as S.Schema<ListInviteRequestsDeniedRequest>,
-    output: __S(913, __c114, 1) as any as S.Schema<ListInviteRequestsDeniedResponse>,
+    input: __S(952, __c119, 0) as any as S.Schema<ListInviteRequestsDeniedRequest>,
+    output: __S(953, __c119, 1) as any as S.Schema<ListInviteRequestsDeniedResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4214,8 +4313,8 @@ export const listOriginalConnectedChannelInfo: API.PaginatedOperationMethod<
   ListOriginalConnectedChannelInfoResponseChannelsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(920, __c115, 0) as any as S.Schema<ListOriginalConnectedChannelInfoRequest>,
-    output: __S(923, __c115, 3) as any as S.Schema<ListOriginalConnectedChannelInfoResponse>,
+    input: __S(960, __c120, 0) as any as S.Schema<ListOriginalConnectedChannelInfoRequest>,
+    output: __S(963, __c120, 3) as any as S.Schema<ListOriginalConnectedChannelInfoResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4243,8 +4342,8 @@ export const listSlackbotSkills: API.PaginatedOperationMethod<
   ListSlackbotSkillsResponseSkillsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(928, __c116, 0) as any as S.Schema<ListSlackbotSkillsRequest>,
-    output: __S(932, __c116, 4) as any as S.Schema<ListSlackbotSkillsResponse>,
+    input: __S(968, __c121, 0) as any as S.Schema<ListSlackbotSkillsRequest>,
+    output: __S(972, __c121, 4) as any as S.Schema<ListSlackbotSkillsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4272,8 +4371,8 @@ export const listTeams: API.PaginatedOperationMethod<
   ListTeamsResponseTeamsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(936, __c117, 0) as any as S.Schema<ListTeamsRequest>,
-    output: __S(940, __c117, 4) as any as S.Schema<ListTeamsResponse>,
+    input: __S(976, __c122, 0) as any as S.Schema<ListTeamsRequest>,
+    output: __S(980, __c122, 4) as any as S.Schema<ListTeamsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4301,8 +4400,8 @@ export const listTeamsAdmins: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(944, __c118, 0) as any as S.Schema<ListTeamsAdminsRequest>,
-    output: __S(945, __c118, 1) as any as S.Schema<ListTeamsAdminsResponse>,
+    input: __S(984, __c123, 0) as any as S.Schema<ListTeamsAdminsRequest>,
+    output: __S(985, __c123, 1) as any as S.Schema<ListTeamsAdminsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4330,8 +4429,8 @@ export const listTeamsOwners: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(952, __c119, 0) as any as S.Schema<ListTeamsOwnersRequest>,
-    output: __S(953, __c119, 1) as any as S.Schema<ListTeamsOwnersResponse>,
+    input: __S(992, __c124, 0) as any as S.Schema<ListTeamsOwnersRequest>,
+    output: __S(993, __c124, 1) as any as S.Schema<ListTeamsOwnersResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4359,8 +4458,8 @@ export const listUsers: API.PaginatedOperationMethod<
   ListUsersResponseUsersItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(960, __c120, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(963, __c120, 3) as any as S.Schema<ListUsersResponse>,
+    input: __S(1000, __c125, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(1003, __c125, 3) as any as S.Schema<ListUsersResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4388,8 +4487,8 @@ export const listUsersSession: API.PaginatedOperationMethod<
   ListUsersSessionResponseActiveSessionsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(968, __c121, 0) as any as S.Schema<ListUsersSessionRequest>,
-    output: __S(972, __c121, 4) as any as S.Schema<ListUsersSessionResponse>,
+    input: __S(1016, __c127, 0) as any as S.Schema<ListUsersSessionRequest>,
+    output: __S(1020, __c127, 4) as any as S.Schema<ListUsersSessionResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4415,8 +4514,8 @@ export const lookupAppsConfig: API.OperationMethod<
   LookupAppsConfigError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c122, 0) as any as S.Schema<LookupAppsConfigRequest>,
-  output: __S(979, __c122, 3) as any as S.Schema<LookupAppsConfigResponse>,
+  input: __S(1024, __c128, 0) as any as S.Schema<LookupAppsConfigRequest>,
+  output: __S(1027, __c128, 3) as any as S.Schema<LookupAppsConfigResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4435,8 +4534,8 @@ export const lookupConversation: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c124, 0) as any as S.Schema<LookupConversationRequest>,
-    output: __S(993, __c124, 1) as any as S.Schema<LookupConversationResponse>,
+    input: __S(1032, __c129, 0) as any as S.Schema<LookupConversationRequest>,
+    output: __S(1033, __c129, 1) as any as S.Schema<LookupConversationResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4462,8 +4561,8 @@ export const lookupFunctionsPermissions: API.OperationMethod<
   LookupFunctionsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1000, __c125, 0) as any as S.Schema<LookupFunctionsPermissionsRequest>,
-  output: __S(1001, __c125, 1) as any as S.Schema<LookupFunctionsPermissionsResponse>,
+  input: __S(1040, __c130, 0) as any as S.Schema<LookupFunctionsPermissionsRequest>,
+  output: __S(1041, __c130, 1) as any as S.Schema<LookupFunctionsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4480,8 +4579,8 @@ export const lookupWorkflowsPermissions: API.OperationMethod<
   LookupWorkflowsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c126, 0) as any as S.Schema<LookupWorkflowsPermissionsRequest>,
-  output: __S(1009, __c126, 1) as any as S.Schema<LookupWorkflowsPermissionsResponse>,
+  input: __S(1048, __c131, 0) as any as S.Schema<LookupWorkflowsPermissionsRequest>,
+  output: __S(1049, __c131, 1) as any as S.Schema<LookupWorkflowsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4498,8 +4597,8 @@ export const lookupWorkflowsTriggersTypesPermissions: API.OperationMethod<
   LookupWorkflowsTriggersTypesPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1016, __c127, 0) as any as S.Schema<LookupWorkflowsTriggersTypesPermissionsRequest>,
-  output: __S(1017, __c127, 1) as any as S.Schema<LookupWorkflowsTriggersTypesPermissionsResponse>,
+  input: __S(1056, __c132, 0) as any as S.Schema<LookupWorkflowsTriggersTypesPermissionsRequest>,
+  output: __S(1057, __c132, 1) as any as S.Schema<LookupWorkflowsTriggersTypesPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4516,8 +4615,8 @@ export const pauseUsersAccess: API.OperationMethod<
   PauseUsersAccessError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c128, 0) as any as S.Schema<PauseUsersAccessRequest>,
-  output: __S(1032, __c129, 0) as any as S.Schema<PauseUsersAccessResponse>,
+  input: __S(1064, __c133, 0) as any as S.Schema<PauseUsersAccessRequest>,
+  output: __S(1072, __c134, 0) as any as S.Schema<PauseUsersAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4534,7 +4633,7 @@ export const publishSlackbotSkill: API.OperationMethod<
   PublishSlackbotSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<PublishSlackbotSkillRequest>,
+  input: __S(1080, __c135, 0) as any as S.Schema<PublishSlackbotSkillRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PublishSlackbotSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4552,7 +4651,7 @@ export const removeAppsPermissions: API.OperationMethod<
   RemoveAppsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1048, __c131, 0) as any as S.Schema<RemoveAppsPermissionsRequest>,
+  input: __S(1088, __c136, 0) as any as S.Schema<RemoveAppsPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveAppsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4570,8 +4669,8 @@ export const removeAssignments: API.OperationMethod<
   RemoveAssignmentsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c132, 0) as any as S.Schema<RemoveAssignmentsRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<RemoveAssignmentsResponse>,
+  input: __S(1096, __c137, 0) as any as S.Schema<RemoveAssignmentsRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<RemoveAssignmentsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4588,8 +4687,8 @@ export const removeChannels: API.OperationMethod<
   RemoveChannelsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<RemoveChannelsRequest>,
-  output: __S(504, __c63, 0) as any as S.Schema<RemoveChannelsResponse>,
+  input: __S(1128, __c141, 0) as any as S.Schema<RemoveChannelsRequest>,
+  output: __S(528, __c66, 0) as any as S.Schema<RemoveChannelsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4606,7 +4705,7 @@ export const removeCustomRetention: API.OperationMethod<
   RemoveCustomRetentionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<RemoveCustomRetentionRequest>,
+  input: __S(1136, __c142, 0) as any as S.Schema<RemoveCustomRetentionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveCustomRetentionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4624,7 +4723,7 @@ export const removeEmoji: API.OperationMethod<
   RemoveEmojiError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1112, __c139, 0) as any as S.Schema<RemoveEmojiRequest>,
+  input: __S(1144, __c143, 0) as any as S.Schema<RemoveEmojiRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveEmojiResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4635,15 +4734,15 @@ export const removeEmoji: API.OperationMethod<
 }));
 
 export type RemoveEntitiesError = SlackOpError;
-/** Remove specified entities from a specified authentication policy. Required scopes -- user: `admin.users:write` Rate limit tier: 4 Method-specific errors (the `error` slug on the SlackError): - `entity_not_found` -- At least one `entity_id` was not found - `feature_not_enabled` -- This method is only available to Enterprise customers. - `internal_error` -- There was an internal error processing this request--please retry. - `invalid_arguments` -- Required arguments either were not provided or contain invalid values. - `invalid_auth` -- The provided token doesn't have access to this endpoint. - `not_an_admin` -- This method is only accessible by Org Owners and Admins. - `policy_not_found` -- The `policy_name` could not be found. - `ratelimited` -- The rate limit for this endpoint has been reached. See https://docs.slack.dev/reference/methods/admin.auth.policy.removeEntities */
+/** Remove specified entities from a specified authentication policy. Required scopes -- user: `admin.users:write` Rate limit tier: 4 Method-specific errors (the `error` slug on the SlackError): - `entity_not_found` -- At least one `entity_id` was not found - `feature_not_enabled` -- This method is only available to Enterprise customers. - `internal_error` -- There was an internal error processing this request--please retry. - `invalid_arguments` -- Required arguments either were not provided or contain invalid values. Org Owners and the Primary Owner can't be removed from the `email_password` policy, so a call that includes any of them in `entity_ids` fails. Remove them from `entity_ids` and try again. - `invalid_auth` -- The provided token doesn't have access to this endpoint. - `not_an_admin` -- This method is only accessible by Org Owners and Admins. - `policy_not_found` -- The `policy_name` could not be found. - `ratelimited` -- The rate limit for this endpoint has been reached. - `no_perms` -- One or more of the users in `entity_ids` has a higher role than the calling user, so nothing was removed. Remove those users from `entity_ids`, or make the call as a user whose role is the same as or higher than theirs. See https://docs.slack.dev/reference/methods/admin.auth.policy.removeEntities */
 export const removeEntities: API.OperationMethod<
   RemoveEntitiesRequest,
   RemoveEntitiesResponse,
   RemoveEntitiesError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c140, 0) as any as S.Schema<RemoveEntitiesRequest>,
-  output: __S(376, __c47, 0) as any as S.Schema<RemoveEntitiesResponse>,
+  input: __S(1152, __c144, 0) as any as S.Schema<RemoveEntitiesRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<RemoveEntitiesResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4660,7 +4759,7 @@ export const removeGroup: API.OperationMethod<
   RemoveGroupError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c141, 0) as any as S.Schema<RemoveGroupRequest>,
+  input: __S(1160, __c145, 0) as any as S.Schema<RemoveGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveGroupResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4678,7 +4777,7 @@ export const removeTeams: API.OperationMethod<
   RemoveTeamsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<RemoveTeamsRequest>,
+  input: __S(1168, __c146, 0) as any as S.Schema<RemoveTeamsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveTeamsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4696,7 +4795,7 @@ export const removeUser: API.OperationMethod<
   RemoveUserError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<RemoveUserRequest>,
+  input: __S(1176, __c147, 0) as any as S.Schema<RemoveUserRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveUserResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4707,14 +4806,14 @@ export const removeUser: API.OperationMethod<
 }));
 
 export type RemoveUsersError = SlackOpError;
-/** Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup, or the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `invalid_users` -- One or more users provided can not be removed from the usergroup. - `user_not_found` -- One or more users provided are invalid or are not a member of the organization. See https://docs.slack.dev/reference/methods/admin.usergroups.removeUsers */
+/** Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup; the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM; or the usergroup is @admins or @owners, whose members follow workspace roles. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `invalid_users` -- One or more users provided can not be removed from the usergroup. - `user_not_found` -- One or more users provided are invalid or are not a member of the organization. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.removeUsers */
 export const removeUsers: API.OperationMethod<
   RemoveUsersRequest,
   RemoveUsersResponse,
   RemoveUsersError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c144, 0) as any as S.Schema<RemoveUsersRequest>,
+  input: __S(1184, __c148, 0) as any as S.Schema<RemoveUsersRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveUsersResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4732,7 +4831,7 @@ export const removeWorkflowsCollaborator: API.OperationMethod<
   RemoveWorkflowsCollaboratorError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1160, __c145, 0) as any as S.Schema<RemoveWorkflowsCollaboratorRequest>,
+  input: __S(1192, __c149, 0) as any as S.Schema<RemoveWorkflowsCollaboratorRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RemoveWorkflowsCollaboratorResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4750,7 +4849,7 @@ export const renameConversation: API.OperationMethod<
   RenameConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c146, 0) as any as S.Schema<RenameConversationRequest>,
+  input: __S(1200, __c150, 0) as any as S.Schema<RenameConversationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RenameConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4768,7 +4867,7 @@ export const renameEmoji: API.OperationMethod<
   RenameEmojiError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c147, 0) as any as S.Schema<RenameEmojiRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<RenameEmojiRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RenameEmojiResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4786,7 +4885,7 @@ export const resetBulk: API.OperationMethod<
   ResetBulkError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<ResetBulkRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<ResetBulkRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ResetBulkResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4804,7 +4903,7 @@ export const resetUsersSession: API.OperationMethod<
   ResetUsersSessionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ResetUsersSessionRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<ResetUsersSessionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ResetUsersSessionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4822,8 +4921,8 @@ export const resumeUsersAccess: API.OperationMethod<
   ResumeUsersAccessError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ResumeUsersAccessRequest>,
-  output: __S(1032, __c129, 0) as any as S.Schema<ResumeUsersAccessResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ResumeUsersAccessRequest>,
+  output: __S(1072, __c134, 0) as any as S.Schema<ResumeUsersAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4842,8 +4941,8 @@ export const searchConversation: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<SearchConversationRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<SearchConversationResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<SearchConversationRequest>,
+    output: __S(73, __c9, 1) as any as S.Schema<SearchConversationResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4871,8 +4970,8 @@ export const searchWorkflow: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<SearchWorkflowRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<SearchWorkflowResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<SearchWorkflowRequest>,
+    output: __S(81, __c10, 1) as any as S.Schema<SearchWorkflowResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -4898,7 +4997,7 @@ export const setAdmin: API.OperationMethod<
   SetAdminError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<SetAdminRequest>,
+  input: __S(88, __c11, 0) as any as S.Schema<SetAdminRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetAdminResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4916,7 +5015,7 @@ export const setAppsConfig: API.OperationMethod<
   SetAppsConfigError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c10, 1) as any as S.Schema<SetAppsConfigRequest>,
+  input: __S(97, __c12, 1) as any as S.Schema<SetAppsConfigRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetAppsConfigResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4934,7 +5033,7 @@ export const setAppsMcpServersPermissions: API.OperationMethod<
   SetAppsMcpServersPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<SetAppsMcpServersPermissionsRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<SetAppsMcpServersPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetAppsMcpServersPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4952,7 +5051,7 @@ export const setAppsPermissions: API.OperationMethod<
   SetAppsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<SetAppsPermissionsRequest>,
+  input: __S(112, __c14, 0) as any as S.Schema<SetAppsPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetAppsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -4970,8 +5069,8 @@ export const setAutoEnabled: API.OperationMethod<
   SetAutoEnabledError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<SetAutoEnabledRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<SetAutoEnabledResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<SetAutoEnabledRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<SetAutoEnabledResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -4988,7 +5087,7 @@ export const setConversationPrefs: API.OperationMethod<
   SetConversationPrefsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<SetConversationPrefsRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<SetConversationPrefsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetConversationPrefsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5006,7 +5105,7 @@ export const setCustomRetention: API.OperationMethod<
   SetCustomRetentionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<SetCustomRetentionRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<SetCustomRetentionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetCustomRetentionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5024,7 +5123,7 @@ export const setDefaultChannels: API.OperationMethod<
   SetDefaultChannelsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<SetDefaultChannelsRequest>,
+  input: __S(160, __c20, 0) as any as S.Schema<SetDefaultChannelsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetDefaultChannelsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5042,7 +5141,7 @@ export const setDescription: API.OperationMethod<
   SetDescriptionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<SetDescriptionRequest>,
+  input: __S(168, __c21, 0) as any as S.Schema<SetDescriptionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetDescriptionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5060,7 +5159,7 @@ export const setDiscoverability: API.OperationMethod<
   SetDiscoverabilityError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<SetDiscoverabilityRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<SetDiscoverabilityRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetDiscoverabilityResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5078,7 +5177,7 @@ export const setExpiration: API.OperationMethod<
   SetExpirationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<SetExpirationRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<SetExpirationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetExpirationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5096,7 +5195,7 @@ export const setFunctionsPermissions: API.OperationMethod<
   SetFunctionsPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(170, __c21, 2) as any as S.Schema<SetFunctionsPermissionsRequest>,
+  input: __S(194, __c24, 2) as any as S.Schema<SetFunctionsPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetFunctionsPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5114,7 +5213,7 @@ export const setIcon: API.OperationMethod<
   SetIconError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<SetIconRequest>,
+  input: __S(200, __c25, 0) as any as S.Schema<SetIconRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetIconResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5132,7 +5231,7 @@ export const setName: API.OperationMethod<
   SetNameError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<SetNameRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<SetNameRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetNameResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5150,7 +5249,7 @@ export const setOwner: API.OperationMethod<
   SetOwnerError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<SetOwnerRequest>,
+  input: __S(224, __c28, 0) as any as S.Schema<SetOwnerRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetOwnerResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5168,7 +5267,7 @@ export const setRegular: API.OperationMethod<
   SetRegularError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<SetRegularRequest>,
+  input: __S(232, __c29, 0) as any as S.Schema<SetRegularRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetRegularResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5186,7 +5285,7 @@ export const setSettings: API.OperationMethod<
   SetSettingsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<SetSettingsRequest>,
+  input: __S(240, __c30, 0) as any as S.Schema<SetSettingsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetSettingsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5197,15 +5296,15 @@ export const setSettings: API.OperationMethod<
 }));
 
 export type SetTeamsError = SlackOpError;
-/** Set the workspaces in an Enterprise org that connect to a public or private channel. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `cannot_add_legacy_disconnected_channel_to_workspaces` -- Cannot add legacy disconnected channel to workspaces - `cannot_move_local_channel` -- This API cannot be used to move a local channel from one workspace to another. - `channel_cannot_be_unshared` -- Channel cannot be unshared from this workspace. - `channel_not_found` -- The channel wasn't found or isn't shared to this workspace. - `channel_type_not_supported` -- The requested `channel_id` is not a supported type of channel. - `could_not_set_teams_for_channel` -- The requested `channel_id` has not been shared with the target workspace. - `default_org_wide_channel` -- Default org wide channel cannot be unshared from a workspace. - `externally_shared_or_disconnected_channel` -- The channel is or was externally shared. - `invalid_channel_id` -- `channel_id` was invalid. - `invalid_target_team` -- Target workspace is invalid. - `managed_channel_not_supported` -- Cannot unshare a managed channel - `name_taken` -- The proposed new name for the channel is already in use within your organization. - `not_allowed_for_grid_workspace` -- Slack Connect is not allowed for this Enterprise org workspace - `not_enabled` -- The API endpoint is not enabled for your team. - `restricted_action` -- The caller of this API is not allowed to perform this operation. - `too_many_target_teams` -- Too many `target_team_ids` were provided. - `unsupported_arguments` -- The provided method arguments are not supported. - `insufficient_permissions_to_share_channel` -- The authenticated user isn't an org admin or owner and tried to add or remove an unlisted workspace that isn't visible to them. Ask an org admin or owner with permission to manage the channel to make this change. See https://docs.slack.dev/reference/methods/admin.conversations.setTeams */
+/** Set the workspaces in an Enterprise org that connect to a public or private channel. Required scopes -- user: `admin.conversations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `cannot_add_legacy_disconnected_channel_to_workspaces` -- Cannot add legacy disconnected channel to workspaces - `cannot_move_local_channel` -- This API cannot be used to move a local channel from one workspace to another. - `channel_cannot_be_unshared` -- Channel cannot be unshared from this workspace. - `channel_conversion_in_progress` -- The channel has a conversion in progress, so its workspaces can't be changed yet. Try again later, and contact Slack support if the error persists. - `channel_not_found` -- The channel wasn't found or isn't shared to this workspace. - `channel_type_not_supported` -- The requested `channel_id` is not a supported type of channel. - `could_not_set_teams_for_channel` -- The requested `channel_id` has not been shared with the target workspace. - `default_org_wide_channel` -- Default org wide channel cannot be unshared from a workspace. - `externally_shared_or_disconnected_channel` -- The channel is or was externally shared. - `invalid_channel_id` -- `channel_id` was invalid. - `invalid_target_team` -- Target workspace is invalid. - `managed_channel_not_supported` -- Cannot unshare a managed channel - `name_taken` -- The proposed new name for the channel is already in use within your organization. - `not_allowed_for_grid_workspace` -- Slack Connect is not allowed for this Enterprise org workspace - `not_enabled` -- The API endpoint is not enabled for your team. - `restricted_action` -- The caller of this API is not allowed to perform this operation. - `too_many_target_teams` -- Too many `target_team_ids` were provided. - `unsupported_arguments` -- The provided method arguments are not supported. - `insufficient_permissions_to_share_channel` -- The authenticated user isn't an org admin or owner and tried to add or remove an unlisted workspace that isn't visible to them. Ask an org admin or owner with permission to manage the channel to make this change. See https://docs.slack.dev/reference/methods/admin.conversations.setTeams */
 export const setTeams: API.OperationMethod<
   SetTeamsRequest,
   SetTeamsResponse,
   SetTeamsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<SetTeamsRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<SetTeamsResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<SetTeamsRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<SetTeamsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -5222,7 +5321,7 @@ export const setWorkflowsTriggersTypesPermissions: API.OperationMethod<
   SetWorkflowsTriggersTypesPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(233, __c29, 1) as any as S.Schema<SetWorkflowsTriggersTypesPermissionsRequest>,
+  input: __S(257, __c32, 1) as any as S.Schema<SetWorkflowsTriggersTypesPermissionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SetWorkflowsTriggersTypesPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5240,8 +5339,8 @@ export const teamsSettingsInfo: API.OperationMethod<
   TeamsSettingsInfoError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<TeamsSettingsInfoRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<TeamsSettingsInfoResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<TeamsSettingsInfoRequest>,
+  output: __S(266, __c33, 2) as any as S.Schema<TeamsSettingsInfoResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -5258,7 +5357,7 @@ export const unarchiveConversation: API.OperationMethod<
   UnarchiveConversationError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<UnarchiveConversationRequest>,
+  input: __S(272, __c34, 0) as any as S.Schema<UnarchiveConversationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnarchiveConversationResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5276,7 +5375,7 @@ export const uninstallApp: API.OperationMethod<
   UninstallAppError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<UninstallAppRequest>,
+  input: __S(280, __c35, 0) as any as S.Schema<UninstallAppRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UninstallAppResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5294,7 +5393,7 @@ export const unlinkObjects: API.OperationMethod<
   UnlinkObjectsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<UnlinkObjectsRequest>,
+  input: __S(288, __c36, 0) as any as S.Schema<UnlinkObjectsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnlinkObjectsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5312,7 +5411,7 @@ export const unpublishSlackbotSkill: API.OperationMethod<
   UnpublishSlackbotSkillError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<UnpublishSlackbotSkillRequest>,
+  input: __S(296, __c37, 0) as any as S.Schema<UnpublishSlackbotSkillRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnpublishSlackbotSkillResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5330,7 +5429,7 @@ export const unpublishWorkflow: API.OperationMethod<
   UnpublishWorkflowError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<UnpublishWorkflowRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<UnpublishWorkflowRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnpublishWorkflowResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5348,8 +5447,8 @@ export const updateBarrier: API.OperationMethod<
   UpdateBarrierError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<UpdateBarrierRequest>,
-  output: __S(536, __c67, 0) as any as S.Schema<UpdateBarrierResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<UpdateBarrierRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<UpdateBarrierResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -5366,7 +5465,7 @@ export const updateItem: API.OperationMethod<
   UpdateItemError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<UpdateItemRequest>,
+  input: __S(328, __c41, 0) as any as S.Schema<UpdateItemRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UpdateItemResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
@@ -5377,15 +5476,15 @@ export const updateItem: API.OperationMethod<
 }));
 
 export type UpdateUsergroupError = SlackOpError;
-/** Update one or more properties of an existing organizational usergroup. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup, or the usergroup is managed by an identity provider (IdP) and its name cannot be changed through this API. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `name_already_exists` -- The name specified is used by another usergroup and cannot be updated. - `handle_already_exists` -- The handle specified is used by another usergroup or entity and cannot be updated. - `empty_name` -- The name specified is empty once invalid characters are removed. - `name_too_long` -- The name specified is longer than 100 characters. - `forbidden_name` -- The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used). - `handle_too_long` -- The handle specified is longer than 100 characters. - `forbidden_handle` -- The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used). - `bad_handle` -- The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen. - `description_too_long` -- The description specified is longer than 140 characters. - `visible_group_needs_handle` -- Tried to set the group to visible but did not provide a handle. - `too_many_usergroup_members_to_make_visible` -- Tried to set the group to visible but the group has too many members - `user_channel_limit_exceeded` -- Adding these channels would cause one or more members to exceed their channel limit. - `cannot_modify_pref_after_creation` -- This preference can only be set when the group is created and cannot be changed afterward. See https://docs.slack.dev/reference/methods/admin.usergroups.update */
+/** Update one or more properties of an existing organizational usergroup. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup; the usergroup is managed by an identity provider (IdP), so its name cannot be changed through this API; the request tried to rename @admins or @owners; or the request tried to hide a usergroup on an Enterprise+ workspace. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `name_already_exists` -- The name specified is used by another usergroup and cannot be updated. - `handle_already_exists` -- The handle specified is used by another usergroup or entity and cannot be updated. - `empty_name` -- The name specified is empty once invalid characters are removed. - `name_too_long` -- The name specified is longer than 100 characters. - `forbidden_name` -- The name specified is not allowed (reserved names such as `team admins` or `team owners` cannot be used). - `handle_too_long` -- The handle specified is longer than 100 characters. - `forbidden_handle` -- The handle specified is not allowed (reserved handles such as `admins` or `owners` cannot be used). - `bad_handle` -- The handle specified is not valid. Handles must be lowercase, may only contain letters, numbers, periods, hyphens and underscores (no spaces, accented letters or other punctuation), and must start with a letter, number or hyphen. - `description_too_long` -- The description specified is longer than 140 characters. - `visible_group_needs_handle` -- Tried to set the group to visible but did not provide a handle. - `too_many_usergroup_members_to_make_visible` -- Tried to set the group to visible but the group has too many members - `user_channel_limit_exceeded` -- Adding these channels would cause one or more members to exceed their channel limit. - `cannot_modify_pref_after_creation` -- This preference can only be set when the group is created and cannot be changed afterward. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.update */
 export const updateUsergroup: API.OperationMethod<
   UpdateUsergroupRequest,
   UpdateUsergroupResponse,
   UpdateUsergroupError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<UpdateUsergroupRequest>,
-  output: __S(313, __c39, 1) as any as S.Schema<UpdateUsergroupResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<UpdateUsergroupRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<UpdateUsergroupResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -5395,15 +5494,15 @@ export const updateUsergroup: API.OperationMethod<
 }));
 
 export type UploadUsersError = SlackOpError;
-/** Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup, or the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM. - `not_an_enterprise` -- The token passed in does not belong to an Enterprise organization. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `no_valid_users` -- There were no valid users provided in the csv. - `unable_to_parse_csv` -- Could not parse the uploaded csv. - `member_count_would_exceed_visible_limit` -- The usergroup is visible and the member count would exceed the limit. - `cannot_modify_role_admin` -- The user does not have permission to modify the roles admin role. - `subteam_limit_exceeded` -- A csv upload can only contain at most 15k users. See https://docs.slack.dev/reference/methods/admin.usergroups.uploadUsers */
+/** Add members to an existing organizational usergroup in bulk via CSV upload. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access. Required scopes -- user: `admin.usergroups:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_enabled` -- The Admin APIs feature is not enabled for this workspace. - `invalid_auth` -- The workspace specified is not part of this organization. - `restricted_action` -- The calling user cannot modify the specified usergroup; the usergroup's membership is managed by an identity provider (IdP) and can only be changed through SCIM; or the usergroup is @admins or @owners, whose members follow workspace roles. - `not_an_enterprise` -- The workspace is not an Enterprise organization, or an Enterprise+ workspace with Admin API access. - `invalid_usergroup` -- A usergroup with the specified ID does not exist. - `no_valid_users` -- There were no valid users provided in the csv. - `unable_to_parse_csv` -- Could not parse the uploaded csv. - `member_count_would_exceed_visible_limit` -- The usergroup is visible and the member count would exceed the limit. - `cannot_modify_role_admin` -- The user does not have permission to modify the roles admin role. - `subteam_limit_exceeded` -- A csv upload can only contain at most 15k users. - `not_an_admin` -- This method is only accessible by admins and owners of an Enterprise+ workspace. - `two_factor_setup_required` -- Two factor authentication needs to be set up. See https://docs.slack.dev/reference/methods/admin.usergroups.uploadUsers */
 export const uploadUsers: API.OperationMethod<
   UploadUsersRequest,
   UploadUsersResponse,
   UploadUsersError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<UploadUsersRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<UploadUsersResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<UploadUsersRequest>,
+  output: __S(345, __c43, 1) as any as S.Schema<UploadUsersResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -5458,26 +5557,49 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include_deactivated_since: S.optional(S.String.pipe(T.Query())),
           team_id: S.optional(S.String.pipe(T.Query())),
-          member_types: S.optional(__S(1096, __c137, 0).pipe(T.Query())),
+          privacy: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.members.metadata", code: 200 })),
-      ).annotate({ identifier: "AnalyticsMembersMetadataRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.channels.metadata", code: 200 })),
+      ).annotate({ identifier: "AnalyticsChannelsMetadataRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          members: S.Unknown,
+          date: S.String,
+          channels: S.Unknown,
           total_count: S.Number,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
-      ).annotate({ identifier: "AnalyticsMembersMetadataResponse" });
+      ).annotate({ identifier: "AnalyticsChannelsMetadataResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Query()),
+          new_name: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.emoji.rename", code: 200 })),
+      ).annotate({ identifier: "RenameEmojiRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_ids: __S(24, __c3, 0),
+          mobile_only: S.optional(S.Boolean),
+          web_only: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.users.session.resetBulk", code: 200 })),
+      ).annotate({ identifier: "ResetBulkRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5489,7 +5611,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ResetUsersSessionRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5500,7 +5622,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ResumeUsersAccessRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5524,12 +5646,12 @@ function __c7(j: number): any {
           next_cursor: S.String,
           total_count: S.Number,
           error: S.optional(S.String),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "SearchConversationResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5554,14 +5676,14 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          workflows: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          workflows: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
           total_found: S.Number,
         }),
       ).annotate({ identifier: "SearchWorkflowResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5572,7 +5694,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SetAdminRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5587,12 +5709,12 @@ function __c10(j: number): any {
           app_id: S.String,
           workflow_auth_strategy: S.optional(S.String),
           rich_link_preview_type: S.optional(S.String),
-          domain_restrictions: S.optional(__S(80, __c10, 0)),
+          domain_restrictions: S.optional(__S(96, __c12, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/admin.apps.config.set", code: 200 })),
       ).annotate({ identifier: "SetAppsConfigRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5608,7 +5730,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "SetAppsMcpServersPermissionsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5623,7 +5745,39 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SetAppsPermissionsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String.pipe(T.Query())),
+          team_id: S.optional(S.String.pipe(T.Query())),
+          member_types: S.optional(__S(128, __c16, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(24, __c3, 0).pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.members.activity", code: 200 })),
+      ).annotate({ identifier: "AnalyticsMembersActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          date: S.String,
+          available_date_range: __S(1120, __c140, 0),
+          members: S.Unknown,
+          total_count: S.Number,
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsMembersActivityResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5646,7 +5800,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SetAutoEnabledResponse" });
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5659,29 +5813,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SetConversationPrefsRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel: S.String.pipe(T.Query()),
-          oldest_ts: S.optional(S.String.pipe(T.Query())),
-          latest_ts: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.messages.activity", code: 200 })),
-      ).annotate({ identifier: "AnalyticsMessagesActivityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          message_activities: S.Unknown,
-        }),
-      ).annotate({ identifier: "AnalyticsMessagesActivityResponse" });
-  }
-}
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5694,7 +5826,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "SetCustomRetentionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5707,7 +5839,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SetDefaultChannelsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5718,7 +5850,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SetDescriptionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5731,7 +5863,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SetDiscoverabilityRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5743,7 +5875,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SetExpirationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5754,19 +5886,19 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "SetFunctionsPermissionsRequestPermissionsItem" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           function_id: S.String,
           visibility: S.optional(S.String),
           user_ids: S.optional(__S(24, __c3, 0)),
-          permissions: S.optional(__S(169, __c21, 1)),
+          permissions: S.optional(__S(193, __c24, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/admin.functions.permissions.set", code: 200 })),
       ).annotate({ identifier: "SetFunctionsPermissionsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5777,7 +5909,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SetIconRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5788,7 +5920,31 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SetNameRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          include_deactivated_since: S.optional(S.String.pipe(T.Query())),
+          team_id: S.optional(S.String.pipe(T.Query())),
+          member_types: S.optional(__S(128, __c16, 0).pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.members.metadata", code: 200 })),
+      ).annotate({ identifier: "AnalyticsMembersMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          members: S.Unknown,
+          total_count: S.Number,
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsMembersMetadataResponse" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5799,7 +5955,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "SetOwnerRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5810,75 +5966,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "SetRegularRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel: S.String.pipe(T.Query()),
-          oldest_ts: S.optional(S.String.pipe(T.Query())),
-          latest_ts: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.messages.metadata", code: 200 })),
-      ).annotate({ identifier: "AnalyticsMessagesMetadataRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItemReactionsItem" });
-    case 2:
-      return S.Array(__S(209, __c26, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          created: S.Number,
-          timestamp: S.Number,
-          mimetype: S.optional(S.String),
-          filetype: S.optional(S.String),
-          subtype: S.optional(S.String),
-          pretty_type: S.optional(S.String),
-          is_external: S.optional(S.Boolean),
-          external_type: S.optional(S.String),
-          is_public: S.optional(S.Boolean),
-          public_url_shared: S.optional(S.Boolean),
-          display_as_bot: S.optional(S.Boolean),
-          duration_ms: S.optional(S.Number),
-          media_display_type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItemFilesItem" });
-    case 4:
-      return S.Array(__S(211, __c26, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.optional(S.String),
-          type: S.String,
-          subtype: S.optional(S.String),
-          ts: S.String,
-          thread_ts: S.optional(S.String),
-          display_as_bot: S.optional(S.Boolean),
-          client_msg_id: S.optional(S.String),
-          text_character_count: S.optional(S.Number),
-          reactions: S.optional(__S(210, __c26, 2)),
-          files: S.optional(__S(212, __c26, 4)),
-        }),
-      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItem" });
-    case 6:
-      return S.Array(__S(213, __c26, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          messages: __S(214, __c26, 6),
-        }),
-      ).annotate({ identifier: "AnalyticsMessagesMetadataResponse" });
-  }
-}
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5890,7 +5978,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "SetSettingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5910,12 +5998,12 @@ function __c28(j: number): any {
       ).annotate({ identifier: "SetTeamsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(856, __c107, 0)),
+          permissions: S.optional(__S(896, __c112, 0)),
         }),
       ).annotate({ identifier: "SetWorkflowsTriggersTypesPermissionsRequestPermissions" });
     case 1:
@@ -5924,7 +6012,7 @@ function __c29(j: number): any {
           id: S.String,
           visibility: S.optional(S.String),
           user_ids: S.optional(__S(24, __c3, 0)),
-          permissions: S.optional(__S(232, __c29, 0)),
+          permissions: S.optional(__S(256, __c32, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5935,7 +6023,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "SetWorkflowsTriggersTypesPermissionsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5953,19 +6041,19 @@ function __c30(j: number): any {
           icon: S.optional(S.Unknown),
           enterprise_id: S.optional(S.String),
           enterprise_name: S.optional(S.String),
-          default_channels: S.optional(__S(760, __c95, 0)),
+          default_channels: S.optional(__S(800, __c100, 0)),
         }),
       ).annotate({ identifier: "TeamsSettingsInfoResponseTeam" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          team: __S(241, __c30, 1),
+          team: __S(265, __c33, 1),
         }),
       ).annotate({ identifier: "TeamsSettingsInfoResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5975,7 +6063,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UnarchiveConversationRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5987,7 +6075,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UninstallAppRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5998,7 +6086,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "UnlinkObjectsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6008,7 +6096,29 @@ function __c34(j: number): any {
       ).annotate({ identifier: "UnpublishSlackbotSkillRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel: S.String.pipe(T.Query()),
+          oldest_ts: S.optional(S.String.pipe(T.Query())),
+          latest_ts: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.messages.activity", code: 200 })),
+      ).annotate({ identifier: "AnalyticsMessagesActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          message_activities: S.Unknown,
+        }),
+      ).annotate({ identifier: "AnalyticsMessagesActivityResponse" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6018,7 +6128,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "UnpublishWorkflowRequest" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6026,7 +6136,7 @@ function __c36(j: number): any {
           barrier_id: S.String,
           primary_usergroup_id: S.String,
           barriered_from_usergroup_ids: __S(24, __c3, 0),
-          restricted_subjects: __S(1096, __c137, 0),
+          restricted_subjects: __S(128, __c16, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6038,66 +6148,20 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UpdateBarrierRequest" });
   }
 }
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.slackbot.skills", code: 200 })),
-      ).annotate({ identifier: "AnalyticsSlackbotSkillsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.String),
-          use_count: S.Number,
-          added_count: S.Number,
-          shared_count: S.Number,
-        }),
-      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponseSkillUsageItemSkillsItem" });
-    case 2:
-      return S.Array(__S(297, __c37, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.String,
-          enterprise_id: S.String,
-          user_id: S.String,
-          email_address: S.optional(S.String),
-          skills: __S(298, __c37, 2),
-        }),
-      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponseSkillUsageItem" });
-    case 4:
-      return S.Array(__S(299, __c37, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          date: S.optional(S.String),
-          available_date_range: S.optional(__S(1104, __c138, 0)),
-          skill_usage: __S(300, __c37, 4),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-        }),
-      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponse" });
-  }
-}
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           trusted_cidr: S.optional(__S(24, __c3, 0)),
-          trusted_asns: S.optional(__S(680, __c85, 0)),
+          trusted_asns: S.optional(__S(728, __c91, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/admin.audit.anomaly.allow.updateItem", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateItemRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6119,7 +6183,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UpdateUsergroupResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6133,12 +6197,126 @@ function __c40(j: number): any {
         S.Struct({
           ok: S.Boolean,
           successful_user_count: S.Number,
-          invalid_users: S.optional(__S(897, __c112, 1)),
+          invalid_users: S.optional(__S(921, __c115, 1)),
         }),
       ).annotate({ identifier: "UploadUsersResponse" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel: S.String.pipe(T.Query()),
+          oldest_ts: S.optional(S.String.pipe(T.Query())),
+          latest_ts: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.messages.metadata", code: 200 })),
+      ).annotate({ identifier: "AnalyticsMessagesMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItemReactionsItem" });
+    case 2:
+      return S.Array(__S(353, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          created: S.Number,
+          timestamp: S.Number,
+          mimetype: S.optional(S.String),
+          filetype: S.optional(S.String),
+          subtype: S.optional(S.String),
+          pretty_type: S.optional(S.String),
+          is_external: S.optional(S.Boolean),
+          external_type: S.optional(S.String),
+          is_public: S.optional(S.Boolean),
+          public_url_shared: S.optional(S.Boolean),
+          display_as_bot: S.optional(S.Boolean),
+          duration_ms: S.optional(S.Number),
+          media_display_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItemFilesItem" });
+    case 4:
+      return S.Array(__S(355, __c44, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.optional(S.String),
+          type: S.String,
+          subtype: S.optional(S.String),
+          ts: S.String,
+          thread_ts: S.optional(S.String),
+          display_as_bot: S.optional(S.Boolean),
+          client_msg_id: S.optional(S.String),
+          text_character_count: S.optional(S.Number),
+          reactions: S.optional(__S(354, __c44, 2)),
+          files: S.optional(__S(356, __c44, 4)),
+        }),
+      ).annotate({ identifier: "AnalyticsMessagesMetadataResponseMessagesItem" });
+    case 6:
+      return S.Array(__S(357, __c44, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          messages: __S(358, __c44, 6),
+        }),
+      ).annotate({ identifier: "AnalyticsMessagesMetadataResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.slackbot.skills", code: 200 })),
+      ).annotate({ identifier: "AnalyticsSlackbotSkillsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          use_count: S.Number,
+          added_count: S.Number,
+          shared_count: S.Number,
+        }),
+      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponseSkillUsageItemSkillsItem" });
+    case 2:
+      return S.Array(__S(361, __c45, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          enterprise_id: S.String,
+          user_id: S.String,
+          email_address: S.optional(S.String),
+          skills: __S(362, __c45, 2),
+        }),
+      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponseSkillUsageItem" });
+    case 4:
+      return S.Array(__S(363, __c45, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          date: S.optional(S.String),
+          available_date_range: S.optional(__S(1120, __c140, 0)),
+          skill_usage: __S(364, __c45, 4),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsSlackbotSkillsResponse" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6156,7 +6334,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsSlackbotToolsResponseToolUsageItemToolsItem" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(369, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6164,24 +6342,24 @@ function __c41(j: number): any {
           enterprise_id: S.String,
           user_id: S.String,
           email_address: S.optional(S.String),
-          tools: __S(330, __c41, 2),
+          tools: __S(370, __c46, 2),
         }),
       ).annotate({ identifier: "AnalyticsSlackbotToolsResponseToolUsageItem" });
     case 4:
-      return S.Array(__S(331, __c41, 3));
+      return S.Array(__S(371, __c46, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           date: S.optional(S.String),
-          available_date_range: S.optional(__S(1104, __c138, 0)),
-          tool_usage: __S(332, __c41, 4),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          available_date_range: S.optional(__S(1120, __c140, 0)),
+          tool_usage: __S(372, __c46, 4),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "AnalyticsSlackbotToolsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6197,7 +6375,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ApproveAppRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6208,7 +6386,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ApproveInviteRequestRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6221,40 +6399,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "AppsRestrictRequest" });
   }
 }
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/admin.conversations.archive", code: 200 })),
-      ).annotate({ identifier: "ArchiveConversationRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy_name: S.String,
-          entity_type: S.Unknown,
-          entity_ids: __S(24, __c3, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.auth.policy.assignEntities", code: 200 })),
-      ).annotate({ identifier: "AssignEntitiesRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          entity_total_count: S.Number,
-        }),
-      ).annotate({ identifier: "AssignEntitiesResponse" });
-  }
-}
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6266,7 +6411,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "AddAssignmentsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6277,7 +6422,40 @@ function __c49(j: number): any {
       ).annotate({ identifier: "AddAssignmentsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/admin.conversations.archive", code: 200 })),
+      ).annotate({ identifier: "ArchiveConversationRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy_name: S.String,
+          entity_type: S.Unknown,
+          entity_ids: __S(24, __c3, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.auth.policy.assignEntities", code: 200 })),
+      ).annotate({ identifier: "AssignEntitiesRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          entity_total_count: S.Number,
+        }),
+      ).annotate({ identifier: "AssignEntitiesResponse" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6291,7 +6469,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "AssignUserRequest" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6308,19 +6486,19 @@ function __c51(j: number): any {
       ).annotate({ identifier: "BulkArchiveRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           bulk_action_id: S.String,
-          not_added: __S(425, __c53, 1),
+          not_added: __S(465, __c58, 1),
         }),
       ).annotate({ identifier: "BulkArchiveResponse" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6330,10 +6508,10 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "BulkArchiveResponseNotAddedItem" });
     case 1:
-      return S.Array(__S(424, __c53, 0));
+      return S.Array(__S(464, __c58, 0));
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6350,7 +6528,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "BulkDeleteRequest" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6368,7 +6546,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "BulkMoveRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6385,7 +6563,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "BulkSetExcludeFromSlackAiRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6406,12 +6584,12 @@ function __c57(j: number): any {
         S.Struct({
           ok: S.Boolean,
           bulk_action_id: S.String,
-          not_updated: __S(425, __c53, 1),
+          not_updated: __S(465, __c58, 1),
         }),
       ).annotate({ identifier: "BulkSetPropertiesResponse" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6423,7 +6601,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CancelAppsRequestRequest" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6435,7 +6613,31 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ClearResolutionRequest" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          usergroup_id: S.String,
+          team_id: S.optional(S.String),
+          channel_ids: __S(24, __c3, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addChannels", code: 200 })),
+      ).annotate({ identifier: "AddChannelsRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          error: S.optional(S.String),
+          invalid_channels: S.optional(__S(24, __c3, 0)),
+        }),
+      ).annotate({ identifier: "AddChannelsResponse" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6445,7 +6647,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ClearSettingsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6462,42 +6664,18 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "ConversationsKickResponseFailedUserIdsItem" });
     case 2:
-      return S.Array(__S(489, __c61, 1));
+      return S.Array(__S(545, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           removed_user_ids: __S(24, __c3, 0),
-          failed_user_ids: __S(490, __c61, 2),
+          failed_user_ids: __S(546, __c68, 2),
         }),
       ).annotate({ identifier: "ConversationsKickResponse" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          usergroup_id: S.String,
-          team_id: S.optional(S.String),
-          channel_ids: __S(24, __c3, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addChannels", code: 200 })),
-      ).annotate({ identifier: "AddChannelsRequest" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          error: S.optional(S.String),
-          invalid_channels: S.optional(__S(24, __c3, 0)),
-        }),
-      ).annotate({ identifier: "AddChannelsResponse" });
-  }
-}
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6510,7 +6688,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ConvertToPrivateRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6520,14 +6698,14 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ConvertToPublicRequest" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           primary_usergroup_id: S.String,
           barriered_from_usergroup_ids: __S(24, __c3, 0),
-          restricted_subjects: __S(1096, __c137, 0),
+          restricted_subjects: __S(128, __c16, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6539,7 +6717,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateBarrierRequest" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6550,7 +6728,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateBarrierResponse" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6571,7 +6749,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateConversationResponse" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6592,7 +6770,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateForObjectsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6612,7 +6790,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateTeamResponse" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6633,7 +6811,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateUsergroupResponse" });
   }
 }
-function __c72(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6643,7 +6821,18 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeactivateUserRequest" });
   }
 }
-function __c73(j: number): any {
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Query()),
+          url: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.emoji.add", code: 200 })),
+      ).annotate({ identifier: "AddEmojiRequest" });
+  }
+}
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6660,7 +6849,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "DeleteBarrierRequest" });
   }
 }
-function __c74(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6670,18 +6859,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "DeleteConversationRequest" });
   }
 }
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Query()),
-          url: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.emoji.add", code: 200 })),
-      ).annotate({ identifier: "AddEmojiRequest" });
-  }
-}
-function __c76(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6694,7 +6872,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DisconnectSharedRequest" });
   }
 }
-function __c77(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6712,7 +6890,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ExportUsersUnsupportedVersionRequest" });
   }
 }
-function __c78(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6729,7 +6907,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "FetchUsergroupResponse" });
   }
 }
-function __c79(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6761,24 +6939,24 @@ function __c79(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          who_can_post: S.optional(__S(633, __c79, 1)),
-          can_thread: S.optional(__S(633, __c79, 1)),
-          membership_limit: S.optional(__S(634, __c79, 2)),
-          can_huddle: S.optional(__S(635, __c79, 3)),
-          enable_at_channel: S.optional(__S(635, __c79, 3)),
-          enable_at_here: S.optional(__S(635, __c79, 3)),
+          who_can_post: S.optional(__S(673, __c84, 1)),
+          can_thread: S.optional(__S(673, __c84, 1)),
+          membership_limit: S.optional(__S(674, __c84, 2)),
+          can_huddle: S.optional(__S(675, __c84, 3)),
+          enable_at_channel: S.optional(__S(675, __c84, 3)),
+          enable_at_here: S.optional(__S(675, __c84, 3)),
         }),
       ).annotate({ identifier: "GetConversationPrefsResponsePrefs" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          prefs: S.optional(__S(636, __c79, 4)),
+          prefs: S.optional(__S(676, __c84, 4)),
         }),
       ).annotate({ identifier: "GetConversationPrefsResponse" });
   }
 }
-function __c80(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6798,7 +6976,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetCustomRetentionResponse" });
   }
 }
-function __c81(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6818,19 +6996,19 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "GetEntitiesResponseEntitiesItem" });
     case 2:
-      return S.Array(__S(649, __c81, 1));
+      return S.Array(__S(689, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          entities: __S(650, __c81, 2),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          entities: __S(690, __c86, 2),
           entity_total_count: S.Number,
         }),
       ).annotate({ identifier: "GetEntitiesResponse" });
   }
 }
-function __c82(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6854,12 +7032,12 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          user: S.optional(__S(657, __c82, 1)),
+          user: S.optional(__S(697, __c87, 1)),
         }),
       ).annotate({ identifier: "GetExpirationResponse" });
   }
 }
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6875,7 +7053,21 @@ function __c83(j: number): any {
       });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          team_id: S.optional(S.String.pipe(T.Query())),
+          group_id: S.String.pipe(T.Query()),
+          channel_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/admin.conversations.restrictAccess.addGroup", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddGroupRequest" });
+  }
+}
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6888,18 +7080,18 @@ function __c84(j: number): any {
         S.Struct({
           ok: S.Boolean,
           trusted_cidr: S.optional(__S(24, __c3, 0)),
-          trusted_asns: S.optional(__S(680, __c85, 0)),
+          trusted_asns: S.optional(__S(728, __c91, 0)),
         }),
       ).annotate({ identifier: "GetItemResponse" });
   }
 }
-function __c85(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c86(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6916,32 +7108,18 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "GetSettingsResponseSessionSettingsItem" });
     case 2:
-      return S.Array(__S(689, __c86, 1));
+      return S.Array(__S(737, __c92, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          session_settings: S.optional(__S(690, __c86, 2)),
+          session_settings: S.optional(__S(738, __c92, 2)),
           no_settings_applied: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "GetSettingsResponse" });
   }
 }
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          team_id: S.optional(S.String.pipe(T.Query())),
-          group_id: S.String.pipe(T.Query()),
-          channel_id: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/admin.conversations.restrictAccess.addGroup", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddGroupRequest" });
-  }
-}
-function __c88(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6955,12 +7133,12 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "GetTeamsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6971,7 +7149,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "InvalidateUsersSessionRequest" });
   }
 }
-function __c90(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6982,7 +7160,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "InviteConversationRequest" });
   }
 }
-function __c91(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6993,7 +7171,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "InviteRequestsDenyRequest" });
   }
 }
-function __c92(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7012,7 +7190,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "InviteUserRequest" });
   }
 }
-function __c93(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7024,7 +7202,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "LinkObjectsRequest" });
   }
 }
-function __c94(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7055,19 +7233,19 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          activities: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          activities: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAppsActivitiesResponse" });
   }
 }
-function __c95(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c96(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7083,13 +7261,25 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          approved_apps: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          approved_apps: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAppsApprovedResponse" });
   }
 }
-function __c97(j: number): any {
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          usergroup_id: S.String,
+          team_ids: __S(24, __c3, 0),
+          auto_provision: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addTeams", code: 200 })),
+      ).annotate({ identifier: "AddTeamsRequest" });
+  }
+}
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7110,18 +7300,18 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "ListAppsMcpServersResponseServersItem" });
     case 2:
-      return S.Array(__S(777, __c97, 1));
+      return S.Array(__S(825, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          servers: __S(778, __c97, 2),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          servers: __S(826, __c103, 2),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAppsMcpServersResponse" });
   }
 }
-function __c98(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7135,24 +7325,12 @@ function __c98(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          servers: __S(760, __c95, 0),
+          servers: __S(800, __c100, 0),
         }),
       ).annotate({ identifier: "ListAppsMcpServersPermissionsResponse" });
   }
 }
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          usergroup_id: S.String,
-          team_ids: __S(24, __c3, 0),
-          auto_provision: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addTeams", code: 200 })),
-      ).annotate({ identifier: "AddTeamsRequest" });
-  }
-}
-function __c100(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7162,7 +7340,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "ListAppsPermissionsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7178,13 +7356,13 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          app_requests: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          app_requests: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAppsRequestsResponse" });
   }
 }
-function __c102(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7200,13 +7378,13 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          restricted_apps: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          restricted_apps: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAppsRestrictedResponse" });
   }
 }
-function __c103(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7228,19 +7406,19 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "ListAssignmentsResponseRoleAssignmentsItem" });
     case 2:
-      return S.Array(__S(825, __c103, 1));
+      return S.Array(__S(865, __c108, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           error: S.optional(S.String),
-          role_assignments: __S(826, __c103, 2),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          role_assignments: __S(866, __c108, 2),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListAssignmentsResponse" });
   }
 }
-function __c104(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7253,13 +7431,13 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          barriers: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          barriers: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListBarriersResponse" });
   }
 }
-function __c105(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7279,7 +7457,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "ListChannelsResponse" });
   }
 }
-function __c106(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7292,19 +7470,19 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          emoji: __S(856, __c107, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          emoji: __S(896, __c112, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListEmojiResponse" });
   }
 }
-function __c107(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c108(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7320,13 +7498,45 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          functions: __S(760, __c95, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          functions: __S(800, __c100, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListFunctionsResponse" });
   }
 }
-function __c109(j: number): any {
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          users: __S(24, __c3, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addUsers", code: 200 })),
+      ).annotate({ identifier: "AddUsersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          error: S.optional(S.String),
+          invalid_users: S.optional(__S(921, __c115, 1)),
+        }),
+      ).annotate({ identifier: "AddUsersResponse" });
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "AddUsersResponseInvalidUsersItem" });
+    case 1:
+      return S.Array(__S(920, __c115, 0));
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7350,7 +7560,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c110(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7364,45 +7574,13 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          invite_requests: __S(760, __c95, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          invite_requests: __S(800, __c100, 0),
         }),
       ).annotate({ identifier: "ListInviteRequestsResponse" });
   }
 }
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          users: __S(24, __c3, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.usergroups.addUsers", code: 200 })),
-      ).annotate({ identifier: "AddUsersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          error: S.optional(S.String),
-          invalid_users: S.optional(__S(897, __c112, 1)),
-        }),
-      ).annotate({ identifier: "AddUsersResponse" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "AddUsersResponseInvalidUsersItem" });
-    case 1:
-      return S.Array(__S(896, __c112, 0));
-  }
-}
-function __c113(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7416,13 +7594,13 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          approved_requests: __S(760, __c95, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          approved_requests: __S(800, __c100, 0),
         }),
       ).annotate({ identifier: "ListInviteRequestsApprovedResponse" });
   }
 }
-function __c114(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7436,13 +7614,13 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          denied_requests: __S(760, __c95, 0),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          denied_requests: __S(800, __c100, 0),
         }),
       ).annotate({ identifier: "ListInviteRequestsDeniedResponse" });
   }
 }
-function __c115(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,18 +7648,18 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "ListOriginalConnectedChannelInfoResponseChannelsItem" });
     case 2:
-      return S.Array(__S(921, __c115, 1));
+      return S.Array(__S(961, __c120, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          channels: __S(922, __c115, 2),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          channels: __S(962, __c120, 2),
         }),
       ).annotate({ identifier: "ListOriginalConnectedChannelInfoResponse" });
   }
 }
-function __c116(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7518,22 +7696,22 @@ function __c116(j: number): any {
           is_official: S.Boolean,
           usage_count: S.Unknown,
           library_count: S.Unknown,
-          auto_enabled: __S(929, __c116, 1),
+          auto_enabled: __S(969, __c121, 1),
         }),
       ).annotate({ identifier: "ListSlackbotSkillsResponseSkillsItem" });
     case 3:
-      return S.Array(__S(930, __c116, 2));
+      return S.Array(__S(970, __c121, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          skills: __S(931, __c116, 3),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          skills: __S(971, __c121, 3),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListSlackbotSkillsResponse" });
   }
 }
-function __c117(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7555,23 +7733,23 @@ function __c117(j: number): any {
           id: S.optional(S.String),
           name: S.String,
           discoverability: S.String,
-          primary_owner: __S(937, __c117, 1),
+          primary_owner: __S(977, __c122, 1),
           team_url: S.String,
         }),
       ).annotate({ identifier: "ListTeamsResponseTeamsItem" });
     case 3:
-      return S.Array(__S(938, __c117, 2));
+      return S.Array(__S(978, __c122, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          teams: __S(939, __c117, 3),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          teams: __S(979, __c122, 3),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListTeamsResponse" });
   }
 }
-function __c118(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7586,12 +7764,12 @@ function __c118(j: number): any {
         S.Struct({
           ok: S.Boolean,
           admin_ids: __S(24, __c3, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListTeamsAdminsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7606,12 +7784,12 @@ function __c119(j: number): any {
         S.Struct({
           ok: S.Boolean,
           owner_ids: __S(24, __c3, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListTeamsOwnersResponse" });
   }
 }
-function __c120(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7651,18 +7829,29 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ListUsersResponseUsersItem" });
     case 2:
-      return S.Array(__S(961, __c120, 1));
+      return S.Array(__S(1001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          users: __S(962, __c120, 2),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          users: __S(1002, __c125, 2),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c121(j: number): any {
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workflow_ids: __S(24, __c3, 0),
+          collaborator_ids: __S(24, __c3, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/admin.workflows.collaborators.add", code: 200 })),
+      ).annotate({ identifier: "AddWorkflowsCollaboratorRequest" });
+  }
+}
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7689,29 +7878,29 @@ function __c121(j: number): any {
           user_id: S.String,
           team_id: S.String,
           session_id: S.Number,
-          recent: S.optional(__S(969, __c121, 1)),
-          created: __S(969, __c121, 1),
+          recent: S.optional(__S(1017, __c127, 1)),
+          created: __S(1017, __c127, 1),
         }),
       ).annotate({ identifier: "ListUsersSessionResponseActiveSessionsItem" });
     case 3:
-      return S.Array(__S(970, __c121, 2));
+      return S.Array(__S(1018, __c127, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-          active_sessions: __S(971, __c121, 3),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+          active_sessions: __S(1019, __c127, 3),
         }),
       ).annotate({ identifier: "ListUsersSessionResponse" });
   }
 }
-function __c122(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_ids: S.optional(__S(24, __c3, 0)),
-          rich_link_preview_types: S.optional(__S(1096, __c137, 0)),
+          rich_link_preview_types: S.optional(__S(128, __c16, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/admin.apps.config.lookup", code: 200 })),
       ).annotate({ identifier: "LookupAppsConfigRequest" });
     case 1:
@@ -7724,28 +7913,17 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "LookupAppsConfigResponseConfigsItem" });
     case 2:
-      return S.Array(__S(977, __c122, 1));
+      return S.Array(__S(1025, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          configs: __S(978, __c122, 2),
+          configs: __S(1026, __c128, 2),
         }),
       ).annotate({ identifier: "LookupAppsConfigResponse" });
   }
 }
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workflow_ids: __S(24, __c3, 0),
-          collaborator_ids: __S(24, __c3, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.workflows.collaborators.add", code: 200 })),
-      ).annotate({ identifier: "AddWorkflowsCollaboratorRequest" });
-  }
-}
-function __c124(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7769,12 +7947,12 @@ function __c124(j: number): any {
         S.Struct({
           ok: S.Boolean,
           channel_ids: __S(24, __c3, 0),
-          response_metadata: S.optional(__S(1088, __c136, 0)),
+          response_metadata: S.optional(__S(1112, __c139, 0)),
         }),
       ).annotate({ identifier: "LookupConversationResponse" });
   }
 }
-function __c125(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7786,14 +7964,14 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          permissions: __S(856, __c107, 0),
-          metadata: __S(856, __c107, 0),
-          errors: __S(856, __c107, 0),
+          permissions: __S(896, __c112, 0),
+          metadata: __S(896, __c112, 0),
+          errors: __S(896, __c112, 0),
         }),
       ).annotate({ identifier: "LookupFunctionsPermissionsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7806,12 +7984,12 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          permissions: __S(856, __c107, 0),
+          permissions: __S(896, __c112, 0),
         }),
       ).annotate({ identifier: "LookupWorkflowsPermissionsResponse" });
   }
 }
-function __c127(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7829,13 +8007,13 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          permissions: __S(856, __c107, 0),
-          metadata: __S(856, __c107, 0),
+          permissions: __S(896, __c112, 0),
+          metadata: __S(896, __c112, 0),
         }),
       ).annotate({ identifier: "LookupWorkflowsTriggersTypesPermissionsResponse" });
   }
 }
-function __c128(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7846,18 +8024,18 @@ function __c128(j: number): any {
       ).annotate({ identifier: "PauseUsersAccessRequest" });
   }
 }
-function __c129(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          invalid_users: __S(897, __c112, 1),
+          invalid_users: __S(921, __c115, 1),
         }),
       ).annotate({ identifier: "PauseUsersAccessResponse" });
   }
 }
-function __c130(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7867,7 +8045,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "PublishSlackbotSkillRequest" });
   }
 }
-function __c131(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7880,7 +8058,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "RemoveAppsPermissionsRequest" });
   }
 }
-function __c132(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7892,7 +8070,54 @@ function __c132(j: number): any {
       ).annotate({ identifier: "RemoveAssignmentsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(S.String.pipe(T.Query())),
+          team_id: S.optional(S.String.pipe(T.Query())),
+          privacy: S.optional(S.String.pipe(T.Query())),
+          channel_ids: S.optional(__S(24, __c3, 0).pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.channels.activity", code: 200 })),
+      ).annotate({ identifier: "AnalyticsChannelsActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          date: S.String,
+          available_date_range: __S(1120, __c140, 0),
+          channels: S.Unknown,
+          total_count: S.Number,
+          response_metadata: S.optional(__S(1112, __c139, 0)),
+        }),
+      ).annotate({ identifier: "AnalyticsChannelsActivityResponse" });
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsChannelsActivityResponseResponseMetadata" });
+  }
+}
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          start_date: S.String,
+          end_date: S.String,
+        }),
+      ).annotate({ identifier: "AnalyticsChannelsActivityResponseAvailableDateRange" });
+  }
+}
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7903,7 +8128,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "RemoveChannelsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7915,60 +8140,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "RemoveCustomRetentionRequest" });
   }
 }
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(S.String.pipe(T.Query())),
-          team_id: S.optional(S.String.pipe(T.Query())),
-          member_types: S.optional(__S(1096, __c137, 0).pipe(T.Query())),
-          user_ids: S.optional(__S(24, __c3, 0).pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.analytics.members.activity", code: 200 })),
-      ).annotate({ identifier: "AnalyticsMembersActivityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          date: S.String,
-          available_date_range: __S(1104, __c138, 0),
-          members: S.Unknown,
-          total_count: S.Number,
-          response_metadata: S.optional(__S(1088, __c136, 0)),
-        }),
-      ).annotate({ identifier: "AnalyticsMembersActivityResponse" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnalyticsMembersActivityResponseResponseMetadata" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          start_date: S.String,
-          end_date: S.String,
-        }),
-      ).annotate({ identifier: "AnalyticsMembersActivityResponseAvailableDateRange" });
-  }
-}
-function __c139(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7978,7 +8150,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "RemoveEmojiRequest" });
   }
 }
-function __c140(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7990,7 +8162,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "RemoveEntitiesRequest" });
   }
 }
-function __c141(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8008,7 +8180,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "RemoveGroupRequest" });
   }
 }
-function __c142(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8019,7 +8191,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "RemoveTeamsRequest" });
   }
 }
-function __c143(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8030,7 +8202,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "RemoveUserRequest" });
   }
 }
-function __c144(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8041,7 +8213,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "RemoveUsersRequest" });
   }
 }
-function __c145(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8054,7 +8226,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "RemoveWorkflowsCollaboratorRequest" });
   }
 }
-function __c146(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8063,29 +8235,6 @@ function __c146(j: number): any {
           name: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/admin.conversations.rename", code: 200 })),
       ).annotate({ identifier: "RenameConversationRequest" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Query()),
-          new_name: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/admin.emoji.rename", code: 200 })),
-      ).annotate({ identifier: "RenameEmojiRequest" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_ids: __S(24, __c3, 0),
-          mobile_only: S.optional(S.Boolean),
-          web_only: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/admin.users.session.resetBulk", code: 200 })),
-      ).annotate({ identifier: "ResetBulkRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

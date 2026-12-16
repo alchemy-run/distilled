@@ -43,7 +43,7 @@ export interface ExternalClusterConnectionSpec {
   /** SASL username to use for connection to the cluster. */
   saslUsername?: string | undefined;
   /** SASL password to use for connection to the cluster. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** SASL mechanism to use for connection to the cluster. */
   saslMechanism?: string | undefined;
   /** Security protocol to use for connection to the cluster. */
@@ -71,9 +71,9 @@ export interface ConnectorConfigMirrorMakerSpec {
 }
 export interface ExternalS3StorageSpec {
   /** ID of the AWS access key. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Secret access key for the AWS access key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** S3 endpoint. */
   endpoint?: string | undefined;
   /** AWS region. Default is 'us-east-1'. */
@@ -306,7 +306,7 @@ export interface ConnectorConfigMirrorMaker {
 }
 export interface ExternalS3Storage {
   /** ID of the AWS access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** S3 endpoint. */
   endpoint: string;
   /** AWS region. Default is 'us-east-1'. */

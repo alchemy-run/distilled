@@ -1,4 +1,3 @@
-import * as Category from "@distilled.cloud/core/category";
 /**
  * GitHub OAuth token exchange -- hand-written.
  *
@@ -27,7 +26,8 @@ import * as Category from "@distilled.cloud/core/category";
  * }).pipe(Effect.catchTag("BadVerificationCode", () => restartLogin));
  * ```
  */
-import { reveal } from "@distilled.cloud/core/redacted";
+
+import * as Category from "@distilled.cloud/core/category";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -129,7 +129,7 @@ interface Endpoint {
 
 export interface ExchangeWebFlowCodeRequest extends Endpoint {
   readonly client_id: string;
-  readonly client_secret: string | Redacted.Redacted<string>;
+  readonly client_secret: Redacted.Redacted<string>;
   /** The `code` GitHub redirected back with. */
   readonly code: string;
   /** The `redirect_uri` the authorize request sent, if it sent one. */
@@ -140,8 +140,8 @@ export interface ExchangeWebFlowCodeRequest extends Endpoint {
 
 export interface RefreshUserAccessTokenRequest extends Endpoint {
   readonly client_id: string;
-  readonly client_secret: string | Redacted.Redacted<string>;
-  readonly refresh_token: string | Redacted.Redacted<string>;
+  readonly client_secret: Redacted.Redacted<string>;
+  readonly refresh_token: Redacted.Redacted<string>;
 }
 
 const optionalNumber = (value: unknown): number | undefined =>
@@ -207,7 +207,7 @@ export const exchangeWebFlowCode = (
 ): Effect.Effect<UserAccessToken, OAuthExchangeError, HttpClient.HttpClient> =>
   exchange(request, {
     client_id: request.client_id,
-    client_secret: reveal(request.client_secret),
+    client_secret: Redacted.value(request.client_secret),
     code: request.code,
     redirect_uri: request.redirect_uri,
     code_verifier: request.code_verifier,
@@ -223,7 +223,7 @@ export const refreshUserAccessToken = (
 ): Effect.Effect<UserAccessToken, OAuthExchangeError, HttpClient.HttpClient> =>
   exchange(request, {
     client_id: request.client_id,
-    client_secret: reveal(request.client_secret),
+    client_secret: Redacted.value(request.client_secret),
     grant_type: "refresh_token",
-    refresh_token: reveal(request.refresh_token),
+    refresh_token: Redacted.value(request.refresh_token),
   });

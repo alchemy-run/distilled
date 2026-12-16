@@ -36,6 +36,7 @@ class ConfigErrorOnCall extends Data.TaggedError("ConfigErrorOnCall")<{
  * SDK's own class, such as `TokenRequestFailed`).
  */
 const ON_CALL: Record<string, string> = {
+  agent37: "an Agent API call with no instance, from the call or an AgentInstance layer",
   azure: "an operation that needs a subscription, when the credentials have none",
   convex: "an API that needs a token or a deployment URL, when the credentials have none",
   daytona: "a toolbox call, when the credentials name no sandbox",

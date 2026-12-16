@@ -1,9 +1,9 @@
 {
-  "description": "Docs bug: Access group RESPONSES type `is_default` as a rule-item list with a copy-pasted 'Rules evaluated with an AND' doc, but the wire value is a boolean (the create/update REQUEST side is already a documented boolean: 'Whether this is the default group'). Retype the response member on get/create/update/list, account and zone.",
+  "description": "Access group responses type `is_default` as a rule list (`$ref: access_require`, with the copied doc 'Rules evaluated with an AND'), but the wire value is a boolean; the create/update requests already type it as a boolean ('Whether this is the default group'). Retype the response member on the account get/create/update responses and the list item (access_groups). The zone group responses carry no is_default in openapi.json.",
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroups2/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -13,7 +13,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -23,7 +23,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccountResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsGetAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -33,47 +33,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForZoneResponse/members/is_default",
-      "value": {
-        "target": "smithy.api#Boolean",
-        "traits": {
-          "smithy.api#documentation": "Whether this is the default group"
-        }
-      }
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountResponse/members/is_default",
-      "value": {
-        "target": "smithy.api#Boolean",
-        "traits": {
-          "smithy.api#documentation": "Whether this is the default group"
-        }
-      }
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneResponse/members/is_default",
-      "value": {
-        "target": "smithy.api#Boolean",
-        "traits": {
-          "smithy.api#documentation": "Whether this is the default group"
-        }
-      }
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsListForAccountResultItem/members/is_default",
-      "value": {
-        "target": "smithy.api#Boolean",
-        "traits": {
-          "smithy.api#documentation": "Whether this is the default group"
-        }
-      }
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsListForZoneResultItem/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -107,7 +119,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ValidationError | Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CloneInstanceRequestRegion = "eu01" | "eu02";
@@ -205,7 +220,7 @@ export interface CreateUserRequest {
 export interface CreateUserResponse {
   id: number;
   name: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   state: string;
 }
 export type DeleteDatabaseRequestRegion = "eu01" | "eu02";
@@ -673,7 +688,7 @@ export interface ResetUserPasswordRequest {
 }
 export interface ResetUserPasswordResponse {
   name: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   state: string;
 }
 export type UpdateDatabaseRequestRegion = "eu01" | "eu02";

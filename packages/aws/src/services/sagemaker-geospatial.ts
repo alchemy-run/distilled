@@ -625,12 +625,12 @@ export interface GetVectorEnrichmentJobOutput {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type SortOrder = string;
-export type NextToken = string | redacted.Redacted<string>;
+export type NextToken = redacted.Redacted<string>;
 export interface ListEarthObservationJobInput {
   StatusEquals?: string | undefined;
   SortOrder?: string | undefined;
   SortBy?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface ListEarthObservationJobOutputConfig {
@@ -645,10 +645,10 @@ export interface ListEarthObservationJobOutputConfig {
 export type EarthObservationJobList = ListEarthObservationJobOutputConfig[];
 export interface ListEarthObservationJobOutput {
   EarthObservationJobSummaries: ListEarthObservationJobOutputConfig[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListRasterDataCollectionsInput {
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface RasterDataCollectionMetadata {
@@ -663,7 +663,7 @@ export interface RasterDataCollectionMetadata {
 export type DataCollectionsList = RasterDataCollectionMetadata[];
 export interface ListRasterDataCollectionsOutput {
   RasterDataCollectionSummaries: RasterDataCollectionMetadata[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type Arn = string;
 export interface ListTagsForResourceRequest {
@@ -676,7 +676,7 @@ export interface ListVectorEnrichmentJobInput {
   StatusEquals?: string | undefined;
   SortOrder?: string | undefined;
   SortBy?: string | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
 }
 export interface ListVectorEnrichmentJobOutputConfig {
@@ -691,7 +691,7 @@ export interface ListVectorEnrichmentJobOutputConfig {
 export type VectorEnrichmentJobList = ListVectorEnrichmentJobOutputConfig[];
 export interface ListVectorEnrichmentJobOutput {
   VectorEnrichmentJobSummaries: ListVectorEnrichmentJobOutputConfig[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface TimeRangeFilterInput {
   StartTime: Date;
@@ -706,7 +706,7 @@ export interface RasterDataCollectionQueryWithBandFilterInput {
 export interface SearchRasterDataCollectionInput {
   Arn: string;
   RasterDataCollectionQuery: RasterDataCollectionQueryWithBandFilterInput;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface Geometry {
   Type: string;
@@ -734,7 +734,7 @@ export interface ItemSource {
 export type ItemSourceList = ItemSource[];
 export interface SearchRasterDataCollectionOutput {
   ApproximateResultCount: number;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
   Items?: ItemSource[] | undefined;
 }
 export interface RasterDataCollectionQueryInput {

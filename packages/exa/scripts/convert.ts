@@ -29,6 +29,7 @@
  * Then `finalizeConvert` applies the patches and the verbNoun names.
  * `scripts/generate.ts` compiles the models into src/services.
  */
+
 import * as path from "node:path";
 import { readModel, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

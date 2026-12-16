@@ -39,7 +39,12 @@ export class DeletionProtectionEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Deletion protection is enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The feature is not available to this organization or service: its plan does not include it, it is not enabled for the organization, or it is not set up. The message says which. */
 export class FeatureUnavailable
@@ -54,7 +59,12 @@ export class FeatureUnavailable
       { status: 403, message: { includes: "is not enabled for this organization" } },
       { status: 403, message: { includes: "early access API endpoint" } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has as many services as its plan allows (`INSTANCE_LIMIT_REACHED`). Delete a service or raise the `services-per-organization` quota, then retry. */
 export class InstanceLimitReached
@@ -65,7 +75,12 @@ export class InstanceLimitReached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "INSTANCE_LIMIT_REACHED" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The service is not idle, so it cannot be awakened. Read its state and send start or stop instead. */
 export class ServiceNotIdle
@@ -80,7 +95,9 @@ export class ServiceNotIdle
     [{ status: 400, message: { includes: "Service must be in idle state to awake" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The service is in a state that cannot be deleted (running or stopping). Stop it, wait for it to be stopped, and delete it again. */
@@ -92,7 +109,12 @@ export class ServiceNotTerminable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "can be terminated" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Cloud provider */
 export type CreateServiceRequestProvider = "aws" | "gcp" | "azure";
@@ -306,6 +328,14 @@ export type ServicePrivateEndpointIdsList = Array<string>;
 export type ServiceAvailablePrivateEndpointIdsList = Array<string>;
 /** Select fast if you want to get new ClickHouse releases as soon as they are available. You'll get new features faster, but with a higher risk of bugs. Select slow if you would like to defer releases to give yourself more time to test. This feature is only available for production services. default is the regular release channel. */
 export type ServiceReleaseChannel = "slow" | "default" | "fast";
+export interface TransparentDataEncryptionAzureKey {
+  /** URI of the Azure Key Vault that holds the key. */
+  keyVaultUri: string;
+  /** Name of the key in the Key Vault. */
+  keyName: string;
+  /** ID of the Microsoft Entra tenant that owns the Key Vault. */
+  keyTenantId: string;
+}
 /** Type of regulatory compliance for service. */
 export type ServiceComplianceType = "hipaa" | "pci";
 /** Tags associated with the service. */
@@ -433,7 +463,7 @@ export interface Service {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */
@@ -458,8 +488,15 @@ export interface Service {
   profile?: string | undefined;
   /** The ID of the Transparent Data Encryption key used for the service. This is only available if hasTransparentDataEncryption is true. */
   transparentDataEncryptionKeyId?: string | undefined;
+  transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
+  mcpEnabled?: boolean | undefined;
+  /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
+  queryEndpointsEnabled?: boolean | undefined;
+  /** The self-serve setting for SQL console JWT sign-in. When true, SQL console signs in to the service with a JWT instead of managed credentials on ClickHouse 26.4 or later. ClickHouse Cloud can also enforce JWT sign-in on a service, and then SQL console uses a JWT even when this value is false. */
+  sqlConsoleJwtAuthEnabled?: boolean | undefined;
   /** Type of regulatory compliance for service. */
   complianceType?: ServiceComplianceType | undefined;
   /** Tags associated with the service. */
@@ -474,7 +511,7 @@ export interface Service {
 export interface ServicePostResponse {
   service: Service;
   /** Password for the newly created service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateServicePrivateEndpointRequest {
   /** ID of the requested organization. */
@@ -733,13 +770,20 @@ export interface UpdateServiceRequest {
   releaseChannel?: UpdateServiceRequestReleaseChannel | (string & {}) | undefined;
   /** List of service endpoints to change */
   endpoints?: UpdateServiceRequestEndpointsList | undefined;
-  /** The id of the key to rotate */
+  /** The ID of the key to rotate to, for AWS and GCP services. For Azure services, use transparentDataEncryptionAzureKey. Sending both fields returns a 400. */
   transparentDataEncryptionKeyId?: string | undefined;
+  transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   tags?: InstanceTagsPatch | undefined;
   /** If true, the underlying infra is enabled for collecting core dumps. */
   enableCoreDumps?: boolean | undefined;
   /** When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. Changing it in either direction requires the `control-plane:service:delete` permission on the service, in addition to `control-plane:service:manage`; sending the current value changes nothing and needs no extra permission. ClickStack services can't be updated through the API; manage their deletion protection in the console. */
   deletionProtection?: boolean | undefined;
+  /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. Changing it requires the `control-plane:service:manage-mcp` permission on the service. */
+  mcpEnabled?: boolean | undefined;
+  /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. Changing it requires the `control-plane:service:manage-query-api-endpoints` permission on the service. */
+  queryEndpointsEnabled?: boolean | undefined;
+  /** The self-serve setting for SQL console JWT sign-in. When true, SQL console signs in to the service with a JWT instead of managed credentials on ClickHouse 26.4 or later. ClickHouse Cloud can also enforce JWT sign-in on a service, and then SQL console uses a JWT even when this value is false. Changing it returns 403 on services where ClickHouse Cloud already enforces JWT sign-in. */
+  sqlConsoleJwtAuthEnabled?: boolean | undefined;
 }
 export interface UpdateServicePasswordRequest {
   /** ID of the organization that owns the service. */
@@ -747,13 +791,13 @@ export interface UpdateServicePasswordRequest {
   /** ID of the service to update password. */
   serviceId: string;
   /** Optional password hash. Used to avoid password transmission over network. If not provided a new password is generated and is provided in the response. Otherwise this hash is used. Algorithm: echo -n "yourpassword" | sha256sum | tr -d '-' | xxd -r -p | base64 */
-  newPasswordHash?: string | Redacted.Redacted<string> | undefined;
+  newPasswordHash?: Redacted.Redacted<string> | undefined;
   /** Optional double SHA1 password hash for MySQL protocol. If newPasswordHash is not provided this key will be ignored and the generated password will be used. Algorithm: echo -n "yourpassword" | sha1sum | tr -d '-' | xxd -r -p | sha1sum | tr -d '-' */
-  newDoubleSha1Hash?: string | Redacted.Redacted<string> | undefined;
+  newDoubleSha1Hash?: Redacted.Redacted<string> | undefined;
 }
 export interface ServicePasswordPatchResponse {
   /** New service password. Provided only if there was no 'newPasswordHash' in the request */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Target autoscaling mode. Omit to keep the service on its current mode. "vertical" runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Switching to horizontal requires the feature to be enabled for the organization. */
 export type UpdateServiceReplicaScalingRequestAutoscalingMode = "vertical" | "horizontal";
@@ -898,7 +942,7 @@ export interface ServiceScalingPatchResponse {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */
@@ -925,8 +969,15 @@ export interface ServiceScalingPatchResponse {
   profile?: string | undefined;
   /** The ID of the Transparent Data Encryption key used for the service. This is only available if hasTransparentDataEncryption is true. */
   transparentDataEncryptionKeyId?: string | undefined;
+  transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
+  mcpEnabled?: boolean | undefined;
+  /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
+  queryEndpointsEnabled?: boolean | undefined;
+  /** The self-serve setting for SQL console JWT sign-in. When true, SQL console signs in to the service with a JWT instead of managed credentials on ClickHouse 26.4 or later. ClickHouse Cloud can also enforce JWT sign-in on a service, and then SQL console uses a JWT even when this value is false. */
+  sqlConsoleJwtAuthEnabled?: boolean | undefined;
   /** Type of regulatory compliance for service. */
   complianceType?: ServiceScalingPatchResponseComplianceType | undefined;
   /** Tags associated with the service. */
@@ -1697,9 +1748,13 @@ function __c13(j: number): any {
           releaseChannel: S.optional(S.String),
           endpoints: S.optional(__S(209, __c26, 1)),
           transparentDataEncryptionKeyId: S.optional(S.String),
+          transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           tags: S.optional(__S(106, __c13, 2)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
+          mcpEnabled: S.optional(S.Boolean),
+          queryEndpointsEnabled: S.optional(S.Boolean),
+          sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1796,13 +1851,17 @@ function __c15(j: number): any {
           hasTransparentDataEncryption: S.optional(S.Boolean),
           profile: S.optional(S.String),
           transparentDataEncryptionKeyId: S.optional(S.String),
+          transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          mcpEnabled: S.optional(S.Boolean),
+          queryEndpointsEnabled: S.optional(S.Boolean),
+          sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
           complianceType: S.optional(S.String),
           tags: S.optional(__S(195, __c24, 3)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
           scalingSchedule: S.optional(__S(180, __c22, 4)),
-          currentScaling: __S(198, __c24, 6),
+          currentScaling: __S(199, __c24, 7),
         }),
       ).annotate({ identifier: "ServiceScalingPatchResponse" });
   }
@@ -2051,6 +2110,14 @@ function __c24(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          keyVaultUri: S.String,
+          keyName: S.String,
+          keyTenantId: S.String,
+        }),
+      ).annotate({ identifier: "TransparentDataEncryptionAzureKey" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           effectiveAutoscalingMode: S.optional(S.String),
           effectiveMinReplicaMemoryGb: S.optional(S.Number),
           effectiveMaxReplicaMemoryGb: S.optional(S.Number),
@@ -2102,13 +2169,17 @@ function __c25(j: number): any {
           hasTransparentDataEncryption: S.optional(S.Boolean),
           profile: S.optional(S.String),
           transparentDataEncryptionKeyId: S.optional(S.String),
+          transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          mcpEnabled: S.optional(S.Boolean),
+          queryEndpointsEnabled: S.optional(S.Boolean),
+          sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
           complianceType: S.optional(S.String),
           tags: S.optional(__S(195, __c24, 3)),
           enableCoreDumps: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
           scalingSchedule: S.optional(__S(180, __c22, 4)),
-          currentScaling: __S(198, __c24, 6),
+          currentScaling: __S(199, __c24, 7),
         }),
       ).annotate({ identifier: "Service" });
   }

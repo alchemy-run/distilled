@@ -42,7 +42,7 @@ export interface PrometheusCreationParam {
   SubnetId: string;
   DataRetention: number;
   GrafanaUserName: string;
-  GrafanaPassword: string | Redacted.Redacted<string>;
+  GrafanaPassword: Redacted.Redacted<string>;
 }
 export interface EtcdMonitorSettings {
   PrometheusCreationParam?: PrometheusCreationParam | undefined;
@@ -52,7 +52,7 @@ export interface EtcdBackupSettings {
   BackupInterval: number | null;
   MaxBackupCount: number | null;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   CosBucketName?: string | null | undefined;
 }
 export interface EtcdAdvancedSettings {
@@ -63,6 +63,11 @@ export interface EtcdAdvancedSettings {
   CustomDomains?: string | undefined;
   CustomIPs?: string | undefined;
 }
+export interface Tag {
+  Key: string;
+  Value: string;
+}
+export type TagList = Array<Tag>;
 export interface ChargePrepaidConfig {
   Period: number;
   RenewFlag: string;
@@ -75,7 +80,12 @@ export interface CreateEtcdInstanceRequest {
   EtcdVersion: string;
   Size: number;
   Description?: string | undefined;
+  Cpu?: number | undefined;
+  Mem?: number | undefined;
+  StorageType?: string | undefined;
   AdvancedSettings?: EtcdAdvancedSettings | undefined;
+  SecurityGroupIds?: StringList | undefined;
+  Tags?: TagList | undefined;
   ChargeType?: string | undefined;
   ChargePrepaid?: ChargePrepaidConfig | undefined;
   DiskSize?: number | undefined;
@@ -91,7 +101,7 @@ export interface CreateEtcdSnapshotRequest {
   InstanceId: string;
   SnapshotName: string;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -299,7 +309,7 @@ export interface ModifyEtcdAttributeRequest {
   InstanceId: string;
   Name?: string | undefined;
   Description?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EnableAuth?: boolean | undefined;
   EnableDeleteCos?: boolean | undefined;
   SubnetIds?: StringList | undefined;
@@ -362,8 +372,8 @@ export const createEtcdInstance: API.OperationMethod<
   CreateEtcdInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<CreateEtcdInstanceRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<CreateEtcdInstanceResponse>,
+  input: __S(4, __c0, 4) as any as S.Schema<CreateEtcdInstanceRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<CreateEtcdInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -719,6 +729,15 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          Key: S.String,
+          Value: S.String,
+        }),
+      ).annotate({ identifier: "Tag" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           VpcId: S.String,
           ServiceSubnetId: S.String,
@@ -726,7 +745,12 @@ function __c0(j: number): any {
           EtcdVersion: S.String,
           Size: S.Number,
           Description: S.optional(S.String),
+          Cpu: S.optional(S.Number),
+          Mem: S.optional(S.Number),
+          StorageType: S.optional(S.String),
           AdvancedSettings: S.optional(__S(1, __c0, 1)),
+          SecurityGroupIds: S.optional(__S(24, __c3, 0)),
+          Tags: S.optional(__S(3, __c0, 3)),
           ChargeType: S.optional(S.String),
           ChargePrepaid: S.optional(__S(11, __c1, 3)),
           DiskSize: S.optional(S.Number),
@@ -736,7 +760,7 @@ function __c0(j: number): any {
           T.Action({ service: "cetcd", version: "2022-03-25", action: "CreateEtcdInstance" }),
         ),
       ).annotate({ identifier: "CreateEtcdInstanceRequest" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),

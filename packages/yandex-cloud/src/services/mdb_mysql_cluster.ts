@@ -1305,7 +1305,7 @@ export interface UserSpec {
   /** Name of the user. */
   name?: string | undefined;
   /** Password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user to access specific databases. One permission per database. When a permission for a database is set, the user will have access to the database. */
   permissions?: PermissionList | undefined;
   /** Set of global permissions to grant to the user. */
@@ -1315,7 +1315,7 @@ export interface UserSpec {
   /** User authentication plugin. */
   authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
   deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
   /** Connection Manager Connection and settings associated with user */

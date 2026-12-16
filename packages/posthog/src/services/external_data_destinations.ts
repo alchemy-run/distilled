@@ -159,7 +159,7 @@ export interface ExternalDataDestinationsConnectLinkCompleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The connect token from the connect link URL. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** Id of the integration the user saved on the connect page. */
   integration_id: number;
 }
@@ -206,7 +206,7 @@ export interface DestinationConnectLink {
   /** Full URL to share with the user. It opens the connection form for this integration kind in PostHog, so credentials never pass through the agent or the chat. */
   connect_url: string;
   /** Secret token in the link. Pass it to the connect link status endpoint to learn which integration the user saved. Only the user who asked for the link can read its status. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** When the link stops accepting a new connection. Ask for a new link after this time. */
   expires_at: string;
   /** Next steps for the agent to relay to the user. */
@@ -218,7 +218,7 @@ export interface ExternalDataDestinationsConnectLinkStatusRetrieveRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The connect_token that the connect link returned. */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
 }
 export interface ExternalDataDestinationsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

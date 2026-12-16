@@ -2180,12 +2180,12 @@ export interface DBClusterParameterGroup {
 export interface CopyDBClusterParameterGroupResult {
   DBClusterParameterGroup?: DBClusterParameterGroup | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface CopyDBClusterSnapshotMessage {
   SourceDBClusterSnapshotIdentifier?: string | undefined;
   TargetDBClusterSnapshotIdentifier?: string | undefined;
   KmsKeyId?: string | undefined;
-  PreSignedUrl?: string | redacted.Redacted<string> | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
   CopyTags?: boolean | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -2252,7 +2252,7 @@ export interface CopyDBSnapshotMessage {
   KmsKeyId?: string | undefined;
   Tags?: Tag[] | undefined;
   CopyTags?: boolean | undefined;
-  PreSignedUrl?: string | redacted.Redacted<string> | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   TargetCustomAvailabilityZone?: string | undefined;
   SnapshotTarget?: string | undefined;
@@ -2331,10 +2331,10 @@ export interface CopyOptionGroupMessage {
   TargetOptionGroupDescription?: string | undefined;
   Tags?: Tag[] | undefined;
 }
-export type PotentiallySensitiveOptionSettingValue = string | redacted.Redacted<string>;
+export type PotentiallySensitiveOptionSettingValue = redacted.Redacted<string>;
 export interface OptionSetting {
   Name?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   DefaultValue?: string | undefined;
   Description?: string | undefined;
   ApplyType?: string | undefined;
@@ -2695,7 +2695,7 @@ export interface CreateDBClusterMessage {
   EngineVersion?: string | undefined;
   Port?: number | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
@@ -2703,7 +2703,7 @@ export interface CreateDBClusterMessage {
   Tags?: Tag[] | undefined;
   StorageEncrypted?: boolean | undefined;
   KmsKeyId?: string | undefined;
-  PreSignedUrl?: string | redacted.Redacted<string> | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
   EnableIAMDatabaseAuthentication?: boolean | undefined;
   BacktrackWindow?: number | undefined;
   EnableCloudwatchLogsExports?: string[] | undefined;
@@ -2784,7 +2784,7 @@ export interface CertificateDetails {
 export interface ClusterPendingModifiedValues {
   PendingCloudwatchLogsExports?: PendingCloudwatchLogsExports | undefined;
   DBClusterIdentifier?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   IAMDatabaseAuthenticationEnabled?: boolean | undefined;
   EngineVersion?: string | undefined;
   BackupRetentionPeriod?: number | undefined;
@@ -2994,7 +2994,7 @@ export interface CreateDBClusterGroupMessage {
   Tags?: Tag[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
   AdminUsername?: string | undefined;
-  AdminUserPassword?: string | redacted.Redacted<string> | undefined;
+  AdminUserPassword?: redacted.Redacted<string> | undefined;
 }
 export type DBClusterGroupStatus =
   | "creating"
@@ -3002,6 +3002,7 @@ export type DBClusterGroupStatus =
   | "deleting"
   | "modifying"
   | "incompatible-restore"
+  | "upgrading"
   | (string & {});
 export interface DBClusterGroupPendingModifiedValues {
   EngineVersion?: string | undefined;
@@ -3126,7 +3127,7 @@ export interface CreateDBInstanceMessage {
   DBInstanceClass?: string | undefined;
   Engine?: string | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   DBSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   AvailabilityZone?: string | undefined;
@@ -3150,7 +3151,7 @@ export interface CreateDBInstanceMessage {
   DBClusterIdentifier?: string | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   StorageEncrypted?: boolean | undefined;
   KmsKeyId?: string | undefined;
   Domain?: string | undefined;
@@ -3230,7 +3231,7 @@ export type AutomationMode = "full" | "all-paused" | (string & {});
 export interface PendingModifiedValues {
   DBInstanceClass?: string | undefined;
   AllocatedStorage?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   BackupRetentionPeriod?: number | undefined;
   MultiAZ?: boolean | undefined;
@@ -3423,7 +3424,7 @@ export interface CreateDBInstanceReadReplicaMessage {
   MonitoringInterval?: number | undefined;
   MonitoringRoleArn?: string | undefined;
   KmsKeyId?: string | undefined;
-  PreSignedUrl?: string | redacted.Redacted<string> | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
   EnableIAMDatabaseAuthentication?: boolean | undefined;
   DatabaseInsightsMode?: DatabaseInsightsMode | undefined;
   EnablePerformanceInsights?: boolean | undefined;
@@ -3774,7 +3775,7 @@ export interface CreateTenantDatabaseMessage {
   DBInstanceIdentifier?: string | undefined;
   TenantDBName?: string | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   CharacterSetName?: string | undefined;
   NcharCharacterSetName?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
@@ -3782,7 +3783,7 @@ export interface CreateTenantDatabaseMessage {
   Tags?: Tag[] | undefined;
 }
 export interface TenantDatabasePendingModifiedValues {
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   TenantDBName?: string | undefined;
 }
 export interface TenantDatabase {
@@ -4540,13 +4541,13 @@ export interface DescribeDBProxyTargetGroupsRequest {
   Marker?: string | undefined;
   MaxRecords?: number | undefined;
 }
-export type OperatorSensitiveString = string | redacted.Redacted<string>;
+export type OperatorSensitiveString = redacted.Redacted<string>;
 export interface ConnectionPoolConfigurationInfo {
   MaxConnectionsPercent?: number | undefined;
   MaxIdleConnectionsPercent?: number | undefined;
   ConnectionBorrowTimeout?: number | undefined;
   SessionPinningFilters?: string[] | undefined;
-  InitQuery?: string | redacted.Redacted<string> | undefined;
+  InitQuery?: redacted.Redacted<string> | undefined;
 }
 export interface DBProxyTargetGroup {
   DBProxyName?: string | undefined;
@@ -5263,7 +5264,7 @@ export interface DownloadDBLogFilePortionMessage {
   NumberOfLines?: number | undefined;
 }
 export interface DownloadDBLogFilePortionDetails {
-  LogFileData?: string | redacted.Redacted<string> | undefined;
+  LogFileData?: redacted.Redacted<string> | undefined;
   Marker?: string | undefined;
   AdditionalDataPending?: boolean | undefined;
 }
@@ -5372,7 +5373,7 @@ export interface ModifyDBClusterMessage {
   DBClusterParameterGroupName?: string | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   Port?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
@@ -5439,7 +5440,7 @@ export interface ModifyDBClusterGroupMessage {
   EngineVersion?: string | undefined;
   ApplyImmediately?: boolean | undefined;
   AdminUsername?: string | undefined;
-  AdminUserPassword?: string | redacted.Redacted<string> | undefined;
+  AdminUserPassword?: redacted.Redacted<string> | undefined;
 }
 export interface ModifyDBClusterGroupResult {
   DBClusterGroup?: DBClusterGroup | undefined;
@@ -5478,7 +5479,7 @@ export interface ModifyDBInstanceMessage {
   DBSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   ApplyImmediately?: boolean | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   DBParameterGroupName?: string | undefined;
   BackupRetentionPeriod?: number | undefined;
   PreferredBackupWindow?: string | undefined;
@@ -5494,7 +5495,7 @@ export interface ModifyDBInstanceMessage {
   NewDBInstanceIdentifier?: string | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   CACertificateIdentifier?: string | undefined;
   Domain?: string | undefined;
   DomainFqdn?: string | undefined;
@@ -5581,7 +5582,7 @@ export interface ConnectionPoolConfiguration {
   MaxIdleConnectionsPercent?: number | undefined;
   ConnectionBorrowTimeout?: number | undefined;
   SessionPinningFilters?: string[] | undefined;
-  InitQuery?: string | redacted.Redacted<string> | undefined;
+  InitQuery?: redacted.Redacted<string> | undefined;
 }
 export interface ModifyDBProxyTargetGroupRequest {
   TargetGroupName?: string | undefined;
@@ -5691,7 +5692,7 @@ export interface ModifyOptionGroupResult {
 export interface ModifyTenantDatabaseMessage {
   DBInstanceIdentifier?: string | undefined;
   TenantDBName?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   NewTenantDBName?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
   RotateMasterUserPassword?: boolean | undefined;
@@ -5834,7 +5835,7 @@ export interface RestoreDBClusterFromS3Message {
   EngineVersion?: string | undefined;
   Port?: number | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   OptionGroupName?: string | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
@@ -5949,7 +5950,7 @@ export interface RestoreDBClusterGroupFromSnapshotMessage {
   Tags?: Tag[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
   AdminUsername?: string | undefined;
-  AdminUserPassword?: string | redacted.Redacted<string> | undefined;
+  AdminUserPassword?: redacted.Redacted<string> | undefined;
   DBClusterGroupSnapshotIdentifier: string;
 }
 export interface RestoreDBClusterGroupFromSnapshotResult {
@@ -5969,7 +5970,7 @@ export interface RestoreDBClusterGroupToPointInTimeMessage {
   Tags?: Tag[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
   AdminUsername?: string | undefined;
-  AdminUserPassword?: string | redacted.Redacted<string> | undefined;
+  AdminUserPassword?: redacted.Redacted<string> | undefined;
   SourceDBClusterGroupIdentifier?: string | undefined;
   SourceDBClusterGroupResourceId?: string | undefined;
   RestoreToTime?: Date | undefined;
@@ -6044,7 +6045,7 @@ export interface RestoreDBInstanceFromDBSnapshotMessage {
   Tags?: Tag[] | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   Domain?: string | undefined;
   DomainFqdn?: string | undefined;
@@ -6073,6 +6074,7 @@ export interface RestoreDBInstanceFromDBSnapshotMessage {
   EngineLifecycleSupport?: string | undefined;
   AdditionalStorageVolumes?: AdditionalStorageVolume[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
+  KmsKeyId?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
   MasterUserSecretKmsKeyId?: string | undefined;
 }
@@ -6092,7 +6094,7 @@ export interface RestoreDBInstanceFromS3Message {
   DBInstanceClass?: string | undefined;
   Engine?: string | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   DBSecurityGroups?: string[] | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   AvailabilityZone?: string | undefined;
@@ -6173,7 +6175,7 @@ export interface RestoreDBInstanceToPointInTimeMessage {
   Tags?: Tag[] | undefined;
   StorageType?: string | undefined;
   TdeCredentialArn?: string | undefined;
-  TdeCredentialPassword?: string | redacted.Redacted<string> | undefined;
+  TdeCredentialPassword?: redacted.Redacted<string> | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   Domain?: string | undefined;
   DomainIAMRoleName?: string | undefined;
@@ -6203,6 +6205,7 @@ export interface RestoreDBInstanceToPointInTimeMessage {
   EngineLifecycleSupport?: string | undefined;
   AdditionalStorageVolumes?: AdditionalStorageVolume[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
+  KmsKeyId?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
   MasterUserSecretKmsKeyId?: string | undefined;
 }
@@ -6270,7 +6273,7 @@ export interface StartDBInstanceAutomatedBackupsReplicationMessage {
   SourceDBInstanceArn?: string | undefined;
   BackupRetentionPeriod?: number | undefined;
   KmsKeyId?: string | undefined;
-  PreSignedUrl?: string | redacted.Redacted<string> | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface StartDBInstanceAutomatedBackupsReplicationResult {
@@ -19561,6 +19564,7 @@ function __c251(j: number): any {
           EngineLifecycleSupport: S.optional(S.String),
           AdditionalStorageVolumes: S.optional(__S(929, __c29, 1)),
           TagSpecifications: S.optional(__S(897, __c28, 1)),
+          KmsKeyId: S.optional(S.String),
           ManageMasterUserPassword: S.optional(S.Boolean),
           MasterUserSecretKmsKeyId: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -19695,6 +19699,7 @@ function __c253(j: number): any {
           EngineLifecycleSupport: S.optional(S.String),
           AdditionalStorageVolumes: S.optional(__S(929, __c29, 1)),
           TagSpecifications: S.optional(__S(897, __c28, 1)),
+          KmsKeyId: S.optional(S.String),
           ManageMasterUserPassword: S.optional(S.Boolean),
           MasterUserSecretKmsKeyId: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),

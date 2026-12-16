@@ -41,7 +41,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +62,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +83,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,24 +104,16 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type FilterPriceLevelsItemEnum =
-  | "PRICE_LEVEL_UNSPECIFIED"
-  | "PRICE_LEVEL_FREE"
-  | "PRICE_LEVEL_INEXPENSIVE"
-  | "PRICE_LEVEL_MODERATE"
-  | "PRICE_LEVEL_EXPENSIVE"
-  | "PRICE_LEVEL_VERY_EXPENSIVE";
-export type FilterPriceLevelsItemEnumList = Array<FilterPriceLevelsItemEnum | (string & {})>;
-export type FilterOperatingStatusItemEnum =
-  | "OPERATING_STATUS_UNSPECIFIED"
-  | "OPERATING_STATUS_OPERATIONAL"
-  | "OPERATING_STATUS_PERMANENTLY_CLOSED"
-  | "OPERATING_STATUS_TEMPORARILY_CLOSED";
-export type FilterOperatingStatusItemEnumList = Array<
-  FilterOperatingStatusItemEnum | (string & {})
->;
 export type StringList = Array<string>;
 /** Place type filters. Only Place types from [Table a](https://developers.google.com/maps/documentation/places/web-service/place-types#table-a) are supported. A place can only have a single primary type associated with it. For example, the primary type might be "mexican_restaurant" or "steak_house". Use included_primary_types and excluded_primary_types to filter the results on a place's primary type. A place can also have multiple type values associated with it. For example a restaurant might have the following types: "seafood_restaurant", "restaurant", "food", "point_of_interest", "establishment". Use included_types and excluded_types to filter the results on the list of types associated with a place. If a search is specified with multiple type restrictions, only places that satisfy all of the restrictions are returned. For example, if you specify {"included_types": ["restaurant"], "excluded_primary_types": ["steak_house"]}, the returned places provide "restaurant" related services but do not operate primarily as a "steak_house". If there are any conflicting types, i.e. a type appears in both included_types and excluded_types types or included_primary_types and excluded_primary_types, an INVALID_ARGUMENT error is returned. One of included_types or included_primary_types must be set. */
 export interface TypeFilter {
@@ -121,10 +137,10 @@ export interface LatLng {
 export interface Circle {
   /** The latitude and longitude of the center of the circle. */
   latLng?: LatLng | undefined;
-  /** **Format:** Must be in the format `places/PLACE_ID`, where `PLACE_ID` is the unique identifier of a place. For example: `places/ChIJgUbEo8cfqokR5lP9_Wh_DaM`. */
-  place?: string | undefined;
   /** Optional. The radius of the circle in meters */
   radius?: number | undefined;
+  /** **Format:** Must be in the format `places/PLACE_ID`, where `PLACE_ID` is the unique identifier of a place. For example: `places/ChIJgUbEo8cfqokR5lP9_Wh_DaM`. */
+  place?: string | undefined;
 }
 export type LatLngList = Array<LatLng>;
 /** A polygon is represented by a series of connected coordinates in an counterclockwise ordered sequence. The coordinates form a closed loop and define a filled region. The first and last coordinates are equivalent, and they must contain identical values. The format is a simplified version of GeoJSON polygons (we only support one counterclockwise exterior ring). */
@@ -151,6 +167,22 @@ export interface LocationFilter {
   /** Area as region. */
   region?: Region | undefined;
 }
+export type FilterOperatingStatusItemEnum =
+  | "OPERATING_STATUS_UNSPECIFIED"
+  | "OPERATING_STATUS_OPERATIONAL"
+  | "OPERATING_STATUS_PERMANENTLY_CLOSED"
+  | "OPERATING_STATUS_TEMPORARILY_CLOSED";
+export type FilterOperatingStatusItemEnumList = Array<
+  FilterOperatingStatusItemEnum | (string & {})
+>;
+export type FilterPriceLevelsItemEnum =
+  | "PRICE_LEVEL_UNSPECIFIED"
+  | "PRICE_LEVEL_FREE"
+  | "PRICE_LEVEL_INEXPENSIVE"
+  | "PRICE_LEVEL_MODERATE"
+  | "PRICE_LEVEL_EXPENSIVE"
+  | "PRICE_LEVEL_VERY_EXPENSIVE";
+export type FilterPriceLevelsItemEnumList = Array<FilterPriceLevelsItemEnum | (string & {})>;
 /** Average user rating filters. */
 export interface RatingFilter {
   /** Optional. Restricts results to places whose average user rating is greater than or equal to min_rating. Values must be between 1.0 and 5.0. */
@@ -160,14 +192,14 @@ export interface RatingFilter {
 }
 /** Filters for the ComputeInsights RPC. */
 export interface Filter {
-  /** Optional. Restricts results to places whose price level is included on this list. If `price_levels` is not set, all price levels are included in the results. */
-  priceLevels?: FilterPriceLevelsItemEnumList | undefined;
-  /** Optional. Restricts results to places whose operating status is included on this list. If operating_status is not set, OPERATING_STATUS_OPERATIONAL is used as default. */
-  operatingStatus?: FilterOperatingStatusItemEnumList | undefined;
   /** Required. Place type filters. */
   typeFilter?: TypeFilter | undefined;
   /** Required. Restricts results to places which are located in the area specified by location filters. */
   locationFilter?: LocationFilter | undefined;
+  /** Optional. Restricts results to places whose operating status is included on this list. If operating_status is not set, OPERATING_STATUS_OPERATIONAL is used as default. */
+  operatingStatus?: FilterOperatingStatusItemEnumList | undefined;
+  /** Optional. Restricts results to places whose price level is included on this list. If `price_levels` is not set, all price levels are included in the results. */
+  priceLevels?: FilterPriceLevelsItemEnumList | undefined;
   /** Optional. Restricts results to places whose average user ratings are in the range specified by rating_filter. If rating_filter is not set, all ratings are included in the result. */
   ratingFilter?: RatingFilter | undefined;
 }
@@ -185,7 +217,10 @@ export interface ComputeInsightsRequest {
   /** Required. Insights to compute. Currently only INSIGHT_COUNT and INSIGHT_PLACES are supported. */
   insights?: ComputeInsightsRequestInsightsItemEnumList | undefined;
 }
-export interface ComputeInsightsV1Request extends ComputeInsightsRequest {}
+export interface ComputeInsightsV1Request extends ComputeInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Holds information about a place */
 export interface PlaceInsight {
   /** The unique identifier of the place. This resource name can be used to retrieve details about the place using the [Places API](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places/get). */
@@ -223,59 +258,59 @@ function __c0(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Array(S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          includedPrimaryTypes: S.optional(__S(1, __c0, 1)),
-          excludedPrimaryTypes: S.optional(__S(1, __c0, 1)),
-          includedTypes: S.optional(__S(1, __c0, 1)),
-          excludedTypes: S.optional(__S(1, __c0, 1)),
+          includedPrimaryTypes: S.optional(__S(0, __c0, 0)),
+          excludedPrimaryTypes: S.optional(__S(0, __c0, 0)),
+          includedTypes: S.optional(__S(0, __c0, 0)),
+          excludedTypes: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "TypeFilter" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           longitude: S.optional(S.Number),
           latitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatLng" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          latLng: S.optional(__S(3, __c0, 3)),
-          place: S.optional(S.String),
+          latLng: S.optional(__S(2, __c0, 2)),
           radius: S.optional(S.Number),
+          place: S.optional(S.String),
         }),
       ).annotate({ identifier: "Circle" });
+    case 4:
+      return S.Array(__S(2, __c0, 2));
     case 5:
-      return S.Array(__S(3, __c0, 3));
+      return S.suspend(() =>
+        S.Struct({
+          coordinates: S.optional(__S(4, __c0, 4)),
+        }),
+      ).annotate({ identifier: "Polygon" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          coordinates: S.optional(__S(5, __c0, 5)),
-        }),
-      ).annotate({ identifier: "Polygon" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          polygon: S.optional(__S(6, __c0, 6)),
+          polygon: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "CustomArea" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           place: S.optional(S.String),
         }),
       ).annotate({ identifier: "Region" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          circle: S.optional(__S(4, __c0, 4)),
-          customArea: S.optional(__S(7, __c0, 7)),
-          region: S.optional(__S(8, __c0, 8)),
+          circle: S.optional(__S(3, __c0, 3)),
+          customArea: S.optional(__S(6, __c0, 6)),
+          region: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "LocationFilter" });
+    case 9:
+      return S.Array(S.String);
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -286,10 +321,10 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          priceLevels: S.optional(__S(0, __c0, 0)),
-          operatingStatus: S.optional(__S(0, __c0, 0)),
-          typeFilter: S.optional(__S(2, __c0, 2)),
-          locationFilter: S.optional(__S(9, __c0, 9)),
+          typeFilter: S.optional(__S(1, __c0, 1)),
+          locationFilter: S.optional(__S(8, __c0, 8)),
+          operatingStatus: S.optional(__S(9, __c0, 9)),
+          priceLevels: S.optional(__S(9, __c0, 9)),
           ratingFilter: S.optional(__S(10, __c0, 10)),
         }),
       ).annotate({ identifier: "Filter" });
@@ -297,12 +332,17 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(__S(11, __c0, 11)),
-          insights: S.optional(__S(0, __c0, 0)),
+          insights: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "ComputeInsightsRequest" });
     case 13:
       return S.suspend(() =>
-        S.Extend(__S(12, __c0, 12), S.Struct({})).pipe(
+        S.Extend(
+          __S(12, __c0, 12),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1:computeInsights",
@@ -311,7 +351,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ComputeInsightsV1Request" });
     case 14:
-      return S.Array(__S(8, __c0, 8));
+      return S.Array(__S(7, __c0, 7));
     case 15:
       return S.suspend(() =>
         S.Struct({

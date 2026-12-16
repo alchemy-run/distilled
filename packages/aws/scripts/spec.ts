@@ -1,5 +1,3 @@
-import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
-import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 /**
  * AWS provider spec for the shared smithy→SDK compiler
  * (`@distilled.cloud/dev/codegen/generator`).
@@ -29,6 +27,9 @@ import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/gene
  * - `header`/`postProcess` own the service consts (svc/auth/proto/ver/ns/
  *   rules via compile-rules) and conditional-import placeholder pruning.
  */
+
+import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
+import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { cyclicShapeIds } from "@distilled.cloud/dev/codegen/graph";
 import { q } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -526,6 +527,8 @@ interface OperationInputTraits {
   requestCompression?: { encodings: string[] };
   /** The operation's input is `smithy.api#Unit` (rpcv2Cbor sends no body). */
   unitInput?: boolean;
+  /** `smithy.api#auth` is an empty list: the operation is sent without a signature. */
+  noAuth?: true;
 }
 
 /**
@@ -578,6 +581,10 @@ function collectOperationInputTraits(model: SmithyModel): {
         requestCompression: shape.traits?.["smithy.api#requestCompression"] as
           | OperationInputTraits["requestCompression"]
           | undefined,
+        noAuth:
+          (shape.traits?.["smithy.api#auth"] as unknown[] | undefined)?.length === 0
+            ? true
+            : undefined,
       };
 
       // Operations with `smithy.api#Unit` inputs get a synthesized
@@ -1394,14 +1401,12 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
       case "float":
         return "number";
       case "string":
-        return sensitiveShapeIds.has(target) ? "string | redacted.Redacted<string>" : "string";
+        return sensitiveShapeIds.has(target) ? "redacted.Redacted<string>" : "string";
       case "blob":
         if (shape.traits?.["smithy.api#streaming"] != null) {
           return "T.StreamBody";
         }
-        return sensitiveShapeIds.has(target)
-          ? "Uint8Array | redacted.Redacted<Uint8Array>"
-          : "Uint8Array";
+        return sensitiveShapeIds.has(target) ? "redacted.Redacted<Uint8Array>" : "Uint8Array";
       case "boolean":
         return "boolean";
       case "timestamp":
@@ -1414,10 +1419,9 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
       case "structure":
         return structRefName(target);
       case "list": {
-        // Parenthesize union element types (e.g. sensitive members that
-        // render as `string | redacted.Redacted<string>`) so the `[]`
-        // suffix binds to the whole union, not just the last member.
-        // A `@sparse` list holds null elements.
+        // Parenthesize union element types (e.g. a `@sparse` list's
+        // `T | null`) so the `[]` suffix binds to the whole union, not just
+        // the last member. A `@sparse` list holds null elements.
         const elementType =
           shape.traits?.["smithy.api#sparse"] != null
             ? `${tsTypeOf(shape.member.target)} | null`
@@ -1591,8 +1595,8 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
 
     // Member-level @sensitive (a patch in patches/<sdkId>/shapes.json; the
     // published model only marks the target string shape). Swap the wire schema for
-    // SensitiveString so responses decode to Redacted and requests accept
-    // raw or Redacted values.
+    // SensitiveString: a secret is Redacted both ways. Responses decode to
+    // Redacted, and a request takes Redacted values (unwrapped for the wire).
     // Upstream models also put @sensitive on non-string members; those
     // keep their schema (the trait is informational there).
     if (traits["smithy.api#sensitive"] != null && !isMemberErrorShape) {
@@ -1603,12 +1607,12 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
         (listMemberTarget === "smithy.api#String" || shapes[listMemberTarget]?.type === "string");
       if (schema === "S.String") {
         schema = "SensitiveString";
-        tsType = "string | redacted.Redacted<string>";
+        tsType = "redacted.Redacted<string>";
       } else if (isStringList) {
         // Sensitive list of strings (e.g. ElastiCache user Passwords) —
         // each element decodes to Redacted, replacing the named list const.
         schema = "S.Array(SensitiveString)";
-        tsType = "Array<string | redacted.Redacted<string>>";
+        tsType = "Array<redacted.Redacted<string>>";
       }
     }
 
@@ -1806,7 +1810,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           const tsType =
             def.type === "string"
               ? sensitiveShapeIds.has(id)
-                ? "string | redacted.Redacted<string>"
+                ? "redacted.Redacted<string>"
                 : "string"
               : def.type === "boolean"
                 ? "boolean"
@@ -1816,7 +1820,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
                     ? "unknown"
                     : def.type === "blob"
                       ? sensitiveShapeIds.has(id)
-                        ? "Uint8Array | redacted.Redacted<Uint8Array>"
+                        ? "redacted.Redacted<Uint8Array>"
                         : "Uint8Array"
                       : "number";
           return [`export type ${name} = ${tsType};`];
@@ -2095,6 +2099,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
               );
             }
             if (opTraits.unitInput && isCborProtocol) classAnnotations.push("T.UnitInput()");
+            if (opTraits.noAuth) classAnnotations.push("T.NoAuth()");
           }
           if (isOperationOutput && opOutputTraits?.s3UnwrappedXmlOutput) {
             classAnnotations.push("T.S3UnwrappedXmlOutput()");
@@ -2301,6 +2306,9 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
             overrideAnnotations.push(
               `T.StaticContextParams(${JSON.stringify(overrideTraits.staticContextParams)})`,
             );
+          }
+          if (overrideTraits.noAuth !== operationInputTraits.get(baseName)?.noAuth) {
+            overrideAnnotations.push(`T.NoAuth(${overrideTraits.noAuth === true})`);
           }
           const overridePipe =
             overrideAnnotations.length === 1

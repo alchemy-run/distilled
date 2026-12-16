@@ -202,8 +202,8 @@ export interface InstanceChargePrepaid {
   RenewFlag?: string | undefined;
 }
 export interface LoginConfiguration {
-  AutoGeneratePassword?: string | Redacted.Redacted<string> | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  AutoGeneratePassword?: Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
 }
 export interface ContainerEnv {
@@ -292,7 +292,7 @@ export interface KeyPair {
   AssociatedInstanceIds?: StringList | undefined;
   AssociatedInstanceSet?: AssociatedInstanceInfoList | undefined;
   CreatedTime?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   Tags?: TagList | undefined;
 }
 export interface CreateKeyPairResponse {
@@ -1780,7 +1780,7 @@ export interface ResetInstanceResponse {
 }
 export interface ResetInstancesPasswordRequest {
   InstanceIds: StringList;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Username?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

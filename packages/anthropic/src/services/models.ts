@@ -93,6 +93,8 @@ export interface ThinkingCapability {
 }
 /** Model capability information. */
 export interface ModelCapabilities {
+  /** Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model. */
+  async_tools: CapabilitySupport;
   /** Whether the model supports the Batch API. */
   batch: CapabilitySupport;
   /** Whether the model supports citation generation. */
@@ -285,6 +287,7 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          async_tools: __S(8, __c1, 0),
           batch: __S(8, __c1, 0),
           citations: __S(8, __c1, 0),
           code_execution: __S(8, __c1, 0),

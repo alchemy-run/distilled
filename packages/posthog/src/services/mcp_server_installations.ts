@@ -39,7 +39,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CallToolBlocked | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -55,7 +58,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CallToolBlocked | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `api_key` - API Key * `oauth` - OAuth */
@@ -64,7 +70,6 @@ export interface CreateMcpServerInstallationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -81,7 +86,10 @@ export interface MCPServerInstallation {
   /** Brand domain from the linked template, rendered via the logo.dev icon proxy. Empty if custom install (no template). */
   icon_domain?: string | undefined;
   display_name?: string | undefined;
-  url?: string | undefined;
+  /** URL of the MCP server. Only the installation owner and project admins get the full URL, which can carry a credential. Everyone else gets its origin (scheme and host). Match an installation to its server by gateway_server_id or template_id, not by URL. */
+  url: string;
+  /** True when url holds only the server's origin because its full URL is hidden from the requester. A hidden URL can equal a catalog template's URL without being that server. */
+  url_hidden: boolean;
   /** Installation description, falling back to the linked template description. */
   description?: string | undefined;
   auth_type?: MCPAuthTypeEnum | undefined;
@@ -130,7 +138,6 @@ export interface CreateMcpServerInstallationsProxyRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -272,11 +279,13 @@ export interface McpServerInstallationsInstallCustomCreateRequest {
   project_id: string;
   name?: string | undefined;
   url?: string | undefined;
+  /** ID of a server already registered in this project's gateway, to connect to it without its URL. Send either url or gateway_server_id. */
+  gateway_server_id?: string | undefined;
   auth_type?: InstallCustomAuthTypeEnum | (string & {}) | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   description?: string | undefined;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */
@@ -295,7 +304,7 @@ export interface McpServerInstallationsInstallTemplateCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   template_id?: string | undefined;
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   install_source?: InstallSourceEnum | (string & {}) | undefined;
   posthog_code_callback_url?: string | undefined;
   /** 'personal' is per-user; 'shared' makes the credential available to project members. PostHog agents get access to the connection automatically; see agent_scope. * `personal` - personal * `shared` - shared */
@@ -313,7 +322,6 @@ export interface McpServerInstallationsToolsRefreshCreateRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -329,7 +337,6 @@ export interface UpdateMcpServerInstallationRequest {
   /** A UUID string identifying this mcp server installation. */
   id: string;
   display_name?: string | undefined;
-  url?: string | undefined;
   auth_type?: MCPAuthTypeEnum | (string & {}) | undefined;
   is_enabled?: boolean | undefined;
 }
@@ -716,6 +723,7 @@ function __c3(j: number): any {
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           url: S.optional(S.String),
+          gateway_server_id: S.optional(S.String),
           auth_type: S.optional(S.String),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
@@ -779,7 +787,6 @@ function __c6(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -817,7 +824,6 @@ function __c8(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -876,7 +882,6 @@ function __c11(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(
@@ -901,7 +906,8 @@ function __c12(j: number): any {
           icon_key: S.optional(S.String),
           icon_domain: S.optional(S.String),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
+          url: S.String,
+          url_hidden: S.Boolean,
           description: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
@@ -960,7 +966,6 @@ function __c15(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           display_name: S.optional(S.String),
-          url: S.optional(S.String),
           auth_type: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
         }).pipe(

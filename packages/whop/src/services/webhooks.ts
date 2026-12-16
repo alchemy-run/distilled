@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,11 +97,15 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateWebhookRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -173,6 +186,8 @@ export type CreateWebhookRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -217,12 +232,13 @@ export interface CreateWebhookRequest {
   idempotency_key?: string | undefined;
 }
 /** The API version used to format payloads sent to this webhook endpoint. */
-export type WebhookApiVersion = "v1" | "v2" | "v5";
-/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
-export type WebhookDisabledReason = "delivery_failures";
+export type WebhookApiVersion = "v1";
+/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
+export type WebhookDisabledReason = "delivery_failures" | "blocked_destination";
 /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
 export type WebhookEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -306,6 +322,8 @@ export type WebhookEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -328,27 +346,12 @@ export type WebhookEventsItem =
   | "refund.updated"
   | "dispute_alert.created"
   | "membership.cancel_at_period_end_changed"
-  | "membership.went_valid"
-  | "membership.went_invalid"
-  | "membership.metadata_updated"
-  | "resolution.created"
-  | "resolution.updated"
-  | "resolution.decided"
-  | "payment.affiliate_reward_created"
-  | "membership.experience_claimed"
-  | "app_membership.went_valid"
-  | "app_membership.went_invalid"
-  | "app_payment.created"
-  | "app_payment.succeeded"
-  | "app_payment.failed"
-  | "app_payment.pending"
-  | "app_payment.requires_action"
-  | "app_membership.cancel_at_period_end_changed"
   | "shipping_address.changed";
 export type WebhookEventsList = Array<WebhookEventsItem>;
 /** The subset of subscribed event types that support sending test payloads, in dot form. */
 export type WebhookTestableEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -432,6 +435,8 @@ export type WebhookTestableEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -454,28 +459,12 @@ export type WebhookTestableEventsItem =
   | "refund.updated"
   | "dispute_alert.created"
   | "membership.cancel_at_period_end_changed"
-  | "membership.went_valid"
-  | "membership.went_invalid"
-  | "membership.metadata_updated"
-  | "resolution.created"
-  | "resolution.updated"
-  | "resolution.decided"
-  | "payment.affiliate_reward_created"
-  | "membership.experience_claimed"
-  | "app_membership.went_valid"
-  | "app_membership.went_invalid"
-  | "app_payment.created"
-  | "app_payment.succeeded"
-  | "app_payment.failed"
-  | "app_payment.pending"
-  | "app_payment.requires_action"
-  | "app_membership.cancel_at_period_end_changed"
   | "shipping_address.changed";
 export type WebhookTestableEventsList = Array<WebhookTestableEventsItem>;
 export interface Webhook {
   /** The API version used to format payloads sent to this webhook endpoint. */
   api_version: WebhookApiVersion;
-  /** The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned -- legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape. */
+  /** The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version. */
   api_version_date: string | null;
   /** Whether events are sent for child resources. For example, if the webhook is on an account, enabling this sends events only from its subaccounts. */
   child_resource_events: boolean;
@@ -485,7 +474,7 @@ export interface Webhook {
   created_at: string;
   /** When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`. */
   disabled_at: string | null;
-  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
   disabled_reason: WebhookDisabledReason | null;
   /** Whether this webhook endpoint is currently active and receiving events. */
   enabled: boolean;
@@ -504,7 +493,7 @@ export interface Webhook {
   /** Destination URL where webhook payloads are delivered via HTTP POST. */
   url: string;
   /** Secret key used to sign webhook payloads. Use it to verify the HMAC signature of each delivery. Returned in the create response. `null` on later reads by API keys and OAuth apps. */
-  webhook_secret: string | Redacted.Redacted<string> | null;
+  webhook_secret: Redacted.Redacted<string> | null;
 }
 export interface DeleteWebhookRequest {
   /** Webhook ID, prefixed `hook_`. */
@@ -522,6 +511,7 @@ export interface GetWebhookRequest {
 }
 export type ListWebhookDeliveriesRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -605,6 +595,8 @@ export type ListWebhookDeliveriesRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -627,22 +619,6 @@ export type ListWebhookDeliveriesRequestEventsItem =
   | "refund.updated"
   | "dispute_alert.created"
   | "membership.cancel_at_period_end_changed"
-  | "membership.went_valid"
-  | "membership.went_invalid"
-  | "membership.metadata_updated"
-  | "resolution.created"
-  | "resolution.updated"
-  | "resolution.decided"
-  | "payment.affiliate_reward_created"
-  | "membership.experience_claimed"
-  | "app_membership.went_valid"
-  | "app_membership.went_invalid"
-  | "app_payment.created"
-  | "app_payment.succeeded"
-  | "app_payment.failed"
-  | "app_payment.pending"
-  | "app_payment.requires_action"
-  | "app_membership.cancel_at_period_end_changed"
   | "shipping_address.changed";
 export type ListWebhookDeliveriesRequestEventsList = Array<
   ListWebhookDeliveriesRequestEventsItem | (string & {})
@@ -722,12 +698,13 @@ export interface ListWebhooksRequest {
   before?: string | undefined;
 }
 /** The API version used to format payloads sent to this webhook endpoint. */
-export type WebhookListItemApiVersion = "v1" | "v2" | "v5";
-/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
-export type WebhookListItemDisabledReason = "delivery_failures";
+export type WebhookListItemApiVersion = "v1";
+/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
+export type WebhookListItemDisabledReason = "delivery_failures" | "blocked_destination";
 /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
 export type WebhookListItemEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -811,6 +788,8 @@ export type WebhookListItemEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -833,28 +812,12 @@ export type WebhookListItemEventsItem =
   | "refund.updated"
   | "dispute_alert.created"
   | "membership.cancel_at_period_end_changed"
-  | "membership.went_valid"
-  | "membership.went_invalid"
-  | "membership.metadata_updated"
-  | "resolution.created"
-  | "resolution.updated"
-  | "resolution.decided"
-  | "payment.affiliate_reward_created"
-  | "membership.experience_claimed"
-  | "app_membership.went_valid"
-  | "app_membership.went_invalid"
-  | "app_payment.created"
-  | "app_payment.succeeded"
-  | "app_payment.failed"
-  | "app_payment.pending"
-  | "app_payment.requires_action"
-  | "app_membership.cancel_at_period_end_changed"
   | "shipping_address.changed";
 export type WebhookListItemEventsList = Array<WebhookListItemEventsItem>;
 export interface WebhookListItem {
   /** The API version used to format payloads sent to this webhook endpoint. */
   api_version: WebhookListItemApiVersion;
-  /** The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned -- legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape. */
+  /** The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version. */
   api_version_date: string | null;
   /** Whether events are sent for child resources. For example, if the webhook is on an account, enabling this sends events only from its subaccounts. */
   child_resource_events: boolean;
@@ -864,7 +827,7 @@ export interface WebhookListItem {
   created_at: string;
   /** When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`. */
   disabled_at: string | null;
-  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
   disabled_reason: WebhookListItemDisabledReason | null;
   /** Whether this webhook endpoint is currently active and receiving events. */
   enabled: boolean;
@@ -882,7 +845,7 @@ export interface WebhookListItem {
   /** Destination URL where webhook payloads are delivered via HTTP POST. */
   url: string;
   /** Secret key used to sign webhook payloads. Use it to verify the HMAC signature of each delivery. Returned in the create response. `null` on later reads by API keys and OAuth apps. */
-  webhook_secret: string | Redacted.Redacted<string> | null;
+  webhook_secret: Redacted.Redacted<string> | null;
 }
 export type ListWebhooksResponseDataList = Array<WebhookListItem>;
 export type ListWebhooksResponsePageInfo = ListWebhookDeliveriesResponsePageInfo;
@@ -948,6 +911,7 @@ export interface TestWebhookResponse {
 }
 export type UpdateWebhookRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -1028,6 +992,8 @@ export type UpdateWebhookRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -1212,7 +1178,7 @@ export const replayWebhook: API.OperationMethod<
   span: "ReplayWebhook",
 }));
 
-export type ReplayWebhookDeliveryError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+export type ReplayWebhookDeliveryError = Forbidden | NotFound | Conflict | WhopOpError;
 /** Replay Delivery Re-sends the exact payload of a past delivery to the webhook's current URL and returns the delivery result. The replay keeps the original `webhook-id` unless you pass `regenerate_id`, so consumers that deduplicate on it can drop events they already processed. Only available for enabled webhooks on API version `v1`; deliveries are retained for 30 days. */
 export const replayWebhookDelivery: API.OperationMethod<
   ReplayWebhookDeliveryRequest,
@@ -1222,7 +1188,7 @@ export const replayWebhookDelivery: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ReplayWebhookDeliveryRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<ReplayWebhookDeliveryResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,

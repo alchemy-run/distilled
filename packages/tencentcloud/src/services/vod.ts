@@ -47,8 +47,8 @@ export interface ApplyUploadRequest {
 }
 export interface TempCertificate {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
 }
 export interface ApplyUploadResponse {
@@ -410,7 +410,7 @@ export interface CreateAigcApiTokenRequest {
   region?: string | undefined;
 }
 export interface CreateAigcApiTokenResponse {
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AigcAudioCloneInputFileInfo {
@@ -597,7 +597,7 @@ export interface CreateAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
   QuotaLimit: number;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaPeriod?: string | undefined;
   ResetDay?: number | undefined;
   ModelQuotaSwitch?: string | undefined;
@@ -1433,6 +1433,7 @@ export interface TranscodeTaskInput {
   EndTimeOffset?: number | undefined;
   OverrideParameter?: OverrideTranscodeParameter | undefined;
   SubtitleInfoSet?: SubtitleInfoInputList | undefined;
+  OutputObjectPath?: string | undefined;
 }
 export type TranscodeTaskInputList = Array<TranscodeTaskInput>;
 export interface AnimatedGraphicTaskInput {
@@ -1484,6 +1485,7 @@ export interface AdaptiveDynamicStreamingTaskInput {
   SubtitleSet?: StringList | undefined;
   SubtitleInfoSet?: SubtitleInfoInputList | undefined;
   DrmInfo?: ThirdPartyDrmInfo | undefined;
+  OutputObjectPath?: string | undefined;
 }
 export type AdaptiveDynamicStreamingTaskInputList = Array<AdaptiveDynamicStreamingTaskInput>;
 export interface MediaProcessTaskInput {
@@ -2005,7 +2007,7 @@ export interface DeleteAigcAdvancedCustomElementResponse {
 }
 export interface DeleteAigcApiTokenRequest {
   SubAppId: number;
-  ApiToken: string | Redacted.Redacted<string>;
+  ApiToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2015,7 +2017,7 @@ export interface DeleteAigcApiTokenResponse {
 export interface DeleteAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2428,7 +2430,7 @@ export interface DescribeAigcFaceInfoAsyncResponse {
 export interface DescribeAigcQuotasRequest {
   SubAppId: number;
   QuotaType: string;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   Limit?: number | undefined;
   Offset?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2443,7 +2445,7 @@ export interface AigcModelQuotaWithUsage {
 export type AigcModelQuotaWithUsageList = Array<AigcModelQuotaWithUsage>;
 export interface AigcQuotaItem {
   QuotaType?: string | undefined;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaLimit?: number | undefined;
   Usage?: number | undefined;
   QuotaPeriod?: string | undefined;
@@ -2462,7 +2464,7 @@ export interface DescribeAigcUsageDataRequest {
   EndTime: string;
   AigcType: string;
   SubAppId?: number | undefined;
-  APIKey?: string | Redacted.Redacted<string> | undefined;
+  APIKey?: Redacted.Redacted<string> | undefined;
   APIKeys?: StringList | undefined;
   ScrollToken?: string | undefined;
   PageSize?: number | undefined;
@@ -2488,7 +2490,7 @@ export interface AigcTextDetailData {
   StatusCode?: number | undefined;
   Model?: string | undefined;
   SubAppId?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   Stream?: boolean | undefined;
   InputTokens?: number | undefined;
   OutputTokens?: number | undefined;
@@ -2892,7 +2894,7 @@ export interface DescribeDrmKeyProviderInfoRequest {
 export interface SDMCDrmKeyProviderInfo {
   Uid: string;
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   FairPlayCertificateUrl: string;
 }
 export interface DescribeDrmKeyProviderInfoResponse {
@@ -5149,8 +5151,22 @@ export interface AigcImageTaskOutputFileInfo {
   MetaData?: MediaMetaData | undefined;
 }
 export type AigcImageTaskOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface AigcImageTaskUsage {
+  InputTextTokens?: number | undefined;
+  InputImageTokens?: number | undefined;
+  OutputImageTokens?: number | undefined;
+}
+export interface AigcImageTaskSvgUsage {
+  InputTokens?: number | undefined;
+  Model?: string | undefined;
+  OutputTokens?: number | undefined;
+  ReasoningTokens?: number | undefined;
+  TotalTokens?: number | undefined;
+}
 export interface AigcImageTaskOutput {
   FileInfos?: AigcImageTaskOutputFileInfoList | undefined;
+  Usage?: AigcImageTaskUsage | undefined;
+  SvgUsage?: AigcImageTaskSvgUsage | undefined;
 }
 export interface AigcImageTask {
   TaskId?: string | undefined;
@@ -5713,6 +5729,125 @@ export interface SearchMediaBySemanticsAsync {
   QueryText?: string | undefined;
   SearchResults?: SemanticsSearchResultList | null | undefined;
 }
+export type CloneViralInputFileInfo = AigcAudioReferenceVideoInfo;
+export type CloneViralInputFileInfoList = Array<AigcAudioReferenceVideoInfo>;
+export interface CloneViralProduct {
+  Description?: string | undefined;
+  Images?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralContent {
+  UserPrompt?: string | undefined;
+  Language?: string | undefined;
+  Market?: string | undefined;
+  FissionLevel?: string | undefined;
+}
+export interface CloneViralPersona {
+  Gender?: string | undefined;
+  Age?: string | undefined;
+  Ethnicity?: string | undefined;
+  BodyType?: string | undefined;
+  Images?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralReference {
+  Outfits?: CloneViralInputFileInfoList | undefined;
+  Backgrounds?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralOutputConfig {
+  StorageMode?: string | undefined;
+  MediaName?: string | undefined;
+  ClassId?: number | undefined;
+  ExpireTime?: string | undefined;
+  Duration?: number | undefined;
+  Resolution?: string | undefined;
+  AspectRatio?: string | undefined;
+  ModelTier?: string | undefined;
+}
+export interface CloneViralTaskInput {
+  FileInfos?: CloneViralInputFileInfoList | undefined;
+  Mode?: string | undefined;
+  Product?: CloneViralProduct | undefined;
+  Content?: CloneViralContent | undefined;
+  Persona?: CloneViralPersona | undefined;
+  Reference?: CloneViralReference | undefined;
+  OutputConfig?: CloneViralOutputConfig | undefined;
+}
+export interface CloneViralTaskOutputFileInfo {
+  StorageMode?: string | undefined;
+  MediaName?: string | undefined;
+  ClassId?: number | undefined;
+  ExpireTime?: string | undefined;
+  FileType?: string | undefined;
+  FileId?: string | undefined;
+  FileUrl?: string | undefined;
+  MetaData?: MediaMetaData | undefined;
+}
+export type CloneViralTaskOutputFileInfoList = Array<CloneViralTaskOutputFileInfo>;
+export interface CloneViralTaskOutput {
+  FileInfos?: CloneViralTaskOutputFileInfoList | undefined;
+}
+export interface CloneViralTask {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: CloneViralTaskInput | undefined;
+  Output?: CloneViralTaskOutput | undefined;
+  SessionContext?: string | undefined;
+  SessionId?: string | undefined;
+}
+export interface FaceSwapPerson {
+  SrcImages?: StringList | undefined;
+  DstImage?: string | undefined;
+}
+export type FaceSwapPersonList = Array<FaceSwapPerson>;
+export type VideoFaceSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoFaceSwapInput {
+  Url?: string | undefined;
+  Persons?: FaceSwapPersonList | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoFaceSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoFaceSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoFaceSwapOutput {
+  FileInfos?: VideoFaceSwapOutputFileInfoList | undefined;
+}
+export interface VideoFaceSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoFaceSwapInput | undefined;
+  Output?: VideoFaceSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
+export type VideoCharacterSwapOutputConfig = AigcVideoRedrawOutputConfig;
+export interface VideoCharacterSwapInput {
+  Url?: string | undefined;
+  CharacterUrl?: string | undefined;
+  OutputConfig?: AigcVideoRedrawOutputConfig | undefined;
+}
+export type VideoCharacterSwapOutputFileInfo = AigcImageTaskOutputFileInfo;
+export type VideoCharacterSwapOutputFileInfoList = Array<AigcImageTaskOutputFileInfo>;
+export interface VideoCharacterSwapOutput {
+  FileInfos?: VideoCharacterSwapOutputFileInfoList | undefined;
+}
+export interface VideoCharacterSwap {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: VideoCharacterSwapInput | undefined;
+  Output?: VideoCharacterSwapOutput | undefined;
+  SessionId?: string | undefined;
+  SessionContext?: string | undefined;
+}
 export interface DescribeTaskDetailResponse {
   TaskType?: string | undefined;
   Status?: string | undefined;
@@ -5764,6 +5899,9 @@ export interface DescribeTaskDetailResponse {
   VideoDepthEstimationTask?: VideoDepthEstimationTask | undefined;
   DNATask?: DNATask | undefined;
   SearchMediaBySemanticsAsync?: SearchMediaBySemanticsAsync | undefined;
+  CloneViralTask?: CloneViralTask | undefined;
+  VideoFaceSwapTask?: VideoFaceSwap | undefined;
+  VideoCharacterSwapTask?: VideoCharacterSwap | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTasksRequest {
@@ -6323,7 +6461,7 @@ export interface ModifyAigcQuotaRequest {
   SubAppId: number;
   QuotaType: string;
   QuotaLimit: number;
-  ApiToken?: string | Redacted.Redacted<string> | undefined;
+  ApiToken?: Redacted.Redacted<string> | undefined;
   QuotaPeriod?: string | undefined;
   ResetDay?: number | undefined;
   ModelQuotaSwitch?: string | undefined;
@@ -7306,6 +7444,7 @@ export interface EventContent {
   CreateAigcCustomVoiceCompleteEvent?: CreateAigcCustomVoiceTask | undefined;
   DescribeAigcFaceInfoAsyncCompleteEvent?: DescribeAigcFaceInfoAsyncTask | undefined;
   AigcHunyuan3DCompleteEvent?: AigcHunyuan3DTask | undefined;
+  CloneViralCompleteEvent?: CloneViralTask | undefined;
 }
 export type EventContentList = Array<EventContent>;
 export interface PullEventsResponse {
@@ -7328,6 +7467,7 @@ export interface PullUploadRequest {
   ExtInfo?: string | undefined;
   SourceContext?: string | undefined;
   MediaStoragePath?: string | undefined;
+  Tags?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -7659,7 +7799,7 @@ export interface TextToSpeechSyncResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateAigcApiTokenRequest {
-  ApiToken: string | Redacted.Redacted<string>;
+  ApiToken: Redacted.Redacted<string>;
   SubAppId: number;
   ActionType?: string | undefined;
   ExtInfo?: string | undefined;
@@ -10318,7 +10458,7 @@ export const describeTaskDetail: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<DescribeTaskDetailRequest>,
-  output: __S(2632, __c82, 8) as any as S.Schema<DescribeTaskDetailResponse>,
+  output: __S(2638, __c82, 14) as any as S.Schema<DescribeTaskDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -14565,7 +14705,7 @@ function __c81(j: number): any {
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
           Input: S.optional(__S(2594, __c81, 2)),
-          Output: S.optional(__S(2993, __c93, 17)),
+          Output: S.optional(__S(3004, __c93, 28)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
@@ -14959,6 +15099,61 @@ function __c82(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          SrcImages: S.optional(__S(96, __c3, 0)),
+          DstImage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FaceSwapPerson" });
+    case 9:
+      return S.Array(__S(2632, __c82, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          Persons: S.optional(__S(2633, __c82, 9)),
+          OutputConfig: S.optional(__S(4673, __c146, 1)),
+        }),
+      ).annotate({ identifier: "VideoFaceSwapInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2634, __c82, 10)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoFaceSwap" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          CharacterUrl: S.optional(S.String),
+          OutputConfig: S.optional(__S(4673, __c146, 1)),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwapInput" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(2636, __c82, 12)),
+          Output: S.optional(__S(3004, __c93, 28)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VideoCharacterSwap" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           TaskType: S.optional(S.String),
           Status: S.optional(S.String),
           CreateTime: S.optional(S.String),
@@ -14987,21 +15182,21 @@ function __c82(j: number): any {
           QualityEnhanceTask: S.optional(S.NullOr(__S(2978, __c93, 2))),
           ComplexAdaptiveDynamicStreamingTask: S.optional(S.NullOr(__S(2983, __c93, 7))),
           ProcessMediaByMPSTask: S.optional(__S(2989, __c93, 13)),
-          AigcImageTask: S.optional(__S(2994, __c93, 18)),
-          AigcVideoTask: S.optional(__S(3000, __c93, 24)),
+          AigcImageTask: S.optional(__S(2996, __c93, 20)),
+          AigcVideoTask: S.optional(__S(3002, __c93, 26)),
           ImportMediaKnowledge: S.optional(__S(2593, __c81, 1)),
-          SceneAigcImageTask: S.optional(__S(3002, __c93, 26)),
+          SceneAigcImageTask: S.optional(__S(3005, __c93, 29)),
           SceneAigcVideoTask: S.optional(__S(2595, __c81, 3)),
           ProcessImageAsyncTask: S.optional(__S(2599, __c81, 7)),
-          ExtractBlindWatermarkTask: S.optional(__S(3003, __c93, 27)),
-          CreateAigcAdvancedCustomElementTask: S.optional(__S(3008, __c94, 0)),
-          CreateAigcCustomVoiceTask: S.optional(__S(3013, __c94, 5)),
+          ExtractBlindWatermarkTask: S.optional(__S(3006, __c93, 30)),
+          CreateAigcAdvancedCustomElementTask: S.optional(__S(3011, __c94, 3)),
+          CreateAigcCustomVoiceTask: S.optional(__S(3016, __c94, 8)),
           CreateAigcSubjectTask: S.optional(__S(2602, __c81, 10)),
           AigcVideoRedrawTask: S.optional(__S(2605, __c81, 13)),
           AigcAudioTask: S.optional(__S(2610, __c81, 18)),
           CreateAigcAudioCloneTask: S.optional(__S(2613, __c81, 21)),
-          DescribeAigcFaceInfoAsyncTask: S.optional(__S(3016, __c94, 8)),
-          AigcHunyuan3DTask: S.optional(__S(3021, __c94, 13)),
+          DescribeAigcFaceInfoAsyncTask: S.optional(__S(3019, __c94, 11)),
+          AigcHunyuan3DTask: S.optional(__S(3024, __c94, 16)),
           DesignVoiceAsyncTask: S.optional(__S(2616, __c81, 24)),
           CloneVoiceAsyncTask: S.optional(__S(2619, __c81, 27)),
           TextToSpeechAsyncTask: S.optional(__S(2622, __c81, 30)),
@@ -15009,6 +15204,9 @@ function __c82(j: number): any {
           VideoDepthEstimationTask: S.optional(__S(2627, __c82, 3)),
           DNATask: S.optional(__S(2630, __c82, 6)),
           SearchMediaBySemanticsAsync: S.optional(__S(2631, __c82, 7)),
+          CloneViralTask: S.optional(__S(3034, __c94, 26)),
+          VideoFaceSwapTask: S.optional(__S(2635, __c82, 11)),
+          VideoCharacterSwapTask: S.optional(__S(2637, __c82, 13)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });
@@ -16699,10 +16897,30 @@ function __c93(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          InputTextTokens: S.optional(S.Number),
+          InputImageTokens: S.optional(S.Number),
+          OutputImageTokens: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AigcImageTaskUsage" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          InputTokens: S.optional(S.Number),
+          Model: S.optional(S.String),
+          OutputTokens: S.optional(S.Number),
+          ReasoningTokens: S.optional(S.Number),
+          TotalTokens: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AigcImageTaskSvgUsage" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           FileInfos: S.optional(__S(2992, __c93, 16)),
+          Usage: S.optional(__S(2993, __c93, 17)),
+          SvgUsage: S.optional(__S(2994, __c93, 18)),
         }),
       ).annotate({ identifier: "AigcImageTaskOutput" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -16712,12 +16930,12 @@ function __c93(j: number): any {
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
           Input: S.optional(__S(2990, __c93, 14)),
-          Output: S.optional(__S(2993, __c93, 17)),
+          Output: S.optional(__S(2995, __c93, 19)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcImageTask" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           ModelName: S.optional(S.String),
@@ -16737,7 +16955,7 @@ function __c93(j: number): any {
           ExtInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcVideoTaskInput" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           StorageMode: S.optional(S.String),
@@ -16752,9 +16970,9 @@ function __c93(j: number): any {
           UsageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcVideoTaskOutputFileInfo" });
-    case 21:
-      return S.Array(__S(2996, __c93, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(2998, __c93, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           InputTokens: S.optional(S.Number),
@@ -16765,16 +16983,16 @@ function __c93(j: number): any {
           TotalSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AigcVideoTaskUsage" });
-    case 23:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          FileInfos: S.optional(__S(2997, __c93, 21)),
+          FileInfos: S.optional(__S(2999, __c93, 23)),
           ProcedureTaskIds: S.optional(__S(96, __c3, 0)),
           TotalInputVideoDuration: S.optional(S.Number),
-          Usage: S.optional(__S(2998, __c93, 22)),
+          Usage: S.optional(__S(3000, __c93, 24)),
         }),
       ).annotate({ identifier: "AigcVideoTaskOutput" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -16783,13 +17001,13 @@ function __c93(j: number): any {
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(2995, __c93, 19)),
-          Output: S.optional(__S(2999, __c93, 23)),
+          Input: S.optional(__S(2997, __c93, 21)),
+          Output: S.optional(__S(3001, __c93, 25)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcVideoTask" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           SceneInfo: S.optional(__S(8355, __c261, 3)),
@@ -16797,7 +17015,13 @@ function __c93(j: number): any {
           OutputConfig: S.optional(__S(8356, __c261, 4)),
         }),
       ).annotate({ identifier: "SceneAigcImageTaskInput" });
-    case 26:
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(2992, __c93, 16)),
+        }),
+      ).annotate({ identifier: "SceneAigcImageTaskOutput" });
+    case 29:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -16805,13 +17029,13 @@ function __c93(j: number): any {
           ErrCode: S.optional(S.Number),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(3001, __c93, 25)),
-          Output: S.optional(__S(2993, __c93, 17)),
+          Input: S.optional(__S(3003, __c93, 27)),
+          Output: S.optional(__S(3004, __c93, 28)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "SceneAigcImageTask" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -16828,7 +17052,7 @@ function __c93(j: number): any {
           SessionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtractBlindWatermarkTask" });
-    case 28:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           ElementName: S.optional(S.String),
@@ -16840,21 +17064,6 @@ function __c93(j: number): any {
           TagList: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAigcAdvancedCustomElementInput" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          ElementId: S.optional(S.String),
-          ElementInfo: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdvancedElementInfo" });
-    case 30:
-      return S.Array(__S(3005, __c93, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          InfoList: S.optional(__S(3006, __c93, 30)),
-        }),
-      ).annotate({ identifier: "CreateAigcAdvancedCustomElementOutput" });
   }
 }
 function __c94(j: number): any {
@@ -16862,19 +17071,34 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ElementId: S.optional(S.String),
+          ElementInfo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdvancedElementInfo" });
+    case 1:
+      return S.Array(__S(3008, __c94, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          InfoList: S.optional(__S(3009, __c94, 1)),
+        }),
+      ).annotate({ identifier: "CreateAigcAdvancedCustomElementOutput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           TaskId: S.optional(S.String),
           Status: S.optional(S.String),
           ErrCode: S.optional(S.Number),
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(3004, __c93, 28)),
-          Output: S.optional(__S(3007, __c93, 31)),
+          Input: S.optional(__S(3007, __c93, 31)),
+          Output: S.optional(__S(3010, __c94, 2)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAigcAdvancedCustomElementTask" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           VoiceName: S.optional(S.String),
@@ -16882,48 +17106,21 @@ function __c94(j: number): any {
           VideoId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAigcCustomVoiceInput" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           VoiceId: S.optional(S.String),
           VoiceInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomVoiceInfo" });
-    case 3:
-      return S.Array(__S(3010, __c94, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          InfoList: S.optional(__S(3011, __c94, 3)),
-        }),
-      ).annotate({ identifier: "CreateAigcCustomVoiceOutput" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          Status: S.optional(S.String),
-          ErrCode: S.optional(S.Number),
-          ErrCodeExt: S.optional(S.String),
-          Message: S.optional(S.String),
-          Progress: S.optional(S.Number),
-          Input: S.optional(__S(3009, __c94, 1)),
-          Output: S.optional(__S(3012, __c94, 4)),
-          SessionId: S.optional(S.String),
-          SessionContext: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAigcCustomVoiceTask" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          FileInfos: S.optional(__S(1120, __c35, 0)),
-        }),
-      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncInput" });
+      return S.Array(__S(3013, __c94, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          FaceInfoSet: S.optional(__S(10627, __c332, 3)),
+          InfoList: S.optional(__S(3014, __c94, 6)),
         }),
-      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncOutput" });
+      ).annotate({ identifier: "CreateAigcCustomVoiceOutput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -16933,13 +17130,40 @@ function __c94(j: number): any {
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(3014, __c94, 6)),
+          Input: S.optional(__S(3012, __c94, 4)),
           Output: S.optional(__S(3015, __c94, 7)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncTask" });
+      ).annotate({ identifier: "CreateAigcCustomVoiceTask" });
     case 9:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncInput" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          FaceInfoSet: S.optional(__S(10627, __c332, 3)),
+        }),
+      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncOutput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(3017, __c94, 9)),
+          Output: S.optional(__S(3018, __c94, 10)),
+          SessionId: S.optional(S.String),
+          SessionContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAigcFaceInfoAsyncTask" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           ImageInfos: S.optional(__S(1120, __c35, 0)),
@@ -16956,7 +17180,7 @@ function __c94(j: number): any {
           OutputConfig: S.optional(__S(2530, __c79, 2)),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTaskInput" });
-    case 10:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           StorageMode: S.optional(S.String),
@@ -16966,15 +17190,15 @@ function __c94(j: number): any {
           PreviewFileUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTaskOutputFileInfo" });
-    case 11:
-      return S.Array(__S(3018, __c94, 10));
-    case 12:
+    case 14:
+      return S.Array(__S(3021, __c94, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          FileInfos: S.optional(__S(3019, __c94, 11)),
+          FileInfos: S.optional(__S(3022, __c94, 14)),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTaskOutput" });
-    case 13:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -16983,12 +17207,106 @@ function __c94(j: number): any {
           ErrCodeExt: S.optional(S.String),
           Message: S.optional(S.String),
           Progress: S.optional(S.Number),
-          Input: S.optional(__S(3017, __c94, 9)),
-          Output: S.optional(__S(3020, __c94, 12)),
+          Input: S.optional(__S(3020, __c94, 12)),
+          Output: S.optional(__S(3023, __c94, 15)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTask" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          Description: S.optional(S.String),
+          Images: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralProduct" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          UserPrompt: S.optional(S.String),
+          Language: S.optional(S.String),
+          Market: S.optional(S.String),
+          FissionLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralContent" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          Gender: S.optional(S.String),
+          Age: S.optional(S.String),
+          Ethnicity: S.optional(S.String),
+          BodyType: S.optional(S.String),
+          Images: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralPersona" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          Outfits: S.optional(__S(1120, __c35, 0)),
+          Backgrounds: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralReference" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          StorageMode: S.optional(S.String),
+          MediaName: S.optional(S.String),
+          ClassId: S.optional(S.Number),
+          ExpireTime: S.optional(S.String),
+          Duration: S.optional(S.Number),
+          Resolution: S.optional(S.String),
+          AspectRatio: S.optional(S.String),
+          ModelTier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralOutputConfig" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(1120, __c35, 0)),
+          Mode: S.optional(S.String),
+          Product: S.optional(__S(3025, __c94, 17)),
+          Content: S.optional(__S(3026, __c94, 18)),
+          Persona: S.optional(__S(3027, __c94, 19)),
+          Reference: S.optional(__S(3028, __c94, 20)),
+          OutputConfig: S.optional(__S(3029, __c94, 21)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskInput" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          StorageMode: S.optional(S.String),
+          MediaName: S.optional(S.String),
+          ClassId: S.optional(S.Number),
+          ExpireTime: S.optional(S.String),
+          FileType: S.optional(S.String),
+          FileId: S.optional(S.String),
+          FileUrl: S.optional(S.String),
+          MetaData: S.optional(__S(1669, __c52, 5)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskOutputFileInfo" });
+    case 24:
+      return S.Array(__S(3031, __c94, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(3032, __c94, 24)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskOutput" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(3030, __c94, 22)),
+          Output: S.optional(__S(3033, __c94, 25)),
+          SessionContext: S.optional(S.String),
+          SessionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralTask" });
   }
 }
 function __c95(j: number): any {
@@ -19545,15 +19863,16 @@ function __c182(j: number): any {
           PersistenceCompleteEvent: S.optional(S.NullOr(__S(5831, __c182, 7))),
           ComplexAdaptiveDynamicStreamingCompleteEvent: S.optional(S.NullOr(__S(2983, __c93, 7))),
           ProcessMediaByMPSCompleteEvent: S.optional(__S(2989, __c93, 13)),
-          AigcImageCompleteEvent: S.optional(__S(2994, __c93, 18)),
-          AigcVideoCompleteEvent: S.optional(__S(3000, __c93, 24)),
-          ExtractBlindWatermarkComplete: S.optional(__S(3003, __c93, 27)),
-          SceneAigcImageCompleteEvent: S.optional(__S(3002, __c93, 26)),
+          AigcImageCompleteEvent: S.optional(__S(2996, __c93, 20)),
+          AigcVideoCompleteEvent: S.optional(__S(3002, __c93, 26)),
+          ExtractBlindWatermarkComplete: S.optional(__S(3006, __c93, 30)),
+          SceneAigcImageCompleteEvent: S.optional(__S(3005, __c93, 29)),
           ProcessImageAsyncCompleteEvent: S.optional(__S(8010, __c250, 10)),
-          CreateAigcAdvancedCustomElementCompleteEvent: S.optional(__S(3008, __c94, 0)),
-          CreateAigcCustomVoiceCompleteEvent: S.optional(__S(3013, __c94, 5)),
-          DescribeAigcFaceInfoAsyncCompleteEvent: S.optional(__S(3016, __c94, 8)),
-          AigcHunyuan3DCompleteEvent: S.optional(__S(3021, __c94, 13)),
+          CreateAigcAdvancedCustomElementCompleteEvent: S.optional(__S(3011, __c94, 3)),
+          CreateAigcCustomVoiceCompleteEvent: S.optional(__S(3016, __c94, 8)),
+          DescribeAigcFaceInfoAsyncCompleteEvent: S.optional(__S(3019, __c94, 11)),
+          AigcHunyuan3DCompleteEvent: S.optional(__S(3024, __c94, 16)),
+          CloneViralCompleteEvent: S.optional(__S(3034, __c94, 26)),
         }),
       ).annotate({ identifier: "EventContent" });
     case 9:
@@ -19587,6 +19906,7 @@ function __c183(j: number): any {
           ExtInfo: S.optional(S.String),
           SourceContext: S.optional(S.String),
           MediaStoragePath: S.optional(S.String),
+          Tags: S.optional(__S(96, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "PullUpload" })),
       ).annotate({ identifier: "PullUploadRequest" });
@@ -21176,6 +21496,7 @@ function __c243(j: number): any {
           EndTimeOffset: S.optional(S.Number),
           OverrideParameter: S.optional(__S(7781, __c243, 5)),
           SubtitleInfoSet: S.optional(__S(7783, __c243, 7)),
+          OutputObjectPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranscodeTaskInput" });
     case 9:
@@ -21240,6 +21561,7 @@ function __c243(j: number): any {
           SubtitleSet: S.optional(__S(96, __c3, 0)),
           SubtitleInfoSet: S.optional(__S(7783, __c243, 7)),
           DrmInfo: S.optional(__S(7790, __c243, 14)),
+          OutputObjectPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdaptiveDynamicStreamingTaskInput" });
   }

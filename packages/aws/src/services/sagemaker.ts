@@ -3688,12 +3688,19 @@ export interface HiddenSageMakerImage {
 }
 export type HiddenSageMakerImageVersionAliasesList = HiddenSageMakerImage[];
 export type ExecutionRoleSessionNameMode = "STATIC" | "USER_IDENTITY" | (string & {});
+export type SpaceFeature =
+  | "RemoteAccess"
+  | "QuickStartTemplates"
+  | "SharedSpaceCreation"
+  | (string & {});
+export type HiddenSpaceFeaturesList = SpaceFeature[];
 export interface StudioWebPortalSettings {
   HiddenMlTools?: MlTools[] | undefined;
   HiddenAppTypes?: AppType[] | undefined;
   HiddenInstanceTypes?: AppInstanceType[] | undefined;
   HiddenSageMakerImageVersionAliases?: HiddenSageMakerImage[] | undefined;
   ExecutionRoleSessionNameMode?: ExecutionRoleSessionNameMode | undefined;
+  HiddenSpaceFeatures?: SpaceFeature[] | undefined;
 }
 export type AutoMountHomeEFS = "Enabled" | "Disabled" | "DefaultAsDomain" | (string & {});
 export interface UserSettings {
@@ -5293,12 +5300,12 @@ export interface CreateModelBiasJobDefinitionResponse {
 export interface ModelCardSecurityConfig {
   KmsKeyId?: string | undefined;
 }
-export type ModelCardContent = string | redacted.Redacted<string>;
+export type ModelCardContent = redacted.Redacted<string>;
 export type ModelCardStatus = "Draft" | "PendingReview" | "Approved" | "Archived" | (string & {});
 export interface CreateModelCardRequest {
   ModelCardName?: string | undefined;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -5442,7 +5449,7 @@ export interface ModelPackageSecurityConfig {
   KmsKeyId?: string | undefined;
 }
 export interface ModelPackageModelCard {
-  ModelCardContent?: string | redacted.Redacted<string> | undefined;
+  ModelCardContent?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
 }
 export type StageDescription = string;
@@ -6020,11 +6027,16 @@ export interface RoleGroupAssignment {
   GroupPatterns: string[];
 }
 export type RoleGroupAssignmentsList = RoleGroupAssignment[];
+export type EventBusName = string;
+export interface PartnerAppEventBridgeConfiguration {
+  EventBusName: string;
+}
 export interface PartnerAppConfig {
   AdminUsers?: string[] | undefined;
   Arguments?: { [key: string]: string | undefined } | undefined;
   AssignedGroupPatterns?: string[] | undefined;
   RoleGroupAssignments?: RoleGroupAssignment[] | undefined;
+  EventBridgeConfiguration?: PartnerAppEventBridgeConfiguration | undefined;
 }
 export type InstanceArn = string;
 export interface IdcConfigInput {
@@ -6538,6 +6550,28 @@ export interface ModelPackageConfig {
   ModelPackageGroupArn: string;
   SourceModelPackageArn?: string | undefined;
 }
+export type DcgmMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface DcgmMetrics {
+  MetricLevel?: DcgmMetricLevel | undefined;
+}
+export type HostMetricLevel = "DISABLED" | "BASIC" | "ADVANCED" | (string & {});
+export interface HostMetrics {
+  MetricLevel?: HostMetricLevel | undefined;
+}
+export type NcclMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NcclMetrics {
+  MetricLevel?: NcclMetricLevel | undefined;
+}
+export type NetworkMetricLevel = "DISABLED" | "ENABLED" | (string & {});
+export interface NetworkMetrics {
+  MetricLevel?: NetworkMetricLevel | undefined;
+}
+export interface DetailedObservabilityConfig {
+  DcgmMetrics?: DcgmMetrics | undefined;
+  HostMetrics?: HostMetrics | undefined;
+  NcclMetrics?: NcclMetrics | undefined;
+  NetworkMetrics?: NetworkMetrics | undefined;
+}
 export interface CreateTrainingJobRequest {
   TrainingJobName?: string | undefined;
   HyperParameters?: { [key: string]: string | undefined } | undefined;
@@ -6567,6 +6601,7 @@ export interface CreateTrainingJobRequest {
   ServerlessJobConfig?: ServerlessJobConfig | undefined;
   MlflowConfig?: MlflowConfig | undefined;
   ModelPackageConfig?: ModelPackageConfig | undefined;
+  DetailedObservabilityConfig?: DetailedObservabilityConfig | undefined;
 }
 export type TrainingJobArn = string;
 export interface CreateTrainingJobResponse {
@@ -6729,7 +6764,7 @@ export interface CognitoConfig {
   UserPool?: string | undefined;
   ClientId?: string | undefined;
 }
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export type OidcEndpoint = string;
 export type Scope = string;
 export type AuthenticationRequestExtraParamsKey = string;
@@ -6737,7 +6772,7 @@ export type AuthenticationRequestExtraParamsValue = string;
 export type AuthenticationRequestExtraParams = { [key: string]: string | undefined };
 export interface OidcConfig {
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Issuer?: string | undefined;
   AuthorizationEndpoint?: string | undefined;
   TokenEndpoint?: string | undefined;
@@ -10691,7 +10726,7 @@ export interface DescribeModelCardResponse {
   ModelCardArn: string;
   ModelCardName: string;
   ModelCardVersion: number;
-  Content: string | redacted.Redacted<string>;
+  Content: redacted.Redacted<string>;
   ModelCardStatus: ModelCardStatus;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
   CreationTime: Date;
@@ -11517,6 +11552,7 @@ export type ReservedCapacityStatus =
   | "Expired"
   | "Failed"
   | (string & {});
+export type AvailabilityZoneId = string;
 export type ReservedCapacityDurationHours = number;
 export type ReservedCapacityDurationMinutes = number;
 export type ReservedCapacityInstanceType =
@@ -11550,6 +11586,7 @@ export interface DescribeReservedCapacityResponse {
   ReservedCapacityType?: ReservedCapacityType | undefined;
   Status?: ReservedCapacityStatus | undefined;
   AvailabilityZone?: string | undefined;
+  AvailabilityZoneId?: string | undefined;
   DurationHours?: number | undefined;
   DurationMinutes?: number | undefined;
   StartTime?: Date | undefined;
@@ -11872,6 +11909,14 @@ export interface DescribeTrainingJobResponse {
   MlflowDetails?: MlflowDetails | undefined;
   ProgressInfo?: TrainingProgressInfo | undefined;
   OutputModelPackageArn?: string | undefined;
+  DetailedObservabilityConfig?:
+    | (DetailedObservabilityConfig & {
+        DcgmMetrics: DcgmMetrics & { MetricLevel: DcgmMetricLevel };
+        HostMetrics: HostMetrics & { MetricLevel: HostMetricLevel };
+        NcclMetrics: NcclMetrics & { MetricLevel: NcclMetricLevel };
+        NetworkMetrics: NetworkMetrics & { MetricLevel: NetworkMetricLevel };
+      })
+    | undefined;
 }
 export type TrainingPlanNameOrArn = string;
 export interface DescribeTrainingPlanRequest {
@@ -11895,7 +11940,17 @@ export type SageMakerResourceName =
   | "studio-apps"
   | (string & {});
 export type SageMakerResourceNames = SageMakerResourceName[];
-export type AvailabilityZoneId = string;
+export type ResourceAssociationStatus =
+  | "Pending"
+  | "Active"
+  | "Failed"
+  | "Deleting"
+  | (string & {});
+export interface ResourceAssociation {
+  TargetResource?: SageMakerResourceName | undefined;
+  Status?: ResourceAssociationStatus | undefined;
+}
+export type ResourceAssociations = ResourceAssociation[];
 export interface ReservedCapacitySummary {
   ReservedCapacityArn?: string | undefined;
   ReservedCapacityType?: ReservedCapacityType | undefined;
@@ -11930,6 +11985,12 @@ export interface DescribeTrainingPlanResponse {
   AvailableSpareInstanceCount?: number | undefined;
   TotalUltraServerCount?: number | undefined;
   TargetResources?: SageMakerResourceName[] | undefined;
+  ResourceAssociations?:
+    | (ResourceAssociation & {
+        TargetResource: SageMakerResourceName;
+        Status: ResourceAssociationStatus;
+      })[]
+    | undefined;
   ReservedCapacitySummaries?:
     | (ReservedCapacitySummary & {
         ReservedCapacityArn: ReservedCapacityArn;
@@ -16452,7 +16513,7 @@ export interface ModelCard {
   ModelCardArn?: string | undefined;
   ModelCardName?: string | undefined;
   ModelCardVersion?: number | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
   SecurityConfig?: ModelCardSecurityConfig | undefined;
   CreationTime?: Date | undefined;
@@ -17517,6 +17578,7 @@ export interface ReservedCapacityOffering {
   InstanceType?: ReservedCapacityInstanceType | undefined;
   InstanceCount?: number | undefined;
   AvailabilityZone?: string | undefined;
+  AvailabilityZoneId?: string | undefined;
   DurationHours?: number | undefined;
   DurationMinutes?: number | undefined;
   StartTime?: Date | undefined;
@@ -17528,6 +17590,7 @@ export type ReservedCapacityOfferings = ReservedCapacityOffering[];
 export interface TrainingPlanOffering {
   TrainingPlanOfferingId?: string | undefined;
   TargetResources?: SageMakerResourceName[] | undefined;
+  EligibleResources?: SageMakerResourceName[] | undefined;
   RequestedStartTimeAfter?: Date | undefined;
   RequestedEndTimeBefore?: Date | undefined;
   DurationHours?: number | undefined;
@@ -18106,7 +18169,7 @@ export interface UpdateMlflowTrackingServerResponse {
 }
 export interface UpdateModelCardRequest {
   ModelCardName?: string | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   ModelCardStatus?: ModelCardStatus | undefined;
 }
 export interface UpdateModelCardResponse {
@@ -18288,6 +18351,21 @@ export interface UpdateTrainingJobRequest {
 }
 export interface UpdateTrainingJobResponse {
   TrainingJobArn: string;
+}
+export interface UpdateTrainingPlanRequest {
+  TrainingPlanArn?: string | undefined;
+  TargetResources?: SageMakerResourceName[] | undefined;
+}
+export interface UpdateTrainingPlanResponse {
+  TrainingPlanArn: string;
+  Status: TrainingPlanStatus;
+  TargetResources?: SageMakerResourceName[] | undefined;
+  ResourceAssociations?:
+    | (ResourceAssociation & {
+        TargetResource: SageMakerResourceName;
+        Status: ResourceAssociationStatus;
+      })[]
+    | undefined;
 }
 export interface UpdateTrialRequest {
   TrialName?: string | undefined;
@@ -18739,8 +18817,8 @@ export const createAIRecommendationJob: API.OperationMethod<
   CreateAIRecommendationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<CreateAIRecommendationJobRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<CreateAIRecommendationJobResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<CreateAIRecommendationJobRequest>,
+  output: __S(7008, __c219, 0) as any as S.Schema<CreateAIRecommendationJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18760,8 +18838,8 @@ export const createAIWorkloadConfig: API.OperationMethod<
   CreateAIWorkloadConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<CreateAIWorkloadConfigRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<CreateAIWorkloadConfigResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<CreateAIWorkloadConfigRequest>,
+  output: __S(7552, __c236, 0) as any as S.Schema<CreateAIWorkloadConfigResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18781,8 +18859,8 @@ export const createAlgorithm: API.OperationMethod<
   CreateAlgorithmError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<CreateAlgorithmInput>,
-  output: __S(7905, __c247, 1) as any as S.Schema<CreateAlgorithmOutput>,
+  input: __S(7936, __c248, 0) as any as S.Schema<CreateAlgorithmInput>,
+  output: __S(7937, __c248, 1) as any as S.Schema<CreateAlgorithmOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18802,8 +18880,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(8481, __c265, 1) as any as S.Schema<CreateAppResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(8513, __c266, 1) as any as S.Schema<CreateAppResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18823,8 +18901,8 @@ export const createAppImageConfig: API.OperationMethod<
   CreateAppImageConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<CreateAppImageConfigRequest>,
-  output: __S(8928, __c279, 0) as any as S.Schema<CreateAppImageConfigResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<CreateAppImageConfigRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<CreateAppImageConfigResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18844,8 +18922,8 @@ export const createArtifact: API.OperationMethod<
   CreateArtifactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<CreateArtifactRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<CreateArtifactResponse>,
+  input: __S(9344, __c292, 0) as any as S.Schema<CreateArtifactRequest>,
+  output: __S(9408, __c294, 0) as any as S.Schema<CreateArtifactResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18877,8 +18955,8 @@ export const createAutoMLJob: API.OperationMethod<
   CreateAutoMLJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<CreateAutoMLJobRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<CreateAutoMLJobResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<CreateAutoMLJobRequest>,
+  output: __S(9920, __c310, 0) as any as S.Schema<CreateAutoMLJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18914,8 +18992,8 @@ export const createAutoMLJobV2: API.OperationMethod<
   CreateAutoMLJobV2Error,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<CreateAutoMLJobV2Request>,
-  output: __S(9888, __c309, 0) as any as S.Schema<CreateAutoMLJobV2Response>,
+  input: __S(10304, __c322, 0) as any as S.Schema<CreateAutoMLJobV2Request>,
+  output: __S(9920, __c310, 0) as any as S.Schema<CreateAutoMLJobV2Response>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18935,8 +19013,8 @@ export const createCluster: API.OperationMethod<
   CreateClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<CreateClusterRequest>,
-  output: __S(10720, __c335, 0) as any as S.Schema<CreateClusterResponse>,
+  input: __S(10720, __c335, 0) as any as S.Schema<CreateClusterRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<CreateClusterResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18960,8 +19038,8 @@ export const createClusterExtension: API.OperationMethod<
   CreateClusterExtensionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c352, 0) as any as S.Schema<CreateClusterExtensionRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<CreateClusterExtensionResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<CreateClusterExtensionRequest>,
+  output: __S(11328, __c354, 0) as any as S.Schema<CreateClusterExtensionResponse>,
   errors: [ConflictException, ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -18984,8 +19062,8 @@ export const createClusterSchedulerConfig: API.OperationMethod<
   CreateClusterSchedulerConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11680, __c365, 0) as any as S.Schema<CreateClusterSchedulerConfigRequest>,
-  output: __S(11681, __c365, 1) as any as S.Schema<CreateClusterSchedulerConfigResponse>,
+  input: __S(11712, __c366, 0) as any as S.Schema<CreateClusterSchedulerConfigRequest>,
+  output: __S(11713, __c366, 1) as any as S.Schema<CreateClusterSchedulerConfigResponse>,
   errors: [ConflictException, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19007,8 +19085,8 @@ export const createCodeRepository: API.OperationMethod<
   CreateCodeRepositoryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12064, __c377, 0) as any as S.Schema<CreateCodeRepositoryInput>,
-  output: __S(12128, __c379, 0) as any as S.Schema<CreateCodeRepositoryOutput>,
+  input: __S(12096, __c378, 0) as any as S.Schema<CreateCodeRepositoryInput>,
+  output: __S(12160, __c380, 0) as any as S.Schema<CreateCodeRepositoryOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19044,8 +19122,8 @@ export const createCompilationJob: API.OperationMethod<
   CreateCompilationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c390, 0) as any as S.Schema<CreateCompilationJobRequest>,
-  output: __S(12481, __c390, 1) as any as S.Schema<CreateCompilationJobResponse>,
+  input: __S(12512, __c391, 0) as any as S.Schema<CreateCompilationJobRequest>,
+  output: __S(12513, __c391, 1) as any as S.Schema<CreateCompilationJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19065,8 +19143,8 @@ export const createComputeQuota: API.OperationMethod<
   CreateComputeQuotaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12960, __c405, 0) as any as S.Schema<CreateComputeQuotaRequest>,
-  output: __S(12961, __c405, 1) as any as S.Schema<CreateComputeQuotaResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<CreateComputeQuotaRequest>,
+  output: __S(12993, __c406, 1) as any as S.Schema<CreateComputeQuotaResponse>,
   errors: [ConflictException, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19086,8 +19164,8 @@ export const createContext: API.OperationMethod<
   CreateContextError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13344, __c417, 0) as any as S.Schema<CreateContextRequest>,
-  output: __S(13376, __c418, 0) as any as S.Schema<CreateContextResponse>,
+  input: __S(13376, __c418, 0) as any as S.Schema<CreateContextRequest>,
+  output: __S(13408, __c419, 0) as any as S.Schema<CreateContextResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19110,8 +19188,8 @@ export const createDataQualityJobDefinition: API.OperationMethod<
   CreateDataQualityJobDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c429, 0) as any as S.Schema<CreateDataQualityJobDefinitionRequest>,
-  output: __S(13792, __c431, 0) as any as S.Schema<CreateDataQualityJobDefinitionResponse>,
+  input: __S(13760, __c430, 0) as any as S.Schema<CreateDataQualityJobDefinitionRequest>,
+  output: __S(13824, __c432, 0) as any as S.Schema<CreateDataQualityJobDefinitionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19131,8 +19209,8 @@ export const createDeviceFleet: API.OperationMethod<
   CreateDeviceFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14144, __c442, 0) as any as S.Schema<CreateDeviceFleetRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<CreateDeviceFleetResponse>,
+  input: __S(14176, __c443, 0) as any as S.Schema<CreateDeviceFleetRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<CreateDeviceFleetResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19172,8 +19250,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14560, __c455, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(14561, __c455, 1) as any as S.Schema<CreateDomainResponse>,
+  input: __S(14592, __c456, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(14593, __c456, 1) as any as S.Schema<CreateDomainResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19193,8 +19271,8 @@ export const createEdgeDeploymentPlan: API.OperationMethod<
   CreateEdgeDeploymentPlanError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15040, __c470, 0) as any as S.Schema<CreateEdgeDeploymentPlanRequest>,
-  output: __S(15041, __c470, 1) as any as S.Schema<CreateEdgeDeploymentPlanResponse>,
+  input: __S(15072, __c471, 0) as any as S.Schema<CreateEdgeDeploymentPlanRequest>,
+  output: __S(15073, __c471, 1) as any as S.Schema<CreateEdgeDeploymentPlanResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19214,8 +19292,8 @@ export const createEdgeDeploymentStage: API.OperationMethod<
   CreateEdgeDeploymentStageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<CreateEdgeDeploymentStageRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<CreateEdgeDeploymentStageResponse>,
+  input: __S(15520, __c485, 0) as any as S.Schema<CreateEdgeDeploymentStageRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<CreateEdgeDeploymentStageResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19235,8 +19313,8 @@ export const createEdgePackagingJob: API.OperationMethod<
   CreateEdgePackagingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15872, __c496, 0) as any as S.Schema<CreateEdgePackagingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<CreateEdgePackagingJobResponse>,
+  input: __S(15904, __c497, 0) as any as S.Schema<CreateEdgePackagingJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<CreateEdgePackagingJobResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19292,8 +19370,8 @@ export const createEndpoint: API.OperationMethod<
   CreateEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16128, __c504, 0) as any as S.Schema<CreateEndpointInput>,
-  output: __S(16224, __c507, 0) as any as S.Schema<CreateEndpointOutput>,
+  input: __S(16192, __c506, 0) as any as S.Schema<CreateEndpointInput>,
+  output: __S(16288, __c509, 0) as any as S.Schema<CreateEndpointOutput>,
   errors: [ResourceLimitExceeded, EndpointConfigNotFound, EndpointAlreadyExists],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19324,8 +19402,8 @@ export const createEndpointConfig: API.OperationMethod<
   CreateEndpointConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16256, __c508, 0) as any as S.Schema<CreateEndpointConfigInput>,
-  output: __S(16257, __c508, 1) as any as S.Schema<CreateEndpointConfigOutput>,
+  input: __S(16320, __c510, 0) as any as S.Schema<CreateEndpointConfigInput>,
+  output: __S(16321, __c510, 1) as any as S.Schema<CreateEndpointConfigOutput>,
   errors: [ResourceLimitExceeded, EndpointConfigAlreadyExists],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19357,8 +19435,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16384, __c512, 0) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(16416, __c513, 0) as any as S.Schema<CreateExperimentResponse>,
+  input: __S(16448, __c514, 0) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(16480, __c515, 0) as any as S.Schema<CreateExperimentResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19384,8 +19462,8 @@ export const createFeatureGroup: API.OperationMethod<
   CreateFeatureGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16448, __c514, 0) as any as S.Schema<CreateFeatureGroupRequest>,
-  output: __S(16576, __c518, 0) as any as S.Schema<CreateFeatureGroupResponse>,
+  input: __S(16512, __c516, 0) as any as S.Schema<CreateFeatureGroupRequest>,
+  output: __S(16640, __c520, 0) as any as S.Schema<CreateFeatureGroupResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19405,8 +19483,8 @@ export const createFlowDefinition: API.OperationMethod<
   CreateFlowDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16640, __c520, 0) as any as S.Schema<CreateFlowDefinitionRequest>,
-  output: __S(16641, __c520, 1) as any as S.Schema<CreateFlowDefinitionResponse>,
+  input: __S(16704, __c522, 0) as any as S.Schema<CreateFlowDefinitionRequest>,
+  output: __S(16705, __c522, 1) as any as S.Schema<CreateFlowDefinitionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19433,8 +19511,8 @@ export const createGlobalInferenceGateway: API.OperationMethod<
   CreateGlobalInferenceGatewayError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16737, __c523, 1) as any as S.Schema<CreateGlobalInferenceGatewayRequest>,
-  output: __S(16738, __c523, 2) as any as S.Schema<CreateGlobalInferenceGatewayResponse>,
+  input: __S(16801, __c525, 1) as any as S.Schema<CreateGlobalInferenceGatewayRequest>,
+  output: __S(16802, __c525, 2) as any as S.Schema<CreateGlobalInferenceGatewayResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19454,8 +19532,8 @@ export const createHub: API.OperationMethod<
   CreateHubError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16800, __c525, 0) as any as S.Schema<CreateHubRequest>,
-  output: __S(16832, __c526, 0) as any as S.Schema<CreateHubResponse>,
+  input: __S(16864, __c527, 0) as any as S.Schema<CreateHubRequest>,
+  output: __S(16896, __c528, 0) as any as S.Schema<CreateHubResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19476,8 +19554,8 @@ export const createHubContentPresignedUrls: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AuthorizedUrl
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(16897, __c528, 1) as any as S.Schema<CreateHubContentPresignedUrlsRequest>,
-  output: __S(16900, __c528, 4) as any as S.Schema<CreateHubContentPresignedUrlsResponse>,
+  input: __S(16961, __c530, 1) as any as S.Schema<CreateHubContentPresignedUrlsRequest>,
+  output: __S(16964, __c530, 4) as any as S.Schema<CreateHubContentPresignedUrlsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19507,8 +19585,8 @@ export const createHubContentReference: API.OperationMethod<
   CreateHubContentReferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16928, __c529, 0) as any as S.Schema<CreateHubContentReferenceRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<CreateHubContentReferenceResponse>,
+  input: __S(16992, __c531, 0) as any as S.Schema<CreateHubContentReferenceRequest>,
+  output: __S(17024, __c532, 0) as any as S.Schema<CreateHubContentReferenceResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19528,8 +19606,8 @@ export const createHumanTaskUi: API.OperationMethod<
   CreateHumanTaskUiError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16992, __c531, 0) as any as S.Schema<CreateHumanTaskUiRequest>,
-  output: __S(16993, __c531, 1) as any as S.Schema<CreateHumanTaskUiResponse>,
+  input: __S(17056, __c533, 0) as any as S.Schema<CreateHumanTaskUiRequest>,
+  output: __S(17057, __c533, 1) as any as S.Schema<CreateHumanTaskUiResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19556,8 +19634,8 @@ export const createHyperParameterTuningJob: API.OperationMethod<
   CreateHyperParameterTuningJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17056, __c533, 0) as any as S.Schema<CreateHyperParameterTuningJobRequest>,
-  output: __S(17057, __c533, 1) as any as S.Schema<CreateHyperParameterTuningJobResponse>,
+  input: __S(17120, __c535, 0) as any as S.Schema<CreateHyperParameterTuningJobRequest>,
+  output: __S(17121, __c535, 1) as any as S.Schema<CreateHyperParameterTuningJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19577,8 +19655,8 @@ export const createImage: API.OperationMethod<
   CreateImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17216, __c538, 0) as any as S.Schema<CreateImageRequest>,
-  output: __S(17248, __c539, 0) as any as S.Schema<CreateImageResponse>,
+  input: __S(17280, __c540, 0) as any as S.Schema<CreateImageRequest>,
+  output: __S(17312, __c541, 0) as any as S.Schema<CreateImageResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19602,8 +19680,8 @@ export const createImageVersion: API.OperationMethod<
   CreateImageVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17280, __c540, 0) as any as S.Schema<CreateImageVersionRequest>,
-  output: __S(17312, __c541, 0) as any as S.Schema<CreateImageVersionResponse>,
+  input: __S(17344, __c542, 0) as any as S.Schema<CreateImageVersionRequest>,
+  output: __S(17376, __c543, 0) as any as S.Schema<CreateImageVersionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19623,8 +19701,8 @@ export const createInferenceComponent: API.OperationMethod<
   CreateInferenceComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17344, __c542, 0) as any as S.Schema<CreateInferenceComponentInput>,
-  output: __S(17441, __c545, 1) as any as S.Schema<CreateInferenceComponentOutput>,
+  input: __S(17408, __c544, 0) as any as S.Schema<CreateInferenceComponentInput>,
+  output: __S(17505, __c547, 1) as any as S.Schema<CreateInferenceComponentOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19650,8 +19728,8 @@ export const createInferenceExperiment: API.OperationMethod<
   CreateInferenceExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17504, __c547, 0) as any as S.Schema<CreateInferenceExperimentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CreateInferenceExperimentResponse>,
+  input: __S(17568, __c549, 0) as any as S.Schema<CreateInferenceExperimentRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CreateInferenceExperimentResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19674,8 +19752,8 @@ export const createInferenceRecommendationsJob: API.OperationMethod<
   CreateInferenceRecommendationsJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17730, __c554, 2) as any as S.Schema<CreateInferenceRecommendationsJobRequest>,
-  output: __S(17824, __c557, 0) as any as S.Schema<CreateInferenceRecommendationsJobResponse>,
+  input: __S(17794, __c556, 2) as any as S.Schema<CreateInferenceRecommendationsJobRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<CreateInferenceRecommendationsJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19703,8 +19781,8 @@ export const createInferenceRouter: API.OperationMethod<
   CreateInferenceRouterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17856, __c558, 0) as any as S.Schema<CreateInferenceRouterInput>,
-  output: __S(17920, __c560, 0) as any as S.Schema<CreateInferenceRouterOutput>,
+  input: __S(17920, __c560, 0) as any as S.Schema<CreateInferenceRouterInput>,
+  output: __S(17984, __c562, 0) as any as S.Schema<CreateInferenceRouterOutput>,
   errors: [ConflictException, ResourceAlreadyExists, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19774,8 +19852,8 @@ export const createJob: API.OperationMethod<
   CreateJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17952, __c561, 0) as any as S.Schema<CreateJobRequest>,
-  output: __S(17824, __c557, 0) as any as S.Schema<CreateJobResponse>,
+  input: __S(18016, __c563, 0) as any as S.Schema<CreateJobRequest>,
+  output: __S(17888, __c559, 0) as any as S.Schema<CreateJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19811,8 +19889,8 @@ export const createLabelingJob: API.OperationMethod<
   CreateLabelingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17984, __c562, 0) as any as S.Schema<CreateLabelingJobRequest>,
-  output: __S(17985, __c562, 1) as any as S.Schema<CreateLabelingJobResponse>,
+  input: __S(18048, __c564, 0) as any as S.Schema<CreateLabelingJobRequest>,
+  output: __S(18049, __c564, 1) as any as S.Schema<CreateLabelingJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19838,8 +19916,8 @@ export const createLeaderboard: API.OperationMethod<
   CreateLeaderboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18080, __c565, 0) as any as S.Schema<CreateLeaderboardRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<CreateLeaderboardResponse>,
+  input: __S(18144, __c567, 0) as any as S.Schema<CreateLeaderboardRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<CreateLeaderboardResponse>,
   errors: [ConflictException, ResourceAlreadyExists, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19859,8 +19937,8 @@ export const createMlflowApp: API.OperationMethod<
   CreateMlflowAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18176, __c568, 0) as any as S.Schema<CreateMlflowAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<CreateMlflowAppResponse>,
+  input: __S(18240, __c570, 0) as any as S.Schema<CreateMlflowAppRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<CreateMlflowAppResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19880,8 +19958,8 @@ export const createMlflowTrackingServer: API.OperationMethod<
   CreateMlflowTrackingServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18240, __c570, 0) as any as S.Schema<CreateMlflowTrackingServerRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<CreateMlflowTrackingServerResponse>,
+  input: __S(18304, __c572, 0) as any as S.Schema<CreateMlflowTrackingServerRequest>,
+  output: __S(18336, __c573, 0) as any as S.Schema<CreateMlflowTrackingServerResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19909,8 +19987,8 @@ export const createModel: API.OperationMethod<
   CreateModelError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18304, __c572, 0) as any as S.Schema<CreateModelInput>,
-  output: __S(18305, __c572, 1) as any as S.Schema<CreateModelOutput>,
+  input: __S(18368, __c574, 0) as any as S.Schema<CreateModelInput>,
+  output: __S(18369, __c574, 1) as any as S.Schema<CreateModelOutput>,
   errors: [ResourceLimitExceeded, ModelAlreadyExists],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19933,8 +20011,8 @@ export const createModelBiasJobDefinition: API.OperationMethod<
   CreateModelBiasJobDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18368, __c574, 0) as any as S.Schema<CreateModelBiasJobDefinitionRequest>,
-  output: __S(13792, __c431, 0) as any as S.Schema<CreateModelBiasJobDefinitionResponse>,
+  input: __S(18432, __c576, 0) as any as S.Schema<CreateModelBiasJobDefinitionRequest>,
+  output: __S(13824, __c432, 0) as any as S.Schema<CreateModelBiasJobDefinitionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19956,8 +20034,8 @@ export const createModelCard: API.OperationMethod<
   CreateModelCardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18496, __c578, 0) as any as S.Schema<CreateModelCardRequest>,
-  output: __S(18528, __c579, 0) as any as S.Schema<CreateModelCardResponse>,
+  input: __S(18560, __c580, 0) as any as S.Schema<CreateModelCardRequest>,
+  output: __S(18592, __c581, 0) as any as S.Schema<CreateModelCardResponse>,
   errors: [ConflictException, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -19981,8 +20059,8 @@ export const createModelCardExportJob: API.OperationMethod<
   CreateModelCardExportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18560, __c580, 0) as any as S.Schema<CreateModelCardExportJobRequest>,
-  output: __S(18561, __c580, 1) as any as S.Schema<CreateModelCardExportJobResponse>,
+  input: __S(18624, __c582, 0) as any as S.Schema<CreateModelCardExportJobRequest>,
+  output: __S(18625, __c582, 1) as any as S.Schema<CreateModelCardExportJobResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20005,8 +20083,8 @@ export const createModelExplainabilityJobDefinition: API.OperationMethod<
   CreateModelExplainabilityJobDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18592, __c581, 0) as any as S.Schema<CreateModelExplainabilityJobDefinitionRequest>,
-  output: __S(13792, __c431, 0) as any as S.Schema<CreateModelExplainabilityJobDefinitionResponse>,
+  input: __S(18656, __c583, 0) as any as S.Schema<CreateModelExplainabilityJobDefinitionRequest>,
+  output: __S(13824, __c432, 0) as any as S.Schema<CreateModelExplainabilityJobDefinitionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20034,8 +20112,8 @@ export const createModelPackage: API.OperationMethod<
   CreateModelPackageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18624, __c582, 0) as any as S.Schema<CreateModelPackageInput>,
-  output: __S(18752, __c586, 0) as any as S.Schema<CreateModelPackageOutput>,
+  input: __S(18688, __c584, 0) as any as S.Schema<CreateModelPackageInput>,
+  output: __S(18816, __c588, 0) as any as S.Schema<CreateModelPackageOutput>,
   errors: [ConflictException, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20055,8 +20133,8 @@ export const createModelPackageGroup: API.OperationMethod<
   CreateModelPackageGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18784, __c587, 0) as any as S.Schema<CreateModelPackageGroupInput>,
-  output: __S(18848, __c589, 0) as any as S.Schema<CreateModelPackageGroupOutput>,
+  input: __S(18848, __c589, 0) as any as S.Schema<CreateModelPackageGroupInput>,
+  output: __S(18912, __c591, 0) as any as S.Schema<CreateModelPackageGroupOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20079,8 +20157,8 @@ export const createModelQualityJobDefinition: API.OperationMethod<
   CreateModelQualityJobDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18880, __c590, 0) as any as S.Schema<CreateModelQualityJobDefinitionRequest>,
-  output: __S(13792, __c431, 0) as any as S.Schema<CreateModelQualityJobDefinitionResponse>,
+  input: __S(18944, __c592, 0) as any as S.Schema<CreateModelQualityJobDefinitionRequest>,
+  output: __S(13824, __c432, 0) as any as S.Schema<CreateModelQualityJobDefinitionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20100,8 +20178,8 @@ export const createMonitoringSchedule: API.OperationMethod<
   CreateMonitoringScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18944, __c592, 0) as any as S.Schema<CreateMonitoringScheduleRequest>,
-  output: __S(18976, __c593, 0) as any as S.Schema<CreateMonitoringScheduleResponse>,
+  input: __S(19008, __c594, 0) as any as S.Schema<CreateMonitoringScheduleRequest>,
+  output: __S(19040, __c595, 0) as any as S.Schema<CreateMonitoringScheduleResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20139,8 +20217,8 @@ export const createNotebookInstance: API.OperationMethod<
   CreateNotebookInstanceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19008, __c594, 0) as any as S.Schema<CreateNotebookInstanceInput>,
-  output: __S(19009, __c594, 1) as any as S.Schema<CreateNotebookInstanceOutput>,
+  input: __S(19072, __c596, 0) as any as S.Schema<CreateNotebookInstanceInput>,
+  output: __S(19073, __c596, 1) as any as S.Schema<CreateNotebookInstanceOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20172,8 +20250,8 @@ export const createNotebookInstanceLifecycleConfig: API.OperationMethod<
   CreateNotebookInstanceLifecycleConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19072, __c596, 0) as any as S.Schema<CreateNotebookInstanceLifecycleConfigInput>,
-  output: __S(19073, __c596, 1) as any as S.Schema<CreateNotebookInstanceLifecycleConfigOutput>,
+  input: __S(19136, __c598, 0) as any as S.Schema<CreateNotebookInstanceLifecycleConfigInput>,
+  output: __S(19137, __c598, 1) as any as S.Schema<CreateNotebookInstanceLifecycleConfigOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20195,8 +20273,8 @@ export const createOptimizationJob: API.OperationMethod<
   CreateOptimizationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19136, __c598, 0) as any as S.Schema<CreateOptimizationJobRequest>,
-  output: __S(19137, __c598, 1) as any as S.Schema<CreateOptimizationJobResponse>,
+  input: __S(19200, __c600, 0) as any as S.Schema<CreateOptimizationJobRequest>,
+  output: __S(19201, __c600, 1) as any as S.Schema<CreateOptimizationJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20216,8 +20294,8 @@ export const createPartnerApp: API.OperationMethod<
   CreatePartnerAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19200, __c600, 0) as any as S.Schema<CreatePartnerAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<CreatePartnerAppResponse>,
+  input: __S(19264, __c602, 0) as any as S.Schema<CreatePartnerAppRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<CreatePartnerAppResponse>,
   errors: [ConflictException, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20237,8 +20315,8 @@ export const createPartnerAppPresignedUrl: API.OperationMethod<
   CreatePartnerAppPresignedUrlError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19296, __c603, 0) as any as S.Schema<CreatePartnerAppPresignedUrlRequest>,
-  output: __S(19297, __c603, 1) as any as S.Schema<CreatePartnerAppPresignedUrlResponse>,
+  input: __S(19360, __c605, 0) as any as S.Schema<CreatePartnerAppPresignedUrlRequest>,
+  output: __S(19361, __c605, 1) as any as S.Schema<CreatePartnerAppPresignedUrlResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20262,8 +20340,8 @@ export const createPipeline: API.OperationMethod<
   CreatePipelineError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19328, __c604, 0) as any as S.Schema<CreatePipelineRequest>,
-  output: __S(19360, __c605, 0) as any as S.Schema<CreatePipelineResponse>,
+  input: __S(19392, __c606, 0) as any as S.Schema<CreatePipelineRequest>,
+  output: __S(19424, __c607, 0) as any as S.Schema<CreatePipelineResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20291,8 +20369,8 @@ export const createPresignedDomainUrl: API.OperationMethod<
   CreatePresignedDomainUrlError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19456, __c608, 0) as any as S.Schema<CreatePresignedDomainUrlRequest>,
-  output: __S(19488, __c609, 0) as any as S.Schema<CreatePresignedDomainUrlResponse>,
+  input: __S(19520, __c610, 0) as any as S.Schema<CreatePresignedDomainUrlRequest>,
+  output: __S(19552, __c611, 0) as any as S.Schema<CreatePresignedDomainUrlResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20312,8 +20390,8 @@ export const createPresignedMlflowAppUrl: API.OperationMethod<
   CreatePresignedMlflowAppUrlError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19520, __c610, 0) as any as S.Schema<CreatePresignedMlflowAppUrlRequest>,
-  output: __S(19488, __c609, 0) as any as S.Schema<CreatePresignedMlflowAppUrlResponse>,
+  input: __S(19584, __c612, 0) as any as S.Schema<CreatePresignedMlflowAppUrlRequest>,
+  output: __S(19552, __c611, 0) as any as S.Schema<CreatePresignedMlflowAppUrlResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20333,8 +20411,8 @@ export const createPresignedMlflowTrackingServerUrl: API.OperationMethod<
   CreatePresignedMlflowTrackingServerUrlError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19552, __c611, 0) as any as S.Schema<CreatePresignedMlflowTrackingServerUrlRequest>,
-  output: __S(19488, __c609, 0) as any as S.Schema<CreatePresignedMlflowTrackingServerUrlResponse>,
+  input: __S(19616, __c613, 0) as any as S.Schema<CreatePresignedMlflowTrackingServerUrlRequest>,
+  output: __S(19552, __c611, 0) as any as S.Schema<CreatePresignedMlflowTrackingServerUrlResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20360,8 +20438,8 @@ export const createPresignedNotebookInstanceUrl: API.OperationMethod<
   CreatePresignedNotebookInstanceUrlError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19584, __c612, 0) as any as S.Schema<CreatePresignedNotebookInstanceUrlInput>,
-  output: __S(19488, __c609, 0) as any as S.Schema<CreatePresignedNotebookInstanceUrlOutput>,
+  input: __S(19648, __c614, 0) as any as S.Schema<CreatePresignedNotebookInstanceUrlInput>,
+  output: __S(19552, __c611, 0) as any as S.Schema<CreatePresignedNotebookInstanceUrlOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20385,8 +20463,8 @@ export const createProcessingJob: API.OperationMethod<
   CreateProcessingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19616, __c613, 0) as any as S.Schema<CreateProcessingJobRequest>,
-  output: __S(19617, __c613, 1) as any as S.Schema<CreateProcessingJobResponse>,
+  input: __S(19680, __c615, 0) as any as S.Schema<CreateProcessingJobRequest>,
+  output: __S(19681, __c615, 1) as any as S.Schema<CreateProcessingJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20412,8 +20490,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19716, __c616, 4) as any as S.Schema<CreateProjectInput>,
-  output: __S(19717, __c616, 5) as any as S.Schema<CreateProjectOutput>,
+  input: __S(19780, __c618, 4) as any as S.Schema<CreateProjectInput>,
+  output: __S(19781, __c618, 5) as any as S.Schema<CreateProjectOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20433,8 +20511,8 @@ export const createSpace: API.OperationMethod<
   CreateSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19776, __c618, 0) as any as S.Schema<CreateSpaceRequest>,
-  output: __S(19904, __c622, 0) as any as S.Schema<CreateSpaceResponse>,
+  input: __S(19840, __c620, 0) as any as S.Schema<CreateSpaceRequest>,
+  output: __S(19968, __c624, 0) as any as S.Schema<CreateSpaceResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20454,8 +20532,8 @@ export const createStudioLifecycleConfig: API.OperationMethod<
   CreateStudioLifecycleConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19936, __c623, 0) as any as S.Schema<CreateStudioLifecycleConfigRequest>,
-  output: __S(19937, __c623, 1) as any as S.Schema<CreateStudioLifecycleConfigResponse>,
+  input: __S(20000, __c625, 0) as any as S.Schema<CreateStudioLifecycleConfigRequest>,
+  output: __S(20001, __c625, 1) as any as S.Schema<CreateStudioLifecycleConfigResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20509,8 +20587,8 @@ export const createTrainingJob: API.OperationMethod<
   CreateTrainingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19969, __c624, 1) as any as S.Schema<CreateTrainingJobRequest>,
-  output: __S(20128, __c629, 0) as any as S.Schema<CreateTrainingJobResponse>,
+  input: __S(20033, __c626, 1) as any as S.Schema<CreateTrainingJobRequest>,
+  output: __S(20192, __c631, 0) as any as S.Schema<CreateTrainingJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20533,6 +20611,8 @@ export type CreateTrainingPlanError =
  * **How it works**
  *
  * Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.
+ *
+ * After you create a plan, you can associate it with more target resources by using UpdateTrainingPlan, so that several types of workloads can use one plan's capacity.
  *
  * **Plan creation workflow**
  *
@@ -20564,8 +20644,8 @@ export const createTrainingPlan: API.OperationMethod<
   CreateTrainingPlanError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20160, __c630, 0) as any as S.Schema<CreateTrainingPlanRequest>,
-  output: __S(20161, __c630, 1) as any as S.Schema<CreateTrainingPlanResponse>,
+  input: __S(20224, __c632, 0) as any as S.Schema<CreateTrainingPlanRequest>,
+  output: __S(20225, __c632, 1) as any as S.Schema<CreateTrainingPlanResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20599,8 +20679,8 @@ export const createTrainingSession: API.OperationMethod<
   CreateTrainingSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20192, __c631, 0) as any as S.Schema<CreateTrainingSessionRequest>,
-  output: __S(20193, __c631, 1) as any as S.Schema<CreateTrainingSessionResponse>,
+  input: __S(20256, __c633, 0) as any as S.Schema<CreateTrainingSessionRequest>,
+  output: __S(20257, __c633, 1) as any as S.Schema<CreateTrainingSessionResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20640,8 +20720,8 @@ export const createTransformJob: API.OperationMethod<
   CreateTransformJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20256, __c633, 0) as any as S.Schema<CreateTransformJobRequest>,
-  output: __S(20257, __c633, 1) as any as S.Schema<CreateTransformJobResponse>,
+  input: __S(20320, __c635, 0) as any as S.Schema<CreateTransformJobRequest>,
+  output: __S(20321, __c635, 1) as any as S.Schema<CreateTransformJobResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20667,8 +20747,8 @@ export const createTrial: API.OperationMethod<
   CreateTrialError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20320, __c635, 0) as any as S.Schema<CreateTrialRequest>,
-  output: __S(20352, __c636, 0) as any as S.Schema<CreateTrialResponse>,
+  input: __S(20384, __c637, 0) as any as S.Schema<CreateTrialRequest>,
+  output: __S(20416, __c638, 0) as any as S.Schema<CreateTrialResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20694,8 +20774,8 @@ export const createTrialComponent: API.OperationMethod<
   CreateTrialComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20384, __c637, 0) as any as S.Schema<CreateTrialComponentRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<CreateTrialComponentResponse>,
+  input: __S(20448, __c639, 0) as any as S.Schema<CreateTrialComponentRequest>,
+  output: __S(20480, __c640, 0) as any as S.Schema<CreateTrialComponentResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20715,8 +20795,8 @@ export const createUserProfile: API.OperationMethod<
   CreateUserProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20512, __c641, 0) as any as S.Schema<CreateUserProfileRequest>,
-  output: __S(20544, __c642, 0) as any as S.Schema<CreateUserProfileResponse>,
+  input: __S(20576, __c643, 0) as any as S.Schema<CreateUserProfileRequest>,
+  output: __S(20608, __c644, 0) as any as S.Schema<CreateUserProfileResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20742,8 +20822,8 @@ export const createWorkforce: API.OperationMethod<
   CreateWorkforceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20576, __c643, 0) as any as S.Schema<CreateWorkforceRequest>,
-  output: __S(20577, __c643, 1) as any as S.Schema<CreateWorkforceResponse>,
+  input: __S(20640, __c645, 0) as any as S.Schema<CreateWorkforceRequest>,
+  output: __S(20641, __c645, 1) as any as S.Schema<CreateWorkforceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20765,8 +20845,8 @@ export const createWorkteam: API.OperationMethod<
   CreateWorkteamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20672, __c646, 0) as any as S.Schema<CreateWorkteamRequest>,
-  output: __S(20673, __c646, 1) as any as S.Schema<CreateWorkteamResponse>,
+  input: __S(20736, __c648, 0) as any as S.Schema<CreateWorkteamRequest>,
+  output: __S(20737, __c648, 1) as any as S.Schema<CreateWorkteamResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20829,7 +20909,7 @@ export const deleteAIRecommendationJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteAIRecommendationJobRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<DeleteAIRecommendationJobResponse>,
+  output: __S(7008, __c219, 0) as any as S.Schema<DeleteAIRecommendationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20850,7 +20930,7 @@ export const deleteAIWorkloadConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteAIWorkloadConfigRequest>,
-  output: __S(7520, __c235, 0) as any as S.Schema<DeleteAIWorkloadConfigResponse>,
+  output: __S(7552, __c236, 0) as any as S.Schema<DeleteAIWorkloadConfigResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20871,7 +20951,7 @@ export const deleteAlgorithm: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteAlgorithmInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteAlgorithmResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteAlgorithmResponse>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20892,7 +20972,7 @@ export const deleteApp: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteAppResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20913,7 +20993,7 @@ export const deleteAppImageConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteAppImageConfigRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteAppImageConfigResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteAppImageConfigResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20934,7 +21014,7 @@ export const deleteArtifact: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteArtifactRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<DeleteArtifactResponse>,
+  output: __S(9408, __c294, 0) as any as S.Schema<DeleteArtifactResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20976,7 +21056,7 @@ export const deleteCandidate: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteCandidateRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteCandidateResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteCandidateResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -20997,7 +21077,7 @@ export const deleteCluster: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteClusterRequest>,
-  output: __S(10720, __c335, 0) as any as S.Schema<DeleteClusterResponse>,
+  output: __S(10752, __c336, 0) as any as S.Schema<DeleteClusterResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21024,7 +21104,7 @@ export const deleteClusterExtension: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteClusterExtensionRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<DeleteClusterExtensionResponse>,
+  output: __S(11328, __c354, 0) as any as S.Schema<DeleteClusterExtensionResponse>,
   errors: [ConflictException, ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21045,7 +21125,7 @@ export const deleteClusterSchedulerConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteClusterSchedulerConfigRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteClusterSchedulerConfigResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteClusterSchedulerConfigResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21066,7 +21146,7 @@ export const deleteCodeRepository: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteCodeRepositoryInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteCodeRepositoryResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteCodeRepositoryResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21089,7 +21169,7 @@ export const deleteCompilationJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteCompilationJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteCompilationJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteCompilationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21110,7 +21190,7 @@ export const deleteComputeQuota: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<DeleteComputeQuotaRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteComputeQuotaResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteComputeQuotaResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21131,7 +21211,7 @@ export const deleteContext: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteContextRequest>,
-  output: __S(13376, __c418, 0) as any as S.Schema<DeleteContextResponse>,
+  output: __S(13408, __c419, 0) as any as S.Schema<DeleteContextResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21152,7 +21232,7 @@ export const deleteDataQualityJobDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<DeleteDataQualityJobDefinitionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteDataQualityJobDefinitionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteDataQualityJobDefinitionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21173,7 +21253,7 @@ export const deleteDeviceFleet: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeleteDeviceFleetRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteDeviceFleetResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteDeviceFleetResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21194,7 +21274,7 @@ export const deleteDomain: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(737, __c23, 1) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteDomainResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21215,7 +21295,7 @@ export const deleteEdgeDeploymentPlan: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<DeleteEdgeDeploymentPlanRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteEdgeDeploymentPlanResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteEdgeDeploymentPlanResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21236,7 +21316,7 @@ export const deleteEdgeDeploymentStage: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<DeleteEdgeDeploymentStageRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteEdgeDeploymentStageResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteEdgeDeploymentStageResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21261,7 +21341,7 @@ export const deleteEndpoint: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<DeleteEndpointInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteEndpointResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteEndpointResponse>,
   errors: [EndpointNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21284,7 +21364,7 @@ export const deleteEndpointConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<DeleteEndpointConfigInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteEndpointConfigResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteEndpointConfigResponse>,
   errors: [EndpointConfigNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21307,7 +21387,7 @@ export const deleteEndpointPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<DeleteEndpointPolicyRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteEndpointPolicyResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteEndpointPolicyResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21328,7 +21408,7 @@ export const deleteExperiment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteExperimentRequest>,
-  output: __S(16416, __c513, 0) as any as S.Schema<DeleteExperimentResponse>,
+  output: __S(16480, __c515, 0) as any as S.Schema<DeleteExperimentResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21353,7 +21433,7 @@ export const deleteFeatureGroup: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteFeatureGroupRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteFeatureGroupResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteFeatureGroupResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21374,7 +21454,7 @@ export const deleteFlowDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteFlowDefinitionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteFlowDefinitionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteFlowDefinitionResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21421,7 +21501,7 @@ export const deleteHub: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<DeleteHubRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteHubResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteHubResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21442,7 +21522,7 @@ export const deleteHubContent: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteHubContentRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteHubContentResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteHubContentResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21463,7 +21543,7 @@ export const deleteHubContentReference: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<DeleteHubContentReferenceRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteHubContentReferenceResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteHubContentReferenceResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21486,7 +21566,7 @@ export const deleteHumanTaskUi: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<DeleteHumanTaskUiRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteHumanTaskUiResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteHumanTaskUiResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21507,7 +21587,7 @@ export const deleteHyperParameterTuningJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<DeleteHyperParameterTuningJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteHyperParameterTuningJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteHyperParameterTuningJobResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21528,7 +21608,7 @@ export const deleteImage: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteImageResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteImageResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21549,7 +21629,7 @@ export const deleteImageVersion: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<DeleteImageVersionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteImageVersionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteImageVersionResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21570,7 +21650,7 @@ export const deleteInferenceComponent: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<DeleteInferenceComponentInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteInferenceComponentResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteInferenceComponentResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21593,7 +21673,7 @@ export const deleteInferenceExperiment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<DeleteInferenceExperimentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteInferenceExperimentResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteInferenceExperimentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21616,7 +21696,7 @@ export const deleteInferenceRouter: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteInferenceRouterInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteInferenceRouterResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteInferenceRouterResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21645,7 +21725,7 @@ export const deleteJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<DeleteJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteJobResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21668,7 +21748,7 @@ export const deleteLeaderboard: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DeleteLeaderboardRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteLeaderboardResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteLeaderboardResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21689,7 +21769,7 @@ export const deleteMlflowApp: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<DeleteMlflowAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<DeleteMlflowAppResponse>,
+  output: __S(18208, __c569, 0) as any as S.Schema<DeleteMlflowAppResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21710,7 +21790,7 @@ export const deleteMlflowTrackingServer: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<DeleteMlflowTrackingServerRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<DeleteMlflowTrackingServerResponse>,
+  output: __S(18336, __c573, 0) as any as S.Schema<DeleteMlflowTrackingServerResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21731,7 +21811,7 @@ export const deleteModel: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<DeleteModelInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelResponse>,
   errors: [ModelNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21752,7 +21832,7 @@ export const deleteModelBiasJobDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<DeleteModelBiasJobDefinitionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelBiasJobDefinitionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelBiasJobDefinitionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21773,7 +21853,7 @@ export const deleteModelCard: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<DeleteModelCardRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelCardResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelCardResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21794,7 +21874,7 @@ export const deleteModelExplainabilityJobDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<DeleteModelExplainabilityJobDefinitionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelExplainabilityJobDefinitionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelExplainabilityJobDefinitionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21817,7 +21897,7 @@ export const deleteModelPackage: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<DeleteModelPackageInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelPackageResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelPackageResponse>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21838,7 +21918,7 @@ export const deleteModelPackageGroup: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<DeleteModelPackageGroupInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelPackageGroupResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelPackageGroupResponse>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21859,7 +21939,7 @@ export const deleteModelPackageGroupPolicy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<DeleteModelPackageGroupPolicyInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelPackageGroupPolicyResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelPackageGroupPolicyResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21880,7 +21960,7 @@ export const deleteModelQualityJobDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<DeleteModelQualityJobDefinitionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteModelQualityJobDefinitionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteModelQualityJobDefinitionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21901,7 +21981,7 @@ export const deleteMonitoringSchedule: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<DeleteMonitoringScheduleRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteMonitoringScheduleResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteMonitoringScheduleResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21924,7 +22004,7 @@ export const deleteNotebookInstance: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<DeleteNotebookInstanceInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteNotebookInstanceResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteNotebookInstanceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21945,7 +22025,7 @@ export const deleteNotebookInstanceLifecycleConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<DeleteNotebookInstanceLifecycleConfigInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteNotebookInstanceLifecycleConfigResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteNotebookInstanceLifecycleConfigResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21966,7 +22046,7 @@ export const deleteOptimizationJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<DeleteOptimizationJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteOptimizationJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteOptimizationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -21987,7 +22067,7 @@ export const deletePartnerApp: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<DeletePartnerAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<DeletePartnerAppResponse>,
+  output: __S(18208, __c569, 0) as any as S.Schema<DeletePartnerAppResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22008,7 +22088,7 @@ export const deletePipeline: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<DeletePipelineRequest>,
-  output: __S(19360, __c605, 0) as any as S.Schema<DeletePipelineResponse>,
+  output: __S(19424, __c607, 0) as any as S.Schema<DeletePipelineResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22029,7 +22109,7 @@ export const deleteProcessingJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<DeleteProcessingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteProcessingJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteProcessingJobResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22050,7 +22130,7 @@ export const deleteProject: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<DeleteProjectInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteProjectResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22071,7 +22151,7 @@ export const deleteSpace: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<DeleteSpaceRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteSpaceResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteSpaceResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22092,7 +22172,7 @@ export const deleteStudioLifecycleConfig: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<DeleteStudioLifecycleConfigRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteStudioLifecycleConfigResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteStudioLifecycleConfigResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22119,7 +22199,7 @@ export const deleteTags: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<DeleteTagsInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteTagsOutput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteTagsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22140,7 +22220,7 @@ export const deleteTrainingJob: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<DeleteTrainingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteTrainingJobResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteTrainingJobResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22169,7 +22249,7 @@ export const deleteTrainingSession: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<DeleteTrainingSessionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteTrainingSessionResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteTrainingSessionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22190,7 +22270,7 @@ export const deleteTrial: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<DeleteTrialRequest>,
-  output: __S(20352, __c636, 0) as any as S.Schema<DeleteTrialResponse>,
+  output: __S(20416, __c638, 0) as any as S.Schema<DeleteTrialResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22211,7 +22291,7 @@ export const deleteTrialComponent: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<DeleteTrialComponentRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<DeleteTrialComponentResponse>,
+  output: __S(20480, __c640, 0) as any as S.Schema<DeleteTrialComponentResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22232,7 +22312,7 @@ export const deleteUserProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<DeleteUserProfileRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteUserProfileResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteUserProfileResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22257,7 +22337,7 @@ export const deleteWorkforce: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<DeleteWorkforceRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeleteWorkforceResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeleteWorkforceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -22299,7 +22379,7 @@ export const deregisterDevices: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<DeregisterDevicesRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DeregisterDevicesResponse>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DeregisterDevicesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -23934,8 +24014,8 @@ export const describeTrainingPlanExtensionHistory: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrainingPlanExtension
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<DescribeTrainingPlanExtensionHistoryRequest>,
-  output: __S(6721, __c210, 1) as any as S.Schema<DescribeTrainingPlanExtensionHistoryResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<DescribeTrainingPlanExtensionHistoryRequest>,
+  output: __S(6753, __c211, 1) as any as S.Schema<DescribeTrainingPlanExtensionHistoryResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -23971,8 +24051,8 @@ export const describeTrainingSession: API.OperationMethod<
   DescribeTrainingSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<DescribeTrainingSessionRequest>,
-  output: __S(6787, __c212, 3) as any as S.Schema<DescribeTrainingSessionResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<DescribeTrainingSessionRequest>,
+  output: __S(6819, __c213, 3) as any as S.Schema<DescribeTrainingSessionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -23992,8 +24072,8 @@ export const describeTransformJob: API.OperationMethod<
   DescribeTransformJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<DescribeTransformJobRequest>,
-  output: __S(6817, __c213, 1) as any as S.Schema<DescribeTransformJobResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<DescribeTransformJobRequest>,
+  output: __S(6849, __c214, 1) as any as S.Schema<DescribeTransformJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24013,8 +24093,8 @@ export const describeTrial: API.OperationMethod<
   DescribeTrialError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<DescribeTrialRequest>,
-  output: __S(6849, __c214, 1) as any as S.Schema<DescribeTrialResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<DescribeTrialRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<DescribeTrialResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24034,8 +24114,8 @@ export const describeTrialComponent: API.OperationMethod<
   DescribeTrialComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<DescribeTrialComponentRequest>,
-  output: __S(6882, __c215, 2) as any as S.Schema<DescribeTrialComponentResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<DescribeTrialComponentRequest>,
+  output: __S(6914, __c216, 2) as any as S.Schema<DescribeTrialComponentResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24055,8 +24135,8 @@ export const describeUserProfile: API.OperationMethod<
   DescribeUserProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DescribeUserProfileRequest>,
-  output: __S(7041, __c220, 1) as any as S.Schema<DescribeUserProfileResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DescribeUserProfileRequest>,
+  output: __S(7073, __c221, 1) as any as S.Schema<DescribeUserProfileResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24078,8 +24158,8 @@ export const describeWorkforce: API.OperationMethod<
   DescribeWorkforceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DescribeWorkforceRequest>,
-  output: __S(7136, __c223, 0) as any as S.Schema<DescribeWorkforceResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DescribeWorkforceRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<DescribeWorkforceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24099,8 +24179,8 @@ export const describeWorkteam: API.OperationMethod<
   DescribeWorkteamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<DescribeWorkteamRequest>,
-  output: __S(7232, __c226, 0) as any as S.Schema<DescribeWorkteamResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DescribeWorkteamRequest>,
+  output: __S(7264, __c227, 0) as any as S.Schema<DescribeWorkteamResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24122,7 +24202,7 @@ export const detachClusterNodeVolume: API.OperationMethod<
   DetachClusterNodeVolumeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<DetachClusterNodeVolumeRequest>,
+  input: __S(7296, __c228, 0) as any as S.Schema<DetachClusterNodeVolumeRequest>,
   output: __S(2720, __c85, 0) as any as S.Schema<DetachClusterNodeVolumeResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -24143,8 +24223,8 @@ export const disableSagemakerServicecatalogPortfolio: API.OperationMethod<
   DisableSagemakerServicecatalogPortfolioError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<DisableSagemakerServicecatalogPortfolioInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<DisableSagemakerServicecatalogPortfolioOutput>,
+  input: __S(7328, __c229, 0) as any as S.Schema<DisableSagemakerServicecatalogPortfolioInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<DisableSagemakerServicecatalogPortfolioOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24166,7 +24246,7 @@ export const disassociateTrialComponent: API.OperationMethod<
   DisassociateTrialComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<DisassociateTrialComponentRequest>,
+  input: __S(7360, __c230, 0) as any as S.Schema<DisassociateTrialComponentRequest>,
   output: __S(1984, __c62, 0) as any as S.Schema<DisassociateTrialComponentResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -24187,8 +24267,8 @@ export const enableSagemakerServicecatalogPortfolio: API.OperationMethod<
   EnableSagemakerServicecatalogPortfolioError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<EnableSagemakerServicecatalogPortfolioInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<EnableSagemakerServicecatalogPortfolioOutput>,
+  input: __S(7392, __c231, 0) as any as S.Schema<EnableSagemakerServicecatalogPortfolioInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<EnableSagemakerServicecatalogPortfolioOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24212,8 +24292,8 @@ export const extendTrainingPlan: API.OperationMethod<
   ExtendTrainingPlanError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<ExtendTrainingPlanRequest>,
-  output: __S(7393, __c231, 1) as any as S.Schema<ExtendTrainingPlanResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<ExtendTrainingPlanRequest>,
+  output: __S(7425, __c232, 1) as any as S.Schema<ExtendTrainingPlanResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24233,8 +24313,8 @@ export const getCandidate: API.OperationMethod<
   GetCandidateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<GetCandidateRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<GetCandidateResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetCandidateRequest>,
+  output: __S(7457, __c233, 1) as any as S.Schema<GetCandidateResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24257,8 +24337,8 @@ export const getCapacityReservationUsage: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CapacityReservationInstanceUsage
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetCapacityReservationUsageRequest>,
-  output: __S(7461, __c233, 5) as any as S.Schema<GetCapacityReservationUsageResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<GetCapacityReservationUsageRequest>,
+  output: __S(7493, __c234, 5) as any as S.Schema<GetCapacityReservationUsageResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24284,8 +24364,8 @@ export const getDeviceFleetReport: API.OperationMethod<
   GetDeviceFleetReportError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<GetDeviceFleetReportRequest>,
-  output: __S(7590, __c237, 6) as any as S.Schema<GetDeviceFleetReportResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetDeviceFleetReportRequest>,
+  output: __S(7622, __c238, 6) as any as S.Schema<GetDeviceFleetReportResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24305,8 +24385,8 @@ export const getEndpointPolicy: API.OperationMethod<
   GetEndpointPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<GetEndpointPolicyRequest>,
-  output: __S(7617, __c238, 1) as any as S.Schema<GetEndpointPolicyResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<GetEndpointPolicyRequest>,
+  output: __S(7649, __c239, 1) as any as S.Schema<GetEndpointPolicyResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24326,8 +24406,8 @@ export const getLeaderboard: API.OperationMethod<
   GetLeaderboardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<GetLeaderboardRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<GetLeaderboardResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<GetLeaderboardRequest>,
+  output: __S(7681, __c240, 1) as any as S.Schema<GetLeaderboardResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24347,8 +24427,8 @@ export const getLineageGroupPolicy: API.OperationMethod<
   GetLineageGroupPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetLineageGroupPolicyRequest>,
-  output: __S(7681, __c240, 1) as any as S.Schema<GetLineageGroupPolicyResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<GetLineageGroupPolicyRequest>,
+  output: __S(7713, __c241, 1) as any as S.Schema<GetLineageGroupPolicyResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24368,8 +24448,8 @@ export const getModelPackageGroupPolicy: API.OperationMethod<
   GetModelPackageGroupPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<GetModelPackageGroupPolicyInput>,
-  output: __S(7713, __c241, 1) as any as S.Schema<GetModelPackageGroupPolicyOutput>,
+  input: __S(7744, __c242, 0) as any as S.Schema<GetModelPackageGroupPolicyInput>,
+  output: __S(7745, __c242, 1) as any as S.Schema<GetModelPackageGroupPolicyOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24389,8 +24469,8 @@ export const getSagemakerServicecatalogPortfolioStatus: API.OperationMethod<
   GetSagemakerServicecatalogPortfolioStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<GetSagemakerServicecatalogPortfolioStatusInput>,
-  output: __S(7745, __c242, 1) as any as S.Schema<GetSagemakerServicecatalogPortfolioStatusOutput>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetSagemakerServicecatalogPortfolioStatusInput>,
+  output: __S(7777, __c243, 1) as any as S.Schema<GetSagemakerServicecatalogPortfolioStatusOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24410,8 +24490,8 @@ export const getScalingConfigurationRecommendation: API.OperationMethod<
   GetScalingConfigurationRecommendationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7777, __c243, 1) as any as S.Schema<GetScalingConfigurationRecommendationRequest>,
-  output: __S(7786, __c243, 10) as any as S.Schema<GetScalingConfigurationRecommendationResponse>,
+  input: __S(7809, __c244, 1) as any as S.Schema<GetScalingConfigurationRecommendationRequest>,
+  output: __S(7818, __c244, 10) as any as S.Schema<GetScalingConfigurationRecommendationResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24431,8 +24511,8 @@ export const getSearchSuggestions: API.OperationMethod<
   GetSearchSuggestionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7810, __c244, 2) as any as S.Schema<GetSearchSuggestionsRequest>,
-  output: __S(7813, __c244, 5) as any as S.Schema<GetSearchSuggestionsResponse>,
+  input: __S(7842, __c245, 2) as any as S.Schema<GetSearchSuggestionsRequest>,
+  output: __S(7845, __c245, 5) as any as S.Schema<GetSearchSuggestionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24456,8 +24536,8 @@ export const importHubContent: API.OperationMethod<
   ImportHubContentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<ImportHubContentRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<ImportHubContentResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<ImportHubContentRequest>,
+  output: __S(17024, __c532, 0) as any as S.Schema<ImportHubContentResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24478,8 +24558,8 @@ export const listActions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ActionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<ListActionsRequest>,
-  output: __S(7875, __c246, 3) as any as S.Schema<ListActionsResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<ListActionsRequest>,
+  output: __S(7907, __c247, 3) as any as S.Schema<ListActionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24506,8 +24586,8 @@ export const listAIBenchmarkJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AIBenchmarkJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<ListAIBenchmarkJobsRequest>,
-  output: __S(8163, __c255, 3) as any as S.Schema<ListAIBenchmarkJobsResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<ListAIBenchmarkJobsRequest>,
+  output: __S(8195, __c256, 3) as any as S.Schema<ListAIBenchmarkJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24534,8 +24614,8 @@ export const listAIRecommendationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AIRecommendationJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<ListAIRecommendationJobsRequest>,
-  output: __S(8195, __c256, 3) as any as S.Schema<ListAIRecommendationJobsResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<ListAIRecommendationJobsRequest>,
+  output: __S(8227, __c257, 3) as any as S.Schema<ListAIRecommendationJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24562,8 +24642,8 @@ export const listAIWorkloadConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AIWorkloadConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<ListAIWorkloadConfigsRequest>,
-  output: __S(8227, __c257, 3) as any as S.Schema<ListAIWorkloadConfigsResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<ListAIWorkloadConfigsRequest>,
+  output: __S(8259, __c258, 3) as any as S.Schema<ListAIWorkloadConfigsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24590,8 +24670,8 @@ export const listAlgorithms: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AlgorithmSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<ListAlgorithmsInput>,
-  output: __S(8259, __c258, 3) as any as S.Schema<ListAlgorithmsOutput>,
+  input: __S(8288, __c259, 0) as any as S.Schema<ListAlgorithmsInput>,
+  output: __S(8291, __c259, 3) as any as S.Schema<ListAlgorithmsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24618,8 +24698,8 @@ export const listAliases: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SageMakerImageVersionAlias
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<ListAliasesRequest>,
-  output: __S(8289, __c259, 1) as any as S.Schema<ListAliasesResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<ListAliasesRequest>,
+  output: __S(8321, __c260, 1) as any as S.Schema<ListAliasesResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24646,8 +24726,8 @@ export const listAppImageConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AppImageConfigDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<ListAppImageConfigsRequest>,
-  output: __S(8323, __c260, 3) as any as S.Schema<ListAppImageConfigsResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<ListAppImageConfigsRequest>,
+  output: __S(8355, __c261, 3) as any as S.Schema<ListAppImageConfigsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24674,8 +24754,8 @@ export const listApps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AppDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<ListAppsRequest>,
-  output: __S(8355, __c261, 3) as any as S.Schema<ListAppsResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<ListAppsRequest>,
+  output: __S(8387, __c262, 3) as any as S.Schema<ListAppsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24702,8 +24782,8 @@ export const listArtifacts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ArtifactSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<ListArtifactsRequest>,
-  output: __S(8387, __c262, 3) as any as S.Schema<ListArtifactsResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<ListArtifactsRequest>,
+  output: __S(8419, __c263, 3) as any as S.Schema<ListArtifactsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24730,8 +24810,8 @@ export const listAssociations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AssociationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<ListAssociationsRequest>,
-  output: __S(8419, __c263, 3) as any as S.Schema<ListAssociationsResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<ListAssociationsRequest>,
+  output: __S(8451, __c264, 3) as any as S.Schema<ListAssociationsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24758,8 +24838,8 @@ export const listAutoMLJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AutoMLJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<ListAutoMLJobsRequest>,
-  output: __S(8451, __c264, 3) as any as S.Schema<ListAutoMLJobsResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<ListAutoMLJobsRequest>,
+  output: __S(8483, __c265, 3) as any as S.Schema<ListAutoMLJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24790,8 +24870,8 @@ export const listCandidates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LeaderboardCandidateSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8546, __c267, 2) as any as S.Schema<ListCandidatesRequest>,
-  output: __S(8551, __c267, 7) as any as S.Schema<ListCandidatesResponse>,
+  input: __S(8578, __c268, 2) as any as S.Schema<ListCandidatesRequest>,
+  output: __S(8583, __c268, 7) as any as S.Schema<ListCandidatesResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24818,8 +24898,8 @@ export const listCandidatesForAutoMLJob: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AutoMLCandidate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<ListCandidatesForAutoMLJobRequest>,
-  output: __S(8578, __c268, 2) as any as S.Schema<ListCandidatesForAutoMLJobResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<ListCandidatesForAutoMLJobRequest>,
+  output: __S(8610, __c269, 2) as any as S.Schema<ListCandidatesForAutoMLJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24848,8 +24928,8 @@ export const listCapacityReservations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CapacityReservationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8610, __c269, 2) as any as S.Schema<ListCapacityReservationsRequest>,
-  output: __S(8612, __c269, 4) as any as S.Schema<ListCapacityReservationsResponse>,
+  input: __S(8642, __c270, 2) as any as S.Schema<ListCapacityReservationsRequest>,
+  output: __S(8644, __c270, 4) as any as S.Schema<ListCapacityReservationsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24876,8 +24956,8 @@ export const listClusterEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterEventSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<ListClusterEventsRequest>,
-  output: __S(8643, __c270, 3) as any as S.Schema<ListClusterEventsResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<ListClusterEventsRequest>,
+  output: __S(8675, __c271, 3) as any as S.Schema<ListClusterEventsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24904,8 +24984,8 @@ export const listClusterExtensions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ExtensionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<ListClusterExtensionsRequest>,
-  output: __S(8675, __c271, 3) as any as S.Schema<ListClusterExtensionsResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<ListClusterExtensionsRequest>,
+  output: __S(8707, __c272, 3) as any as S.Schema<ListClusterExtensionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24934,8 +25014,8 @@ export const listClusterExtensionVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ExtensionVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<ListClusterExtensionVersionsRequest>,
-  output: __S(8707, __c272, 3) as any as S.Schema<ListClusterExtensionVersionsResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<ListClusterExtensionVersionsRequest>,
+  output: __S(8739, __c273, 3) as any as S.Schema<ListClusterExtensionVersionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24962,8 +25042,8 @@ export const listClusterNodes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterNodeSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<ListClusterNodesRequest>,
-  output: __S(8739, __c273, 3) as any as S.Schema<ListClusterNodesResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<ListClusterNodesRequest>,
+  output: __S(8771, __c274, 3) as any as S.Schema<ListClusterNodesResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -24990,8 +25070,8 @@ export const listClusterOperations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterOperationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<ListClusterOperationsRequest>,
-  output: __S(8771, __c274, 3) as any as S.Schema<ListClusterOperationsResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<ListClusterOperationsRequest>,
+  output: __S(8803, __c275, 3) as any as S.Schema<ListClusterOperationsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25018,8 +25098,8 @@ export const listClusters: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<ListClustersRequest>,
-  output: __S(8803, __c275, 3) as any as S.Schema<ListClustersResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<ListClustersRequest>,
+  output: __S(8835, __c276, 3) as any as S.Schema<ListClustersResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25046,8 +25126,8 @@ export const listClusterSchedulerConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClusterSchedulerConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<ListClusterSchedulerConfigsRequest>,
-  output: __S(8835, __c276, 3) as any as S.Schema<ListClusterSchedulerConfigsResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<ListClusterSchedulerConfigsRequest>,
+  output: __S(8867, __c277, 3) as any as S.Schema<ListClusterSchedulerConfigsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25074,8 +25154,8 @@ export const listCodeRepositories: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CodeRepositorySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<ListCodeRepositoriesInput>,
-  output: __S(8963, __c280, 3) as any as S.Schema<ListCodeRepositoriesOutput>,
+  input: __S(8992, __c281, 0) as any as S.Schema<ListCodeRepositoriesInput>,
+  output: __S(8995, __c281, 3) as any as S.Schema<ListCodeRepositoriesOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25104,8 +25184,8 @@ export const listCompilationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CompilationJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<ListCompilationJobsRequest>,
-  output: __S(8995, __c281, 3) as any as S.Schema<ListCompilationJobsResponse>,
+  input: __S(9024, __c282, 0) as any as S.Schema<ListCompilationJobsRequest>,
+  output: __S(9027, __c282, 3) as any as S.Schema<ListCompilationJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25132,8 +25212,8 @@ export const listComputeQuotas: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ComputeQuotaSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<ListComputeQuotasRequest>,
-  output: __S(9027, __c282, 3) as any as S.Schema<ListComputeQuotasResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<ListComputeQuotasRequest>,
+  output: __S(9059, __c283, 3) as any as S.Schema<ListComputeQuotasResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25160,8 +25240,8 @@ export const listContexts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ContextSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<ListContextsRequest>,
-  output: __S(9059, __c283, 3) as any as S.Schema<ListContextsResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<ListContextsRequest>,
+  output: __S(9091, __c284, 3) as any as S.Schema<ListContextsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25188,8 +25268,8 @@ export const listDataQualityJobDefinitions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringJobDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<ListDataQualityJobDefinitionsRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<ListDataQualityJobDefinitionsResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<ListDataQualityJobDefinitionsRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<ListDataQualityJobDefinitionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25216,8 +25296,8 @@ export const listDeviceFleets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DeviceFleetSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<ListDeviceFleetsRequest>,
-  output: __S(9155, __c286, 3) as any as S.Schema<ListDeviceFleetsResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<ListDeviceFleetsRequest>,
+  output: __S(9187, __c287, 3) as any as S.Schema<ListDeviceFleetsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25244,8 +25324,8 @@ export const listDevices: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DeviceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<ListDevicesRequest>,
-  output: __S(9189, __c287, 5) as any as S.Schema<ListDevicesResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<ListDevicesRequest>,
+  output: __S(9221, __c288, 5) as any as S.Schema<ListDevicesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25272,8 +25352,8 @@ export const listDomains: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DomainDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(9219, __c288, 3) as any as S.Schema<ListDomainsResponse>,
+  input: __S(9248, __c289, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(9251, __c289, 3) as any as S.Schema<ListDomainsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25300,8 +25380,8 @@ export const listEdgeDeploymentPlans: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EdgeDeploymentPlanSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<ListEdgeDeploymentPlansRequest>,
-  output: __S(9251, __c289, 3) as any as S.Schema<ListEdgeDeploymentPlansResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<ListEdgeDeploymentPlansRequest>,
+  output: __S(9283, __c290, 3) as any as S.Schema<ListEdgeDeploymentPlansResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25328,8 +25408,8 @@ export const listEdgePackagingJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EdgePackagingJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<ListEdgePackagingJobsRequest>,
-  output: __S(9283, __c290, 3) as any as S.Schema<ListEdgePackagingJobsResponse>,
+  input: __S(9312, __c291, 0) as any as S.Schema<ListEdgePackagingJobsRequest>,
+  output: __S(9315, __c291, 3) as any as S.Schema<ListEdgePackagingJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25356,8 +25436,8 @@ export const listEndpointConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EndpointConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<ListEndpointConfigsInput>,
-  output: __S(9411, __c294, 3) as any as S.Schema<ListEndpointConfigsOutput>,
+  input: __S(9440, __c295, 0) as any as S.Schema<ListEndpointConfigsInput>,
+  output: __S(9443, __c295, 3) as any as S.Schema<ListEndpointConfigsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25384,8 +25464,8 @@ export const listEndpoints: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EndpointSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<ListEndpointsInput>,
-  output: __S(9441, __c295, 1) as any as S.Schema<ListEndpointsOutput>,
+  input: __S(9472, __c296, 0) as any as S.Schema<ListEndpointsInput>,
+  output: __S(9473, __c296, 1) as any as S.Schema<ListEndpointsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25412,8 +25492,8 @@ export const listExperiments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ExperimentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<ListExperimentsRequest>,
-  output: __S(9507, __c297, 3) as any as S.Schema<ListExperimentsResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<ListExperimentsRequest>,
+  output: __S(9539, __c298, 3) as any as S.Schema<ListExperimentsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25440,8 +25520,8 @@ export const listFeatureGroups: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FeatureGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<ListFeatureGroupsRequest>,
-  output: __S(9539, __c298, 3) as any as S.Schema<ListFeatureGroupsResponse>,
+  input: __S(9568, __c299, 0) as any as S.Schema<ListFeatureGroupsRequest>,
+  output: __S(9571, __c299, 3) as any as S.Schema<ListFeatureGroupsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25468,8 +25548,8 @@ export const listFlowDefinitions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FlowDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<ListFlowDefinitionsRequest>,
-  output: __S(9571, __c299, 3) as any as S.Schema<ListFlowDefinitionsResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<ListFlowDefinitionsRequest>,
+  output: __S(9603, __c300, 3) as any as S.Schema<ListFlowDefinitionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25496,8 +25576,8 @@ export const listGlobalInferenceGateways: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GlobalInferenceGatewaySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<ListGlobalInferenceGatewaysRequest>,
-  output: __S(9603, __c300, 3) as any as S.Schema<ListGlobalInferenceGatewaysResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<ListGlobalInferenceGatewaysRequest>,
+  output: __S(9635, __c301, 3) as any as S.Schema<ListGlobalInferenceGatewaysResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25523,8 +25603,8 @@ export const listHubContents: API.OperationMethod<
   ListHubContentsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<ListHubContentsRequest>,
-  output: __S(9698, __c303, 2) as any as S.Schema<ListHubContentsResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<ListHubContentsRequest>,
+  output: __S(9730, __c304, 2) as any as S.Schema<ListHubContentsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25544,8 +25624,8 @@ export const listHubContentVersions: API.OperationMethod<
   ListHubContentVersionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<ListHubContentVersionsRequest>,
-  output: __S(9698, __c303, 2) as any as S.Schema<ListHubContentVersionsResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<ListHubContentVersionsRequest>,
+  output: __S(9730, __c304, 2) as any as S.Schema<ListHubContentVersionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25565,8 +25645,8 @@ export const listHubs: API.OperationMethod<
   ListHubsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<ListHubsRequest>,
-  output: __S(9763, __c305, 3) as any as S.Schema<ListHubsResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<ListHubsRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<ListHubsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25587,8 +25667,8 @@ export const listHumanTaskUis: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   HumanTaskUiSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<ListHumanTaskUisRequest>,
-  output: __S(9795, __c306, 3) as any as S.Schema<ListHumanTaskUisResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<ListHumanTaskUisRequest>,
+  output: __S(9827, __c307, 3) as any as S.Schema<ListHumanTaskUisResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25615,8 +25695,8 @@ export const listHyperParameterTuningJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   HyperParameterTuningJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<ListHyperParameterTuningJobsRequest>,
-  output: __S(9955, __c311, 3) as any as S.Schema<ListHyperParameterTuningJobsResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<ListHyperParameterTuningJobsRequest>,
+  output: __S(9987, __c312, 3) as any as S.Schema<ListHyperParameterTuningJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25643,8 +25723,8 @@ export const listImages: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Image
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<ListImagesRequest>,
-  output: __S(9987, __c312, 3) as any as S.Schema<ListImagesResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<ListImagesRequest>,
+  output: __S(10019, __c313, 3) as any as S.Schema<ListImagesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25671,8 +25751,8 @@ export const listImageVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ImageVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<ListImageVersionsRequest>,
-  output: __S(10019, __c313, 3) as any as S.Schema<ListImageVersionsResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<ListImageVersionsRequest>,
+  output: __S(10051, __c314, 3) as any as S.Schema<ListImageVersionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25699,8 +25779,8 @@ export const listInferenceComponents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InferenceComponentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<ListInferenceComponentsInput>,
-  output: __S(10051, __c314, 3) as any as S.Schema<ListInferenceComponentsOutput>,
+  input: __S(10080, __c315, 0) as any as S.Schema<ListInferenceComponentsInput>,
+  output: __S(10083, __c315, 3) as any as S.Schema<ListInferenceComponentsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25727,8 +25807,8 @@ export const listInferenceExperiments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InferenceExperimentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<ListInferenceExperimentsRequest>,
-  output: __S(10083, __c315, 3) as any as S.Schema<ListInferenceExperimentsResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<ListInferenceExperimentsRequest>,
+  output: __S(10115, __c316, 3) as any as S.Schema<ListInferenceExperimentsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25758,8 +25838,8 @@ export const listInferenceGateways: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GlobalInferenceGatewayMemberSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<ListInferenceGatewaysRequest>,
-  output: __S(10115, __c316, 3) as any as S.Schema<ListInferenceGatewaysResponse>,
+  input: __S(10144, __c317, 0) as any as S.Schema<ListInferenceGatewaysRequest>,
+  output: __S(10147, __c317, 3) as any as S.Schema<ListInferenceGatewaysResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25786,8 +25866,8 @@ export const listInferenceRecommendationsJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InferenceRecommendationsJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<ListInferenceRecommendationsJobsRequest>,
-  output: __S(10147, __c317, 3) as any as S.Schema<ListInferenceRecommendationsJobsResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<ListInferenceRecommendationsJobsRequest>,
+  output: __S(10179, __c318, 3) as any as S.Schema<ListInferenceRecommendationsJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25816,8 +25896,8 @@ export const listInferenceRecommendationsJobSteps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InferenceRecommendationsJobStep
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<ListInferenceRecommendationsJobStepsRequest>,
-  output: __S(10180, __c318, 4) as any as S.Schema<ListInferenceRecommendationsJobStepsResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<ListInferenceRecommendationsJobStepsRequest>,
+  output: __S(10212, __c319, 4) as any as S.Schema<ListInferenceRecommendationsJobStepsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25844,8 +25924,8 @@ export const listInferenceRouters: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InferenceRouterSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<ListInferenceRoutersInput>,
-  output: __S(10211, __c319, 3) as any as S.Schema<ListInferenceRoutersOutput>,
+  input: __S(10240, __c320, 0) as any as S.Schema<ListInferenceRoutersInput>,
+  output: __S(10243, __c320, 3) as any as S.Schema<ListInferenceRoutersOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25878,8 +25958,8 @@ export const listJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   JobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(10243, __c320, 3) as any as S.Schema<ListJobsResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<ListJobsRequest>,
+  output: __S(10275, __c321, 3) as any as S.Schema<ListJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25912,8 +25992,8 @@ export const listJobSchemaVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   JobConfigSchemaVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<ListJobSchemaVersionsRequest>,
-  output: __S(10371, __c324, 3) as any as S.Schema<ListJobSchemaVersionsResponse>,
+  input: __S(10400, __c325, 0) as any as S.Schema<ListJobSchemaVersionsRequest>,
+  output: __S(10403, __c325, 3) as any as S.Schema<ListJobSchemaVersionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25940,8 +26020,8 @@ export const listLabelingJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LabelingJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<ListLabelingJobsRequest>,
-  output: __S(10403, __c325, 3) as any as S.Schema<ListLabelingJobsResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<ListLabelingJobsRequest>,
+  output: __S(10435, __c326, 3) as any as S.Schema<ListLabelingJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25968,8 +26048,8 @@ export const listLabelingJobsForWorkteam: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LabelingJobForWorkteamSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<ListLabelingJobsForWorkteamRequest>,
-  output: __S(10436, __c326, 4) as any as S.Schema<ListLabelingJobsForWorkteamResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<ListLabelingJobsForWorkteamRequest>,
+  output: __S(10468, __c327, 4) as any as S.Schema<ListLabelingJobsForWorkteamResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -25987,7 +26067,7 @@ export const listLabelingJobsForWorkteam: API.PaginatedOperationMethod<
 
 export type ListLeaderboardsError = CommonErrors;
 /**
- * Lists the leaderboards in the caller's account and Region.
+ * Lists the leaderboards in your account in the current Region.
  */
 export const listLeaderboards: API.PaginatedOperationMethod<
   ListLeaderboardsRequest & RegionInput,
@@ -25996,8 +26076,8 @@ export const listLeaderboards: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LeaderboardSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<ListLeaderboardsRequest>,
-  output: __S(10467, __c327, 3) as any as S.Schema<ListLeaderboardsResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<ListLeaderboardsRequest>,
+  output: __S(10499, __c328, 3) as any as S.Schema<ListLeaderboardsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26024,8 +26104,8 @@ export const listLineageGroups: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   LineageGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<ListLineageGroupsRequest>,
-  output: __S(10499, __c328, 3) as any as S.Schema<ListLineageGroupsResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<ListLineageGroupsRequest>,
+  output: __S(10531, __c329, 3) as any as S.Schema<ListLineageGroupsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26052,8 +26132,8 @@ export const listMlflowApps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MlflowAppSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<ListMlflowAppsRequest>,
-  output: __S(10531, __c329, 3) as any as S.Schema<ListMlflowAppsResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<ListMlflowAppsRequest>,
+  output: __S(10563, __c330, 3) as any as S.Schema<ListMlflowAppsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26080,8 +26160,8 @@ export const listMlflowTrackingServers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrackingServerSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<ListMlflowTrackingServersRequest>,
-  output: __S(10563, __c330, 3) as any as S.Schema<ListMlflowTrackingServersResponse>,
+  input: __S(10592, __c331, 0) as any as S.Schema<ListMlflowTrackingServersRequest>,
+  output: __S(10595, __c331, 3) as any as S.Schema<ListMlflowTrackingServersResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26108,8 +26188,8 @@ export const listModelBiasJobDefinitions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringJobDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<ListModelBiasJobDefinitionsRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<ListModelBiasJobDefinitionsResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<ListModelBiasJobDefinitionsRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<ListModelBiasJobDefinitionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26136,8 +26216,8 @@ export const listModelCardExportJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelCardExportJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<ListModelCardExportJobsRequest>,
-  output: __S(10627, __c332, 3) as any as S.Schema<ListModelCardExportJobsResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<ListModelCardExportJobsRequest>,
+  output: __S(10659, __c333, 3) as any as S.Schema<ListModelCardExportJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26164,8 +26244,8 @@ export const listModelCards: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelCardSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<ListModelCardsRequest>,
-  output: __S(10659, __c333, 3) as any as S.Schema<ListModelCardsResponse>,
+  input: __S(10688, __c334, 0) as any as S.Schema<ListModelCardsRequest>,
+  output: __S(10691, __c334, 3) as any as S.Schema<ListModelCardsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26192,8 +26272,8 @@ export const listModelCardVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelCardVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10912, __c341, 0) as any as S.Schema<ListModelCardVersionsRequest>,
-  output: __S(10915, __c341, 3) as any as S.Schema<ListModelCardVersionsResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<ListModelCardVersionsRequest>,
+  output: __S(10947, __c342, 3) as any as S.Schema<ListModelCardVersionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26220,8 +26300,8 @@ export const listModelExplainabilityJobDefinitions: API.PaginatedOperationMethod
   Credentials | HttpClient.HttpClient,
   MonitoringJobDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<ListModelExplainabilityJobDefinitionsRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<ListModelExplainabilityJobDefinitionsResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<ListModelExplainabilityJobDefinitionsRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<ListModelExplainabilityJobDefinitionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26248,8 +26328,8 @@ export const listModelMetadata: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelMetadataSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10977, __c343, 1) as any as S.Schema<ListModelMetadataRequest>,
-  output: __S(10980, __c343, 4) as any as S.Schema<ListModelMetadataResponse>,
+  input: __S(11009, __c344, 1) as any as S.Schema<ListModelMetadataRequest>,
+  output: __S(11012, __c344, 4) as any as S.Schema<ListModelMetadataResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26276,8 +26356,8 @@ export const listModelPackageGroups: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelPackageGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11008, __c344, 0) as any as S.Schema<ListModelPackageGroupsInput>,
-  output: __S(11011, __c344, 3) as any as S.Schema<ListModelPackageGroupsOutput>,
+  input: __S(11040, __c345, 0) as any as S.Schema<ListModelPackageGroupsInput>,
+  output: __S(11043, __c345, 3) as any as S.Schema<ListModelPackageGroupsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26304,8 +26384,8 @@ export const listModelPackages: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelPackageSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<ListModelPackagesInput>,
-  output: __S(11043, __c345, 3) as any as S.Schema<ListModelPackagesOutput>,
+  input: __S(11072, __c346, 0) as any as S.Schema<ListModelPackagesInput>,
+  output: __S(11075, __c346, 3) as any as S.Schema<ListModelPackagesOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26332,8 +26412,8 @@ export const listModelQualityJobDefinitions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringJobDefinitionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<ListModelQualityJobDefinitionsRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<ListModelQualityJobDefinitionsResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<ListModelQualityJobDefinitionsRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<ListModelQualityJobDefinitionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26360,8 +26440,8 @@ export const listModels: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<ListModelsInput>,
-  output: __S(11107, __c347, 3) as any as S.Schema<ListModelsOutput>,
+  input: __S(11136, __c348, 0) as any as S.Schema<ListModelsInput>,
+  output: __S(11139, __c348, 3) as any as S.Schema<ListModelsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26388,8 +26468,8 @@ export const listMonitoringAlertHistory: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringAlertHistorySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11136, __c348, 0) as any as S.Schema<ListMonitoringAlertHistoryRequest>,
-  output: __S(11139, __c348, 3) as any as S.Schema<ListMonitoringAlertHistoryResponse>,
+  input: __S(11168, __c349, 0) as any as S.Schema<ListMonitoringAlertHistoryRequest>,
+  output: __S(11171, __c349, 3) as any as S.Schema<ListMonitoringAlertHistoryResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26416,8 +26496,8 @@ export const listMonitoringAlerts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringAlertSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11168, __c349, 0) as any as S.Schema<ListMonitoringAlertsRequest>,
-  output: __S(11169, __c349, 1) as any as S.Schema<ListMonitoringAlertsResponse>,
+  input: __S(11200, __c350, 0) as any as S.Schema<ListMonitoringAlertsRequest>,
+  output: __S(11201, __c350, 1) as any as S.Schema<ListMonitoringAlertsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26444,8 +26524,8 @@ export const listMonitoringExecutions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringExecutionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11232, __c351, 0) as any as S.Schema<ListMonitoringExecutionsRequest>,
-  output: __S(11234, __c351, 2) as any as S.Schema<ListMonitoringExecutionsResponse>,
+  input: __S(11264, __c352, 0) as any as S.Schema<ListMonitoringExecutionsRequest>,
+  output: __S(11266, __c352, 2) as any as S.Schema<ListMonitoringExecutionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26472,8 +26552,8 @@ export const listMonitoringSchedules: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   MonitoringScheduleSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<ListMonitoringSchedulesRequest>,
-  output: __S(11331, __c354, 3) as any as S.Schema<ListMonitoringSchedulesResponse>,
+  input: __S(11360, __c355, 0) as any as S.Schema<ListMonitoringSchedulesRequest>,
+  output: __S(11363, __c355, 3) as any as S.Schema<ListMonitoringSchedulesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26500,8 +26580,8 @@ export const listNotebookInstanceLifecycleConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   NotebookInstanceLifecycleConfigSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11360, __c355, 0) as any as S.Schema<ListNotebookInstanceLifecycleConfigsInput>,
-  output: __S(11363, __c355, 3) as any as S.Schema<ListNotebookInstanceLifecycleConfigsOutput>,
+  input: __S(11392, __c356, 0) as any as S.Schema<ListNotebookInstanceLifecycleConfigsInput>,
+  output: __S(11395, __c356, 3) as any as S.Schema<ListNotebookInstanceLifecycleConfigsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26528,8 +26608,8 @@ export const listNotebookInstances: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   NotebookInstanceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11392, __c356, 0) as any as S.Schema<ListNotebookInstancesInput>,
-  output: __S(11395, __c356, 3) as any as S.Schema<ListNotebookInstancesOutput>,
+  input: __S(11424, __c357, 0) as any as S.Schema<ListNotebookInstancesInput>,
+  output: __S(11427, __c357, 3) as any as S.Schema<ListNotebookInstancesOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26556,8 +26636,8 @@ export const listOptimizationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OptimizationJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11424, __c357, 0) as any as S.Schema<ListOptimizationJobsRequest>,
-  output: __S(11427, __c357, 3) as any as S.Schema<ListOptimizationJobsResponse>,
+  input: __S(11456, __c358, 0) as any as S.Schema<ListOptimizationJobsRequest>,
+  output: __S(11459, __c358, 3) as any as S.Schema<ListOptimizationJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26584,8 +26664,8 @@ export const listPartnerApps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PartnerAppSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<ListPartnerAppsRequest>,
-  output: __S(11459, __c358, 3) as any as S.Schema<ListPartnerAppsResponse>,
+  input: __S(11488, __c359, 0) as any as S.Schema<ListPartnerAppsRequest>,
+  output: __S(11491, __c359, 3) as any as S.Schema<ListPartnerAppsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26612,8 +26692,8 @@ export const listPipelineExecutions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PipelineExecutionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11488, __c359, 0) as any as S.Schema<ListPipelineExecutionsRequest>,
-  output: __S(11491, __c359, 3) as any as S.Schema<ListPipelineExecutionsResponse>,
+  input: __S(11520, __c360, 0) as any as S.Schema<ListPipelineExecutionsRequest>,
+  output: __S(11523, __c360, 3) as any as S.Schema<ListPipelineExecutionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26640,8 +26720,8 @@ export const listPipelineExecutionSteps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PipelineExecutionStep
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<ListPipelineExecutionStepsRequest>,
-  output: __S(11545, __c360, 25) as any as S.Schema<ListPipelineExecutionStepsResponse>,
+  input: __S(11552, __c361, 0) as any as S.Schema<ListPipelineExecutionStepsRequest>,
+  output: __S(11577, __c361, 25) as any as S.Schema<ListPipelineExecutionStepsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26668,8 +26748,8 @@ export const listPipelineParametersForExecution: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Parameter
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11584, __c362, 0) as any as S.Schema<ListPipelineParametersForExecutionRequest>,
-  output: __S(11585, __c362, 1) as any as S.Schema<ListPipelineParametersForExecutionResponse>,
+  input: __S(11616, __c363, 0) as any as S.Schema<ListPipelineParametersForExecutionRequest>,
+  output: __S(11617, __c363, 1) as any as S.Schema<ListPipelineParametersForExecutionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26696,8 +26776,8 @@ export const listPipelines: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PipelineSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11616, __c363, 0) as any as S.Schema<ListPipelinesRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<ListPipelinesResponse>,
+  input: __S(11648, __c364, 0) as any as S.Schema<ListPipelinesRequest>,
+  output: __S(11651, __c364, 3) as any as S.Schema<ListPipelinesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26724,8 +26804,8 @@ export const listPipelineVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PipelineVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<ListPipelineVersionsRequest>,
-  output: __S(11651, __c364, 3) as any as S.Schema<ListPipelineVersionsResponse>,
+  input: __S(11680, __c365, 0) as any as S.Schema<ListPipelineVersionsRequest>,
+  output: __S(11683, __c365, 3) as any as S.Schema<ListPipelineVersionsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26752,8 +26832,8 @@ export const listProcessingJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProcessingJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11744, __c367, 0) as any as S.Schema<ListProcessingJobsRequest>,
-  output: __S(11747, __c367, 3) as any as S.Schema<ListProcessingJobsResponse>,
+  input: __S(11776, __c368, 0) as any as S.Schema<ListProcessingJobsRequest>,
+  output: __S(11779, __c368, 3) as any as S.Schema<ListProcessingJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26780,8 +26860,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProjectSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<ListProjectsInput>,
-  output: __S(11779, __c368, 3) as any as S.Schema<ListProjectsOutput>,
+  input: __S(11808, __c369, 0) as any as S.Schema<ListProjectsInput>,
+  output: __S(11811, __c369, 3) as any as S.Schema<ListProjectsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26808,8 +26888,8 @@ export const listResourceCatalogs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ResourceCatalog
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11808, __c369, 0) as any as S.Schema<ListResourceCatalogsRequest>,
-  output: __S(11811, __c369, 3) as any as S.Schema<ListResourceCatalogsResponse>,
+  input: __S(11840, __c370, 0) as any as S.Schema<ListResourceCatalogsRequest>,
+  output: __S(11843, __c370, 3) as any as S.Schema<ListResourceCatalogsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26836,8 +26916,8 @@ export const listSpaces: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SpaceDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11840, __c370, 0) as any as S.Schema<ListSpacesRequest>,
-  output: __S(11844, __c370, 4) as any as S.Schema<ListSpacesResponse>,
+  input: __S(11872, __c371, 0) as any as S.Schema<ListSpacesRequest>,
+  output: __S(11876, __c371, 4) as any as S.Schema<ListSpacesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26864,8 +26944,8 @@ export const listStageDevices: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DeviceDeploymentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11872, __c371, 0) as any as S.Schema<ListStageDevicesRequest>,
-  output: __S(11875, __c371, 3) as any as S.Schema<ListStageDevicesResponse>,
+  input: __S(11904, __c372, 0) as any as S.Schema<ListStageDevicesRequest>,
+  output: __S(11907, __c372, 3) as any as S.Schema<ListStageDevicesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26892,8 +26972,8 @@ export const listStudioLifecycleConfigs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   StudioLifecycleConfigDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<ListStudioLifecycleConfigsRequest>,
-  output: __S(11907, __c372, 3) as any as S.Schema<ListStudioLifecycleConfigsResponse>,
+  input: __S(11936, __c373, 0) as any as S.Schema<ListStudioLifecycleConfigsRequest>,
+  output: __S(11939, __c373, 3) as any as S.Schema<ListStudioLifecycleConfigsResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26920,8 +27000,8 @@ export const listSubscribedWorkteams: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SubscribedWorkteam
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11936, __c373, 0) as any as S.Schema<ListSubscribedWorkteamsRequest>,
-  output: __S(11938, __c373, 2) as any as S.Schema<ListSubscribedWorkteamsResponse>,
+  input: __S(11968, __c374, 0) as any as S.Schema<ListSubscribedWorkteamsRequest>,
+  output: __S(11970, __c374, 2) as any as S.Schema<ListSubscribedWorkteamsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26948,8 +27028,8 @@ export const listTags: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11968, __c374, 0) as any as S.Schema<ListTagsInput>,
-  output: __S(11969, __c374, 1) as any as S.Schema<ListTagsOutput>,
+  input: __S(12000, __c375, 0) as any as S.Schema<ListTagsInput>,
+  output: __S(12001, __c375, 1) as any as S.Schema<ListTagsOutput>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -26988,8 +27068,8 @@ export const listTrainingJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrainingJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12000, __c375, 0) as any as S.Schema<ListTrainingJobsRequest>,
-  output: __S(12003, __c375, 3) as any as S.Schema<ListTrainingJobsResponse>,
+  input: __S(12032, __c376, 0) as any as S.Schema<ListTrainingJobsRequest>,
+  output: __S(12035, __c376, 3) as any as S.Schema<ListTrainingJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27017,13 +27097,13 @@ export const listTrainingJobsForHyperParameterTuningJob: API.PaginatedOperationM
   HyperParameterTrainingJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    12032,
-    __c376,
+    12064,
+    __c377,
     0,
   ) as any as S.Schema<ListTrainingJobsForHyperParameterTuningJobRequest>,
   output: __S(
-    12034,
-    __c376,
+    12066,
+    __c377,
     2,
   ) as any as S.Schema<ListTrainingJobsForHyperParameterTuningJobResponse>,
   errors: [ResourceNotFound],
@@ -27052,8 +27132,8 @@ export const listTrainingPlans: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrainingPlanSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12160, __c380, 0) as any as S.Schema<ListTrainingPlansRequest>,
-  output: __S(12163, __c380, 3) as any as S.Schema<ListTrainingPlansResponse>,
+  input: __S(12192, __c381, 0) as any as S.Schema<ListTrainingPlansRequest>,
+  output: __S(12195, __c381, 3) as any as S.Schema<ListTrainingPlansResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27086,8 +27166,8 @@ export const listTrainingSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrainingSessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<ListTrainingSessionsRequest>,
-  output: __S(12195, __c381, 3) as any as S.Schema<ListTrainingSessionsResponse>,
+  input: __S(12224, __c382, 0) as any as S.Schema<ListTrainingSessionsRequest>,
+  output: __S(12227, __c382, 3) as any as S.Schema<ListTrainingSessionsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27114,8 +27194,8 @@ export const listTransformJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TransformJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12224, __c382, 0) as any as S.Schema<ListTransformJobsRequest>,
-  output: __S(12227, __c382, 3) as any as S.Schema<ListTransformJobsResponse>,
+  input: __S(12256, __c383, 0) as any as S.Schema<ListTransformJobsRequest>,
+  output: __S(12259, __c383, 3) as any as S.Schema<ListTransformJobsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27148,8 +27228,8 @@ export const listTrialComponents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrialComponentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12256, __c383, 0) as any as S.Schema<ListTrialComponentsRequest>,
-  output: __S(12259, __c383, 3) as any as S.Schema<ListTrialComponentsResponse>,
+  input: __S(12288, __c384, 0) as any as S.Schema<ListTrialComponentsRequest>,
+  output: __S(12291, __c384, 3) as any as S.Schema<ListTrialComponentsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27176,8 +27256,8 @@ export const listTrials: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TrialSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12288, __c384, 0) as any as S.Schema<ListTrialsRequest>,
-  output: __S(12291, __c384, 3) as any as S.Schema<ListTrialsResponse>,
+  input: __S(12320, __c385, 0) as any as S.Schema<ListTrialsRequest>,
+  output: __S(12323, __c385, 3) as any as S.Schema<ListTrialsResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27204,8 +27284,8 @@ export const listUltraServersByReservedCapacity: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UltraServer
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12320, __c385, 0) as any as S.Schema<ListUltraServersByReservedCapacityRequest>,
-  output: __S(12323, __c385, 3) as any as S.Schema<ListUltraServersByReservedCapacityResponse>,
+  input: __S(12352, __c386, 0) as any as S.Schema<ListUltraServersByReservedCapacityRequest>,
+  output: __S(12355, __c386, 3) as any as S.Schema<ListUltraServersByReservedCapacityResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27232,8 +27312,8 @@ export const listUserProfiles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserProfileDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12352, __c386, 0) as any as S.Schema<ListUserProfilesRequest>,
-  output: __S(12355, __c386, 3) as any as S.Schema<ListUserProfilesResponse>,
+  input: __S(12384, __c387, 0) as any as S.Schema<ListUserProfilesRequest>,
+  output: __S(12387, __c387, 3) as any as S.Schema<ListUserProfilesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27260,8 +27340,8 @@ export const listWorkforces: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Workforce
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<ListWorkforcesRequest>,
-  output: __S(12386, __c387, 2) as any as S.Schema<ListWorkforcesResponse>,
+  input: __S(12416, __c388, 0) as any as S.Schema<ListWorkforcesRequest>,
+  output: __S(12418, __c388, 2) as any as S.Schema<ListWorkforcesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27288,8 +27368,8 @@ export const listWorkteams: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Workteam
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12416, __c388, 0) as any as S.Schema<ListWorkteamsRequest>,
-  output: __S(12418, __c388, 2) as any as S.Schema<ListWorkteamsResponse>,
+  input: __S(12448, __c389, 0) as any as S.Schema<ListWorkteamsRequest>,
+  output: __S(12450, __c389, 2) as any as S.Schema<ListWorkteamsResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27325,8 +27405,8 @@ export const moveClusterNodes: API.OperationMethod<
   MoveClusterNodesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12448, __c389, 0) as any as S.Schema<MoveClusterNodesRequest>,
-  output: __S(12451, __c389, 3) as any as S.Schema<MoveClusterNodesResponse>,
+  input: __S(12480, __c390, 0) as any as S.Schema<MoveClusterNodesRequest>,
+  output: __S(12483, __c390, 3) as any as S.Schema<MoveClusterNodesResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27350,8 +27430,8 @@ export const putEndpointPolicy: API.OperationMethod<
   PutEndpointPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<PutEndpointPolicyRequest>,
-  output: __S(16224, __c507, 0) as any as S.Schema<PutEndpointPolicyResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<PutEndpointPolicyRequest>,
+  output: __S(16288, __c509, 0) as any as S.Schema<PutEndpointPolicyResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27371,8 +27451,8 @@ export const putModelPackageGroupPolicy: API.OperationMethod<
   PutModelPackageGroupPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12576, __c393, 0) as any as S.Schema<PutModelPackageGroupPolicyInput>,
-  output: __S(18848, __c589, 0) as any as S.Schema<PutModelPackageGroupPolicyOutput>,
+  input: __S(12608, __c394, 0) as any as S.Schema<PutModelPackageGroupPolicyInput>,
+  output: __S(18912, __c591, 0) as any as S.Schema<PutModelPackageGroupPolicyOutput>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27393,8 +27473,8 @@ export const queryLineage: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12609, __c394, 1) as any as S.Schema<QueryLineageRequest>,
-  output: __S(12615, __c394, 7) as any as S.Schema<QueryLineageResponse>,
+  input: __S(12641, __c395, 1) as any as S.Schema<QueryLineageRequest>,
+  output: __S(12647, __c395, 7) as any as S.Schema<QueryLineageResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27419,8 +27499,8 @@ export const registerDevices: API.OperationMethod<
   RegisterDevicesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12640, __c395, 0) as any as S.Schema<RegisterDevicesRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<RegisterDevicesResponse>,
+  input: __S(12672, __c396, 0) as any as S.Schema<RegisterDevicesRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<RegisterDevicesResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27448,7 +27528,7 @@ export const removeInferenceGateway: API.OperationMethod<
   RemoveInferenceGatewayError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c397, 0) as any as S.Schema<RemoveInferenceGatewayRequest>,
+  input: __S(12736, __c398, 0) as any as S.Schema<RemoveInferenceGatewayRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<RemoveInferenceGatewayResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -27469,8 +27549,8 @@ export const renderUiTemplate: API.OperationMethod<
   RenderUiTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12737, __c398, 1) as any as S.Schema<RenderUiTemplateRequest>,
-  output: __S(12740, __c398, 4) as any as S.Schema<RenderUiTemplateResponse>,
+  input: __S(12769, __c399, 1) as any as S.Schema<RenderUiTemplateRequest>,
+  output: __S(12772, __c399, 4) as any as S.Schema<RenderUiTemplateResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27494,8 +27574,8 @@ export const retryPipelineExecution: API.OperationMethod<
   RetryPipelineExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12768, __c399, 0) as any as S.Schema<RetryPipelineExecutionRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<RetryPipelineExecutionResponse>,
+  input: __S(12800, __c400, 0) as any as S.Schema<RetryPipelineExecutionRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<RetryPipelineExecutionResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27520,8 +27600,8 @@ export const search: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SearchRecord
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(12838, __c401, 6) as any as S.Schema<SearchRequest>,
-  output: __S(12870, __c402, 6) as any as S.Schema<SearchResponse>,
+  input: __S(12870, __c402, 6) as any as S.Schema<SearchRequest>,
+  output: __S(12902, __c403, 6) as any as S.Schema<SearchResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27553,8 +27633,8 @@ export const searchTrainingPlanOfferings: API.OperationMethod<
   SearchTrainingPlanOfferingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<SearchTrainingPlanOfferingsRequest>,
-  output: __S(12903, __c403, 7) as any as S.Schema<SearchTrainingPlanOfferingsResponse>,
+  input: __S(12928, __c404, 0) as any as S.Schema<SearchTrainingPlanOfferingsRequest>,
+  output: __S(12935, __c404, 7) as any as S.Schema<SearchTrainingPlanOfferingsResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27578,8 +27658,8 @@ export const sendPipelineExecutionStepFailure: API.OperationMethod<
   SendPipelineExecutionStepFailureError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c404, 0) as any as S.Schema<SendPipelineExecutionStepFailureRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<SendPipelineExecutionStepFailureResponse>,
+  input: __S(12960, __c405, 0) as any as S.Schema<SendPipelineExecutionStepFailureRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<SendPipelineExecutionStepFailureResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27603,8 +27683,8 @@ export const sendPipelineExecutionStepSuccess: API.OperationMethod<
   SendPipelineExecutionStepSuccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13024, __c407, 0) as any as S.Schema<SendPipelineExecutionStepSuccessRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<SendPipelineExecutionStepSuccessResponse>,
+  input: __S(13056, __c408, 0) as any as S.Schema<SendPipelineExecutionStepSuccessRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<SendPipelineExecutionStepSuccessResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27624,8 +27704,8 @@ export const startClusterHealthCheck: API.OperationMethod<
   StartClusterHealthCheckError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13056, __c408, 0) as any as S.Schema<StartClusterHealthCheckRequest>,
-  output: __S(13057, __c408, 1) as any as S.Schema<StartClusterHealthCheckResponse>,
+  input: __S(13088, __c409, 0) as any as S.Schema<StartClusterHealthCheckRequest>,
+  output: __S(13089, __c409, 1) as any as S.Schema<StartClusterHealthCheckResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27645,8 +27725,8 @@ export const startEdgeDeploymentStage: API.OperationMethod<
   StartEdgeDeploymentStageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13088, __c409, 0) as any as S.Schema<StartEdgeDeploymentStageRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StartEdgeDeploymentStageResponse>,
+  input: __S(13120, __c410, 0) as any as S.Schema<StartEdgeDeploymentStageRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StartEdgeDeploymentStageResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27666,8 +27746,8 @@ export const startInferenceExperiment: API.OperationMethod<
   StartInferenceExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c410, 0) as any as S.Schema<StartInferenceExperimentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<StartInferenceExperimentResponse>,
+  input: __S(13152, __c411, 0) as any as S.Schema<StartInferenceExperimentRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<StartInferenceExperimentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27687,8 +27767,8 @@ export const startMlflowTrackingServer: API.OperationMethod<
   StartMlflowTrackingServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c411, 0) as any as S.Schema<StartMlflowTrackingServerRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<StartMlflowTrackingServerResponse>,
+  input: __S(13184, __c412, 0) as any as S.Schema<StartMlflowTrackingServerRequest>,
+  output: __S(18336, __c573, 0) as any as S.Schema<StartMlflowTrackingServerResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27710,8 +27790,8 @@ export const startMonitoringSchedule: API.OperationMethod<
   StartMonitoringScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13184, __c412, 0) as any as S.Schema<StartMonitoringScheduleRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StartMonitoringScheduleResponse>,
+  input: __S(13216, __c413, 0) as any as S.Schema<StartMonitoringScheduleRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StartMonitoringScheduleResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27731,8 +27811,8 @@ export const startNotebookInstance: API.OperationMethod<
   StartNotebookInstanceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13216, __c413, 0) as any as S.Schema<StartNotebookInstanceInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StartNotebookInstanceResponse>,
+  input: __S(13248, __c414, 0) as any as S.Schema<StartNotebookInstanceInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StartNotebookInstanceResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27756,8 +27836,8 @@ export const startPipelineExecution: API.OperationMethod<
   StartPipelineExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13248, __c414, 0) as any as S.Schema<StartPipelineExecutionRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<StartPipelineExecutionResponse>,
+  input: __S(13280, __c415, 0) as any as S.Schema<StartPipelineExecutionRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<StartPipelineExecutionResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27777,8 +27857,8 @@ export const startSession: API.OperationMethod<
   StartSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13280, __c415, 0) as any as S.Schema<StartSessionRequest>,
-  output: __S(13281, __c415, 1) as any as S.Schema<StartSessionResponse>,
+  input: __S(13312, __c416, 0) as any as S.Schema<StartSessionRequest>,
+  output: __S(13313, __c416, 1) as any as S.Schema<StartSessionResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27798,7 +27878,7 @@ export const stopAIBenchmarkJob: API.OperationMethod<
   StopAIBenchmarkJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13312, __c416, 0) as any as S.Schema<StopAIBenchmarkJobRequest>,
+  input: __S(13344, __c417, 0) as any as S.Schema<StopAIBenchmarkJobRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<StopAIBenchmarkJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -27819,8 +27899,8 @@ export const stopAIRecommendationJob: API.OperationMethod<
   StopAIRecommendationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13408, __c419, 0) as any as S.Schema<StopAIRecommendationJobRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<StopAIRecommendationJobResponse>,
+  input: __S(13440, __c420, 0) as any as S.Schema<StopAIRecommendationJobRequest>,
+  output: __S(7008, __c219, 0) as any as S.Schema<StopAIRecommendationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27840,8 +27920,8 @@ export const stopAutoMLJob: API.OperationMethod<
   StopAutoMLJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13440, __c420, 0) as any as S.Schema<StopAutoMLJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopAutoMLJobResponse>,
+  input: __S(13472, __c421, 0) as any as S.Schema<StopAutoMLJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopAutoMLJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27865,8 +27945,8 @@ export const stopCompilationJob: API.OperationMethod<
   StopCompilationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13472, __c421, 0) as any as S.Schema<StopCompilationJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopCompilationJobResponse>,
+  input: __S(13504, __c422, 0) as any as S.Schema<StopCompilationJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopCompilationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27886,8 +27966,8 @@ export const stopEdgeDeploymentStage: API.OperationMethod<
   StopEdgeDeploymentStageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13504, __c422, 0) as any as S.Schema<StopEdgeDeploymentStageRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopEdgeDeploymentStageResponse>,
+  input: __S(13536, __c423, 0) as any as S.Schema<StopEdgeDeploymentStageRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopEdgeDeploymentStageResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27907,8 +27987,8 @@ export const stopEdgePackagingJob: API.OperationMethod<
   StopEdgePackagingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c423, 0) as any as S.Schema<StopEdgePackagingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopEdgePackagingJobResponse>,
+  input: __S(13568, __c424, 0) as any as S.Schema<StopEdgePackagingJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopEdgePackagingJobResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27930,8 +28010,8 @@ export const stopHyperParameterTuningJob: API.OperationMethod<
   StopHyperParameterTuningJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13568, __c424, 0) as any as S.Schema<StopHyperParameterTuningJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopHyperParameterTuningJobResponse>,
+  input: __S(13600, __c425, 0) as any as S.Schema<StopHyperParameterTuningJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopHyperParameterTuningJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27951,8 +28031,8 @@ export const stopInferenceExperiment: API.OperationMethod<
   StopInferenceExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13600, __c425, 0) as any as S.Schema<StopInferenceExperimentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<StopInferenceExperimentResponse>,
+  input: __S(13632, __c426, 0) as any as S.Schema<StopInferenceExperimentRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<StopInferenceExperimentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -27972,8 +28052,8 @@ export const stopInferenceRecommendationsJob: API.OperationMethod<
   StopInferenceRecommendationsJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13632, __c426, 0) as any as S.Schema<StopInferenceRecommendationsJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopInferenceRecommendationsJobResponse>,
+  input: __S(13664, __c427, 0) as any as S.Schema<StopInferenceRecommendationsJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopInferenceRecommendationsJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28001,8 +28081,8 @@ export const stopJob: API.OperationMethod<
   StopJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13664, __c427, 0) as any as S.Schema<StopJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopJobResponse>,
+  input: __S(13696, __c428, 0) as any as S.Schema<StopJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28022,8 +28102,8 @@ export const stopLabelingJob: API.OperationMethod<
   StopLabelingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13696, __c428, 0) as any as S.Schema<StopLabelingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopLabelingJobResponse>,
+  input: __S(13728, __c429, 0) as any as S.Schema<StopLabelingJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopLabelingJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28043,8 +28123,8 @@ export const stopMlflowTrackingServer: API.OperationMethod<
   StopMlflowTrackingServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13824, __c432, 0) as any as S.Schema<StopMlflowTrackingServerRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<StopMlflowTrackingServerResponse>,
+  input: __S(13856, __c433, 0) as any as S.Schema<StopMlflowTrackingServerRequest>,
+  output: __S(18336, __c573, 0) as any as S.Schema<StopMlflowTrackingServerResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28064,8 +28144,8 @@ export const stopMonitoringSchedule: API.OperationMethod<
   StopMonitoringScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<StopMonitoringScheduleRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopMonitoringScheduleResponse>,
+  input: __S(13888, __c434, 0) as any as S.Schema<StopMonitoringScheduleRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopMonitoringScheduleResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28087,8 +28167,8 @@ export const stopNotebookInstance: API.OperationMethod<
   StopNotebookInstanceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13888, __c434, 0) as any as S.Schema<StopNotebookInstanceInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopNotebookInstanceResponse>,
+  input: __S(13920, __c435, 0) as any as S.Schema<StopNotebookInstanceInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopNotebookInstanceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28108,8 +28188,8 @@ export const stopOptimizationJob: API.OperationMethod<
   StopOptimizationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c435, 0) as any as S.Schema<StopOptimizationJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopOptimizationJobResponse>,
+  input: __S(13952, __c436, 0) as any as S.Schema<StopOptimizationJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopOptimizationJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28141,8 +28221,8 @@ export const stopPipelineExecution: API.OperationMethod<
   StopPipelineExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<StopPipelineExecutionRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<StopPipelineExecutionResponse>,
+  input: __S(13984, __c437, 0) as any as S.Schema<StopPipelineExecutionRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<StopPipelineExecutionResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28162,8 +28242,8 @@ export const stopProcessingJob: API.OperationMethod<
   StopProcessingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13984, __c437, 0) as any as S.Schema<StopProcessingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopProcessingJobResponse>,
+  input: __S(14016, __c438, 0) as any as S.Schema<StopProcessingJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopProcessingJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28185,8 +28265,8 @@ export const stopTrainingJob: API.OperationMethod<
   StopTrainingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c438, 0) as any as S.Schema<StopTrainingJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopTrainingJobResponse>,
+  input: __S(14048, __c439, 0) as any as S.Schema<StopTrainingJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopTrainingJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28214,8 +28294,8 @@ export const stopTrainingSession: API.OperationMethod<
   StopTrainingSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14048, __c439, 0) as any as S.Schema<StopTrainingSessionRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopTrainingSessionResponse>,
+  input: __S(14080, __c440, 0) as any as S.Schema<StopTrainingSessionRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopTrainingSessionResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28237,8 +28317,8 @@ export const stopTransformJob: API.OperationMethod<
   StopTransformJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<StopTransformJobRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<StopTransformJobResponse>,
+  input: __S(14112, __c441, 0) as any as S.Schema<StopTransformJobRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<StopTransformJobResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28258,7 +28338,7 @@ export const updateAction: API.OperationMethod<
   UpdateActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14112, __c441, 0) as any as S.Schema<UpdateActionRequest>,
+  input: __S(14144, __c442, 0) as any as S.Schema<UpdateActionRequest>,
   output: __S(5792, __c181, 0) as any as S.Schema<UpdateActionResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
@@ -28279,8 +28359,8 @@ export const updateAppImageConfig: API.OperationMethod<
   UpdateAppImageConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14240, __c445, 0) as any as S.Schema<UpdateAppImageConfigRequest>,
-  output: __S(8928, __c279, 0) as any as S.Schema<UpdateAppImageConfigResponse>,
+  input: __S(14272, __c446, 0) as any as S.Schema<UpdateAppImageConfigRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<UpdateAppImageConfigResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28300,8 +28380,8 @@ export const updateArtifact: API.OperationMethod<
   UpdateArtifactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14272, __c446, 0) as any as S.Schema<UpdateArtifactRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<UpdateArtifactResponse>,
+  input: __S(14304, __c447, 0) as any as S.Schema<UpdateArtifactRequest>,
+  output: __S(9408, __c294, 0) as any as S.Schema<UpdateArtifactResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28325,8 +28405,8 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14304, __c447, 0) as any as S.Schema<UpdateClusterRequest>,
-  output: __S(10720, __c335, 0) as any as S.Schema<UpdateClusterResponse>,
+  input: __S(14336, __c448, 0) as any as S.Schema<UpdateClusterRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<UpdateClusterResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28354,8 +28434,8 @@ export const updateClusterExtension: API.OperationMethod<
   UpdateClusterExtensionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14336, __c448, 0) as any as S.Schema<UpdateClusterExtensionRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<UpdateClusterExtensionResponse>,
+  input: __S(14368, __c449, 0) as any as S.Schema<UpdateClusterExtensionRequest>,
+  output: __S(11328, __c354, 0) as any as S.Schema<UpdateClusterExtensionResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28379,8 +28459,8 @@ export const updateClusterSchedulerConfig: API.OperationMethod<
   UpdateClusterSchedulerConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c449, 0) as any as S.Schema<UpdateClusterSchedulerConfigRequest>,
-  output: __S(14369, __c449, 1) as any as S.Schema<UpdateClusterSchedulerConfigResponse>,
+  input: __S(14400, __c450, 0) as any as S.Schema<UpdateClusterSchedulerConfigRequest>,
+  output: __S(14401, __c450, 1) as any as S.Schema<UpdateClusterSchedulerConfigResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28402,8 +28482,8 @@ export const updateClusterSoftware: API.OperationMethod<
   UpdateClusterSoftwareError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14402, __c450, 2) as any as S.Schema<UpdateClusterSoftwareRequest>,
-  output: __S(10720, __c335, 0) as any as S.Schema<UpdateClusterSoftwareResponse>,
+  input: __S(14434, __c451, 2) as any as S.Schema<UpdateClusterSoftwareRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<UpdateClusterSoftwareResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28423,8 +28503,8 @@ export const updateCodeRepository: API.OperationMethod<
   UpdateCodeRepositoryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14433, __c451, 1) as any as S.Schema<UpdateCodeRepositoryInput>,
-  output: __S(12128, __c379, 0) as any as S.Schema<UpdateCodeRepositoryOutput>,
+  input: __S(14465, __c452, 1) as any as S.Schema<UpdateCodeRepositoryInput>,
+  output: __S(12160, __c380, 0) as any as S.Schema<UpdateCodeRepositoryOutput>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28448,8 +28528,8 @@ export const updateComputeQuota: API.OperationMethod<
   UpdateComputeQuotaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c452, 0) as any as S.Schema<UpdateComputeQuotaRequest>,
-  output: __S(14465, __c452, 1) as any as S.Schema<UpdateComputeQuotaResponse>,
+  input: __S(14496, __c453, 0) as any as S.Schema<UpdateComputeQuotaRequest>,
+  output: __S(14497, __c453, 1) as any as S.Schema<UpdateComputeQuotaResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28469,8 +28549,8 @@ export const updateContext: API.OperationMethod<
   UpdateContextError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14496, __c453, 0) as any as S.Schema<UpdateContextRequest>,
-  output: __S(13376, __c418, 0) as any as S.Schema<UpdateContextResponse>,
+  input: __S(14528, __c454, 0) as any as S.Schema<UpdateContextRequest>,
+  output: __S(13408, __c419, 0) as any as S.Schema<UpdateContextResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28490,8 +28570,8 @@ export const updateDeviceFleet: API.OperationMethod<
   UpdateDeviceFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14528, __c454, 0) as any as S.Schema<UpdateDeviceFleetRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<UpdateDeviceFleetResponse>,
+  input: __S(14560, __c455, 0) as any as S.Schema<UpdateDeviceFleetRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<UpdateDeviceFleetResponse>,
   errors: [ResourceInUse],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28511,8 +28591,8 @@ export const updateDevices: API.OperationMethod<
   UpdateDevicesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c460, 0) as any as S.Schema<UpdateDevicesRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<UpdateDevicesResponse>,
+  input: __S(14752, __c461, 0) as any as S.Schema<UpdateDevicesRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<UpdateDevicesResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28536,8 +28616,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14754, __c461, 2) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(14755, __c461, 3) as any as S.Schema<UpdateDomainResponse>,
+  input: __S(14786, __c462, 2) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(14787, __c462, 3) as any as S.Schema<UpdateDomainResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28567,8 +28647,8 @@ export const updateEndpoint: API.OperationMethod<
   UpdateEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14786, __c462, 2) as any as S.Schema<UpdateEndpointInput>,
-  output: __S(16224, __c507, 0) as any as S.Schema<UpdateEndpointOutput>,
+  input: __S(14818, __c463, 2) as any as S.Schema<UpdateEndpointInput>,
+  output: __S(16288, __c509, 0) as any as S.Schema<UpdateEndpointOutput>,
   errors: [ResourceLimitExceeded, EndpointConfigNotFound, EndpointNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28588,8 +28668,8 @@ export const updateEndpointWeightsAndCapacities: API.OperationMethod<
   UpdateEndpointWeightsAndCapacitiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14819, __c463, 3) as any as S.Schema<UpdateEndpointWeightsAndCapacitiesInput>,
-  output: __S(16224, __c507, 0) as any as S.Schema<UpdateEndpointWeightsAndCapacitiesOutput>,
+  input: __S(14851, __c464, 3) as any as S.Schema<UpdateEndpointWeightsAndCapacitiesInput>,
+  output: __S(16288, __c509, 0) as any as S.Schema<UpdateEndpointWeightsAndCapacitiesOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28609,8 +28689,8 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14848, __c464, 0) as any as S.Schema<UpdateExperimentRequest>,
-  output: __S(16416, __c513, 0) as any as S.Schema<UpdateExperimentResponse>,
+  input: __S(14880, __c465, 0) as any as S.Schema<UpdateExperimentRequest>,
+  output: __S(16480, __c515, 0) as any as S.Schema<UpdateExperimentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28634,8 +28714,8 @@ export const updateFeatureGroup: API.OperationMethod<
   UpdateFeatureGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14881, __c465, 1) as any as S.Schema<UpdateFeatureGroupRequest>,
-  output: __S(16576, __c518, 0) as any as S.Schema<UpdateFeatureGroupResponse>,
+  input: __S(14913, __c466, 1) as any as S.Schema<UpdateFeatureGroupRequest>,
+  output: __S(16640, __c520, 0) as any as S.Schema<UpdateFeatureGroupResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28655,8 +28735,8 @@ export const updateFeatureMetadata: API.OperationMethod<
   UpdateFeatureMetadataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14912, __c466, 0) as any as S.Schema<UpdateFeatureMetadataRequest>,
-  output: __S(14176, __c443, 0) as any as S.Schema<UpdateFeatureMetadataResponse>,
+  input: __S(14944, __c467, 0) as any as S.Schema<UpdateFeatureMetadataRequest>,
+  output: __S(14208, __c444, 0) as any as S.Schema<UpdateFeatureMetadataResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28679,8 +28759,8 @@ export const updateGlobalInferenceGateway: API.OperationMethod<
   UpdateGlobalInferenceGatewayError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14944, __c467, 0) as any as S.Schema<UpdateGlobalInferenceGatewayRequest>,
-  output: __S(14945, __c467, 1) as any as S.Schema<UpdateGlobalInferenceGatewayResponse>,
+  input: __S(14976, __c468, 0) as any as S.Schema<UpdateGlobalInferenceGatewayRequest>,
+  output: __S(14977, __c468, 1) as any as S.Schema<UpdateGlobalInferenceGatewayResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28700,8 +28780,8 @@ export const updateHub: API.OperationMethod<
   UpdateHubError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c468, 0) as any as S.Schema<UpdateHubRequest>,
-  output: __S(16832, __c526, 0) as any as S.Schema<UpdateHubResponse>,
+  input: __S(15008, __c469, 0) as any as S.Schema<UpdateHubRequest>,
+  output: __S(16896, __c528, 0) as any as S.Schema<UpdateHubResponse>,
   errors: [ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28737,8 +28817,8 @@ export const updateHubContent: API.OperationMethod<
   UpdateHubContentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<UpdateHubContentRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<UpdateHubContentResponse>,
+  input: __S(15040, __c470, 0) as any as S.Schema<UpdateHubContentRequest>,
+  output: __S(17024, __c532, 0) as any as S.Schema<UpdateHubContentResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28764,8 +28844,8 @@ export const updateHubContentReference: API.OperationMethod<
   UpdateHubContentReferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15168, __c474, 0) as any as S.Schema<UpdateHubContentReferenceRequest>,
-  output: __S(16960, __c530, 0) as any as S.Schema<UpdateHubContentReferenceResponse>,
+  input: __S(15200, __c475, 0) as any as S.Schema<UpdateHubContentReferenceRequest>,
+  output: __S(17024, __c532, 0) as any as S.Schema<UpdateHubContentReferenceResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28785,8 +28865,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(17248, __c539, 0) as any as S.Schema<UpdateImageResponse>,
+  input: __S(15232, __c476, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(17312, __c541, 0) as any as S.Schema<UpdateImageResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28806,8 +28886,8 @@ export const updateImageVersion: API.OperationMethod<
   UpdateImageVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15232, __c476, 0) as any as S.Schema<UpdateImageVersionRequest>,
-  output: __S(17312, __c541, 0) as any as S.Schema<UpdateImageVersionResponse>,
+  input: __S(15264, __c477, 0) as any as S.Schema<UpdateImageVersionRequest>,
+  output: __S(17376, __c543, 0) as any as S.Schema<UpdateImageVersionResponse>,
   errors: [ResourceInUse, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28827,8 +28907,8 @@ export const updateInferenceComponent: API.OperationMethod<
   UpdateInferenceComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15264, __c477, 0) as any as S.Schema<UpdateInferenceComponentInput>,
-  output: __S(17441, __c545, 1) as any as S.Schema<UpdateInferenceComponentOutput>,
+  input: __S(15296, __c478, 0) as any as S.Schema<UpdateInferenceComponentInput>,
+  output: __S(17505, __c547, 1) as any as S.Schema<UpdateInferenceComponentOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28848,8 +28928,8 @@ export const updateInferenceComponentRuntimeConfig: API.OperationMethod<
   UpdateInferenceComponentRuntimeConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15296, __c478, 0) as any as S.Schema<UpdateInferenceComponentRuntimeConfigInput>,
-  output: __S(17441, __c545, 1) as any as S.Schema<UpdateInferenceComponentRuntimeConfigOutput>,
+  input: __S(15328, __c479, 0) as any as S.Schema<UpdateInferenceComponentRuntimeConfigInput>,
+  output: __S(17505, __c547, 1) as any as S.Schema<UpdateInferenceComponentRuntimeConfigOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28869,8 +28949,8 @@ export const updateInferenceExperiment: API.OperationMethod<
   UpdateInferenceExperimentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<UpdateInferenceExperimentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<UpdateInferenceExperimentResponse>,
+  input: __S(15360, __c480, 0) as any as S.Schema<UpdateInferenceExperimentRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<UpdateInferenceExperimentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28898,8 +28978,8 @@ export const updateInferenceRouter: API.OperationMethod<
   UpdateInferenceRouterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<UpdateInferenceRouterInput>,
-  output: __S(17920, __c560, 0) as any as S.Schema<UpdateInferenceRouterOutput>,
+  input: __S(15392, __c481, 0) as any as S.Schema<UpdateInferenceRouterInput>,
+  output: __S(17984, __c562, 0) as any as S.Schema<UpdateInferenceRouterOutput>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28919,8 +28999,8 @@ export const updateMlflowApp: API.OperationMethod<
   UpdateMlflowAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15392, __c481, 0) as any as S.Schema<UpdateMlflowAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<UpdateMlflowAppResponse>,
+  input: __S(15424, __c482, 0) as any as S.Schema<UpdateMlflowAppRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<UpdateMlflowAppResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28944,8 +29024,8 @@ export const updateMlflowTrackingServer: API.OperationMethod<
   UpdateMlflowTrackingServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<UpdateMlflowTrackingServerRequest>,
-  output: __S(18272, __c571, 0) as any as S.Schema<UpdateMlflowTrackingServerResponse>,
+  input: __S(15456, __c483, 0) as any as S.Schema<UpdateMlflowTrackingServerRequest>,
+  output: __S(18336, __c573, 0) as any as S.Schema<UpdateMlflowTrackingServerResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28971,8 +29051,8 @@ export const updateModelCard: API.OperationMethod<
   UpdateModelCardError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<UpdateModelCardRequest>,
-  output: __S(18528, __c579, 0) as any as S.Schema<UpdateModelCardResponse>,
+  input: __S(15488, __c484, 0) as any as S.Schema<UpdateModelCardRequest>,
+  output: __S(18592, __c581, 0) as any as S.Schema<UpdateModelCardResponse>,
   errors: [ConflictException, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -28992,8 +29072,8 @@ export const updateModelPackage: API.OperationMethod<
   UpdateModelPackageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15520, __c485, 0) as any as S.Schema<UpdateModelPackageInput>,
-  output: __S(18752, __c586, 0) as any as S.Schema<UpdateModelPackageOutput>,
+  input: __S(15552, __c486, 0) as any as S.Schema<UpdateModelPackageInput>,
+  output: __S(18816, __c588, 0) as any as S.Schema<UpdateModelPackageOutput>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29013,8 +29093,8 @@ export const updateMonitoringAlert: API.OperationMethod<
   UpdateMonitoringAlertError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<UpdateMonitoringAlertRequest>,
-  output: __S(15553, __c486, 1) as any as S.Schema<UpdateMonitoringAlertResponse>,
+  input: __S(15584, __c487, 0) as any as S.Schema<UpdateMonitoringAlertRequest>,
+  output: __S(15585, __c487, 1) as any as S.Schema<UpdateMonitoringAlertResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29034,8 +29114,8 @@ export const updateMonitoringSchedule: API.OperationMethod<
   UpdateMonitoringScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15584, __c487, 0) as any as S.Schema<UpdateMonitoringScheduleRequest>,
-  output: __S(18976, __c593, 0) as any as S.Schema<UpdateMonitoringScheduleResponse>,
+  input: __S(15616, __c488, 0) as any as S.Schema<UpdateMonitoringScheduleRequest>,
+  output: __S(19040, __c595, 0) as any as S.Schema<UpdateMonitoringScheduleResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29057,8 +29137,8 @@ export const updateNotebookInstance: API.OperationMethod<
   UpdateNotebookInstanceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15616, __c488, 0) as any as S.Schema<UpdateNotebookInstanceInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<UpdateNotebookInstanceOutput>,
+  input: __S(15648, __c489, 0) as any as S.Schema<UpdateNotebookInstanceInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<UpdateNotebookInstanceOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29080,8 +29160,8 @@ export const updateNotebookInstanceLifecycleConfig: API.OperationMethod<
   UpdateNotebookInstanceLifecycleConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15648, __c489, 0) as any as S.Schema<UpdateNotebookInstanceLifecycleConfigInput>,
-  output: __S(14176, __c443, 0) as any as S.Schema<UpdateNotebookInstanceLifecycleConfigOutput>,
+  input: __S(15680, __c490, 0) as any as S.Schema<UpdateNotebookInstanceLifecycleConfigInput>,
+  output: __S(14208, __c444, 0) as any as S.Schema<UpdateNotebookInstanceLifecycleConfigOutput>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29101,8 +29181,8 @@ export const updatePartnerApp: API.OperationMethod<
   UpdatePartnerAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15680, __c490, 0) as any as S.Schema<UpdatePartnerAppRequest>,
-  output: __S(18144, __c567, 0) as any as S.Schema<UpdatePartnerAppResponse>,
+  input: __S(15712, __c491, 0) as any as S.Schema<UpdatePartnerAppRequest>,
+  output: __S(18208, __c569, 0) as any as S.Schema<UpdatePartnerAppResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29122,8 +29202,8 @@ export const updatePipeline: API.OperationMethod<
   UpdatePipelineError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15712, __c491, 0) as any as S.Schema<UpdatePipelineRequest>,
-  output: __S(15744, __c492, 0) as any as S.Schema<UpdatePipelineResponse>,
+  input: __S(15744, __c492, 0) as any as S.Schema<UpdatePipelineRequest>,
+  output: __S(15776, __c493, 0) as any as S.Schema<UpdatePipelineResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29143,8 +29223,8 @@ export const updatePipelineExecution: API.OperationMethod<
   UpdatePipelineExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15776, __c493, 0) as any as S.Schema<UpdatePipelineExecutionRequest>,
-  output: __S(12800, __c400, 0) as any as S.Schema<UpdatePipelineExecutionResponse>,
+  input: __S(15808, __c494, 0) as any as S.Schema<UpdatePipelineExecutionRequest>,
+  output: __S(12832, __c401, 0) as any as S.Schema<UpdatePipelineExecutionResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29164,8 +29244,8 @@ export const updatePipelineVersion: API.OperationMethod<
   UpdatePipelineVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15809, __c494, 1) as any as S.Schema<UpdatePipelineVersionRequest>,
-  output: __S(15744, __c492, 0) as any as S.Schema<UpdatePipelineVersionResponse>,
+  input: __S(15841, __c495, 1) as any as S.Schema<UpdatePipelineVersionRequest>,
+  output: __S(15776, __c493, 0) as any as S.Schema<UpdatePipelineVersionResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29187,8 +29267,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15844, __c495, 4) as any as S.Schema<UpdateProjectInput>,
-  output: __S(15845, __c495, 5) as any as S.Schema<UpdateProjectOutput>,
+  input: __S(15876, __c496, 4) as any as S.Schema<UpdateProjectInput>,
+  output: __S(15877, __c496, 5) as any as S.Schema<UpdateProjectOutput>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29214,8 +29294,8 @@ export const updateSpace: API.OperationMethod<
   UpdateSpaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15904, __c497, 0) as any as S.Schema<UpdateSpaceRequest>,
-  output: __S(19904, __c622, 0) as any as S.Schema<UpdateSpaceResponse>,
+  input: __S(15936, __c498, 0) as any as S.Schema<UpdateSpaceRequest>,
+  output: __S(19968, __c624, 0) as any as S.Schema<UpdateSpaceResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29235,8 +29315,8 @@ export const updateTrainingJob: API.OperationMethod<
   UpdateTrainingJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15937, __c498, 1) as any as S.Schema<UpdateTrainingJobRequest>,
-  output: __S(20128, __c629, 0) as any as S.Schema<UpdateTrainingJobResponse>,
+  input: __S(15969, __c499, 1) as any as S.Schema<UpdateTrainingJobRequest>,
+  output: __S(20192, __c631, 0) as any as S.Schema<UpdateTrainingJobResponse>,
   errors: [ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29244,6 +29324,39 @@ export const updateTrainingJob: API.OperationMethod<
   operationName: "UpdateTrainingJob",
   telemetry: TELEMETRY,
   span: "UpdateTrainingJob",
+}));
+
+export type UpdateTrainingPlanError = ConflictException | ResourceNotFound | CommonErrors;
+/**
+ * Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource.
+ *
+ * When you add a target resource, the status of its association is `Pending` until the target resource can use the plan's capacity, and then `Active`. If the association fails, its status is `Failed`. To try again, call UpdateTrainingPlan with the same list. To check the status, call DescribeTrainingPlan and look at `ResourceAssociations`. To find which target resources a training plan offering supports, see `EligibleResources` in the response of SearchTrainingPlanOfferings.
+ *
+ * The following rules apply:
+ *
+ * - Only the account that owns the training plan can update it.
+ *
+ * - The plan's status must be `Scheduled` (bought, and waiting for its start time) or `Active` (its capacity is available now).
+ *
+ * - You can't remove the target resource that the plan was bought for.
+ *
+ * - You can't change the target resources of an UltraServer plan.
+ */
+export const updateTrainingPlan: API.OperationMethod<
+  UpdateTrainingPlanRequest & RegionInput,
+  UpdateTrainingPlanResponse,
+  UpdateTrainingPlanError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16000, __c500, 0) as any as S.Schema<UpdateTrainingPlanRequest>,
+  output: __S(16001, __c500, 1) as any as S.Schema<UpdateTrainingPlanResponse>,
+  errors: [ConflictException, ResourceNotFound],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateTrainingPlan",
+  telemetry: TELEMETRY,
+  span: "UpdateTrainingPlan",
 }));
 
 export type UpdateTrialError = ConflictException | ResourceNotFound | CommonErrors;
@@ -29256,8 +29369,8 @@ export const updateTrial: API.OperationMethod<
   UpdateTrialError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15968, __c499, 0) as any as S.Schema<UpdateTrialRequest>,
-  output: __S(20352, __c636, 0) as any as S.Schema<UpdateTrialResponse>,
+  input: __S(16032, __c501, 0) as any as S.Schema<UpdateTrialRequest>,
+  output: __S(20416, __c638, 0) as any as S.Schema<UpdateTrialResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29277,8 +29390,8 @@ export const updateTrialComponent: API.OperationMethod<
   UpdateTrialComponentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16000, __c500, 0) as any as S.Schema<UpdateTrialComponentRequest>,
-  output: __S(20416, __c638, 0) as any as S.Schema<UpdateTrialComponentResponse>,
+  input: __S(16064, __c502, 0) as any as S.Schema<UpdateTrialComponentRequest>,
+  output: __S(20480, __c640, 0) as any as S.Schema<UpdateTrialComponentResponse>,
   errors: [ConflictException, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29302,8 +29415,8 @@ export const updateUserProfile: API.OperationMethod<
   UpdateUserProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16032, __c501, 0) as any as S.Schema<UpdateUserProfileRequest>,
-  output: __S(20544, __c642, 0) as any as S.Schema<UpdateUserProfileResponse>,
+  input: __S(16096, __c503, 0) as any as S.Schema<UpdateUserProfileRequest>,
+  output: __S(20608, __c644, 0) as any as S.Schema<UpdateUserProfileResponse>,
   errors: [ResourceInUse, ResourceLimitExceeded, ResourceNotFound],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29339,8 +29452,8 @@ export const updateWorkforce: API.OperationMethod<
   UpdateWorkforceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16064, __c502, 0) as any as S.Schema<UpdateWorkforceRequest>,
-  output: __S(7136, __c223, 0) as any as S.Schema<UpdateWorkforceResponse>,
+  input: __S(16128, __c504, 0) as any as S.Schema<UpdateWorkforceRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<UpdateWorkforceResponse>,
   errors: [ConflictException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29360,8 +29473,8 @@ export const updateWorkteam: API.OperationMethod<
   UpdateWorkteamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16096, __c503, 0) as any as S.Schema<UpdateWorkteamRequest>,
-  output: __S(7232, __c226, 0) as any as S.Schema<UpdateWorkteamResponse>,
+  input: __S(16160, __c505, 0) as any as S.Schema<UpdateWorkteamRequest>,
+  output: __S(7264, __c227, 0) as any as S.Schema<UpdateWorkteamResponse>,
   errors: [ResourceLimitExceeded],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -29452,7 +29565,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ArtifactArn: S.optional(S.String),
-          Source: S.optional(__S(9346, __c292, 2)),
+          Source: S.optional(__S(9378, __c293, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DeleteArtifactRequest" });
   }
@@ -30827,8 +30940,8 @@ function __c89(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          ModelPackageArns: S.optional(__S(7017, __c219, 9)),
-          S3Uris: S.optional(__S(7019, __c219, 11)),
+          ModelPackageArns: S.optional(__S(7049, __c220, 9)),
+          S3Uris: S.optional(__S(7051, __c220, 11)),
         }),
       ).annotate({ identifier: "AIRecommendationAdapterDetails" });
     case 12:
@@ -30852,16 +30965,16 @@ function __c89(j: number): any {
           AIRecommendationJobArn: S.optional(S.String),
           AIRecommendationJobStatus: S.optional(S.String),
           FailureReason: S.optional(S.String),
-          ModelSource: S.optional(__S(7008, __c219, 0)),
-          OutputConfig: S.optional(__S(7009, __c219, 1)),
-          InferenceSpecification: S.optional(__S(7013, __c219, 5)),
+          ModelSource: S.optional(__S(7040, __c220, 0)),
+          OutputConfig: S.optional(__S(7041, __c220, 1)),
+          InferenceSpecification: S.optional(__S(7045, __c220, 5)),
           AIWorkloadConfigIdentifier: S.optional(S.String),
           OptimizeModel: S.optional(S.Boolean),
-          PerformanceTarget: S.optional(__S(7012, __c219, 4)),
+          PerformanceTarget: S.optional(__S(7044, __c220, 4)),
           Recommendations: S.optional(__S(2861, __c89, 13)),
           RoleArn: S.optional(S.String),
-          ComputeSpec: S.optional(__S(7015, __c219, 7)),
-          AdapterSource: S.optional(__S(7020, __c219, 12)),
+          ComputeSpec: S.optional(__S(7047, __c220, 7)),
+          AdapterSource: S.optional(__S(7052, __c220, 12)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -30883,8 +30996,8 @@ function __c90(j: number): any {
         S.Struct({
           AIWorkloadConfigName: S.optional(S.String),
           AIWorkloadConfigArn: S.optional(S.String),
-          DatasetConfig: S.optional(__S(7555, __c236, 3)),
-          AIWorkloadConfigs: S.optional(__S(7557, __c236, 5)),
+          DatasetConfig: S.optional(__S(7587, __c237, 3)),
+          AIWorkloadConfigs: S.optional(__S(7589, __c237, 5)),
           Tags: S.optional(__S(386, __c12, 2)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
@@ -30906,9 +31019,9 @@ function __c91(j: number): any {
           AlgorithmArn: S.optional(S.String),
           AlgorithmDescription: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          TrainingSpecification: S.optional(__S(7944, __c248, 8)),
+          TrainingSpecification: S.optional(__S(7976, __c249, 8)),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
-          ValidationSpecification: S.optional(__S(7948, __c248, 12)),
+          ValidationSpecification: S.optional(__S(7980, __c249, 12)),
           AlgorithmStatus: S.optional(S.String),
           AlgorithmStatusDetails: S.optional(__S(2946, __c92, 2)),
           ProductId: S.optional(S.String),
@@ -30966,7 +31079,7 @@ function __c93(j: number): any {
           LastUserActivityTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
-          ResourceSpec: S.optional(__S(8512, __c266, 0)),
+          ResourceSpec: S.optional(__S(8544, __c267, 0)),
           BuiltInLifecycleConfigArn: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeAppResponse" });
@@ -30987,9 +31100,9 @@ function __c94(j: number): any {
           AppImageConfigName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          KernelGatewayImageConfig: S.optional(__S(8899, __c278, 3)),
-          JupyterLabAppImageConfig: S.optional(__S(8901, __c278, 5)),
-          CodeEditorAppImageConfig: S.optional(__S(8901, __c278, 5)),
+          KernelGatewayImageConfig: S.optional(__S(8931, __c279, 3)),
+          JupyterLabAppImageConfig: S.optional(__S(8933, __c279, 5)),
+          CodeEditorAppImageConfig: S.optional(__S(8933, __c279, 5)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeAppImageConfigResponse" });
   }
@@ -31007,7 +31120,7 @@ function __c95(j: number): any {
         S.Struct({
           ArtifactName: S.optional(S.String),
           ArtifactArn: S.optional(S.String),
-          Source: S.optional(__S(9346, __c292, 2)),
+          Source: S.optional(__S(9378, __c293, 2)),
           ArtifactType: S.optional(S.String),
           Properties: S.optional(__S(384, __c12, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -31031,9 +31144,9 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
           ProblemType: S.optional(S.String),
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
         }),
       ).annotate({ identifier: "ResolvedAttributes" });
     case 2:
@@ -31041,12 +31154,12 @@ function __c96(j: number): any {
         S.Struct({
           AutoMLJobName: S.optional(S.String),
           AutoMLJobArn: S.optional(S.String),
-          InputDataConfig: S.optional(__S(9857, __c308, 1)),
-          OutputDataConfig: S.optional(__S(9920, __c310, 0)),
+          InputDataConfig: S.optional(__S(9889, __c309, 1)),
+          OutputDataConfig: S.optional(__S(9952, __c311, 0)),
           RoleArn: S.optional(S.String),
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
           ProblemType: S.optional(S.String),
-          AutoMLJobConfig: S.optional(__S(9859, __c308, 3)),
+          AutoMLJobConfig: S.optional(__S(9891, __c309, 3)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -31058,8 +31171,8 @@ function __c96(j: number): any {
           GenerateCandidateDefinitionsOnly: S.optional(S.Boolean),
           AutoMLJobArtifacts: S.optional(__S(3104, __c97, 0)),
           ResolvedAttributes: S.optional(__S(3073, __c96, 1)),
-          ModelDeployConfig: S.optional(__S(9927, __c310, 7)),
-          ModelDeployResult: S.optional(__S(17760, __c555, 0)),
+          ModelDeployConfig: S.optional(__S(9959, __c311, 7)),
+          ModelDeployResult: S.optional(__S(17824, __c557, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeAutoMLJobResponse" });
   }
@@ -31187,8 +31300,8 @@ function __c100(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
           AutoMLProblemTypeResolvedAttributes: S.optional(__S(3203, __c100, 3)),
         }),
       ).annotate({ identifier: "AutoMLResolvedAttributes" });
@@ -31197,11 +31310,11 @@ function __c100(j: number): any {
         S.Struct({
           AutoMLJobName: S.optional(S.String),
           AutoMLJobArn: S.optional(S.String),
-          AutoMLJobInputDataConfig: S.optional(__S(10305, __c322, 1)),
-          OutputDataConfig: S.optional(__S(9920, __c310, 0)),
+          AutoMLJobInputDataConfig: S.optional(__S(10337, __c323, 1)),
+          OutputDataConfig: S.optional(__S(9952, __c311, 0)),
           RoleArn: S.optional(S.String),
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
-          AutoMLProblemTypeConfig: S.optional(__S(10318, __c322, 14)),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
+          AutoMLProblemTypeConfig: S.optional(__S(10350, __c323, 14)),
           AutoMLProblemTypeConfigName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -31213,11 +31326,11 @@ function __c100(j: number): any {
           AutoMLJobSecondaryStatus: S.optional(S.String),
           AutoMLJobArtifacts: S.optional(__S(3104, __c97, 0)),
           ResolvedAttributes: S.optional(__S(3204, __c100, 4)),
-          ModelDeployConfig: S.optional(__S(9927, __c310, 7)),
-          ModelDeployResult: S.optional(__S(17760, __c555, 0)),
-          DataSplitConfig: S.optional(__S(9926, __c310, 6)),
-          SecurityConfig: S.optional(__S(9923, __c310, 3)),
-          AutoMLComputeConfig: S.optional(__S(10320, __c322, 16)),
+          ModelDeployConfig: S.optional(__S(9959, __c311, 7)),
+          ModelDeployResult: S.optional(__S(17824, __c557, 0)),
+          DataSplitConfig: S.optional(__S(9958, __c311, 6)),
+          SecurityConfig: S.optional(__S(9955, __c311, 3)),
+          AutoMLComputeConfig: S.optional(__S(10352, __c323, 16)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeAutoMLJobV2Response" });
   }
@@ -31343,11 +31456,11 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           PatchingStrategy: S.optional(S.String),
-          CurrentPatchSchedule: S.optional(__S(10785, __c337, 1)),
-          DesiredPatchSchedule: S.optional(__S(10785, __c337, 1)),
-          DeploymentConfig: S.optional(__S(10817, __c338, 1)),
+          CurrentPatchSchedule: S.optional(__S(10817, __c338, 1)),
+          DesiredPatchSchedule: S.optional(__S(10817, __c338, 1)),
+          DeploymentConfig: S.optional(__S(10849, __c339, 1)),
           IdleWaitWindowInSeconds: S.optional(S.Number),
-          DrainPolicy: S.optional(__S(10786, __c337, 2)),
+          DrainPolicy: S.optional(__S(10818, __c338, 2)),
         }),
       ).annotate({ identifier: "ClusterAutoPatchConfigDetails" });
     case 5:
@@ -31362,16 +31475,16 @@ function __c105(j: number): any {
           InstanceType: S.optional(S.String),
           InstanceRequirements: S.optional(__S(3361, __c105, 1)),
           InstanceTypeDetails: S.optional(__S(3363, __c105, 3)),
-          LifeCycleConfig: S.optional(__S(10752, __c336, 0)),
+          LifeCycleConfig: S.optional(__S(10784, __c337, 0)),
           ExecutionRole: S.optional(S.String),
           ThreadsPerCore: S.optional(S.Number),
-          InstanceStorageConfigs: S.optional(__S(10757, __c336, 5)),
+          InstanceStorageConfigs: S.optional(__S(10789, __c337, 5)),
           OnStartDeepHealthChecks: S.optional(__S(3264, __c102, 0)),
           Status: S.optional(S.String),
           TrainingPlanArn: S.optional(S.String),
           TrainingPlanStatus: S.optional(S.String),
           OverrideVpcConfig: S.optional(__S(388, __c12, 4)),
-          ScheduledUpdateConfig: S.optional(__S(10784, __c337, 0)),
+          ScheduledUpdateConfig: S.optional(__S(10816, __c338, 0)),
           AutoPatchConfig: S.optional(__S(3364, __c105, 4)),
           CurrentImageId: S.optional(S.String),
           DesiredImageId: S.optional(S.String),
@@ -31380,12 +31493,12 @@ function __c105(j: number): any {
           ImageVersionStatus: S.optional(S.String),
           ActiveOperations: S.optional(__S(3365, __c105, 5)),
           KubernetesConfig: S.optional(__S(3392, __c106, 0)),
-          CapacityRequirements: S.optional(__S(10788, __c337, 4)),
+          CapacityRequirements: S.optional(__S(10820, __c338, 4)),
           TargetStateCount: S.optional(S.Number),
           SoftwareUpdateStatus: S.optional(S.String),
-          ActiveSoftwareUpdateConfig: S.optional(__S(10817, __c338, 1)),
-          SlurmConfig: S.optional(__S(10787, __c337, 3)),
-          NetworkInterface: S.optional(__S(10760, __c336, 8)),
+          ActiveSoftwareUpdateConfig: S.optional(__S(10849, __c339, 1)),
+          SlurmConfig: S.optional(__S(10819, __c338, 3)),
+          NetworkInterface: S.optional(__S(10792, __c337, 8)),
         }),
       ).annotate({ identifier: "ClusterInstanceGroupDetails" });
     case 7:
@@ -31393,7 +31506,7 @@ function __c105(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          FSxLustreConfig: S.optional(__S(10789, __c337, 5)),
+          FSxLustreConfig: S.optional(__S(10821, __c338, 5)),
           S3OutputPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentConfigDetails" });
@@ -31406,13 +31519,13 @@ function __c105(j: number): any {
           InstanceType: S.optional(S.String),
           ExecutionRole: S.optional(S.String),
           ThreadsPerCore: S.optional(S.Number),
-          InstanceStorageConfigs: S.optional(__S(10757, __c336, 5)),
+          InstanceStorageConfigs: S.optional(__S(10789, __c337, 5)),
           OnStartDeepHealthChecks: S.optional(__S(3264, __c102, 0)),
           Status: S.optional(S.String),
           TrainingPlanArn: S.optional(S.String),
           TrainingPlanStatus: S.optional(S.String),
           OverrideVpcConfig: S.optional(__S(388, __c12, 4)),
-          ScheduledUpdateConfig: S.optional(__S(10784, __c337, 0)),
+          ScheduledUpdateConfig: S.optional(__S(10816, __c338, 0)),
           EnvironmentConfig: S.optional(__S(3368, __c105, 8)),
         }),
       ).annotate({ identifier: "ClusterRestrictedInstanceGroupDetails" });
@@ -31421,8 +31534,8 @@ function __c105(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          CurrentFSxLustreConfig: S.optional(__S(10789, __c337, 5)),
-          DesiredFSxLustreConfig: S.optional(__S(10789, __c337, 5)),
+          CurrentFSxLustreConfig: S.optional(__S(10821, __c338, 5)),
+          DesiredFSxLustreConfig: S.optional(__S(10821, __c338, 5)),
           CurrentFSxLustreDeletionPolicy: S.optional(S.String),
           DesiredFSxLustreDeletionPolicy: S.optional(S.String),
         }),
@@ -31452,8 +31565,8 @@ function __c105(j: number): any {
           RestrictedInstanceGroups: S.optional(__S(3370, __c105, 10)),
           RestrictedInstanceGroupsConfig: S.optional(__S(3372, __c105, 12)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          Orchestrator: S.optional(__S(10793, __c337, 9)),
-          TieredStorageConfig: S.optional(__S(10794, __c337, 10)),
+          Orchestrator: S.optional(__S(10825, __c338, 9)),
+          TieredStorageConfig: S.optional(__S(10826, __c338, 10)),
           NodeRecovery: S.optional(S.String),
           NodeProvisioningMode: S.optional(S.String),
           ClusterRole: S.optional(S.String),
@@ -31469,8 +31582,8 @@ function __c106(j: number): any {
         S.Struct({
           CurrentLabels: S.optional(__S(384, __c12, 0)),
           DesiredLabels: S.optional(__S(384, __c12, 0)),
-          CurrentTaints: S.optional(__S(10759, __c336, 7)),
-          DesiredTaints: S.optional(__S(10759, __c336, 7)),
+          CurrentTaints: S.optional(__S(10791, __c337, 7)),
+          DesiredTaints: S.optional(__S(10791, __c337, 7)),
         }),
       ).annotate({ identifier: "ClusterKubernetesConfigDetails" });
   }
@@ -31667,10 +31780,10 @@ function __c109(j: number): any {
           InstanceType: S.optional(S.String),
           LaunchTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastSoftwareUpdateTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LifeCycleConfig: S.optional(__S(10752, __c336, 0)),
+          LifeCycleConfig: S.optional(__S(10784, __c337, 0)),
           OverrideVpcConfig: S.optional(__S(388, __c12, 4)),
           ThreadsPerCore: S.optional(S.Number),
-          InstanceStorageConfigs: S.optional(__S(10757, __c336, 5)),
+          InstanceStorageConfigs: S.optional(__S(10789, __c337, 5)),
           PrivatePrimaryIp: S.optional(S.String),
           PrivatePrimaryIpv6: S.optional(S.String),
           PrivateDnsHostname: S.optional(S.String),
@@ -31683,7 +31796,7 @@ function __c109(j: number): any {
           UltraServerInfo: S.optional(__S(3521, __c110, 1)),
           KubernetesConfig: S.optional(__S(3392, __c106, 0)),
           CapacityType: S.optional(S.String),
-          NetworkInterface: S.optional(__S(10760, __c336, 8)),
+          NetworkInterface: S.optional(__S(10792, __c337, 8)),
         }),
       ).annotate({ identifier: "ClusterNodeDetails" });
     case 3:
@@ -31781,7 +31894,7 @@ function __c113(j: number): any {
           FailureReason: S.optional(S.String),
           StatusDetails: S.optional(__S(3617, __c113, 1)),
           ClusterArn: S.optional(S.String),
-          SchedulerConfig: S.optional(__S(11714, __c366, 2)),
+          SchedulerConfig: S.optional(__S(11746, __c367, 2)),
           Description: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
@@ -31806,7 +31919,7 @@ function __c114(j: number): any {
           CodeRepositoryArn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          GitConfig: S.optional(__S(12096, __c378, 0)),
+          GitConfig: S.optional(__S(12128, __c379, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeCodeRepositoryOutput" });
   }
@@ -31835,7 +31948,7 @@ function __c115(j: number): any {
           CompilationJobStatus: S.optional(S.String),
           CompilationStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CompilationEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           InferenceImage: S.optional(S.String),
           ModelPackageVersionArn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -31844,8 +31957,8 @@ function __c115(j: number): any {
           ModelArtifacts: S.optional(__S(3712, __c116, 0)),
           ModelDigests: S.optional(__S(3681, __c115, 1)),
           RoleArn: S.optional(S.String),
-          InputConfig: S.optional(__S(12512, __c391, 0)),
-          OutputConfig: S.optional(__S(12514, __c391, 2)),
+          InputConfig: S.optional(__S(12544, __c392, 0)),
+          OutputConfig: S.optional(__S(12546, __c392, 2)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           DerivedInformation: S.optional(__S(3682, __c115, 2)),
         }).pipe(ns),
@@ -31880,8 +31993,8 @@ function __c117(j: number): any {
           Status: S.optional(S.String),
           FailureReason: S.optional(S.String),
           ClusterArn: S.optional(S.String),
-          ComputeQuotaConfig: S.optional(__S(12996, __c406, 4)),
-          ComputeQuotaTarget: S.optional(__S(12997, __c406, 5)),
+          ComputeQuotaConfig: S.optional(__S(13028, __c407, 4)),
+          ComputeQuotaTarget: S.optional(__S(13029, __c407, 5)),
           ActivationState: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
@@ -31977,7 +32090,7 @@ function __c121(j: number): any {
           JobDefinitionName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DataQualityBaselineConfig: S.optional(__S(391, __c12, 7)),
-          DataQualityAppSpecification: S.optional(__S(13760, __c430, 0)),
+          DataQualityAppSpecification: S.optional(__S(13792, __c431, 0)),
           DataQualityJobInput: S.optional(__S(397, __c12, 13)),
           DataQualityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
@@ -32040,7 +32153,7 @@ function __c123(j: number): any {
         S.Struct({
           DeviceFleetName: S.optional(S.String),
           DeviceFleetArn: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           Description: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -32073,8 +32186,8 @@ function __c124(j: number): any {
           FailureReason: S.optional(S.String),
           SecurityGroupIdForDomainBoundary: S.optional(S.String),
           AuthMode: S.optional(S.String),
-          DefaultUserSettings: S.optional(__S(14716, __c459, 28)),
-          DomainSettings: S.optional(__S(14593, __c456, 1)),
+          DefaultUserSettings: S.optional(__S(14748, __c460, 28)),
+          DomainSettings: S.optional(__S(14625, __c457, 1)),
           AppNetworkAccessType: S.optional(S.String),
           HomeEfsFileSystemKmsKeyId: S.optional(S.String),
           SubnetIds: S.optional(__S(387, __c12, 3)),
@@ -32084,7 +32197,7 @@ function __c124(j: number): any {
           AppSecurityGroupManagement: S.optional(S.String),
           HomeEfsFileSystemCreation: S.optional(S.String),
           TagPropagation: S.optional(S.String),
-          DefaultSpaceSettings: S.optional(__S(14627, __c457, 3)),
+          DefaultSpaceSettings: S.optional(__S(14659, __c458, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeDomainResponse" });
   }
@@ -32114,8 +32227,8 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           StageName: S.optional(S.String),
-          DeviceSelectionConfig: S.optional(__S(15136, __c473, 0)),
-          DeploymentConfig: S.optional(__S(15137, __c473, 1)),
+          DeviceSelectionConfig: S.optional(__S(15168, __c474, 0)),
+          DeploymentConfig: S.optional(__S(15169, __c474, 1)),
           DeploymentStatus: S.optional(__S(4001, __c125, 1)),
         }),
       ).annotate({ identifier: "DeploymentStageStatusSummary" });
@@ -32126,7 +32239,7 @@ function __c125(j: number): any {
         S.Struct({
           EdgeDeploymentPlanArn: S.optional(S.String),
           EdgeDeploymentPlanName: S.optional(S.String),
-          ModelConfigs: S.optional(__S(15073, __c471, 1)),
+          ModelConfigs: S.optional(__S(15105, __c472, 1)),
           DeviceFleetName: S.optional(S.String),
           EdgeDeploymentSuccess: S.optional(S.Number),
           EdgeDeploymentPending: S.optional(S.Number),
@@ -32165,7 +32278,7 @@ function __c126(j: number): any {
           ModelName: S.optional(S.String),
           ModelVersion: S.optional(S.String),
           RoleArn: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           ResourceKey: S.optional(S.String),
           EdgePackagingJobStatus: S.optional(S.String),
           EdgePackagingJobStatusMessage: S.optional(S.String),
@@ -32229,14 +32342,14 @@ function __c127(j: number): any {
           FailureReason: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LastDeploymentConfig: S.optional(__S(16194, __c506, 2)),
-          AsyncInferenceConfig: S.optional(__S(16291, __c509, 3)),
+          LastDeploymentConfig: S.optional(__S(16258, __c508, 2)),
+          AsyncInferenceConfig: S.optional(__S(16355, __c511, 3)),
           PendingDeploymentSummary: S.optional(__S(4067, __c127, 3)),
-          ExplainerConfig: S.optional(__S(16297, __c509, 9)),
+          ExplainerConfig: S.optional(__S(16361, __c511, 9)),
           ShadowProductionVariants: S.optional(__S(428, __c13, 12)),
-          MetricsConfig: S.optional(__S(16298, __c509, 10)),
-          TracingConfig: S.optional(__S(16299, __c509, 11)),
-          CrossRegionTrafficConfig: S.optional(__S(16300, __c509, 12)),
+          MetricsConfig: S.optional(__S(16362, __c511, 10)),
+          TracingConfig: S.optional(__S(16363, __c511, 11)),
+          CrossRegionTrafficConfig: S.optional(__S(16364, __c511, 12)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeEndpointOutput" });
   }
@@ -32254,19 +32367,19 @@ function __c128(j: number): any {
         S.Struct({
           EndpointConfigName: S.optional(S.String),
           EndpointConfigArn: S.optional(S.String),
-          ProductionVariants: S.optional(__S(16325, __c510, 5)),
-          DataCaptureConfig: S.optional(__S(16328, __c510, 8)),
+          ProductionVariants: S.optional(__S(16389, __c512, 5)),
+          DataCaptureConfig: S.optional(__S(16392, __c512, 8)),
           KmsKeyId: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          AsyncInferenceConfig: S.optional(__S(16291, __c509, 3)),
-          ExplainerConfig: S.optional(__S(16297, __c509, 9)),
-          ShadowProductionVariants: S.optional(__S(16325, __c510, 5)),
+          AsyncInferenceConfig: S.optional(__S(16355, __c511, 3)),
+          ExplainerConfig: S.optional(__S(16361, __c511, 9)),
+          ShadowProductionVariants: S.optional(__S(16389, __c512, 5)),
           ExecutionRoleArn: S.optional(S.String),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           EnableNetworkIsolation: S.optional(S.Boolean),
-          MetricsConfig: S.optional(__S(16298, __c509, 10)),
-          TracingConfig: S.optional(__S(16299, __c509, 11)),
-          CrossRegionTrafficConfig: S.optional(__S(16300, __c509, 12)),
+          MetricsConfig: S.optional(__S(16362, __c511, 10)),
+          TracingConfig: S.optional(__S(16363, __c511, 11)),
+          CrossRegionTrafficConfig: S.optional(__S(16364, __c511, 12)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeEndpointConfigOutput" });
   }
@@ -32461,12 +32574,12 @@ function __c136(j: number): any {
           FeatureGroupName: S.optional(S.String),
           RecordIdentifierFeatureName: S.optional(S.String),
           EventTimeFeatureName: S.optional(S.String),
-          FeatureDefinitions: S.optional(__S(16515, __c516, 3)),
+          FeatureDefinitions: S.optional(__S(16579, __c518, 3)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          OnlineStoreConfig: S.optional(__S(16480, __c515, 0)),
-          OfflineStoreConfig: S.optional(__S(16483, __c515, 3)),
-          ThroughputConfig: S.optional(__S(16544, __c517, 0)),
+          OnlineStoreConfig: S.optional(__S(16544, __c517, 0)),
+          OfflineStoreConfig: S.optional(__S(16547, __c517, 3)),
+          ThroughputConfig: S.optional(__S(16608, __c519, 0)),
           RoleArn: S.optional(S.String),
           FeatureGroupStatus: S.optional(S.String),
           OfflineStoreStatus: S.optional(__S(4384, __c137, 0)),
@@ -32534,10 +32647,10 @@ function __c140(j: number): any {
           FlowDefinitionName: S.optional(S.String),
           FlowDefinitionStatus: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          HumanLoopRequestSource: S.optional(__S(16672, __c521, 0)),
-          HumanLoopActivationConfig: S.optional(__S(16674, __c521, 2)),
-          HumanLoopConfig: S.optional(__S(16675, __c521, 3)),
-          OutputConfig: S.optional(__S(16676, __c521, 4)),
+          HumanLoopRequestSource: S.optional(__S(16736, __c523, 0)),
+          HumanLoopActivationConfig: S.optional(__S(16738, __c523, 2)),
+          HumanLoopConfig: S.optional(__S(16739, __c523, 3)),
+          OutputConfig: S.optional(__S(16740, __c523, 4)),
           RoleArn: S.optional(S.String),
           FailureReason: S.optional(S.String),
         }).pipe(ns),
@@ -32562,7 +32675,7 @@ function __c141(j: number): any {
           Status: S.optional(S.String),
           EndpointUrl: S.optional(S.String),
           VpcEndpointServiceName: S.optional(S.String),
-          Routing: S.optional(__S(16769, __c524, 1)),
+          Routing: S.optional(__S(16833, __c526, 1)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
         }).pipe(ns),
@@ -32585,7 +32698,7 @@ function __c142(j: number): any {
           HubDisplayName: S.optional(S.String),
           HubDescription: S.optional(S.String),
           HubSearchKeywords: S.optional(__S(387, __c12, 3)),
-          S3StorageConfig: S.optional(__S(16864, __c527, 0)),
+          S3StorageConfig: S.optional(__S(16928, __c529, 0)),
           HubStatus: S.optional(S.String),
           FailureReason: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -32686,9 +32799,9 @@ function __c146(j: number): any {
         S.Struct({
           HyperParameterTuningJobName: S.optional(S.String),
           HyperParameterTuningJobArn: S.optional(S.String),
-          HyperParameterTuningJobConfig: S.optional(__S(17132, __c535, 12)),
-          TrainingJobDefinition: S.optional(__S(17137, __c535, 17)),
-          TrainingJobDefinitions: S.optional(__S(17138, __c535, 18)),
+          HyperParameterTuningJobConfig: S.optional(__S(17196, __c537, 12)),
+          TrainingJobDefinition: S.optional(__S(17201, __c537, 17)),
+          TrainingJobDefinitions: S.optional(__S(17202, __c537, 18)),
           HyperParameterTuningJobStatus: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           HyperParameterTuningEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -32697,8 +32810,8 @@ function __c146(j: number): any {
           ObjectiveStatusCounters: S.optional(__S(4705, __c147, 1)),
           BestTrainingJob: S.optional(__S(4737, __c148, 1)),
           OverallBestTrainingJob: S.optional(__S(4737, __c148, 1)),
-          WarmStartConfig: S.optional(__S(17141, __c535, 21)),
-          Autotune: S.optional(__S(17152, __c536, 0)),
+          WarmStartConfig: S.optional(__S(17205, __c537, 21)),
+          Autotune: S.optional(__S(17216, __c538, 0)),
           FailureReason: S.optional(S.String),
           TuningJobCompletionDetails: S.optional(__S(4768, __c149, 0)),
           ConsumedResources: S.optional(__S(4769, __c149, 1)),
@@ -32888,7 +33001,7 @@ function __c154(j: number): any {
           DeployedImage: S.optional(__S(418, __c13, 2)),
           ArtifactUrl: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          ContainerMetricsConfig: S.optional(__S(17474, __c546, 2)),
+          ContainerMetricsConfig: S.optional(__S(17538, __c548, 2)),
         }),
       ).annotate({ identifier: "InferenceComponentContainerSpecificationSummary" });
     case 2:
@@ -32897,11 +33010,11 @@ function __c154(j: number): any {
           InstanceType: S.optional(S.String),
           ModelName: S.optional(S.String),
           Container: S.optional(__S(4929, __c154, 1)),
-          StartupParameters: S.optional(__S(17376, __c543, 0)),
-          ComputeResourceRequirements: S.optional(__S(17377, __c543, 1)),
+          StartupParameters: S.optional(__S(17440, __c545, 0)),
+          ComputeResourceRequirements: S.optional(__S(17441, __c545, 1)),
           BaseInferenceComponentName: S.optional(S.String),
-          DataCacheConfig: S.optional(__S(17378, __c543, 2)),
-          SchedulingConfig: S.optional(__S(17380, __c543, 4)),
+          DataCacheConfig: S.optional(__S(17442, __c545, 2)),
+          SchedulingConfig: S.optional(__S(17444, __c545, 4)),
         }),
       ).annotate({ identifier: "InferenceComponentSpecificationSummary" });
     case 3:
@@ -32945,8 +33058,8 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RollingUpdatePolicy: S.optional(__S(16160, __c505, 0)),
-          AutoRollbackConfiguration: S.optional(__S(16161, __c505, 1)),
+          RollingUpdatePolicy: S.optional(__S(16224, __c507, 0)),
+          AutoRollbackConfiguration: S.optional(__S(16225, __c507, 1)),
         }),
       ).annotate({ identifier: "InferenceComponentDeploymentConfig" });
   }
@@ -32973,7 +33086,7 @@ function __c156(j: number): any {
         S.Struct({
           ModelName: S.optional(S.String),
           VariantName: S.optional(S.String),
-          InfrastructureConfig: S.optional(__S(17600, __c550, 0)),
+          InfrastructureConfig: S.optional(__S(17664, __c552, 0)),
           Status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelVariantConfigSummary" });
@@ -32985,7 +33098,7 @@ function __c156(j: number): any {
           Arn: S.optional(S.String),
           Name: S.optional(S.String),
           Type: S.optional(S.String),
-          Schedule: S.optional(__S(17568, __c549, 0)),
+          Schedule: S.optional(__S(17632, __c551, 0)),
           Status: S.optional(S.String),
           StatusReason: S.optional(S.String),
           Description: S.optional(S.String),
@@ -32995,8 +33108,8 @@ function __c156(j: number): any {
           RoleArn: S.optional(S.String),
           EndpointMetadata: S.optional(__S(4993, __c156, 1)),
           ModelVariants: S.optional(__S(4995, __c156, 3)),
-          DataStorageConfig: S.optional(__S(17632, __c551, 0)),
-          ShadowModeConfig: S.optional(__S(17635, __c551, 3)),
+          DataStorageConfig: S.optional(__S(17696, __c553, 0)),
+          ShadowModeConfig: S.optional(__S(17699, __c553, 3)),
           KmsKey: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeInferenceExperimentResponse" });
@@ -33027,7 +33140,7 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Metrics: S.optional(__S(5061, __c158, 5)),
-          EndpointInfo: S.optional(__S(17760, __c555, 0)),
+          EndpointInfo: S.optional(__S(17824, __c557, 0)),
         }),
       ).annotate({ identifier: "EndpointPerformance" });
     case 4:
@@ -33045,8 +33158,8 @@ function __c157(j: number): any {
           CompletionTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
-          InputConfig: S.optional(__S(17805, __c556, 13)),
-          StoppingConditions: S.optional(__S(17808, __c556, 16)),
+          InputConfig: S.optional(__S(17869, __c558, 13)),
+          StoppingConditions: S.optional(__S(17872, __c558, 16)),
           InferenceRecommendations: S.optional(__S(5026, __c157, 2)),
           EndpointPerformances: S.optional(__S(5028, __c157, 4)),
         }).pipe(ns),
@@ -33114,7 +33227,7 @@ function __c159(j: number): any {
         S.Struct({
           InferenceRouterName: S.optional(S.String),
           InferenceRouterArn: S.optional(S.String),
-          RoutingTargets: S.optional(__S(17895, __c559, 7)),
+          RoutingTargets: S.optional(__S(17959, __c561, 7)),
           Status: S.optional(S.String),
           StatusReason: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33206,13 +33319,13 @@ function __c163(j: number): any {
           LabelingJobName: S.optional(S.String),
           LabelingJobArn: S.optional(S.String),
           LabelAttributeName: S.optional(S.String),
-          InputConfig: S.optional(__S(18052, __c564, 4)),
-          OutputConfig: S.optional(__S(18016, __c563, 0)),
+          InputConfig: S.optional(__S(18116, __c566, 4)),
+          OutputConfig: S.optional(__S(18080, __c565, 0)),
           RoleArn: S.optional(S.String),
           LabelCategoryConfigS3Uri: S.optional(S.String),
-          StoppingConditions: S.optional(__S(18017, __c563, 1)),
-          LabelingJobAlgorithmsConfig: S.optional(__S(18019, __c563, 3)),
-          HumanTaskConfig: S.optional(__S(18022, __c563, 6)),
+          StoppingConditions: S.optional(__S(18081, __c565, 1)),
+          LabelingJobAlgorithmsConfig: S.optional(__S(18083, __c565, 3)),
+          HumanTaskConfig: S.optional(__S(18086, __c565, 6)),
           Tags: S.optional(__S(386, __c12, 2)),
           LabelingJobOutput: S.optional(__S(5249, __c164, 1)),
         }).pipe(ns),
@@ -33280,7 +33393,7 @@ function __c166(j: number): any {
           MlflowVersion: S.optional(S.String),
           RoleArn: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
-          AccessControlConfiguration: S.optional(__S(18208, __c569, 0)),
+          AccessControlConfiguration: S.optional(__S(18272, __c571, 0)),
           Status: S.optional(S.String),
           ModelRegistrationMode: S.optional(S.String),
           AccountDefaultStatus: S.optional(S.String),
@@ -33371,9 +33484,9 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ModelName: S.optional(S.String),
-          PrimaryContainer: S.optional(__S(18339, __c573, 3)),
-          Containers: S.optional(__S(18340, __c573, 4)),
-          InferenceExecutionConfig: S.optional(__S(17152, __c536, 0)),
+          PrimaryContainer: S.optional(__S(18403, __c575, 3)),
+          Containers: S.optional(__S(18404, __c575, 4)),
+          InferenceExecutionConfig: S.optional(__S(17216, __c538, 0)),
           ExecutionRoleArn: S.optional(S.String),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33419,9 +33532,9 @@ function __c171(j: number): any {
           JobDefinitionArn: S.optional(S.String),
           JobDefinitionName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ModelBiasBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelBiasAppSpecification: S.optional(__S(18400, __c575, 0)),
-          ModelBiasJobInput: S.optional(__S(18464, __c577, 0)),
+          ModelBiasBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelBiasAppSpecification: S.optional(__S(18464, __c577, 0)),
+          ModelBiasJobInput: S.optional(__S(18528, __c579, 0)),
           ModelBiasJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
@@ -33449,7 +33562,7 @@ function __c172(j: number): any {
           ModelCardVersion: S.optional(S.Number),
           Content: S.optional(SensitiveString),
           ModelCardStatus: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33479,7 +33592,7 @@ function __c173(j: number): any {
           Status: S.optional(S.String),
           ModelCardName: S.optional(S.String),
           ModelCardVersion: S.optional(S.Number),
-          OutputConfig: S.optional(__S(16864, __c527, 0)),
+          OutputConfig: S.optional(__S(16928, __c529, 0)),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
@@ -33502,8 +33615,8 @@ function __c174(j: number): any {
           JobDefinitionArn: S.optional(S.String),
           JobDefinitionName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ModelExplainabilityBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelExplainabilityAppSpecification: S.optional(__S(18400, __c575, 0)),
+          ModelExplainabilityBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelExplainabilityAppSpecification: S.optional(__S(18464, __c577, 0)),
           ModelExplainabilityJobInput: S.optional(__S(397, __c12, 13)),
           ModelExplainabilityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
@@ -33534,15 +33647,15 @@ function __c175(j: number): any {
           ModelPackageDescription: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
-          SourceAlgorithmSpecification: S.optional(__S(18693, __c584, 5)),
-          ValidationSpecification: S.optional(__S(18690, __c584, 2)),
+          SourceAlgorithmSpecification: S.optional(__S(18757, __c586, 5)),
+          ValidationSpecification: S.optional(__S(18754, __c586, 2)),
           ModelPackageStatus: S.optional(S.String),
           ModelPackageStatusDetails: S.optional(__S(2946, __c92, 2)),
           CertifyForMarketplace: S.optional(S.Boolean),
           ModelApprovalStatus: S.optional(S.String),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
-          ModelMetrics: S.optional(__S(18698, __c584, 10)),
+          ModelMetrics: S.optional(__S(18762, __c586, 10)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
           ApprovalDescription: S.optional(S.String),
@@ -33550,13 +33663,13 @@ function __c175(j: number): any {
           Task: S.optional(S.String),
           SamplePayloadUrl: S.optional(S.String),
           CustomerMetadataProperties: S.optional(__S(384, __c12, 0)),
-          DriftCheckBaselines: S.optional(__S(18701, __c584, 13)),
-          AdditionalInferenceSpecifications: S.optional(__S(18721, __c585, 1)),
+          DriftCheckBaselines: S.optional(__S(18765, __c586, 13)),
+          AdditionalInferenceSpecifications: S.optional(__S(18785, __c587, 1)),
           SkipModelValidation: S.optional(S.String),
           SourceUri: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
-          ModelCard: S.optional(__S(18722, __c585, 2)),
-          ModelLifeCycle: S.optional(__S(18656, __c583, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
+          ModelCard: S.optional(__S(18786, __c587, 2)),
+          ModelLifeCycle: S.optional(__S(18720, __c585, 0)),
           ManagedStorageType: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeModelPackageOutput" });
@@ -33579,7 +33692,7 @@ function __c176(j: number): any {
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           ModelPackageGroupStatus: S.optional(S.String),
-          ManagedConfiguration: S.optional(__S(18816, __c588, 0)),
+          ManagedConfiguration: S.optional(__S(18880, __c590, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeModelPackageGroupOutput" });
   }
@@ -33598,9 +33711,9 @@ function __c177(j: number): any {
           JobDefinitionArn: S.optional(S.String),
           JobDefinitionName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ModelQualityBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelQualityAppSpecification: S.optional(__S(18912, __c591, 0)),
-          ModelQualityJobInput: S.optional(__S(18464, __c577, 0)),
+          ModelQualityBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelQualityAppSpecification: S.optional(__S(18976, __c593, 0)),
+          ModelQualityJobInput: S.optional(__S(18528, __c579, 0)),
           ModelQualityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
@@ -33668,7 +33781,7 @@ function __c179(j: number): any {
           AdditionalCodeRepositories: S.optional(__S(387, __c12, 3)),
           RootAccess: S.optional(S.String),
           PlatformIdentifier: S.optional(S.String),
-          InstanceMetadataServiceConfiguration: S.optional(__S(19040, __c595, 0)),
+          InstanceMetadataServiceConfiguration: S.optional(__S(19104, __c597, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeNotebookInstanceOutput" });
   }
@@ -33736,8 +33849,8 @@ function __c184(j: number): any {
         S.Struct({
           NotebookInstanceLifecycleConfigArn: S.optional(S.String),
           NotebookInstanceLifecycleConfigName: S.optional(S.String),
-          OnCreate: S.optional(__S(19104, __c597, 0)),
-          OnStart: S.optional(__S(19104, __c597, 0)),
+          OnCreate: S.optional(__S(19168, __c599, 0)),
+          OnStart: S.optional(__S(19168, __c599, 0)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
@@ -33767,15 +33880,15 @@ function __c185(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
           OptimizationJobName: S.optional(S.String),
-          ModelSource: S.optional(__S(19170, __c599, 2)),
+          ModelSource: S.optional(__S(19234, __c601, 2)),
           OptimizationEnvironment: S.optional(__S(384, __c12, 0)),
           DeploymentInstanceType: S.optional(S.String),
           MaxInstanceCount: S.optional(S.Number),
-          OptimizationConfigs: S.optional(__S(19175, __c599, 7)),
-          OutputConfig: S.optional(__S(19176, __c599, 8)),
+          OptimizationConfigs: S.optional(__S(19239, __c601, 7)),
+          OutputConfig: S.optional(__S(19240, __c601, 8)),
           OptimizationOutput: S.optional(__S(5921, __c185, 1)),
           RoleArn: S.optional(S.String),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           TrainingPlanArns: S.optional(__S(387, __c12, 3)),
         }).pipe(ns),
@@ -33815,10 +33928,10 @@ function __c186(j: number): any {
           ExecutionRoleArn: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
           BaseUrl: S.optional(S.String),
-          MaintenanceConfig: S.optional(__S(19232, __c601, 0)),
+          MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
           Version: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19235, __c601, 3)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
           Error: S.optional(__S(5953, __c186, 1)),
@@ -33855,7 +33968,7 @@ function __c187(j: number): any {
           LastRunTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           PipelineVersionDisplayName: S.optional(S.String),
           PipelineVersionDescription: S.optional(S.String),
           PipelineVersionAliases: S.optional(__S(387, __c12, 3)),
@@ -33909,7 +34022,7 @@ function __c189(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           SelectiveExecutionConfig: S.optional(__S(6114, __c191, 2)),
           PipelineVersionId: S.optional(S.Number),
           MLflowConfig: S.optional(__S(6049, __c189, 1)),
@@ -33955,16 +34068,16 @@ function __c192(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ProcessingInputs: S.optional(__S(19653, __c614, 5)),
-          ProcessingOutputConfig: S.optional(__S(19657, __c614, 9)),
+          ProcessingInputs: S.optional(__S(19717, __c616, 5)),
+          ProcessingOutputConfig: S.optional(__S(19721, __c616, 9)),
           ProcessingJobName: S.optional(S.String),
-          ProcessingResources: S.optional(__S(19660, __c614, 12)),
+          ProcessingResources: S.optional(__S(19724, __c616, 12)),
           StoppingCondition: S.optional(__S(405, __c12, 21)),
-          AppSpecification: S.optional(__S(19661, __c614, 13)),
+          AppSpecification: S.optional(__S(19725, __c616, 13)),
           Environment: S.optional(__S(384, __c12, 0)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
           RoleArn: S.optional(S.String),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
           ProcessingJobArn: S.optional(S.String),
           ProcessingJobStatus: S.optional(S.String),
           ExitMessage: S.optional(S.String),
@@ -33995,7 +34108,7 @@ function __c193(j: number): any {
           ProjectName: S.optional(S.String),
           ProjectId: S.optional(S.String),
           ProjectDescription: S.optional(S.String),
-          ServiceCatalogProvisioningDetails: S.optional(__S(19744, __c617, 0)),
+          ServiceCatalogProvisioningDetails: S.optional(__S(19808, __c619, 0)),
           ServiceCatalogProvisionedProductDetails: S.optional(__S(6208, __c194, 0)),
           ProjectStatus: S.optional(S.String),
           TemplateProviderDetails: S.optional(__S(6212, __c194, 4)),
@@ -34045,7 +34158,7 @@ function __c194(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          RepositoryConfig: S.optional(__S(19746, __c617, 2)),
+          RepositoryConfig: S.optional(__S(19810, __c619, 2)),
           RepositoryUrl: S.optional(S.String),
           LeaderboardArn: S.optional(S.String),
           StatusMessage: S.optional(S.String),
@@ -34078,6 +34191,7 @@ function __c195(j: number): any {
           ReservedCapacityType: S.optional(S.String),
           Status: S.optional(S.String),
           AvailabilityZone: S.optional(S.String),
+          AvailabilityZoneId: S.optional(S.String),
           DurationHours: S.optional(S.Number),
           DurationMinutes: S.optional(S.Number),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -34225,9 +34339,9 @@ function __c201(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           FailureReason: S.optional(S.String),
-          SpaceSettings: S.optional(__S(19879, __c621, 7)),
-          OwnershipSettings: S.optional(__S(19808, __c619, 0)),
-          SpaceSharingSettings: S.optional(__S(19809, __c619, 1)),
+          SpaceSettings: S.optional(__S(19943, __c623, 7)),
+          OwnershipSettings: S.optional(__S(19872, __c621, 0)),
+          SpaceSharingSettings: S.optional(__S(19873, __c621, 1)),
           SpaceDisplayName: S.optional(S.String),
           Url: S.optional(S.String),
         }).pipe(ns),
@@ -34317,14 +34431,14 @@ function __c205(j: number): any {
           SecondaryStatus: S.optional(S.String),
           FailureReason: S.optional(S.String),
           HyperParameters: S.optional(__S(384, __c12, 0)),
-          AlgorithmSpecification: S.optional(__S(20034, __c626, 2)),
+          AlgorithmSpecification: S.optional(__S(20098, __c628, 2)),
           RoleArn: S.optional(S.String),
-          InputDataConfig: S.optional(__S(8072, __c252, 8)),
-          OutputDataConfig: S.optional(__S(8073, __c252, 9)),
-          ResourceConfig: S.optional(__S(8081, __c252, 17)),
+          InputDataConfig: S.optional(__S(8104, __c253, 8)),
+          OutputDataConfig: S.optional(__S(8105, __c253, 9)),
+          ResourceConfig: S.optional(__S(8113, __c253, 17)),
           WarmPoolStatus: S.optional(__S(6592, __c206, 0)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrainingStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrainingEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -34334,29 +34448,30 @@ function __c205(j: number): any {
           EnableNetworkIsolation: S.optional(S.Boolean),
           EnableInterContainerTrafficEncryption: S.optional(S.Boolean),
           EnableManagedSpotTraining: S.optional(S.Boolean),
-          CheckpointConfig: S.optional(__S(17184, __c537, 0)),
+          CheckpointConfig: S.optional(__S(17248, __c539, 0)),
           TrainingTimeInSeconds: S.optional(S.Number),
           BillableTimeInSeconds: S.optional(S.Number),
           BillableTokenCount: S.optional(S.Number),
-          DebugHookConfig: S.optional(__S(20037, __c626, 5)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
-          DebugRuleConfigurations: S.optional(__S(20065, __c627, 1)),
-          TensorBoardOutputConfig: S.optional(__S(20038, __c626, 6)),
+          DebugHookConfig: S.optional(__S(20101, __c628, 5)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
+          DebugRuleConfigurations: S.optional(__S(20129, __c629, 1)),
+          TensorBoardOutputConfig: S.optional(__S(20102, __c628, 6)),
           DebugRuleEvaluationStatuses: S.optional(__S(6627, __c207, 3)),
-          ProfilerConfig: S.optional(__S(20066, __c627, 2)),
-          ProfilerRuleConfigurations: S.optional(__S(20065, __c627, 1)),
+          ProfilerConfig: S.optional(__S(20130, __c629, 2)),
+          ProfilerRuleConfigurations: S.optional(__S(20129, __c629, 1)),
           ProfilerRuleEvaluationStatuses: S.optional(__S(6627, __c207, 3)),
           ProfilingStatus: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          RetryStrategy: S.optional(__S(17185, __c537, 1)),
-          RemoteDebugConfig: S.optional(__S(20096, __c628, 0)),
-          InfraCheckConfig: S.optional(__S(20000, __c625, 0)),
-          ServerlessJobConfig: S.optional(__S(20001, __c625, 1)),
-          MlflowConfig: S.optional(__S(20002, __c625, 2)),
-          ModelPackageConfig: S.optional(__S(20039, __c626, 7)),
+          RetryStrategy: S.optional(__S(17249, __c539, 1)),
+          RemoteDebugConfig: S.optional(__S(20160, __c630, 0)),
+          InfraCheckConfig: S.optional(__S(20064, __c627, 0)),
+          ServerlessJobConfig: S.optional(__S(20065, __c627, 1)),
+          MlflowConfig: S.optional(__S(20066, __c627, 2)),
+          ModelPackageConfig: S.optional(__S(20103, __c628, 7)),
           MlflowDetails: S.optional(__S(6561, __c205, 1)),
           ProgressInfo: S.optional(__S(6562, __c205, 2)),
           OutputModelPackageArn: S.optional(S.String),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingJobResponse" });
   }
@@ -34427,6 +34542,7 @@ function __c208(j: number): any {
           AvailableSpareInstanceCount: S.optional(S.Number),
           TotalUltraServerCount: S.optional(S.Number),
           TargetResources: S.optional(__S(3264, __c102, 0)),
+          ResourceAssociations: S.optional(__S(6721, __c210, 1)),
           ReservedCapacitySummaries: S.optional(__S(6689, __c209, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingPlanResponse" });
@@ -34460,6 +34576,16 @@ function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ TargetResource: S.optional(S.String), Status: S.optional(S.String) }),
+      ).annotate({ identifier: "ResourceAssociation" });
+    case 1:
+      return S.Array(__S(6720, __c210, 0));
+  }
+}
+function __c211(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           TrainingPlanArn: S.optional(S.String),
           NextToken: S.optional(S.String),
@@ -34469,13 +34595,13 @@ function __c210(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TrainingPlanExtensions: S.optional(__S(6753, __c211, 1)),
+          TrainingPlanExtensions: S.optional(__S(6785, __c212, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingPlanExtensionHistoryResponse" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34494,10 +34620,10 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "TrainingPlanExtension" });
     case 1:
-      return S.Array(__S(6752, __c211, 0));
+      return S.Array(__S(6784, __c212, 0));
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34525,22 +34651,22 @@ function __c212(j: number): any {
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ErrorDetails: S.optional(S.String),
           LastReceivedSequenceNumber: S.optional(S.Number),
-          BillableTokenUsage: S.optional(__S(6785, __c212, 1)),
+          BillableTokenUsage: S.optional(__S(6817, __c213, 1)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           RoleArn: S.optional(S.String),
-          LoraConfig: S.optional(__S(20224, __c632, 0)),
-          ModelConfig: S.optional(__S(20225, __c632, 1)),
-          OutputConfig: S.optional(__S(20227, __c632, 3)),
+          LoraConfig: S.optional(__S(20288, __c634, 0)),
+          ModelConfig: S.optional(__S(20289, __c634, 1)),
+          OutputConfig: S.optional(__S(20291, __c634, 3)),
           Tags: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "TrainingSessionDetail" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ TrainingSessionDetail: S.optional(__S(6786, __c212, 2)) }).pipe(ns),
+        S.Struct({ TrainingSessionDetail: S.optional(__S(6818, __c213, 2)) }).pipe(ns),
       ).annotate({ identifier: "DescribeTrainingSessionResponse" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34557,26 +34683,26 @@ function __c213(j: number): any {
           FailureReason: S.optional(S.String),
           ModelName: S.optional(S.String),
           MaxConcurrentTransforms: S.optional(S.Number),
-          ModelClientConfig: S.optional(__S(20288, __c634, 0)),
+          ModelClientConfig: S.optional(__S(20352, __c636, 0)),
           MaxPayloadInMB: S.optional(S.Number),
           BatchStrategy: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          TransformInput: S.optional(__S(8128, __c254, 0)),
-          TransformOutput: S.optional(__S(8129, __c254, 1)),
-          DataCaptureConfig: S.optional(__S(20289, __c634, 1)),
-          TransformResources: S.optional(__S(8130, __c254, 2)),
+          TransformInput: S.optional(__S(8160, __c255, 0)),
+          TransformOutput: S.optional(__S(8161, __c255, 1)),
+          DataCaptureConfig: S.optional(__S(20353, __c636, 1)),
+          TransformResources: S.optional(__S(8162, __c255, 2)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TransformStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TransformEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LabelingJobArn: S.optional(S.String),
           AutoMLJobArn: S.optional(S.String),
-          DataProcessing: S.optional(__S(20290, __c634, 2)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          DataProcessing: S.optional(__S(20354, __c636, 2)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTransformJobResponse" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34601,7 +34727,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "DescribeTrialResponse" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34618,25 +34744,25 @@ function __c215(j: number): any {
           TrialComponentArn: S.optional(S.String),
           DisplayName: S.optional(S.String),
           Source: S.optional(__S(4160, __c130, 0)),
-          Status: S.optional(__S(20448, __c639, 0)),
+          Status: S.optional(__S(20512, __c641, 0)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          Parameters: S.optional(__S(20481, __c640, 1)),
-          InputArtifacts: S.optional(__S(20483, __c640, 3)),
-          OutputArtifacts: S.optional(__S(20483, __c640, 3)),
+          Parameters: S.optional(__S(20545, __c642, 1)),
+          InputArtifacts: S.optional(__S(20547, __c642, 3)),
+          OutputArtifacts: S.optional(__S(20547, __c642, 3)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
-          Metrics: S.optional(__S(6913, __c216, 1)),
+          Metrics: S.optional(__S(6945, __c217, 1)),
           LineageGroupArn: S.optional(S.String),
-          Sources: S.optional(__S(6881, __c215, 1)),
+          Sources: S.optional(__S(6913, __c216, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTrialComponentResponse" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34653,30 +34779,30 @@ function __c216(j: number): any {
         }),
       ).annotate({ identifier: "TrialComponentMetricSummary" });
     case 1:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(6944, __c217, 0));
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AIRecommendationJobName: S.optional(S.String),
-          ModelSource: S.optional(__S(7008, __c219, 0)),
-          OutputConfig: S.optional(__S(7009, __c219, 1)),
+          ModelSource: S.optional(__S(7040, __c220, 0)),
+          OutputConfig: S.optional(__S(7041, __c220, 1)),
           AIWorkloadConfigIdentifier: S.optional(S.String),
-          PerformanceTarget: S.optional(__S(7012, __c219, 4)),
+          PerformanceTarget: S.optional(__S(7044, __c220, 4)),
           RoleArn: S.optional(S.String),
-          InferenceSpecification: S.optional(__S(7013, __c219, 5)),
+          InferenceSpecification: S.optional(__S(7045, __c220, 5)),
           OptimizeModel: S.optional(S.Boolean),
-          ComputeSpec: S.optional(__S(7015, __c219, 7)),
-          AdapterSource: S.optional(__S(7020, __c219, 12)),
+          ComputeSpec: S.optional(__S(7047, __c220, 7)),
+          AdapterSource: S.optional(__S(7052, __c220, 12)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAIRecommendationJobRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34684,7 +34810,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "CreateAIRecommendationJobResponse" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ S3: __S(389, __c12, 5) })]);
@@ -34701,9 +34827,9 @@ function __c219(j: number): any {
         identifier: "AIRecommendationConstraint",
       });
     case 3:
-      return S.Array(__S(7010, __c219, 2));
+      return S.Array(__S(7042, __c220, 2));
     case 4:
-      return S.suspend(() => S.Struct({ Constraints: S.optional(__S(7011, __c219, 3)) })).annotate({
+      return S.suspend(() => S.Struct({ Constraints: S.optional(__S(7043, __c220, 3)) })).annotate({
         identifier: "AIRecommendationPerformanceTarget",
       });
     case 5:
@@ -34721,7 +34847,7 @@ function __c219(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceTypes: S.optional(__S(3264, __c102, 0)),
-          CapacityReservationConfig: S.optional(__S(7014, __c219, 6)),
+          CapacityReservationConfig: S.optional(__S(7046, __c220, 6)),
         }),
       ).annotate({ identifier: "AIRecommendationComputeSpec" });
     case 8:
@@ -34729,21 +34855,21 @@ function __c219(j: number): any {
         S.Struct({ AdapterId: S.optional(S.String), ModelPackageArn: S.optional(S.String) }),
       ).annotate({ identifier: "AIAdapterModelPackageEntry" });
     case 9:
-      return S.Array(__S(7016, __c219, 8));
+      return S.Array(__S(7048, __c220, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({ AdapterId: S.optional(S.String), S3Uri: S.optional(S.String) }),
       ).annotate({ identifier: "AIAdapterS3Entry" });
     case 11:
-      return S.Array(__S(7018, __c219, 10));
+      return S.Array(__S(7050, __c220, 10));
     case 12:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ModelPackageArns: __S(7017, __c219, 9) }),
-        /*@__PURE__*/ S.Struct({ S3Uris: __S(7019, __c219, 11) }),
+        /*@__PURE__*/ S.Struct({ ModelPackageArns: __S(7049, __c220, 9) }),
+        /*@__PURE__*/ S.Struct({ S3Uris: __S(7051, __c220, 11) }),
       ]);
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34764,12 +34890,12 @@ function __c220(j: number): any {
           FailureReason: S.optional(S.String),
           SingleSignOnUserIdentifier: S.optional(S.String),
           SingleSignOnUserValue: S.optional(S.String),
-          UserSettings: S.optional(__S(14716, __c459, 28)),
+          UserSettings: S.optional(__S(14748, __c460, 28)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeUserProfileResponse" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34779,7 +34905,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "DescribeWorkforceRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34810,12 +34936,12 @@ function __c222(j: number): any {
           WorkforceName: S.optional(S.String),
           WorkforceArn: S.optional(S.String),
           LastUpdatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          SourceIpConfig: S.optional(__S(20609, __c644, 1)),
+          SourceIpConfig: S.optional(__S(20673, __c646, 1)),
           SubDomain: S.optional(S.String),
-          CognitoConfig: S.optional(__S(20608, __c644, 0)),
-          OidcConfig: S.optional(__S(7104, __c222, 0)),
+          CognitoConfig: S.optional(__S(20672, __c646, 0)),
+          OidcConfig: S.optional(__S(7136, __c223, 0)),
           CreateDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          WorkforceVpcConfig: S.optional(__S(7105, __c222, 1)),
+          WorkforceVpcConfig: S.optional(__S(7137, __c223, 1)),
           Status: S.optional(S.String),
           FailureReason: S.optional(S.String),
           IpAddressType: S.optional(S.String),
@@ -34823,15 +34949,15 @@ function __c222(j: number): any {
       ).annotate({ identifier: "Workforce" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Workforce: S.optional(__S(7106, __c222, 2)) }).pipe(ns),
+        S.Struct({ Workforce: S.optional(__S(7138, __c223, 2)) }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkforceResponse" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34841,13 +34967,13 @@ function __c224(j: number): any {
       ).annotate({ identifier: "DescribeWorkteamRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkteamName: S.optional(S.String),
-          MemberDefinitions: S.optional(__S(20707, __c647, 3)),
+          MemberDefinitions: S.optional(__S(20771, __c649, 3)),
           WorkteamArn: S.optional(S.String),
           WorkforceArn: S.optional(S.String),
           ProductListingIds: S.optional(__S(387, __c12, 3)),
@@ -34855,21 +34981,21 @@ function __c225(j: number): any {
           SubDomain: S.optional(S.String),
           CreateDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          NotificationConfiguration: S.optional(__S(20708, __c647, 4)),
-          WorkerAccessConfiguration: S.optional(__S(20711, __c647, 7)),
+          NotificationConfiguration: S.optional(__S(20772, __c649, 4)),
+          WorkerAccessConfiguration: S.optional(__S(20775, __c649, 7)),
         }),
       ).annotate({ identifier: "Workteam" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Workteam: S.optional(__S(7200, __c225, 0)) }).pipe(ns),
+        S.Struct({ Workteam: S.optional(__S(7232, __c226, 0)) }).pipe(ns),
       ).annotate({ identifier: "DescribeWorkteamResponse" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34881,7 +35007,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "DetachClusterNodeVolumeRequest" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34891,7 +35017,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "DisableSagemakerServicecatalogPortfolioInput" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34902,7 +35028,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "DisassociateTrialComponentRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34912,7 +35038,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "EnableSagemakerServicecatalogPortfolioInput" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34922,11 +35048,11 @@ function __c231(j: number): any {
       ).annotate({ identifier: "ExtendTrainingPlanRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TrainingPlanExtensions: S.optional(__S(6753, __c211, 1)) }).pipe(ns),
+        S.Struct({ TrainingPlanExtensions: S.optional(__S(6785, __c212, 1)) }).pipe(ns),
       ).annotate({ identifier: "ExtendTrainingPlanResponse" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34949,7 +35075,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "GetCandidateResponse" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34964,17 +35090,17 @@ function __c233(j: number): any {
         S.Struct({ ResourceType: S.optional(S.String), InUseInstanceCount: S.optional(S.Number) }),
       ).annotate({ identifier: "CapacityReservationResourceUsage" });
     case 2:
-      return S.Array(__S(7457, __c233, 1));
+      return S.Array(__S(7489, __c234, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           AccountId: S.optional(S.String),
           InUseInstanceCount: S.optional(S.Number),
-          ResourcesUsage: S.optional(__S(7458, __c233, 2)),
+          ResourcesUsage: S.optional(__S(7490, __c234, 2)),
         }),
       ).annotate({ identifier: "CapacityReservationInstanceUsage" });
     case 4:
-      return S.Array(__S(7459, __c233, 3));
+      return S.Array(__S(7491, __c234, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -34982,26 +35108,26 @@ function __c233(j: number): any {
           TotalInstanceCount: S.optional(S.Number),
           AvailableInstanceCount: S.optional(S.Number),
           LastRefreshTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          InstanceUsageSet: S.optional(__S(7460, __c233, 4)),
+          InstanceUsageSet: S.optional(__S(7492, __c234, 4)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "GetCapacityReservationUsageResponse" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AIWorkloadConfigName: S.optional(S.String),
-          DatasetConfig: S.optional(__S(7555, __c236, 3)),
-          AIWorkloadConfigs: S.optional(__S(7557, __c236, 5)),
+          DatasetConfig: S.optional(__S(7587, __c237, 3)),
+          AIWorkloadConfigs: S.optional(__S(7589, __c237, 5)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAIWorkloadConfigRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35009,7 +35135,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "CreateAIWorkloadConfigResponse" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ S3DataSource: S.optional(__S(389, __c12, 5)) })).annotate({
@@ -35019,22 +35145,22 @@ function __c236(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelName: S.optional(S.String),
-          DataSource: S.optional(__S(7552, __c236, 0)),
+          DataSource: S.optional(__S(7584, __c237, 0)),
         }),
       ).annotate({ identifier: "AIWorkloadInputDataConfig" });
     case 2:
-      return S.Array(__S(7553, __c236, 1));
+      return S.Array(__S(7585, __c237, 1));
     case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ InputDataConfig: __S(7554, __c236, 2) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ InputDataConfig: __S(7586, __c237, 2) })]);
     case 4:
       return S.Union([/*@__PURE__*/ S.Struct({ Inline: S.String })]);
     case 5:
-      return S.suspend(() => S.Struct({ WorkloadSpec: S.optional(__S(7556, __c236, 4)) })).annotate(
+      return S.suspend(() => S.Struct({ WorkloadSpec: S.optional(__S(7588, __c237, 4)) })).annotate(
         { identifier: "AIWorkloadConfigs" },
       );
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35054,7 +35180,7 @@ function __c237(j: number): any {
         S.Struct({ Version: S.optional(S.String), AgentCount: S.optional(S.Number) }),
       ).annotate({ identifier: "AgentVersion" });
     case 3:
-      return S.Array(__S(7586, __c237, 2));
+      return S.Array(__S(7618, __c238, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -35067,23 +35193,23 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "EdgeModelStat" });
     case 5:
-      return S.Array(__S(7588, __c237, 4));
+      return S.Array(__S(7620, __c238, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           DeviceFleetArn: S.optional(S.String),
           DeviceFleetName: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           Description: S.optional(S.String),
           ReportGenerated: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          DeviceStats: S.optional(__S(7585, __c237, 1)),
-          AgentVersions: S.optional(__S(7587, __c237, 3)),
-          ModelStats: S.optional(__S(7589, __c237, 5)),
+          DeviceStats: S.optional(__S(7617, __c238, 1)),
+          AgentVersions: S.optional(__S(7619, __c238, 3)),
+          ModelStats: S.optional(__S(7621, __c238, 5)),
         }).pipe(ns),
       ).annotate({ identifier: "GetDeviceFleetReportResponse" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35101,7 +35227,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "GetEndpointPolicyResponse" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35116,14 +35242,14 @@ function __c239(j: number): any {
           Name: S.optional(S.String),
           Type: S.optional(S.String),
           Description: S.optional(S.String),
-          RequiredMetrics: S.optional(__S(18113, __c566, 1)),
+          RequiredMetrics: S.optional(__S(18177, __c568, 1)),
           Tags: S.optional(__S(386, __c12, 2)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
       ).annotate({ identifier: "GetLeaderboardResponse" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35140,7 +35266,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetLineageGroupPolicyResponse" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35154,7 +35280,7 @@ function __c241(j: number): any {
       });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35168,7 +35294,7 @@ function __c242(j: number): any {
       });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35184,7 +35310,7 @@ function __c243(j: number): any {
           RecommendationId: S.optional(S.String),
           EndpointName: S.optional(S.String),
           TargetCpuUtilizationPerCore: S.optional(S.Number),
-          ScalingPolicyObjective: S.optional(__S(7776, __c243, 0)),
+          ScalingPolicyObjective: S.optional(__S(7808, __c244, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetScalingConfigurationRecommendationRequest" });
     case 2:
@@ -35208,20 +35334,20 @@ function __c243(j: number): any {
       ).annotate({ identifier: "CustomizedMetricSpecification" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ Predefined: __S(7779, __c243, 3) }),
-        /*@__PURE__*/ S.Struct({ Customized: __S(7780, __c243, 4) }),
+        /*@__PURE__*/ S.Struct({ Predefined: __S(7811, __c244, 3) }),
+        /*@__PURE__*/ S.Struct({ Customized: __S(7812, __c244, 4) }),
       ]);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          MetricSpecification: S.optional(__S(7781, __c243, 5)),
+          MetricSpecification: S.optional(__S(7813, __c244, 5)),
           TargetValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TargetTrackingScalingPolicyConfiguration" });
     case 7:
-      return S.Union([/*@__PURE__*/ S.Struct({ TargetTracking: __S(7782, __c243, 6) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ TargetTracking: __S(7814, __c244, 6) })]);
     case 8:
-      return S.Array(__S(7783, __c243, 7));
+      return S.Array(__S(7815, __c244, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -35229,7 +35355,7 @@ function __c243(j: number): any {
           MaxCapacity: S.optional(S.Number),
           ScaleInCooldown: S.optional(S.Number),
           ScaleOutCooldown: S.optional(S.Number),
-          ScalingPolicies: S.optional(__S(7784, __c243, 8)),
+          ScalingPolicies: S.optional(__S(7816, __c244, 8)),
         }),
       ).annotate({ identifier: "DynamicScalingConfiguration" });
     case 10:
@@ -35239,14 +35365,14 @@ function __c243(j: number): any {
           RecommendationId: S.optional(S.String),
           EndpointName: S.optional(S.String),
           TargetCpuUtilizationPerCore: S.optional(S.Number),
-          ScalingPolicyObjective: S.optional(__S(7776, __c243, 0)),
-          Metric: S.optional(__S(7778, __c243, 2)),
-          DynamicScalingConfiguration: S.optional(__S(7785, __c243, 9)),
+          ScalingPolicyObjective: S.optional(__S(7808, __c244, 0)),
+          Metric: S.optional(__S(7810, __c244, 2)),
+          DynamicScalingConfiguration: S.optional(__S(7817, __c244, 9)),
         }).pipe(ns),
       ).annotate({ identifier: "GetScalingConfigurationRecommendationResponse" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ PropertyNameHint: S.optional(S.String) })).annotate({
@@ -35254,13 +35380,13 @@ function __c244(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ PropertyNameQuery: S.optional(__S(7808, __c244, 0)) }),
+        S.Struct({ PropertyNameQuery: S.optional(__S(7840, __c245, 0)) }),
       ).annotate({ identifier: "SuggestionQuery" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           Resource: S.optional(S.String),
-          SuggestionQuery: S.optional(__S(7809, __c244, 1)),
+          SuggestionQuery: S.optional(__S(7841, __c245, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetSearchSuggestionsRequest" });
     case 3:
@@ -35268,14 +35394,14 @@ function __c244(j: number): any {
         identifier: "PropertyNameSuggestion",
       });
     case 4:
-      return S.Array(__S(7811, __c244, 3));
+      return S.Array(__S(7843, __c245, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ PropertyNameSuggestions: S.optional(__S(7812, __c244, 4)) }).pipe(ns),
+        S.Struct({ PropertyNameSuggestions: S.optional(__S(7844, __c245, 4)) }).pipe(ns),
       ).annotate({ identifier: "GetSearchSuggestionsResponse" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35296,7 +35422,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "ImportHubContentRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35324,26 +35450,26 @@ function __c246(j: number): any {
         }),
       ).annotate({ identifier: "ActionSummary" });
     case 2:
-      return S.Array(__S(7873, __c246, 1));
+      return S.Array(__S(7905, __c247, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ActionSummaries: S.optional(__S(7874, __c246, 2)),
+          ActionSummaries: S.optional(__S(7906, __c247, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListActionsResponse" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AlgorithmName: S.optional(S.String),
           AlgorithmDescription: S.optional(S.String),
-          TrainingSpecification: S.optional(__S(7944, __c248, 8)),
+          TrainingSpecification: S.optional(__S(7976, __c249, 8)),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
-          ValidationSpecification: S.optional(__S(7948, __c248, 12)),
+          ValidationSpecification: S.optional(__S(7980, __c249, 12)),
           CertifyForMarketplace: S.optional(S.Boolean),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -35354,7 +35480,7 @@ function __c247(j: number): any {
       });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35367,9 +35493,9 @@ function __c248(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          IntegerParameterRangeSpecification: S.optional(__S(7936, __c248, 0)),
-          ContinuousParameterRangeSpecification: S.optional(__S(7936, __c248, 0)),
-          CategoricalParameterRangeSpecification: S.optional(__S(7937, __c248, 1)),
+          IntegerParameterRangeSpecification: S.optional(__S(7968, __c249, 0)),
+          ContinuousParameterRangeSpecification: S.optional(__S(7968, __c249, 0)),
+          CategoricalParameterRangeSpecification: S.optional(__S(7969, __c249, 1)),
         }),
       ).annotate({ identifier: "ParameterRange" });
     case 3:
@@ -35378,14 +35504,14 @@ function __c248(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Type: S.optional(S.String),
-          Range: S.optional(__S(7938, __c248, 2)),
+          Range: S.optional(__S(7970, __c249, 2)),
           IsTunable: S.optional(S.Boolean),
           IsRequired: S.optional(S.Boolean),
           DefaultValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "HyperParameterSpecification" });
     case 4:
-      return S.Array(__S(7939, __c248, 3));
+      return S.Array(__S(7971, __c249, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -35398,20 +35524,20 @@ function __c248(j: number): any {
         }),
       ).annotate({ identifier: "ChannelSpecification" });
     case 6:
-      return S.Array(__S(7941, __c248, 5));
+      return S.Array(__S(7973, __c249, 5));
     case 7:
-      return S.Array(__S(8032, __c251, 0));
+      return S.Array(__S(8064, __c252, 0));
     case 8:
       return S.suspend(() =>
         S.Struct({
           TrainingImage: S.optional(S.String),
           TrainingImageDigest: S.optional(S.String),
-          SupportedHyperParameters: S.optional(__S(7940, __c248, 4)),
+          SupportedHyperParameters: S.optional(__S(7972, __c249, 4)),
           SupportedTrainingInstanceTypes: S.optional(__S(3264, __c102, 0)),
           SupportsDistributedTraining: S.optional(S.Boolean),
-          MetricDefinitions: S.optional(__S(8065, __c252, 1)),
-          TrainingChannels: S.optional(__S(7942, __c248, 6)),
-          SupportedTuningJobObjectiveMetrics: S.optional(__S(7943, __c248, 7)),
+          MetricDefinitions: S.optional(__S(8097, __c253, 1)),
+          TrainingChannels: S.optional(__S(7974, __c249, 6)),
+          SupportedTuningJobObjectiveMetrics: S.optional(__S(7975, __c249, 7)),
           AdditionalS3DataSource: S.optional(__S(4321, __c135, 1)),
         }),
       ).annotate({ identifier: "TrainingSpecification" });
@@ -35420,44 +35546,44 @@ function __c248(j: number): any {
         S.Struct({
           TrainingInputMode: S.optional(S.String),
           HyperParameters: S.optional(__S(384, __c12, 0)),
-          InputDataConfig: S.optional(__S(8072, __c252, 8)),
-          OutputDataConfig: S.optional(__S(8073, __c252, 9)),
-          ResourceConfig: S.optional(__S(8081, __c252, 17)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          InputDataConfig: S.optional(__S(8104, __c253, 8)),
+          OutputDataConfig: S.optional(__S(8105, __c253, 9)),
+          ResourceConfig: S.optional(__S(8113, __c253, 17)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
         }),
       ).annotate({ identifier: "TrainingJobDefinition" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           ProfileName: S.optional(S.String),
-          TrainingJobDefinition: S.optional(__S(7945, __c248, 9)),
-          TransformJobDefinition: S.optional(__S(8096, __c253, 0)),
+          TrainingJobDefinition: S.optional(__S(7977, __c249, 9)),
+          TransformJobDefinition: S.optional(__S(8128, __c254, 0)),
         }),
       ).annotate({ identifier: "AlgorithmValidationProfile" });
     case 11:
-      return S.Array(__S(7946, __c248, 10));
+      return S.Array(__S(7978, __c249, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           ValidationRole: S.optional(S.String),
-          ValidationProfiles: S.optional(__S(7947, __c248, 11)),
+          ValidationProfiles: S.optional(__S(7979, __c249, 11)),
         }),
       ).annotate({ identifier: "AlgorithmValidationSpecification" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ S3DataType: S.optional(S.String), S3Uri: S.optional(S.String) }),
       ).annotate({ identifier: "TransformS3DataSource" });
     case 1:
-      return S.suspend(() => S.Struct({ S3DataSource: S.optional(__S(7968, __c249, 0)) })).annotate(
+      return S.suspend(() => S.Struct({ S3DataSource: S.optional(__S(8000, __c250, 0)) })).annotate(
         { identifier: "TransformDataSource" },
       );
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35469,7 +35595,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "StoppingCondition" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35477,14 +35603,14 @@ function __c251(j: number): any {
       ).annotate({ identifier: "HyperParameterTuningJobObjective" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Regex: S.optional(S.String) }),
       ).annotate({ identifier: "MetricDefinition" });
     case 1:
-      return S.Array(__S(8064, __c252, 0));
+      return S.Array(__S(8096, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -35513,9 +35639,9 @@ function __c252(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          S3DataSource: S.optional(__S(8066, __c252, 2)),
-          FileSystemDataSource: S.optional(__S(8067, __c252, 3)),
-          DatasetSource: S.optional(__S(8068, __c252, 4)),
+          S3DataSource: S.optional(__S(8098, __c253, 2)),
+          FileSystemDataSource: S.optional(__S(8099, __c253, 3)),
+          DatasetSource: S.optional(__S(8100, __c253, 4)),
         }),
       ).annotate({ identifier: "DataSource" });
     case 6:
@@ -35526,16 +35652,16 @@ function __c252(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ChannelName: S.optional(S.String),
-          DataSource: S.optional(__S(8069, __c252, 5)),
+          DataSource: S.optional(__S(8101, __c253, 5)),
           ContentType: S.optional(S.String),
           CompressionType: S.optional(S.String),
           RecordWrapperType: S.optional(S.String),
           InputMode: S.optional(S.String),
-          ShuffleConfig: S.optional(__S(8070, __c252, 6)),
+          ShuffleConfig: S.optional(__S(8102, __c253, 6)),
         }),
       ).annotate({ identifier: "Channel" });
     case 8:
-      return S.Array(__S(8071, __c252, 7));
+      return S.Array(__S(8103, __c253, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -35553,18 +35679,18 @@ function __c252(j: number): any {
         }),
       ).annotate({ identifier: "InstanceGroup" });
     case 11:
-      return S.Array(__S(8074, __c252, 10));
+      return S.Array(__S(8106, __c253, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({ UltraServerId: S.optional(S.String), InstanceCount: S.optional(S.Number) }),
       ).annotate({ identifier: "PlacementSpecification" });
     case 13:
-      return S.Array(__S(8076, __c252, 12));
+      return S.Array(__S(8108, __c253, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           EnableMultipleJobs: S.optional(S.Boolean),
-          PlacementSpecifications: S.optional(__S(8077, __c252, 13)),
+          PlacementSpecifications: S.optional(__S(8109, __c253, 13)),
         }),
       ).annotate({ identifier: "InstancePlacementConfig" });
     case 15:
@@ -35576,7 +35702,7 @@ function __c252(j: number): any {
         }),
       ).annotate({ identifier: "InstancePreference" });
     case 16:
-      return S.Array(__S(8079, __c252, 15));
+      return S.Array(__S(8111, __c253, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -35585,17 +35711,17 @@ function __c252(j: number): any {
           VolumeSizeInGB: S.optional(S.Number),
           VolumeKmsKeyId: S.optional(S.String),
           KeepAlivePeriodInSeconds: S.optional(S.Number),
-          InstanceGroups: S.optional(__S(8075, __c252, 11)),
+          InstanceGroups: S.optional(__S(8107, __c253, 11)),
           TrainingPlanArn: S.optional(S.String),
-          InstancePlacementConfig: S.optional(__S(8078, __c252, 14)),
-          InstancePreferences: S.optional(__S(8080, __c252, 16)),
+          InstancePlacementConfig: S.optional(__S(8110, __c253, 14)),
+          InstancePreferences: S.optional(__S(8112, __c253, 16)),
           SelectedInstanceType: S.optional(S.String),
           SelectedInstanceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ResourceConfig" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35604,19 +35730,19 @@ function __c253(j: number): any {
           MaxPayloadInMB: S.optional(S.Number),
           BatchStrategy: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          TransformInput: S.optional(__S(8128, __c254, 0)),
-          TransformOutput: S.optional(__S(8129, __c254, 1)),
-          TransformResources: S.optional(__S(8130, __c254, 2)),
+          TransformInput: S.optional(__S(8160, __c255, 0)),
+          TransformOutput: S.optional(__S(8161, __c255, 1)),
+          TransformResources: S.optional(__S(8162, __c255, 2)),
         }),
       ).annotate({ identifier: "TransformJobDefinition" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DataSource: S.optional(__S(7969, __c249, 1)),
+          DataSource: S.optional(__S(8001, __c250, 1)),
           ContentType: S.optional(S.String),
           CompressionType: S.optional(S.String),
           SplitType: S.optional(S.String),
@@ -35642,7 +35768,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "TransformResources" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35669,17 +35795,17 @@ function __c255(j: number): any {
         }),
       ).annotate({ identifier: "AIBenchmarkJobSummary" });
     case 2:
-      return S.Array(__S(8161, __c255, 1));
+      return S.Array(__S(8193, __c256, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AIBenchmarkJobs: S.optional(__S(8162, __c255, 2)),
+          AIBenchmarkJobs: S.optional(__S(8194, __c256, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAIBenchmarkJobsResponse" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35705,17 +35831,17 @@ function __c256(j: number): any {
         }),
       ).annotate({ identifier: "AIRecommendationJobSummary" });
     case 2:
-      return S.Array(__S(8193, __c256, 1));
+      return S.Array(__S(8225, __c257, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AIRecommendationJobs: S.optional(__S(8194, __c256, 2)),
+          AIRecommendationJobs: S.optional(__S(8226, __c257, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAIRecommendationJobsResponse" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35738,17 +35864,17 @@ function __c257(j: number): any {
         }),
       ).annotate({ identifier: "AIWorkloadConfigSummary" });
     case 2:
-      return S.Array(__S(8225, __c257, 1));
+      return S.Array(__S(8257, __c258, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AIWorkloadConfigs: S.optional(__S(8226, __c257, 2)),
+          AIWorkloadConfigs: S.optional(__S(8258, __c258, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAIWorkloadConfigsResponse" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35773,17 +35899,17 @@ function __c258(j: number): any {
         }),
       ).annotate({ identifier: "AlgorithmSummary" });
     case 2:
-      return S.Array(__S(8257, __c258, 1));
+      return S.Array(__S(8289, __c259, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AlgorithmSummaryList: S.optional(__S(8258, __c258, 2)),
+          AlgorithmSummaryList: S.optional(__S(8290, __c259, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAlgorithmsOutput" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35804,7 +35930,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "ListAliasesResponse" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35827,23 +35953,23 @@ function __c260(j: number): any {
           AppImageConfigName: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          KernelGatewayImageConfig: S.optional(__S(8899, __c278, 3)),
-          JupyterLabAppImageConfig: S.optional(__S(8901, __c278, 5)),
-          CodeEditorAppImageConfig: S.optional(__S(8901, __c278, 5)),
+          KernelGatewayImageConfig: S.optional(__S(8931, __c279, 3)),
+          JupyterLabAppImageConfig: S.optional(__S(8933, __c279, 5)),
+          CodeEditorAppImageConfig: S.optional(__S(8933, __c279, 5)),
         }),
       ).annotate({ identifier: "AppImageConfigDetails" });
     case 2:
-      return S.Array(__S(8321, __c260, 1));
+      return S.Array(__S(8353, __c261, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          AppImageConfigs: S.optional(__S(8322, __c260, 2)),
+          AppImageConfigs: S.optional(__S(8354, __c261, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListAppImageConfigsResponse" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35867,20 +35993,20 @@ function __c261(j: number): any {
           AppName: S.optional(S.String),
           Status: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ResourceSpec: S.optional(__S(8512, __c266, 0)),
+          ResourceSpec: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "AppDetails" });
     case 2:
-      return S.Array(__S(8353, __c261, 1));
+      return S.Array(__S(8385, __c262, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Apps: S.optional(__S(8354, __c261, 2)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Apps: S.optional(__S(8386, __c262, 2)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35900,24 +36026,24 @@ function __c262(j: number): any {
         S.Struct({
           ArtifactArn: S.optional(S.String),
           ArtifactName: S.optional(S.String),
-          Source: S.optional(__S(9346, __c292, 2)),
+          Source: S.optional(__S(9378, __c293, 2)),
           ArtifactType: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ArtifactSummary" });
     case 2:
-      return S.Array(__S(8385, __c262, 1));
+      return S.Array(__S(8417, __c263, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ArtifactSummaries: S.optional(__S(8386, __c262, 2)),
+          ArtifactSummaries: S.optional(__S(8418, __c263, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListArtifactsResponse" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35950,17 +36076,17 @@ function __c263(j: number): any {
         }),
       ).annotate({ identifier: "AssociationSummary" });
     case 2:
-      return S.Array(__S(8417, __c263, 1));
+      return S.Array(__S(8449, __c264, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AssociationSummaries: S.optional(__S(8418, __c263, 2)),
+          AssociationSummaries: S.optional(__S(8450, __c264, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAssociationsResponse" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35992,17 +36118,17 @@ function __c264(j: number): any {
         }),
       ).annotate({ identifier: "AutoMLJobSummary" });
     case 2:
-      return S.Array(__S(8449, __c264, 1));
+      return S.Array(__S(8481, __c265, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AutoMLJobSummaries: S.optional(__S(8450, __c264, 2)),
+          AutoMLJobSummaries: S.optional(__S(8482, __c265, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAutoMLJobsResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36013,7 +36139,7 @@ function __c265(j: number): any {
           AppType: S.optional(S.String),
           AppName: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          ResourceSpec: S.optional(__S(8512, __c266, 0)),
+          ResourceSpec: S.optional(__S(8544, __c267, 0)),
           RecoveryMode: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAppRequest" });
@@ -36023,7 +36149,7 @@ function __c265(j: number): any {
       });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36038,7 +36164,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "ResourceSpec" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36052,9 +36178,9 @@ function __c267(j: number): any {
       return S.suspend(() =>
         S.Struct({
           LeaderboardArn: S.optional(S.String),
-          Filters: S.optional(__S(8544, __c267, 0)),
+          Filters: S.optional(__S(8576, __c268, 0)),
           SortBy: S.optional(S.String),
-          SortMetric: S.optional(__S(8545, __c267, 1)),
+          SortMetric: S.optional(__S(8577, __c268, 1)),
           SortOrder: S.optional(S.String),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
@@ -36070,7 +36196,7 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "LeaderboardCandidateEvaluationResult" });
     case 4:
-      return S.Array(__S(8547, __c267, 3));
+      return S.Array(__S(8579, __c268, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -36078,20 +36204,20 @@ function __c267(j: number): any {
           DisplayName: S.optional(S.String),
           Labels: S.optional(__S(384, __c12, 0)),
           CandidateConfig: S.optional(__S(833, __c26, 1)),
-          EvaluationResults: S.optional(__S(8548, __c267, 4)),
+          EvaluationResults: S.optional(__S(8580, __c268, 4)),
         }),
       ).annotate({ identifier: "LeaderboardCandidateSummary" });
     case 6:
-      return S.Array(__S(8549, __c267, 5));
+      return S.Array(__S(8581, __c268, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(8550, __c267, 6)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Items: S.optional(__S(8582, __c268, 6)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListCandidatesResponse" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36110,26 +36236,26 @@ function __c268(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Candidates: S.optional(__S(8577, __c268, 1)),
+          Candidates: S.optional(__S(8609, __c269, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListCandidatesForAutoMLJobResponse" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Values: S.optional(__S(387, __c12, 3)) }),
       ).annotate({ identifier: "CapacityReservationFilter" });
     case 1:
-      return S.Array(__S(8608, __c269, 0));
+      return S.Array(__S(8640, __c270, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
-          Filters: S.optional(__S(8609, __c269, 1)),
+          Filters: S.optional(__S(8641, __c270, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListCapacityReservationsRequest" });
     case 3:
@@ -36137,13 +36263,13 @@ function __c269(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          CapacityReservationSummaries: S.optional(__S(8611, __c269, 3)),
+          CapacityReservationSummaries: S.optional(__S(8643, __c270, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListCapacityReservationsResponse" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36177,17 +36303,17 @@ function __c270(j: number): any {
         }),
       ).annotate({ identifier: "ClusterEventSummary" });
     case 2:
-      return S.Array(__S(8641, __c270, 1));
+      return S.Array(__S(8673, __c271, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          Events: S.optional(__S(8642, __c270, 2)),
+          Events: S.optional(__S(8674, __c271, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterEventsResponse" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36210,17 +36336,17 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "ExtensionSummary" });
     case 2:
-      return S.Array(__S(8673, __c271, 1));
+      return S.Array(__S(8705, __c272, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Extensions: S.optional(__S(8674, __c271, 2)),
+          Extensions: S.optional(__S(8706, __c272, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterExtensionsResponse" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36235,17 +36361,17 @@ function __c272(j: number): any {
         identifier: "ExtensionVersionSummary",
       });
     case 2:
-      return S.Array(__S(8705, __c272, 1));
+      return S.Array(__S(8737, __c273, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExtensionVersions: S.optional(__S(8706, __c272, 2)),
+          ExtensionVersions: S.optional(__S(8738, __c273, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterExtensionVersionsResponse" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36278,17 +36404,17 @@ function __c273(j: number): any {
         }),
       ).annotate({ identifier: "ClusterNodeSummary" });
     case 2:
-      return S.Array(__S(8737, __c273, 1));
+      return S.Array(__S(8769, __c274, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ClusterNodeSummaries: S.optional(__S(8738, __c273, 2)),
+          ClusterNodeSummaries: S.optional(__S(8770, __c274, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterNodesResponse" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36315,17 +36441,17 @@ function __c274(j: number): any {
         }),
       ).annotate({ identifier: "ClusterOperationSummary" });
     case 2:
-      return S.Array(__S(8769, __c274, 1));
+      return S.Array(__S(8801, __c275, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ClusterOperationSummaries: S.optional(__S(8770, __c274, 2)),
+          ClusterOperationSummaries: S.optional(__S(8802, __c275, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterOperationsResponse" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36352,17 +36478,17 @@ function __c275(j: number): any {
         }),
       ).annotate({ identifier: "ClusterSummary" });
     case 2:
-      return S.Array(__S(8801, __c275, 1));
+      return S.Array(__S(8833, __c276, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          ClusterSummaries: S.optional(__S(8802, __c275, 2)),
+          ClusterSummaries: S.optional(__S(8834, __c276, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListClustersResponse" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36392,38 +36518,38 @@ function __c276(j: number): any {
         }),
       ).annotate({ identifier: "ClusterSchedulerConfigSummary" });
     case 2:
-      return S.Array(__S(8833, __c276, 1));
+      return S.Array(__S(8865, __c277, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClusterSchedulerConfigSummaries: S.optional(__S(8834, __c276, 2)),
+          ClusterSchedulerConfigSummaries: S.optional(__S(8866, __c277, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListClusterSchedulerConfigsResponse" });
-  }
-}
-function __c277(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AppImageConfigName: S.optional(S.String),
-          Tags: S.optional(__S(386, __c12, 2)),
-          KernelGatewayImageConfig: S.optional(__S(8899, __c278, 3)),
-          JupyterLabAppImageConfig: S.optional(__S(8901, __c278, 5)),
-          CodeEditorAppImageConfig: S.optional(__S(8901, __c278, 5)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateAppImageConfigRequest" });
   }
 }
 function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          AppImageConfigName: S.optional(S.String),
+          Tags: S.optional(__S(386, __c12, 2)),
+          KernelGatewayImageConfig: S.optional(__S(8931, __c279, 3)),
+          JupyterLabAppImageConfig: S.optional(__S(8933, __c279, 5)),
+          CodeEditorAppImageConfig: S.optional(__S(8933, __c279, 5)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAppImageConfigRequest" });
+  }
+}
+function __c279(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), DisplayName: S.optional(S.String) }),
       ).annotate({ identifier: "KernelSpec" });
     case 1:
-      return S.Array(__S(8896, __c278, 0));
+      return S.Array(__S(8928, __c279, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -36435,8 +36561,8 @@ function __c278(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          KernelSpecs: S.optional(__S(8897, __c278, 1)),
-          FileSystemConfig: S.optional(__S(8898, __c278, 2)),
+          KernelSpecs: S.optional(__S(8929, __c279, 1)),
+          FileSystemConfig: S.optional(__S(8930, __c279, 2)),
         }),
       ).annotate({ identifier: "KernelGatewayImageConfig" });
     case 4:
@@ -36450,13 +36576,13 @@ function __c278(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          FileSystemConfig: S.optional(__S(8898, __c278, 2)),
-          ContainerConfig: S.optional(__S(8900, __c278, 4)),
+          FileSystemConfig: S.optional(__S(8930, __c279, 2)),
+          ContainerConfig: S.optional(__S(8932, __c279, 4)),
         }),
       ).annotate({ identifier: "JupyterLabAppImageConfig" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36464,7 +36590,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "CreateAppImageConfigResponse" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36487,21 +36613,21 @@ function __c280(j: number): any {
           CodeRepositoryArn: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          GitConfig: S.optional(__S(12096, __c378, 0)),
+          GitConfig: S.optional(__S(12128, __c379, 0)),
         }),
       ).annotate({ identifier: "CodeRepositorySummary" });
     case 2:
-      return S.Array(__S(8961, __c280, 1));
+      return S.Array(__S(8993, __c281, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CodeRepositorySummaryList: S.optional(__S(8962, __c280, 2)),
+          CodeRepositorySummaryList: S.optional(__S(8994, __c281, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListCodeRepositoriesOutput" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36535,17 +36661,17 @@ function __c281(j: number): any {
         }),
       ).annotate({ identifier: "CompilationJobSummary" });
     case 2:
-      return S.Array(__S(8993, __c281, 1));
+      return S.Array(__S(9025, __c282, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CompilationJobSummaries: S.optional(__S(8994, __c281, 2)),
+          CompilationJobSummaries: S.optional(__S(9026, __c282, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListCompilationJobsResponse" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36570,25 +36696,25 @@ function __c282(j: number): any {
           ComputeQuotaVersion: S.optional(S.Number),
           Status: S.optional(S.String),
           ClusterArn: S.optional(S.String),
-          ComputeQuotaConfig: S.optional(__S(12996, __c406, 4)),
-          ComputeQuotaTarget: S.optional(__S(12997, __c406, 5)),
+          ComputeQuotaConfig: S.optional(__S(13028, __c407, 4)),
+          ComputeQuotaTarget: S.optional(__S(13029, __c407, 5)),
           ActivationState: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ComputeQuotaSummary" });
     case 2:
-      return S.Array(__S(9025, __c282, 1));
+      return S.Array(__S(9057, __c283, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ComputeQuotaSummaries: S.optional(__S(9026, __c282, 2)),
+          ComputeQuotaSummaries: S.optional(__S(9058, __c283, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListComputeQuotasResponse" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36615,17 +36741,17 @@ function __c283(j: number): any {
         }),
       ).annotate({ identifier: "ContextSummary" });
     case 2:
-      return S.Array(__S(9057, __c283, 1));
+      return S.Array(__S(9089, __c284, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ContextSummaries: S.optional(__S(9058, __c283, 2)),
+          ContextSummaries: S.optional(__S(9090, __c284, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListContextsResponse" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36642,7 +36768,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "ListDataQualityJobDefinitionsRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36654,17 +36780,17 @@ function __c285(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringJobDefinitionSummary" });
     case 1:
-      return S.Array(__S(9120, __c285, 0));
+      return S.Array(__S(9152, __c286, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          JobDefinitionSummaries: S.optional(__S(9121, __c285, 1)),
+          JobDefinitionSummaries: S.optional(__S(9153, __c286, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDataQualityJobDefinitionsResponse" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36690,17 +36816,17 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "DeviceFleetSummary" });
     case 2:
-      return S.Array(__S(9153, __c286, 1));
+      return S.Array(__S(9185, __c287, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DeviceFleetSummaries: S.optional(__S(9154, __c286, 2)),
+          DeviceFleetSummaries: S.optional(__S(9186, __c287, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDeviceFleetsResponse" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36717,7 +36843,7 @@ function __c287(j: number): any {
         S.Struct({ ModelName: S.optional(S.String), ModelVersion: S.optional(S.String) }),
       ).annotate({ identifier: "EdgeModelSummary" });
     case 2:
-      return S.Array(__S(9185, __c287, 1));
+      return S.Array(__S(9217, __c288, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -36728,22 +36854,22 @@ function __c287(j: number): any {
           IotThingName: S.optional(S.String),
           RegistrationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LatestHeartbeat: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Models: S.optional(__S(9186, __c287, 2)),
+          Models: S.optional(__S(9218, __c288, 2)),
           AgentVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceSummary" });
     case 4:
-      return S.Array(__S(9187, __c287, 3));
+      return S.Array(__S(9219, __c288, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          DeviceSummaries: S.optional(__S(9188, __c287, 4)),
+          DeviceSummaries: S.optional(__S(9220, __c288, 4)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDevicesResponse" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36764,17 +36890,17 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "DomainDetails" });
     case 2:
-      return S.Array(__S(9217, __c288, 1));
+      return S.Array(__S(9249, __c289, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Domains: S.optional(__S(9218, __c288, 2)),
+          Domains: S.optional(__S(9250, __c289, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36805,17 +36931,17 @@ function __c289(j: number): any {
         }),
       ).annotate({ identifier: "EdgeDeploymentPlanSummary" });
     case 2:
-      return S.Array(__S(9249, __c289, 1));
+      return S.Array(__S(9281, __c290, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EdgeDeploymentPlanSummaries: S.optional(__S(9250, __c289, 2)),
+          EdgeDeploymentPlanSummaries: S.optional(__S(9282, __c290, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListEdgeDeploymentPlansResponse" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36847,23 +36973,23 @@ function __c290(j: number): any {
         }),
       ).annotate({ identifier: "EdgePackagingJobSummary" });
     case 2:
-      return S.Array(__S(9281, __c290, 1));
+      return S.Array(__S(9313, __c291, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EdgePackagingJobSummaries: S.optional(__S(9282, __c290, 2)),
+          EdgePackagingJobSummaries: S.optional(__S(9314, __c291, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListEdgePackagingJobsResponse" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ArtifactName: S.optional(S.String),
-          Source: S.optional(__S(9346, __c292, 2)),
+          Source: S.optional(__S(9378, __c293, 2)),
           ArtifactType: S.optional(S.String),
           Properties: S.optional(__S(384, __c12, 0)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
@@ -36872,24 +36998,24 @@ function __c291(j: number): any {
       ).annotate({ identifier: "CreateArtifactRequest" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ SourceIdType: S.optional(S.String), Value: S.optional(S.String) }),
       ).annotate({ identifier: "ArtifactSourceType" });
     case 1:
-      return S.Array(__S(9344, __c292, 0));
+      return S.Array(__S(9376, __c293, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           SourceUri: S.optional(S.String),
-          SourceTypes: S.optional(__S(9345, __c292, 1)),
+          SourceTypes: S.optional(__S(9377, __c293, 1)),
         }),
       ).annotate({ identifier: "ArtifactSource" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ArtifactArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -36897,7 +37023,7 @@ function __c293(j: number): any {
       });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36920,17 +37046,17 @@ function __c294(j: number): any {
         }),
       ).annotate({ identifier: "EndpointConfigSummary" });
     case 2:
-      return S.Array(__S(9409, __c294, 1));
+      return S.Array(__S(9441, __c295, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EndpointConfigs: S.optional(__S(9410, __c294, 2)),
+          EndpointConfigs: S.optional(__S(9442, __c295, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListEndpointConfigsOutput" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36950,13 +37076,13 @@ function __c295(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Endpoints: S.optional(__S(9473, __c296, 1)),
+          Endpoints: S.optional(__S(9505, __c297, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListEndpointsOutput" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36969,10 +37095,10 @@ function __c296(j: number): any {
         }),
       ).annotate({ identifier: "EndpointSummary" });
     case 1:
-      return S.Array(__S(9472, __c296, 0));
+      return S.Array(__S(9504, __c297, 0));
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36997,17 +37123,17 @@ function __c297(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentSummary" });
     case 2:
-      return S.Array(__S(9505, __c297, 1));
+      return S.Array(__S(9537, __c298, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExperimentSummaries: S.optional(__S(9506, __c297, 2)),
+          ExperimentSummaries: S.optional(__S(9538, __c298, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListExperimentsResponse" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37034,17 +37160,17 @@ function __c298(j: number): any {
         }),
       ).annotate({ identifier: "FeatureGroupSummary" });
     case 2:
-      return S.Array(__S(9537, __c298, 1));
+      return S.Array(__S(9569, __c299, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          FeatureGroupSummaries: S.optional(__S(9538, __c298, 2)),
+          FeatureGroupSummaries: S.optional(__S(9570, __c299, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListFeatureGroupsResponse" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37067,22 +37193,22 @@ function __c299(j: number): any {
         }),
       ).annotate({ identifier: "FlowDefinitionSummary" });
     case 2:
-      return S.Array(__S(9569, __c299, 1));
+      return S.Array(__S(9601, __c300, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          FlowDefinitionSummaries: S.optional(__S(9570, __c299, 2)),
+          FlowDefinitionSummaries: S.optional(__S(9602, __c300, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListFlowDefinitionsResponse" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(9633, __c301, 1)),
+          Filters: S.optional(__S(9665, __c302, 1)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -37098,27 +37224,27 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "GlobalInferenceGatewaySummary" });
     case 2:
-      return S.Array(__S(9601, __c300, 1));
+      return S.Array(__S(9633, __c301, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          GlobalInferenceGatewaySummaries: S.optional(__S(9602, __c300, 2)),
+          GlobalInferenceGatewaySummaries: S.optional(__S(9634, __c301, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListGlobalInferenceGatewaysResponse" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Value: S.optional(S.String) }),
       ).annotate({ identifier: "GlobalInferenceGatewayFilter" });
     case 1:
-      return S.Array(__S(9632, __c301, 0));
+      return S.Array(__S(9664, __c302, 0));
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37137,7 +37263,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "ListHubContentsRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37158,17 +37284,17 @@ function __c303(j: number): any {
         }),
       ).annotate({ identifier: "HubContentInfo" });
     case 1:
-      return S.Array(__S(9696, __c303, 0));
+      return S.Array(__S(9728, __c304, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          HubContentSummaries: S.optional(__S(9697, __c303, 1)),
+          HubContentSummaries: S.optional(__S(9729, __c304, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListHubContentsResponse" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37188,7 +37314,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "ListHubContentVersionsRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37218,17 +37344,17 @@ function __c305(j: number): any {
         }),
       ).annotate({ identifier: "HubInfo" });
     case 2:
-      return S.Array(__S(9761, __c305, 1));
+      return S.Array(__S(9793, __c306, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          HubSummaries: S.optional(__S(9762, __c305, 2)),
+          HubSummaries: S.optional(__S(9794, __c306, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListHubsResponse" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37249,33 +37375,14 @@ function __c306(j: number): any {
         }),
       ).annotate({ identifier: "HumanTaskUiSummary" });
     case 2:
-      return S.Array(__S(9793, __c306, 1));
+      return S.Array(__S(9825, __c307, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          HumanTaskUiSummaries: S.optional(__S(9794, __c306, 2)),
+          HumanTaskUiSummaries: S.optional(__S(9826, __c307, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListHumanTaskUisResponse" });
-  }
-}
-function __c307(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AutoMLJobName: S.optional(S.String),
-          InputDataConfig: S.optional(__S(9857, __c308, 1)),
-          OutputDataConfig: S.optional(__S(9920, __c310, 0)),
-          ProblemType: S.optional(S.String),
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
-          AutoMLJobConfig: S.optional(__S(9859, __c308, 3)),
-          RoleArn: S.optional(S.String),
-          GenerateCandidateDefinitionsOnly: S.optional(S.Boolean),
-          Tags: S.optional(__S(386, __c12, 2)),
-          ModelDeployConfig: S.optional(__S(9927, __c310, 7)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateAutoMLJobRequest" });
   }
 }
 function __c308(j: number): any {
@@ -37283,7 +37390,26 @@ function __c308(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DataSource: S.optional(__S(7969, __c249, 1)),
+          AutoMLJobName: S.optional(S.String),
+          InputDataConfig: S.optional(__S(9889, __c309, 1)),
+          OutputDataConfig: S.optional(__S(9952, __c311, 0)),
+          ProblemType: S.optional(S.String),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
+          AutoMLJobConfig: S.optional(__S(9891, __c309, 3)),
+          RoleArn: S.optional(S.String),
+          GenerateCandidateDefinitionsOnly: S.optional(S.Boolean),
+          Tags: S.optional(__S(386, __c12, 2)),
+          ModelDeployConfig: S.optional(__S(9959, __c311, 7)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAutoMLJobRequest" });
+  }
+}
+function __c309(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DataSource: S.optional(__S(8001, __c250, 1)),
           CompressionType: S.optional(S.String),
           TargetAttributeName: S.optional(S.String),
           ContentType: S.optional(S.String),
@@ -37292,27 +37418,27 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "AutoMLChannel" });
     case 1:
-      return S.Array(__S(9856, __c308, 0));
+      return S.Array(__S(9888, __c309, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           FeatureSpecificationS3Uri: S.optional(S.String),
-          AlgorithmsConfig: S.optional(__S(9925, __c310, 5)),
+          AlgorithmsConfig: S.optional(__S(9957, __c311, 5)),
         }),
       ).annotate({ identifier: "AutoMLCandidateGenerationConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
-          SecurityConfig: S.optional(__S(9923, __c310, 3)),
-          CandidateGenerationConfig: S.optional(__S(9858, __c308, 2)),
-          DataSplitConfig: S.optional(__S(9926, __c310, 6)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
+          SecurityConfig: S.optional(__S(9955, __c311, 3)),
+          CandidateGenerationConfig: S.optional(__S(9890, __c309, 2)),
+          DataSplitConfig: S.optional(__S(9958, __c311, 6)),
           Mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutoMLJobConfig" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AutoMLJobArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -37320,7 +37446,7 @@ function __c309(j: number): any {
       });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37351,7 +37477,7 @@ function __c310(j: number): any {
         S.Struct({ AutoMLAlgorithms: S.optional(__S(3264, __c102, 0)) }),
       ).annotate({ identifier: "AutoMLAlgorithmConfig" });
     case 5:
-      return S.Array(__S(9924, __c310, 4));
+      return S.Array(__S(9956, __c311, 4));
     case 6:
       return S.suspend(() => S.Struct({ ValidationFraction: S.optional(S.Number) })).annotate({
         identifier: "AutoMLDataSplitConfig",
@@ -37365,7 +37491,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "ModelDeployConfig" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37394,21 +37520,21 @@ function __c311(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrainingJobStatusCounters: S.optional(__S(4704, __c147, 0)),
           ObjectiveStatusCounters: S.optional(__S(4705, __c147, 1)),
-          ResourceLimits: S.optional(__S(17088, __c534, 0)),
+          ResourceLimits: S.optional(__S(17152, __c536, 0)),
         }),
       ).annotate({ identifier: "HyperParameterTuningJobSummary" });
     case 2:
-      return S.Array(__S(9953, __c311, 1));
+      return S.Array(__S(9985, __c312, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          HyperParameterTuningJobSummaries: S.optional(__S(9954, __c311, 2)),
+          HyperParameterTuningJobSummaries: S.optional(__S(9986, __c312, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListHyperParameterTuningJobsResponse" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37438,17 +37564,17 @@ function __c312(j: number): any {
         }),
       ).annotate({ identifier: "Image" });
     case 2:
-      return S.Array(__S(9985, __c312, 1));
+      return S.Array(__S(10017, __c313, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Images: S.optional(__S(9986, __c312, 2)),
+          Images: S.optional(__S(10018, __c313, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListImagesResponse" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37477,17 +37603,17 @@ function __c313(j: number): any {
         }),
       ).annotate({ identifier: "ImageVersion" });
     case 2:
-      return S.Array(__S(10017, __c313, 1));
+      return S.Array(__S(10049, __c314, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ImageVersions: S.optional(__S(10018, __c313, 2)),
+          ImageVersions: S.optional(__S(10050, __c314, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListImageVersionsResponse" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37520,17 +37646,17 @@ function __c314(j: number): any {
         }),
       ).annotate({ identifier: "InferenceComponentSummary" });
     case 2:
-      return S.Array(__S(10049, __c314, 1));
+      return S.Array(__S(10081, __c315, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InferenceComponents: S.optional(__S(10050, __c314, 2)),
+          InferenceComponents: S.optional(__S(10082, __c315, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceComponentsOutput" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37553,7 +37679,7 @@ function __c315(j: number): any {
         S.Struct({
           Name: S.optional(S.String),
           Type: S.optional(S.String),
-          Schedule: S.optional(__S(17568, __c549, 0)),
+          Schedule: S.optional(__S(17632, __c551, 0)),
           Status: S.optional(S.String),
           StatusReason: S.optional(S.String),
           Description: S.optional(S.String),
@@ -37564,23 +37690,23 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "InferenceExperimentSummary" });
     case 2:
-      return S.Array(__S(10081, __c315, 1));
+      return S.Array(__S(10113, __c316, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InferenceExperiments: S.optional(__S(10082, __c315, 2)),
+          InferenceExperiments: S.optional(__S(10114, __c316, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceExperimentsResponse" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Identifier: S.optional(S.String),
-          Filters: S.optional(__S(9633, __c301, 1)),
+          Filters: S.optional(__S(9665, __c302, 1)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -37596,17 +37722,17 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "GlobalInferenceGatewayMemberSummary" });
     case 2:
-      return S.Array(__S(10113, __c316, 1));
+      return S.Array(__S(10145, __c317, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InferenceGatewaySummaries: S.optional(__S(10114, __c316, 2)),
+          InferenceGatewaySummaries: S.optional(__S(10146, __c317, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceGatewaysResponse" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37644,17 +37770,17 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "InferenceRecommendationsJob" });
     case 2:
-      return S.Array(__S(10145, __c317, 1));
+      return S.Array(__S(10177, __c318, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InferenceRecommendationsJobs: S.optional(__S(10146, __c317, 2)),
+          InferenceRecommendationsJobs: S.optional(__S(10178, __c318, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceRecommendationsJobsResponse" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37684,21 +37810,21 @@ function __c318(j: number): any {
           StepType: S.optional(S.String),
           JobName: S.optional(S.String),
           Status: S.optional(S.String),
-          InferenceBenchmark: S.optional(__S(10177, __c318, 1)),
+          InferenceBenchmark: S.optional(__S(10209, __c319, 1)),
         }),
       ).annotate({ identifier: "InferenceRecommendationsJobStep" });
     case 3:
-      return S.Array(__S(10178, __c318, 2));
+      return S.Array(__S(10210, __c319, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Steps: S.optional(__S(10179, __c318, 3)),
+          Steps: S.optional(__S(10211, __c319, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceRecommendationsJobStepsResponse" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37716,17 +37842,17 @@ function __c319(j: number): any {
         }),
       ).annotate({ identifier: "InferenceRouterSummary" });
     case 2:
-      return S.Array(__S(10209, __c319, 1));
+      return S.Array(__S(10241, __c320, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          InferenceRouters: S.optional(__S(10210, __c319, 2)),
+          InferenceRouters: S.optional(__S(10242, __c320, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInferenceRoutersOutput" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37758,34 +37884,14 @@ function __c320(j: number): any {
         }),
       ).annotate({ identifier: "JobSummary" });
     case 2:
-      return S.Array(__S(10241, __c320, 1));
+      return S.Array(__S(10273, __c321, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          JobSummaries: S.optional(__S(10242, __c320, 2)),
+          JobSummaries: S.optional(__S(10274, __c321, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListJobsResponse" });
-  }
-}
-function __c321(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AutoMLJobName: S.optional(S.String),
-          AutoMLJobInputDataConfig: S.optional(__S(10305, __c322, 1)),
-          OutputDataConfig: S.optional(__S(9920, __c310, 0)),
-          AutoMLProblemTypeConfig: S.optional(__S(10318, __c322, 14)),
-          RoleArn: S.optional(S.String),
-          Tags: S.optional(__S(386, __c12, 2)),
-          SecurityConfig: S.optional(__S(9923, __c310, 3)),
-          AutoMLJobObjective: S.optional(__S(9921, __c310, 1)),
-          ModelDeployConfig: S.optional(__S(9927, __c310, 7)),
-          DataSplitConfig: S.optional(__S(9926, __c310, 6)),
-          AutoMLComputeConfig: S.optional(__S(10320, __c322, 16)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateAutoMLJobV2Request" });
   }
 }
 function __c322(j: number): any {
@@ -37793,22 +37899,42 @@ function __c322(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          AutoMLJobName: S.optional(S.String),
+          AutoMLJobInputDataConfig: S.optional(__S(10337, __c323, 1)),
+          OutputDataConfig: S.optional(__S(9952, __c311, 0)),
+          AutoMLProblemTypeConfig: S.optional(__S(10350, __c323, 14)),
+          RoleArn: S.optional(S.String),
+          Tags: S.optional(__S(386, __c12, 2)),
+          SecurityConfig: S.optional(__S(9955, __c311, 3)),
+          AutoMLJobObjective: S.optional(__S(9953, __c311, 1)),
+          ModelDeployConfig: S.optional(__S(9959, __c311, 7)),
+          DataSplitConfig: S.optional(__S(9958, __c311, 6)),
+          AutoMLComputeConfig: S.optional(__S(10352, __c323, 16)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateAutoMLJobV2Request" });
+  }
+}
+function __c323(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           ChannelType: S.optional(S.String),
           ContentType: S.optional(S.String),
           CompressionType: S.optional(S.String),
-          DataSource: S.optional(__S(7969, __c249, 1)),
+          DataSource: S.optional(__S(8001, __c250, 1)),
         }),
       ).annotate({ identifier: "AutoMLJobChannel" });
     case 1:
-      return S.Array(__S(10304, __c322, 0));
+      return S.Array(__S(10336, __c323, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ CompletionCriteria: S.optional(__S(9922, __c310, 2)) }),
+        S.Struct({ CompletionCriteria: S.optional(__S(9954, __c311, 2)) }),
       ).annotate({ identifier: "ImageClassificationJobConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
           ContentColumn: S.optional(S.String),
           TargetLabelColumn: S.optional(S.String),
         }),
@@ -37816,12 +37942,12 @@ function __c322(j: number): any {
     case 4:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 5:
-      return S.Record(S.String, /*@__PURE__*/ __S(10308, __c322, 4).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(10340, __c323, 4).pipe(S.optional));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Filling: S.optional(__S(10309, __c322, 5)),
-          Aggregation: S.optional(__S(10336, __c323, 0)),
+          Filling: S.optional(__S(10341, __c323, 5)),
+          Aggregation: S.optional(__S(10368, __c324, 0)),
         }),
       ).annotate({ identifier: "TimeSeriesTransformations" });
     case 7:
@@ -37838,30 +37964,30 @@ function __c322(j: number): any {
         identifier: "HolidayConfigAttributes",
       });
     case 9:
-      return S.Array(__S(10312, __c322, 8));
+      return S.Array(__S(10344, __c323, 8));
     case 10:
       return S.suspend(() =>
-        S.Struct({ AlgorithmsConfig: S.optional(__S(9925, __c310, 5)) }),
+        S.Struct({ AlgorithmsConfig: S.optional(__S(9957, __c311, 5)) }),
       ).annotate({ identifier: "CandidateGenerationConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           FeatureSpecificationS3Uri: S.optional(S.String),
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
           ForecastFrequency: S.optional(S.String),
           ForecastHorizon: S.optional(S.Number),
           ForecastQuantiles: S.optional(__S(387, __c12, 3)),
-          Transformations: S.optional(__S(10310, __c322, 6)),
-          TimeSeriesConfig: S.optional(__S(10311, __c322, 7)),
-          HolidayConfig: S.optional(__S(10313, __c322, 9)),
-          CandidateGenerationConfig: S.optional(__S(10314, __c322, 10)),
+          Transformations: S.optional(__S(10342, __c323, 6)),
+          TimeSeriesConfig: S.optional(__S(10343, __c323, 7)),
+          HolidayConfig: S.optional(__S(10345, __c323, 9)),
+          CandidateGenerationConfig: S.optional(__S(10346, __c323, 10)),
         }),
       ).annotate({ identifier: "TimeSeriesForecastingJobConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          CandidateGenerationConfig: S.optional(__S(10314, __c322, 10)),
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          CandidateGenerationConfig: S.optional(__S(10346, __c323, 10)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
           FeatureSpecificationS3Uri: S.optional(S.String),
           Mode: S.optional(S.String),
           GenerateCandidateDefinitionsOnly: S.optional(S.Boolean),
@@ -37873,7 +37999,7 @@ function __c322(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          CompletionCriteria: S.optional(__S(9922, __c310, 2)),
+          CompletionCriteria: S.optional(__S(9954, __c311, 2)),
           BaseModelName: S.optional(S.String),
           TextGenerationHyperParameters: S.optional(__S(384, __c12, 0)),
           ModelAccessConfig: S.optional(__S(4224, __c132, 0)),
@@ -37881,11 +38007,11 @@ function __c322(j: number): any {
       ).annotate({ identifier: "TextGenerationJobConfig" });
     case 14:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ImageClassificationJobConfig: __S(10306, __c322, 2) }),
-        /*@__PURE__*/ S.Struct({ TextClassificationJobConfig: __S(10307, __c322, 3) }),
-        /*@__PURE__*/ S.Struct({ TimeSeriesForecastingJobConfig: __S(10315, __c322, 11) }),
-        /*@__PURE__*/ S.Struct({ TabularJobConfig: __S(10316, __c322, 12) }),
-        /*@__PURE__*/ S.Struct({ TextGenerationJobConfig: __S(10317, __c322, 13) }),
+        /*@__PURE__*/ S.Struct({ ImageClassificationJobConfig: __S(10338, __c323, 2) }),
+        /*@__PURE__*/ S.Struct({ TextClassificationJobConfig: __S(10339, __c323, 3) }),
+        /*@__PURE__*/ S.Struct({ TimeSeriesForecastingJobConfig: __S(10347, __c323, 11) }),
+        /*@__PURE__*/ S.Struct({ TabularJobConfig: __S(10348, __c323, 12) }),
+        /*@__PURE__*/ S.Struct({ TextGenerationJobConfig: __S(10349, __c323, 13) }),
       ]);
     case 15:
       return S.suspend(() => S.Struct({ ExecutionRoleARN: S.optional(S.String) })).annotate({
@@ -37893,17 +38019,17 @@ function __c322(j: number): any {
       });
     case 16:
       return S.suspend(() =>
-        S.Struct({ EmrServerlessComputeConfig: S.optional(__S(10319, __c322, 15)) }),
+        S.Struct({ EmrServerlessComputeConfig: S.optional(__S(10351, __c323, 15)) }),
       ).annotate({ identifier: "AutoMLComputeConfig" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37918,17 +38044,17 @@ function __c324(j: number): any {
         identifier: "JobConfigSchemaVersionSummary",
       });
     case 2:
-      return S.Array(__S(10369, __c324, 1));
+      return S.Array(__S(10401, __c325, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          JobConfigSchemas: S.optional(__S(10370, __c324, 2)),
+          JobConfigSchemas: S.optional(__S(10402, __c325, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListJobSchemaVersionsResponse" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37959,21 +38085,21 @@ function __c325(j: number): any {
           AnnotationConsolidationLambdaArn: S.optional(S.String),
           FailureReason: S.optional(S.String),
           LabelingJobOutput: S.optional(__S(5249, __c164, 1)),
-          InputConfig: S.optional(__S(18052, __c564, 4)),
+          InputConfig: S.optional(__S(18116, __c566, 4)),
         }),
       ).annotate({ identifier: "LabelingJobSummary" });
     case 2:
-      return S.Array(__S(10401, __c325, 1));
+      return S.Array(__S(10433, __c326, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LabelingJobSummaryList: S.optional(__S(10402, __c325, 2)),
+          LabelingJobSummaryList: S.optional(__S(10434, __c326, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLabelingJobsResponse" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38003,22 +38129,22 @@ function __c326(j: number): any {
           JobReferenceCode: S.optional(S.String),
           WorkRequesterAccountId: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LabelCounters: S.optional(__S(10433, __c326, 1)),
+          LabelCounters: S.optional(__S(10465, __c327, 1)),
           NumberOfHumanWorkersPerDataObject: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LabelingJobForWorkteamSummary" });
     case 3:
-      return S.Array(__S(10434, __c326, 2));
+      return S.Array(__S(10466, __c327, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          LabelingJobSummaryList: S.optional(__S(10435, __c326, 3)),
+          LabelingJobSummaryList: S.optional(__S(10467, __c327, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLabelingJobsForWorkteamResponse" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38036,17 +38162,17 @@ function __c327(j: number): any {
         }),
       ).annotate({ identifier: "LeaderboardSummary" });
     case 2:
-      return S.Array(__S(10465, __c327, 1));
+      return S.Array(__S(10497, __c328, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(10466, __c327, 2)),
+          Items: S.optional(__S(10498, __c328, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLeaderboardsResponse" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38070,17 +38196,17 @@ function __c328(j: number): any {
         }),
       ).annotate({ identifier: "LineageGroupSummary" });
     case 2:
-      return S.Array(__S(10497, __c328, 1));
+      return S.Array(__S(10529, __c329, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          LineageGroupSummaries: S.optional(__S(10498, __c328, 2)),
+          LineageGroupSummaries: S.optional(__S(10530, __c329, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListLineageGroupsResponse" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38109,17 +38235,17 @@ function __c329(j: number): any {
         }),
       ).annotate({ identifier: "MlflowAppSummary" });
     case 2:
-      return S.Array(__S(10529, __c329, 1));
+      return S.Array(__S(10561, __c330, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Summaries: S.optional(__S(10530, __c329, 2)),
+          Summaries: S.optional(__S(10562, __c330, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMlflowAppsResponse" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38147,17 +38273,17 @@ function __c330(j: number): any {
         }),
       ).annotate({ identifier: "TrackingServerSummary" });
     case 2:
-      return S.Array(__S(10561, __c330, 1));
+      return S.Array(__S(10593, __c331, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TrackingServerSummaries: S.optional(__S(10562, __c330, 2)),
+          TrackingServerSummaries: S.optional(__S(10594, __c331, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMlflowTrackingServersResponse" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38174,7 +38300,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "ListModelBiasJobDefinitionsRequest" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38204,17 +38330,17 @@ function __c332(j: number): any {
         }),
       ).annotate({ identifier: "ModelCardExportJobSummary" });
     case 2:
-      return S.Array(__S(10625, __c332, 1));
+      return S.Array(__S(10657, __c333, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelCardExportJobSummaries: S.optional(__S(10626, __c332, 2)),
+          ModelCardExportJobSummaries: S.optional(__S(10658, __c333, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelCardExportJobsResponse" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38240,38 +38366,38 @@ function __c333(j: number): any {
         }),
       ).annotate({ identifier: "ModelCardSummary" });
     case 2:
-      return S.Array(__S(10657, __c333, 1));
+      return S.Array(__S(10689, __c334, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelCardSummaries: S.optional(__S(10658, __c333, 2)),
+          ModelCardSummaries: S.optional(__S(10690, __c334, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelCardsResponse" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterName: S.optional(S.String),
-          InstanceGroups: S.optional(__S(10852, __c339, 4)),
-          RestrictedInstanceGroups: S.optional(__S(10855, __c339, 7)),
-          RestrictedInstanceGroupsConfig: S.optional(__S(10857, __c339, 9)),
+          InstanceGroups: S.optional(__S(10884, __c340, 4)),
+          RestrictedInstanceGroups: S.optional(__S(10887, __c340, 7)),
+          RestrictedInstanceGroupsConfig: S.optional(__S(10889, __c340, 9)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           Tags: S.optional(__S(386, __c12, 2)),
-          Orchestrator: S.optional(__S(10793, __c337, 9)),
+          Orchestrator: S.optional(__S(10825, __c338, 9)),
           NodeRecovery: S.optional(S.String),
-          TieredStorageConfig: S.optional(__S(10794, __c337, 10)),
+          TieredStorageConfig: S.optional(__S(10826, __c338, 10)),
           NodeProvisioningMode: S.optional(S.String),
           ClusterRole: S.optional(S.String),
-          AutoScaling: S.optional(__S(10858, __c339, 10)),
+          AutoScaling: S.optional(__S(10890, __c340, 10)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateClusterRequest" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ClusterArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -38279,7 +38405,7 @@ function __c335(j: number): any {
       });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38307,31 +38433,31 @@ function __c336(j: number): any {
       ).annotate({ identifier: "ClusterFsxOpenZfsConfig" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ EbsVolumeConfig: __S(10753, __c336, 1) }),
-        /*@__PURE__*/ S.Struct({ FsxLustreConfig: __S(10754, __c336, 2) }),
-        /*@__PURE__*/ S.Struct({ FsxOpenZfsConfig: __S(10755, __c336, 3) }),
+        /*@__PURE__*/ S.Struct({ EbsVolumeConfig: __S(10785, __c337, 1) }),
+        /*@__PURE__*/ S.Struct({ FsxLustreConfig: __S(10786, __c337, 2) }),
+        /*@__PURE__*/ S.Struct({ FsxOpenZfsConfig: __S(10787, __c337, 3) }),
       ]);
     case 5:
-      return S.Array(__S(10756, __c336, 4));
+      return S.Array(__S(10788, __c337, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({ Key: S.String, Value: S.optional(S.String), Effect: S.String }),
       ).annotate({ identifier: "ClusterKubernetesTaint" });
     case 7:
-      return S.Array(__S(10758, __c336, 6));
+      return S.Array(__S(10790, __c337, 6));
     case 8:
       return S.suspend(() => S.Struct({ InterfaceType: S.optional(S.String) })).annotate({
         identifier: "ClusterNetworkInterface",
       });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ScheduleExpression: S.optional(S.String),
-          DeploymentConfig: S.optional(__S(10817, __c338, 1)),
+          DeploymentConfig: S.optional(__S(10849, __c339, 1)),
         }),
       ).annotate({ identifier: "ScheduledUpdateConfig" });
     case 1:
@@ -38380,14 +38506,14 @@ function __c337(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SlurmConfigStrategy: S.optional(S.String),
-          AccountingDatabase: S.optional(__S(10791, __c337, 7)),
+          AccountingDatabase: S.optional(__S(10823, __c338, 7)),
         }),
       ).annotate({ identifier: "ClusterOrchestratorSlurmConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Eks: S.optional(__S(10790, __c337, 6)),
-          Slurm: S.optional(__S(10792, __c337, 8)),
+          Eks: S.optional(__S(10822, __c338, 6)),
+          Slurm: S.optional(__S(10824, __c338, 8)),
         }),
       ).annotate({ identifier: "ClusterOrchestrator" });
     case 10:
@@ -38399,26 +38525,26 @@ function __c337(j: number): any {
       ).annotate({ identifier: "ClusterTieredStorageConfig" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          MaximumBatchSize: S.optional(__S(10880, __c340, 0)),
-          RollbackMaximumBatchSize: S.optional(__S(10880, __c340, 0)),
+          MaximumBatchSize: S.optional(__S(10912, __c341, 0)),
+          RollbackMaximumBatchSize: S.optional(__S(10912, __c341, 0)),
         }),
       ).annotate({ identifier: "RollingDeploymentPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RollingUpdatePolicy: S.optional(__S(10816, __c338, 0)),
+          RollingUpdatePolicy: S.optional(__S(10848, __c339, 0)),
           WaitIntervalInSeconds: S.optional(S.Number),
-          AutoRollbackConfiguration: S.optional(__S(10882, __c340, 2)),
+          AutoRollbackConfiguration: S.optional(__S(10914, __c341, 2)),
         }),
       ).annotate({ identifier: "DeploymentConfiguration" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38428,17 +38554,17 @@ function __c339(j: number): any {
       return S.suspend(() =>
         S.Struct({
           PatchingStrategy: S.String,
-          PatchSchedule: S.optional(__S(10785, __c337, 1)),
-          DeploymentConfig: S.optional(__S(10817, __c338, 1)),
+          PatchSchedule: S.optional(__S(10817, __c338, 1)),
+          DeploymentConfig: S.optional(__S(10849, __c339, 1)),
           IdleWaitWindowInSeconds: S.optional(S.Number),
-          DrainPolicy: S.optional(__S(10786, __c337, 2)),
+          DrainPolicy: S.optional(__S(10818, __c338, 2)),
         }),
       ).annotate({ identifier: "ClusterAutoPatchConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           Labels: S.optional(__S(384, __c12, 0)),
-          Taints: S.optional(__S(10759, __c336, 7)),
+          Taints: S.optional(__S(10791, __c337, 7)),
         }),
       ).annotate({ identifier: "ClusterKubernetesConfig" });
     case 3:
@@ -38448,29 +38574,29 @@ function __c339(j: number): any {
           MinInstanceCount: S.optional(S.Number),
           InstanceGroupName: S.optional(S.String),
           InstanceType: S.optional(S.String),
-          InstanceRequirements: S.optional(__S(10848, __c339, 0)),
-          LifeCycleConfig: S.optional(__S(10752, __c336, 0)),
+          InstanceRequirements: S.optional(__S(10880, __c340, 0)),
+          LifeCycleConfig: S.optional(__S(10784, __c337, 0)),
           ExecutionRole: S.optional(S.String),
           ThreadsPerCore: S.optional(S.Number),
-          InstanceStorageConfigs: S.optional(__S(10757, __c336, 5)),
+          InstanceStorageConfigs: S.optional(__S(10789, __c337, 5)),
           OnStartDeepHealthChecks: S.optional(__S(3264, __c102, 0)),
           TrainingPlanArn: S.optional(S.String),
           OverrideVpcConfig: S.optional(__S(388, __c12, 4)),
-          ScheduledUpdateConfig: S.optional(__S(10784, __c337, 0)),
+          ScheduledUpdateConfig: S.optional(__S(10816, __c338, 0)),
           ImageId: S.optional(S.String),
-          AutoPatchConfig: S.optional(__S(10849, __c339, 1)),
+          AutoPatchConfig: S.optional(__S(10881, __c340, 1)),
           ImageReleaseVersion: S.optional(S.String),
-          KubernetesConfig: S.optional(__S(10850, __c339, 2)),
-          SlurmConfig: S.optional(__S(10787, __c337, 3)),
-          CapacityRequirements: S.optional(__S(10788, __c337, 4)),
-          NetworkInterface: S.optional(__S(10760, __c336, 8)),
+          KubernetesConfig: S.optional(__S(10882, __c340, 2)),
+          SlurmConfig: S.optional(__S(10819, __c338, 3)),
+          CapacityRequirements: S.optional(__S(10820, __c338, 4)),
+          NetworkInterface: S.optional(__S(10792, __c337, 8)),
         }),
       ).annotate({ identifier: "ClusterInstanceGroupSpecification" });
     case 4:
-      return S.Array(__S(10851, __c339, 3));
+      return S.Array(__S(10883, __c340, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ FSxLustreConfig: S.optional(__S(10789, __c337, 5)) }),
+        S.Struct({ FSxLustreConfig: S.optional(__S(10821, __c338, 5)) }),
       ).annotate({ identifier: "EnvironmentConfig" });
     case 6:
       return S.suspend(() =>
@@ -38480,26 +38606,26 @@ function __c339(j: number): any {
           InstanceType: S.optional(S.String),
           ExecutionRole: S.optional(S.String),
           ThreadsPerCore: S.optional(S.Number),
-          InstanceStorageConfigs: S.optional(__S(10757, __c336, 5)),
+          InstanceStorageConfigs: S.optional(__S(10789, __c337, 5)),
           OnStartDeepHealthChecks: S.optional(__S(3264, __c102, 0)),
           TrainingPlanArn: S.optional(S.String),
           OverrideVpcConfig: S.optional(__S(388, __c12, 4)),
-          ScheduledUpdateConfig: S.optional(__S(10784, __c337, 0)),
-          EnvironmentConfig: S.optional(__S(10853, __c339, 5)),
+          ScheduledUpdateConfig: S.optional(__S(10816, __c338, 0)),
+          EnvironmentConfig: S.optional(__S(10885, __c340, 5)),
         }),
       ).annotate({ identifier: "ClusterRestrictedInstanceGroupSpecification" });
     case 7:
-      return S.Array(__S(10854, __c339, 6));
+      return S.Array(__S(10886, __c340, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           FSxLustreDeletionPolicy: S.optional(S.String),
-          FSxLustreConfig: S.optional(__S(10789, __c337, 5)),
+          FSxLustreConfig: S.optional(__S(10821, __c338, 5)),
         }),
       ).annotate({ identifier: "ClusterSharedEnvironmentConfig" });
     case 9:
       return S.suspend(() =>
-        S.Struct({ SharedEnvironmentConfig: S.optional(__S(10856, __c339, 8)) }),
+        S.Struct({ SharedEnvironmentConfig: S.optional(__S(10888, __c340, 8)) }),
       ).annotate({ identifier: "ClusterRestrictedInstanceGroupsConfig" });
     case 10:
       return S.suspend(() =>
@@ -38507,7 +38633,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "ClusterAutoScalingConfig" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38518,10 +38644,10 @@ function __c340(j: number): any {
         identifier: "AlarmDetails",
       });
     case 2:
-      return S.Array(__S(10881, __c340, 1));
+      return S.Array(__S(10913, __c341, 1));
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38548,17 +38674,17 @@ function __c341(j: number): any {
         }),
       ).annotate({ identifier: "ModelCardVersionSummary" });
     case 2:
-      return S.Array(__S(10913, __c341, 1));
+      return S.Array(__S(10945, __c342, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelCardVersionSummaryList: S.optional(__S(10914, __c341, 2)),
+          ModelCardVersionSummaryList: S.optional(__S(10946, __c342, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelCardVersionsResponse" });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38575,16 +38701,16 @@ function __c342(j: number): any {
       ).annotate({ identifier: "ListModelExplainabilityJobDefinitionsRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Filters: S.optional(__S(9633, __c301, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Filters: S.optional(__S(9665, __c302, 1)) })).annotate({
         identifier: "ModelMetadataSearchExpression",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          SearchExpression: S.optional(__S(10976, __c343, 0)),
+          SearchExpression: S.optional(__S(11008, __c344, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -38600,17 +38726,17 @@ function __c343(j: number): any {
         }),
       ).annotate({ identifier: "ModelMetadataSummary" });
     case 3:
-      return S.Array(__S(10978, __c343, 2));
+      return S.Array(__S(11010, __c344, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ModelMetadataSummaries: S.optional(__S(10979, __c343, 3)),
+          ModelMetadataSummaries: S.optional(__S(11011, __c344, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelMetadataResponse" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38633,21 +38759,21 @@ function __c344(j: number): any {
           ModelPackageGroupDescription: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ModelPackageGroupStatus: S.optional(S.String),
-          ManagedConfiguration: S.optional(__S(18816, __c588, 0)),
+          ManagedConfiguration: S.optional(__S(18880, __c590, 0)),
         }),
       ).annotate({ identifier: "ModelPackageGroupSummary" });
     case 2:
-      return S.Array(__S(11009, __c344, 1));
+      return S.Array(__S(11041, __c345, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelPackageGroupSummaryList: S.optional(__S(11010, __c344, 2)),
+          ModelPackageGroupSummaryList: S.optional(__S(11042, __c345, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelPackageGroupsOutput" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38675,22 +38801,22 @@ function __c345(j: number): any {
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ModelPackageStatus: S.optional(S.String),
           ModelApprovalStatus: S.optional(S.String),
-          ModelLifeCycle: S.optional(__S(18656, __c583, 0)),
+          ModelLifeCycle: S.optional(__S(18720, __c585, 0)),
           ModelPackageRegistrationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelPackageSummary" });
     case 2:
-      return S.Array(__S(11041, __c345, 1));
+      return S.Array(__S(11073, __c346, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ModelPackageSummaryList: S.optional(__S(11042, __c345, 2)),
+          ModelPackageSummaryList: S.optional(__S(11074, __c346, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelPackagesOutput" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38707,7 +38833,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "ListModelQualityJobDefinitionsRequest" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38730,17 +38856,17 @@ function __c347(j: number): any {
         }),
       ).annotate({ identifier: "ModelSummary" });
     case 2:
-      return S.Array(__S(11105, __c347, 1));
+      return S.Array(__S(11137, __c348, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Models: S.optional(__S(11106, __c347, 2)),
+          Models: S.optional(__S(11138, __c348, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListModelsOutput" });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38766,17 +38892,17 @@ function __c348(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringAlertHistorySummary" });
     case 2:
-      return S.Array(__S(11137, __c348, 1));
+      return S.Array(__S(11169, __c349, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MonitoringAlertHistory: S.optional(__S(11138, __c348, 2)),
+          MonitoringAlertHistory: S.optional(__S(11170, __c349, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMonitoringAlertHistoryResponse" });
   }
 }
-function __c349(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38789,13 +38915,13 @@ function __c349(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          MonitoringAlertSummaries: S.optional(__S(11203, __c350, 3)),
+          MonitoringAlertSummaries: S.optional(__S(11235, __c351, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMonitoringAlertsResponse" });
   }
 }
-function __c350(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Enabled: S.optional(S.Boolean) })).annotate({
@@ -38803,7 +38929,7 @@ function __c350(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ModelDashboardIndicator: S.optional(__S(11200, __c350, 0)) }),
+        S.Struct({ ModelDashboardIndicator: S.optional(__S(11232, __c351, 0)) }),
       ).annotate({ identifier: "MonitoringAlertActions" });
     case 2:
       return S.suspend(() =>
@@ -38814,14 +38940,14 @@ function __c350(j: number): any {
           AlertStatus: S.optional(S.String),
           DatapointsToAlert: S.optional(S.Number),
           EvaluationPeriod: S.optional(S.Number),
-          Actions: S.optional(__S(11201, __c350, 1)),
+          Actions: S.optional(__S(11233, __c351, 1)),
         }),
       ).annotate({ identifier: "MonitoringAlertSummary" });
     case 3:
-      return S.Array(__S(11202, __c350, 2));
+      return S.Array(__S(11234, __c351, 2));
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38848,13 +38974,13 @@ function __c351(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          MonitoringExecutionSummaries: S.optional(__S(11233, __c351, 1)),
+          MonitoringExecutionSummaries: S.optional(__S(11265, __c352, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMonitoringExecutionsResponse" });
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38869,7 +38995,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "CreateClusterExtensionRequest" });
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ExtensionArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -38877,7 +39003,7 @@ function __c353(j: number): any {
       });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38911,17 +39037,17 @@ function __c354(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringScheduleSummary" });
     case 2:
-      return S.Array(__S(11329, __c354, 1));
+      return S.Array(__S(11361, __c355, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MonitoringScheduleSummaries: S.optional(__S(11330, __c354, 2)),
+          MonitoringScheduleSummaries: S.optional(__S(11362, __c355, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListMonitoringSchedulesResponse" });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38947,17 +39073,17 @@ function __c355(j: number): any {
         }),
       ).annotate({ identifier: "NotebookInstanceLifecycleConfigSummary" });
     case 2:
-      return S.Array(__S(11361, __c355, 1));
+      return S.Array(__S(11393, __c356, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          NotebookInstanceLifecycleConfigs: S.optional(__S(11362, __c355, 2)),
+          NotebookInstanceLifecycleConfigs: S.optional(__S(11394, __c356, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListNotebookInstanceLifecycleConfigsOutput" });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38993,17 +39119,17 @@ function __c356(j: number): any {
         }),
       ).annotate({ identifier: "NotebookInstanceSummary" });
     case 2:
-      return S.Array(__S(11393, __c356, 1));
+      return S.Array(__S(11425, __c357, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          NotebookInstances: S.optional(__S(11394, __c356, 2)),
+          NotebookInstances: S.optional(__S(11426, __c357, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListNotebookInstancesOutput" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39037,17 +39163,17 @@ function __c357(j: number): any {
         }),
       ).annotate({ identifier: "OptimizationJobSummary" });
     case 2:
-      return S.Array(__S(11425, __c357, 1));
+      return S.Array(__S(11457, __c358, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          OptimizationJobSummaries: S.optional(__S(11426, __c357, 2)),
+          OptimizationJobSummaries: S.optional(__S(11458, __c358, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListOptimizationJobsResponse" });
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39066,17 +39192,17 @@ function __c358(j: number): any {
         }),
       ).annotate({ identifier: "PartnerAppSummary" });
     case 2:
-      return S.Array(__S(11457, __c358, 1));
+      return S.Array(__S(11489, __c359, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Summaries: S.optional(__S(11458, __c358, 2)),
+          Summaries: S.optional(__S(11490, __c359, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPartnerAppsResponse" });
   }
 }
-function __c359(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39104,17 +39230,17 @@ function __c359(j: number): any {
         }),
       ).annotate({ identifier: "PipelineExecutionSummary" });
     case 2:
-      return S.Array(__S(11489, __c359, 1));
+      return S.Array(__S(11521, __c360, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PipelineExecutionSummaries: S.optional(__S(11490, __c359, 2)),
+          PipelineExecutionSummaries: S.optional(__S(11522, __c360, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPipelineExecutionsResponse" });
   }
 }
-function __c360(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39142,14 +39268,14 @@ function __c360(j: number): any {
         S.Struct({
           CallbackToken: S.optional(S.String),
           SqsQueueUrl: S.optional(S.String),
-          OutputParameters: S.optional(__S(11553, __c361, 1)),
+          OutputParameters: S.optional(__S(11585, __c362, 1)),
         }),
       ).annotate({ identifier: "CallbackStepMetadata" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           Arn: S.optional(S.String),
-          OutputParameters: S.optional(__S(11553, __c361, 1)),
+          OutputParameters: S.optional(__S(11585, __c362, 1)),
         }),
       ).annotate({ identifier: "LambdaStepMetadata" });
     case 6:
@@ -39207,14 +39333,14 @@ function __c360(j: number): any {
         S.Struct({ SourceArn: S.optional(S.String), DestinationArn: S.optional(S.String) }),
       ).annotate({ identifier: "AssociationInfo" });
     case 12:
-      return S.Array(__S(11531, __c360, 11));
+      return S.Array(__S(11563, __c361, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           ActionArns: S.optional(__S(384, __c12, 0)),
           ArtifactArns: S.optional(__S(384, __c12, 0)),
           ContextArns: S.optional(__S(384, __c12, 0)),
-          Associations: S.optional(__S(11532, __c360, 12)),
+          Associations: S.optional(__S(11564, __c361, 12)),
         }),
       ).annotate({ identifier: "LineageMetadata" });
     case 14:
@@ -39233,12 +39359,12 @@ function __c360(j: number): any {
         }),
       ).annotate({ identifier: "CleanupFailure" });
     case 16:
-      return S.Array(__S(11535, __c360, 15));
+      return S.Array(__S(11567, __c361, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           CleanedSteps: S.optional(__S(387, __c12, 3)),
-          FailedSteps: S.optional(__S(11536, __c360, 16)),
+          FailedSteps: S.optional(__S(11568, __c361, 16)),
           SkippedSteps: S.optional(__S(387, __c12, 3)),
         }),
       ).annotate({ identifier: "CleanupStepMetadata" });
@@ -39255,7 +39381,7 @@ function __c360(j: number): any {
           SucceededStepCount: S.optional(S.Number),
           FailedStepCount: S.optional(S.Number),
           StoppedStepCount: S.optional(S.Number),
-          Selector: S.optional(__S(11538, __c360, 18)),
+          Selector: S.optional(__S(11570, __c361, 18)),
         }),
       ).annotate({ identifier: "ForEachStepMetadata" });
     case 20:
@@ -39265,34 +39391,34 @@ function __c360(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          TrainingJob: S.optional(__S(11522, __c360, 2)),
-          ProcessingJob: S.optional(__S(11522, __c360, 2)),
-          TransformJob: S.optional(__S(11522, __c360, 2)),
-          TuningJob: S.optional(__S(11522, __c360, 2)),
-          Model: S.optional(__S(11522, __c360, 2)),
-          RegisterModel: S.optional(__S(11522, __c360, 2)),
-          Condition: S.optional(__S(11523, __c360, 3)),
-          Callback: S.optional(__S(11524, __c360, 4)),
-          Lambda: S.optional(__S(11525, __c360, 5)),
-          EMR: S.optional(__S(11526, __c360, 6)),
-          EMRServerless: S.optional(__S(11527, __c360, 7)),
-          QualityCheck: S.optional(__S(11528, __c360, 8)),
-          ClarifyCheck: S.optional(__S(11529, __c360, 9)),
-          Fail: S.optional(__S(11530, __c360, 10)),
-          AutoMLJob: S.optional(__S(11522, __c360, 2)),
-          Endpoint: S.optional(__S(11522, __c360, 2)),
-          EndpointConfig: S.optional(__S(11522, __c360, 2)),
-          BedrockCustomModel: S.optional(__S(11522, __c360, 2)),
-          BedrockCustomModelDeployment: S.optional(__S(11522, __c360, 2)),
-          BedrockProvisionedModelThroughput: S.optional(__S(11522, __c360, 2)),
-          BedrockModelImport: S.optional(__S(11522, __c360, 2)),
-          InferenceComponent: S.optional(__S(11522, __c360, 2)),
-          Lineage: S.optional(__S(11533, __c360, 13)),
-          Job: S.optional(__S(11522, __c360, 2)),
-          Athena: S.optional(__S(11534, __c360, 14)),
-          Cleanup: S.optional(__S(11537, __c360, 17)),
-          ForEach: S.optional(__S(11539, __c360, 19)),
-          HubContent: S.optional(__S(11540, __c360, 20)),
+          TrainingJob: S.optional(__S(11554, __c361, 2)),
+          ProcessingJob: S.optional(__S(11554, __c361, 2)),
+          TransformJob: S.optional(__S(11554, __c361, 2)),
+          TuningJob: S.optional(__S(11554, __c361, 2)),
+          Model: S.optional(__S(11554, __c361, 2)),
+          RegisterModel: S.optional(__S(11554, __c361, 2)),
+          Condition: S.optional(__S(11555, __c361, 3)),
+          Callback: S.optional(__S(11556, __c361, 4)),
+          Lambda: S.optional(__S(11557, __c361, 5)),
+          EMR: S.optional(__S(11558, __c361, 6)),
+          EMRServerless: S.optional(__S(11559, __c361, 7)),
+          QualityCheck: S.optional(__S(11560, __c361, 8)),
+          ClarifyCheck: S.optional(__S(11561, __c361, 9)),
+          Fail: S.optional(__S(11562, __c361, 10)),
+          AutoMLJob: S.optional(__S(11554, __c361, 2)),
+          Endpoint: S.optional(__S(11554, __c361, 2)),
+          EndpointConfig: S.optional(__S(11554, __c361, 2)),
+          BedrockCustomModel: S.optional(__S(11554, __c361, 2)),
+          BedrockCustomModelDeployment: S.optional(__S(11554, __c361, 2)),
+          BedrockProvisionedModelThroughput: S.optional(__S(11554, __c361, 2)),
+          BedrockModelImport: S.optional(__S(11554, __c361, 2)),
+          InferenceComponent: S.optional(__S(11554, __c361, 2)),
+          Lineage: S.optional(__S(11565, __c361, 13)),
+          Job: S.optional(__S(11554, __c361, 2)),
+          Athena: S.optional(__S(11566, __c361, 14)),
+          Cleanup: S.optional(__S(11569, __c361, 17)),
+          ForEach: S.optional(__S(11571, __c361, 19)),
+          HubContent: S.optional(__S(11572, __c361, 20)),
         }),
       ).annotate({ identifier: "PipelineExecutionStepMetadata" });
     case 22:
@@ -39312,36 +39438,36 @@ function __c360(j: number): any {
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           StepStatus: S.optional(S.String),
-          CacheHitResult: S.optional(__S(11521, __c360, 1)),
+          CacheHitResult: S.optional(__S(11553, __c361, 1)),
           FailureReason: S.optional(S.String),
-          Metadata: S.optional(__S(11541, __c360, 21)),
+          Metadata: S.optional(__S(11573, __c361, 21)),
           AttemptCount: S.optional(S.Number),
-          SelectiveExecutionResult: S.optional(__S(11521, __c360, 1)),
-          IterationContext: S.optional(__S(11542, __c360, 22)),
+          SelectiveExecutionResult: S.optional(__S(11553, __c361, 1)),
+          IterationContext: S.optional(__S(11574, __c361, 22)),
         }),
       ).annotate({ identifier: "PipelineExecutionStep" });
     case 24:
-      return S.Array(__S(11543, __c360, 23));
+      return S.Array(__S(11575, __c361, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          PipelineExecutionSteps: S.optional(__S(11544, __c360, 24)),
+          PipelineExecutionSteps: S.optional(__S(11576, __c361, 24)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPipelineExecutionStepsResponse" });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Value: S.optional(S.String) }),
       ).annotate({ identifier: "OutputParameter" });
     case 1:
-      return S.Array(__S(11552, __c361, 0));
+      return S.Array(__S(11584, __c362, 0));
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39354,13 +39480,13 @@ function __c362(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PipelineParameters: S.optional(__S(11553, __c361, 1)),
+          PipelineParameters: S.optional(__S(11585, __c362, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPipelineParametersForExecutionResponse" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39389,17 +39515,17 @@ function __c363(j: number): any {
         }),
       ).annotate({ identifier: "PipelineSummary" });
     case 2:
-      return S.Array(__S(11617, __c363, 1));
+      return S.Array(__S(11649, __c364, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PipelineSummaries: S.optional(__S(11618, __c363, 2)),
+          PipelineSummaries: S.optional(__S(11650, __c364, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPipelinesResponse" });
   }
 }
-function __c364(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39425,24 +39551,24 @@ function __c364(j: number): any {
         }),
       ).annotate({ identifier: "PipelineVersionSummary" });
     case 2:
-      return S.Array(__S(11649, __c364, 1));
+      return S.Array(__S(11681, __c365, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PipelineVersionSummaries: S.optional(__S(11650, __c364, 2)),
+          PipelineVersionSummaries: S.optional(__S(11682, __c365, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPipelineVersionsResponse" });
   }
 }
-function __c365(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           ClusterArn: S.optional(S.String),
-          SchedulerConfig: S.optional(__S(11714, __c366, 2)),
+          SchedulerConfig: S.optional(__S(11746, __c367, 2)),
           Description: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -39456,25 +39582,25 @@ function __c365(j: number): any {
       ).annotate({ identifier: "CreateClusterSchedulerConfigResponse" });
   }
 }
-function __c366(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Weight: S.optional(S.Number) }),
       ).annotate({ identifier: "PriorityClass" });
     case 1:
-      return S.Array(__S(11712, __c366, 0));
+      return S.Array(__S(11744, __c367, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PriorityClasses: S.optional(__S(11713, __c366, 1)),
+          PriorityClasses: S.optional(__S(11745, __c367, 1)),
           FairShare: S.optional(S.String),
           IdleResourceSharing: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchedulerConfig" });
   }
 }
-function __c367(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39505,17 +39631,17 @@ function __c367(j: number): any {
         }),
       ).annotate({ identifier: "ProcessingJobSummary" });
     case 2:
-      return S.Array(__S(11745, __c367, 1));
+      return S.Array(__S(11777, __c368, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ProcessingJobSummaries: S.optional(__S(11746, __c367, 2)),
+          ProcessingJobSummaries: S.optional(__S(11778, __c368, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListProcessingJobsResponse" });
   }
 }
-function __c368(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39543,17 +39669,17 @@ function __c368(j: number): any {
         }),
       ).annotate({ identifier: "ProjectSummary" });
     case 2:
-      return S.Array(__S(11777, __c368, 1));
+      return S.Array(__S(11809, __c369, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ProjectSummaryList: S.optional(__S(11778, __c368, 2)),
+          ProjectSummaryList: S.optional(__S(11810, __c369, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListProjectsOutput" });
   }
 }
-function __c369(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39577,17 +39703,17 @@ function __c369(j: number): any {
         }),
       ).annotate({ identifier: "ResourceCatalog" });
     case 2:
-      return S.Array(__S(11809, __c369, 1));
+      return S.Array(__S(11841, __c370, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ResourceCatalogs: S.optional(__S(11810, __c369, 2)),
+          ResourceCatalogs: S.optional(__S(11842, __c370, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListResourceCatalogsResponse" });
   }
 }
-function __c370(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39605,7 +39731,7 @@ function __c370(j: number): any {
         S.Struct({
           AppType: S.optional(S.String),
           RemoteAccess: S.optional(S.String),
-          SpaceStorageSettings: S.optional(__S(19841, __c620, 1)),
+          SpaceStorageSettings: S.optional(__S(19905, __c622, 1)),
         }),
       ).annotate({ identifier: "SpaceSettingsSummary" });
     case 2:
@@ -39616,24 +39742,24 @@ function __c370(j: number): any {
           Status: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          SpaceSettingsSummary: S.optional(__S(11841, __c370, 1)),
-          SpaceSharingSettingsSummary: S.optional(__S(19809, __c619, 1)),
-          OwnershipSettingsSummary: S.optional(__S(19808, __c619, 0)),
+          SpaceSettingsSummary: S.optional(__S(11873, __c371, 1)),
+          SpaceSharingSettingsSummary: S.optional(__S(19873, __c621, 1)),
+          OwnershipSettingsSummary: S.optional(__S(19872, __c621, 0)),
           SpaceDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpaceDetails" });
     case 3:
-      return S.Array(__S(11842, __c370, 2));
+      return S.Array(__S(11874, __c371, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Spaces: S.optional(__S(11843, __c370, 3)),
+          Spaces: S.optional(__S(11875, __c371, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSpacesResponse" });
   }
 }
-function __c371(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39662,17 +39788,17 @@ function __c371(j: number): any {
         }),
       ).annotate({ identifier: "DeviceDeploymentSummary" });
     case 2:
-      return S.Array(__S(11873, __c371, 1));
+      return S.Array(__S(11905, __c372, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DeviceDeploymentSummaries: S.optional(__S(11874, __c371, 2)),
+          DeviceDeploymentSummaries: S.optional(__S(11906, __c372, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListStageDevicesResponse" });
   }
 }
-function __c372(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39700,17 +39826,17 @@ function __c372(j: number): any {
         }),
       ).annotate({ identifier: "StudioLifecycleConfigDetails" });
     case 2:
-      return S.Array(__S(11905, __c372, 1));
+      return S.Array(__S(11937, __c373, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          StudioLifecycleConfigs: S.optional(__S(11906, __c372, 2)),
+          StudioLifecycleConfigs: S.optional(__S(11938, __c373, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListStudioLifecycleConfigsResponse" });
   }
 }
-function __c373(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39725,13 +39851,13 @@ function __c373(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SubscribedWorkteams: S.optional(__S(11937, __c373, 1)),
+          SubscribedWorkteams: S.optional(__S(11969, __c374, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListSubscribedWorkteamsResponse" });
   }
 }
-function __c374(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39749,7 +39875,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "ListTagsOutput" });
   }
 }
-function __c375(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39783,17 +39909,17 @@ function __c375(j: number): any {
         }),
       ).annotate({ identifier: "TrainingJobSummary" });
     case 2:
-      return S.Array(__S(12001, __c375, 1));
+      return S.Array(__S(12033, __c376, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TrainingJobSummaries: S.optional(__S(12002, __c375, 2)),
+          TrainingJobSummaries: S.optional(__S(12034, __c376, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrainingJobsResponse" });
   }
 }
-function __c376(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39811,25 +39937,25 @@ function __c376(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          TrainingJobSummaries: S.optional(__S(12033, __c376, 1)),
+          TrainingJobSummaries: S.optional(__S(12065, __c377, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrainingJobsForHyperParameterTuningJobResponse" });
   }
 }
-function __c377(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CodeRepositoryName: S.optional(S.String),
-          GitConfig: S.optional(__S(12096, __c378, 0)),
+          GitConfig: S.optional(__S(12128, __c379, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateCodeRepositoryInput" });
   }
 }
-function __c378(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39841,7 +39967,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "GitConfig" });
   }
 }
-function __c379(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39849,7 +39975,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "CreateCodeRepositoryOutput" });
   }
 }
-function __c380(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39860,7 +39986,7 @@ function __c380(j: number): any {
           StartTimeBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SortBy: S.optional(S.String),
           SortOrder: S.optional(S.String),
-          Filters: S.optional(__S(9633, __c301, 1)),
+          Filters: S.optional(__S(9665, __c302, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListTrainingPlansRequest" });
     case 1:
@@ -39885,17 +40011,17 @@ function __c380(j: number): any {
         }),
       ).annotate({ identifier: "TrainingPlanSummary" });
     case 2:
-      return S.Array(__S(12161, __c380, 1));
+      return S.Array(__S(12193, __c381, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          TrainingPlanSummaries: S.optional(__S(12162, __c380, 2)),
+          TrainingPlanSummaries: S.optional(__S(12194, __c381, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrainingPlansResponse" });
   }
 }
-function __c381(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39918,17 +40044,17 @@ function __c381(j: number): any {
         }),
       ).annotate({ identifier: "TrainingSessionSummary" });
     case 2:
-      return S.Array(__S(12193, __c381, 1));
+      return S.Array(__S(12225, __c382, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          TrainingSessionSummaries: S.optional(__S(12194, __c381, 2)),
+          TrainingSessionSummaries: S.optional(__S(12226, __c382, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrainingSessionsResponse" });
   }
 }
-function __c382(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39958,17 +40084,17 @@ function __c382(j: number): any {
         }),
       ).annotate({ identifier: "TransformJobSummary" });
     case 2:
-      return S.Array(__S(12225, __c382, 1));
+      return S.Array(__S(12257, __c383, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TransformJobSummaries: S.optional(__S(12226, __c382, 2)),
+          TransformJobSummaries: S.optional(__S(12258, __c383, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListTransformJobsResponse" });
   }
 }
-function __c383(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -39991,7 +40117,7 @@ function __c383(j: number): any {
           TrialComponentArn: S.optional(S.String),
           DisplayName: S.optional(S.String),
           TrialComponentSource: S.optional(__S(4160, __c130, 0)),
-          Status: S.optional(__S(20448, __c639, 0)),
+          Status: S.optional(__S(20512, __c641, 0)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40001,17 +40127,17 @@ function __c383(j: number): any {
         }),
       ).annotate({ identifier: "TrialComponentSummary" });
     case 2:
-      return S.Array(__S(12257, __c383, 1));
+      return S.Array(__S(12289, __c384, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TrialComponentSummaries: S.optional(__S(12258, __c383, 2)),
+          TrialComponentSummaries: S.optional(__S(12290, __c384, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrialComponentsResponse" });
   }
 }
-function __c384(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40038,17 +40164,17 @@ function __c384(j: number): any {
         }),
       ).annotate({ identifier: "TrialSummary" });
     case 2:
-      return S.Array(__S(12289, __c384, 1));
+      return S.Array(__S(12321, __c385, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TrialSummaries: S.optional(__S(12290, __c384, 2)),
+          TrialSummaries: S.optional(__S(12322, __c385, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListTrialsResponse" });
   }
 }
-function __c385(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40075,17 +40201,17 @@ function __c385(j: number): any {
         }),
       ).annotate({ identifier: "UltraServer" });
     case 2:
-      return S.Array(__S(12321, __c385, 1));
+      return S.Array(__S(12353, __c386, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          UltraServers: S.optional(__S(12322, __c385, 2)),
+          UltraServers: S.optional(__S(12354, __c386, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListUltraServersByReservedCapacityResponse" });
   }
 }
-function __c386(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40109,37 +40235,14 @@ function __c386(j: number): any {
         }),
       ).annotate({ identifier: "UserProfileDetails" });
     case 2:
-      return S.Array(__S(12353, __c386, 1));
+      return S.Array(__S(12385, __c387, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UserProfiles: S.optional(__S(12354, __c386, 2)),
+          UserProfiles: S.optional(__S(12386, __c387, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserProfilesResponse" });
-  }
-}
-function __c387(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SortBy: S.optional(S.String),
-          SortOrder: S.optional(S.String),
-          NameContains: S.optional(S.String),
-          NextToken: S.optional(S.String),
-          MaxResults: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListWorkforcesRequest" });
-    case 1:
-      return S.Array(__S(7106, __c222, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Workforces: S.optional(__S(12385, __c387, 1)),
-          NextToken: S.optional(S.String),
-        }).pipe(ns),
-      ).annotate({ identifier: "ListWorkforcesResponse" });
   }
 }
 function __c388(j: number): any {
@@ -40153,19 +40256,42 @@ function __c388(j: number): any {
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListWorkteamsRequest" });
+      ).annotate({ identifier: "ListWorkforcesRequest" });
     case 1:
-      return S.Array(__S(7200, __c225, 0));
+      return S.Array(__S(7138, __c223, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Workteams: S.optional(__S(12417, __c388, 1)),
+          Workforces: S.optional(__S(12417, __c388, 1)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListWorkforcesResponse" });
+  }
+}
+function __c389(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SortBy: S.optional(S.String),
+          SortOrder: S.optional(S.String),
+          NameContains: S.optional(S.String),
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListWorkteamsRequest" });
+    case 1:
+      return S.Array(__S(7232, __c226, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Workteams: S.optional(__S(12449, __c389, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListWorkteamsResponse" });
   }
 }
-function __c389(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40189,19 +40315,19 @@ function __c389(j: number): any {
         }),
       ).annotate({ identifier: "MoveClusterNodesError" });
     case 2:
-      return S.Array(__S(12449, __c389, 1));
+      return S.Array(__S(12481, __c390, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Successful: S.optional(__S(387, __c12, 3)),
-          Failed: S.optional(__S(12450, __c389, 2)),
+          Failed: S.optional(__S(12482, __c390, 2)),
           SuccessfulNodeLogicalIds: S.optional(__S(387, __c12, 3)),
           FailedNodeLogicalIds: S.optional(__S(3809, __c119, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "MoveClusterNodesResponse" });
   }
 }
-function __c390(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40209,10 +40335,10 @@ function __c390(j: number): any {
           CompilationJobName: S.optional(S.String),
           RoleArn: S.optional(S.String),
           ModelPackageVersionArn: S.optional(S.String),
-          InputConfig: S.optional(__S(12512, __c391, 0)),
-          OutputConfig: S.optional(__S(12514, __c391, 2)),
+          InputConfig: S.optional(__S(12544, __c392, 0)),
+          OutputConfig: S.optional(__S(12546, __c392, 2)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateCompilationJobRequest" });
@@ -40222,7 +40348,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "CreateCompilationJobResponse" });
   }
 }
-function __c391(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40246,14 +40372,14 @@ function __c391(j: number): any {
         S.Struct({
           S3OutputLocation: S.optional(S.String),
           TargetDevice: S.optional(S.String),
-          TargetPlatform: S.optional(__S(12513, __c391, 1)),
+          TargetPlatform: S.optional(__S(12545, __c392, 1)),
           CompilerOptions: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OutputConfig" });
   }
 }
-function __c392(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40263,7 +40389,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "PutEndpointPolicyRequest" });
   }
 }
-function __c393(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40274,7 +40400,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "PutModelPackageGroupPolicyInput" });
   }
 }
-function __c394(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40295,7 +40421,7 @@ function __c394(j: number): any {
           Direction: S.optional(S.String),
           IncludeEdges: S.optional(S.Boolean),
           IncludeSource: S.optional(S.Boolean),
-          Filters: S.optional(__S(12608, __c394, 0)),
+          Filters: S.optional(__S(12640, __c395, 0)),
           MaxDepth: S.optional(S.Number),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
@@ -40311,11 +40437,11 @@ function __c394(j: number): any {
           Arn: S.optional(S.String),
           Type: S.optional(S.String),
           LineageType: S.optional(S.String),
-          Source: S.optional(__S(12610, __c394, 2)),
+          Source: S.optional(__S(12642, __c395, 2)),
         }),
       ).annotate({ identifier: "Vertex" });
     case 4:
-      return S.Array(__S(12611, __c394, 3));
+      return S.Array(__S(12643, __c395, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -40325,30 +40451,30 @@ function __c394(j: number): any {
         }),
       ).annotate({ identifier: "Edge" });
     case 6:
-      return S.Array(__S(12613, __c394, 5));
+      return S.Array(__S(12645, __c395, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Vertices: S.optional(__S(12612, __c394, 4)),
-          Edges: S.optional(__S(12614, __c394, 6)),
+          Vertices: S.optional(__S(12644, __c395, 4)),
+          Edges: S.optional(__S(12646, __c395, 6)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "QueryLineageResponse" });
   }
 }
-function __c395(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DeviceFleetName: S.optional(S.String),
-          Devices: S.optional(__S(12673, __c396, 1)),
+          Devices: S.optional(__S(12705, __c397, 1)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RegisterDevicesRequest" });
   }
 }
-function __c396(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40359,10 +40485,10 @@ function __c396(j: number): any {
         }),
       ).annotate({ identifier: "Device" });
     case 1:
-      return S.Array(__S(12672, __c396, 0));
+      return S.Array(__S(12704, __c397, 0));
   }
 }
-function __c397(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40375,7 +40501,7 @@ function __c397(j: number): any {
       ).annotate({ identifier: "RemoveInferenceGatewayRequest" });
   }
 }
-function __c398(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Input: S.optional(S.String) })).annotate({
@@ -40384,8 +40510,8 @@ function __c398(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          UiTemplate: S.optional(__S(17024, __c532, 0)),
-          Task: S.optional(__S(12736, __c398, 0)),
+          UiTemplate: S.optional(__S(17088, __c534, 0)),
+          Task: S.optional(__S(12768, __c399, 0)),
           RoleArn: S.optional(S.String),
           HumanTaskUiArn: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -40395,29 +40521,29 @@ function __c398(j: number): any {
         S.Struct({ Code: S.optional(S.String), Message: S.optional(S.String) }),
       ).annotate({ identifier: "RenderingError" });
     case 3:
-      return S.Array(__S(12738, __c398, 2));
+      return S.Array(__S(12770, __c399, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           RenderedContent: S.optional(S.String),
-          Errors: S.optional(__S(12739, __c398, 3)),
+          Errors: S.optional(__S(12771, __c399, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "RenderUiTemplateResponse" });
   }
 }
-function __c399(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           PipelineExecutionArn: S.optional(S.String),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "RetryPipelineExecutionRequest" });
   }
 }
-function __c400(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40425,7 +40551,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "RetryPipelineExecutionResponse" });
   }
 }
-function __c401(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -40436,29 +40562,29 @@ function __c401(j: number): any {
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(12832, __c401, 0));
+      return S.Array(__S(12864, __c402, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           NestedPropertyName: S.optional(S.String),
-          Filters: S.optional(__S(12833, __c401, 1)),
+          Filters: S.optional(__S(12865, __c402, 1)),
         }),
       ).annotate({ identifier: "NestedFilters" });
     case 3:
-      return S.Array(__S(12834, __c401, 2));
+      return S.Array(__S(12866, __c402, 2));
     case 4:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<SearchExpression> => __S(12837, __c401, 5)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<SearchExpression> => __S(12869, __c402, 5)).annotate({
           identifier: "SearchExpression",
         }),
       );
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(12833, __c401, 1)),
-          NestedFilters: S.optional(__S(12835, __c401, 3)),
+          Filters: S.optional(__S(12865, __c402, 1)),
+          NestedFilters: S.optional(__S(12867, __c402, 3)),
           SubExpressions: S.optional(
-            S.suspend(() => __S(12836, __c401, 4)).annotate({ identifier: "SearchExpressionList" }),
+            S.suspend(() => __S(12868, __c402, 4)).annotate({ identifier: "SearchExpressionList" }),
           ),
           Operator: S.optional(S.String),
         }),
@@ -40467,7 +40593,7 @@ function __c401(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Resource: S.optional(S.String),
-          SearchExpression: S.optional(__S(12837, __c401, 5)),
+          SearchExpression: S.optional(__S(12869, __c402, 5)),
           SortBy: S.optional(S.String),
           SortOrder: S.optional(S.String),
           NextToken: S.optional(S.String),
@@ -40489,14 +40615,14 @@ function __c401(j: number): any {
           SecondaryStatus: S.optional(S.String),
           FailureReason: S.optional(S.String),
           HyperParameters: S.optional(__S(384, __c12, 0)),
-          AlgorithmSpecification: S.optional(__S(20034, __c626, 2)),
+          AlgorithmSpecification: S.optional(__S(20098, __c628, 2)),
           RoleArn: S.optional(S.String),
-          InputDataConfig: S.optional(__S(8072, __c252, 8)),
-          OutputDataConfig: S.optional(__S(8073, __c252, 9)),
-          ResourceConfig: S.optional(__S(8081, __c252, 17)),
+          InputDataConfig: S.optional(__S(8104, __c253, 8)),
+          OutputDataConfig: S.optional(__S(8105, __c253, 9)),
+          ResourceConfig: S.optional(__S(8113, __c253, 17)),
           WarmPoolStatus: S.optional(__S(6592, __c206, 0)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrainingStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TrainingEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40506,19 +40632,19 @@ function __c401(j: number): any {
           EnableNetworkIsolation: S.optional(S.Boolean),
           EnableInterContainerTrafficEncryption: S.optional(S.Boolean),
           EnableManagedSpotTraining: S.optional(S.Boolean),
-          CheckpointConfig: S.optional(__S(17184, __c537, 0)),
+          CheckpointConfig: S.optional(__S(17248, __c539, 0)),
           TrainingTimeInSeconds: S.optional(S.Number),
           BillableTimeInSeconds: S.optional(S.Number),
-          DebugHookConfig: S.optional(__S(20037, __c626, 5)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
-          DebugRuleConfigurations: S.optional(__S(20065, __c627, 1)),
-          TensorBoardOutputConfig: S.optional(__S(20038, __c626, 6)),
+          DebugHookConfig: S.optional(__S(20101, __c628, 5)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
+          DebugRuleConfigurations: S.optional(__S(20129, __c629, 1)),
+          TensorBoardOutputConfig: S.optional(__S(20102, __c628, 6)),
           DebugRuleEvaluationStatuses: S.optional(__S(6627, __c207, 3)),
           OutputModelPackageArn: S.optional(S.String),
-          ModelPackageConfig: S.optional(__S(20039, __c626, 7)),
-          ProfilerConfig: S.optional(__S(20066, __c627, 2)),
+          ModelPackageConfig: S.optional(__S(20103, __c628, 7)),
+          ProfilerConfig: S.optional(__S(20130, __c629, 2)),
           Environment: S.optional(__S(384, __c12, 0)),
-          RetryStrategy: S.optional(__S(17185, __c537, 1)),
+          RetryStrategy: S.optional(__S(17249, __c539, 1)),
           Tags: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "TrainingJob" });
@@ -40548,7 +40674,7 @@ function __c401(j: number): any {
         }),
       ).annotate({ identifier: "TrialComponentSimpleSummary" });
     case 10:
-      return S.Array(__S(12841, __c401, 9));
+      return S.Array(__S(12873, __c402, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -40563,22 +40689,22 @@ function __c401(j: number): any {
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
-          TrialComponentSummaries: S.optional(__S(12842, __c401, 10)),
+          TrialComponentSummaries: S.optional(__S(12874, __c402, 10)),
         }),
       ).annotate({ identifier: "Trial" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ProcessingInputs: S.optional(__S(19653, __c614, 5)),
-          ProcessingOutputConfig: S.optional(__S(19657, __c614, 9)),
+          ProcessingInputs: S.optional(__S(19717, __c616, 5)),
+          ProcessingOutputConfig: S.optional(__S(19721, __c616, 9)),
           ProcessingJobName: S.optional(S.String),
-          ProcessingResources: S.optional(__S(19660, __c614, 12)),
+          ProcessingResources: S.optional(__S(19724, __c616, 12)),
           StoppingCondition: S.optional(__S(405, __c12, 21)),
-          AppSpecification: S.optional(__S(19661, __c614, 13)),
+          AppSpecification: S.optional(__S(19725, __c616, 13)),
           Environment: S.optional(__S(384, __c12, 0)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
           RoleArn: S.optional(S.String),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
           ProcessingJobArn: S.optional(S.String),
           ProcessingJobStatus: S.optional(S.String),
           ExitMessage: S.optional(S.String),
@@ -40602,21 +40728,21 @@ function __c401(j: number): any {
           FailureReason: S.optional(S.String),
           ModelName: S.optional(S.String),
           MaxConcurrentTransforms: S.optional(S.Number),
-          ModelClientConfig: S.optional(__S(20288, __c634, 0)),
+          ModelClientConfig: S.optional(__S(20352, __c636, 0)),
           MaxPayloadInMB: S.optional(S.Number),
           BatchStrategy: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          TransformInput: S.optional(__S(8128, __c254, 0)),
-          TransformOutput: S.optional(__S(8129, __c254, 1)),
-          DataCaptureConfig: S.optional(__S(20289, __c634, 1)),
-          TransformResources: S.optional(__S(8130, __c254, 2)),
+          TransformInput: S.optional(__S(8160, __c255, 0)),
+          TransformOutput: S.optional(__S(8161, __c255, 1)),
+          DataCaptureConfig: S.optional(__S(20353, __c636, 1)),
+          TransformResources: S.optional(__S(8162, __c255, 2)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TransformStartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TransformEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LabelingJobArn: S.optional(S.String),
           AutoMLJobArn: S.optional(S.String),
-          DataProcessing: S.optional(__S(20290, __c634, 2)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          DataProcessing: S.optional(__S(20354, __c636, 2)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "TransformJob" });
@@ -40624,9 +40750,9 @@ function __c401(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SourceArn: S.optional(S.String),
-          TrainingJob: S.optional(__S(12839, __c401, 7)),
-          ProcessingJob: S.optional(__S(12844, __c401, 12)),
-          TransformJob: S.optional(__S(12845, __c401, 13)),
+          TrainingJob: S.optional(__S(12871, __c402, 7)),
+          ProcessingJob: S.optional(__S(12876, __c402, 12)),
+          TransformJob: S.optional(__S(12877, __c402, 13)),
         }),
       ).annotate({ identifier: "TrialComponentSourceDetail" });
     case 15:
@@ -40634,7 +40760,7 @@ function __c401(j: number): any {
         S.Struct({ TrialName: S.optional(S.String), ExperimentName: S.optional(S.String) }),
       ).annotate({ identifier: "Parent" });
     case 16:
-      return S.Array(__S(12847, __c401, 15));
+      return S.Array(__S(12879, __c402, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -40642,22 +40768,22 @@ function __c401(j: number): any {
           DisplayName: S.optional(S.String),
           TrialComponentArn: S.optional(S.String),
           Source: S.optional(__S(4160, __c130, 0)),
-          Status: S.optional(__S(20448, __c639, 0)),
+          Status: S.optional(__S(20512, __c641, 0)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          Parameters: S.optional(__S(20481, __c640, 1)),
-          InputArtifacts: S.optional(__S(20483, __c640, 3)),
-          OutputArtifacts: S.optional(__S(20483, __c640, 3)),
-          Metrics: S.optional(__S(6913, __c216, 1)),
+          Parameters: S.optional(__S(20545, __c642, 1)),
+          InputArtifacts: S.optional(__S(20547, __c642, 3)),
+          OutputArtifacts: S.optional(__S(20547, __c642, 3)),
+          Metrics: S.optional(__S(6945, __c217, 1)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
-          SourceDetail: S.optional(__S(12846, __c401, 14)),
+          SourceDetail: S.optional(__S(12878, __c402, 14)),
           LineageGroupArn: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          Parents: S.optional(__S(12848, __c401, 16)),
+          Parents: S.optional(__S(12880, __c402, 16)),
           RunName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrialComponent" });
@@ -40672,29 +40798,29 @@ function __c401(j: number): any {
           ModelPackageDescription: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
-          SourceAlgorithmSpecification: S.optional(__S(18693, __c584, 5)),
-          ValidationSpecification: S.optional(__S(18690, __c584, 2)),
+          SourceAlgorithmSpecification: S.optional(__S(18757, __c586, 5)),
+          ValidationSpecification: S.optional(__S(18754, __c586, 2)),
           ModelPackageStatus: S.optional(S.String),
           ModelPackageStatusDetails: S.optional(__S(2946, __c92, 2)),
           CertifyForMarketplace: S.optional(S.Boolean),
           ModelApprovalStatus: S.optional(S.String),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
-          ModelMetrics: S.optional(__S(18698, __c584, 10)),
+          ModelMetrics: S.optional(__S(18762, __c586, 10)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
           ApprovalDescription: S.optional(S.String),
           Domain: S.optional(S.String),
           Task: S.optional(S.String),
           SamplePayloadUrl: S.optional(S.String),
-          AdditionalInferenceSpecifications: S.optional(__S(18721, __c585, 1)),
+          AdditionalInferenceSpecifications: S.optional(__S(18785, __c587, 1)),
           SourceUri: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
-          ModelCard: S.optional(__S(18722, __c585, 2)),
-          ModelLifeCycle: S.optional(__S(18656, __c583, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
+          ModelCard: S.optional(__S(18786, __c587, 2)),
+          ModelLifeCycle: S.optional(__S(18720, __c585, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
           CustomerMetadataProperties: S.optional(__S(384, __c12, 0)),
-          DriftCheckBaselines: S.optional(__S(18701, __c584, 13)),
+          DriftCheckBaselines: S.optional(__S(18765, __c586, 13)),
           SkipModelValidation: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelPackage" });
@@ -40724,7 +40850,7 @@ function __c401(j: number): any {
           LastRunTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "Pipeline" });
@@ -40742,9 +40868,9 @@ function __c401(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedBy: S.optional(__S(2785, __c87, 1)),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           SelectiveExecutionConfig: S.optional(__S(6114, __c191, 2)),
-          PipelineParameters: S.optional(__S(11553, __c361, 1)),
+          PipelineParameters: S.optional(__S(11585, __c362, 1)),
           PipelineVersionId: S.optional(S.Number),
           PipelineVersionDisplayName: S.optional(S.String),
         }),
@@ -40773,11 +40899,11 @@ function __c401(j: number): any {
           FeatureGroupName: S.optional(S.String),
           RecordIdentifierFeatureName: S.optional(S.String),
           EventTimeFeatureName: S.optional(S.String),
-          FeatureDefinitions: S.optional(__S(16515, __c516, 3)),
+          FeatureDefinitions: S.optional(__S(16579, __c518, 3)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          OnlineStoreConfig: S.optional(__S(16480, __c515, 0)),
-          OfflineStoreConfig: S.optional(__S(16483, __c515, 3)),
+          OnlineStoreConfig: S.optional(__S(16544, __c517, 0)),
+          OfflineStoreConfig: S.optional(__S(16547, __c517, 3)),
           RoleArn: S.optional(S.String),
           FeatureGroupStatus: S.optional(S.String),
           OfflineStoreStatus: S.optional(__S(4384, __c137, 0)),
@@ -40807,7 +40933,7 @@ function __c401(j: number): any {
           ProjectName: S.optional(S.String),
           ProjectId: S.optional(S.String),
           ProjectDescription: S.optional(S.String),
-          ServiceCatalogProvisioningDetails: S.optional(__S(19744, __c617, 0)),
+          ServiceCatalogProvisioningDetails: S.optional(__S(19808, __c619, 0)),
           ServiceCatalogProvisionedProductDetails: S.optional(__S(6208, __c194, 0)),
           ProjectStatus: S.optional(S.String),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
@@ -40825,9 +40951,9 @@ function __c401(j: number): any {
         S.Struct({
           HyperParameterTuningJobName: S.optional(S.String),
           HyperParameterTuningJobArn: S.optional(S.String),
-          HyperParameterTuningJobConfig: S.optional(__S(17132, __c535, 12)),
-          TrainingJobDefinition: S.optional(__S(17137, __c535, 17)),
-          TrainingJobDefinitions: S.optional(__S(17138, __c535, 18)),
+          HyperParameterTuningJobConfig: S.optional(__S(17196, __c537, 12)),
+          TrainingJobDefinition: S.optional(__S(17201, __c537, 17)),
+          TrainingJobDefinitions: S.optional(__S(17202, __c537, 18)),
           HyperParameterTuningJobStatus: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           HyperParameterTuningEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40836,7 +40962,7 @@ function __c401(j: number): any {
           ObjectiveStatusCounters: S.optional(__S(4705, __c147, 1)),
           BestTrainingJob: S.optional(__S(4737, __c148, 1)),
           OverallBestTrainingJob: S.optional(__S(4737, __c148, 1)),
-          WarmStartConfig: S.optional(__S(17141, __c535, 21)),
+          WarmStartConfig: S.optional(__S(17205, __c537, 21)),
           FailureReason: S.optional(S.String),
           TuningJobCompletionDetails: S.optional(__S(4768, __c149, 0)),
           ConsumedResources: S.optional(__S(4769, __c149, 1)),
@@ -40851,7 +40977,7 @@ function __c401(j: number): any {
           ModelCardVersion: S.optional(S.Number),
           Content: S.optional(SensitiveString),
           ModelCardStatus: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40866,9 +40992,9 @@ function __c401(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ModelName: S.optional(S.String),
-          PrimaryContainer: S.optional(__S(18339, __c573, 3)),
-          Containers: S.optional(__S(18340, __c573, 4)),
-          InferenceExecutionConfig: S.optional(__S(17152, __c536, 0)),
+          PrimaryContainer: S.optional(__S(18403, __c575, 3)),
+          Containers: S.optional(__S(18404, __c575, 4)),
+          InferenceExecutionConfig: S.optional(__S(17216, __c538, 0)),
           ExecutionRoleArn: S.optional(S.String),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40890,13 +41016,13 @@ function __c401(j: number): any {
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           MonitoringScheduleConfig: S.optional(__S(417, __c13, 1)),
           EndpointName: S.optional(S.String),
-          MonitoringAlertSummaries: S.optional(__S(11203, __c350, 3)),
+          MonitoringAlertSummaries: S.optional(__S(11235, __c351, 3)),
           LastMonitoringExecutionSummary: S.optional(__S(430, __c13, 14)),
           BatchTransformInput: S.optional(__S(396, __c12, 12)),
         }),
       ).annotate({ identifier: "ModelDashboardMonitoringSchedule" });
     case 30:
-      return S.Array(__S(12861, __c401, 29));
+      return S.Array(__S(12893, __c402, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
@@ -40904,7 +41030,7 @@ function __c401(j: number): any {
           ModelCardName: S.optional(S.String),
           ModelCardVersion: S.optional(S.Number),
           ModelCardStatus: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedBy: S.optional(__S(2785, __c87, 1)),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -40916,16 +41042,16 @@ function __c401(j: number): any {
       ).annotate({ identifier: "ModelDashboardModelCard" });
   }
 }
-function __c402(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Model: S.optional(__S(12860, __c401, 28)),
-          Endpoints: S.optional(__S(9473, __c296, 1)),
-          LastBatchTransformJob: S.optional(__S(12845, __c401, 13)),
-          MonitoringSchedules: S.optional(__S(12862, __c401, 30)),
-          ModelCard: S.optional(__S(12863, __c401, 31)),
+          Model: S.optional(__S(12892, __c402, 28)),
+          Endpoints: S.optional(__S(9505, __c297, 1)),
+          LastBatchTransformJob: S.optional(__S(12877, __c402, 13)),
+          MonitoringSchedules: S.optional(__S(12894, __c402, 30)),
+          ModelCard: S.optional(__S(12895, __c402, 31)),
         }),
       ).annotate({ identifier: "ModelDashboardModel" });
     case 1:
@@ -40978,28 +41104,28 @@ function __c402(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TrainingJob: S.optional(__S(12839, __c401, 7)),
-          Experiment: S.optional(__S(12840, __c401, 8)),
-          Trial: S.optional(__S(12843, __c401, 11)),
-          TrialComponent: S.optional(__S(12849, __c401, 17)),
+          TrainingJob: S.optional(__S(12871, __c402, 7)),
+          Experiment: S.optional(__S(12872, __c402, 8)),
+          Trial: S.optional(__S(12875, __c402, 11)),
+          TrialComponent: S.optional(__S(12881, __c402, 17)),
           Endpoint: S.optional(Endpoint),
-          ModelPackage: S.optional(__S(12850, __c401, 18)),
-          ModelPackageGroup: S.optional(__S(12851, __c401, 19)),
-          Pipeline: S.optional(__S(12852, __c401, 20)),
-          PipelineExecution: S.optional(__S(12853, __c401, 21)),
-          PipelineVersion: S.optional(__S(12854, __c401, 22)),
-          FeatureGroup: S.optional(__S(12855, __c401, 23)),
-          FeatureMetadata: S.optional(__S(12856, __c401, 24)),
-          Project: S.optional(__S(12857, __c401, 25)),
-          HyperParameterTuningJob: S.optional(__S(12858, __c401, 26)),
-          ModelCard: S.optional(__S(12859, __c401, 27)),
-          Model: S.optional(__S(12864, __c402, 0)),
-          Job: S.optional(__S(12865, __c402, 1)),
-          HubContent: S.optional(__S(12866, __c402, 2)),
+          ModelPackage: S.optional(__S(12882, __c402, 18)),
+          ModelPackageGroup: S.optional(__S(12883, __c402, 19)),
+          Pipeline: S.optional(__S(12884, __c402, 20)),
+          PipelineExecution: S.optional(__S(12885, __c402, 21)),
+          PipelineVersion: S.optional(__S(12886, __c402, 22)),
+          FeatureGroup: S.optional(__S(12887, __c402, 23)),
+          FeatureMetadata: S.optional(__S(12888, __c402, 24)),
+          Project: S.optional(__S(12889, __c402, 25)),
+          HyperParameterTuningJob: S.optional(__S(12890, __c402, 26)),
+          ModelCard: S.optional(__S(12891, __c402, 27)),
+          Model: S.optional(__S(12896, __c403, 0)),
+          Job: S.optional(__S(12897, __c403, 1)),
+          HubContent: S.optional(__S(12898, __c403, 2)),
         }),
       ).annotate({ identifier: "SearchRecord" });
     case 4:
-      return S.Array(__S(12867, __c402, 3));
+      return S.Array(__S(12899, __c403, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({ Value: S.optional(S.Number), Relation: S.optional(S.String) }),
@@ -41007,14 +41133,14 @@ function __c402(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Results: S.optional(__S(12868, __c402, 4)),
+          Results: S.optional(__S(12900, __c403, 4)),
           NextToken: S.optional(S.String),
-          TotalHits: S.optional(__S(12869, __c402, 5)),
+          TotalHits: S.optional(__S(12901, __c403, 5)),
         }).pipe(ns),
       ).annotate({ identifier: "SearchResponse" });
   }
 }
-function __c403(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41039,6 +41165,7 @@ function __c403(j: number): any {
           InstanceType: S.optional(S.String),
           InstanceCount: S.optional(S.Number),
           AvailabilityZone: S.optional(S.String),
+          AvailabilityZoneId: S.optional(S.String),
           DurationHours: S.optional(S.Number),
           DurationMinutes: S.optional(S.Number),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -41048,23 +41175,24 @@ function __c403(j: number): any {
         }),
       ).annotate({ identifier: "ReservedCapacityOffering" });
     case 2:
-      return S.Array(__S(12897, __c403, 1));
+      return S.Array(__S(12929, __c404, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TrainingPlanOfferingId: S.optional(S.String),
           TargetResources: S.optional(__S(3264, __c102, 0)),
+          EligibleResources: S.optional(__S(3264, __c102, 0)),
           RequestedStartTimeAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RequestedEndTimeBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DurationHours: S.optional(S.Number),
           DurationMinutes: S.optional(S.Number),
           UpfrontFee: S.optional(S.String),
           CurrencyCode: S.optional(S.String),
-          ReservedCapacityOfferings: S.optional(__S(12898, __c403, 2)),
+          ReservedCapacityOfferings: S.optional(__S(12930, __c404, 2)),
         }),
       ).annotate({ identifier: "TrainingPlanOffering" });
     case 4:
-      return S.Array(__S(12899, __c403, 3));
+      return S.Array(__S(12931, __c404, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -41078,17 +41206,17 @@ function __c403(j: number): any {
         }),
       ).annotate({ identifier: "TrainingPlanExtensionOffering" });
     case 6:
-      return S.Array(__S(12901, __c403, 5));
+      return S.Array(__S(12933, __c404, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          TrainingPlanOfferings: S.optional(__S(12900, __c403, 4)),
-          TrainingPlanExtensionOfferings: S.optional(__S(12902, __c403, 6)),
+          TrainingPlanOfferings: S.optional(__S(12932, __c404, 4)),
+          TrainingPlanExtensionOfferings: S.optional(__S(12934, __c404, 6)),
         }).pipe(ns),
       ).annotate({ identifier: "SearchTrainingPlanOfferingsResponse" });
   }
 }
-function __c404(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41100,7 +41228,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "SendPipelineExecutionStepFailureRequest" });
   }
 }
-function __c405(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41108,8 +41236,8 @@ function __c405(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           ClusterArn: S.optional(S.String),
-          ComputeQuotaConfig: S.optional(__S(12996, __c406, 4)),
-          ComputeQuotaTarget: S.optional(__S(12997, __c406, 5)),
+          ComputeQuotaConfig: S.optional(__S(13028, __c407, 4)),
+          ComputeQuotaTarget: S.optional(__S(13029, __c407, 5)),
           ActivationState: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -41123,7 +41251,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "CreateComputeQuotaResponse" });
   }
 }
-function __c406(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41137,24 +41265,24 @@ function __c406(j: number): any {
           Accelerators: S.optional(S.Number),
           VCpu: S.optional(S.Number),
           MemoryInGiB: S.optional(S.Number),
-          AcceleratorPartition: S.optional(__S(12992, __c406, 0)),
+          AcceleratorPartition: S.optional(__S(13024, __c407, 0)),
         }),
       ).annotate({ identifier: "ComputeQuotaResourceConfig" });
     case 2:
-      return S.Array(__S(12993, __c406, 1));
+      return S.Array(__S(13025, __c407, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Strategy: S.optional(S.String),
           BorrowLimit: S.optional(S.Number),
-          AbsoluteBorrowLimits: S.optional(__S(12994, __c406, 2)),
+          AbsoluteBorrowLimits: S.optional(__S(13026, __c407, 2)),
         }),
       ).annotate({ identifier: "ResourceSharingConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ComputeQuotaResources: S.optional(__S(12994, __c406, 2)),
-          ResourceSharingConfig: S.optional(__S(12995, __c406, 3)),
+          ComputeQuotaResources: S.optional(__S(13026, __c407, 2)),
+          ResourceSharingConfig: S.optional(__S(13027, __c407, 3)),
           PreemptTeamTasks: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputeQuotaConfig" });
@@ -41164,19 +41292,19 @@ function __c406(j: number): any {
       ).annotate({ identifier: "ComputeQuotaTarget" });
   }
 }
-function __c407(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CallbackToken: S.optional(S.String),
-          OutputParameters: S.optional(__S(11553, __c361, 1)),
+          OutputParameters: S.optional(__S(11585, __c362, 1)),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SendPipelineExecutionStepSuccessRequest" });
   }
 }
-function __c408(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41191,7 +41319,7 @@ function __c408(j: number): any {
       });
   }
 }
-function __c409(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41202,7 +41330,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "StartEdgeDeploymentStageRequest" });
   }
 }
-function __c410(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41212,7 +41340,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "StartInferenceExperimentRequest" });
   }
 }
-function __c411(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41222,7 +41350,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "StartMlflowTrackingServerRequest" });
   }
 }
-function __c412(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41232,7 +41360,7 @@ function __c412(j: number): any {
       ).annotate({ identifier: "StartMonitoringScheduleRequest" });
   }
 }
-function __c413(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41242,17 +41370,17 @@ function __c413(j: number): any {
       ).annotate({ identifier: "StartNotebookInstanceInput" });
   }
 }
-function __c414(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           PipelineName: S.optional(S.String),
           PipelineExecutionDisplayName: S.optional(S.String),
-          PipelineParameters: S.optional(__S(11553, __c361, 1)),
+          PipelineParameters: S.optional(__S(11585, __c362, 1)),
           PipelineExecutionDescription: S.optional(S.String),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           SelectiveExecutionConfig: S.optional(__S(6114, __c191, 2)),
           PipelineVersionId: S.optional(S.Number),
           MlflowExperimentName: S.optional(S.String),
@@ -41262,7 +41390,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "StartPipelineExecutionRequest" });
   }
 }
-function __c415(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41280,7 +41408,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "StartSessionResponse" });
   }
 }
-function __c416(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41290,7 +41418,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "StopAIBenchmarkJobRequest" });
   }
 }
-function __c417(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41305,7 +41433,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "CreateContextRequest" });
   }
 }
-function __c418(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ContextArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -41313,7 +41441,7 @@ function __c418(j: number): any {
       });
   }
 }
-function __c419(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41323,7 +41451,7 @@ function __c419(j: number): any {
       ).annotate({ identifier: "StopAIRecommendationJobRequest" });
   }
 }
-function __c420(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41333,7 +41461,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "StopAutoMLJobRequest" });
   }
 }
-function __c421(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41343,7 +41471,7 @@ function __c421(j: number): any {
       ).annotate({ identifier: "StopCompilationJobRequest" });
   }
 }
-function __c422(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41354,7 +41482,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "StopEdgeDeploymentStageRequest" });
   }
 }
-function __c423(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41364,7 +41492,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "StopEdgePackagingJobRequest" });
   }
 }
-function __c424(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41374,21 +41502,21 @@ function __c424(j: number): any {
       ).annotate({ identifier: "StopHyperParameterTuningJobRequest" });
   }
 }
-function __c425(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          ModelVariantActions: S.optional(__S(10336, __c323, 0)),
-          DesiredModelVariants: S.optional(__S(17665, __c552, 1)),
+          ModelVariantActions: S.optional(__S(10368, __c324, 0)),
+          DesiredModelVariants: S.optional(__S(17729, __c554, 1)),
           DesiredState: S.optional(S.String),
           Reason: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "StopInferenceExperimentRequest" });
   }
 }
-function __c426(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41398,7 +41526,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "StopInferenceRecommendationsJobRequest" });
   }
 }
-function __c427(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41408,7 +41536,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "StopJobRequest" });
   }
 }
-function __c428(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41418,14 +41546,14 @@ function __c428(j: number): any {
       ).annotate({ identifier: "StopLabelingJobRequest" });
   }
 }
-function __c429(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           JobDefinitionName: S.optional(S.String),
           DataQualityBaselineConfig: S.optional(__S(391, __c12, 7)),
-          DataQualityAppSpecification: S.optional(__S(13760, __c430, 0)),
+          DataQualityAppSpecification: S.optional(__S(13792, __c431, 0)),
           DataQualityJobInput: S.optional(__S(397, __c12, 13)),
           DataQualityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
@@ -41437,7 +41565,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "CreateDataQualityJobDefinitionRequest" });
   }
 }
-function __c430(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41452,7 +41580,7 @@ function __c430(j: number): any {
       ).annotate({ identifier: "DataQualityAppSpecification" });
   }
 }
-function __c431(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41460,7 +41588,7 @@ function __c431(j: number): any {
       ).annotate({ identifier: "CreateDataQualityJobDefinitionResponse" });
   }
 }
-function __c432(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41470,7 +41598,7 @@ function __c432(j: number): any {
       ).annotate({ identifier: "StopMlflowTrackingServerRequest" });
   }
 }
-function __c433(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41480,7 +41608,7 @@ function __c433(j: number): any {
       ).annotate({ identifier: "StopMonitoringScheduleRequest" });
   }
 }
-function __c434(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41490,7 +41618,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "StopNotebookInstanceInput" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41500,7 +41628,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "StopOptimizationJobRequest" });
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41511,7 +41639,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "StopPipelineExecutionRequest" });
   }
 }
-function __c437(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41521,7 +41649,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "StopProcessingJobRequest" });
   }
 }
-function __c438(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41531,7 +41659,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "StopTrainingJobRequest" });
   }
 }
-function __c439(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41541,7 +41669,7 @@ function __c439(j: number): any {
       ).annotate({ identifier: "StopTrainingSessionRequest" });
   }
 }
-function __c440(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41551,7 +41679,7 @@ function __c440(j: number): any {
       ).annotate({ identifier: "StopTransformJobRequest" });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41565,7 +41693,7 @@ function __c441(j: number): any {
       ).annotate({ identifier: "UpdateActionRequest" });
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41573,14 +41701,14 @@ function __c442(j: number): any {
           DeviceFleetName: S.optional(S.String),
           RoleArn: S.optional(S.String),
           Description: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
           EnableIotRoleAlias: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDeviceFleetRequest" });
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
@@ -41588,7 +41716,7 @@ function __c443(j: number): any {
       });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41601,20 +41729,20 @@ function __c444(j: number): any {
       ).annotate({ identifier: "EdgeOutputConfig" });
   }
 }
-function __c445(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AppImageConfigName: S.optional(S.String),
-          KernelGatewayImageConfig: S.optional(__S(8899, __c278, 3)),
-          JupyterLabAppImageConfig: S.optional(__S(8901, __c278, 5)),
-          CodeEditorAppImageConfig: S.optional(__S(8901, __c278, 5)),
+          KernelGatewayImageConfig: S.optional(__S(8931, __c279, 3)),
+          JupyterLabAppImageConfig: S.optional(__S(8933, __c279, 5)),
+          CodeEditorAppImageConfig: S.optional(__S(8933, __c279, 5)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateAppImageConfigRequest" });
   }
 }
-function __c446(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41627,27 +41755,27 @@ function __c446(j: number): any {
       ).annotate({ identifier: "UpdateArtifactRequest" });
   }
 }
-function __c447(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterName: S.optional(S.String),
-          InstanceGroups: S.optional(__S(10852, __c339, 4)),
-          RestrictedInstanceGroups: S.optional(__S(10855, __c339, 7)),
-          RestrictedInstanceGroupsConfig: S.optional(__S(10857, __c339, 9)),
-          TieredStorageConfig: S.optional(__S(10794, __c337, 10)),
+          InstanceGroups: S.optional(__S(10884, __c340, 4)),
+          RestrictedInstanceGroups: S.optional(__S(10887, __c340, 7)),
+          RestrictedInstanceGroupsConfig: S.optional(__S(10889, __c340, 9)),
+          TieredStorageConfig: S.optional(__S(10826, __c338, 10)),
           NodeRecovery: S.optional(S.String),
           InstanceGroupsToDelete: S.optional(__S(387, __c12, 3)),
           NodeProvisioningMode: S.optional(S.String),
           ClusterRole: S.optional(S.String),
-          AutoScaling: S.optional(__S(10858, __c339, 10)),
-          Orchestrator: S.optional(__S(10793, __c337, 9)),
+          AutoScaling: S.optional(__S(10890, __c340, 10)),
+          Orchestrator: S.optional(__S(10825, __c338, 9)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateClusterRequest" });
   }
 }
-function __c448(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41661,14 +41789,14 @@ function __c448(j: number): any {
       ).annotate({ identifier: "UpdateClusterExtensionRequest" });
   }
 }
-function __c449(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClusterSchedulerConfigId: S.optional(S.String),
           TargetVersion: S.optional(S.Number),
-          SchedulerConfig: S.optional(__S(11714, __c366, 2)),
+          SchedulerConfig: S.optional(__S(11746, __c367, 2)),
           Description: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateClusterSchedulerConfigRequest" });
@@ -41681,7 +41809,7 @@ function __c449(j: number): any {
       ).annotate({ identifier: "UpdateClusterSchedulerConfigResponse" });
   }
 }
-function __c450(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41691,19 +41819,19 @@ function __c450(j: number): any {
         }),
       ).annotate({ identifier: "UpdateClusterSoftwareInstanceGroupSpecification" });
     case 1:
-      return S.Array(__S(14400, __c450, 0));
+      return S.Array(__S(14432, __c451, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterName: S.optional(S.String),
-          InstanceGroups: S.optional(__S(14401, __c450, 1)),
-          DeploymentConfig: S.optional(__S(10817, __c338, 1)),
+          InstanceGroups: S.optional(__S(14433, __c451, 1)),
+          DeploymentConfig: S.optional(__S(10849, __c339, 1)),
           ImageId: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateClusterSoftwareRequest" });
   }
 }
-function __c451(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ SecretArn: S.optional(S.String) })).annotate({
@@ -41713,20 +41841,20 @@ function __c451(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CodeRepositoryName: S.optional(S.String),
-          GitConfig: S.optional(__S(14432, __c451, 0)),
+          GitConfig: S.optional(__S(14464, __c452, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateCodeRepositoryInput" });
   }
 }
-function __c452(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ComputeQuotaId: S.optional(S.String),
           TargetVersion: S.optional(S.Number),
-          ComputeQuotaConfig: S.optional(__S(12996, __c406, 4)),
-          ComputeQuotaTarget: S.optional(__S(12997, __c406, 5)),
+          ComputeQuotaConfig: S.optional(__S(13028, __c407, 4)),
+          ComputeQuotaTarget: S.optional(__S(13029, __c407, 5)),
           ActivationState: S.optional(S.String),
           Description: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -41740,7 +41868,7 @@ function __c452(j: number): any {
       ).annotate({ identifier: "UpdateComputeQuotaResponse" });
   }
 }
-function __c453(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41753,7 +41881,7 @@ function __c453(j: number): any {
       ).annotate({ identifier: "UpdateContextRequest" });
   }
 }
-function __c454(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41761,21 +41889,21 @@ function __c454(j: number): any {
           DeviceFleetName: S.optional(S.String),
           RoleArn: S.optional(S.String),
           Description: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           EnableIotRoleAlias: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDeviceFleetRequest" });
   }
 }
-function __c455(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DomainName: S.optional(S.String),
           AuthMode: S.optional(S.String),
-          DefaultUserSettings: S.optional(__S(14716, __c459, 28)),
-          DomainSettings: S.optional(__S(14593, __c456, 1)),
+          DefaultUserSettings: S.optional(__S(14748, __c460, 28)),
+          DomainSettings: S.optional(__S(14625, __c457, 1)),
           SubnetIds: S.optional(__S(387, __c12, 3)),
           VpcId: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
@@ -41785,7 +41913,7 @@ function __c455(j: number): any {
           AppSecurityGroupManagement: S.optional(S.String),
           HomeEfsFileSystemCreation: S.optional(S.String),
           TagPropagation: S.optional(S.String),
-          DefaultSpaceSettings: S.optional(__S(14627, __c457, 3)),
+          DefaultSpaceSettings: S.optional(__S(14659, __c458, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDomainRequest" });
     case 1:
@@ -41798,7 +41926,7 @@ function __c455(j: number): any {
       ).annotate({ identifier: "CreateDomainResponse" });
   }
 }
-function __c456(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41806,25 +41934,25 @@ function __c456(j: number): any {
           DomainExecutionRoleArn: S.optional(S.String),
           RStudioConnectUrl: S.optional(S.String),
           RStudioPackageManagerUrl: S.optional(S.String),
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "RStudioServerProDomainSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           SecurityGroupIds: S.optional(__S(387, __c12, 3)),
-          RStudioServerProDomainSettings: S.optional(__S(14592, __c456, 0)),
+          RStudioServerProDomainSettings: S.optional(__S(14624, __c457, 0)),
           ExecutionRoleIdentityConfig: S.optional(S.String),
-          TrustedIdentityPropagationSettings: S.optional(__S(14697, __c459, 9)),
-          DockerSettings: S.optional(__S(14624, __c457, 0)),
-          AmazonQSettings: S.optional(__S(14625, __c457, 1)),
-          UnifiedStudioSettings: S.optional(__S(14626, __c457, 2)),
+          TrustedIdentityPropagationSettings: S.optional(__S(14729, __c460, 9)),
+          DockerSettings: S.optional(__S(14656, __c458, 0)),
+          AmazonQSettings: S.optional(__S(14657, __c458, 1)),
+          UnifiedStudioSettings: S.optional(__S(14658, __c458, 2)),
           IpAddressType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainSettings" });
   }
 }
-function __c457(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41856,30 +41984,30 @@ function __c457(j: number): any {
         S.Struct({
           ExecutionRole: S.optional(S.String),
           SecurityGroups: S.optional(__S(387, __c12, 3)),
-          JupyterServerAppSettings: S.optional(__S(14658, __c458, 2)),
-          KernelGatewayAppSettings: S.optional(__S(14661, __c458, 5)),
-          JupyterLabAppSettings: S.optional(__S(14705, __c459, 17)),
-          SpaceStorageSettings: S.optional(__S(14707, __c459, 19)),
-          CustomPosixUserConfig: S.optional(__S(14708, __c459, 20)),
-          CustomFileSystemConfigs: S.optional(__S(14712, __c459, 24)),
+          JupyterServerAppSettings: S.optional(__S(14690, __c459, 2)),
+          KernelGatewayAppSettings: S.optional(__S(14693, __c459, 5)),
+          JupyterLabAppSettings: S.optional(__S(14737, __c460, 17)),
+          SpaceStorageSettings: S.optional(__S(14739, __c460, 19)),
+          CustomPosixUserConfig: S.optional(__S(14740, __c460, 20)),
+          CustomFileSystemConfigs: S.optional(__S(14744, __c460, 24)),
         }),
       ).annotate({ identifier: "DefaultSpaceSettings" });
   }
 }
-function __c458(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ RepositoryUrl: S.optional(S.String) })).annotate({
         identifier: "CodeRepository",
       });
     case 1:
-      return S.Array(__S(14656, __c458, 0));
+      return S.Array(__S(14688, __c459, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
           LifecycleConfigArns: S.optional(__S(387, __c12, 3)),
-          CodeRepositories: S.optional(__S(14657, __c458, 1)),
+          CodeRepositories: S.optional(__S(14689, __c459, 1)),
         }),
       ).annotate({ identifier: "JupyterServerAppSettings" });
     case 3:
@@ -41891,18 +42019,18 @@ function __c458(j: number): any {
         }),
       ).annotate({ identifier: "CustomImage" });
     case 4:
-      return S.Array(__S(14659, __c458, 3));
+      return S.Array(__S(14691, __c459, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          CustomImages: S.optional(__S(14660, __c458, 4)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          CustomImages: S.optional(__S(14692, __c459, 4)),
           LifecycleConfigArns: S.optional(__S(387, __c12, 3)),
         }),
       ).annotate({ identifier: "KernelGatewayAppSettings" });
   }
 }
-function __c459(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -41914,7 +42042,7 @@ function __c459(j: number): any {
       ).annotate({ identifier: "SharingSettings" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ DefaultResourceSpec: S.optional(__S(8512, __c266, 0)) }),
+        S.Struct({ DefaultResourceSpec: S.optional(__S(8544, __c267, 0)) }),
       ).annotate({ identifier: "TensorBoardAppSettings" });
     case 2:
       return S.suspend(() =>
@@ -41923,8 +42051,8 @@ function __c459(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          CustomImages: S.optional(__S(14660, __c458, 4)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          CustomImages: S.optional(__S(14692, __c459, 4)),
         }),
       ).annotate({ identifier: "RSessionAppSettings" });
     case 4:
@@ -41951,7 +42079,7 @@ function __c459(j: number): any {
         }),
       ).annotate({ identifier: "IdentityProviderOAuthSetting" });
     case 8:
-      return S.Array(__S(14695, __c459, 7));
+      return S.Array(__S(14727, __c460, 7));
     case 9:
       return S.suspend(() => S.Struct({ Status: S.optional(S.String) })).annotate({
         identifier: "DirectDeploySettings",
@@ -41967,14 +42095,14 @@ function __c459(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          TimeSeriesForecastingSettings: S.optional(__S(14692, __c459, 4)),
-          ModelRegisterSettings: S.optional(__S(14693, __c459, 5)),
-          WorkspaceSettings: S.optional(__S(14694, __c459, 6)),
-          IdentityProviderOAuthSettings: S.optional(__S(14696, __c459, 8)),
-          DirectDeploySettings: S.optional(__S(14697, __c459, 9)),
-          KendraSettings: S.optional(__S(14697, __c459, 9)),
-          GenerativeAiSettings: S.optional(__S(14698, __c459, 10)),
-          EmrServerlessSettings: S.optional(__S(14699, __c459, 11)),
+          TimeSeriesForecastingSettings: S.optional(__S(14724, __c460, 4)),
+          ModelRegisterSettings: S.optional(__S(14725, __c460, 5)),
+          WorkspaceSettings: S.optional(__S(14726, __c460, 6)),
+          IdentityProviderOAuthSettings: S.optional(__S(14728, __c460, 8)),
+          DirectDeploySettings: S.optional(__S(14729, __c460, 9)),
+          KendraSettings: S.optional(__S(14729, __c460, 9)),
+          GenerativeAiSettings: S.optional(__S(14730, __c460, 10)),
+          EmrServerlessSettings: S.optional(__S(14731, __c460, 11)),
         }),
       ).annotate({ identifier: "CanvasAppSettings" });
     case 13:
@@ -41988,15 +42116,15 @@ function __c459(j: number): any {
       ).annotate({ identifier: "IdleSettings" });
     case 14:
       return S.suspend(() =>
-        S.Struct({ IdleSettings: S.optional(__S(14701, __c459, 13)) }),
+        S.Struct({ IdleSettings: S.optional(__S(14733, __c460, 13)) }),
       ).annotate({ identifier: "AppLifecycleManagement" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          CustomImages: S.optional(__S(14660, __c458, 4)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          CustomImages: S.optional(__S(14692, __c459, 4)),
           LifecycleConfigArns: S.optional(__S(387, __c12, 3)),
-          AppLifecycleManagement: S.optional(__S(14702, __c459, 14)),
+          AppLifecycleManagement: S.optional(__S(14734, __c460, 14)),
           BuiltInLifecycleConfigArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "CodeEditorAppSettings" });
@@ -42010,12 +42138,12 @@ function __c459(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          CustomImages: S.optional(__S(14660, __c458, 4)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          CustomImages: S.optional(__S(14692, __c459, 4)),
           LifecycleConfigArns: S.optional(__S(387, __c12, 3)),
-          CodeRepositories: S.optional(__S(14657, __c458, 1)),
-          AppLifecycleManagement: S.optional(__S(14702, __c459, 14)),
-          EmrSettings: S.optional(__S(14704, __c459, 16)),
+          CodeRepositories: S.optional(__S(14689, __c459, 1)),
+          AppLifecycleManagement: S.optional(__S(14734, __c460, 14)),
+          EmrSettings: S.optional(__S(14736, __c460, 16)),
           BuiltInLifecycleConfigArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "JupyterLabAppSettings" });
@@ -42028,7 +42156,7 @@ function __c459(j: number): any {
       ).annotate({ identifier: "DefaultEbsStorageSettings" });
     case 19:
       return S.suspend(() =>
-        S.Struct({ DefaultEbsStorageSettings: S.optional(__S(14706, __c459, 18)) }),
+        S.Struct({ DefaultEbsStorageSettings: S.optional(__S(14738, __c460, 18)) }),
       ).annotate({ identifier: "DefaultSpaceStorageSettings" });
     case 20:
       return S.suspend(() =>
@@ -42044,12 +42172,12 @@ function __c459(j: number): any {
       ).annotate({ identifier: "S3FileSystemConfig" });
     case 23:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ EFSFileSystemConfig: __S(14709, __c459, 21) }),
-        /*@__PURE__*/ S.Struct({ FSxLustreFileSystemConfig: __S(14709, __c459, 21) }),
-        /*@__PURE__*/ S.Struct({ S3FileSystemConfig: __S(14710, __c459, 22) }),
+        /*@__PURE__*/ S.Struct({ EFSFileSystemConfig: __S(14741, __c460, 21) }),
+        /*@__PURE__*/ S.Struct({ FSxLustreFileSystemConfig: __S(14741, __c460, 21) }),
+        /*@__PURE__*/ S.Struct({ S3FileSystemConfig: __S(14742, __c460, 22) }),
       ]);
     case 24:
-      return S.Array(__S(14711, __c459, 23));
+      return S.Array(__S(14743, __c460, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -42058,15 +42186,16 @@ function __c459(j: number): any {
         }),
       ).annotate({ identifier: "HiddenSageMakerImage" });
     case 26:
-      return S.Array(__S(14713, __c459, 25));
+      return S.Array(__S(14745, __c460, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
           HiddenMlTools: S.optional(__S(3264, __c102, 0)),
           HiddenAppTypes: S.optional(__S(3264, __c102, 0)),
           HiddenInstanceTypes: S.optional(__S(3264, __c102, 0)),
-          HiddenSageMakerImageVersionAliases: S.optional(__S(14714, __c459, 26)),
+          HiddenSageMakerImageVersionAliases: S.optional(__S(14746, __c460, 26)),
           ExecutionRoleSessionNameMode: S.optional(S.String),
+          HiddenSpaceFeatures: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "StudioWebPortalSettings" });
     case 28:
@@ -42074,35 +42203,24 @@ function __c459(j: number): any {
         S.Struct({
           ExecutionRole: S.optional(S.String),
           SecurityGroups: S.optional(__S(387, __c12, 3)),
-          SharingSettings: S.optional(__S(14688, __c459, 0)),
-          JupyterServerAppSettings: S.optional(__S(14658, __c458, 2)),
-          KernelGatewayAppSettings: S.optional(__S(14661, __c458, 5)),
-          TensorBoardAppSettings: S.optional(__S(14689, __c459, 1)),
-          RStudioServerProAppSettings: S.optional(__S(14690, __c459, 2)),
-          RSessionAppSettings: S.optional(__S(14691, __c459, 3)),
-          CanvasAppSettings: S.optional(__S(14700, __c459, 12)),
-          CodeEditorAppSettings: S.optional(__S(14703, __c459, 15)),
-          JupyterLabAppSettings: S.optional(__S(14705, __c459, 17)),
-          SpaceStorageSettings: S.optional(__S(14707, __c459, 19)),
+          SharingSettings: S.optional(__S(14720, __c460, 0)),
+          JupyterServerAppSettings: S.optional(__S(14690, __c459, 2)),
+          KernelGatewayAppSettings: S.optional(__S(14693, __c459, 5)),
+          TensorBoardAppSettings: S.optional(__S(14721, __c460, 1)),
+          RStudioServerProAppSettings: S.optional(__S(14722, __c460, 2)),
+          RSessionAppSettings: S.optional(__S(14723, __c460, 3)),
+          CanvasAppSettings: S.optional(__S(14732, __c460, 12)),
+          CodeEditorAppSettings: S.optional(__S(14735, __c460, 15)),
+          JupyterLabAppSettings: S.optional(__S(14737, __c460, 17)),
+          SpaceStorageSettings: S.optional(__S(14739, __c460, 19)),
           DefaultLandingUri: S.optional(S.String),
           StudioWebPortal: S.optional(S.String),
-          CustomPosixUserConfig: S.optional(__S(14708, __c459, 20)),
-          CustomFileSystemConfigs: S.optional(__S(14712, __c459, 24)),
-          StudioWebPortalSettings: S.optional(__S(14715, __c459, 27)),
+          CustomPosixUserConfig: S.optional(__S(14740, __c460, 20)),
+          CustomFileSystemConfigs: S.optional(__S(14744, __c460, 24)),
+          StudioWebPortalSettings: S.optional(__S(14747, __c460, 27)),
           AutoMountHomeEFS: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserSettings" });
-  }
-}
-function __c460(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DeviceFleetName: S.optional(S.String),
-          Devices: S.optional(__S(12673, __c396, 1)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateDevicesRequest" });
   }
 }
 function __c461(j: number): any {
@@ -42110,8 +42228,19 @@ function __c461(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          DeviceFleetName: S.optional(S.String),
+          Devices: S.optional(__S(12705, __c397, 1)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateDevicesRequest" });
+  }
+}
+function __c462(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           DomainExecutionRoleArn: S.optional(S.String),
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
           RStudioConnectUrl: S.optional(S.String),
           RStudioPackageManagerUrl: S.optional(S.String),
         }),
@@ -42119,13 +42248,13 @@ function __c461(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RStudioServerProDomainSettingsForUpdate: S.optional(__S(14752, __c461, 0)),
+          RStudioServerProDomainSettingsForUpdate: S.optional(__S(14784, __c462, 0)),
           ExecutionRoleIdentityConfig: S.optional(S.String),
           SecurityGroupIds: S.optional(__S(387, __c12, 3)),
-          TrustedIdentityPropagationSettings: S.optional(__S(14697, __c459, 9)),
-          DockerSettings: S.optional(__S(14624, __c457, 0)),
-          AmazonQSettings: S.optional(__S(14625, __c457, 1)),
-          UnifiedStudioSettings: S.optional(__S(14626, __c457, 2)),
+          TrustedIdentityPropagationSettings: S.optional(__S(14729, __c460, 9)),
+          DockerSettings: S.optional(__S(14656, __c458, 0)),
+          AmazonQSettings: S.optional(__S(14657, __c458, 1)),
+          UnifiedStudioSettings: S.optional(__S(14658, __c458, 2)),
           IpAddressType: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainSettingsForUpdate" });
@@ -42133,10 +42262,10 @@ function __c461(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DomainId: S.optional(S.String),
-          DefaultUserSettings: S.optional(__S(14716, __c459, 28)),
-          DomainSettingsForUpdate: S.optional(__S(14753, __c461, 1)),
+          DefaultUserSettings: S.optional(__S(14748, __c460, 28)),
+          DomainSettingsForUpdate: S.optional(__S(14785, __c462, 1)),
           AppSecurityGroupManagement: S.optional(S.String),
-          DefaultSpaceSettings: S.optional(__S(14627, __c457, 3)),
+          DefaultSpaceSettings: S.optional(__S(14659, __c458, 3)),
           SubnetIds: S.optional(__S(387, __c12, 3)),
           AppNetworkAccessType: S.optional(S.String),
           TagPropagation: S.optional(S.String),
@@ -42150,28 +42279,28 @@ function __c461(j: number): any {
       });
   }
 }
-function __c462(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ VariantPropertyType: S.optional(S.String) })).annotate({
         identifier: "VariantProperty",
       });
     case 1:
-      return S.Array(__S(14784, __c462, 0));
+      return S.Array(__S(14816, __c463, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           EndpointName: S.optional(S.String),
           EndpointConfigName: S.optional(S.String),
           RetainAllVariantProperties: S.optional(S.Boolean),
-          ExcludeRetainedVariantProperties: S.optional(__S(14785, __c462, 1)),
-          DeploymentConfig: S.optional(__S(16194, __c506, 2)),
+          ExcludeRetainedVariantProperties: S.optional(__S(14817, __c463, 1)),
+          DeploymentConfig: S.optional(__S(16258, __c508, 2)),
           RetainDeploymentConfig: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateEndpointInput" });
   }
 }
-function __c463(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42186,21 +42315,21 @@ function __c463(j: number): any {
           VariantName: S.optional(S.String),
           DesiredWeight: S.optional(S.Number),
           DesiredInstanceCount: S.optional(S.Number),
-          ServerlessUpdateConfig: S.optional(__S(14816, __c463, 0)),
+          ServerlessUpdateConfig: S.optional(__S(14848, __c464, 0)),
         }),
       ).annotate({ identifier: "DesiredWeightAndCapacity" });
     case 2:
-      return S.Array(__S(14817, __c463, 1));
+      return S.Array(__S(14849, __c464, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           EndpointName: S.optional(S.String),
-          DesiredWeightsAndCapacities: S.optional(__S(14818, __c463, 2)),
+          DesiredWeightsAndCapacities: S.optional(__S(14850, __c464, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateEndpointWeightsAndCapacitiesInput" });
   }
 }
-function __c464(j: number): any {
+function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42212,12 +42341,12 @@ function __c464(j: number): any {
       ).annotate({ identifier: "UpdateExperimentRequest" });
   }
 }
-function __c465(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TtlDuration: S.optional(__S(16516, __c516, 4)),
+          TtlDuration: S.optional(__S(16580, __c518, 4)),
           StorageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "OnlineStoreConfigUpdate" });
@@ -42225,14 +42354,14 @@ function __c465(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FeatureGroupName: S.optional(S.String),
-          FeatureAdditions: S.optional(__S(16515, __c516, 3)),
-          OnlineStoreConfig: S.optional(__S(14880, __c465, 0)),
-          ThroughputConfig: S.optional(__S(16544, __c517, 0)),
+          FeatureAdditions: S.optional(__S(16579, __c518, 3)),
+          OnlineStoreConfig: S.optional(__S(14912, __c466, 0)),
+          ThroughputConfig: S.optional(__S(16608, __c519, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateFeatureGroupRequest" });
   }
 }
-function __c466(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42246,13 +42375,13 @@ function __c466(j: number): any {
       ).annotate({ identifier: "UpdateFeatureMetadataRequest" });
   }
 }
-function __c467(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Identifier: S.optional(S.String),
-          Routing: S.optional(__S(16769, __c524, 1)),
+          Routing: S.optional(__S(16833, __c526, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateGlobalInferenceGatewayRequest" });
     case 1:
@@ -42262,12 +42391,12 @@ function __c467(j: number): any {
           Id: S.optional(S.String),
           Name: S.optional(S.String),
           Status: S.optional(S.String),
-          Routing: S.optional(__S(16769, __c524, 1)),
+          Routing: S.optional(__S(16833, __c526, 1)),
         }).pipe(ns),
       ).annotate({ identifier: "UpdateGlobalInferenceGatewayResponse" });
   }
 }
-function __c468(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42280,7 +42409,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "UpdateHubRequest" });
   }
 }
-function __c469(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42298,15 +42427,15 @@ function __c469(j: number): any {
       ).annotate({ identifier: "UpdateHubContentRequest" });
   }
 }
-function __c470(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EdgeDeploymentPlanName: S.optional(S.String),
-          ModelConfigs: S.optional(__S(15073, __c471, 1)),
+          ModelConfigs: S.optional(__S(15105, __c472, 1)),
           DeviceFleetName: S.optional(S.String),
-          Stages: S.optional(__S(15105, __c472, 1)),
+          Stages: S.optional(__S(15137, __c473, 1)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateEdgeDeploymentPlanRequest" });
@@ -42316,31 +42445,31 @@ function __c470(j: number): any {
       ).annotate({ identifier: "CreateEdgeDeploymentPlanResponse" });
   }
 }
-function __c471(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ ModelHandle: S.optional(S.String), EdgePackagingJobName: S.optional(S.String) }),
       ).annotate({ identifier: "EdgeDeploymentModelConfig" });
     case 1:
-      return S.Array(__S(15072, __c471, 0));
+      return S.Array(__S(15104, __c472, 0));
   }
 }
-function __c472(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           StageName: S.optional(S.String),
-          DeviceSelectionConfig: S.optional(__S(15136, __c473, 0)),
-          DeploymentConfig: S.optional(__S(15137, __c473, 1)),
+          DeviceSelectionConfig: S.optional(__S(15168, __c474, 0)),
+          DeploymentConfig: S.optional(__S(15169, __c474, 1)),
         }),
       ).annotate({ identifier: "DeploymentStage" });
     case 1:
-      return S.Array(__S(15104, __c472, 0));
+      return S.Array(__S(15136, __c473, 0));
   }
 }
-function __c473(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42357,7 +42486,7 @@ function __c473(j: number): any {
       });
   }
 }
-function __c474(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42370,7 +42499,7 @@ function __c474(j: number): any {
       ).annotate({ identifier: "UpdateHubContentReferenceRequest" });
   }
 }
-function __c475(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42384,7 +42513,7 @@ function __c475(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c476(j: number): any {
+function __c477(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42405,29 +42534,18 @@ function __c476(j: number): any {
       ).annotate({ identifier: "UpdateImageVersionRequest" });
   }
 }
-function __c477(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InferenceComponentName: S.optional(S.String),
-          Specification: S.optional(__S(17409, __c544, 1)),
-          Specifications: S.optional(__S(17410, __c544, 2)),
-          RuntimeConfig: S.optional(__S(17440, __c545, 0)),
-          DeploymentConfig: S.optional(__S(4960, __c155, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateInferenceComponentInput" });
-  }
-}
 function __c478(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InferenceComponentName: S.optional(S.String),
-          DesiredRuntimeConfig: S.optional(__S(17440, __c545, 0)),
+          Specification: S.optional(__S(17473, __c546, 1)),
+          Specifications: S.optional(__S(17474, __c546, 2)),
+          RuntimeConfig: S.optional(__S(17504, __c547, 0)),
+          DeploymentConfig: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateInferenceComponentRuntimeConfigInput" });
+      ).annotate({ identifier: "UpdateInferenceComponentInput" });
   }
 }
 function __c479(j: number): any {
@@ -42435,14 +42553,10 @@ function __c479(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(S.String),
-          Schedule: S.optional(__S(17568, __c549, 0)),
-          Description: S.optional(S.String),
-          ModelVariants: S.optional(__S(17665, __c552, 1)),
-          DataStorageConfig: S.optional(__S(17632, __c551, 0)),
-          ShadowModeConfig: S.optional(__S(17635, __c551, 3)),
+          InferenceComponentName: S.optional(S.String),
+          DesiredRuntimeConfig: S.optional(__S(17504, __c547, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateInferenceExperimentRequest" });
+      ).annotate({ identifier: "UpdateInferenceComponentRuntimeConfigInput" });
   }
 }
 function __c480(j: number): any {
@@ -42450,13 +42564,28 @@ function __c480(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          Schedule: S.optional(__S(17632, __c551, 0)),
+          Description: S.optional(S.String),
+          ModelVariants: S.optional(__S(17729, __c554, 1)),
+          DataStorageConfig: S.optional(__S(17696, __c553, 0)),
+          ShadowModeConfig: S.optional(__S(17699, __c553, 3)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateInferenceExperimentRequest" });
+  }
+}
+function __c481(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           InferenceRouterName: S.optional(S.String),
-          RoutingTargets: S.optional(__S(17895, __c559, 7)),
+          RoutingTargets: S.optional(__S(17959, __c561, 7)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateInferenceRouterInput" });
   }
 }
-function __c481(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42468,12 +42597,12 @@ function __c481(j: number): any {
           WeeklyMaintenanceWindowStart: S.optional(S.String),
           DefaultDomainIdList: S.optional(__S(387, __c12, 3)),
           AccountDefaultStatus: S.optional(S.String),
-          AccessControlConfiguration: S.optional(__S(18208, __c569, 0)),
+          AccessControlConfiguration: S.optional(__S(18272, __c571, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateMlflowAppRequest" });
   }
 }
-function __c482(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42489,7 +42618,7 @@ function __c482(j: number): any {
       ).annotate({ identifier: "UpdateMlflowTrackingServerRequest" });
   }
 }
-function __c483(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42501,18 +42630,18 @@ function __c483(j: number): any {
       ).annotate({ identifier: "UpdateModelCardRequest" });
   }
 }
-function __c484(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EdgeDeploymentPlanName: S.optional(S.String),
-          Stages: S.optional(__S(15105, __c472, 1)),
+          Stages: S.optional(__S(15137, __c473, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateEdgeDeploymentStageRequest" });
   }
 }
-function __c485(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42523,17 +42652,17 @@ function __c485(j: number): any {
           ApprovalDescription: S.optional(S.String),
           CustomerMetadataProperties: S.optional(__S(384, __c12, 0)),
           CustomerMetadataPropertiesToRemove: S.optional(__S(387, __c12, 3)),
-          AdditionalInferenceSpecificationsToAdd: S.optional(__S(18721, __c585, 1)),
+          AdditionalInferenceSpecificationsToAdd: S.optional(__S(18785, __c587, 1)),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
           SourceUri: S.optional(S.String),
-          ModelCard: S.optional(__S(18722, __c585, 2)),
-          ModelLifeCycle: S.optional(__S(18656, __c583, 0)),
+          ModelCard: S.optional(__S(18786, __c587, 2)),
+          ModelLifeCycle: S.optional(__S(18720, __c585, 0)),
           ClientToken: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateModelPackageInput" });
   }
 }
-function __c486(j: number): any {
+function __c487(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42553,7 +42682,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "UpdateMonitoringAlertResponse" });
   }
 }
-function __c487(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42564,7 +42693,7 @@ function __c487(j: number): any {
       ).annotate({ identifier: "UpdateMonitoringScheduleRequest" });
   }
 }
-function __c488(j: number): any {
+function __c489(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42584,21 +42713,9 @@ function __c488(j: number): any {
           DisassociateDefaultCodeRepository: S.optional(S.Boolean),
           DisassociateAdditionalCodeRepositories: S.optional(S.Boolean),
           RootAccess: S.optional(S.String),
-          InstanceMetadataServiceConfiguration: S.optional(__S(19040, __c595, 0)),
+          InstanceMetadataServiceConfiguration: S.optional(__S(19104, __c597, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateNotebookInstanceInput" });
-  }
-}
-function __c489(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NotebookInstanceLifecycleConfigName: S.optional(S.String),
-          OnCreate: S.optional(__S(19104, __c597, 0)),
-          OnStart: S.optional(__S(19104, __c597, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateNotebookInstanceLifecycleConfigInput" });
   }
 }
 function __c490(j: number): any {
@@ -42606,11 +42723,23 @@ function __c490(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          NotebookInstanceLifecycleConfigName: S.optional(S.String),
+          OnCreate: S.optional(__S(19168, __c599, 0)),
+          OnStart: S.optional(__S(19168, __c599, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateNotebookInstanceLifecycleConfigInput" });
+  }
+}
+function __c491(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Arn: S.optional(S.String),
-          MaintenanceConfig: S.optional(__S(19232, __c601, 0)),
+          MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19235, __c601, 3)),
-          IdcConfig: S.optional(__S(19264, __c602, 0)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
+          IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
           EnableAutoMinorVersionUpgrade: S.optional(S.Boolean),
@@ -42621,7 +42750,7 @@ function __c490(j: number): any {
       ).annotate({ identifier: "UpdatePartnerAppRequest" });
   }
 }
-function __c491(j: number): any {
+function __c492(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42629,16 +42758,16 @@ function __c491(j: number): any {
           PipelineName: S.optional(S.String),
           PipelineDisplayName: S.optional(S.String),
           PipelineDefinition: S.optional(S.String),
-          PipelineDefinitionS3Location: S.optional(__S(19424, __c607, 0)),
+          PipelineDefinitionS3Location: S.optional(__S(19488, __c609, 0)),
           PipelineDescription: S.optional(S.String),
           RoleArn: S.optional(S.String),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           PipelineVersionAliases: S.optional(__S(387, __c12, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdatePipelineRequest" });
   }
 }
-function __c492(j: number): any {
+function __c493(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42649,7 +42778,7 @@ function __c492(j: number): any {
       ).annotate({ identifier: "UpdatePipelineResponse" });
   }
 }
-function __c493(j: number): any {
+function __c494(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42657,12 +42786,12 @@ function __c493(j: number): any {
           PipelineExecutionArn: S.optional(S.String),
           PipelineExecutionDescription: S.optional(S.String),
           PipelineExecutionDisplayName: S.optional(S.String),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdatePipelineExecutionRequest" });
   }
 }
-function __c494(j: number): any {
+function __c495(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42675,12 +42804,12 @@ function __c494(j: number): any {
           PipelineVersionId: S.optional(S.Number),
           PipelineVersionDisplayName: S.optional(S.String),
           PipelineVersionDescription: S.optional(S.String),
-          PipelineVersionAliasOperations: S.optional(__S(15808, __c494, 0)),
+          PipelineVersionAliasOperations: S.optional(__S(15840, __c495, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdatePipelineVersionRequest" });
   }
 }
-function __c495(j: number): any {
+function __c496(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42699,18 +42828,18 @@ function __c495(j: number): any {
       ).annotate({ identifier: "CfnUpdateTemplateProvider" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ CfnTemplateProvider: S.optional(__S(15841, __c495, 1)) }),
+        S.Struct({ CfnTemplateProvider: S.optional(__S(15873, __c496, 1)) }),
       ).annotate({ identifier: "UpdateTemplateProvider" });
     case 3:
-      return S.Array(__S(15842, __c495, 2));
+      return S.Array(__S(15874, __c496, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ProjectName: S.optional(S.String),
           ProjectDescription: S.optional(S.String),
-          ServiceCatalogProvisioningUpdateDetails: S.optional(__S(15840, __c495, 0)),
+          ServiceCatalogProvisioningUpdateDetails: S.optional(__S(15872, __c496, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
-          TemplateProvidersToUpdate: S.optional(__S(15843, __c495, 3)),
+          TemplateProvidersToUpdate: S.optional(__S(15875, __c496, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateProjectInput" });
     case 5:
@@ -42719,7 +42848,7 @@ function __c495(j: number): any {
       });
   }
 }
-function __c496(j: number): any {
+function __c497(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42729,27 +42858,27 @@ function __c496(j: number): any {
           ModelName: S.optional(S.String),
           ModelVersion: S.optional(S.String),
           RoleArn: S.optional(S.String),
-          OutputConfig: S.optional(__S(14208, __c444, 0)),
+          OutputConfig: S.optional(__S(14240, __c445, 0)),
           ResourceKey: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateEdgePackagingJobRequest" });
   }
 }
-function __c497(j: number): any {
+function __c498(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DomainId: S.optional(S.String),
           SpaceName: S.optional(S.String),
-          SpaceSettings: S.optional(__S(19879, __c621, 7)),
+          SpaceSettings: S.optional(__S(19943, __c623, 7)),
           SpaceDisplayName: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSpaceRequest" });
   }
 }
-function __c498(j: number): any {
+function __c499(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ KeepAlivePeriodInSeconds: S.optional(S.Number) })).annotate(
@@ -42759,15 +42888,35 @@ function __c498(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TrainingJobName: S.optional(S.String),
-          ProfilerConfig: S.optional(__S(20066, __c627, 2)),
-          ProfilerRuleConfigurations: S.optional(__S(20065, __c627, 1)),
-          ResourceConfig: S.optional(__S(15936, __c498, 0)),
-          RemoteDebugConfig: S.optional(__S(20096, __c628, 0)),
+          ProfilerConfig: S.optional(__S(20130, __c629, 2)),
+          ProfilerRuleConfigurations: S.optional(__S(20129, __c629, 1)),
+          ResourceConfig: S.optional(__S(15968, __c499, 0)),
+          RemoteDebugConfig: S.optional(__S(20160, __c630, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateTrainingJobRequest" });
   }
 }
-function __c499(j: number): any {
+function __c500(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TrainingPlanArn: S.optional(S.String),
+          TargetResources: S.optional(__S(3264, __c102, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateTrainingPlanRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TrainingPlanArn: S.optional(S.String),
+          Status: S.optional(S.String),
+          TargetResources: S.optional(__S(3264, __c102, 0)),
+          ResourceAssociations: S.optional(__S(6721, __c210, 1)),
+        }).pipe(ns),
+      ).annotate({ identifier: "UpdateTrainingPlanResponse" });
+  }
+}
+function __c501(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42777,50 +42926,24 @@ function __c499(j: number): any {
       ).annotate({ identifier: "UpdateTrialRequest" });
   }
 }
-function __c500(j: number): any {
+function __c502(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TrialComponentName: S.optional(S.String),
           DisplayName: S.optional(S.String),
-          Status: S.optional(__S(20448, __c639, 0)),
+          Status: S.optional(__S(20512, __c641, 0)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Parameters: S.optional(__S(20481, __c640, 1)),
+          Parameters: S.optional(__S(20545, __c642, 1)),
           ParametersToRemove: S.optional(__S(387, __c12, 3)),
-          InputArtifacts: S.optional(__S(20483, __c640, 3)),
+          InputArtifacts: S.optional(__S(20547, __c642, 3)),
           InputArtifactsToRemove: S.optional(__S(387, __c12, 3)),
-          OutputArtifacts: S.optional(__S(20483, __c640, 3)),
+          OutputArtifacts: S.optional(__S(20547, __c642, 3)),
           OutputArtifactsToRemove: S.optional(__S(387, __c12, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateTrialComponentRequest" });
-  }
-}
-function __c501(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DomainId: S.optional(S.String),
-          UserProfileName: S.optional(S.String),
-          UserSettings: S.optional(__S(14716, __c459, 28)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateUserProfileRequest" });
-  }
-}
-function __c502(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WorkforceName: S.optional(S.String),
-          SourceIpConfig: S.optional(__S(20609, __c644, 1)),
-          OidcConfig: S.optional(__S(20640, __c645, 0)),
-          WorkforceVpcConfig: S.optional(__S(20641, __c645, 1)),
-          IpAddressType: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateWorkforceRequest" });
   }
 }
 function __c503(j: number): any {
@@ -42828,13 +42951,11 @@ function __c503(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          WorkteamName: S.optional(S.String),
-          MemberDefinitions: S.optional(__S(20707, __c647, 3)),
-          Description: S.optional(S.String),
-          NotificationConfiguration: S.optional(__S(20708, __c647, 4)),
-          WorkerAccessConfiguration: S.optional(__S(20711, __c647, 7)),
+          DomainId: S.optional(S.String),
+          UserProfileName: S.optional(S.String),
+          UserSettings: S.optional(__S(14748, __c460, 28)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "UpdateWorkteamRequest" });
+      ).annotate({ identifier: "UpdateUserProfileRequest" });
   }
 }
 function __c504(j: number): any {
@@ -42842,12 +42963,13 @@ function __c504(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          EndpointName: S.optional(S.String),
-          EndpointConfigName: S.optional(S.String),
-          DeploymentConfig: S.optional(__S(16194, __c506, 2)),
-          Tags: S.optional(__S(386, __c12, 2)),
+          WorkforceName: S.optional(S.String),
+          SourceIpConfig: S.optional(__S(20673, __c646, 1)),
+          OidcConfig: S.optional(__S(20704, __c647, 0)),
+          WorkforceVpcConfig: S.optional(__S(20705, __c647, 1)),
+          IpAddressType: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateEndpointInput" });
+      ).annotate({ identifier: "UpdateWorkforceRequest" });
   }
 }
 function __c505(j: number): any {
@@ -42855,16 +42977,13 @@ function __c505(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          MaximumBatchSize: S.optional(__S(10880, __c340, 0)),
-          WaitIntervalInSeconds: S.optional(S.Number),
-          MaximumExecutionTimeoutInSeconds: S.optional(S.Number),
-          RollbackMaximumBatchSize: S.optional(__S(10880, __c340, 0)),
-        }),
-      ).annotate({ identifier: "RollingUpdatePolicy" });
-    case 1:
-      return S.suspend(() => S.Struct({ Alarms: S.optional(__S(10882, __c340, 2)) })).annotate({
-        identifier: "AutoRollbackConfig",
-      });
+          WorkteamName: S.optional(S.String),
+          MemberDefinitions: S.optional(__S(20771, __c649, 3)),
+          Description: S.optional(S.String),
+          NotificationConfiguration: S.optional(__S(20772, __c649, 4)),
+          WorkerAccessConfiguration: S.optional(__S(20775, __c649, 7)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateWorkteamRequest" });
   }
 }
 function __c506(j: number): any {
@@ -42872,35 +42991,28 @@ function __c506(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Type: S.optional(S.String),
-          WaitIntervalInSeconds: S.optional(S.Number),
-          CanarySize: S.optional(__S(10880, __c340, 0)),
-          LinearStepSize: S.optional(__S(10880, __c340, 0)),
-        }),
-      ).annotate({ identifier: "TrafficRoutingConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TrafficRoutingConfiguration: S.optional(__S(16192, __c506, 0)),
-          TerminationWaitInSeconds: S.optional(S.Number),
-          MaximumExecutionTimeoutInSeconds: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BlueGreenUpdatePolicy" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          BlueGreenUpdatePolicy: S.optional(__S(16193, __c506, 1)),
-          RollingUpdatePolicy: S.optional(__S(16160, __c505, 0)),
-          AutoRollbackConfiguration: S.optional(__S(16161, __c505, 1)),
-        }),
-      ).annotate({ identifier: "DeploymentConfig" });
+          EndpointName: S.optional(S.String),
+          EndpointConfigName: S.optional(S.String),
+          DeploymentConfig: S.optional(__S(16258, __c508, 2)),
+          Tags: S.optional(__S(386, __c12, 2)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateEndpointInput" });
   }
 }
 function __c507(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ EndpointArn: S.optional(S.String) }).pipe(ns)).annotate({
-        identifier: "CreateEndpointOutput",
+      return S.suspend(() =>
+        S.Struct({
+          MaximumBatchSize: S.optional(__S(10912, __c341, 0)),
+          WaitIntervalInSeconds: S.optional(S.Number),
+          MaximumExecutionTimeoutInSeconds: S.optional(S.Number),
+          RollbackMaximumBatchSize: S.optional(__S(10912, __c341, 0)),
+        }),
+      ).annotate({ identifier: "RollingUpdatePolicy" });
+    case 1:
+      return S.suspend(() => S.Struct({ Alarms: S.optional(__S(10914, __c341, 2)) })).annotate({
+        identifier: "AutoRollbackConfig",
       });
   }
 }
@@ -42909,20 +43021,57 @@ function __c508(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Type: S.optional(S.String),
+          WaitIntervalInSeconds: S.optional(S.Number),
+          CanarySize: S.optional(__S(10912, __c341, 0)),
+          LinearStepSize: S.optional(__S(10912, __c341, 0)),
+        }),
+      ).annotate({ identifier: "TrafficRoutingConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TrafficRoutingConfiguration: S.optional(__S(16256, __c508, 0)),
+          TerminationWaitInSeconds: S.optional(S.Number),
+          MaximumExecutionTimeoutInSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BlueGreenUpdatePolicy" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          BlueGreenUpdatePolicy: S.optional(__S(16257, __c508, 1)),
+          RollingUpdatePolicy: S.optional(__S(16224, __c507, 0)),
+          AutoRollbackConfiguration: S.optional(__S(16225, __c507, 1)),
+        }),
+      ).annotate({ identifier: "DeploymentConfig" });
+  }
+}
+function __c509(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ EndpointArn: S.optional(S.String) }).pipe(ns)).annotate({
+        identifier: "CreateEndpointOutput",
+      });
+  }
+}
+function __c510(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           EndpointConfigName: S.optional(S.String),
-          ProductionVariants: S.optional(__S(16325, __c510, 5)),
-          DataCaptureConfig: S.optional(__S(16328, __c510, 8)),
+          ProductionVariants: S.optional(__S(16389, __c512, 5)),
+          DataCaptureConfig: S.optional(__S(16392, __c512, 8)),
           Tags: S.optional(__S(386, __c12, 2)),
           KmsKeyId: S.optional(S.String),
-          AsyncInferenceConfig: S.optional(__S(16291, __c509, 3)),
-          ExplainerConfig: S.optional(__S(16297, __c509, 9)),
-          ShadowProductionVariants: S.optional(__S(16325, __c510, 5)),
+          AsyncInferenceConfig: S.optional(__S(16355, __c511, 3)),
+          ExplainerConfig: S.optional(__S(16361, __c511, 9)),
+          ShadowProductionVariants: S.optional(__S(16389, __c512, 5)),
           ExecutionRoleArn: S.optional(S.String),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           EnableNetworkIsolation: S.optional(S.Boolean),
-          MetricsConfig: S.optional(__S(16298, __c509, 10)),
-          TracingConfig: S.optional(__S(16299, __c509, 11)),
-          CrossRegionTrafficConfig: S.optional(__S(16300, __c509, 12)),
+          MetricsConfig: S.optional(__S(16362, __c511, 10)),
+          TracingConfig: S.optional(__S(16363, __c511, 11)),
+          CrossRegionTrafficConfig: S.optional(__S(16364, __c511, 12)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateEndpointConfigInput" });
     case 1:
@@ -42931,7 +43080,7 @@ function __c508(j: number): any {
       ).annotate({ identifier: "CreateEndpointConfigOutput" });
   }
 }
-function __c509(j: number): any {
+function __c511(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -42950,15 +43099,15 @@ function __c509(j: number): any {
         S.Struct({
           KmsKeyId: S.optional(S.String),
           S3OutputPath: S.optional(S.String),
-          NotificationConfig: S.optional(__S(16289, __c509, 1)),
+          NotificationConfig: S.optional(__S(16353, __c511, 1)),
           S3FailurePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "AsyncInferenceOutputConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClientConfig: S.optional(__S(16288, __c509, 0)),
-          OutputConfig: S.optional(__S(16290, __c509, 2)),
+          ClientConfig: S.optional(__S(16352, __c511, 0)),
+          OutputConfig: S.optional(__S(16354, __c511, 2)),
         }),
       ).annotate({ identifier: "AsyncInferenceConfig" });
     case 4:
@@ -42992,24 +43141,24 @@ function __c509(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ShapBaselineConfig: S.optional(__S(16293, __c509, 5)),
+          ShapBaselineConfig: S.optional(__S(16357, __c511, 5)),
           NumberOfSamples: S.optional(S.Number),
           UseLogit: S.optional(S.Boolean),
           Seed: S.optional(S.Number),
-          TextConfig: S.optional(__S(16294, __c509, 6)),
+          TextConfig: S.optional(__S(16358, __c511, 6)),
         }),
       ).annotate({ identifier: "ClarifyShapConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           EnableExplanations: S.optional(S.String),
-          InferenceConfig: S.optional(__S(16292, __c509, 4)),
-          ShapConfig: S.optional(__S(16295, __c509, 7)),
+          InferenceConfig: S.optional(__S(16356, __c511, 4)),
+          ShapConfig: S.optional(__S(16359, __c511, 7)),
         }),
       ).annotate({ identifier: "ClarifyExplainerConfig" });
     case 9:
       return S.suspend(() =>
-        S.Struct({ ClarifyExplainerConfig: S.optional(__S(16296, __c509, 8)) }),
+        S.Struct({ ClarifyExplainerConfig: S.optional(__S(16360, __c511, 8)) }),
       ).annotate({ identifier: "ExplainerConfig" });
     case 10:
       return S.suspend(() =>
@@ -43037,7 +43186,7 @@ function __c509(j: number): any {
       ).annotate({ identifier: "CrossRegionTrafficConfig" });
   }
 }
-function __c510(j: number): any {
+function __c512(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43048,7 +43197,7 @@ function __c510(j: number): any {
         }),
       ).annotate({ identifier: "InstancePool" });
     case 1:
-      return S.Array(__S(16320, __c510, 0));
+      return S.Array(__S(16384, __c512, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ DestinationS3Uri: S.optional(S.String), KmsKeyId: S.optional(S.String) }),
@@ -43067,11 +43216,11 @@ function __c510(j: number): any {
           ModelName: S.optional(S.String),
           InitialInstanceCount: S.optional(S.Number),
           InstanceType: S.optional(S.String),
-          InstancePools: S.optional(__S(16321, __c510, 1)),
+          InstancePools: S.optional(__S(16385, __c512, 1)),
           VariantInstanceProvisionTimeoutInSeconds: S.optional(S.Number),
           InitialVariantWeight: S.optional(S.Number),
           AcceleratorType: S.optional(S.String),
-          CoreDumpConfig: S.optional(__S(16322, __c510, 2)),
+          CoreDumpConfig: S.optional(__S(16386, __c512, 2)),
           ServerlessConfig: S.optional(__S(406, __c12, 22)),
           VolumeSizeInGB: S.optional(S.Number),
           ModelDataDownloadTimeoutInSeconds: S.optional(S.Number),
@@ -43080,18 +43229,18 @@ function __c510(j: number): any {
           ManagedInstanceScaling: S.optional(__S(408, __c12, 24)),
           RoutingConfig: S.optional(__S(410, __c12, 26)),
           InferenceAmiVersion: S.optional(S.String),
-          CapacityReservationConfig: S.optional(__S(16323, __c510, 3)),
+          CapacityReservationConfig: S.optional(__S(16387, __c512, 3)),
           AcceleratorPartitionLayouts: S.optional(__S(412, __c12, 28)),
         }),
       ).annotate({ identifier: "ProductionVariant" });
     case 5:
-      return S.Array(__S(16324, __c510, 4));
+      return S.Array(__S(16388, __c512, 4));
     case 6:
       return S.suspend(() => S.Struct({ CaptureMode: S.optional(S.String) })).annotate({
         identifier: "CaptureOption",
       });
     case 7:
-      return S.Array(__S(16326, __c510, 6));
+      return S.Array(__S(16390, __c512, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -43099,13 +43248,13 @@ function __c510(j: number): any {
           InitialSamplingPercentage: S.optional(S.Number),
           DestinationS3Uri: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
-          CaptureOptions: S.optional(__S(16327, __c510, 7)),
-          CaptureContentTypeHeader: S.optional(__S(16352, __c511, 0)),
+          CaptureOptions: S.optional(__S(16391, __c512, 7)),
+          CaptureContentTypeHeader: S.optional(__S(16416, __c513, 0)),
         }),
       ).annotate({ identifier: "DataCaptureConfig" });
   }
 }
-function __c511(j: number): any {
+function __c513(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43116,7 +43265,7 @@ function __c511(j: number): any {
       ).annotate({ identifier: "CaptureContentTypeHeader" });
   }
 }
-function __c512(j: number): any {
+function __c514(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43129,7 +43278,7 @@ function __c512(j: number): any {
       ).annotate({ identifier: "CreateExperimentRequest" });
   }
 }
-function __c513(j: number): any {
+function __c515(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ExperimentArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -43137,7 +43286,7 @@ function __c513(j: number): any {
       });
   }
 }
-function __c514(j: number): any {
+function __c516(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43145,10 +43294,10 @@ function __c514(j: number): any {
           FeatureGroupName: S.optional(S.String),
           RecordIdentifierFeatureName: S.optional(S.String),
           EventTimeFeatureName: S.optional(S.String),
-          FeatureDefinitions: S.optional(__S(16515, __c516, 3)),
-          OnlineStoreConfig: S.optional(__S(16480, __c515, 0)),
-          OfflineStoreConfig: S.optional(__S(16483, __c515, 3)),
-          ThroughputConfig: S.optional(__S(16544, __c517, 0)),
+          FeatureDefinitions: S.optional(__S(16579, __c518, 3)),
+          OnlineStoreConfig: S.optional(__S(16544, __c517, 0)),
+          OfflineStoreConfig: S.optional(__S(16547, __c517, 3)),
+          ThroughputConfig: S.optional(__S(16608, __c519, 0)),
           RoleArn: S.optional(S.String),
           Description: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
@@ -43156,14 +43305,14 @@ function __c514(j: number): any {
       ).annotate({ identifier: "CreateFeatureGroupRequest" });
   }
 }
-function __c515(j: number): any {
+function __c517(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
           EnableOnlineStore: S.optional(S.Boolean),
-          TtlDuration: S.optional(__S(16516, __c516, 4)),
+          TtlDuration: S.optional(__S(16580, __c518, 4)),
           StorageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "OnlineStoreConfig" });
@@ -43186,40 +43335,40 @@ function __c515(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          S3StorageConfig: S.optional(__S(16481, __c515, 1)),
+          S3StorageConfig: S.optional(__S(16545, __c517, 1)),
           DisableGlueTableCreation: S.optional(S.Boolean),
-          DataCatalogConfig: S.optional(__S(16482, __c515, 2)),
+          DataCatalogConfig: S.optional(__S(16546, __c517, 2)),
           TableFormat: S.optional(S.String),
         }),
       ).annotate({ identifier: "OfflineStoreConfig" });
   }
 }
-function __c516(j: number): any {
+function __c518(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Dimension: S.optional(S.Number) })).annotate({
         identifier: "VectorConfig",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ VectorConfig: __S(16512, __c516, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ VectorConfig: __S(16576, __c518, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           FeatureName: S.optional(S.String),
           FeatureType: S.optional(S.String),
           CollectionType: S.optional(S.String),
-          CollectionConfig: S.optional(__S(16513, __c516, 1)),
+          CollectionConfig: S.optional(__S(16577, __c518, 1)),
         }),
       ).annotate({ identifier: "FeatureDefinition" });
     case 3:
-      return S.Array(__S(16514, __c516, 2));
+      return S.Array(__S(16578, __c518, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({ Unit: S.optional(S.String), Value: S.optional(S.Number) }),
       ).annotate({ identifier: "TtlDuration" });
   }
 }
-function __c517(j: number): any {
+function __c519(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43231,7 +43380,7 @@ function __c517(j: number): any {
       ).annotate({ identifier: "ThroughputConfig" });
   }
 }
-function __c518(j: number): any {
+function __c520(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ FeatureGroupArn: S.optional(S.String) }).pipe(ns)).annotate(
@@ -43239,7 +43388,7 @@ function __c518(j: number): any {
       );
   }
 }
-function __c519(j: number): any {
+function __c521(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ KmsKeyId: S.optional(S.String) })).annotate({
@@ -43247,16 +43396,16 @@ function __c519(j: number): any {
       });
   }
 }
-function __c520(j: number): any {
+function __c522(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           FlowDefinitionName: S.optional(S.String),
-          HumanLoopRequestSource: S.optional(__S(16672, __c521, 0)),
-          HumanLoopActivationConfig: S.optional(__S(16674, __c521, 2)),
-          HumanLoopConfig: S.optional(__S(16675, __c521, 3)),
-          OutputConfig: S.optional(__S(16676, __c521, 4)),
+          HumanLoopRequestSource: S.optional(__S(16736, __c523, 0)),
+          HumanLoopActivationConfig: S.optional(__S(16738, __c523, 2)),
+          HumanLoopConfig: S.optional(__S(16739, __c523, 3)),
+          OutputConfig: S.optional(__S(16740, __c523, 4)),
           RoleArn: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -43267,7 +43416,7 @@ function __c520(j: number): any {
       ).annotate({ identifier: "CreateFlowDefinitionResponse" });
   }
 }
-function __c521(j: number): any {
+function __c523(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43279,7 +43428,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "HumanLoopActivationConditionsConfig" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ HumanLoopActivationConditionsConfig: S.optional(__S(16673, __c521, 1)) }),
+        S.Struct({ HumanLoopActivationConditionsConfig: S.optional(__S(16737, __c523, 1)) }),
       ).annotate({ identifier: "HumanLoopActivationConfig" });
     case 3:
       return S.suspend(() =>
@@ -43292,7 +43441,7 @@ function __c521(j: number): any {
           TaskAvailabilityLifetimeInSeconds: S.optional(S.Number),
           TaskTimeLimitInSeconds: S.optional(S.Number),
           TaskKeywords: S.optional(__S(387, __c12, 3)),
-          PublicWorkforceTaskPrice: S.optional(__S(16705, __c522, 1)),
+          PublicWorkforceTaskPrice: S.optional(__S(16769, __c524, 1)),
         }),
       ).annotate({ identifier: "HumanLoopConfig" });
     case 4:
@@ -43301,7 +43450,7 @@ function __c521(j: number): any {
       ).annotate({ identifier: "FlowDefinitionOutputConfig" });
   }
 }
-function __c522(j: number): any {
+function __c524(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43312,12 +43461,12 @@ function __c522(j: number): any {
         }),
       ).annotate({ identifier: "USD" });
     case 1:
-      return S.suspend(() => S.Struct({ AmountInUsd: S.optional(__S(16704, __c522, 0)) })).annotate(
+      return S.suspend(() => S.Struct({ AmountInUsd: S.optional(__S(16768, __c524, 0)) })).annotate(
         { identifier: "PublicWorkforceTaskPrice" },
       );
   }
 }
-function __c523(j: number): any {
+function __c525(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1248, __c39, 0));
@@ -43325,9 +43474,9 @@ function __c523(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Routing: S.optional(__S(16769, __c524, 1)),
+          Routing: S.optional(__S(16833, __c526, 1)),
           ExecutionRoleArn: S.optional(S.String),
-          Gateways: S.optional(__S(16736, __c523, 0)),
+          Gateways: S.optional(__S(16800, __c525, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -43340,13 +43489,13 @@ function __c523(j: number): any {
           Name: S.optional(S.String),
           Status: S.optional(S.String),
           ExecutionRoleArn: S.optional(S.String),
-          Routing: S.optional(__S(16769, __c524, 1)),
-          Gateways: S.optional(__S(16736, __c523, 0)),
+          Routing: S.optional(__S(16833, __c526, 1)),
+          Gateways: S.optional(__S(16800, __c525, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "CreateGlobalInferenceGatewayResponse" });
   }
 }
-function __c524(j: number): any {
+function __c526(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43358,12 +43507,12 @@ function __c524(j: number): any {
         }),
       ).annotate({ identifier: "GlobalInferenceGatewayRoutingWeights" });
     case 1:
-      return S.suspend(() => S.Struct({ Weights: S.optional(__S(16768, __c524, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Weights: S.optional(__S(16832, __c526, 0)) })).annotate({
         identifier: "GlobalInferenceGatewayRouting",
       });
   }
 }
-function __c525(j: number): any {
+function __c527(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43372,13 +43521,13 @@ function __c525(j: number): any {
           HubDescription: S.optional(S.String),
           HubDisplayName: S.optional(S.String),
           HubSearchKeywords: S.optional(__S(387, __c12, 3)),
-          S3StorageConfig: S.optional(__S(16864, __c527, 0)),
+          S3StorageConfig: S.optional(__S(16928, __c529, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateHubRequest" });
   }
 }
-function __c526(j: number): any {
+function __c528(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ HubArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -43386,7 +43535,7 @@ function __c526(j: number): any {
       });
   }
 }
-function __c527(j: number): any {
+function __c529(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ S3OutputPath: S.optional(S.String) })).annotate({
@@ -43394,7 +43543,7 @@ function __c527(j: number): any {
       });
   }
 }
-function __c528(j: number): any {
+function __c530(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43407,7 +43556,7 @@ function __c528(j: number): any {
           HubContentType: S.optional(S.String),
           HubContentName: S.optional(S.String),
           HubContentVersion: S.optional(S.String),
-          AccessConfig: S.optional(__S(16896, __c528, 0)),
+          AccessConfig: S.optional(__S(16960, __c530, 0)),
           MaxResults: S.optional(S.Number),
           NextToken: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -43417,17 +43566,17 @@ function __c528(j: number): any {
         S.Struct({ Url: S.optional(S.String), LocalPath: S.optional(S.String) }),
       ).annotate({ identifier: "AuthorizedUrl" });
     case 3:
-      return S.Array(__S(16898, __c528, 2));
+      return S.Array(__S(16962, __c530, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          AuthorizedUrlConfigs: S.optional(__S(16899, __c528, 3)),
+          AuthorizedUrlConfigs: S.optional(__S(16963, __c530, 3)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "CreateHubContentPresignedUrlsResponse" });
   }
 }
-function __c529(j: number): any {
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43441,7 +43590,7 @@ function __c529(j: number): any {
       ).annotate({ identifier: "CreateHubContentReferenceRequest" });
   }
 }
-function __c530(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43449,13 +43598,13 @@ function __c530(j: number): any {
       ).annotate({ identifier: "CreateHubContentReferenceResponse" });
   }
 }
-function __c531(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           HumanTaskUiName: S.optional(S.String),
-          UiTemplate: S.optional(__S(17024, __c532, 0)),
+          UiTemplate: S.optional(__S(17088, __c534, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateHumanTaskUiRequest" });
@@ -43465,7 +43614,7 @@ function __c531(j: number): any {
       });
   }
 }
-function __c532(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Content: S.optional(S.String) })).annotate({
@@ -43473,18 +43622,18 @@ function __c532(j: number): any {
       });
   }
 }
-function __c533(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           HyperParameterTuningJobName: S.optional(S.String),
-          HyperParameterTuningJobConfig: S.optional(__S(17132, __c535, 12)),
-          TrainingJobDefinition: S.optional(__S(17137, __c535, 17)),
-          TrainingJobDefinitions: S.optional(__S(17138, __c535, 18)),
-          WarmStartConfig: S.optional(__S(17141, __c535, 21)),
+          HyperParameterTuningJobConfig: S.optional(__S(17196, __c537, 12)),
+          TrainingJobDefinition: S.optional(__S(17201, __c537, 17)),
+          TrainingJobDefinitions: S.optional(__S(17202, __c537, 18)),
+          WarmStartConfig: S.optional(__S(17205, __c537, 21)),
           Tags: S.optional(__S(386, __c12, 2)),
-          Autotune: S.optional(__S(17152, __c536, 0)),
+          Autotune: S.optional(__S(17216, __c538, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateHyperParameterTuningJobRequest" });
     case 1:
@@ -43493,7 +43642,7 @@ function __c533(j: number): any {
       ).annotate({ identifier: "CreateHyperParameterTuningJobResponse" });
   }
 }
-function __c534(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43505,7 +43654,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "ResourceLimits" });
   }
 }
-function __c535(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43513,7 +43662,7 @@ function __c535(j: number): any {
       ).annotate({ identifier: "HyperbandStrategyConfig" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ HyperbandStrategyConfig: S.optional(__S(17120, __c535, 0)) }),
+        S.Struct({ HyperbandStrategyConfig: S.optional(__S(17184, __c537, 0)) }),
       ).annotate({ identifier: "HyperParameterTuningJobStrategyConfig" });
     case 2:
       return S.suspend(() =>
@@ -43525,26 +43674,26 @@ function __c535(j: number): any {
         }),
       ).annotate({ identifier: "IntegerParameterRange" });
     case 3:
-      return S.Array(__S(17122, __c535, 2));
+      return S.Array(__S(17186, __c537, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Values: S.optional(__S(387, __c12, 3)) }),
       ).annotate({ identifier: "CategoricalParameterRange" });
     case 5:
-      return S.Array(__S(17124, __c535, 4));
+      return S.Array(__S(17188, __c537, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), ValueHint: S.optional(S.String) }),
       ).annotate({ identifier: "AutoParameter" });
     case 7:
-      return S.Array(__S(17126, __c535, 6));
+      return S.Array(__S(17190, __c537, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          IntegerParameterRanges: S.optional(__S(17123, __c535, 3)),
-          ContinuousParameterRanges: S.optional(__S(17123, __c535, 3)),
-          CategoricalParameterRanges: S.optional(__S(17125, __c535, 5)),
-          AutoParameters: S.optional(__S(17127, __c535, 7)),
+          IntegerParameterRanges: S.optional(__S(17187, __c537, 3)),
+          ContinuousParameterRanges: S.optional(__S(17187, __c537, 3)),
+          CategoricalParameterRanges: S.optional(__S(17189, __c537, 5)),
+          AutoParameters: S.optional(__S(17191, __c537, 7)),
         }),
       ).annotate({ identifier: "ParameterRanges" });
     case 9:
@@ -43559,20 +43708,20 @@ function __c535(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TargetObjectiveMetricValue: S.optional(S.Number),
-          BestObjectiveNotImproving: S.optional(__S(17129, __c535, 9)),
-          ConvergenceDetected: S.optional(__S(17130, __c535, 10)),
+          BestObjectiveNotImproving: S.optional(__S(17193, __c537, 9)),
+          ConvergenceDetected: S.optional(__S(17194, __c537, 10)),
         }),
       ).annotate({ identifier: "TuningJobCompletionCriteria" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           Strategy: S.optional(S.String),
-          StrategyConfig: S.optional(__S(17121, __c535, 1)),
-          HyperParameterTuningJobObjective: S.optional(__S(8032, __c251, 0)),
-          ResourceLimits: S.optional(__S(17088, __c534, 0)),
-          ParameterRanges: S.optional(__S(17128, __c535, 8)),
+          StrategyConfig: S.optional(__S(17185, __c537, 1)),
+          HyperParameterTuningJobObjective: S.optional(__S(8064, __c252, 0)),
+          ResourceLimits: S.optional(__S(17152, __c536, 0)),
+          ParameterRanges: S.optional(__S(17192, __c537, 8)),
           TrainingJobEarlyStoppingType: S.optional(S.String),
-          TuningJobCompletionCriteria: S.optional(__S(17131, __c535, 11)),
+          TuningJobCompletionCriteria: S.optional(__S(17195, __c537, 11)),
           RandomSeed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HyperParameterTuningJobConfig" });
@@ -43582,7 +43731,7 @@ function __c535(j: number): any {
           TrainingImage: S.optional(S.String),
           TrainingInputMode: S.optional(S.String),
           AlgorithmName: S.optional(S.String),
-          MetricDefinitions: S.optional(__S(8065, __c252, 1)),
+          MetricDefinitions: S.optional(__S(8097, __c253, 1)),
         }),
       ).annotate({ identifier: "HyperParameterAlgorithmSpecification" });
     case 14:
@@ -43594,7 +43743,7 @@ function __c535(j: number): any {
         }),
       ).annotate({ identifier: "HyperParameterTuningInstanceConfig" });
     case 15:
-      return S.Array(__S(17134, __c535, 14));
+      return S.Array(__S(17198, __c537, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -43603,50 +43752,50 @@ function __c535(j: number): any {
           VolumeSizeInGB: S.optional(S.Number),
           VolumeKmsKeyId: S.optional(S.String),
           AllocationStrategy: S.optional(S.String),
-          InstanceConfigs: S.optional(__S(17135, __c535, 15)),
+          InstanceConfigs: S.optional(__S(17199, __c537, 15)),
         }),
       ).annotate({ identifier: "HyperParameterTuningResourceConfig" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           DefinitionName: S.optional(S.String),
-          TuningObjective: S.optional(__S(8032, __c251, 0)),
-          HyperParameterRanges: S.optional(__S(17128, __c535, 8)),
+          TuningObjective: S.optional(__S(8064, __c252, 0)),
+          HyperParameterRanges: S.optional(__S(17192, __c537, 8)),
           StaticHyperParameters: S.optional(__S(384, __c12, 0)),
-          AlgorithmSpecification: S.optional(__S(17133, __c535, 13)),
+          AlgorithmSpecification: S.optional(__S(17197, __c537, 13)),
           RoleArn: S.optional(S.String),
-          InputDataConfig: S.optional(__S(8072, __c252, 8)),
+          InputDataConfig: S.optional(__S(8104, __c253, 8)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          OutputDataConfig: S.optional(__S(8073, __c252, 9)),
-          ResourceConfig: S.optional(__S(8081, __c252, 17)),
-          HyperParameterTuningResourceConfig: S.optional(__S(17136, __c535, 16)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          OutputDataConfig: S.optional(__S(8105, __c253, 9)),
+          ResourceConfig: S.optional(__S(8113, __c253, 17)),
+          HyperParameterTuningResourceConfig: S.optional(__S(17200, __c537, 16)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           EnableNetworkIsolation: S.optional(S.Boolean),
           EnableInterContainerTrafficEncryption: S.optional(S.Boolean),
           EnableManagedSpotTraining: S.optional(S.Boolean),
-          CheckpointConfig: S.optional(__S(17184, __c537, 0)),
-          RetryStrategy: S.optional(__S(17185, __c537, 1)),
+          CheckpointConfig: S.optional(__S(17248, __c539, 0)),
+          RetryStrategy: S.optional(__S(17249, __c539, 1)),
           Environment: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "HyperParameterTrainingJobDefinition" });
     case 18:
-      return S.Array(__S(17137, __c535, 17));
+      return S.Array(__S(17201, __c537, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({ HyperParameterTuningJobName: S.optional(S.String) }),
       ).annotate({ identifier: "ParentHyperParameterTuningJob" });
     case 20:
-      return S.Array(__S(17139, __c535, 19));
+      return S.Array(__S(17203, __c537, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          ParentHyperParameterTuningJobs: S.optional(__S(17140, __c535, 20)),
+          ParentHyperParameterTuningJobs: S.optional(__S(17204, __c537, 20)),
           WarmStartType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HyperParameterTuningJobWarmStartConfig" });
   }
 }
-function __c536(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Mode: S.optional(S.String) })).annotate({
@@ -43654,7 +43803,7 @@ function __c536(j: number): any {
       });
   }
 }
-function __c537(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43666,7 +43815,7 @@ function __c537(j: number): any {
       });
   }
 }
-function __c538(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43680,7 +43829,7 @@ function __c538(j: number): any {
       ).annotate({ identifier: "CreateImageRequest" });
   }
 }
-function __c539(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ImageArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -43688,7 +43837,7 @@ function __c539(j: number): any {
       });
   }
 }
-function __c540(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43708,7 +43857,7 @@ function __c540(j: number): any {
       ).annotate({ identifier: "CreateImageVersionRequest" });
   }
 }
-function __c541(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ImageVersionArn: S.optional(S.String) }).pipe(ns)).annotate(
@@ -43716,7 +43865,7 @@ function __c541(j: number): any {
       );
   }
 }
-function __c542(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43724,15 +43873,15 @@ function __c542(j: number): any {
           InferenceComponentName: S.optional(S.String),
           EndpointName: S.optional(S.String),
           VariantName: S.optional(S.String),
-          Specification: S.optional(__S(17409, __c544, 1)),
-          Specifications: S.optional(__S(17410, __c544, 2)),
-          RuntimeConfig: S.optional(__S(17440, __c545, 0)),
+          Specification: S.optional(__S(17473, __c546, 1)),
+          Specifications: S.optional(__S(17474, __c546, 2)),
+          RuntimeConfig: S.optional(__S(17504, __c547, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInferenceComponentInput" });
   }
 }
-function __c543(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43763,12 +43912,12 @@ function __c543(j: number): any {
       return S.suspend(() =>
         S.Struct({
           PlacementStrategy: S.optional(S.String),
-          AvailabilityZoneBalance: S.optional(__S(17379, __c543, 3)),
+          AvailabilityZoneBalance: S.optional(__S(17443, __c545, 3)),
         }),
       ).annotate({ identifier: "InferenceComponentSchedulingConfig" });
   }
 }
-function __c544(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43776,7 +43925,7 @@ function __c544(j: number): any {
           Image: S.optional(S.String),
           ArtifactUrl: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          ContainerMetricsConfig: S.optional(__S(17474, __c546, 2)),
+          ContainerMetricsConfig: S.optional(__S(17538, __c548, 2)),
         }),
       ).annotate({ identifier: "InferenceComponentContainerSpecification" });
     case 1:
@@ -43784,19 +43933,19 @@ function __c544(j: number): any {
         S.Struct({
           InstanceType: S.optional(S.String),
           ModelName: S.optional(S.String),
-          Container: S.optional(__S(17408, __c544, 0)),
-          StartupParameters: S.optional(__S(17376, __c543, 0)),
-          ComputeResourceRequirements: S.optional(__S(17377, __c543, 1)),
+          Container: S.optional(__S(17472, __c546, 0)),
+          StartupParameters: S.optional(__S(17440, __c545, 0)),
+          ComputeResourceRequirements: S.optional(__S(17441, __c545, 1)),
           BaseInferenceComponentName: S.optional(S.String),
-          DataCacheConfig: S.optional(__S(17378, __c543, 2)),
-          SchedulingConfig: S.optional(__S(17380, __c543, 4)),
+          DataCacheConfig: S.optional(__S(17442, __c545, 2)),
+          SchedulingConfig: S.optional(__S(17444, __c545, 4)),
         }),
       ).annotate({ identifier: "InferenceComponentSpecification" });
     case 2:
-      return S.Array(__S(17409, __c544, 1));
+      return S.Array(__S(17473, __c546, 1));
   }
 }
-function __c545(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ CopyCount: S.optional(S.Number) })).annotate({
@@ -43808,7 +43957,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "CreateInferenceComponentOutput" });
   }
 }
-function __c546(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43818,34 +43967,34 @@ function __c546(j: number): any {
         }),
       ).annotate({ identifier: "MetricsEndpoint" });
     case 1:
-      return S.Array(__S(17472, __c546, 0));
+      return S.Array(__S(17536, __c548, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ MetricsEndpoints: S.optional(__S(17473, __c546, 1)) }),
+        S.Struct({ MetricsEndpoints: S.optional(__S(17537, __c548, 1)) }),
       ).annotate({ identifier: "ContainerMetricsConfig" });
   }
 }
-function __c547(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Type: S.optional(S.String),
-          Schedule: S.optional(__S(17568, __c549, 0)),
+          Schedule: S.optional(__S(17632, __c551, 0)),
           Description: S.optional(S.String),
           RoleArn: S.optional(S.String),
           EndpointName: S.optional(S.String),
-          ModelVariants: S.optional(__S(17665, __c552, 1)),
-          DataStorageConfig: S.optional(__S(17632, __c551, 0)),
-          ShadowModeConfig: S.optional(__S(17635, __c551, 3)),
+          ModelVariants: S.optional(__S(17729, __c554, 1)),
+          DataStorageConfig: S.optional(__S(17696, __c553, 0)),
+          ShadowModeConfig: S.optional(__S(17699, __c553, 3)),
           KmsKey: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInferenceExperimentRequest" });
   }
 }
-function __c548(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43853,7 +44002,7 @@ function __c548(j: number): any {
       ).annotate({ identifier: "CreateInferenceExperimentResponse" });
   }
 }
-function __c549(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43864,25 +44013,25 @@ function __c549(j: number): any {
       ).annotate({ identifier: "InferenceExperimentSchedule" });
   }
 }
-function __c550(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InfrastructureType: S.optional(S.String),
-          RealTimeInferenceConfig: S.optional(__S(17696, __c553, 0)),
+          RealTimeInferenceConfig: S.optional(__S(17760, __c555, 0)),
         }),
       ).annotate({ identifier: "ModelInfrastructureConfig" });
   }
 }
-function __c551(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Destination: S.optional(S.String),
           KmsKey: S.optional(S.String),
-          ContentType: S.optional(__S(16352, __c511, 0)),
+          ContentType: S.optional(__S(16416, __c513, 0)),
         }),
       ).annotate({ identifier: "InferenceExperimentDataStorageConfig" });
     case 1:
@@ -43893,31 +44042,31 @@ function __c551(j: number): any {
         }),
       ).annotate({ identifier: "ShadowModelVariantConfig" });
     case 2:
-      return S.Array(__S(17633, __c551, 1));
+      return S.Array(__S(17697, __c553, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           SourceModelVariantName: S.optional(S.String),
-          ShadowModelVariants: S.optional(__S(17634, __c551, 2)),
+          ShadowModelVariants: S.optional(__S(17698, __c553, 2)),
         }),
       ).annotate({ identifier: "ShadowModeConfig" });
   }
 }
-function __c552(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ModelName: S.optional(S.String),
           VariantName: S.optional(S.String),
-          InfrastructureConfig: S.optional(__S(17600, __c550, 0)),
+          InfrastructureConfig: S.optional(__S(17664, __c552, 0)),
         }),
       ).annotate({ identifier: "ModelVariantConfig" });
     case 1:
-      return S.Array(__S(17664, __c552, 0));
+      return S.Array(__S(17728, __c554, 0));
   }
 }
-function __c553(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43925,7 +44074,7 @@ function __c553(j: number): any {
       ).annotate({ identifier: "RealTimeInferenceConfig" });
   }
 }
-function __c554(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ S3OutputUri: S.optional(S.String) })).annotate({
@@ -43935,7 +44084,7 @@ function __c554(j: number): any {
       return S.suspend(() =>
         S.Struct({
           KmsKeyId: S.optional(S.String),
-          CompiledOutputConfig: S.optional(__S(17728, __c554, 0)),
+          CompiledOutputConfig: S.optional(__S(17792, __c556, 0)),
         }),
       ).annotate({ identifier: "RecommendationJobOutputConfig" });
     case 2:
@@ -43944,16 +44093,16 @@ function __c554(j: number): any {
           JobName: S.optional(S.String),
           JobType: S.optional(S.String),
           RoleArn: S.optional(S.String),
-          InputConfig: S.optional(__S(17805, __c556, 13)),
+          InputConfig: S.optional(__S(17869, __c558, 13)),
           JobDescription: S.optional(S.String),
-          StoppingConditions: S.optional(__S(17808, __c556, 16)),
-          OutputConfig: S.optional(__S(17729, __c554, 1)),
+          StoppingConditions: S.optional(__S(17872, __c558, 16)),
+          OutputConfig: S.optional(__S(17793, __c556, 1)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInferenceRecommendationsJobRequest" });
   }
 }
-function __c555(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EndpointName: S.optional(S.String) })).annotate({
@@ -43961,7 +44110,7 @@ function __c555(j: number): any {
       });
   }
 }
-function __c556(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -43972,7 +44121,7 @@ function __c556(j: number): any {
         }),
       ).annotate({ identifier: "Phase" });
     case 1:
-      return S.Array(__S(17792, __c556, 0));
+      return S.Array(__S(17856, __c558, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -43985,8 +44134,8 @@ function __c556(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TrafficType: S.optional(S.String),
-          Phases: S.optional(__S(17793, __c556, 1)),
-          Stairs: S.optional(__S(17794, __c556, 2)),
+          Phases: S.optional(__S(17857, __c558, 1)),
+          Stairs: S.optional(__S(17858, __c558, 2)),
         }),
       ).annotate({ identifier: "TrafficPattern" });
     case 4:
@@ -44001,10 +44150,10 @@ function __c556(j: number): any {
         S.Struct({ Name: S.optional(S.String), Value: S.optional(__S(387, __c12, 3)) }),
       ).annotate({ identifier: "CategoricalParameter" });
     case 6:
-      return S.Array(__S(17797, __c556, 5));
+      return S.Array(__S(17861, __c558, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ CategoricalParameterRanges: S.optional(__S(17798, __c556, 6)) }),
+        S.Struct({ CategoricalParameterRanges: S.optional(__S(17862, __c558, 6)) }),
       ).annotate({ identifier: "EnvironmentParameterRanges" });
     case 8:
       return S.suspend(() =>
@@ -44012,11 +44161,11 @@ function __c556(j: number): any {
           InstanceType: S.optional(S.String),
           ServerlessConfig: S.optional(__S(406, __c12, 22)),
           InferenceSpecificationName: S.optional(S.String),
-          EnvironmentParameterRanges: S.optional(__S(17799, __c556, 7)),
+          EnvironmentParameterRanges: S.optional(__S(17863, __c558, 7)),
         }),
       ).annotate({ identifier: "EndpointInputConfiguration" });
     case 9:
-      return S.Array(__S(17800, __c556, 8));
+      return S.Array(__S(17864, __c558, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -44031,7 +44180,7 @@ function __c556(j: number): any {
           Task: S.optional(S.String),
           Framework: S.optional(S.String),
           FrameworkVersion: S.optional(S.String),
-          PayloadConfig: S.optional(__S(17802, __c556, 10)),
+          PayloadConfig: S.optional(__S(17866, __c558, 10)),
           NearestModelName: S.optional(S.String),
           SupportedInstanceTypes: S.optional(__S(387, __c12, 3)),
           SupportedEndpointType: S.optional(S.String),
@@ -44040,19 +44189,19 @@ function __c556(j: number): any {
         }),
       ).annotate({ identifier: "RecommendationJobContainerConfig" });
     case 12:
-      return S.Array(__S(17760, __c555, 0));
+      return S.Array(__S(17824, __c557, 0));
     case 13:
       return S.suspend(() =>
         S.Struct({
           ModelPackageVersionArn: S.optional(S.String),
           ModelName: S.optional(S.String),
           JobDurationInSeconds: S.optional(S.Number),
-          TrafficPattern: S.optional(__S(17795, __c556, 3)),
-          ResourceLimit: S.optional(__S(17796, __c556, 4)),
-          EndpointConfigurations: S.optional(__S(17801, __c556, 9)),
+          TrafficPattern: S.optional(__S(17859, __c558, 3)),
+          ResourceLimit: S.optional(__S(17860, __c558, 4)),
+          EndpointConfigurations: S.optional(__S(17865, __c558, 9)),
           VolumeKmsKeyId: S.optional(S.String),
-          ContainerConfig: S.optional(__S(17803, __c556, 11)),
-          Endpoints: S.optional(__S(17804, __c556, 12)),
+          ContainerConfig: S.optional(__S(17867, __c558, 11)),
+          Endpoints: S.optional(__S(17868, __c558, 12)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
         }),
       ).annotate({ identifier: "RecommendationJobInputConfig" });
@@ -44061,18 +44210,18 @@ function __c556(j: number): any {
         S.Struct({ Percentile: S.optional(S.String), ValueInMilliseconds: S.optional(S.Number) }),
       ).annotate({ identifier: "ModelLatencyThreshold" });
     case 15:
-      return S.Array(__S(17806, __c556, 14));
+      return S.Array(__S(17870, __c558, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           MaxInvocations: S.optional(S.Number),
-          ModelLatencyThresholds: S.optional(__S(17807, __c556, 15)),
+          ModelLatencyThresholds: S.optional(__S(17871, __c558, 15)),
           FlatInvocations: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecommendationJobStoppingConditions" });
   }
 }
-function __c557(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ JobArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -44080,27 +44229,27 @@ function __c557(j: number): any {
       });
   }
 }
-function __c558(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InferenceRouterName: S.optional(S.String),
-          RoutingTargets: S.optional(__S(17895, __c559, 7)),
+          RoutingTargets: S.optional(__S(17959, __c561, 7)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateInferenceRouterInput" });
   }
 }
-function __c559(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ ResourceArn: S.optional(S.String), RoutingStatus: S.optional(S.String) }),
       ).annotate({ identifier: "Destination" });
     case 1:
-      return S.Array(__S(17888, __c559, 0));
+      return S.Array(__S(17952, __c561, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ SuccessTopic: S.optional(S.String), ErrorTopic: S.optional(S.String) }),
@@ -44111,7 +44260,7 @@ function __c559(j: number): any {
           S3OutputPath: S.optional(S.String),
           S3FailurePath: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
-          NotificationConfig: S.optional(__S(17890, __c559, 2)),
+          NotificationConfig: S.optional(__S(17954, __c561, 2)),
         }),
       ).annotate({ identifier: "RoutingTargetAsyncInferenceOutputConfig" });
     case 4:
@@ -44121,24 +44270,24 @@ function __c559(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          OutputConfig: S.optional(__S(17891, __c559, 3)),
-          ClientConfig: S.optional(__S(17892, __c559, 4)),
+          OutputConfig: S.optional(__S(17955, __c561, 3)),
+          ClientConfig: S.optional(__S(17956, __c561, 4)),
         }),
       ).annotate({ identifier: "RoutingTargetAsyncInferenceConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Destinations: S.optional(__S(17889, __c559, 1)),
-          AsyncInferenceConfig: S.optional(__S(17893, __c559, 5)),
+          Destinations: S.optional(__S(17953, __c561, 1)),
+          AsyncInferenceConfig: S.optional(__S(17957, __c561, 5)),
           RoutingPreference: S.optional(S.String),
         }),
       ).annotate({ identifier: "RoutingTarget" });
     case 7:
-      return S.Array(__S(17894, __c559, 6));
+      return S.Array(__S(17958, __c561, 6));
   }
 }
-function __c560(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44146,7 +44295,7 @@ function __c560(j: number): any {
       ).annotate({ identifier: "CreateInferenceRouterOutput" });
   }
 }
-function __c561(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44161,20 +44310,20 @@ function __c561(j: number): any {
       ).annotate({ identifier: "CreateJobRequest" });
   }
 }
-function __c562(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           LabelingJobName: S.optional(S.String),
           LabelAttributeName: S.optional(S.String),
-          InputConfig: S.optional(__S(18052, __c564, 4)),
-          OutputConfig: S.optional(__S(18016, __c563, 0)),
+          InputConfig: S.optional(__S(18116, __c566, 4)),
+          OutputConfig: S.optional(__S(18080, __c565, 0)),
           RoleArn: S.optional(S.String),
           LabelCategoryConfigS3Uri: S.optional(S.String),
-          StoppingConditions: S.optional(__S(18017, __c563, 1)),
-          LabelingJobAlgorithmsConfig: S.optional(__S(18019, __c563, 3)),
-          HumanTaskConfig: S.optional(__S(18022, __c563, 6)),
+          StoppingConditions: S.optional(__S(18081, __c565, 1)),
+          LabelingJobAlgorithmsConfig: S.optional(__S(18083, __c565, 3)),
+          HumanTaskConfig: S.optional(__S(18086, __c565, 6)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateLabelingJobRequest" });
@@ -44184,7 +44333,7 @@ function __c562(j: number): any {
       });
   }
 }
-function __c563(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44213,7 +44362,7 @@ function __c563(j: number): any {
         S.Struct({
           LabelingJobAlgorithmSpecificationArn: S.optional(S.String),
           InitialActiveLearningModelArn: S.optional(S.String),
-          LabelingJobResourceConfig: S.optional(__S(18018, __c563, 2)),
+          LabelingJobResourceConfig: S.optional(__S(18082, __c565, 2)),
         }),
       ).annotate({ identifier: "LabelingJobAlgorithmsConfig" });
     case 4:
@@ -44228,7 +44377,7 @@ function __c563(j: number): any {
       return S.suspend(() =>
         S.Struct({
           WorkteamArn: S.optional(S.String),
-          UiConfig: S.optional(__S(18020, __c563, 4)),
+          UiConfig: S.optional(__S(18084, __c565, 4)),
           PreHumanTaskLambdaArn: S.optional(S.String),
           TaskKeywords: S.optional(__S(387, __c12, 3)),
           TaskTitle: S.optional(S.String),
@@ -44237,13 +44386,13 @@ function __c563(j: number): any {
           TaskTimeLimitInSeconds: S.optional(S.Number),
           TaskAvailabilityLifetimeInSeconds: S.optional(S.Number),
           MaxConcurrentTaskCount: S.optional(S.Number),
-          AnnotationConsolidationConfig: S.optional(__S(18021, __c563, 5)),
-          PublicWorkforceTaskPrice: S.optional(__S(16705, __c522, 1)),
+          AnnotationConsolidationConfig: S.optional(__S(18085, __c565, 5)),
+          PublicWorkforceTaskPrice: S.optional(__S(16769, __c524, 1)),
         }),
       ).annotate({ identifier: "HumanTaskConfig" });
   }
 }
-function __c564(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ManifestS3Uri: S.optional(S.String) })).annotate({
@@ -44256,8 +44405,8 @@ function __c564(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          S3DataSource: S.optional(__S(18048, __c564, 0)),
-          SnsDataSource: S.optional(__S(18049, __c564, 1)),
+          S3DataSource: S.optional(__S(18112, __c566, 0)),
+          SnsDataSource: S.optional(__S(18113, __c566, 1)),
         }),
       ).annotate({ identifier: "LabelingJobDataSource" });
     case 3:
@@ -44267,13 +44416,13 @@ function __c564(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          DataSource: S.optional(__S(18050, __c564, 2)),
-          DataAttributes: S.optional(__S(18051, __c564, 3)),
+          DataSource: S.optional(__S(18114, __c566, 2)),
+          DataAttributes: S.optional(__S(18115, __c566, 3)),
         }),
       ).annotate({ identifier: "LabelingJobInputConfig" });
   }
 }
-function __c565(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44281,14 +44430,14 @@ function __c565(j: number): any {
           Name: S.optional(S.String),
           Type: S.optional(S.String),
           Description: S.optional(S.String),
-          RequiredMetrics: S.optional(__S(18113, __c566, 1)),
+          RequiredMetrics: S.optional(__S(18177, __c568, 1)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateLeaderboardRequest" });
   }
 }
-function __c566(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44298,10 +44447,10 @@ function __c566(j: number): any {
         }),
       ).annotate({ identifier: "LeaderboardRequiredMetric" });
     case 1:
-      return S.Array(__S(18112, __c566, 0));
+      return S.Array(__S(18176, __c568, 0));
   }
 }
-function __c567(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Arn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -44309,7 +44458,7 @@ function __c567(j: number): any {
       });
   }
 }
-function __c568(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44318,7 +44467,7 @@ function __c568(j: number): any {
           ArtifactStoreUri: S.optional(S.String),
           RoleArn: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
-          AccessControlConfiguration: S.optional(__S(18208, __c569, 0)),
+          AccessControlConfiguration: S.optional(__S(18272, __c571, 0)),
           ModelRegistrationMode: S.optional(S.String),
           WeeklyMaintenanceWindowStart: S.optional(S.String),
           AccountDefaultStatus: S.optional(S.String),
@@ -44328,7 +44477,7 @@ function __c568(j: number): any {
       ).annotate({ identifier: "CreateMlflowAppRequest" });
   }
 }
-function __c569(j: number): any {
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44336,7 +44485,7 @@ function __c569(j: number): any {
       ).annotate({ identifier: "AccessControlConfiguration" });
   }
 }
-function __c570(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44355,7 +44504,7 @@ function __c570(j: number): any {
       ).annotate({ identifier: "CreateMlflowTrackingServerRequest" });
   }
 }
-function __c571(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44363,15 +44512,15 @@ function __c571(j: number): any {
       ).annotate({ identifier: "CreateMlflowTrackingServerResponse" });
   }
 }
-function __c572(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ModelName: S.optional(S.String),
-          PrimaryContainer: S.optional(__S(18339, __c573, 3)),
-          Containers: S.optional(__S(18340, __c573, 4)),
-          InferenceExecutionConfig: S.optional(__S(17152, __c536, 0)),
+          PrimaryContainer: S.optional(__S(18403, __c575, 3)),
+          Containers: S.optional(__S(18404, __c575, 4)),
+          InferenceExecutionConfig: S.optional(__S(17216, __c538, 0)),
           ExecutionRoleArn: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
@@ -44384,7 +44533,7 @@ function __c572(j: number): any {
       });
   }
 }
-function __c573(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44394,7 +44543,7 @@ function __c573(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RepositoryAccessMode: S.optional(S.String),
-          RepositoryAuthConfig: S.optional(__S(18336, __c573, 0)),
+          RepositoryAuthConfig: S.optional(__S(18400, __c575, 0)),
         }),
       ).annotate({ identifier: "ImageConfig" });
     case 2:
@@ -44406,7 +44555,7 @@ function __c573(j: number): any {
         S.Struct({
           ContainerHostname: S.optional(S.String),
           Image: S.optional(S.String),
-          ImageConfig: S.optional(__S(18337, __c573, 1)),
+          ImageConfig: S.optional(__S(18401, __c575, 1)),
           Mode: S.optional(S.String),
           ModelDataUrl: S.optional(S.String),
           ModelDataSource: S.optional(__S(4289, __c134, 1)),
@@ -44414,23 +44563,23 @@ function __c573(j: number): any {
           Environment: S.optional(__S(384, __c12, 0)),
           ModelPackageName: S.optional(S.String),
           InferenceSpecificationName: S.optional(S.String),
-          MultiModelConfig: S.optional(__S(18338, __c573, 2)),
-          ContainerMetricsConfig: S.optional(__S(17474, __c546, 2)),
+          MultiModelConfig: S.optional(__S(18402, __c575, 2)),
+          ContainerMetricsConfig: S.optional(__S(17538, __c548, 2)),
         }),
       ).annotate({ identifier: "ContainerDefinition" });
     case 4:
-      return S.Array(__S(18339, __c573, 3));
+      return S.Array(__S(18403, __c575, 3));
   }
 }
-function __c574(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           JobDefinitionName: S.optional(S.String),
-          ModelBiasBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelBiasAppSpecification: S.optional(__S(18400, __c575, 0)),
-          ModelBiasJobInput: S.optional(__S(18464, __c577, 0)),
+          ModelBiasBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelBiasAppSpecification: S.optional(__S(18464, __c577, 0)),
+          ModelBiasJobInput: S.optional(__S(18528, __c579, 0)),
           ModelBiasJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
@@ -44441,7 +44590,7 @@ function __c574(j: number): any {
       ).annotate({ identifier: "CreateModelBiasJobDefinitionRequest" });
   }
 }
-function __c575(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44453,7 +44602,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "ModelBiasAppSpecification" });
   }
 }
-function __c576(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44464,7 +44613,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "ModelBiasBaselineConfig" });
   }
 }
-function __c577(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44476,13 +44625,13 @@ function __c577(j: number): any {
       ).annotate({ identifier: "ModelBiasJobInput" });
   }
 }
-function __c578(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ModelCardName: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
           Content: S.optional(SensitiveString),
           ModelCardStatus: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
@@ -44490,7 +44639,7 @@ function __c578(j: number): any {
       ).annotate({ identifier: "CreateModelCardRequest" });
   }
 }
-function __c579(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ModelCardArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -44498,7 +44647,7 @@ function __c579(j: number): any {
       });
   }
 }
-function __c580(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44506,7 +44655,7 @@ function __c580(j: number): any {
           ModelCardName: S.optional(S.String),
           ModelCardVersion: S.optional(S.Number),
           ModelCardExportJobName: S.optional(S.String),
-          OutputConfig: S.optional(__S(16864, __c527, 0)),
+          OutputConfig: S.optional(__S(16928, __c529, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateModelCardExportJobRequest" });
     case 1:
@@ -44515,14 +44664,14 @@ function __c580(j: number): any {
       ).annotate({ identifier: "CreateModelCardExportJobResponse" });
   }
 }
-function __c581(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           JobDefinitionName: S.optional(S.String),
-          ModelExplainabilityBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelExplainabilityAppSpecification: S.optional(__S(18400, __c575, 0)),
+          ModelExplainabilityBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelExplainabilityAppSpecification: S.optional(__S(18464, __c577, 0)),
           ModelExplainabilityJobInput: S.optional(__S(397, __c12, 13)),
           ModelExplainabilityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
@@ -44534,7 +44683,7 @@ function __c581(j: number): any {
       ).annotate({ identifier: "CreateModelExplainabilityJobDefinitionRequest" });
   }
 }
-function __c582(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44544,31 +44693,31 @@ function __c582(j: number): any {
           ModelPackageDescription: S.optional(S.String),
           ModelPackageRegistrationType: S.optional(S.String),
           InferenceSpecification: S.optional(__S(4325, __c135, 5)),
-          ValidationSpecification: S.optional(__S(18690, __c584, 2)),
-          SourceAlgorithmSpecification: S.optional(__S(18693, __c584, 5)),
+          ValidationSpecification: S.optional(__S(18754, __c586, 2)),
+          SourceAlgorithmSpecification: S.optional(__S(18757, __c586, 5)),
           CertifyForMarketplace: S.optional(S.Boolean),
           Tags: S.optional(__S(386, __c12, 2)),
           ModelApprovalStatus: S.optional(S.String),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
-          ModelMetrics: S.optional(__S(18698, __c584, 10)),
+          ModelMetrics: S.optional(__S(18762, __c586, 10)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Domain: S.optional(S.String),
           Task: S.optional(S.String),
           SamplePayloadUrl: S.optional(S.String),
           CustomerMetadataProperties: S.optional(__S(384, __c12, 0)),
-          DriftCheckBaselines: S.optional(__S(18701, __c584, 13)),
-          AdditionalInferenceSpecifications: S.optional(__S(18721, __c585, 1)),
+          DriftCheckBaselines: S.optional(__S(18765, __c586, 13)),
+          AdditionalInferenceSpecifications: S.optional(__S(18785, __c587, 1)),
           SkipModelValidation: S.optional(S.String),
           SourceUri: S.optional(S.String),
-          SecurityConfig: S.optional(__S(16608, __c519, 0)),
-          ModelCard: S.optional(__S(18722, __c585, 2)),
-          ModelLifeCycle: S.optional(__S(18656, __c583, 0)),
+          SecurityConfig: S.optional(__S(16672, __c521, 0)),
+          ModelCard: S.optional(__S(18786, __c587, 2)),
+          ModelLifeCycle: S.optional(__S(18720, __c585, 0)),
           ManagedStorageType: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateModelPackageInput" });
   }
 }
-function __c583(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44580,22 +44729,22 @@ function __c583(j: number): any {
       ).annotate({ identifier: "ModelLifeCycle" });
   }
 }
-function __c584(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ProfileName: S.optional(S.String),
-          TransformJobDefinition: S.optional(__S(8096, __c253, 0)),
+          TransformJobDefinition: S.optional(__S(8128, __c254, 0)),
         }),
       ).annotate({ identifier: "ModelPackageValidationProfile" });
     case 1:
-      return S.Array(__S(18688, __c584, 0));
+      return S.Array(__S(18752, __c586, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ValidationRole: S.optional(S.String),
-          ValidationProfiles: S.optional(__S(18689, __c584, 1)),
+          ValidationProfiles: S.optional(__S(18753, __c586, 1)),
         }),
       ).annotate({ identifier: "ModelPackageValidationSpecification" });
     case 3:
@@ -44608,10 +44757,10 @@ function __c584(j: number): any {
         }),
       ).annotate({ identifier: "SourceAlgorithm" });
     case 4:
-      return S.Array(__S(18691, __c584, 3));
+      return S.Array(__S(18755, __c586, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ SourceAlgorithms: S.optional(__S(18692, __c584, 4)) }),
+        S.Struct({ SourceAlgorithms: S.optional(__S(18756, __c586, 4)) }),
       ).annotate({ identifier: "SourceAlgorithmSpecification" });
     case 6:
       return S.suspend(() =>
@@ -44624,58 +44773,58 @@ function __c584(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          Statistics: S.optional(__S(18694, __c584, 6)),
-          Constraints: S.optional(__S(18694, __c584, 6)),
+          Statistics: S.optional(__S(18758, __c586, 6)),
+          Constraints: S.optional(__S(18758, __c586, 6)),
         }),
       ).annotate({ identifier: "ModelQuality" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Report: S.optional(__S(18694, __c584, 6)),
-          PreTrainingReport: S.optional(__S(18694, __c584, 6)),
-          PostTrainingReport: S.optional(__S(18694, __c584, 6)),
+          Report: S.optional(__S(18758, __c586, 6)),
+          PreTrainingReport: S.optional(__S(18758, __c586, 6)),
+          PostTrainingReport: S.optional(__S(18758, __c586, 6)),
         }),
       ).annotate({ identifier: "Bias" });
     case 9:
-      return S.suspend(() => S.Struct({ Report: S.optional(__S(18694, __c584, 6)) })).annotate({
+      return S.suspend(() => S.Struct({ Report: S.optional(__S(18758, __c586, 6)) })).annotate({
         identifier: "Explainability",
       });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          ModelQuality: S.optional(__S(18695, __c584, 7)),
-          ModelDataQuality: S.optional(__S(18695, __c584, 7)),
-          Bias: S.optional(__S(18696, __c584, 8)),
-          Explainability: S.optional(__S(18697, __c584, 9)),
+          ModelQuality: S.optional(__S(18759, __c586, 7)),
+          ModelDataQuality: S.optional(__S(18759, __c586, 7)),
+          Bias: S.optional(__S(18760, __c586, 8)),
+          Explainability: S.optional(__S(18761, __c586, 9)),
         }),
       ).annotate({ identifier: "ModelMetrics" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          ConfigFile: S.optional(__S(18694, __c584, 6)),
-          PreTrainingConstraints: S.optional(__S(18694, __c584, 6)),
-          PostTrainingConstraints: S.optional(__S(18694, __c584, 6)),
+          ConfigFile: S.optional(__S(18758, __c586, 6)),
+          PreTrainingConstraints: S.optional(__S(18758, __c586, 6)),
+          PostTrainingConstraints: S.optional(__S(18758, __c586, 6)),
         }),
       ).annotate({ identifier: "DriftCheckBias" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          Constraints: S.optional(__S(18694, __c584, 6)),
-          ConfigFile: S.optional(__S(18694, __c584, 6)),
+          Constraints: S.optional(__S(18758, __c586, 6)),
+          ConfigFile: S.optional(__S(18758, __c586, 6)),
         }),
       ).annotate({ identifier: "DriftCheckExplainability" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          Bias: S.optional(__S(18699, __c584, 11)),
-          Explainability: S.optional(__S(18700, __c584, 12)),
-          ModelQuality: S.optional(__S(18695, __c584, 7)),
-          ModelDataQuality: S.optional(__S(18695, __c584, 7)),
+          Bias: S.optional(__S(18763, __c586, 11)),
+          Explainability: S.optional(__S(18764, __c586, 12)),
+          ModelQuality: S.optional(__S(18759, __c586, 7)),
+          ModelDataQuality: S.optional(__S(18759, __c586, 7)),
         }),
       ).annotate({ identifier: "DriftCheckBaselines" });
   }
 }
-function __c585(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44690,7 +44839,7 @@ function __c585(j: number): any {
         }),
       ).annotate({ identifier: "AdditionalInferenceSpecificationDefinition" });
     case 1:
-      return S.Array(__S(18720, __c585, 0));
+      return S.Array(__S(18784, __c587, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -44700,7 +44849,7 @@ function __c585(j: number): any {
       ).annotate({ identifier: "ModelPackageModelCard" });
   }
 }
-function __c586(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ModelPackageArn: S.optional(S.String) }).pipe(ns)).annotate(
@@ -44708,7 +44857,7 @@ function __c586(j: number): any {
       );
   }
 }
-function __c587(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44716,12 +44865,12 @@ function __c587(j: number): any {
           ModelPackageGroupName: S.optional(S.String),
           ModelPackageGroupDescription: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          ManagedConfiguration: S.optional(__S(18816, __c588, 0)),
+          ManagedConfiguration: S.optional(__S(18880, __c590, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateModelPackageGroupInput" });
   }
 }
-function __c588(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ ManagedStorageType: S.optional(S.String) })).annotate({
@@ -44729,7 +44878,7 @@ function __c588(j: number): any {
       });
   }
 }
-function __c589(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44737,15 +44886,15 @@ function __c589(j: number): any {
       ).annotate({ identifier: "CreateModelPackageGroupOutput" });
   }
 }
-function __c590(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           JobDefinitionName: S.optional(S.String),
-          ModelQualityBaselineConfig: S.optional(__S(18432, __c576, 0)),
-          ModelQualityAppSpecification: S.optional(__S(18912, __c591, 0)),
-          ModelQualityJobInput: S.optional(__S(18464, __c577, 0)),
+          ModelQualityBaselineConfig: S.optional(__S(18496, __c578, 0)),
+          ModelQualityAppSpecification: S.optional(__S(18976, __c593, 0)),
+          ModelQualityJobInput: S.optional(__S(18528, __c579, 0)),
           ModelQualityJobOutputConfig: S.optional(__S(401, __c12, 17)),
           JobResources: S.optional(__S(403, __c12, 19)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
@@ -44756,7 +44905,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "CreateModelQualityJobDefinitionRequest" });
   }
 }
-function __c591(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44772,7 +44921,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "ModelQualityAppSpecification" });
   }
 }
-function __c592(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44784,7 +44933,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "CreateMonitoringScheduleRequest" });
   }
 }
-function __c593(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44792,7 +44941,7 @@ function __c593(j: number): any {
       ).annotate({ identifier: "CreateMonitoringScheduleResponse" });
   }
 }
-function __c594(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44813,7 +44962,7 @@ function __c594(j: number): any {
           AdditionalCodeRepositories: S.optional(__S(387, __c12, 3)),
           RootAccess: S.optional(S.String),
           PlatformIdentifier: S.optional(S.String),
-          InstanceMetadataServiceConfiguration: S.optional(__S(19040, __c595, 0)),
+          InstanceMetadataServiceConfiguration: S.optional(__S(19104, __c597, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateNotebookInstanceInput" });
     case 1:
@@ -44822,7 +44971,7 @@ function __c594(j: number): any {
       ).annotate({ identifier: "CreateNotebookInstanceOutput" });
   }
 }
-function __c595(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44830,14 +44979,14 @@ function __c595(j: number): any {
       ).annotate({ identifier: "InstanceMetadataServiceConfiguration" });
   }
 }
-function __c596(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           NotebookInstanceLifecycleConfigName: S.optional(S.String),
-          OnCreate: S.optional(__S(19104, __c597, 0)),
-          OnStart: S.optional(__S(19104, __c597, 0)),
+          OnCreate: S.optional(__S(19168, __c599, 0)),
+          OnStart: S.optional(__S(19168, __c599, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateNotebookInstanceLifecycleConfigInput" });
@@ -44847,26 +44996,26 @@ function __c596(j: number): any {
       ).annotate({ identifier: "CreateNotebookInstanceLifecycleConfigOutput" });
   }
 }
-function __c597(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(17024, __c532, 0));
+      return S.Array(__S(17088, __c534, 0));
   }
 }
-function __c598(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           OptimizationJobName: S.optional(S.String),
           RoleArn: S.optional(S.String),
-          ModelSource: S.optional(__S(19170, __c599, 2)),
+          ModelSource: S.optional(__S(19234, __c601, 2)),
           DeploymentInstanceType: S.optional(S.String),
           MaxInstanceCount: S.optional(S.Number),
           OptimizationEnvironment: S.optional(__S(384, __c12, 0)),
-          OptimizationConfigs: S.optional(__S(19175, __c599, 7)),
-          OutputConfig: S.optional(__S(19176, __c599, 8)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          OptimizationConfigs: S.optional(__S(19239, __c601, 7)),
+          OutputConfig: S.optional(__S(19240, __c601, 8)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
           TrainingPlanArns: S.optional(__S(387, __c12, 3)),
@@ -44878,7 +45027,7 @@ function __c598(j: number): any {
       ).annotate({ identifier: "CreateOptimizationJobResponse" });
   }
 }
-function __c599(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44894,8 +45043,8 @@ function __c599(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          S3: S.optional(__S(19168, __c599, 0)),
-          SageMakerModel: S.optional(__S(19169, __c599, 1)),
+          S3: S.optional(__S(19232, __c601, 0)),
+          SageMakerModel: S.optional(__S(19233, __c601, 1)),
         }),
       ).annotate({ identifier: "OptimizationJobModelSource" });
     case 3:
@@ -44913,29 +45062,29 @@ function __c599(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Technique: S.optional(S.String),
-          TrainingDataSource: S.optional(__S(19172, __c599, 4)),
+          TrainingDataSource: S.optional(__S(19236, __c601, 4)),
         }),
       ).annotate({ identifier: "ModelSpeculativeDecodingConfig" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ModelQuantizationConfig: __S(19171, __c599, 3) }),
-        /*@__PURE__*/ S.Struct({ ModelCompilationConfig: __S(19171, __c599, 3) }),
-        /*@__PURE__*/ S.Struct({ ModelShardingConfig: __S(19171, __c599, 3) }),
-        /*@__PURE__*/ S.Struct({ ModelSpeculativeDecodingConfig: __S(19173, __c599, 5) }),
+        /*@__PURE__*/ S.Struct({ ModelQuantizationConfig: __S(19235, __c601, 3) }),
+        /*@__PURE__*/ S.Struct({ ModelCompilationConfig: __S(19235, __c601, 3) }),
+        /*@__PURE__*/ S.Struct({ ModelShardingConfig: __S(19235, __c601, 3) }),
+        /*@__PURE__*/ S.Struct({ ModelSpeculativeDecodingConfig: __S(19237, __c601, 5) }),
       ]);
     case 7:
-      return S.Array(__S(19174, __c599, 6));
+      return S.Array(__S(19238, __c601, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           KmsKeyId: S.optional(S.String),
           S3OutputLocation: S.optional(S.String),
-          SageMakerModel: S.optional(__S(19169, __c599, 1)),
+          SageMakerModel: S.optional(__S(19233, __c601, 1)),
         }),
       ).annotate({ identifier: "OptimizationJobOutputConfig" });
   }
 }
-function __c600(j: number): any {
+function __c602(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -44944,10 +45093,10 @@ function __c600(j: number): any {
           Type: S.optional(S.String),
           ExecutionRoleArn: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
-          MaintenanceConfig: S.optional(__S(19232, __c601, 0)),
+          MaintenanceConfig: S.optional(__S(19296, __c603, 0)),
           Tier: S.optional(S.String),
-          ApplicationConfig: S.optional(__S(19235, __c601, 3)),
-          IdcConfig: S.optional(__S(19264, __c602, 0)),
+          ApplicationConfig: S.optional(__S(19300, __c603, 4)),
+          IdcConfig: S.optional(__S(19328, __c604, 0)),
           AuthType: S.optional(S.String),
           EnableIamSessionBasedIdentity: S.optional(S.Boolean),
           EnableAutoMinorVersionUpgrade: S.optional(S.Boolean),
@@ -44957,7 +45106,7 @@ function __c600(j: number): any {
       ).annotate({ identifier: "CreatePartnerAppRequest" });
   }
 }
-function __c601(j: number): any {
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ MaintenanceWindowStart: S.optional(S.String) })).annotate({
@@ -44968,19 +45117,24 @@ function __c601(j: number): any {
         S.Struct({ RoleName: S.String, GroupPatterns: __S(387, __c12, 3) }),
       ).annotate({ identifier: "RoleGroupAssignment" });
     case 2:
-      return S.Array(__S(19233, __c601, 1));
+      return S.Array(__S(19297, __c603, 1));
     case 3:
+      return S.suspend(() => S.Struct({ EventBusName: S.String })).annotate({
+        identifier: "PartnerAppEventBridgeConfiguration",
+      });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           AdminUsers: S.optional(__S(387, __c12, 3)),
           Arguments: S.optional(__S(384, __c12, 0)),
           AssignedGroupPatterns: S.optional(__S(387, __c12, 3)),
-          RoleGroupAssignments: S.optional(__S(19234, __c601, 2)),
+          RoleGroupAssignments: S.optional(__S(19298, __c603, 2)),
+          EventBridgeConfiguration: S.optional(__S(19299, __c603, 3)),
         }),
       ).annotate({ identifier: "PartnerAppConfig" });
   }
 }
-function __c602(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ InstanceArn: S.String })).annotate({
@@ -44988,7 +45142,7 @@ function __c602(j: number): any {
       });
   }
 }
-function __c603(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45004,7 +45158,7 @@ function __c603(j: number): any {
       });
   }
 }
-function __c604(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45012,18 +45166,18 @@ function __c604(j: number): any {
           PipelineName: S.optional(S.String),
           PipelineDisplayName: S.optional(S.String),
           PipelineDefinition: S.optional(S.String),
-          PipelineDefinitionS3Location: S.optional(__S(19424, __c607, 0)),
+          PipelineDefinitionS3Location: S.optional(__S(19488, __c609, 0)),
           PipelineDescription: S.optional(S.String),
           ClientRequestToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           RoleArn: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          ParallelismConfiguration: S.optional(__S(19392, __c606, 0)),
+          ParallelismConfiguration: S.optional(__S(19456, __c608, 0)),
           PipelineVersionAliases: S.optional(__S(387, __c12, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePipelineRequest" });
   }
 }
-function __c605(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ PipelineArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45031,7 +45185,7 @@ function __c605(j: number): any {
       });
   }
 }
-function __c606(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45039,7 +45193,7 @@ function __c606(j: number): any {
       ).annotate({ identifier: "ParallelismConfiguration" });
   }
 }
-function __c607(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45051,7 +45205,7 @@ function __c607(j: number): any {
       ).annotate({ identifier: "PipelineDefinitionS3Location" });
   }
 }
-function __c608(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45066,7 +45220,7 @@ function __c608(j: number): any {
       ).annotate({ identifier: "CreatePresignedDomainUrlRequest" });
   }
 }
-function __c609(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AuthorizedUrl: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45074,7 +45228,7 @@ function __c609(j: number): any {
       });
   }
 }
-function __c610(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45086,7 +45240,7 @@ function __c610(j: number): any {
       ).annotate({ identifier: "CreatePresignedMlflowAppUrlRequest" });
   }
 }
-function __c611(j: number): any {
+function __c613(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45098,7 +45252,7 @@ function __c611(j: number): any {
       ).annotate({ identifier: "CreatePresignedMlflowTrackingServerUrlRequest" });
   }
 }
-function __c612(j: number): any {
+function __c614(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45109,22 +45263,22 @@ function __c612(j: number): any {
       ).annotate({ identifier: "CreatePresignedNotebookInstanceUrlInput" });
   }
 }
-function __c613(j: number): any {
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ProcessingInputs: S.optional(__S(19653, __c614, 5)),
-          ProcessingOutputConfig: S.optional(__S(19657, __c614, 9)),
+          ProcessingInputs: S.optional(__S(19717, __c616, 5)),
+          ProcessingOutputConfig: S.optional(__S(19721, __c616, 9)),
           ProcessingJobName: S.optional(S.String),
-          ProcessingResources: S.optional(__S(19660, __c614, 12)),
+          ProcessingResources: S.optional(__S(19724, __c616, 12)),
           StoppingCondition: S.optional(__S(405, __c12, 21)),
-          AppSpecification: S.optional(__S(19661, __c614, 13)),
+          AppSpecification: S.optional(__S(19725, __c616, 13)),
           Environment: S.optional(__S(384, __c12, 0)),
           NetworkConfig: S.optional(__S(404, __c12, 20)),
           RoleArn: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateProcessingJobRequest" });
     case 1:
@@ -45133,7 +45287,7 @@ function __c613(j: number): any {
       ).annotate({ identifier: "CreateProcessingJobResponse" });
   }
 }
-function __c614(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45176,8 +45330,8 @@ function __c614(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AthenaDatasetDefinition: S.optional(__S(19649, __c614, 1)),
-          RedshiftDatasetDefinition: S.optional(__S(19650, __c614, 2)),
+          AthenaDatasetDefinition: S.optional(__S(19713, __c616, 1)),
+          RedshiftDatasetDefinition: S.optional(__S(19714, __c616, 2)),
           LocalPath: S.optional(S.String),
           DataDistributionType: S.optional(S.String),
           InputMode: S.optional(S.String),
@@ -45188,12 +45342,12 @@ function __c614(j: number): any {
         S.Struct({
           InputName: S.optional(S.String),
           AppManaged: S.optional(S.Boolean),
-          S3Input: S.optional(__S(19648, __c614, 0)),
-          DatasetDefinition: S.optional(__S(19651, __c614, 3)),
+          S3Input: S.optional(__S(19712, __c616, 0)),
+          DatasetDefinition: S.optional(__S(19715, __c616, 3)),
         }),
       ).annotate({ identifier: "ProcessingInput" });
     case 5:
-      return S.Array(__S(19652, __c614, 4));
+      return S.Array(__S(19716, __c616, 4));
     case 6:
       return S.suspend(() => S.Struct({ FeatureGroupName: S.optional(S.String) })).annotate({
         identifier: "ProcessingFeatureStoreOutput",
@@ -45203,18 +45357,18 @@ function __c614(j: number): any {
         S.Struct({
           OutputName: S.optional(S.String),
           S3Output: S.optional(__S(398, __c12, 14)),
-          FeatureStoreOutput: S.optional(__S(19654, __c614, 6)),
+          FeatureStoreOutput: S.optional(__S(19718, __c616, 6)),
           AppManaged: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProcessingOutput" });
     case 8:
-      return S.Array(__S(19655, __c614, 7));
+      return S.Array(__S(19719, __c616, 7));
     case 9:
       return S.suspend(() =>
-        S.Struct({ Outputs: S.optional(__S(19656, __c614, 8)), KmsKeyId: S.optional(S.String) }),
+        S.Struct({ Outputs: S.optional(__S(19720, __c616, 8)), KmsKeyId: S.optional(S.String) }),
       ).annotate({ identifier: "ProcessingOutputConfig" });
     case 10:
-      return S.Array(__S(17696, __c553, 0));
+      return S.Array(__S(17760, __c555, 0));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -45222,14 +45376,14 @@ function __c614(j: number): any {
           InstanceType: S.optional(S.String),
           VolumeSizeInGB: S.optional(S.Number),
           VolumeKmsKeyId: S.optional(S.String),
-          InstancePreferences: S.optional(__S(19658, __c614, 10)),
+          InstancePreferences: S.optional(__S(19722, __c616, 10)),
           SelectedInstanceType: S.optional(S.String),
           SelectedInstanceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProcessingClusterConfig" });
     case 12:
       return S.suspend(() =>
-        S.Struct({ ClusterConfig: S.optional(__S(19659, __c614, 11)) }),
+        S.Struct({ ClusterConfig: S.optional(__S(19723, __c616, 11)) }),
       ).annotate({ identifier: "ProcessingResources" });
     case 13:
       return S.suspend(() =>
@@ -45241,7 +45395,7 @@ function __c614(j: number): any {
       ).annotate({ identifier: "AppSpecification" });
   }
 }
-function __c615(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45254,7 +45408,7 @@ function __c615(j: number): any {
       ).annotate({ identifier: "ExperimentConfig" });
   }
 }
-function __c616(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45267,14 +45421,14 @@ function __c616(j: number): any {
       ).annotate({ identifier: "CfnCreateTemplateProvider" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ CfnTemplateProvider: S.optional(__S(19712, __c616, 0)) }),
+        S.Struct({ CfnTemplateProvider: S.optional(__S(19776, __c618, 0)) }),
       ).annotate({ identifier: "CreateTemplateProvider" });
     case 2:
-      return S.Array(__S(19713, __c616, 1));
+      return S.Array(__S(19777, __c618, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RepositoryConfig: S.optional(__S(19746, __c617, 2)),
+          RepositoryConfig: S.optional(__S(19810, __c619, 2)),
           LeaderboardArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectConfig" });
@@ -45283,10 +45437,10 @@ function __c616(j: number): any {
         S.Struct({
           ProjectName: S.optional(S.String),
           ProjectDescription: S.optional(S.String),
-          ServiceCatalogProvisioningDetails: S.optional(__S(19744, __c617, 0)),
+          ServiceCatalogProvisioningDetails: S.optional(__S(19808, __c619, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
-          TemplateProviders: S.optional(__S(19714, __c616, 2)),
-          ProjectConfig: S.optional(__S(19715, __c616, 3)),
+          TemplateProviders: S.optional(__S(19778, __c618, 2)),
+          ProjectConfig: S.optional(__S(19779, __c618, 3)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateProjectInput" });
     case 5:
@@ -45295,7 +45449,7 @@ function __c616(j: number): any {
       ).annotate({ identifier: "CreateProjectOutput" });
   }
 }
-function __c617(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45312,11 +45466,11 @@ function __c617(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ CodeCommitConfig: S.optional(__S(19745, __c617, 1)) }),
+        S.Struct({ CodeCommitConfig: S.optional(__S(19809, __c619, 1)) }),
       ).annotate({ identifier: "RepositoryConfig" });
   }
 }
-function __c618(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45324,15 +45478,15 @@ function __c618(j: number): any {
           DomainId: S.optional(S.String),
           SpaceName: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          SpaceSettings: S.optional(__S(19879, __c621, 7)),
-          OwnershipSettings: S.optional(__S(19808, __c619, 0)),
-          SpaceSharingSettings: S.optional(__S(19809, __c619, 1)),
+          SpaceSettings: S.optional(__S(19943, __c623, 7)),
+          OwnershipSettings: S.optional(__S(19872, __c621, 0)),
+          SpaceSharingSettings: S.optional(__S(19873, __c621, 1)),
           SpaceDisplayName: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateSpaceRequest" });
   }
 }
-function __c619(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ OwnerUserProfileName: S.optional(S.String) })).annotate({
@@ -45344,7 +45498,7 @@ function __c619(j: number): any {
       });
   }
 }
-function __c620(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EbsVolumeSizeInGb: S.optional(S.Number) })).annotate({
@@ -45352,11 +45506,11 @@ function __c620(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ EbsStorageSettings: S.optional(__S(19840, __c620, 0)) }),
+        S.Struct({ EbsStorageSettings: S.optional(__S(19904, __c622, 0)) }),
       ).annotate({ identifier: "SpaceStorageSettings" });
   }
 }
-function __c621(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ IdleTimeoutInMinutes: S.optional(S.Number) })).annotate({
@@ -45364,21 +45518,21 @@ function __c621(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ IdleSettings: S.optional(__S(19872, __c621, 0)) }),
+        S.Struct({ IdleSettings: S.optional(__S(19936, __c623, 0)) }),
       ).annotate({ identifier: "SpaceAppLifecycleManagement" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          AppLifecycleManagement: S.optional(__S(19873, __c621, 1)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          AppLifecycleManagement: S.optional(__S(19937, __c623, 1)),
         }),
       ).annotate({ identifier: "SpaceCodeEditorAppSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DefaultResourceSpec: S.optional(__S(8512, __c266, 0)),
-          CodeRepositories: S.optional(__S(14657, __c458, 1)),
-          AppLifecycleManagement: S.optional(__S(19873, __c621, 1)),
+          DefaultResourceSpec: S.optional(__S(8544, __c267, 0)),
+          CodeRepositories: S.optional(__S(14689, __c459, 1)),
+          AppLifecycleManagement: S.optional(__S(19937, __c623, 1)),
         }),
       ).annotate({ identifier: "SpaceJupyterLabAppSettings" });
     case 4:
@@ -45387,29 +45541,29 @@ function __c621(j: number): any {
       });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ EFSFileSystem: __S(19876, __c621, 4) }),
-        /*@__PURE__*/ S.Struct({ FSxLustreFileSystem: __S(19876, __c621, 4) }),
+        /*@__PURE__*/ S.Struct({ EFSFileSystem: __S(19940, __c623, 4) }),
+        /*@__PURE__*/ S.Struct({ FSxLustreFileSystem: __S(19940, __c623, 4) }),
         /*@__PURE__*/ S.Struct({ S3FileSystem: __S(389, __c12, 5) }),
       ]);
     case 6:
-      return S.Array(__S(19877, __c621, 5));
+      return S.Array(__S(19941, __c623, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          JupyterServerAppSettings: S.optional(__S(14658, __c458, 2)),
-          KernelGatewayAppSettings: S.optional(__S(14661, __c458, 5)),
-          CodeEditorAppSettings: S.optional(__S(19874, __c621, 2)),
-          JupyterLabAppSettings: S.optional(__S(19875, __c621, 3)),
+          JupyterServerAppSettings: S.optional(__S(14690, __c459, 2)),
+          KernelGatewayAppSettings: S.optional(__S(14693, __c459, 5)),
+          CodeEditorAppSettings: S.optional(__S(19938, __c623, 2)),
+          JupyterLabAppSettings: S.optional(__S(19939, __c623, 3)),
           AppType: S.optional(S.String),
-          SpaceStorageSettings: S.optional(__S(19841, __c620, 1)),
+          SpaceStorageSettings: S.optional(__S(19905, __c622, 1)),
           SpaceManagedResources: S.optional(S.String),
-          CustomFileSystems: S.optional(__S(19878, __c621, 6)),
+          CustomFileSystems: S.optional(__S(19942, __c623, 6)),
           RemoteAccess: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpaceSettings" });
   }
 }
-function __c622(j: number): any {
+function __c624(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ SpaceArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45417,7 +45571,7 @@ function __c622(j: number): any {
       });
   }
 }
-function __c623(j: number): any {
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45434,7 +45588,7 @@ function __c623(j: number): any {
       ).annotate({ identifier: "CreateStudioLifecycleConfigResponse" });
   }
 }
-function __c624(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45445,37 +45599,38 @@ function __c624(j: number): any {
         S.Struct({
           TrainingJobName: S.optional(S.String),
           HyperParameters: S.optional(__S(384, __c12, 0)),
-          AlgorithmSpecification: S.optional(__S(20034, __c626, 2)),
+          AlgorithmSpecification: S.optional(__S(20098, __c628, 2)),
           RoleArn: S.optional(S.String),
-          InputDataConfig: S.optional(__S(8072, __c252, 8)),
-          OutputDataConfig: S.optional(__S(8073, __c252, 9)),
-          ResourceConfig: S.optional(__S(8081, __c252, 17)),
+          InputDataConfig: S.optional(__S(8104, __c253, 8)),
+          OutputDataConfig: S.optional(__S(8105, __c253, 9)),
+          ResourceConfig: S.optional(__S(8113, __c253, 17)),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          StoppingCondition: S.optional(__S(8000, __c250, 0)),
+          StoppingCondition: S.optional(__S(8032, __c251, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
           EnableNetworkIsolation: S.optional(S.Boolean),
           EnableInterContainerTrafficEncryption: S.optional(S.Boolean),
           EnableManagedSpotTraining: S.optional(S.Boolean),
-          CheckpointConfig: S.optional(__S(17184, __c537, 0)),
-          DebugHookConfig: S.optional(__S(20037, __c626, 5)),
-          DebugRuleConfigurations: S.optional(__S(20065, __c627, 1)),
-          TensorBoardOutputConfig: S.optional(__S(20038, __c626, 6)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
-          ProfilerConfig: S.optional(__S(20066, __c627, 2)),
-          ProfilerRuleConfigurations: S.optional(__S(20065, __c627, 1)),
+          CheckpointConfig: S.optional(__S(17248, __c539, 0)),
+          DebugHookConfig: S.optional(__S(20101, __c628, 5)),
+          DebugRuleConfigurations: S.optional(__S(20129, __c629, 1)),
+          TensorBoardOutputConfig: S.optional(__S(20102, __c628, 6)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
+          ProfilerConfig: S.optional(__S(20130, __c629, 2)),
+          ProfilerRuleConfigurations: S.optional(__S(20129, __c629, 1)),
           Environment: S.optional(__S(384, __c12, 0)),
-          RetryStrategy: S.optional(__S(17185, __c537, 1)),
-          RemoteDebugConfig: S.optional(__S(20096, __c628, 0)),
-          InfraCheckConfig: S.optional(__S(20000, __c625, 0)),
-          SessionChainingConfig: S.optional(__S(19968, __c624, 0)),
-          ServerlessJobConfig: S.optional(__S(20001, __c625, 1)),
-          MlflowConfig: S.optional(__S(20002, __c625, 2)),
-          ModelPackageConfig: S.optional(__S(20039, __c626, 7)),
+          RetryStrategy: S.optional(__S(17249, __c539, 1)),
+          RemoteDebugConfig: S.optional(__S(20160, __c630, 0)),
+          InfraCheckConfig: S.optional(__S(20064, __c627, 0)),
+          SessionChainingConfig: S.optional(__S(20032, __c626, 0)),
+          ServerlessJobConfig: S.optional(__S(20065, __c627, 1)),
+          MlflowConfig: S.optional(__S(20066, __c627, 2)),
+          ModelPackageConfig: S.optional(__S(20103, __c628, 7)),
+          DetailedObservabilityConfig: S.optional(__S(20068, __c627, 4)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTrainingJobRequest" });
   }
 }
-function __c625(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EnableInfraCheck: S.optional(S.Boolean) })).annotate({
@@ -45502,9 +45657,22 @@ function __c625(j: number): any {
           MlflowRunName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlflowConfig" });
+    case 3:
+      return S.suspend(() => S.Struct({ MetricLevel: S.optional(S.String) })).annotate({
+        identifier: "DcgmMetrics",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          DcgmMetrics: S.optional(__S(20067, __c627, 3)),
+          HostMetrics: S.optional(__S(20067, __c627, 3)),
+          NcclMetrics: S.optional(__S(20067, __c627, 3)),
+          NetworkMetrics: S.optional(__S(20067, __c627, 3)),
+        }),
+      ).annotate({ identifier: "DetailedObservabilityConfig" });
   }
 }
-function __c626(j: number): any {
+function __c628(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45514,7 +45682,7 @@ function __c626(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TrainingRepositoryAccessMode: S.optional(S.String),
-          TrainingRepositoryAuthConfig: S.optional(__S(20032, __c626, 0)),
+          TrainingRepositoryAuthConfig: S.optional(__S(20096, __c628, 0)),
         }),
       ).annotate({ identifier: "TrainingImageConfig" });
     case 2:
@@ -45523,11 +45691,11 @@ function __c626(j: number): any {
           TrainingImage: S.optional(S.String),
           AlgorithmName: S.optional(S.String),
           TrainingInputMode: S.optional(S.String),
-          MetricDefinitions: S.optional(__S(8065, __c252, 1)),
+          MetricDefinitions: S.optional(__S(8097, __c253, 1)),
           EnableSageMakerMetricsTimeSeries: S.optional(S.Boolean),
           ContainerEntrypoint: S.optional(__S(387, __c12, 3)),
           ContainerArguments: S.optional(__S(387, __c12, 3)),
-          TrainingImageConfig: S.optional(__S(20033, __c626, 1)),
+          TrainingImageConfig: S.optional(__S(20097, __c628, 1)),
         }),
       ).annotate({ identifier: "AlgorithmSpecification" });
     case 3:
@@ -45538,14 +45706,14 @@ function __c626(j: number): any {
         }),
       ).annotate({ identifier: "CollectionConfiguration" });
     case 4:
-      return S.Array(__S(20035, __c626, 3));
+      return S.Array(__S(20099, __c628, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           LocalPath: S.optional(S.String),
           S3OutputPath: S.optional(S.String),
           HookParameters: S.optional(__S(384, __c12, 0)),
-          CollectionConfigurations: S.optional(__S(20036, __c626, 4)),
+          CollectionConfigurations: S.optional(__S(20100, __c628, 4)),
         }),
       ).annotate({ identifier: "DebugHookConfig" });
     case 6:
@@ -45558,7 +45726,7 @@ function __c626(j: number): any {
       ).annotate({ identifier: "ModelPackageConfig" });
   }
 }
-function __c627(j: number): any {
+function __c629(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45573,7 +45741,7 @@ function __c627(j: number): any {
         }),
       ).annotate({ identifier: "DebugRuleConfiguration" });
     case 1:
-      return S.Array(__S(20064, __c627, 0));
+      return S.Array(__S(20128, __c629, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -45585,7 +45753,7 @@ function __c627(j: number): any {
       ).annotate({ identifier: "ProfilerConfig" });
   }
 }
-function __c628(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EnableRemoteDebug: S.optional(S.Boolean) })).annotate({
@@ -45593,7 +45761,7 @@ function __c628(j: number): any {
       });
   }
 }
-function __c629(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ TrainingJobArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45601,7 +45769,7 @@ function __c629(j: number): any {
       });
   }
 }
-function __c630(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45618,18 +45786,18 @@ function __c630(j: number): any {
       );
   }
 }
-function __c631(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TrainingSessionName: S.optional(S.String),
           ModelPackageGroupArn: S.optional(S.String),
-          LoraConfig: S.optional(__S(20224, __c632, 0)),
+          LoraConfig: S.optional(__S(20288, __c634, 0)),
           RoleArn: S.optional(S.String),
           VpcConfig: S.optional(__S(388, __c12, 4)),
-          ModelConfig: S.optional(__S(20225, __c632, 1)),
-          OutputConfig: S.optional(__S(20227, __c632, 3)),
+          ModelConfig: S.optional(__S(20289, __c634, 1)),
+          OutputConfig: S.optional(__S(20291, __c634, 3)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTrainingSessionRequest" });
@@ -45639,7 +45807,7 @@ function __c631(j: number): any {
       ).annotate({ identifier: "CreateTrainingSessionResponse" });
   }
 }
-function __c632(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45654,12 +45822,12 @@ function __c632(j: number): any {
         S.Struct({ Path: S.optional(S.String), KmsKeyArn: S.optional(S.String) }),
       ).annotate({ identifier: "TrainingSessionS3Location" });
     case 3:
-      return S.suspend(() => S.Struct({ S3Location: S.optional(__S(20226, __c632, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ S3Location: S.optional(__S(20290, __c634, 2)) })).annotate({
         identifier: "TrainingSessionOutputConfig",
       });
   }
 }
-function __c633(j: number): any {
+function __c635(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45667,17 +45835,17 @@ function __c633(j: number): any {
           TransformJobName: S.optional(S.String),
           ModelName: S.optional(S.String),
           MaxConcurrentTransforms: S.optional(S.Number),
-          ModelClientConfig: S.optional(__S(20288, __c634, 0)),
+          ModelClientConfig: S.optional(__S(20352, __c636, 0)),
           MaxPayloadInMB: S.optional(S.Number),
           BatchStrategy: S.optional(S.String),
           Environment: S.optional(__S(384, __c12, 0)),
-          TransformInput: S.optional(__S(8128, __c254, 0)),
-          TransformOutput: S.optional(__S(8129, __c254, 1)),
-          DataCaptureConfig: S.optional(__S(20289, __c634, 1)),
-          TransformResources: S.optional(__S(8130, __c254, 2)),
-          DataProcessing: S.optional(__S(20290, __c634, 2)),
+          TransformInput: S.optional(__S(8160, __c255, 0)),
+          TransformOutput: S.optional(__S(8161, __c255, 1)),
+          DataCaptureConfig: S.optional(__S(20353, __c636, 1)),
+          TransformResources: S.optional(__S(8162, __c255, 2)),
+          DataProcessing: S.optional(__S(20354, __c636, 2)),
           Tags: S.optional(__S(386, __c12, 2)),
-          ExperimentConfig: S.optional(__S(19680, __c615, 0)),
+          ExperimentConfig: S.optional(__S(19744, __c617, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTransformJobRequest" });
     case 1:
@@ -45686,7 +45854,7 @@ function __c633(j: number): any {
       );
   }
 }
-function __c634(j: number): any {
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45713,7 +45881,7 @@ function __c634(j: number): any {
       ).annotate({ identifier: "DataProcessing" });
   }
 }
-function __c635(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45727,7 +45895,7 @@ function __c635(j: number): any {
       ).annotate({ identifier: "CreateTrialRequest" });
   }
 }
-function __c636(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ TrialArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45735,26 +45903,26 @@ function __c636(j: number): any {
       });
   }
 }
-function __c637(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TrialComponentName: S.optional(S.String),
           DisplayName: S.optional(S.String),
-          Status: S.optional(__S(20448, __c639, 0)),
+          Status: S.optional(__S(20512, __c641, 0)),
           StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          Parameters: S.optional(__S(20481, __c640, 1)),
-          InputArtifacts: S.optional(__S(20483, __c640, 3)),
-          OutputArtifacts: S.optional(__S(20483, __c640, 3)),
+          Parameters: S.optional(__S(20545, __c642, 1)),
+          InputArtifacts: S.optional(__S(20547, __c642, 3)),
+          OutputArtifacts: S.optional(__S(20547, __c642, 3)),
           MetadataProperties: S.optional(__S(5824, __c182, 0)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTrialComponentRequest" });
   }
 }
-function __c638(j: number): any {
+function __c640(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45762,7 +45930,7 @@ function __c638(j: number): any {
       ).annotate({ identifier: "CreateTrialComponentResponse" });
   }
 }
-function __c639(j: number): any {
+function __c641(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45770,7 +45938,7 @@ function __c639(j: number): any {
       ).annotate({ identifier: "TrialComponentStatus" });
   }
 }
-function __c640(j: number): any {
+function __c642(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -45778,16 +45946,16 @@ function __c640(j: number): any {
         /*@__PURE__*/ S.Struct({ NumberValue: S.Number }),
       ]);
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(20480, __c640, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(20544, __c642, 0).pipe(S.optional));
     case 2:
       return S.suspend(() =>
         S.Struct({ MediaType: S.optional(S.String), Value: S.optional(S.String) }),
       ).annotate({ identifier: "TrialComponentArtifact" });
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(20482, __c640, 2).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(20546, __c642, 2).pipe(S.optional));
   }
 }
-function __c641(j: number): any {
+function __c643(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45797,12 +45965,12 @@ function __c641(j: number): any {
           SingleSignOnUserIdentifier: S.optional(S.String),
           SingleSignOnUserValue: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          UserSettings: S.optional(__S(14716, __c459, 28)),
+          UserSettings: S.optional(__S(14748, __c460, 28)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUserProfileRequest" });
   }
 }
-function __c642(j: number): any {
+function __c644(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ UserProfileArn: S.optional(S.String) }).pipe(ns)).annotate({
@@ -45810,17 +45978,17 @@ function __c642(j: number): any {
       });
   }
 }
-function __c643(j: number): any {
+function __c645(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          CognitoConfig: S.optional(__S(20608, __c644, 0)),
-          OidcConfig: S.optional(__S(20640, __c645, 0)),
-          SourceIpConfig: S.optional(__S(20609, __c644, 1)),
+          CognitoConfig: S.optional(__S(20672, __c646, 0)),
+          OidcConfig: S.optional(__S(20704, __c647, 0)),
+          SourceIpConfig: S.optional(__S(20673, __c646, 1)),
           WorkforceName: S.optional(S.String),
           Tags: S.optional(__S(386, __c12, 2)),
-          WorkforceVpcConfig: S.optional(__S(20641, __c645, 1)),
+          WorkforceVpcConfig: S.optional(__S(20705, __c647, 1)),
           IpAddressType: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateWorkforceRequest" });
@@ -45830,7 +45998,7 @@ function __c643(j: number): any {
       });
   }
 }
-function __c644(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45842,7 +46010,7 @@ function __c644(j: number): any {
       });
   }
 }
-function __c645(j: number): any {
+function __c647(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45869,17 +46037,17 @@ function __c645(j: number): any {
       ).annotate({ identifier: "WorkforceVpcConfigRequest" });
   }
 }
-function __c646(j: number): any {
+function __c648(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           WorkteamName: S.optional(S.String),
           WorkforceName: S.optional(S.String),
-          MemberDefinitions: S.optional(__S(20707, __c647, 3)),
+          MemberDefinitions: S.optional(__S(20771, __c649, 3)),
           Description: S.optional(S.String),
-          NotificationConfiguration: S.optional(__S(20708, __c647, 4)),
-          WorkerAccessConfiguration: S.optional(__S(20711, __c647, 7)),
+          NotificationConfiguration: S.optional(__S(20772, __c649, 4)),
+          WorkerAccessConfiguration: S.optional(__S(20775, __c649, 7)),
           Tags: S.optional(__S(386, __c12, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateWorkteamRequest" });
@@ -45889,7 +46057,7 @@ function __c646(j: number): any {
       });
   }
 }
-function __c647(j: number): any {
+function __c649(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -45906,12 +46074,12 @@ function __c647(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          CognitoMemberDefinition: S.optional(__S(20704, __c647, 0)),
-          OidcMemberDefinition: S.optional(__S(20705, __c647, 1)),
+          CognitoMemberDefinition: S.optional(__S(20768, __c649, 0)),
+          OidcMemberDefinition: S.optional(__S(20769, __c649, 1)),
         }),
       ).annotate({ identifier: "MemberDefinition" });
     case 3:
-      return S.Array(__S(20706, __c647, 2));
+      return S.Array(__S(20770, __c649, 2));
     case 4:
       return S.suspend(() => S.Struct({ NotificationTopicArn: S.optional(S.String) })).annotate({
         identifier: "NotificationConfiguration",
@@ -45922,10 +46090,10 @@ function __c647(j: number): any {
       ).annotate({ identifier: "IamPolicyConstraints" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ IamPolicyConstraints: S.optional(__S(20709, __c647, 5)) }),
+        S.Struct({ IamPolicyConstraints: S.optional(__S(20773, __c649, 5)) }),
       ).annotate({ identifier: "S3Presign" });
     case 7:
-      return S.suspend(() => S.Struct({ S3Presign: S.optional(__S(20710, __c647, 6)) })).annotate({
+      return S.suspend(() => S.Struct({ S3Presign: S.optional(__S(20774, __c649, 6)) })).annotate({
         identifier: "WorkerAccessConfiguration",
       });
   }

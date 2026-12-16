@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
-  declare readonly body?: StandardError | string;
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
-  declare readonly body?: StandardError | string;
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
-  declare readonly body?: StandardError | string;
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +95,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
-  declare readonly body?: StandardError | string;
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateGroupRequest {
@@ -122,13 +134,14 @@ export interface GetGroupRequest {
   /** Group ID (UUID) */
   groupId: string;
 }
-export interface GetGroupResponse {
-  createdAt?: string | undefined;
-  description?: string | undefined;
-  displayName?: string | undefined;
-  id?: string | undefined;
-  isTopLevel?: boolean | undefined;
-  origin?: Origin | undefined;
+/** Response object for group entity. */
+export interface Group {
+  createdAt: string;
+  description: string;
+  displayName: string;
+  id: string;
+  isTopLevel: boolean;
+  origin: Origin;
 }
 export interface GetUserRequest {
   /** Organization ID (UUID) */
@@ -136,67 +149,80 @@ export interface GetUserRequest {
   /** User ID (UUID) */
   userId: string;
 }
-export interface GetUserResponse {
-  createdAt?: string | undefined;
-  displayName?: string | undefined;
-  email?: string | undefined;
-  id?: string | undefined;
-  origin?: Origin | undefined;
+/** Response object for User entity. */
+export interface User {
+  createdAt: string;
+  displayName: string;
+  email: string;
+  id: string;
+  origin: Origin;
 }
 export interface ListGroupMembersRequest {
   /** Organization ID (UUID) */
   organizationId: string;
   /** Group ID (UUID) */
   groupId: string;
+  order_by?: string | undefined;
+  page_size?: number | undefined;
+  page_token?: string | undefined;
 }
 export type MemberType = "user" | "group" | "service_account";
-export interface MemberResponse {
+export interface Member {
+  display_name?: string | undefined;
   id?: string | undefined;
   type?: MemberType | undefined;
 }
-export type MembersResponseMembersList = Array<MemberResponse>;
+export type ListMembersResponseMembersList = Array<Member>;
 /** Response object for group updates. */
-export interface MembersResponse {
-  id?: string | undefined;
-  members?: MembersResponseMembersList | undefined;
+export interface ListMembersResponse {
+  members: ListMembersResponseMembersList;
+  next_page_token: string;
+  total_size: number;
 }
-export type ListGroupsRequestOrder = "asc" | "desc";
 export interface ListGroupsRequest {
   /** Organization ID (UUID) */
   organizationId: string;
+  /** Filter groups by their display name (exact or partial match depending on your logic). */
   displayName?: string | undefined;
-  order?: ListGroupsRequestOrder | (string & {}) | undefined;
-  page?: number | undefined;
-  pageSize?: number | undefined;
-  sortBy?: string | undefined;
+  /** Sort results by a specific field and direction (e.g., "displayName desc"). */
+  order_by?: string | undefined;
+  /** The number of items to return per page. */
+  page_size?: number | undefined;
+  /** The specific page number to retrieve. */
+  page_token?: string | undefined;
 }
-export type ListGroupResponseGroupsList = Array<GetGroupResponse>;
-export interface ListGroupResponse {
-  groups?: ListGroupResponseGroupsList | undefined;
-  total?: number | undefined;
+export type ListGroupsResponseGroupsList = Array<Group>;
+/** Response object for group list. */
+export interface ListGroupsResponse {
+  groups: ListGroupsResponseGroupsList;
+  next_page_token: string;
+  total_size: number;
 }
-export type ListUsersRequestOrder = "asc" | "desc";
-export type ListUsersRequestSortBy = "displayName";
 export interface ListUsersRequest {
   /** Organization ID (UUID) */
   organizationId: string;
-  displayName?: string | undefined;
-  order?: ListUsersRequestOrder | (string & {}) | undefined;
-  page?: number | undefined;
-  pageSize?: number | undefined;
-  sortBy?: ListUsersRequestSortBy | (string & {}) | undefined;
+  /** Filter users by their display name (exact or partial match depending on your logic). */
+  display_name?: string | undefined;
+  /** Sort results by a specific field and direction (e.g., "displayName desc"). */
+  order_by?: string | undefined;
+  /** The number of items to return per page. */
+  page_size?: number | undefined;
+  /** The specific page number to retrieve. */
+  page_token?: string | undefined;
 }
-export type ListUserResponseUsersList = Array<GetUserResponse>;
-export interface ListUserResponse {
-  total?: number | undefined;
-  users?: ListUserResponseUsersList | undefined;
+export type ListUsersResponseUsersList = Array<User>;
+/** Response object for User list. */
+export interface ListUsersResponse {
+  next_page_token: string;
+  total_size: number;
+  users: ListUsersResponseUsersList;
 }
 export interface UpdateGroupRequest {
   /** Organization ID (UUID) */
   organizationId: string;
   /** Group ID (UUID) */
   groupId: string;
-  description: string;
+  description?: string | undefined;
   displayName: string;
 }
 /** Response object for group updates. */
@@ -220,12 +246,17 @@ export interface UpdateGroupMembersRequest {
   groupId: string;
   members: UpdateGroupMembersRequestMembersList;
 }
-export interface StandardError {
-  error?: string | undefined;
-  message?: string | undefined;
-  path?: string | undefined;
-  status?: number | undefined;
-  timeStamp?: string | undefined;
+export interface Error {
+  /** HTTP status text. */
+  error: string;
+  /** Human-readable error detail. */
+  message: string;
+  /** Request path that produced the error. */
+  path: string;
+  /** HTTP status code. */
+  status: number;
+  /** Time the error response was generated. */
+  timeStamp: string;
 }
 export type CreateGroupError = BadRequest | Forbidden | Conflict | StackitOpError;
 /** Create a group Creates a new group for a specific organization using the provided display name and description */
@@ -267,12 +298,12 @@ export type GetGroupError = BadRequest | Forbidden | NotFound | StackitOpError;
 /** Get a specific group Retrieves a specific group by its ID within an organization */
 export const getGroup: API.OperationMethod<
   GetGroupRequest,
-  GetGroupResponse,
+  Group,
   GetGroupError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<GetGroupRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetGroupResponse>,
+  output: __S(28, __c7, 0) as any as S.Schema<Group>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -283,32 +314,28 @@ export const getGroup: API.OperationMethod<
 
 export type GetUserError = BadRequest | Forbidden | NotFound | StackitOpError;
 /** Get a user Retrieves a specific user by their ID within an organization */
-export const getUser: API.OperationMethod<
-  GetUserRequest,
-  GetUserResponse,
-  GetUserError,
-  StackitOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetUserResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUser",
-}));
+export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, StackitOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(32, __c8, 0) as any as S.Schema<GetUserRequest>,
+    output: __S(36, __c9, 0) as any as S.Schema<User>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: StackitServiceErrors,
+    protocol: StackitProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetUser",
+  }));
 
 export type ListGroupMembersError = BadRequest | Forbidden | NotFound | StackitOpError;
 /** List the members of a group Lists the members of an existing group by its ID within a specific organization. */
 export const listGroupMembers: API.OperationMethod<
   ListGroupMembersRequest,
-  MembersResponse,
+  ListMembersResponse,
   ListGroupMembersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<ListGroupMembersRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<MembersResponse>,
+  output: __S(46, __c11, 2) as any as S.Schema<ListMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -321,12 +348,12 @@ export type ListGroupsError = BadRequest | Forbidden | StackitOpError;
 /** List groups Retrieves a list of groups for a specific organization with optional filtering and pagination */
 export const listGroups: API.OperationMethod<
   ListGroupsRequest,
-  ListGroupResponse,
+  ListGroupsResponse,
   ListGroupsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(50, __c12, 2) as any as S.Schema<ListGroupResponse>,
+  output: __S(50, __c12, 2) as any as S.Schema<ListGroupsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -339,12 +366,12 @@ export type ListUsersError = BadRequest | Forbidden | StackitOpError;
 /** List users Retrieves a list of users for a specific organization with optional filtering and pagination */
 export const listUsers: API.OperationMethod<
   ListUsersRequest,
-  ListUserResponse,
+  ListUsersResponse,
   ListUsersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<ListUserResponse>,
+  output: __S(6, __c1, 2) as any as S.Schema<ListUsersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -375,12 +402,12 @@ export type UpdateGroupMembersError = BadRequest | Forbidden | NotFound | Stacki
 /** Update the members of a group Updates the members of an existing group by its ID within a specific organization. */
 export const updateGroupMembers: API.OperationMethod<
   UpdateGroupMembersRequest,
-  MembersResponse,
+  ListMembersResponse,
   UpdateGroupMembersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14, __c3, 2) as any as S.Schema<UpdateGroupMembersRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<MembersResponse>,
+  output: __S(46, __c11, 2) as any as S.Schema<ListMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -395,13 +422,13 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.String),
-          message: S.optional(S.String),
-          path: S.optional(S.String),
-          status: S.optional(S.Number),
-          timeStamp: S.optional(S.String),
+          error: S.String,
+          message: S.String,
+          path: S.String,
+          status: S.Number,
+          timeStamp: S.String,
         }),
-      ).annotate({ identifier: "StandardError" });
+      ).annotate({ identifier: "Error" });
   }
 }
 function __c1(j: number): any {
@@ -410,11 +437,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
-          displayName: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          sortBy: S.optional(S.String.pipe(T.Query())),
+          display_name: S.optional(S.String.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -429,10 +455,11 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
-          users: S.optional(__S(5, __c1, 1)),
+          next_page_token: S.String,
+          total_size: S.Number,
+          users: __S(5, __c1, 1),
         }),
-      ).annotate({ identifier: "ListUserResponse" });
+      ).annotate({ identifier: "ListUsersResponse" });
   }
 }
 function __c2(j: number): any {
@@ -442,7 +469,7 @@ function __c2(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          description: S.String,
+          description: S.optional(S.String),
           displayName: S.String,
         }).pipe(
           T.Http({
@@ -566,14 +593,14 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
-          description: S.optional(S.String),
-          displayName: S.optional(S.String),
-          id: S.optional(S.String),
-          isTopLevel: S.optional(S.Boolean),
-          origin: S.optional(S.String),
+          createdAt: S.String,
+          description: S.String,
+          displayName: S.String,
+          id: S.String,
+          isTopLevel: S.Boolean,
+          origin: S.String,
         }),
-      ).annotate({ identifier: "GetGroupResponse" });
+      ).annotate({ identifier: "Group" });
   }
 }
 function __c8(j: number): any {
@@ -599,13 +626,13 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
-          displayName: S.optional(S.String),
-          email: S.optional(S.String),
-          id: S.optional(S.String),
-          origin: S.optional(S.String),
+          createdAt: S.String,
+          displayName: S.String,
+          email: S.String,
+          id: S.String,
+          origin: S.String,
         }),
-      ).annotate({ identifier: "GetUserResponse" });
+      ).annotate({ identifier: "User" });
   }
 }
 function __c10(j: number): any {
@@ -615,6 +642,9 @@ function __c10(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -631,19 +661,21 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          display_name: S.optional(S.String),
           id: S.optional(S.String),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MemberResponse" });
+      ).annotate({ identifier: "Member" });
     case 1:
       return S.Array(__S(44, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          members: S.optional(__S(45, __c11, 1)),
+          members: __S(45, __c11, 1),
+          next_page_token: S.String,
+          total_size: S.Number,
         }),
-      ).annotate({ identifier: "MembersResponse" });
+      ).annotate({ identifier: "ListMembersResponse" });
   }
 }
 function __c12(j: number): any {
@@ -653,10 +685,9 @@ function __c12(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           displayName: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          sortBy: S.optional(S.String.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -671,10 +702,11 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(49, __c12, 1)),
-          total: S.optional(S.Number),
+          groups: __S(49, __c12, 1),
+          next_page_token: S.String,
+          total_size: S.Number,
         }),
-      ).annotate({ identifier: "ListGroupResponse" });
+      ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

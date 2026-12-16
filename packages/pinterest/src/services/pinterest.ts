@@ -45,11 +45,14 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | PinterestLibError
     | ProductTagsError
     | IntegrationLogsInvalidLogResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -65,7 +68,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PinterestLibError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -81,7 +87,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PinterestLibError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -97,7 +106,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PinterestLibError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -113,7 +125,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DetailedError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A list of agency owned ad account request ids to accept. */
@@ -6969,7 +6984,7 @@ export interface CreateConversionTagResponse {
 export interface CreateConversionTokenRequest {}
 /** A successful conversion access token response. */
 export interface ConversionAccessToken {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type?: string | undefined;
 }
 /** User list type */
@@ -7424,7 +7439,7 @@ export type CatalogsRetailFeedsCreateRequestDefaultLocale = CatalogsLocale | str
 /** This field is **OPTIONAL**. Use this if your feed file requires username and password. */
 export interface CatalogsFeedCredentials {
   /** The required password for downloading a feed. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The required username for downloading a feed. */
   username: string;
 }
@@ -8397,9 +8412,9 @@ export interface MediaUploadParameters {
   key?: string | undefined;
   policy?: string | undefined;
   x_amz_algorithm?: string | undefined;
-  x_amz_credential?: string | Redacted.Redacted<string> | undefined;
+  x_amz_credential?: Redacted.Redacted<string> | undefined;
   x_amz_date?: string | undefined;
-  x_amz_security_token?: string | Redacted.Redacted<string> | undefined;
+  x_amz_security_token?: Redacted.Redacted<string> | undefined;
   x_amz_signature?: string | undefined;
 }
 /** Media upload that has been registered but not uploaded/processed yet. */
@@ -13086,11 +13101,11 @@ export interface IntegrationRecord {
   external_business_id?: string | null | undefined;
   /** Integration record ID. */
   id: string;
-  partner_access_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_access_token?: Redacted.Redacted<string> | null | undefined;
   partner_access_token_expiry?: number | null | undefined;
   partner_metadata?: string | null | undefined;
   partner_primary_email?: string | null | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | null | undefined;
   partner_refresh_token_expiry?: number | null | undefined;
   scopes?: string | null | undefined;
   updated_time?: number | undefined;
@@ -20890,11 +20905,11 @@ export interface PatchIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }
@@ -20910,9 +20925,9 @@ export interface PostAdAccountsSubscriptionRequest {
   /** Standard HTTPS webhook URL. */
   webhook_url: string;
   /** Partner access token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   /** Partner refresh token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   /** Partner metadata. Only for clients that requires special handling. We recommend to avoid this param. */
   partner_metadata?: PartnerMetadata | undefined;
 }
@@ -20982,11 +20997,11 @@ export interface PostIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }

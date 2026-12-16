@@ -42,7 +42,13 @@ export class GuestNotFound
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteNodesByNodeLxcByVmidRequest {
   "destroy-unreferenced-disks"?: boolean | 0 | 1 | undefined;
@@ -473,7 +479,7 @@ export type GetNodesByNodeLxcByVmidMigrateResponse = GetNodesByNodeLxcByVmidMigr
 export interface GetNodesByNodeLxcByVmidMtunnelwebsocketRequest {
   node: string;
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   vmid: number;
 }
 export interface GetNodesByNodeLxcByVmidMtunnelwebsocketResult {
@@ -604,7 +610,7 @@ export interface GetNodesByNodeLxcByVmidVncwebsocketRequest {
   node: string;
   port: number;
   vmid: number;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export interface GetNodesByNodeLxcByVmidVncwebsocketResult {
   port: string;
@@ -670,7 +676,7 @@ export interface PostNodesByNodeLxcRequest {
   onboot?: boolean | 0 | 1 | undefined;
   ostemplate: string;
   ostype?: PostNodesByNodeLxcRequestOstype | (string & {}) | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pool?: string | undefined;
   protection?: boolean | 0 | 1 | undefined;
   restore?: boolean | 0 | 1 | undefined;
@@ -1826,7 +1832,7 @@ export interface PostNodesByNodeLxcByVmidMtunnelRequest {
 }
 export interface PostNodesByNodeLxcByVmidMtunnelResult {
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
 }
 export type PostNodesByNodeLxcByVmidMtunnelResponse = PostNodesByNodeLxcByVmidMtunnelResult;
@@ -1866,7 +1872,7 @@ export interface PostNodesByNodeLxcByVmidSpiceproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidSpiceproxyResult {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   proxy: string;
   "tls-port": number;
   type: string;
@@ -1920,7 +1926,7 @@ export interface PostNodesByNodeLxcByVmidTermproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidTermproxyResult {
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }
@@ -1934,9 +1940,9 @@ export interface PostNodesByNodeLxcByVmidVncproxyRequest {
 }
 export interface PostNodesByNodeLxcByVmidVncproxyResult {
   cert: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }

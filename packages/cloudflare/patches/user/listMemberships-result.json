@@ -1,0 +1,10 @@
+{
+  "description": "openapi.json types the GET /memberships response as `oneOf: [iam_collection_membership_response, iam_collection_membership_response_with_policies]`, two whole envelopes. The converted `result` becomes a union of the two envelope structures, so each page's `result` reads as an envelope instead of the membership array the API sends. Both envelopes' `result` is an array of memberships; the with-policies item is the plain item plus `policies`, so `result` is retargeted to that list.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.user#ListMembershipsResponse/members/result/target",
+      "value": "com.cloudflare.user#IamCollectionMembershipResponseWithPoliciesResultList"
+    }
+  ]
+}

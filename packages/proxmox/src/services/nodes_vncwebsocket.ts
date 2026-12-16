@@ -27,7 +27,7 @@ const TELEMETRY = {
 export interface GetNodesByNodeVncwebsocketRequest {
   node: string;
   port: number;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export interface GetNodesByNodeVncwebsocketResult {
   port: string;

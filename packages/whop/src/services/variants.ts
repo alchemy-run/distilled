@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The type of the custom field. */
@@ -81,7 +90,7 @@ export interface CreateVariantRequestCustomFieldsItem {
   field_type?: CreateVariantRequestCustomFieldsItemFieldType | (string & {}) | undefined;
   /** The ID of the custom field (if being updated). */
   id?: string | undefined;
-  /** The name of the custom field. */
+  /** The question shown at checkout. Required for a new field. */
   name?: string | undefined;
   /** The order of the field. */
   order?: number | undefined;
@@ -106,6 +115,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -153,6 +164,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -234,6 +246,7 @@ export type PaymentMethodTypes =
   | "vipps"
   | "webpay"
   | "wechat_pay"
+  | "wero"
   | "whop_pay"
   | "yape"
   | "zip"
@@ -255,7 +268,7 @@ export interface CreateVariantRequestPaymentMethodConfiguration {
   enabled?: CreateVariantRequestPaymentMethodConfigurationEnabledList | undefined;
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
 export type CreateVariantRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -277,23 +290,23 @@ export interface CreateVariantRequest {
   cancel_discount_intervals?: number | null | undefined;
   /** Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true. */
   cancel_discount_percentage?: number | null | undefined;
-  /** Checkout styling overrides for this variant. */
+  /** Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`. */
   checkout_styling?: unknown | null | undefined;
   /** The three-letter ISO currency code for the variant's pricing. Defaults to USD. */
   currency?: string | undefined;
   /** An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them. */
   custom_fields?: CreateVariantRequestCustomFieldsList | null | undefined;
-  /** A text description of the variant displayed to customers on the product page. */
+  /** A text description of the variant displayed to customers on the product page. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Access duration in days before the membership expires. */
   expiration_days?: number | null | undefined;
   /** An image displayed on the product page to represent this variant. */
   image?: CreateVariantRequestImage | null | undefined;
-  /** Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free. */
+  /** Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected. */
   initial_price?: number | null | undefined;
   /** Private notes visible only to the account owner. Not shown to customers. */
   internal_notes?: string | null | undefined;
-  /** Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label -- one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save. */
+  /** Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay. */
   metadata?: unknown | null | undefined;
   /** Whether to offer a retention discount when a customer attempts to cancel. */
   offer_cancel_discount?: boolean | null | undefined;
@@ -305,17 +318,17 @@ export interface CreateVariantRequest {
   product_id?: string | undefined;
   /** Sales method for this variant. */
   release_method?: string | undefined;
-  /** The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. */
+  /** The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected. */
   renewal_price?: number | null | undefined;
   /** Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique. */
   sku?: string | null | undefined;
   /** Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants. */
   split_pay_required_payments?: number | null | undefined;
-  /** The maximum number of units available for purchase. Ignored when unlimited_stock is true. */
+  /** The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected. */
   stock?: number | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
   three_ds_level?: CreateVariantRequestThreeDsLevel | (string & {}) | null | undefined;
-  /** The display name of the variant shown to customers on the product page. Maximum 30 characters. */
+  /** The display name of the variant shown to customers on the product page. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial duration before the first recurring charge. */
   trial_period_days?: number | null | undefined;
@@ -375,7 +388,7 @@ export interface Money {
 export type VariantReleaseMethod = "buy_now" | "waitlist";
 /** How tax is handled for this variant, including whether tax is included in the price, added at checkout, or not configured. */
 export type VariantTaxType = "inclusive" | "exclusive" | "unspecified";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type VariantThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -424,7 +437,7 @@ export interface Variant {
   image: unknown | null;
   /** Initial purchase price, in `currency`. */
   initial_price: number;
-  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`. */
+  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`. */
   initial_price_due: Money;
   /** Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account. */
   internal_notes: string | null;
@@ -460,9 +473,9 @@ export interface Variant {
   strike_through_renewal_price: number | null;
   /** How tax is handled for this variant, including whether tax is included in the price, added at checkout, or not configured. */
   tax_type: VariantTaxType;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: VariantThreeDsLevel | null;
-  /** Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
+  /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
   title: string | null;
   /** Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant. */
   trial_period_days: number | null;
@@ -549,7 +562,7 @@ export type VariantListItemBillingType = "renewal" | "one_time";
 export type VariantListItemCustomFieldsList = Array<PlanCustomField>;
 /** Sales method for this variant. */
 export type VariantListItemReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type VariantListItemThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -592,7 +605,7 @@ export interface VariantListItem {
   image: unknown | null;
   /** Initial purchase price, in `currency`. */
   initial_price: number;
-  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`. */
+  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`. */
   initial_price_due: Money;
   /** Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account. */
   internal_notes: string | null;
@@ -626,9 +639,9 @@ export interface VariantListItem {
   strike_through_initial_price: number | null;
   /** Original renewal price shown with a strikethrough, in `currency`. `null` when no strikethrough is set. */
   strike_through_renewal_price: number | null;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: VariantListItemThreeDsLevel | null;
-  /** Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
+  /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
   title: string | null;
   /** Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant. */
   trial_period_days: number | null;
@@ -657,7 +670,7 @@ export interface UpdateVariantRequestCustomFieldsItem {
   field_type?: UpdateVariantRequestCustomFieldsItemFieldType | (string & {}) | undefined;
   /** The ID of the custom field (if being updated). */
   id?: string | undefined;
-  /** The name of the custom field. */
+  /** The question shown at checkout. Required for a new field. */
   name?: string | undefined;
   /** The order of the field. */
   order?: number | undefined;
@@ -686,7 +699,7 @@ export interface UpdateVariantRequestPaymentMethodConfiguration {
   enabled?: UpdateVariantRequestPaymentMethodConfigurationEnabledList | undefined;
   include_platform_defaults?: boolean | undefined;
 }
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
 export type UpdateVariantRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -706,23 +719,23 @@ export interface UpdateVariantRequest {
   cancel_discount_intervals?: number | null | undefined;
   /** Percentage taken off each discounted renewal, as a whole number from 1 to 100. Required when `offer_cancel_discount` is true. */
   cancel_discount_percentage?: number | null | undefined;
-  /** Checkout styling overrides for this variant. */
+  /** Checkout styling overrides for this variant. `background_color` and `button_color` take six-digit hex colors such as `#0B1117`. `font_family` is one of `system`, `roboto`, `open_sans`. `border_style` is one of `rounded`, `pill`, `rectangular`. */
   checkout_styling?: unknown | null | undefined;
   /** The three-letter ISO currency code for the variant's pricing. Defaults to USD. */
   currency?: string | undefined;
   /** An array of custom field definitions to collect from customers at checkout. On update, omitting this field leaves existing custom fields unchanged. Send an empty array to clear them. */
   custom_fields?: UpdateVariantRequestCustomFieldsList | null | undefined;
-  /** A text description of the variant displayed to customers on the product page. */
+  /** A text description of the variant displayed to customers on the product page. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Access duration in days before the membership expires. */
   expiration_days?: number | null | undefined;
   /** An image displayed on the product page to represent this variant. */
   image?: CreateVariantRequestImage | null | undefined;
-  /** Initial amount charged in the variant's currency, e.g. 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency; use 0 for free. */
+  /** Initial amount charged in the variant's currency, such as 10.43 for $10.43. A paid fiat variant charges at least 1.00 in its currency. Use 0 for free. `null` is rejected. */
   initial_price?: number | null | undefined;
   /** Private notes visible only to the account owner. Not shown to customers. */
   internal_notes?: string | null | undefined;
-  /** Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. The reserved keys `custom_cta` (a checkout call-to-action button label -- one of the product custom CTA values, e.g. `subscribe`, `get_offer`) and `custom_cta_url` (a URL the button links to; web or `tel:`) override the product's call to action for this variant and are validated on save. */
+  /** Custom key-value pairs to store on the variant. Included in webhook payloads for payment and membership events. Max 50 keys, 100 chars per key, 500 chars per string value. Reserved keys are validated on save. `custom_cta` is the checkout button label, such as `subscribe` or `get_offer`. `custom_cta_url` is the web or `tel:` link it opens. `subscription_starts_at` is an ISO 8601 time when a `renewal` variant's first billing period starts. It can't be combined with a free trial or split pay. */
   metadata?: unknown | null | undefined;
   /** Whether to offer a retention discount when a customer attempts to cancel. */
   offer_cancel_discount?: boolean | null | undefined;
@@ -732,13 +745,13 @@ export interface UpdateVariantRequest {
   payment_method_configuration?: UpdateVariantRequestPaymentMethodConfiguration | null | undefined;
   /** Sales method for this variant. */
   release_method?: string | undefined;
-  /** The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. */
+  /** The amount charged each billing period for recurring variants, in the variant's currency. A paid fiat variant charges at least 1.00 in its currency. `null` is rejected. */
   renewal_price?: number | null | undefined;
   /** Stock keeping unit for this variant. Maximum 100 characters. Free text, not enforced unique. */
   sku?: string | null | undefined;
   /** Installment payments required before the subscription pauses, from 2 to 115. Only valid on `renewal` variants. */
   split_pay_required_payments?: number | null | undefined;
-  /** The maximum number of units available for purchase. Ignored when unlimited_stock is true. */
+  /** The maximum number of units available for purchase. Ignored when unlimited_stock is true. `null` is rejected. */
   stock?: number | null | undefined;
   /** The number of units to add to the current stock. Use a negative number to remove units. The change applies after the other changes in this request, to the stock at that time. This keeps a sale made at the same time. Do not send 0, and do not send it with `stock`. A variant with unlimited stock, or a change that takes the stock below 0, returns a `409`. */
   stock_adjustment?: number | undefined;
@@ -746,9 +759,9 @@ export interface UpdateVariantRequest {
   strike_through_initial_price?: number | null | undefined;
   /** A comparison price displayed with a strikethrough for the renewal price. */
   strike_through_renewal_price?: number | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
   three_ds_level?: UpdateVariantRequestThreeDsLevel | (string & {}) | null | undefined;
-  /** The display name of the variant shown to customers on the product page. Maximum 30 characters. */
+  /** The display name of the variant shown to customers on the product page. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial duration before the first recurring charge. */
   trial_period_days?: number | null | undefined;

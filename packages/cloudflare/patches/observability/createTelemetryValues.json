@@ -1,0 +1,22 @@
+{
+  "description": "Align workers#ObservabilityTelemetryValues with distilled cloudflare/workers valuesObservabilityTelemetry",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#CreateTelemetryValues/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#CreateTelemetryValues/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

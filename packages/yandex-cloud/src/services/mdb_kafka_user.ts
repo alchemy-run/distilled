@@ -54,7 +54,7 @@ export interface UserSpec {
   /** Name of the Kafka user. */
   name?: string | undefined;
   /** Password of the Kafka user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user. */
   permissions?: PermissionList | undefined;
 }
@@ -221,7 +221,7 @@ export interface UpdateUserRequest {
   userName: string;
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** New set of permissions for the user. */
   permissions?: PermissionList | undefined;
 }

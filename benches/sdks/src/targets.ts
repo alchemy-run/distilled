@@ -20,6 +20,7 @@
  * so later runs stay comparable. `OVERRIDES` / `PROTOCOL_OVERRIDES` pin the
  * picks that the generic ranking would get wrong or unrepresentative.
  */
+
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { BENCH_DIR, PACKAGES, readJson } from "./util.ts";
@@ -276,7 +277,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
   },
   cloudflare: {
     module: "services/workers",
-    op: "listScripts",
+    op: "listLegacyScripts",
     imports: { Credentials: "pkg:credentials" },
     auth: `Credentials.fromApiToken({ apiToken: Redacted.make("bench-token") })`,
     response: json({ success: true, errors: [], messages: [], result: [] }),

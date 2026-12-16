@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,26 +105,36 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CalculateFoldersContainerThreatDetectionSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export type ContainerThreatDetectionSettingsServiceEnablementStateEnum =
   | "ENABLEMENT_STATE_UNSPECIFIED"
   | "INHERITED"
   | "ENABLED"
   | "DISABLED";
+export type DocumentMap = { [key: string]: unknown | undefined };
 export type ConfigModuleEnablementStateEnum =
   | "ENABLEMENT_STATE_UNSPECIFIED"
   | "INHERITED"
   | "ENABLED"
   | "DISABLED";
-export type DocumentMap = { [key: string]: unknown | undefined };
 export interface Config {
-  moduleEnablementState?: ConfigModuleEnablementStateEnum | (string & {}) | undefined;
   value?: DocumentMap | undefined;
+  moduleEnablementState?: ConfigModuleEnablementStateEnum | (string & {}) | undefined;
 }
 export type ConfigMap = { [key: string]: Config | undefined };
 export interface ContainerThreatDetectionSettings {
@@ -108,14 +142,16 @@ export interface ContainerThreatDetectionSettings {
     | ContainerThreatDetectionSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
-  name?: string | undefined;
   updateTime?: string | undefined;
-  serviceAccount?: string | undefined;
   modules?: ConfigMap | undefined;
+  name?: string | undefined;
+  serviceAccount?: string | undefined;
 }
 export interface CalculateFoldersEventThreatDetectionSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export type EventThreatDetectionSettingsServiceEnablementStateEnum =
   | "ENABLEMENT_STATE_UNSPECIFIED"
@@ -123,15 +159,17 @@ export type EventThreatDetectionSettingsServiceEnablementStateEnum =
   | "ENABLED"
   | "DISABLED";
 export interface EventThreatDetectionSettings {
-  updateTime?: string | undefined;
   serviceEnablementState?:
     | EventThreatDetectionSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
-  name?: string | undefined;
+  updateTime?: string | undefined;
   modules?: ConfigMap | undefined;
+  name?: string | undefined;
 }
 export interface CalculateFoldersRapidVulnerabilityDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export type RapidVulnerabilityDetectionSettingsServiceEnablementStateEnum =
@@ -144,11 +182,13 @@ export interface RapidVulnerabilityDetectionSettings {
     | RapidVulnerabilityDetectionSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
-  name?: string | undefined;
-  modules?: ConfigMap | undefined;
   updateTime?: string | undefined;
+  modules?: ConfigMap | undefined;
+  name?: string | undefined;
 }
 export interface CalculateFoldersSecurityHealthAnalyticsSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
@@ -158,18 +198,20 @@ export type SecurityHealthAnalyticsSettingsServiceEnablementStateEnum =
   | "ENABLED"
   | "DISABLED";
 export interface SecurityHealthAnalyticsSettings {
-  name?: string | undefined;
-  serviceAccount?: string | undefined;
   modules?: ConfigMap | undefined;
   updateTime?: string | undefined;
+  serviceAccount?: string | undefined;
+  name?: string | undefined;
   serviceEnablementState?:
     | SecurityHealthAnalyticsSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
 }
 export interface CalculateFoldersVirtualMachineThreatDetectionSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export type VirtualMachineThreatDetectionSettingsServiceEnablementStateEnum =
   | "ENABLEMENT_STATE_UNSPECIFIED"
@@ -177,16 +219,18 @@ export type VirtualMachineThreatDetectionSettingsServiceEnablementStateEnum =
   | "ENABLED"
   | "DISABLED";
 export interface VirtualMachineThreatDetectionSettings {
+  updateTime?: string | undefined;
+  name?: string | undefined;
+  modules?: ConfigMap | undefined;
   serviceEnablementState?:
     | VirtualMachineThreatDetectionSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
   serviceAccount?: string | undefined;
-  updateTime?: string | undefined;
-  name?: string | undefined;
-  modules?: ConfigMap | undefined;
 }
 export interface CalculateFoldersWebSecurityScannerSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
@@ -196,122 +240,188 @@ export type WebSecurityScannerSettingsServiceEnablementStateEnum =
   | "ENABLED"
   | "DISABLED";
 export interface WebSecurityScannerSettings {
-  name?: string | undefined;
-  modules?: ConfigMap | undefined;
   updateTime?: string | undefined;
   serviceEnablementState?:
     | WebSecurityScannerSettingsServiceEnablementStateEnum
     | (string & {})
     | undefined;
+  modules?: ConfigMap | undefined;
+  name?: string | undefined;
 }
 export interface CalculateOrganizationsContainerThreatDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateOrganizationsEventThreatDetectionSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export interface CalculateOrganizationsRapidVulnerabilityDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface CalculateOrganizationsSecurityHealthAnalyticsSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export interface CalculateOrganizationsVirtualMachineThreatDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
   name: string;
 }
 export interface CalculateOrganizationsWebSecurityScannerSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateProjectsContainerThreatDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateProjectsEventThreatDetectionSettingsRequest {
-  showEligibleModulesOnly?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateProjectsLocationsClustersContainerThreatDetectionSettingsRequest {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   showEligibleModulesOnly?: boolean | undefined;
+  name: string;
 }
 export interface CalculateProjectsRapidVulnerabilityDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface CalculateProjectsSecurityHealthAnalyticsSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateProjectsVirtualMachineThreatDetectionSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface CalculateProjectsWebSecurityScannerSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   showEligibleModulesOnly?: boolean | undefined;
 }
 export interface GetContainerThreatDetectionSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetContainerThreatDetectionSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetContainerThreatDetectionSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetContainerThreatDetectionSettingsProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetEventThreatDetectionSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetEventThreatDetectionSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetEventThreatDetectionSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetRapidVulnerabilityDetectionSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetRapidVulnerabilityDetectionSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetRapidVulnerabilityDetectionSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSecurityCenterSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface SecurityCenterSettings {
-  logSinkProject?: string | undefined;
   orgServiceAccount?: string | undefined;
+  logSinkProject?: string | undefined;
+  name?: string | undefined;
   onboardingTime?: string | undefined;
   cryptoKeyName?: string | undefined;
-  name?: string | undefined;
 }
 export interface GetSecurityCenterSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSecurityCenterSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSecurityHealthAnalyticsSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSecurityHealthAnalyticsSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSecurityHealthAnalyticsSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetSubscriptionOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
+export type SubscriptionTierEnum =
+  | "TIER_UNSPECIFIED"
+  | "STANDARD"
+  | "PREMIUM"
+  | "ENTERPRISE"
+  | "ENTERPRISE_MC";
 export type DetailsTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
@@ -327,46 +437,56 @@ export interface Details {
   startTime?: string | undefined;
   endTime?: string | undefined;
 }
-export type SubscriptionTierEnum =
-  | "TIER_UNSPECIFIED"
-  | "STANDARD"
-  | "PREMIUM"
-  | "ENTERPRISE"
-  | "ENTERPRISE_MC";
 export interface Subscription {
-  details?: Details | undefined;
   tier?: SubscriptionTierEnum | undefined;
+  details?: Details | undefined;
   name?: string | undefined;
 }
 export interface GetVirtualMachineThreatDetectionSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetVirtualMachineThreatDetectionSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetVirtualMachineThreatDetectionSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetWebSecurityScannerSettingsFoldersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetWebSecurityScannerSettingsOrganizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetWebSecurityScannerSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface UpdateContainerThreatDetectionSettingsFoldersRequest extends Omit<
   ContainerThreatDetectionSettings,
   "name"
 > {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateContainerThreatDetectionSettingsOrganizationsRequest extends Omit<
   ContainerThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -374,6 +494,8 @@ export interface UpdateContainerThreatDetectionSettingsProjectsRequest extends O
   ContainerThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -381,6 +503,8 @@ export interface UpdateContainerThreatDetectionSettingsProjectsLocationsClusters
   ContainerThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -388,6 +512,8 @@ export interface UpdateEventThreatDetectionSettingsFoldersRequest extends Omit<
   EventThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -395,6 +521,8 @@ export interface UpdateEventThreatDetectionSettingsOrganizationsRequest extends 
   EventThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -402,27 +530,35 @@ export interface UpdateEventThreatDetectionSettingsProjectsRequest extends Omit<
   EventThreatDetectionSettings,
   "name"
 > {
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface UpdateRapidVulnerabilityDetectionSettingsFoldersRequest extends Omit<
   RapidVulnerabilityDetectionSettings,
   "name"
 > {
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface UpdateRapidVulnerabilityDetectionSettingsOrganizationsRequest extends Omit<
   RapidVulnerabilityDetectionSettings,
   "name"
 > {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateRapidVulnerabilityDetectionSettingsProjectsRequest extends Omit<
   RapidVulnerabilityDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   updateMask?: string | undefined;
 }
@@ -430,13 +566,17 @@ export interface UpdateSecurityHealthAnalyticsSettingsFoldersRequest extends Omi
   SecurityHealthAnalyticsSettings,
   "name"
 > {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateSecurityHealthAnalyticsSettingsOrganizationsRequest extends Omit<
   SecurityHealthAnalyticsSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -444,20 +584,26 @@ export interface UpdateSecurityHealthAnalyticsSettingsProjectsRequest extends Om
   SecurityHealthAnalyticsSettings,
   "name"
 > {
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface UpdateVirtualMachineThreatDetectionSettingsFoldersRequest extends Omit<
   VirtualMachineThreatDetectionSettings,
   "name"
 > {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateVirtualMachineThreatDetectionSettingsOrganizationsRequest extends Omit<
   VirtualMachineThreatDetectionSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -465,20 +611,26 @@ export interface UpdateVirtualMachineThreatDetectionSettingsProjectsRequest exte
   VirtualMachineThreatDetectionSettings,
   "name"
 > {
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateWebSecurityScannerSettingsFoldersRequest extends Omit<
   WebSecurityScannerSettings,
   "name"
 > {
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface UpdateWebSecurityScannerSettingsOrganizationsRequest extends Omit<
   WebSecurityScannerSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -486,8 +638,10 @@ export interface UpdateWebSecurityScannerSettingsProjectsRequest extends Omit<
   WebSecurityScannerSettings,
   "name"
 > {
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export type CalculateFoldersContainerThreatDetectionSettingsError =
   | NotFound
@@ -545,7 +699,7 @@ export const calculateFoldersRapidVulnerabilityDetectionSettings: API.OperationM
     __c56,
     0,
   ) as any as S.Schema<CalculateFoldersRapidVulnerabilityDetectionSettingsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -565,11 +719,11 @@ export const calculateFoldersSecurityHealthAnalyticsSettings: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    252,
-    __c63,
+    248,
+    __c62,
     0,
   ) as any as S.Schema<CalculateFoldersSecurityHealthAnalyticsSettingsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -589,11 +743,11 @@ export const calculateFoldersVirtualMachineThreatDetectionSettings: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    260,
-    __c65,
+    256,
+    __c64,
     0,
   ) as any as S.Schema<CalculateFoldersVirtualMachineThreatDetectionSettingsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -609,8 +763,8 @@ export const calculateFoldersWebSecurityScannerSettings: API.OperationMethod<
   CalculateFoldersWebSecurityScannerSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(268, __c67, 0) as any as S.Schema<CalculateFoldersWebSecurityScannerSettingsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  input: __S(264, __c66, 0) as any as S.Schema<CalculateFoldersWebSecurityScannerSettingsRequest>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -682,7 +836,7 @@ export const calculateOrganizationsRapidVulnerabilityDetectionSettings: API.Oper
     __c2,
     0,
   ) as any as S.Schema<CalculateOrganizationsRapidVulnerabilityDetectionSettingsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -706,7 +860,7 @@ export const calculateOrganizationsSecurityHealthAnalyticsSettings: API.Operatio
     __c3,
     0,
   ) as any as S.Schema<CalculateOrganizationsSecurityHealthAnalyticsSettingsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -730,7 +884,7 @@ export const calculateOrganizationsVirtualMachineThreatDetectionSettings: API.Op
     __c4,
     0,
   ) as any as S.Schema<CalculateOrganizationsVirtualMachineThreatDetectionSettingsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -754,7 +908,7 @@ export const calculateOrganizationsWebSecurityScannerSettings: API.OperationMeth
     __c5,
     0,
   ) as any as S.Schema<CalculateOrganizationsWebSecurityScannerSettingsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -843,7 +997,7 @@ export const calculateProjectsRapidVulnerabilityDetectionSettings: API.Operation
     __c9,
     0,
   ) as any as S.Schema<CalculateProjectsRapidVulnerabilityDetectionSettingsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -867,7 +1021,7 @@ export const calculateProjectsSecurityHealthAnalyticsSettings: API.OperationMeth
     __c10,
     0,
   ) as any as S.Schema<CalculateProjectsSecurityHealthAnalyticsSettingsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -891,7 +1045,7 @@ export const calculateProjectsVirtualMachineThreatDetectionSettings: API.Operati
     __c11,
     0,
   ) as any as S.Schema<CalculateProjectsVirtualMachineThreatDetectionSettingsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -908,7 +1062,7 @@ export const calculateProjectsWebSecurityScannerSettings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<CalculateProjectsWebSecurityScannerSettingsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1058,7 +1212,7 @@ export const getRapidVulnerabilityDetectionSettingsFolders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c20, 0) as any as S.Schema<GetRapidVulnerabilityDetectionSettingsFoldersRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1082,7 +1236,7 @@ export const getRapidVulnerabilityDetectionSettingsOrganizations: API.OperationM
     __c21,
     0,
   ) as any as S.Schema<GetRapidVulnerabilityDetectionSettingsOrganizationsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1103,7 +1257,7 @@ export const getRapidVulnerabilityDetectionSettingsProjects: API.OperationMethod
     __c22,
     0,
   ) as any as S.Schema<GetRapidVulnerabilityDetectionSettingsProjectsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1171,7 +1325,7 @@ export const getSecurityHealthAnalyticsSettingsFolders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(108, __c27, 0) as any as S.Schema<GetSecurityHealthAnalyticsSettingsFoldersRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1195,7 +1349,7 @@ export const getSecurityHealthAnalyticsSettingsOrganizations: API.OperationMetho
     __c28,
     0,
   ) as any as S.Schema<GetSecurityHealthAnalyticsSettingsOrganizationsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1212,7 +1366,7 @@ export const getSecurityHealthAnalyticsSettingsProjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(116, __c29, 0) as any as S.Schema<GetSecurityHealthAnalyticsSettingsProjectsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1253,7 +1407,7 @@ export const getVirtualMachineThreatDetectionSettingsFolders: API.OperationMetho
     __c34,
     0,
   ) as any as S.Schema<GetVirtualMachineThreatDetectionSettingsFoldersRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1277,7 +1431,7 @@ export const getVirtualMachineThreatDetectionSettingsOrganizations: API.Operatio
     __c35,
     0,
   ) as any as S.Schema<GetVirtualMachineThreatDetectionSettingsOrganizationsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1301,7 +1455,7 @@ export const getVirtualMachineThreatDetectionSettingsProjects: API.OperationMeth
     __c36,
     0,
   ) as any as S.Schema<GetVirtualMachineThreatDetectionSettingsProjectsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1318,7 +1472,7 @@ export const getWebSecurityScannerSettingsFolders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(148, __c37, 0) as any as S.Schema<GetWebSecurityScannerSettingsFoldersRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1335,7 +1489,7 @@ export const getWebSecurityScannerSettingsOrganizations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c38, 0) as any as S.Schema<GetWebSecurityScannerSettingsOrganizationsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1352,7 +1506,7 @@ export const getWebSecurityScannerSettingsProjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(156, __c39, 0) as any as S.Schema<GetWebSecurityScannerSettingsProjectsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1552,7 +1706,7 @@ export const updateRapidVulnerabilityDetectionSettingsFolders: API.OperationMeth
     __c49,
     0,
   ) as any as S.Schema<UpdateRapidVulnerabilityDetectionSettingsFoldersRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1578,7 +1732,7 @@ export const updateRapidVulnerabilityDetectionSettingsOrganizations: API.Operati
     __c50,
     0,
   ) as any as S.Schema<UpdateRapidVulnerabilityDetectionSettingsOrganizationsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1604,7 +1758,7 @@ export const updateRapidVulnerabilityDetectionSettingsProjects: API.OperationMet
     __c51,
     0,
   ) as any as S.Schema<UpdateRapidVulnerabilityDetectionSettingsProjectsRequest>,
-  output: __S(228, __c57, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
+  output: __S(180, __c45, 0) as any as S.Schema<RapidVulnerabilityDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1626,7 +1780,7 @@ export const updateSecurityHealthAnalyticsSettingsFolders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c52, 0) as any as S.Schema<UpdateSecurityHealthAnalyticsSettingsFoldersRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1652,7 +1806,7 @@ export const updateSecurityHealthAnalyticsSettingsOrganizations: API.OperationMe
     __c53,
     0,
   ) as any as S.Schema<UpdateSecurityHealthAnalyticsSettingsOrganizationsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1678,7 +1832,7 @@ export const updateSecurityHealthAnalyticsSettingsProjects: API.OperationMethod<
     __c54,
     0,
   ) as any as S.Schema<UpdateSecurityHealthAnalyticsSettingsProjectsRequest>,
-  output: __S(256, __c64, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
+  output: __S(252, __c63, 0) as any as S.Schema<SecurityHealthAnalyticsSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1704,7 +1858,7 @@ export const updateVirtualMachineThreatDetectionSettingsFolders: API.OperationMe
     __c55,
     0,
   ) as any as S.Schema<UpdateVirtualMachineThreatDetectionSettingsFoldersRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1726,11 +1880,11 @@ export const updateVirtualMachineThreatDetectionSettingsOrganizations: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    232,
-    __c58,
+    228,
+    __c57,
     0,
   ) as any as S.Schema<UpdateVirtualMachineThreatDetectionSettingsOrganizationsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1752,11 +1906,11 @@ export const updateVirtualMachineThreatDetectionSettingsProjects: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    236,
-    __c59,
+    232,
+    __c58,
     0,
   ) as any as S.Schema<UpdateVirtualMachineThreatDetectionSettingsProjectsRequest>,
-  output: __S(264, __c66, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
+  output: __S(260, __c65, 0) as any as S.Schema<VirtualMachineThreatDetectionSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1777,8 +1931,8 @@ export const updateWebSecurityScannerSettingsFolders: API.OperationMethod<
   UpdateWebSecurityScannerSettingsFoldersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c60, 0) as any as S.Schema<UpdateWebSecurityScannerSettingsFoldersRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  input: __S(236, __c59, 0) as any as S.Schema<UpdateWebSecurityScannerSettingsFoldersRequest>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1800,11 +1954,11 @@ export const updateWebSecurityScannerSettingsOrganizations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    244,
-    __c61,
+    240,
+    __c60,
     0,
   ) as any as S.Schema<UpdateWebSecurityScannerSettingsOrganizationsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1825,8 +1979,8 @@ export const updateWebSecurityScannerSettingsProjects: API.OperationMethod<
   UpdateWebSecurityScannerSettingsProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c62, 0) as any as S.Schema<UpdateWebSecurityScannerSettingsProjectsRequest>,
-  output: __S(272, __c68, 0) as any as S.Schema<WebSecurityScannerSettings>,
+  input: __S(244, __c61, 0) as any as S.Schema<UpdateWebSecurityScannerSettingsProjectsRequest>,
+  output: __S(268, __c67, 0) as any as S.Schema<WebSecurityScannerSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1841,6 +1995,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1858,8 +2013,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1875,6 +2031,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1893,8 +2050,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1910,6 +2068,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1929,6 +2088,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1946,6 +2106,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1963,8 +2124,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1980,8 +2142,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1999,6 +2162,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2015,6 +2179,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -2032,6 +2197,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -2049,6 +2215,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -2066,6 +2233,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2082,6 +2250,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2098,6 +2267,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2114,6 +2284,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2132,6 +2303,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2148,6 +2320,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2164,6 +2337,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2180,6 +2354,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2196,6 +2371,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2212,6 +2388,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2228,6 +2405,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2244,11 +2422,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logSinkProject: S.optional(S.String),
           orgServiceAccount: S.optional(S.String),
+          logSinkProject: S.optional(S.String),
+          name: S.optional(S.String),
           onboardingTime: S.optional(S.String),
           cryptoKeyName: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityCenterSettings" });
   }
@@ -2258,6 +2436,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2274,6 +2453,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2290,6 +2470,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2306,6 +2487,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2322,6 +2504,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2338,6 +2521,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2358,8 +2542,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(121, __c30, 1)),
           tier: S.optional(S.String),
+          details: S.optional(__S(121, __c30, 1)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
@@ -2370,8 +2554,9 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2388,10 +2573,10 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceEnablementState: S.optional(S.String),
-          name: S.optional(S.String),
           updateTime: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
           modules: S.optional(__S(134, __c33, 2)),
+          name: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContainerThreatDetectionSettings" });
   }
@@ -2403,8 +2588,8 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          moduleEnablementState: S.optional(S.String),
           value: S.optional(__S(132, __c33, 0)),
+          moduleEnablementState: S.optional(S.String),
         }),
       ).annotate({ identifier: "Config" });
     case 2:
@@ -2416,6 +2601,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2432,6 +2618,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2448,6 +2635,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2464,6 +2652,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2480,6 +2669,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2496,6 +2686,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2514,8 +2705,9 @@ function __c40(j: number): any {
         S.Extend(
           __S(128, __c32, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2534,6 +2726,7 @@ function __c41(j: number): any {
         S.Extend(
           __S(128, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2554,6 +2747,7 @@ function __c42(j: number): any {
         S.Extend(
           __S(128, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2574,6 +2768,7 @@ function __c43(j: number): any {
         S.Extend(
           __S(128, __c32, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2594,8 +2789,9 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2611,10 +2807,10 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
           serviceEnablementState: S.optional(S.String),
-          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           modules: S.optional(__S(134, __c33, 2)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventThreatDetectionSettings" });
   }
@@ -2626,6 +2822,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(180, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2646,6 +2843,7 @@ function __c47(j: number): any {
         S.Extend(
           __S(180, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2666,8 +2864,9 @@ function __c48(j: number): any {
         S.Extend(
           __S(180, __c45, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2684,10 +2883,11 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(228, __c57, 0),
+          __S(180, __c45, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2704,10 +2904,11 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(228, __c57, 0),
+          __S(180, __c45, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2724,8 +2925,9 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(228, __c57, 0),
+          __S(180, __c45, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2744,10 +2946,11 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c64, 0),
+          __S(252, __c63, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2764,8 +2967,9 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c64, 0),
+          __S(252, __c63, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2784,10 +2988,11 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c64, 0),
+          __S(252, __c63, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2804,10 +3009,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(264, __c66, 0),
+          __S(260, __c65, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2824,6 +3030,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2839,22 +3046,10 @@ function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          serviceEnablementState: S.optional(S.String),
-          name: S.optional(S.String),
-          modules: S.optional(__S(134, __c33, 2)),
-          updateTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RapidVulnerabilityDetectionSettings" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(264, __c66, 0),
+          __S(260, __c65, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2868,15 +3063,16 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateVirtualMachineThreatDetectionSettingsOrganizationsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(264, __c66, 0),
+          __S(260, __c65, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2888,15 +3084,16 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateVirtualMachineThreatDetectionSettingsProjectsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(272, __c68, 0),
+          __S(268, __c67, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2908,13 +3105,14 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateWebSecurityScannerSettingsFoldersRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(272, __c68, 0),
+          __S(268, __c67, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2928,15 +3126,16 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateWebSecurityScannerSettingsOrganizationsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(272, __c68, 0),
+          __S(268, __c67, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2948,11 +3147,12 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateWebSecurityScannerSettingsProjectsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -2965,27 +3165,28 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CalculateFoldersSecurityHealthAnalyticsSettingsRequest" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
           modules: S.optional(__S(134, __c33, 2)),
           updateTime: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          name: S.optional(S.String),
           serviceEnablementState: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecurityHealthAnalyticsSettings" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2996,25 +3197,26 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CalculateFoldersVirtualMachineThreatDetectionSettingsRequest" });
   }
 }
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          modules: S.optional(__S(134, __c33, 2)),
+          serviceEnablementState: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VirtualMachineThreatDetectionSettings" });
+  }
+}
 function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceEnablementState: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          modules: S.optional(__S(134, __c33, 2)),
-        }),
-      ).annotate({ identifier: "VirtualMachineThreatDetectionSettings" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           showEligibleModulesOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3027,15 +3229,15 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CalculateFoldersWebSecurityScannerSettingsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          modules: S.optional(__S(134, __c33, 2)),
           updateTime: S.optional(S.String),
           serviceEnablementState: S.optional(S.String),
+          modules: S.optional(__S(134, __c33, 2)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebSecurityScannerSettings" });
   }

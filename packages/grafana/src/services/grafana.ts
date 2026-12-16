@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponseBody | PublicError2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponseBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -80,7 +86,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponseBody | PublicError2 | ForbiddenError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -100,7 +109,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponseBody | PublicError2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -116,7 +128,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponseBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AddDataSourceRequestSecureJsonDataMap = { [key: string]: string | undefined };
@@ -211,7 +226,7 @@ export interface AdminCreateUserRequest {
   login?: string | undefined;
   name?: string | undefined;
   orgId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AdminCreateUserResponse {
   id?: number | undefined;
@@ -263,17 +278,17 @@ export interface AdminGetUserAuthTokensRequest {
 }
 /** UserToken represents a user token */
 export interface UserToken {
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
   AuthTokenSeen?: boolean | undefined;
   ClientIp?: string | undefined;
   CreatedAt?: number | undefined;
   ExternalSessionId?: number | undefined;
   Id?: number | undefined;
-  PrevAuthToken?: string | Redacted.Redacted<string> | undefined;
+  PrevAuthToken?: Redacted.Redacted<string> | undefined;
   RevokedAt?: number | undefined;
   RotatedAt?: number | undefined;
   SeenAt?: number | undefined;
-  UnhashedToken?: string | Redacted.Redacted<string> | undefined;
+  UnhashedToken?: Redacted.Redacted<string> | undefined;
   UpdatedAt?: number | undefined;
   UserAgent?: string | undefined;
   UserId?: number | undefined;
@@ -294,7 +309,7 @@ export interface AdminRevokeUserAuthTokenRequest {
 }
 export interface AdminUpdateUserPasswordRequest {
   user_id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AdminUpdateUserPermissionsRequest {
   user_id: string;
@@ -312,8 +327,8 @@ export interface CancelSnapshotRequest {
 }
 export interface CancelSnapshotResponse {}
 export interface ChangeUserPasswordRequest {
-  newPassword?: string | Redacted.Redacted<string> | undefined;
-  oldPassword?: string | Redacted.Redacted<string> | undefined;
+  newPassword?: Redacted.Redacted<string> | undefined;
+  oldPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckDatasourceHealthWithUIDRequest {
   uid: string;
@@ -356,7 +371,7 @@ export interface CreateAnnotationResponse {
 }
 export interface CreateCloudMigrationTokenRequest {}
 export interface CreateAccessTokenResponseDTO {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Target data query */
 export type CorrelationConfigTargetMap = { [key: string]: unknown | undefined };
@@ -506,7 +521,7 @@ export interface CreateOrgResponse {
 }
 export interface CreatePublicDashboardRequest {
   dashboardUid: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   isEnabled?: boolean | undefined;
   share?: string | undefined;
@@ -519,7 +534,7 @@ export interface EmailDTO {
 }
 export type PublicDashboardRecipientsList = Array<EmailDTO>;
 export interface PublicDashboard {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   createdAt?: string | undefined;
   createdBy?: number | undefined;
@@ -705,7 +720,7 @@ export interface ServiceAccountDTO {
   uid?: string | undefined;
 }
 export interface CreateSessionRequest {
-  authToken?: string | Redacted.Redacted<string> | undefined;
+  authToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CloudMigrationSessionResponseDTO {
   created?: string | undefined;
@@ -2099,7 +2114,7 @@ export type ListDevicesResponseBodyList = Array<DeviceDTO>;
 export type ListDevicesResponse = ListDevicesResponseBodyList;
 export interface ListPublicDashboardsRequest {}
 export interface PublicDashboardListResponse {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   dashboardUid?: string | undefined;
   isEnabled?: boolean | undefined;
   slug?: string | undefined;
@@ -3354,7 +3369,7 @@ export interface UpdateProviderSettingsRequest {
 export interface UpdatePublicDashboardRequest {
   dashboardUid: string;
   uid: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   annotationsEnabled?: boolean | undefined;
   isEnabled?: boolean | undefined;
   share?: string | undefined;

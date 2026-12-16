@@ -392,11 +392,11 @@ export type IdentityCenterAttributeName =
   | "department"
   | "costCenter"
   | (string & {});
-export type IdentityCenterAttributeValue = string | redacted.Redacted<string>;
-export type IdentityCenterAttributeValueList = (string | redacted.Redacted<string>)[];
+export type IdentityCenterAttributeValue = redacted.Redacted<string>;
+export type IdentityCenterAttributeValueList = redacted.Redacted<string>[];
 export interface IdentityCenterAttributeValues {
   Key: IdentityCenterAttributeName;
-  Values?: (string | redacted.Redacted<string>)[] | undefined;
+  Values?: redacted.Redacted<string>[] | undefined;
   MatchOptions?: MatchOption[] | undefined;
 }
 export type TagKey = string;
@@ -496,10 +496,10 @@ export interface Notification {
   InAlarmCount?: number | undefined;
 }
 export type SubscriptionType = "SNS" | "EMAIL" | (string & {});
-export type SubscriberAddress = string | redacted.Redacted<string>;
+export type SubscriberAddress = redacted.Redacted<string>;
 export interface Subscriber {
   SubscriptionType: SubscriptionType;
-  Address: string | redacted.Redacted<string>;
+  Address: redacted.Redacted<string>;
 }
 export type Subscribers = Subscriber[];
 export interface NotificationWithSubscribers {
@@ -790,20 +790,20 @@ export interface GroupDefinition {
   Key: string;
 }
 export type GroupDefinitions = GroupDefinition[];
-export type SpendPaginationToken = string | redacted.Redacted<string>;
+export type SpendPaginationToken = redacted.Redacted<string>;
 export interface DescribeBudgetSpendRequest {
   AccountId: string;
   BudgetName: string;
   GroupBy?: GroupDefinition[] | undefined;
   FilterExpression?: Expression | undefined;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
-export type SpendGroupKey = string | redacted.Redacted<string>;
-export type SpendGroupKeys = (string | redacted.Redacted<string>)[];
+export type SpendGroupKey = redacted.Redacted<string>;
+export type SpendGroupKeys = redacted.Redacted<string>[];
 export type LimitStatus = "WITHIN_LIMIT" | "LIMIT_REACHED" | (string & {});
 export interface SpendGroup {
-  Keys?: (string | redacted.Redacted<string>)[] | undefined;
+  Keys?: redacted.Redacted<string>[] | undefined;
   Spend?: Spend | undefined;
   LimitStatus?: LimitStatus | undefined;
   LastUsageTime?: Date | undefined;
@@ -816,19 +816,19 @@ export interface DescribeBudgetSpendResponse {
   SpendByGroup?: SpendGroup[] | undefined;
   TimePeriod?: TimePeriod | undefined;
   LastUpdatedTime?: Date | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export type SpendPrincipalType = "IDENTITY_CENTER_USER" | "IAM_PRINCIPAL" | (string & {});
-export type SpendPrincipalInputId = string | redacted.Redacted<string>;
+export type SpendPrincipalInputId = redacted.Redacted<string>;
 export interface SpendPrincipal {
   Type: SpendPrincipalType;
-  Id: string | redacted.Redacted<string>;
+  Id: redacted.Redacted<string>;
 }
 export interface DescribeBudgetSpendForPrincipalRequest {
   AccountId: string;
   Principal: SpendPrincipal;
   MaxResults?: number | undefined;
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface PerBudgetSpendItem {
   BudgetName?: string | undefined;
@@ -839,12 +839,12 @@ export interface PerBudgetSpendItem {
   LastUsageTime?: Date | undefined;
   BudgetLimitDimensions?: BudgetLimitDimension[] | undefined;
   LastUpdatedTime?: Date | undefined;
-  Keys?: (string | redacted.Redacted<string>)[] | undefined;
+  Keys?: redacted.Redacted<string>[] | undefined;
 }
 export type PerBudgetSpendItemList = PerBudgetSpendItem[];
 export interface DescribeBudgetSpendForPrincipalResponse {
   SpendByBudget: PerBudgetSpendItem[];
-  NextToken?: string | redacted.Redacted<string> | undefined;
+  NextToken?: redacted.Redacted<string> | undefined;
 }
 export interface DescribeNotificationsForBudgetRequest {
   AccountId: string;

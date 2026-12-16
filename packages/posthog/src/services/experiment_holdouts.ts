@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,10 +68,16 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-/** * `cohort` - cohort * `person` - person * `group` - group */
-export type PropertyGroupTypeEnum = "cohort" | "person" | "group";
+/** * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
+export type PropertyGroupTypeEnum = "cohort" | "person" | "group" | "account_custom_property";
 /** * `exact` - exact * `is_not` - is_not * `icontains` - icontains * `not_icontains` - not_icontains * `starts_with` - starts_with * `not_starts_with` - not_starts_with * `ends_with` - ends_with * `not_ends_with` - not_ends_with * `regex` - regex * `not_regex` - not_regex * `gt` - gt * `gte` - gte * `lt` - lt * `lte` - lte */
 export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
   | "exact"
@@ -79,7 +97,7 @@ export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
 export interface FeatureFlagFilterPropertyGenericSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -95,7 +113,7 @@ export type ExistenceOperatorEnum = "is_set" | "is_not_set";
 export interface FeatureFlagFilterPropertyExistsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -111,7 +129,7 @@ export type DateOperatorEnum = "is_date_exact" | "is_date_before" | "is_date_aft
 export interface FeatureFlagFilterPropertyDateSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -136,7 +154,7 @@ export type SemverOperatorEnum =
 export interface FeatureFlagFilterPropertySemverSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -156,7 +174,7 @@ export type FeatureFlagFilterPropertyMultiContainsSchemaValueList = Array<string
 export interface FeatureFlagFilterPropertyMultiContainsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;

@@ -59,7 +59,7 @@ export interface ConfirmIpServiceTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmIpServiceTerminationResponse = string;
 export interface CreateIpBringYourOwnIpAggregateRequest {
@@ -274,7 +274,7 @@ export interface IpIpMigrationToken {
   /** destination customer ID */
   customerId?: string | undefined;
   /** migration token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateIpMitigationRequest {
   ip: string;

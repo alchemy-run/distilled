@@ -82,7 +82,7 @@ export interface RevokeRefreshTokenRequest {
   /** Identifier of the Refresh Token to be revoked. */
   refreshTokenId?: string | undefined;
   /** The Refresh Token to be revoked. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The filter for revoking Refresh Token */
   revokeFilter?: RevokeFilter | undefined;
 }

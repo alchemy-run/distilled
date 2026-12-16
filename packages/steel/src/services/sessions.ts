@@ -46,11 +46,14 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorResponse
     | ReleaseSessionsResponse
     | RunCommandsErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -66,7 +69,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -82,7 +88,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Gone
@@ -98,7 +107,10 @@ export class Gone
     [{ status: 410 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -118,7 +130,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The `profileId` names no profile in this organization (`profile_not_found`); profiles expire after a TTL. */
@@ -130,7 +145,12 @@ export class ProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "profile_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The session has ended (`session_ended`): it was released or timed out. Create a new session to keep going. */
 export class SessionEnded
@@ -145,7 +165,9 @@ export class SessionEnded
     [{ status: 410, body: { "/error/code": "session_ended" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -165,7 +187,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: RunCommandsErrorResponse | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AttachSessionCredentialsRequestBindingsItemCase1AllowedOriginsList = Array<string>;
@@ -1058,13 +1083,23 @@ export interface CreateSessionRequestSessionContext {
   /** Domain-specific sessionStorage items to initialize in the session */
   sessionStorage?: CreateSessionRequestSessionContextSessionStorageMap | undefined;
 }
-/** Stealth configuration for the session */
+export interface CreateSessionRequestStealthCase1 {
+  /** Solve CAPTCHAs as soon as they are detected; when false, start solving with the solve endpoints. Applies only when `solveCaptcha` is on. Default true. */
+  autoCaptchaSolving?: boolean | undefined;
+  /** Move the mouse and type the way a person does. Default true. */
+  humanizeInteractions?: boolean | undefined;
+  /** Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false. */
+  skipFingerprintInjection?: boolean | undefined;
+}
+/** Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
+export type CreateSessionRequestStealth = boolean | CreateSessionRequestStealthCase1;
+/** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
 export interface CreateSessionRequestStealthConfig {
   /** When true, captchas will be automatically solved when detected. When false, use the solve endpoints to manually initiate solving. */
   autoCaptchaSolving?: boolean | undefined;
-  /** This flag will make the browser act more human-like by moving the mouse in a more natural way. */
+  /** This flag will make the browser act more human-like by moving the mouse in a more natural way. Defaults to true. */
   humanizeInteractions?: boolean | undefined;
-  /** This flag will skip the fingerprint generation for the session. */
+  /** Skips fingerprint injection for the session. */
   skipFingerprintInjection?: boolean | undefined;
 }
 /** City name (e.g., 'NEW_YORK', 'LOS_ANGELES') */
@@ -2477,11 +2512,13 @@ export interface CreateSessionRequest {
   region?: unknown | undefined;
   /** Session context data to be used in the created session. Sessions will start with an empty context by default. */
   sessionContext?: CreateSessionRequestSessionContext | undefined;
-  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it, use the `id` in the response, and put your own ID in `metadata`. */
+  /** Deprecated. A session ID of your choice. Steel will reject it in a future release, because the ID that Steel generates records where the session runs. Omit it and use the `id` in the response. To map sessions to your own records, put your ID in `metadata`. To retry a create without making a duplicate session, send an Idempotency-Key header instead. */
   sessionId?: string | undefined;
   /** Enable automatic captcha solving. Default is false. */
   solveCaptcha?: boolean | undefined;
-  /** Stealth configuration for the session */
+  /** Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with. */
+  stealth?: CreateSessionRequestStealth | undefined;
+  /** Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false. */
   stealthConfig?: CreateSessionRequestStealthConfig | undefined;
   /** Session timeout duration in milliseconds. Default is 300000 (5 minutes). On Launch and Scale, a value over the plan's maximum runs at the maximum; the response's `timeout` shows the value used. */
   timeout?: number | undefined;
@@ -2543,15 +2580,17 @@ export type SessionResponseSignalsItem =
 export type SessionResponseSignalsList = Array<SessionResponseSignalsItem>;
 /** Status of the session */
 export type SessionResponseStatus = "live" | "released" | "failed";
-/** Stealth configuration for the session */
-export interface SessionResponseStealthConfig {
-  /** When true, captchas will be automatically solved when detected. When false, use the solve endpoints to manually initiate solving. */
-  autoCaptchaSolving?: boolean | undefined;
-  /** This flag will make the browser act more human-like by moving the mouse in a more natural way */
-  humanizeInteractions?: boolean | undefined;
-  /** This flag will skip the fingerprint generation for the session. */
-  skipFingerprintInjection?: boolean | undefined;
+/** The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser. */
+export interface SessionResponseStealth {
+  /** Solve CAPTCHAs as soon as they are detected; when false, start solving with the solve endpoints. Applies only when `solveCaptcha` is on. Default true. */
+  autoCaptchaSolving: boolean;
+  /** Move the mouse and type the way a person does. Default true. */
+  humanizeInteractions: boolean;
+  /** Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false. */
+  skipFingerprintInjection: boolean;
 }
+/** Deprecated. Read `stealth` instead; this field is removed on 2027-03-09. */
+export type SessionResponseStealthConfig = CreateSessionRequestStealthConfig;
 /** Represents the data structure for a browser session, including its configuration and status. */
 export interface SessionResponse {
   /** Browser mode used for this session. */
@@ -2563,7 +2602,7 @@ export interface SessionResponse {
   /** Configuration for the debug URL and session viewer. Controls interaction capabilities and cursor visibility. */
   debugConfig?: SessionResponseDebugConfig | undefined;
   /** URL for debugging the session */
-  debugUrl: string | Redacted.Redacted<string>;
+  debugUrl: Redacted.Redacted<string>;
   /** Device configuration for the session */
   deviceConfig?: SessionResponseDeviceConfig | undefined;
   /** Viewport and browser window dimensions for the session */
@@ -2608,14 +2647,30 @@ export interface SessionResponse {
   solveCaptcha?: boolean | undefined;
   /** Status of the session */
   status: SessionResponseStatus;
-  /** Stealth configuration for the session */
-  stealthConfig?: SessionResponseStealthConfig | undefined;
+  /** The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser. */
+  stealth: SessionResponseStealth;
+  /** Deprecated. Read `stealth` instead; this field is removed on 2027-03-09. */
+  stealthConfig?: CreateSessionRequestStealthConfig | undefined;
   /** Session timeout duration in milliseconds */
   timeout: number;
   /** User agent string used in the session */
   userAgent?: string | undefined;
   /** URL for the session's WebSocket connection */
-  websocketUrl: string | Redacted.Redacted<string>;
+  websocketUrl: Redacted.Redacted<string>;
+}
+export interface CreateSessionLiveStreamRequest {
+  id: string;
+}
+/** Read-only access to a running session's live video */
+export interface SessionLiveStreamResponse {
+  /** When the token expires (ISO 8601). A stream that is already connected keeps playing after this time. Call the endpoint again for a new token. */
+  expiresAt: string;
+  /** Session ID */
+  sessionId: string;
+  /** View-only token for the WHEP endpoint. It can't send input or fetch Steel's ICE servers. */
+  token: Redacted.Redacted<string>;
+  /** WHEP endpoint for the session's live video. POST an SDP offer here with the token as a Bearer token to receive the stream. */
+  whepUrl: string;
 }
 export interface DetachSessionCredentialRequest {
   /** The session id */
@@ -3121,8 +3176,10 @@ export type SessionsResponseSessionsItemSignalsList =
   Array<SessionsResponseSessionsItemSignalsItem>;
 /** Status of the session */
 export type SessionsResponseSessionsItemStatus = "live" | "released" | "failed";
-/** Stealth configuration for the session */
-export type SessionsResponseSessionsItemStealthConfig = SessionResponseStealthConfig;
+/** The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser. */
+export type SessionsResponseSessionsItemStealth = SessionResponseStealth;
+/** Deprecated. Read `stealth` instead; this field is removed on 2027-03-09. */
+export type SessionsResponseSessionsItemStealthConfig = CreateSessionRequestStealthConfig;
 /** Represents the data structure for a browser session, including its configuration and status. */
 export interface SessionsResponseSessionsItem {
   /** Browser mode used for this session. */
@@ -3134,7 +3191,7 @@ export interface SessionsResponseSessionsItem {
   /** Configuration for the debug URL and session viewer. Controls interaction capabilities and cursor visibility. */
   debugConfig?: SessionResponseDebugConfig | undefined;
   /** URL for debugging the session */
-  debugUrl: string | Redacted.Redacted<string>;
+  debugUrl: Redacted.Redacted<string>;
   /** Device configuration for the session */
   deviceConfig?: SessionsResponseSessionsItemDeviceConfig | undefined;
   /** Viewport and browser window dimensions for the session */
@@ -3179,14 +3236,16 @@ export interface SessionsResponseSessionsItem {
   solveCaptcha?: boolean | undefined;
   /** Status of the session */
   status: SessionsResponseSessionsItemStatus;
-  /** Stealth configuration for the session */
-  stealthConfig?: SessionResponseStealthConfig | undefined;
+  /** The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser. */
+  stealth: SessionResponseStealth;
+  /** Deprecated. Read `stealth` instead; this field is removed on 2027-03-09. */
+  stealthConfig?: CreateSessionRequestStealthConfig | undefined;
   /** Session timeout duration in milliseconds */
   timeout: number;
   /** User agent string used in the session */
   userAgent?: string | undefined;
   /** URL for the session's WebSocket connection */
-  websocketUrl: string | Redacted.Redacted<string>;
+  websocketUrl: Redacted.Redacted<string>;
 }
 /** List of browser sessions */
 export type SessionsResponseSessionsList = Array<SessionsResponseSessionsItem>;
@@ -3737,8 +3796,8 @@ export const attachSessionCredentials: API.OperationMethod<
   AttachSessionCredentialsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(497, __c31, 1) as any as S.Schema<AttachSessionCredentialsRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<SessionCredentialsResponse>,
+  input: __S(513, __c32, 1) as any as S.Schema<AttachSessionCredentialsRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<SessionCredentialsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3761,8 +3820,8 @@ export const cancelCommandExecution: API.OperationMethod<
   CancelCommandExecutionError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CancelCommandExecutionRequest>,
-  output: __S(567, __c35, 7) as any as S.Schema<RunCommandsResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<CancelCommandExecutionRequest>,
+  output: __S(583, __c36, 7) as any as S.Schema<RunCommandsResponse>,
   errors: [Forbidden, NotFound, Gone, UnprocessableEntity, SessionEnded],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3779,7 +3838,7 @@ export type CreateSessionError =
   | NotFound
   | ProfileNotFound
   | SteelOpError;
-/** Create a session Creates a new session with the provided configuration. */
+/** Create a session Creates a new session with the provided configuration. Send an Idempotency-Key header to make retries safe. */
 export const createSession: API.OperationMethod<
   CreateSessionRequest,
   SessionResponse,
@@ -3787,13 +3846,31 @@ export const createSession: API.OperationMethod<
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(51, __c3, 3) as any as S.Schema<CreateSessionRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<SessionResponse>,
+  output: __S(87, __c5, 7) as any as S.Schema<SessionResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity, NotFound, ProfileNotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSession",
+}));
+
+export type CreateSessionLiveStreamError = Forbidden | NotFound | Conflict | SteelOpError;
+/** Get live stream access Returns read-only access to a running session's live video over WebRTC (WHEP). Use it to show the browser in your own player. The token is view-only and expires after 15 minutes. A connected stream keeps playing after that; call this endpoint again for a new token when you start or restart a stream. Send input over your own CDP connection. No ICE servers are returned, so bring your own TURN server if your network needs one. */
+export const createSessionLiveStream: API.OperationMethod<
+  CreateSessionLiveStreamRequest,
+  SessionLiveStreamResponse,
+  CreateSessionLiveStreamError,
+  SteelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CreateSessionLiveStreamRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<SessionLiveStreamResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: SteelServiceErrors,
+  protocol: SteelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSessionLiveStream",
 }));
 
 export type DetachSessionCredentialError = BadRequest | NotFound | Conflict | SteelOpError;
@@ -3804,8 +3881,8 @@ export const detachSessionCredential: API.OperationMethod<
   DetachSessionCredentialError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DetachSessionCredentialRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<SessionCredentialsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DetachSessionCredentialRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<SessionCredentialsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3822,8 +3899,8 @@ export const detachSessionVaultBinding: API.OperationMethod<
   DetachSessionVaultBindingError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DetachSessionVaultBindingRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<SessionCredentialsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DetachSessionVaultBindingRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<SessionCredentialsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3840,8 +3917,8 @@ export const executeComputerAction: API.OperationMethod<
   ExecuteComputerActionError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ExecuteComputerActionRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<ComputerActionResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ExecuteComputerActionRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<ComputerActionResponse>,
   errors: [BadRequest],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3864,8 +3941,8 @@ export const getCommandExecution: API.OperationMethod<
   GetCommandExecutionError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetCommandExecutionRequest>,
-  output: __S(567, __c35, 7) as any as S.Schema<RunCommandsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetCommandExecutionRequest>,
+  output: __S(583, __c36, 7) as any as S.Schema<RunCommandsResponse>,
   errors: [Forbidden, NotFound, Gone, UnprocessableEntity, SessionEnded],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3882,8 +3959,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<SessionResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(87, __c5, 7) as any as S.Schema<SessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3900,8 +3977,8 @@ export const getSessionAgentLogs: API.OperationMethod<
   GetSessionAgentLogsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetSessionAgentLogsRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<GetSessionAgentLogsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetSessionAgentLogsRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<GetSessionAgentLogsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3918,8 +3995,8 @@ export const getSessionAgentTraces: API.OperationMethod<
   GetSessionAgentTracesError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetSessionAgentTracesRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<GetSessionAgentTracesResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetSessionAgentTracesRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<GetSessionAgentTracesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3936,7 +4013,7 @@ export const getSessionContext: API.OperationMethod<
   GetSessionContextError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetSessionContextRequest>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetSessionContextRequest>,
   output: __S(109, __c6, 13) as any as S.Schema<SessionContextResponse>,
   errors: [NotFound],
   serviceErrors: SteelServiceErrors,
@@ -3947,15 +4024,15 @@ export const getSessionContext: API.OperationMethod<
 }));
 
 export type GetSessionCostError = NotFound | Conflict | SteelOpError;
-/** Get session cost Returns the finalized cost of a released session as an exact amount in US dollars (e.g. 0.031905), suitable for precise billing passthrough. */
+/** Get session cost Returns the finalized cost of a released session as an exact amount in US dollars (e.g. 0.031905), suitable for precise billing passthrough. Returns 409 while the session is live, and 409 with code cost_not_finalized for a few seconds after release until final usage is written; retry on that code. */
 export const getSessionCost: API.OperationMethod<
   GetSessionCostRequest,
   SessionCostResponse,
   GetSessionCostError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetSessionCostRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<SessionCostResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetSessionCostRequest>,
+  output: __S(277, __c17, 5) as any as S.Schema<SessionCostResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3972,8 +4049,8 @@ export const getSessionEvents: API.OperationMethod<
   GetSessionEventsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetSessionEventsRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<GetSessionEventsResponse2>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetSessionEventsRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<GetSessionEventsResponse2>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -3990,8 +4067,8 @@ export const getSessionHlsPlaylist: API.OperationMethod<
   GetSessionHlsPlaylistError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetSessionHlsPlaylistRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<GetSessionHlsPlaylistResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetSessionHlsPlaylistRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetSessionHlsPlaylistResponse>,
   errors: [NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4008,8 +4085,8 @@ export const getSessionLiveDetails: API.OperationMethod<
   GetSessionLiveDetailsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetSessionLiveDetailsRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<SessionLiveDetailsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetSessionLiveDetailsRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<SessionLiveDetailsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4026,8 +4103,8 @@ export const getSessionLogs: API.OperationMethod<
   GetSessionLogsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetSessionLogsRequest>,
-  output: __S(323, __c20, 3) as any as S.Schema<GetSessionLogsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetSessionLogsRequest>,
+  output: __S(339, __c21, 3) as any as S.Schema<GetSessionLogsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4044,8 +4121,8 @@ export const getSessionSignalCatalog: API.OperationMethod<
   GetSessionSignalCatalogError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetSessionSignalCatalogRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<SessionSignalCatalogResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetSessionSignalCatalogRequest>,
+  output: __S(355, __c22, 3) as any as S.Schema<SessionSignalCatalogResponse>,
   errors: [],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4062,8 +4139,8 @@ export const listSessionCredentials: API.OperationMethod<
   ListSessionCredentialsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListSessionCredentialsRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<SessionCredentialsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListSessionCredentialsRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<SessionCredentialsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4082,8 +4159,8 @@ export const listSessions: API.PaginatedOperationMethod<
   SessionsResponseSessionsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c23, 0) as any as S.Schema<ListSessionsRequest>,
-    output: __S(370, __c23, 2) as any as S.Schema<SessionsResponse>,
+    input: __S(384, __c24, 0) as any as S.Schema<ListSessionsRequest>,
+    output: __S(386, __c24, 2) as any as S.Schema<SessionsResponse>,
     errors: [],
     serviceErrors: SteelServiceErrors,
     protocol: SteelProtocol,
@@ -4109,7 +4186,7 @@ export const releaseAllSessions: API.OperationMethod<
   ReleaseAllSessionsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ReleaseAllSessionsRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<ReleaseAllSessionsRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ReleaseSessionsResponse>,
   errors: [BadRequest],
   serviceErrors: SteelServiceErrors,
@@ -4127,7 +4204,7 @@ export const releaseSession: API.OperationMethod<
   ReleaseSessionError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ReleaseSessionRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<ReleaseSessionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ReleaseSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
@@ -4145,8 +4222,8 @@ export const replaceSessionCredentials: API.OperationMethod<
   ReplaceSessionCredentialsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(417, __c26, 1) as any as S.Schema<ReplaceSessionCredentialsRequest>,
-  output: __S(515, __c32, 3) as any as S.Schema<SessionCredentialsResponse>,
+  input: __S(433, __c27, 1) as any as S.Schema<ReplaceSessionCredentialsRequest>,
+  output: __S(531, __c33, 3) as any as S.Schema<SessionCredentialsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4163,8 +4240,8 @@ export const replaceSessionMetadata: API.OperationMethod<
   ReplaceSessionMetadataError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(433, __c27, 1) as any as S.Schema<ReplaceSessionMetadataRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<SessionMetadataResponse>,
+  input: __S(449, __c28, 1) as any as S.Schema<ReplaceSessionMetadataRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<SessionMetadataResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4188,8 +4265,8 @@ export const runCommands: API.OperationMethod<
   RunCommandsError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(465, __c29, 1) as any as S.Schema<RunCommandsRequest>,
-  output: __S(567, __c35, 7) as any as S.Schema<RunCommandsResponse>,
+  input: __S(481, __c30, 1) as any as S.Schema<RunCommandsRequest>,
+  output: __S(583, __c36, 7) as any as S.Schema<RunCommandsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Gone, UnprocessableEntity, SessionEnded],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4206,8 +4283,8 @@ export const updateSessionMetadata: API.OperationMethod<
   UpdateSessionMetadataError,
   SteelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c30, 1) as any as S.Schema<UpdateSessionMetadataRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<SessionMetadataResponse>,
+  input: __S(497, __c31, 1) as any as S.Schema<UpdateSessionMetadataRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<SessionMetadataResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: SteelServiceErrors,
   protocol: SteelProtocol,
@@ -4289,13 +4366,13 @@ function __c3(j: number): any {
           autoSubmit: S.optional(S.Boolean),
           bindings: S.optional(__S(48, __c3, 0)),
           blurFields: S.optional(S.Boolean),
-          credentialIds: S.optional(__S(528, __c33, 0)),
+          credentialIds: S.optional(__S(544, __c34, 0)),
           credentialProvider: S.optional(S.String),
           domTrigger: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
           exactOrigin: S.optional(S.Boolean),
           lookup: S.optional(S.String),
-          origins: S.optional(__S(528, __c33, 0)),
+          origins: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "CreateSessionRequestCredentials" });
     case 2:
@@ -4304,14 +4381,14 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           blockAds: S.optional(S.Boolean),
-          caCertificates: S.optional(__S(528, __c33, 0)),
+          caCertificates: S.optional(__S(544, __c34, 0)),
           concurrency: S.optional(S.Number),
           credentials: S.optional(__S(49, __c3, 1)),
           debugConfig: S.optional(__S(80, __c5, 0)),
           deviceConfig: S.optional(__S(81, __c5, 1)),
           dimensions: S.optional(__S(82, __c5, 2)),
-          experimentalFeatures: S.optional(__S(528, __c33, 0)),
-          extensionIds: S.optional(__S(528, __c33, 0)),
+          experimentalFeatures: S.optional(__S(544, __c34, 0)),
+          extensionIds: S.optional(__S(544, __c34, 0)),
           fullscreen: S.optional(S.Boolean),
           headless: S.optional(S.Boolean),
           inactivityTimeout: S.optional(S.Number),
@@ -4328,6 +4405,7 @@ function __c3(j: number): any {
           sessionContext: S.optional(__S(109, __c6, 13)),
           sessionId: S.optional(S.String),
           solveCaptcha: S.optional(S.Boolean),
+          stealth: S.optional(S.Unknown),
           stealthConfig: S.optional(__S(84, __c5, 4)),
           timeout: S.optional(S.Number),
           useProxy: S.optional(S.Unknown),
@@ -4367,11 +4445,11 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          blockHosts: S.optional(__S(528, __c33, 0)),
+          blockHosts: S.optional(__S(544, __c34, 0)),
           blockImages: S.optional(S.Boolean),
           blockMedia: S.optional(S.Boolean),
           blockStylesheets: S.optional(S.Boolean),
-          blockUrlPatterns: S.optional(__S(528, __c33, 0)),
+          blockUrlPatterns: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "CreateSessionRequestOptimizeBandwidthCase1" });
     case 4:
@@ -4381,10 +4459,18 @@ function __c5(j: number): any {
           humanizeInteractions: S.optional(S.Boolean),
           skipFingerprintInjection: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "CreateSessionRequestStealthConfig" });
+      ).annotate({ identifier: "CreateSessionRequestStealthCase1" });
     case 5:
       return S.Array(S.String);
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          autoCaptchaSolving: S.Boolean,
+          humanizeInteractions: S.Boolean,
+          skipFingerprintInjection: S.Boolean,
+        }),
+      ).annotate({ identifier: "SessionResponseStealth" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           browserMode: S.String,
@@ -4414,6 +4500,7 @@ function __c5(j: number): any {
           signals: __S(85, __c5, 5),
           solveCaptcha: S.optional(S.Boolean),
           status: S.String,
+          stealth: __S(86, __c5, 6),
           stealthConfig: S.optional(__S(84, __c5, 4)),
           timeout: S.Number,
           userAgent: S.optional(S.String),
@@ -4523,6 +4610,25 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{id}/live-stream", code: 200 })),
+      ).annotate({ identifier: "CreateSessionLiveStreamRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.String,
+          sessionId: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          whepUrl: S.String,
+        }),
+      ).annotate({ identifier: "SessionLiveStreamResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           credentialId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4534,7 +4640,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DetachSessionCredentialRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4547,7 +4653,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DetachSessionVaultBindingRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4567,7 +4673,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ComputerActionResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,7 +4690,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetCommandExecutionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4594,7 +4700,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetSessionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4603,28 +4709,28 @@ function __c12(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
-          eventTypes: S.optional(__S(528, __c33, 0).pipe(T.Query())),
+          eventTypes: S.optional(__S(544, __c34, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{id}/agent-logs", code: 200 })),
       ).annotate({ identifier: "GetSessionAgentLogsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(0, __c0, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: __S(208, __c13, 0),
+          events: __S(224, __c14, 0),
           hasMore: S.Boolean,
           total: S.Number,
         }),
       ).annotate({ identifier: "GetSessionAgentLogsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4633,14 +4739,14 @@ function __c14(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
-          eventTypes: S.optional(__S(528, __c33, 0).pipe(T.Query())),
+          eventTypes: S.optional(__S(544, __c34, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{id}/agent-traces", code: 200 })),
       ).annotate({ identifier: "GetSessionAgentTracesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4650,7 +4756,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetSessionContextRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4680,9 +4786,9 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          browser: __S(257, __c16, 1),
-          captcha: __S(258, __c16, 2),
-          proxy: __S(259, __c16, 3),
+          browser: __S(273, __c17, 1),
+          captcha: __S(274, __c17, 2),
+          proxy: __S(275, __c17, 3),
         }),
       ).annotate({ identifier: "SessionCostResponseUsage" });
     case 5:
@@ -4692,12 +4798,12 @@ function __c16(j: number): any {
           id: S.String,
           totalCost: S.Number,
           unit: S.String,
-          usage: __S(260, __c16, 4),
+          usage: __S(276, __c17, 4),
         }),
       ).annotate({ identifier: "SessionCostResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4711,12 +4817,12 @@ function __c17(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.suspend(() => __S(273, __c17, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(289, __c18, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSessionEventsResponse2",
       });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4733,7 +4839,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSessionHlsPlaylistResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4753,11 +4859,11 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "SessionLiveDetailsResponsePagesItem" });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(321, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pages: __S(306, __c19, 2),
+          pages: __S(322, __c20, 2),
           sessionViewerFullscreenUrl: S.String,
           sessionViewerUrl: S.String,
           wsUrl: S.String,
@@ -4765,7 +4871,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SessionLiveDetailsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4774,7 +4880,7 @@ function __c20(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
           startTime: S.optional(S.String.pipe(T.Query())),
           endTime: S.optional(S.String.pipe(T.Query())),
-          eventTypes: S.optional(__S(528, __c33, 0).pipe(T.Query())),
+          eventTypes: S.optional(__S(544, __c34, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{id}/logs", code: 200 })),
@@ -4789,18 +4895,18 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "GetSessionLogsResponseEventsItem" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          events: __S(322, __c20, 2),
+          events: __S(338, __c21, 2),
           hasMore: S.Boolean,
           total: S.Number,
         }),
       ).annotate({ identifier: "GetSessionLogsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4819,17 +4925,17 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "SessionSignalCatalogResponseSignalsItem" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           semantics: S.String,
-          signals: __S(338, __c21, 2),
+          signals: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "SessionSignalCatalogResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4839,7 +4945,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListSessionCredentialsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4856,18 +4962,18 @@ function __c23(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsRequest" });
     case 1:
-      return S.Array(__S(86, __c5, 6));
+      return S.Array(__S(87, __c5, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextCursor: S.NullOr(S.String),
-          sessions: __S(369, __c23, 1),
+          sessions: __S(385, __c24, 1),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SessionsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4877,7 +4983,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ReleaseAllSessionsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4887,7 +4993,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ReleaseSessionRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -4895,13 +5001,13 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          bindings: S.optional(__S(416, __c26, 0)),
-          credentialIds: S.optional(__S(528, __c33, 0)),
+          bindings: S.optional(__S(432, __c27, 0)),
+          credentialIds: S.optional(__S(544, __c34, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/sessions/{id}/credentials", code: 200 })),
       ).annotate({ identifier: "ReplaceSessionCredentialsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -4909,12 +5015,12 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: __S(432, __c27, 0),
+          metadata: __S(448, __c28, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/sessions/{id}/metadata", code: 200 })),
       ).annotate({ identifier: "ReplaceSessionMetadataRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4924,7 +5030,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "SessionMetadataResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4943,12 +5049,12 @@ function __c29(j: number): any {
           sessionId: S.String.pipe(T.Label()),
           after: S.optional(S.String),
           commands: S.Unknown,
-          observe: S.optional(__S(464, __c29, 0)),
+          observe: S.optional(__S(480, __c30, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{sessionId}/commands", code: 200 })),
       ).annotate({ identifier: "RunCommandsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -4956,23 +5062,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: __S(480, __c30, 0),
+          metadata: __S(496, __c31, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/sessions/{id}/metadata", code: 200 })),
       ).annotate({ identifier: "UpdateSessionMetadataRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          bindings: S.optional(__S(496, __c31, 0)),
-          credentialIds: S.optional(__S(528, __c33, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{id}/credentials", code: 200 })),
-      ).annotate({ identifier: "AttachSessionCredentialsRequest" });
   }
 }
 function __c32(j: number): any {
@@ -4982,7 +5074,21 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          additionalOrigins: __S(528, __c33, 0),
+          id: S.String.pipe(T.Label()),
+          bindings: S.optional(__S(512, __c32, 0)),
+          credentialIds: S.optional(__S(544, __c34, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{id}/credentials", code: 200 })),
+      ).annotate({ identifier: "AttachSessionCredentialsRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additionalOrigins: __S(544, __c34, 0),
           id: S.String,
           name: S.String,
           namespace: S.String,
@@ -4990,25 +5096,25 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "SessionCredentialsResponseCredentialsItem" });
     case 2:
-      return S.Array(__S(513, __c32, 1));
+      return S.Array(__S(529, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bindings: __S(512, __c32, 0),
-          credentials: __S(514, __c32, 2),
+          bindings: __S(528, __c33, 0),
+          credentials: __S(530, __c33, 2),
           credentialsEnabled: S.Boolean,
           lookup: S.String,
         }),
       ).annotate({ identifier: "SessionCredentialsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5025,7 +5131,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "CancelCommandExecutionRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5041,12 +5147,12 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           button: S.optional(S.String),
-          keys: __S(528, __c33, 0),
+          keys: __S(544, __c34, 0),
           tab: S.String,
         }),
       ).annotate({ identifier: "CommandHeld" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5061,7 +5167,7 @@ function __c35(j: number): any {
           additions: S.optional(S.Number),
           base: S.optional(S.String),
           diff: S.optional(S.String),
-          error: S.optional(__S(563, __c35, 3)),
+          error: S.optional(__S(579, __c36, 3)),
           full: S.optional(S.Boolean),
           removals: S.optional(S.Number),
           snapshot: S.optional(S.String),
@@ -5082,19 +5188,19 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bodyExpired: S.optional(S.Boolean),
-          dialog: S.optional(__S(560, __c35, 0)),
+          dialog: S.optional(__S(576, __c36, 0)),
           effect: S.String,
           epochChanged: S.optional(S.Boolean),
-          held: S.optional(__S(562, __c35, 2)),
+          held: S.optional(__S(578, __c36, 2)),
           id: S.String,
           next: S.optional(S.String),
-          observe: S.optional(__S(564, __c35, 4)),
-          page: S.NullOr(__S(565, __c35, 5)),
+          observe: S.optional(__S(580, __c36, 4)),
+          page: S.NullOr(__S(581, __c36, 5)),
           ran: S.Number,
           replayed: S.Boolean,
-          results: __S(566, __c35, 6),
+          results: __S(582, __c36, 6),
           state: S.String,
-          stopped: S.optional(__S(563, __c35, 3)),
+          stopped: S.optional(__S(579, __c36, 3)),
         }),
       ).annotate({ identifier: "RunCommandsResponse" });
   }

@@ -169,13 +169,13 @@ export interface ApplicationInsightsComponentProperties {
   /** The unique application ID created when a new application is added to HockeyApp, used for communications with HockeyApp. */
   HockeyAppId?: string | undefined;
   /** Token used to authenticate communications with between Application Insights and HockeyApp. */
-  HockeyAppToken?: string | Redacted.Redacted<string> | undefined;
+  HockeyAppToken?: Redacted.Redacted<string> | undefined;
   /** Current state of this component: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Succeeded, Deploying, Canceled, and Failed. */
   provisioningState?: string | undefined;
   /** Percentage of the data produced by the application being monitored that is being sampled for Application Insights telemetry. */
   SamplingPercentage?: number | undefined;
   /** Application Insights component connection string. */
-  ConnectionString?: string | Redacted.Redacted<string> | undefined;
+  ConnectionString?: Redacted.Redacted<string> | undefined;
   /** Retention period in days. */
   RetentionInDays?: number | undefined;
   /** Disable IP masking. */

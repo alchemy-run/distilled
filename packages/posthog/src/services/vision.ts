@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReplayVisionError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReplayVisionError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReplayVisionError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +95,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReplayVisionError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `metric` - Metric * `match` - Match */
@@ -521,6 +533,71 @@ export interface ObservationRequest {
 export type CreateVisionScannerRequestTagsList = Array<string>;
 /** * `ai` - AI draft * `template` - Template * `scratch` - From scratch */
 export type ScannerCreationMethodEnum = "ai" | "template" | "scratch";
+export type LengthEnum = "short" | "medium" | "long";
+export type ExperimentScannerConfigVariantsList = Array<string>;
+/** `experiment`: summarizes how each watched variant of an experiment is experienced. */
+export interface ExperimentScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** How long each summary runs. */
+  length?: LengthEnum | (string & {}) | undefined;
+  /** The experiment the scanner watches. Omitted when you can't view the experiment. */
+  experiment_id?: number | null | undefined;
+  /** Variant keys to watch; null watches every variant. */
+  variants?: ExperimentScannerConfigVariantsList | null | undefined;
+  /** Sample each watched variant about evenly instead of in proportion to its rollout. */
+  balance_variants?: boolean | undefined;
+  /** Save disabled on a draft experiment and turn on when it launches. */
+  start_on_launch?: boolean | undefined;
+}
+export interface ScorerScale {
+  /** Lowest score; must be below `max`. */
+  min: number;
+  /** Highest score. */
+  max: number;
+  /** What the score measures, e.g. `buying intent`. */
+  label?: string | null | undefined;
+}
+/** `scorer`: scores each session on a numeric scale. */
+export interface ScorerScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** The range scores fall in. */
+  scale: ScorerScale;
+}
+/** The categories to pick from, unique after slugifying, each at most 100 characters. */
+export type ClassifierScannerConfigTagsList = Array<string>;
+/** `classifier`: tags each session from a fixed set of categories. */
+export interface ClassifierScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** The categories to pick from, unique after slugifying, each at most 100 characters. */
+  tags: ClassifierScannerConfigTagsList;
+  /** Allow more than one category per session. */
+  multi_label?: boolean | undefined;
+  /** Let the model add its own tags alongside the fixed categories. */
+  allow_freeform_tags?: boolean | undefined;
+}
+/** `summarizer`: a free-text summary of each session. */
+export interface SummarizerScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** How long the summary runs. */
+  length?: LengthEnum | (string & {}) | undefined;
+}
+/** `monitor`: an open-ended observation against the prompt. */
+export interface MonitorScannerConfig {
+  /** What the scanner looks for, in plain language. */
+  prompt: string;
+  /** Let the model answer `inconclusive` when the session can't settle the question. */
+  allow_inconclusive?: boolean | undefined;
+}
+export type AnyScannerConfig =
+  | ExperimentScannerConfig
+  | ScorerScannerConfig
+  | ClassifierScannerConfig
+  | SummarizerScannerConfig
+  | MonitorScannerConfig;
 /** * `google` - Google */
 export type ScannerProviderEnum = "google";
 /** The experiment a scanner watches. Scans derive their person-scoped exposure filter from this blob at query time, so it is the only place an experiment can enter a scanner's targeting -- which is what lets the write-side access check and read-side redaction cover it. */
@@ -570,8 +647,8 @@ export interface CreateVisionScannerRequest {
   entry_point?: string | null | undefined;
   /** Set with `enabled: true` to turn on a scanner whose creator can no longer view recordings. The caller becomes the scanner's creator, and scheduled scans then run as the caller. Without it, that request fails with code `scanner_creator_lost_access`. */
   take_over_as_creator?: boolean | undefined;
-  /** Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
-  scanner_config: unknown;
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  scanner_config: AnyScannerConfig;
   /** Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save -- the schedule controls time, not the user. */
   query?: unknown | undefined;
   /** 0..1 random downsample applied after the query matches. Defaults to 1.0 (no downsampling). Use exactly 0 to pause scanning; non-zero rates below 0.0001 (0.01%) are rejected as below the sampling precision. */
@@ -641,8 +718,8 @@ export interface ReplayScannerOutput {
   scanner_type: ScannerTypeEnum;
   /** The goal an AI draft was built from, in the creator's own words, so the scanner keeps what it was meant to find. Set on create only and ignored on update. */
   goal?: string | null | undefined;
-  /** Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
-  scanner_config: unknown;
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  scanner_config: AnyScannerConfig;
   /** The current prompt condensed by AI into the one question the scanner answers about a session. Falls back to the prompt's first line when no question matches the current prompt. */
   prompt_question: string;
   /** Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save -- the schedule controls time, not the user. */
@@ -678,10 +755,10 @@ export interface ReplayScannerOutput {
   /** `estimated_monthly_observations` priced at `credits_per_observation`, capped at `credit_limit` when one is set. Null until the estimate is first computed. */
   estimated_monthly_credits: number | null;
   /** Credits billed for this scanner's observations created in the current billing period (1 credit = $0.01), each at the price frozen when it succeeded. Deleted observations still count. */
-  credits_this_month: number;
+  credits_this_period: number;
   /** Billed observations this scanner created in the current billing period, including deleted ones. */
-  observations_this_month: number;
-  /** Credits counted against `credit_limit` for the current billing period: settled receipts plus in-flight observations, priced from their frozen snapshot model. This is what the limit gate measures, so it includes work still in progress. It is not the same as `credits_this_month`, which counts only succeeded observations. For a `free_only` scanner bound by the organization's free credits, this is the organization's usage, not the scanner's own. */
+  observations_this_period: number;
+  /** Credits counted against `credit_limit` for the current billing period: settled receipts plus in-flight observations, priced from their frozen snapshot model. This is what the limit gate measures, so it includes work still in progress. It is not the same as `credits_this_period`, which counts only succeeded observations. For a `free_only` scanner bound by the organization's free credits, this is the organization's usage, not the scanner's own. */
   credits_used_against_limit: number;
   /** True when the organization's free credits bind this `free_only` scanner rather than its own `credit_limit`. `credits_used_against_limit` is then the organization's usage, measured against its free credits. */
   limit_from_free_credits: boolean;
@@ -827,7 +904,7 @@ export interface DraftScannerResponse {
   /** The scanner type the draft picked for the goal. * `monitor` - Monitor * `classifier` - Classifier * `scorer` - Scorer * `summarizer` - Summarizer * `experiment` - Experiment */
   scanner_type: ScannerTypeEnum;
   /** Type-specific config for the drafted `scanner_type`; always includes `prompt`. */
-  scanner_config: unknown;
+  scanner_config: AnyScannerConfig;
   /** Why the draft picked this scanner type and configuration, addressed to the user. */
   rationale: string;
   /** `RecordingsQuery` narrowing which sessions get scanned; null when the draft targets every session. */
@@ -1160,9 +1237,26 @@ export type SignalScoutConfigWriteScopesList = Array<string>;
 export type SignalScoutConfigReportActionsList = Array<string>;
 /** * `day` - Day * `week` - Week * `month` - Month */
 export type CalendarUnitEnum = "day" | "week" | "month";
+/** Read-only spend in each rolling spend limit window. Private trial runs are left out, as they are from the limits. */
+export interface ScoutSpendByWindow {
+  /** Spend in the last 24 hours, in USD. */
+  day: number;
+  /** Spend in the last 7 days, in USD. */
+  week: number;
+  /** Spend in the last 30 days, in USD. */
+  month: number;
+}
 /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
+export interface ScoutExperimentArm {
+  /** The feature flag key of the scout experiment. */
+  flag_key: string;
+  /** The arm this project is in. Every environment of the project is in the same arm. */
+  variant: string;
+}
+/** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+export type SignalScoutConfigExperimentArmsList = Array<ScoutExperimentArm>;
 /** * `run` - Run * `skip` - Skip * `error` - Error */
 export type SignalScoutConfigPrecheckOutcomeEnum = "run" | "skip" | "error";
 /** Free-form labels for grouping the fleet, e.g. `["revenue", "on-call"]`. Normalized to lowercase kebab-case (`On Call` and `on_call` both become `on-call`), deduped, and stored sorted; at most 10 tags, each at most 50 characters once normalized. Pass the full desired set -- a write replaces the existing tags rather than merging into them. Filter the config list with the `tags` query parameter. */
@@ -1240,6 +1334,8 @@ export interface SignalScoutConfig {
   spend_limit_reached: boolean;
   /** The earliest time this scout's spend in its window drops below its limit if it spends nothing more, so runs can start again. An estimate, because a run in progress can still add cost. Null when the scout is under its limit, has none, or spend limits are not available on this project. */
   spend_limit_resumes_at: string | null;
+  /** What this scout spent in each spend limit window, in USD, whether or not it has a limit. Null when spend limits are not available on this project. */
+  spend_by_window_usd: ScoutSpendByWindow | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
   /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
@@ -1250,10 +1346,14 @@ export interface SignalScoutConfig {
   precheck_query: string | null;
   /** True turns off the pre-check, both `precheck_query` and the default the skill ships, so every scheduled run starts. False (the default) uses `precheck_query`, or the skill default when that is null. */
   precheck_disabled: boolean;
+  /** Whether the saved query needs an editor to save it again before scheduled checks can use it. */
+  precheck_needs_author: boolean;
   /** The pre-check query the next scheduled run uses: `precheck_query`, or the default the scout's skill ships. Null when no pre-check runs. */
   effective_precheck_query: string | null;
   /** Where `effective_precheck_query` comes from: `config` (this scout's `precheck_query`), `skill_default` (the default its skill ships), or `off` (no pre-check runs). `skill_default` with a null `effective_precheck_query` means the scout runs a built-in check in code. */
   precheck_query_source: ScoutPrecheckQuerySourceEnum;
+  /** The scout experiments that change this scout's runs for this project, and the arm of each. An arm can replace the pre-check or the model for a run, so a run can differ from `effective_precheck_query` and `model`, which show this scout's own config. */
+  experiment_arms: SignalScoutConfigExperimentArmsList;
   /** When a scheduled run last evaluated this scout's pre-check. A skipped run writes no run row, so this stays recent while `last_run_at` ages. Null if no pre-check has run. */
   last_precheck_at: string | null;
   /** The outcome of the latest scheduled pre-check: `run` (the query found something new), `skip` (nothing new, so the run did not start), or `error` (the query failed and the run started). Null if no pre-check has run. * `run` - Run * `skip` - Skip * `error` - Error */
@@ -1286,60 +1386,6 @@ export interface ScannerScoutCreateResponse {
   created: boolean;
   /** The scout's config, including the source recorded for it. */
   config: SignalScoutConfig;
-}
-export interface GetEnvironmentVisionQuotaRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-}
-export interface VisionQuota {
-  /** Credits the organization may spend per billing period (1 credit = $0.01). 0 is a hard block: no observation can start. Null when billing has synced the product with no spend limit: uncapped. */
-  credit_limit: number | null;
-  /** `credits_settled` plus `credits_reserved`: the organization's total draw on `credit_limit` this period, across every project. */
-  credits_used: number;
-  /** Credits posted to the receipt ledger by succeeded observations and finished prompt-test sessions this period, across every project in the organization. Deleting an observation never refunds these. */
-  credits_settled: number;
-  /** Credits held by in-flight observations across every project in the organization. Released without charge when the work fails, settled into `credits_settled` when it succeeds. */
-  credits_reserved: number;
-  /** `credit_limit - credits_used`, floored at 0. Null when uncapped. */
-  remaining: number | null;
-  /** True when `credits_used >= credit_limit`; further observations are skipped until next period. Always false when uncapped. */
-  exhausted: boolean;
-  /** First moment of the current quota period (UTC). */
-  period_start: string;
-  /** First moment of the next quota period (UTC); the current period's exclusive upper bound. */
-  period_end: string;
-  /** `scanners_monthly_credits` plus `backfills_committed_credits`. Kept as the single headline number; prefer the two components when pro-rating, since only the scanner half is a monthly rate. */
-  projected_monthly_credits: number;
-  /** Credit-weighted sum of enabled scanners' projected observations/month across the organization. A capped scanner contributes at most what its own credit limit has left this period, folded back into a 30-day rate. A monthly rate: only the part falling in the days left of the period lands this period. Scanners without a computed estimate contribute 0. */
-  scanners_monthly_credits: number;
-  /** The part of `scanners_monthly_credits` that lands between now and `period_end`. Use it for rest-of-period forecasts; billing forecasts from the same figure. */
-  scanners_period_credits: number;
-  /** Committed-but-unspent credits of the organization's active backfills. A one-off charge rather than a rate, so it lands in full regardless of how much of the period is left. */
-  backfills_committed_credits: number;
-  /** Credits per period included for free. Already counted inside `credit_limit`; only credits beyond this number are billed. Null when every credit is free. */
-  free_monthly_credits: number | null;
-  /** True while billing has not yet synced this organization's limit and free credits. Nothing can run until it does, which usually takes seconds; poll this endpoint until it turns false. */
-  awaiting_billing_sync: boolean;
-}
-export interface GetEnvironmentVisionQuotaSpendSeriesRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-}
-export interface VisionSpendDay {
-  /** UTC calendar day. */
-  date: string;
-  /** Credits settled by observations created on this day across every project in the organization; 0 when none. */
-  credits: number;
-}
-/** One entry per UTC day from `period_start` through today, in order, zero-filled for days without spend. */
-export type VisionSpendSeriesDaysList = Array<VisionSpendDay>;
-export interface VisionSpendSeries {
-  /** First moment of the current quota period (UTC). */
-  period_start: string;
-  /** First moment of the next quota period (UTC); the current period's exclusive upper bound. */
-  period_end: string;
-  /** One entry per UTC day from `period_start` through today, in order, zero-filled for days without spend. */
-  days: VisionSpendSeriesDaysList;
 }
 export interface GetVisionAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1547,6 +1593,25 @@ export interface GetVisionObservationRequest {
 export type ScannerOriginEnum = "configured" | "inline";
 /** * `pending` - Pending * `running` - Running * `succeeded` - Succeeded * `failed` - Failed * `ineligible` - Ineligible */
 export type ObservationStatusEnum = "pending" | "running" | "succeeded" | "failed" | "ineligible";
+export type ObservationErrorKindEnum =
+  | "provider_transient"
+  | "provider_rejected"
+  | "rasterization_failed"
+  | "validation_failed"
+  | "infra_transient"
+  | "internal_error"
+  | "orphaned"
+  | "pii_detected"
+  | "no_recording"
+  | "too_short"
+  | "too_inactive"
+  | "too_long"
+  | "no_events"
+  | "no_snapshots"
+  | "too_large"
+  | "not_exposed"
+  | "experiment_unresolved"
+  | "no_ai_consent";
 /** Experiment scanners with balanced sampling: the 0..1 rate each watched variant was sampled at by the tick that dispatched this scan. Null otherwise, so even per-variant counts can be read against the rates that produced them. */
 export type ScannerSnapshotVariantSamplingRatesMap = { [key: string]: number | undefined };
 /** Mirrors `temporal.types.ScannerSnapshot` for OpenAPI generation. */
@@ -1564,7 +1629,7 @@ export interface ScannerSnapshot {
   /** Whether the observation was run with Signal emission enabled. */
   emits_signals: boolean;
   /** Scanner-type-specific configuration at run time (prompt, tags, scale, etc.). */
-  scanner_config: unknown;
+  scanner_config: AnyScannerConfig;
   /** Experiment scanners with balanced sampling: the 0..1 rate each watched variant was sampled at by the tick that dispatched this scan. Null otherwise, so even per-variant counts can be read against the rates that produced them. */
   variant_sampling_rates?: ScannerSnapshotVariantSamplingRatesMap | null | undefined;
 }
@@ -1600,6 +1665,8 @@ export interface ReplayObservation {
   status: ObservationStatusEnum;
   /** Populated on terminal non-success statuses; formatted as `kind:human-readable message`. For `ineligible`, kind is one of no_recording / too_short / too_inactive / too_long / no_events / no_snapshots / too_large / not_exposed / experiment_unresolved. For `failed`, kind is one of provider_transient / provider_rejected / rasterization_failed / validation_failed / infra_transient / internal_error / orphaned / pii_detected. */
   error_reason: string;
+  /** The kind half of `error_reason`, parsed. Null while the observation is pending, running or succeeded, and for a reason this API doesn't recognize. */
+  error_kind: ObservationErrorKindEnum | null;
   /** Temporal workflow id for progress queries and debugging. Empty until the workflow starts. */
   workflow_id: string;
   /** Frozen view of the scanner at run time; scanner edits do not retroactively mutate this observation. */
@@ -1648,6 +1715,60 @@ export interface GetVisionObservationsThumbnailRequest {
   size?: GetVisionObservationsThumbnailRequestSize | (string & {}) | undefined;
 }
 export interface GetVisionObservationsThumbnailResponse {}
+export interface GetVisionQuotaRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface VisionQuota {
+  /** Credits the organization may spend per billing period (1 credit = $0.01). 0 is a hard block: no observation can start. Null when billing has synced the product with no spend limit: uncapped. */
+  credit_limit: number | null;
+  /** `credits_settled` plus `credits_reserved`: the organization's total draw on `credit_limit` this period, across every project. */
+  credits_used: number;
+  /** Credits posted to the receipt ledger by succeeded observations and finished prompt-test sessions this period, across every project in the organization. Deleting an observation never refunds these. */
+  credits_settled: number;
+  /** Credits held by in-flight observations across every project in the organization. Released without charge when the work fails, settled into `credits_settled` when it succeeds. */
+  credits_reserved: number;
+  /** `credit_limit - credits_used`, floored at 0. Null when uncapped. */
+  remaining: number | null;
+  /** True when `credits_used >= credit_limit`; further observations are skipped until next period. Always false when uncapped. */
+  exhausted: boolean;
+  /** First moment of the current quota period (UTC). */
+  period_start: string;
+  /** First moment of the next quota period (UTC); the current period's exclusive upper bound. */
+  period_end: string;
+  /** `scanners_monthly_credits` plus `backfills_committed_credits`. Kept as the single headline number; prefer the two components when pro-rating, since only the scanner half is a monthly rate. */
+  projected_monthly_credits: number;
+  /** Credit-weighted sum of enabled scanners' projected observations/month across the organization. A capped scanner contributes at most what its own credit limit has left this period, folded back into a 30-day rate. A monthly rate: only the part falling in the days left of the period lands this period. Scanners without a computed estimate contribute 0. */
+  scanners_monthly_credits: number;
+  /** The part of `scanners_monthly_credits` that lands between now and `period_end`. Use it for rest-of-period forecasts; billing forecasts from the same figure. */
+  scanners_period_credits: number;
+  /** Committed-but-unspent credits of the organization's active backfills. A one-off charge rather than a rate, so it lands in full regardless of how much of the period is left. */
+  backfills_committed_credits: number;
+  /** Credits per period included for free. Already counted inside `credit_limit`; only credits beyond this number are billed. Null when every credit is free. */
+  free_monthly_credits: number | null;
+  /** True while billing has not yet synced this organization's limit and free credits. Nothing can run until it does, which usually takes seconds; poll this endpoint until it turns false. */
+  awaiting_billing_sync: boolean;
+}
+export interface GetVisionQuotaSpendSeriesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface VisionSpendDay {
+  /** UTC calendar day. */
+  date: string;
+  /** Credits settled by observations created on this day across every project in the organization; 0 when none. */
+  credits: number;
+}
+/** One entry per UTC day from `period_start` through today, in order, zero-filled for days without spend. */
+export type VisionSpendSeriesDaysList = Array<VisionSpendDay>;
+export interface VisionSpendSeries {
+  /** First moment of the current quota period (UTC). */
+  period_start: string;
+  /** First moment of the next quota period (UTC); the current period's exclusive upper bound. */
+  period_end: string;
+  /** One entry per UTC day from `period_start` through today, in order, zero-filled for days without spend. */
+  days: VisionSpendSeriesDaysList;
+}
 export interface GetVisionRequestRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1732,6 +1853,10 @@ export interface HighlightFeedItem {
 }
 /** Succeeded observations in the window worth watching, most interesting first, each carrying the reason it ranked. Every observation that carries a finding is returned; observations that carry none (`unviewed_recent`, `recent`) are returned only to pad a near-empty feed to three items, so a quiet window answers with a handful of rows rather than a full page of newest clips. */
 export type HighlightFeedResponseResultsList = Array<HighlightFeedItem>;
+/** `highlight_count` split by scanner id. A scanner with no highlights is left out. Empty on later pages. */
+export type HighlightFeedResponseHighlightCountsByScannerMap = {
+  [key: string]: number | undefined;
+};
 /** Response of GET /vision/scanners/highlight_feed/. */
 export interface HighlightFeedResponse {
   /** Succeeded observations in the window worth watching, most interesting first, each carrying the reason it ranked. Every observation that carries a finding is returned; observations that carry none (`unviewed_recent`, `recent`) are returned only to pad a near-empty feed to three items, so a quiet window answers with a handful of rows rather than a full page of newest clips. */
@@ -1740,6 +1865,10 @@ export interface HighlightFeedResponse {
   has_more: boolean;
   /** The time this feed ranks as of. Send it back with later pages. */
   as_of: string;
+  /** How many items across every page carry a finding (`embedding_pick`), so a reader can be told how many highlights the window holds. Padding rows are not counted. 0 on later pages, which repeat the first page's window. */
+  highlight_count: number;
+  /** `highlight_count` split by scanner id. A scanner with no highlights is left out. Empty on later pages. */
+  highlight_counts_by_scanner: HighlightFeedResponseHighlightCountsByScannerMap;
 }
 export type GetVisionScannersImpactRequestVerdict = "yes" | "no" | "inconclusive";
 export interface GetVisionScannersImpactRequest {
@@ -1859,7 +1988,7 @@ export interface GetVisionScannersObservationsStatRequest {
   max_score?: number | undefined;
   /** Filter scorer observations to those scoring at or above this value. Rows with no numeric score (other scanner types, failed or in-flight runs) are excluded. */
   min_score?: number | undefined;
-  /** Window size in days for the coverage `recent_sessions` count. Clamped to [1, 365]. Defaults to 14 when omitted. */
+  /** Window size in days for the coverage `recent_sessions` count. Clamped to [1, 365]. Defaults to 14. */
   recent_days?: number | undefined;
   /** Filter to observations whose person email contains this value (case-insensitive). */
   recording_subject?: string | undefined;
@@ -1920,7 +2049,7 @@ export interface ObservationVersionMarker {
   /** The prompt text this version ran with, taken from the observation run snapshots. */
   prompt: string;
   /** The full type-specific config this version ran with (prompt plus, depending on scanner type, allow_inconclusive, tags, scale, or length), taken from the observation run snapshots. */
-  scanner_config: unknown;
+  scanner_config: AnyScannerConfig;
   /** The scanner type this version ran as. */
   scanner_type: string | null;
   /** The model this version ran on. */
@@ -2178,18 +2307,18 @@ export interface PaginatedVisionAlertConfigurationList {
 }
 export type ListVisionAlertsEventsRequestKind =
   | "check"
-  | "disable"
-  | "enable"
   | "reset"
+  | "enable"
+  | "disable"
   | "snooze"
-  | "threshold_change"
-  | "unsnooze";
+  | "unsnooze"
+  | "threshold_change";
 export interface ListVisionAlertsEventsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this vision alert configuration. */
   id: string;
-  /** Narrow the history to one event kind. */
+  /** Narrow the history to one event kind. * `check` - Check * `reset` - Reset * `enable` - Enable * `disable` - Disable * `snooze` - Snooze * `unsnooze` - Unsnooze * `threshold_change` - Threshold change */
   kind?: ListVisionAlertsEventsRequestKind | (string & {}) | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
@@ -2324,7 +2453,7 @@ export type ListVisionRequestsResponse = ListVisionRequestsResponseBodyList;
 export type ListVisionScannersRequestOrderBy =
   | "-created_at"
   | "-created_by"
-  | "-credits_this_month"
+  | "-credits_this_period"
   | "-enabled"
   | "-name"
   | "-sampling_rate"
@@ -2332,7 +2461,7 @@ export type ListVisionScannersRequestOrderBy =
   | "-updated_at"
   | "created_at"
   | "created_by"
-  | "credits_this_month"
+  | "credits_this_period"
   | "enabled"
   | "name"
   | "sampling_rate"
@@ -2354,7 +2483,7 @@ export interface ListVisionScannersRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Sort scanners by name, created_at, updated_at, scanner_type, enabled, sampling_rate, created_by, credits_this_month. Prefix with `-` for descending. */
+  /** Sort scanners by name, created_at, updated_at, scanner_type, enabled, sampling_rate, created_by, credits_this_period. Prefix with `-` for descending. */
   order_by?: ListVisionScannersRequestOrderBy | (string & {}) | undefined;
   /** Filter by scanner type (monitor, classifier, scorer, summarizer). Accepts a comma-separated list. */
   scanner_type?: string | undefined;
@@ -2664,6 +2793,16 @@ export interface VariantReadout {
 }
 /** One entry per watched variant, plus any variant still holding observations. */
 export type ExperimentVariantsReadoutVariantsList = Array<VariantReadout>;
+/** One observation id per variant key, at the same step, to open side by side. Ids the scout can't back are dropped, and a pair left with fewer than two variants is dropped with them. */
+export type VariantAnalysisPairObservationsMap = { [key: string]: string | undefined };
+export interface VariantAnalysisPair {
+  /** One observation id per variant key, at the same step, to open side by side. Ids the scout can't back are dropped, and a pair left with fewer than two variants is dropped with them. */
+  observations: VariantAnalysisPairObservationsMap;
+  /** The point in the session the pair is taken at. Null when the scout gave none. */
+  step: string | null;
+}
+/** Observations at the same step in different variants, as the evidence for the mechanism. */
+export type VariantAnalysisDifferencePairedExamplesList = Array<VariantAnalysisPair>;
 /** Summaries the analysis read that show the theme, per variant key, as the scout counted them. */
 export type VariantAnalysisDifferenceCountsMap = { [key: string]: number | undefined };
 /** Per variant key, how many summaries the theme was counted over, for a theme counted over fewer summaries than the analysis read in total. Empty when it was counted over all of them. */
@@ -2673,6 +2812,12 @@ export interface VariantAnalysisDifference {
   theme: string;
   /** What differs between the variants. */
   statement: string;
+  /** What about the variant produces the difference and what it costs the user. Null when the summaries don't show a cause, or when the scout didn't look for one. */
+  mechanism: string | null;
+  /** Whether the scout looked for a mechanism. False for a scout on an older or edited template, so a null mechanism says nothing about the cause. */
+  mechanism_checked: boolean;
+  /** Observations at the same step in different variants, as the evidence for the mechanism. */
+  paired_examples: VariantAnalysisDifferencePairedExamplesList;
   /** Summaries the analysis read that show the theme, per variant key, as the scout counted them. */
   counts: VariantAnalysisDifferenceCountsMap;
   /** Per variant key, how many summaries the theme was counted over, for a theme counted over fewer summaries than the analysis read in total. Empty when it was counted over all of them. */
@@ -2818,8 +2963,8 @@ export interface UpdateVisionScannersPartialRequest {
   entry_point?: string | null | undefined;
   /** Set with `enabled: true` to turn on a scanner whose creator can no longer view recordings. The caller becomes the scanner's creator, and scheduled scans then run as the caller. Without it, that request fails with code `scanner_creator_lost_access`. */
   take_over_as_creator?: boolean | undefined;
-  /** Type-specific configuration. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`. */
-  scanner_config?: unknown | undefined;
+  /** Type-specific configuration, shaped by `scanner_type`. All scanner types require `prompt`; monitors add optional `allow_inconclusive`, classifiers add `tags`, scorers add `scale`, summarizers add optional `length`, and experiment scanners add `experiment_id`. */
+  scanner_config?: AnyScannerConfig | undefined;
   /** Persisted `RecordingsQuery` shape used to pick candidate sessions. `date_from`/`date_to` are stripped on save -- the schedule controls time, not the user. */
   query?: unknown | undefined;
   /** 0..1 random downsample applied after the query matches. Defaults to 1.0 (no downsampling). Use exactly 0 to pause scanning; non-zero rates below 0.0001 (0.01%) are rejected as below the sampling precision. */
@@ -3388,47 +3533,13 @@ export const createVisionScannersScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(548, __c17, 4) as any as S.Schema<CreateVisionScannersScoutRequest>,
-  output: __S(556, __c17, 12) as any as S.Schema<ScannerScoutCreateResponse>,
+  output: __S(559, __c17, 15) as any as S.Schema<ScannerScoutCreateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateVisionScannersScout",
-}));
-
-export type GetEnvironmentVisionQuotaError = PosthogOpError;
-export const getEnvironmentVisionQuota: API.OperationMethod<
-  GetEnvironmentVisionQuotaRequest,
-  VisionQuota,
-  GetEnvironmentVisionQuotaError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetEnvironmentVisionQuotaRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<VisionQuota>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetEnvironmentVisionQuota",
-}));
-
-export type GetEnvironmentVisionQuotaSpendSeriesError = PosthogOpError;
-export const getEnvironmentVisionQuotaSpendSeries: API.OperationMethod<
-  GetEnvironmentVisionQuotaSpendSeriesRequest,
-  VisionSpendSeries,
-  GetEnvironmentVisionQuotaSpendSeriesError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetEnvironmentVisionQuotaSpendSeriesRequest>,
-  output: __S(643, __c20, 3) as any as S.Schema<VisionSpendSeries>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetEnvironmentVisionQuotaSpendSeries",
 }));
 
 export type GetVisionAlertError = PosthogOpError;
@@ -3438,8 +3549,8 @@ export const getVisionAlert: API.OperationMethod<
   GetVisionAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetVisionAlertRequest>,
-  output: __S(675, __c21, 3) as any as S.Schema<VisionAlertConfigurationDetail>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetVisionAlertRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<VisionAlertConfigurationDetail>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3456,8 +3567,8 @@ export const getVisionGroup: API.OperationMethod<
   GetVisionGroupError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetVisionGroupRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<Cluster>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetVisionGroupRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<Cluster>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3474,8 +3585,8 @@ export const getVisionObservation: API.OperationMethod<
   GetVisionObservationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetVisionObservationRequest>,
-  output: __S(804, __c25, 4) as any as S.Schema<ReplayObservation>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetVisionObservationRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<ReplayObservation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3492,7 +3603,7 @@ export const getVisionObservationsThumbnail: API.OperationMethod<
   GetVisionObservationsThumbnailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetVisionObservationsThumbnailRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetVisionObservationsThumbnailRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<GetVisionObservationsThumbnailResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -3500,6 +3611,40 @@ export const getVisionObservationsThumbnail: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVisionObservationsThumbnail",
+}));
+
+export type GetVisionQuotaError = PosthogOpError;
+export const getVisionQuota: API.OperationMethod<
+  GetVisionQuotaRequest,
+  VisionQuota,
+  GetVisionQuotaError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<GetVisionQuotaRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<VisionQuota>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVisionQuota",
+}));
+
+export type GetVisionQuotaSpendSeriesError = PosthogOpError;
+export const getVisionQuotaSpendSeries: API.OperationMethod<
+  GetVisionQuotaSpendSeriesRequest,
+  VisionSpendSeries,
+  GetVisionQuotaSpendSeriesError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<GetVisionQuotaSpendSeriesRequest>,
+  output: __S(835, __c26, 3) as any as S.Schema<VisionSpendSeries>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVisionQuotaSpendSeries",
 }));
 
 export type GetVisionRequestError = PosthogOpError;
@@ -3619,7 +3764,7 @@ export const getVisionScannersObservation: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetVisionScannersObservationRequest>,
-  output: __S(804, __c25, 4) as any as S.Schema<ReplayObservation>,
+  output: __S(740, __c23, 4) as any as S.Schema<ReplayObservation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3727,7 +3872,7 @@ export const getVisionTheme: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<GetVisionThemeRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<Cluster>,
+  output: __S(674, __c21, 2) as any as S.Schema<Cluster>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3982,7 +4127,7 @@ export const listVisionScannersVariants: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<ListVisionScannersVariantsRequest>,
-  output: __S(2089, __c65, 9) as any as S.Schema<ExperimentVariantsReadout>,
+  output: __S(2092, __c65, 12) as any as S.Schema<ExperimentVariantsReadout>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4169,7 +4314,7 @@ export const visionObservationsLabelDestroy: API.OperationMethod<
 }));
 
 export type VisionObservationsRetryCreateError = Conflict | PosthogOpError;
-/** Delete a failed or ineligible observation and re-run its scanner on the same recording. Returns 202 with the workflow handle. */
+/** Re-run the scanner on a failed or ineligible observation's recording, in place. Returns 202 with the workflow handle. */
 export const visionObservationsRetryCreate: API.OperationMethod<
   VisionObservationsRetryCreateRequest,
   VisionObservationsRetryCreateResponse,
@@ -4411,7 +4556,7 @@ export const visionScannersObservationsLabelDestroy: API.OperationMethod<
 }));
 
 export type VisionScannersObservationsRetryCreateError = Conflict | PosthogOpError;
-/** Delete a failed or ineligible observation and re-run its scanner on the same recording. Returns 202 with the workflow handle. */
+/** Re-run the scanner on a failed or ineligible observation's recording, in place. Returns 202 with the workflow handle. */
 export const visionScannersObservationsRetryCreate: API.OperationMethod<
   VisionScannersObservationsRetryCreateRequest,
   VisionScannersObservationsRetryCreateResponse,
@@ -4525,8 +4670,8 @@ function __c4(j: number): any {
           estimated_at: S.NullOr(S.String),
           credits_per_observation: S.Number,
           estimated_monthly_credits: S.NullOr(S.Number),
-          credits_this_month: S.Number,
-          observations_this_month: S.Number,
+          credits_this_period: S.Number,
+          observations_this_period: S.Number,
           credits_used_against_limit: S.Number,
           limit_from_free_credits: S.Boolean,
           limit_reached: S.Boolean,
@@ -4968,6 +5113,23 @@ function __c17(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          day: S.Number,
+          week: S.Number,
+          month: S.Number,
+        }),
+      ).annotate({ identifier: "ScoutSpendByWindow" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          flag_key: S.String,
+          variant: S.String,
+        }),
+      ).annotate({ identifier: "ScoutExperimentArm" });
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           skill_name: S.String,
           description: S.String,
@@ -5004,13 +5166,16 @@ function __c17(j: number): any {
           spend_in_window_usd: S.NullOr(S.Number),
           spend_limit_reached: S.Boolean,
           spend_limit_resumes_at: S.NullOr(S.String),
+          spend_by_window_usd: S.NullOr(__S(555, __c17, 11)),
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(1376, __c43, 0)),
           tool_preset: S.NullOr(S.String),
           precheck_query: S.NullOr(S.String),
           precheck_disabled: S.Boolean,
+          precheck_needs_author: S.Boolean,
           effective_precheck_query: S.NullOr(S.String),
           precheck_query_source: S.String,
+          experiment_arms: __S(557, __c17, 13),
           last_precheck_at: S.NullOr(S.String),
           last_precheck_outcome: S.NullOr(S.String),
           last_precheck_row_count: S.NullOr(S.Number),
@@ -5026,11 +5191,11 @@ function __c17(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "SignalScoutConfig" });
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          config: __S(555, __c17, 11),
+          config: __S(558, __c17, 14),
         }),
       ).annotate({ identifier: "ScannerScoutCreateResponse" });
   }
@@ -5042,70 +5207,6 @@ function __c18(j: number): any {
   }
 }
 function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/projects/{project_id}/vision/quota/", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetEnvironmentVisionQuotaRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          credit_limit: S.NullOr(S.Number),
-          credits_used: S.Number,
-          credits_settled: S.Number,
-          credits_reserved: S.Number,
-          remaining: S.NullOr(S.Number),
-          exhausted: S.Boolean,
-          period_start: S.String,
-          period_end: S.String,
-          projected_monthly_credits: S.Number,
-          scanners_monthly_credits: S.Number,
-          scanners_period_credits: S.Number,
-          backfills_committed_credits: S.Number,
-          free_monthly_credits: S.NullOr(S.Number),
-          awaiting_billing_sync: S.Boolean,
-        }),
-      ).annotate({ identifier: "VisionQuota" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/vision/quota/spend_series/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetEnvironmentVisionQuotaSpendSeriesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.String,
-          credits: S.Number,
-        }),
-      ).annotate({ identifier: "VisionSpendDay" });
-    case 2:
-      return S.Array(__S(641, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          period_start: S.String,
-          period_end: S.String,
-          days: __S(642, __c20, 2),
-        }),
-      ).annotate({ identifier: "VisionSpendSeries" });
-  }
-}
-function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5132,7 +5233,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "VisionAlertDestinationConfig" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(609, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5161,12 +5262,12 @@ function __c21(j: number): any {
           created_at: S.String,
           created_by: S.NullOr(__S(1281, __c40, 1)),
           updated_at: S.NullOr(S.String),
-          destinations: __S(674, __c21, 2),
+          destinations: __S(610, __c19, 2),
         }),
       ).annotate({ identifier: "VisionAlertConfigurationDetail" });
   }
 }
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5189,7 +5290,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetVisionGroupRequest" });
   }
 }
-function __c23(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5200,7 +5301,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "VariantCount" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(672, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5216,12 +5317,12 @@ function __c23(j: number): any {
           last_seen: S.String,
           example_observation_ids: __S(1376, __c43, 0),
           example_summary: S.String,
-          variants: __S(737, __c23, 1),
+          variants: __S(673, __c21, 1),
         }),
       ).annotate({ identifier: "Cluster" });
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5257,7 +5358,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetVisionObservationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -5271,7 +5372,7 @@ function __c25(j: number): any {
           provider: S.String,
           emits_signals: S.Boolean,
           scanner_config: S.Unknown,
-          variant_sampling_rates: S.optional(S.NullOr(__S(800, __c25, 0))),
+          variant_sampling_rates: S.optional(S.NullOr(__S(736, __c23, 0))),
         }),
       ).annotate({ identifier: "ScannerSnapshot" });
     case 2:
@@ -5285,7 +5386,7 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ReplayObservationMedia" });
     case 3:
-      return S.Array(__S(802, __c25, 2));
+      return S.Array(__S(738, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5295,8 +5396,9 @@ function __c25(j: number): any {
           session_id: S.String,
           status: S.String,
           error_reason: S.String,
+          error_kind: S.NullOr(S.String),
           workflow_id: S.String,
-          scanner_snapshot: S.NullOr(__S(801, __c25, 1)),
+          scanner_snapshot: S.NullOr(__S(737, __c23, 1)),
           scanner_result: S.NullOr(__S(3104, __c97, 0)),
           prompt_question: S.NullOr(S.String),
           prompt_valence: S.NullOr(S.String),
@@ -5309,7 +5411,7 @@ function __c25(j: number): any {
           next_observation_id: S.NullOr(S.String),
           label: S.NullOr(__S(2688, __c84, 0)),
           viewed: S.Boolean,
-          media: __S(803, __c25, 3),
+          media: __S(739, __c23, 3),
           summary_line: S.String,
           started_at: S.optional(S.NullOr(S.String)),
           completed_at: S.optional(S.NullOr(S.String)),
@@ -5318,7 +5420,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ReplayObservation" });
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5335,6 +5437,70 @@ function __c26(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetVisionObservationsThumbnailRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/projects/{project_id}/vision/quota/", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetVisionQuotaRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          credit_limit: S.NullOr(S.Number),
+          credits_used: S.Number,
+          credits_settled: S.Number,
+          credits_reserved: S.Number,
+          remaining: S.NullOr(S.Number),
+          exhausted: S.Boolean,
+          period_start: S.String,
+          period_end: S.String,
+          projected_monthly_credits: S.Number,
+          scanners_monthly_credits: S.Number,
+          scanners_period_credits: S.Number,
+          backfills_committed_credits: S.Number,
+          free_monthly_credits: S.NullOr(S.Number),
+          awaiting_billing_sync: S.Boolean,
+        }),
+      ).annotate({ identifier: "VisionQuota" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/vision/quota/spend_series/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetVisionQuotaSpendSeriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          credits: S.Number,
+        }),
+      ).annotate({ identifier: "VisionSpendDay" });
+    case 2:
+      return S.Array(__S(833, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          period_start: S.String,
+          period_end: S.String,
+          days: __S(834, __c26, 2),
+        }),
+      ).annotate({ identifier: "VisionSpendSeries" });
   }
 }
 function __c27(j: number): any {
@@ -5447,7 +5613,7 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          observation: __S(804, __c25, 4),
+          observation: __S(740, __c23, 4),
           reason: __S(993, __c31, 1),
         }),
       ).annotate({ identifier: "HighlightFeedItem" });
@@ -5459,6 +5625,8 @@ function __c31(j: number): any {
           results: __S(995, __c31, 3),
           has_more: S.Boolean,
           as_of: S.String,
+          highlight_count: S.Number,
+          highlight_counts_by_scanner: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "HighlightFeedResponse" });
   }
@@ -6074,7 +6242,7 @@ function __c48(j: number): any {
 function __c49(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(738, __c23, 2));
+      return S.Array(__S(674, __c21, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6120,7 +6288,7 @@ function __c51(j: number): any {
 function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(804, __c25, 4));
+      return S.Array(__S(740, __c23, 4));
   }
 }
 function __c53(j: number): any {
@@ -6531,17 +6699,31 @@ function __c65(j: number): any {
     case 5:
       return S.Array(__S(2084, __c65, 4));
     case 6:
+      return S.Record(S.String, S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          observations: __S(2086, __c65, 6),
+          step: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "VariantAnalysisPair" });
+    case 8:
+      return S.Array(__S(2087, __c65, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           theme: S.String,
           statement: S.String,
-          counts: __S(800, __c25, 0),
-          read: __S(800, __c25, 0),
+          mechanism: S.NullOr(S.String),
+          mechanism_checked: S.Boolean,
+          paired_examples: __S(2088, __c65, 8),
+          counts: __S(736, __c23, 0),
+          read: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "VariantAnalysisDifference" });
-    case 7:
-      return S.Array(__S(2086, __c65, 6));
-    case 8:
+    case 10:
+      return S.Array(__S(2089, __c65, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           scout_config_id: S.String,
@@ -6551,15 +6733,15 @@ function __c65(j: number): any {
           current: S.Boolean,
         }),
       ).annotate({ identifier: "VariantsAnalysisState" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           experiment: S.NullOr(__S(2081, __c65, 1)),
           window: __S(1920, __c60, 0),
           variants: __S(2085, __c65, 5),
-          differences: S.NullOr(__S(2087, __c65, 7)),
+          differences: S.NullOr(__S(2090, __c65, 10)),
           unattributed_count: S.Number,
-          analysis: S.NullOr(__S(2088, __c65, 8)),
+          analysis: S.NullOr(__S(2091, __c65, 11)),
         }),
       ).annotate({ identifier: "ExperimentVariantsReadout" });
   }
@@ -6864,7 +7046,7 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          observation: __S(804, __c25, 4),
+          observation: __S(740, __c23, 4),
           distance: S.Number,
           matched_content: S.String,
         }),

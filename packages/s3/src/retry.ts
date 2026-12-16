@@ -1,4 +1,3 @@
-import * as Retries from "@distilled.cloud/core/retry";
 /**
  * AWS retry surface -- a veneer over `@distilled.cloud/core/retry`.
  *
@@ -9,6 +8,8 @@ import * as Retries from "@distilled.cloud/core/retry";
  * (a Duration), which the AWS protocol stamps from wire
  * `retryAfterSeconds` fields at decode time.
  */
+
+import * as Retries from "@distilled.cloud/core/retry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

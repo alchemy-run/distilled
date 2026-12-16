@@ -573,7 +573,7 @@ export interface CreateConvertTaskApiResponse {
 export interface CreateDigitalDataSignRequest {
   Operator: UserInfo;
   Agent?: Agent | undefined;
-  PlainText?: string | Redacted.Redacted<string> | undefined;
+  PlainText?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1545,7 +1545,7 @@ export interface CreateOrganizationInfoChangeUrlResponse {
 export interface CallbackInfo {
   CallbackUrl: string;
   CallbackKey?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ProxyOrganizationInfo {
   OrganizationOpenId: string;
@@ -1818,7 +1818,7 @@ export interface CreateSealRequest {
   SealHorizontalText?: string | undefined;
   SealChordText?: string | undefined;
   SealCentralType?: string | undefined;
-  FileToken?: string | Redacted.Redacted<string> | undefined;
+  FileToken?: Redacted.Redacted<string> | undefined;
   SealStyle?: string | undefined;
   SealSize?: string | undefined;
   TaxIdentifyCode?: string | undefined;
@@ -3529,7 +3529,7 @@ export interface UploadFilesResponse {
 export interface VerifyDigitalDataSignRequest {
   Agent?: Agent | undefined;
   Operator?: UserInfo | undefined;
-  PlainText?: string | Redacted.Redacted<string> | undefined;
+  PlainText?: Redacted.Redacted<string> | undefined;
   SignValue?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

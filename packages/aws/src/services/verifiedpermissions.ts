@@ -195,18 +195,18 @@ export interface BatchGetPolicyInput {
   requests: BatchGetPolicyInputItem[];
 }
 export type PolicyType = "STATIC" | "TEMPLATE_LINKED" | (string & {});
-export type StaticPolicyDescription = string | redacted.Redacted<string>;
-export type PolicyStatement = string | redacted.Redacted<string>;
+export type StaticPolicyDescription = redacted.Redacted<string>;
+export type PolicyStatement = redacted.Redacted<string>;
 export interface StaticPolicyDefinitionDetail {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export type PolicyTemplateId = string;
-export type EntityType = string | redacted.Redacted<string>;
-export type EntityId = string | redacted.Redacted<string>;
+export type EntityType = redacted.Redacted<string>;
+export type EntityId = redacted.Redacted<string>;
 export interface EntityIdentifier {
-  entityType: string | redacted.Redacted<string>;
-  entityId: string | redacted.Redacted<string>;
+  entityType: redacted.Redacted<string>;
+  entityId: redacted.Redacted<string>;
 }
 export interface TemplateLinkedPolicyDefinitionDetail {
   policyTemplateId: string;
@@ -246,13 +246,13 @@ export interface BatchGetPolicyOutput {
 }
 export type BooleanAttribute = boolean;
 export type LongAttribute = number;
-export type StringAttribute = string | redacted.Redacted<string>;
+export type StringAttribute = redacted.Redacted<string>;
 export type SetAttribute = AttributeValue[];
 export type RecordAttribute = { [key: string]: AttributeValue | undefined };
-export type IpAddr = string | redacted.Redacted<string>;
-export type Decimal = string | redacted.Redacted<string>;
-export type DatetimeAttribute = string | redacted.Redacted<string>;
-export type Duration = string | redacted.Redacted<string>;
+export type IpAddr = redacted.Redacted<string>;
+export type Decimal = redacted.Redacted<string>;
+export type DatetimeAttribute = redacted.Redacted<string>;
+export type Duration = redacted.Redacted<string>;
 export type AttributeValue =
   | {
       boolean: boolean;
@@ -294,7 +294,7 @@ export type AttributeValue =
       boolean?: undefined;
       entityIdentifier?: undefined;
       long?: undefined;
-      string: string | redacted.Redacted<string>;
+      string: redacted.Redacted<string>;
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
@@ -333,7 +333,7 @@ export type AttributeValue =
       string?: undefined;
       set?: undefined;
       record?: undefined;
-      ipaddr: string | redacted.Redacted<string>;
+      ipaddr: redacted.Redacted<string>;
       decimal?: undefined;
       datetime?: undefined;
       duration?: undefined;
@@ -346,7 +346,7 @@ export type AttributeValue =
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
-      decimal: string | redacted.Redacted<string>;
+      decimal: redacted.Redacted<string>;
       datetime?: undefined;
       duration?: undefined;
     }
@@ -359,7 +359,7 @@ export type AttributeValue =
       record?: undefined;
       ipaddr?: undefined;
       decimal?: undefined;
-      datetime: string | redacted.Redacted<string>;
+      datetime: redacted.Redacted<string>;
       duration?: undefined;
     }
   | {
@@ -372,7 +372,7 @@ export type AttributeValue =
       ipaddr?: undefined;
       decimal?: undefined;
       datetime?: undefined;
-      duration: string | redacted.Redacted<string>;
+      duration: redacted.Redacted<string>;
     };
 export type EntityAttributes = { [key: string]: AttributeValue | undefined };
 export type ParentList = EntityIdentifier[];
@@ -419,7 +419,7 @@ export type CedarTagValue =
       boolean?: undefined;
       entityIdentifier?: undefined;
       long?: undefined;
-      string: string | redacted.Redacted<string>;
+      string: redacted.Redacted<string>;
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
@@ -458,7 +458,7 @@ export type CedarTagValue =
       string?: undefined;
       set?: undefined;
       record?: undefined;
-      ipaddr: string | redacted.Redacted<string>;
+      ipaddr: redacted.Redacted<string>;
       decimal?: undefined;
       datetime?: undefined;
       duration?: undefined;
@@ -471,7 +471,7 @@ export type CedarTagValue =
       set?: undefined;
       record?: undefined;
       ipaddr?: undefined;
-      decimal: string | redacted.Redacted<string>;
+      decimal: redacted.Redacted<string>;
       datetime?: undefined;
       duration?: undefined;
     }
@@ -484,7 +484,7 @@ export type CedarTagValue =
       record?: undefined;
       ipaddr?: undefined;
       decimal?: undefined;
-      datetime: string | redacted.Redacted<string>;
+      datetime: redacted.Redacted<string>;
       duration?: undefined;
     }
   | {
@@ -497,7 +497,7 @@ export type CedarTagValue =
       ipaddr?: undefined;
       decimal?: undefined;
       datetime?: undefined;
-      duration: string | redacted.Redacted<string>;
+      duration: redacted.Redacted<string>;
     };
 export type EntityCedarTags = { [key: string]: CedarTagValue | undefined };
 export interface EntityItem {
@@ -507,20 +507,20 @@ export interface EntityItem {
   tags?: { [key: string]: CedarTagValue | undefined } | undefined;
 }
 export type EntityList = EntityItem[];
-export type CedarJson = string | redacted.Redacted<string>;
+export type CedarJson = redacted.Redacted<string>;
 export type EntitiesDefinition =
   | { entityList: EntityItem[]; cedarJson?: undefined }
-  | { entityList?: undefined; cedarJson: string | redacted.Redacted<string> };
-export type ActionType = string | redacted.Redacted<string>;
-export type ActionId = string | redacted.Redacted<string>;
+  | { entityList?: undefined; cedarJson: redacted.Redacted<string> };
+export type ActionType = redacted.Redacted<string>;
+export type ActionId = redacted.Redacted<string>;
 export interface ActionIdentifier {
-  actionType: string | redacted.Redacted<string>;
-  actionId: string | redacted.Redacted<string>;
+  actionType: redacted.Redacted<string>;
+  actionId: redacted.Redacted<string>;
 }
 export type ContextMap = { [key: string]: AttributeValue | undefined };
 export type ContextDefinition =
   | { contextMap: { [key: string]: AttributeValue | undefined }; cedarJson?: undefined }
-  | { contextMap?: undefined; cedarJson: string | redacted.Redacted<string> };
+  | { contextMap?: undefined; cedarJson: redacted.Redacted<string> };
 export interface BatchIsAuthorizedInputItem {
   principal?: EntityIdentifier | undefined;
   action?: ActionIdentifier | undefined;
@@ -552,7 +552,7 @@ export type BatchIsAuthorizedOutputList = BatchIsAuthorizedOutputItem[];
 export interface BatchIsAuthorizedOutput {
   results: BatchIsAuthorizedOutputItem[];
 }
-export type Token = string | redacted.Redacted<string>;
+export type Token = redacted.Redacted<string>;
 export interface BatchIsAuthorizedWithTokenInputItem {
   action?: ActionIdentifier | undefined;
   resource?: EntityIdentifier | undefined;
@@ -561,8 +561,8 @@ export interface BatchIsAuthorizedWithTokenInputItem {
 export type BatchIsAuthorizedWithTokenInputList = BatchIsAuthorizedWithTokenInputItem[];
 export interface BatchIsAuthorizedWithTokenInput {
   policyStoreId: string;
-  identityToken?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  identityToken?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   entities?: EntitiesDefinition | undefined;
   requests: BatchIsAuthorizedWithTokenInputItem[];
 }
@@ -579,40 +579,40 @@ export interface BatchIsAuthorizedWithTokenOutput {
 }
 export type IdempotencyToken = string;
 export type UserPoolArn = string;
-export type ClientId = string | redacted.Redacted<string>;
-export type ClientIds = (string | redacted.Redacted<string>)[];
-export type GroupEntityType = string | redacted.Redacted<string>;
+export type ClientId = redacted.Redacted<string>;
+export type ClientIds = redacted.Redacted<string>[];
+export type GroupEntityType = redacted.Redacted<string>;
 export interface CognitoGroupConfiguration {
-  groupEntityType: string | redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface CognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   groupConfiguration?: CognitoGroupConfiguration | undefined;
 }
 export type Issuer = string;
-export type EntityIdPrefix = string | redacted.Redacted<string>;
-export type Claim = string | redacted.Redacted<string>;
+export type EntityIdPrefix = redacted.Redacted<string>;
+export type Claim = redacted.Redacted<string>;
 export interface OpenIdConnectGroupConfiguration {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export type Audience = string;
 export type Audiences = string[];
 export interface OpenIdConnectAccessTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelection =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
   | { accessTokenOnly?: undefined; identityTokenOnly: OpenIdConnectIdentityTokenConfiguration };
 export interface OpenIdConnectConfiguration {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfiguration | undefined;
   tokenSelection: OpenIdConnectTokenSelection;
 }
@@ -625,12 +625,12 @@ export type Configuration =
       cognitoUserPoolConfiguration?: undefined;
       openIdConnectConfiguration: OpenIdConnectConfiguration;
     };
-export type PrincipalEntityType = string | redacted.Redacted<string>;
+export type PrincipalEntityType = redacted.Redacted<string>;
 export interface CreateIdentitySourceInput {
   clientToken?: string | undefined;
   policyStoreId: string;
   configuration: Configuration;
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export type IdentitySourceId = string;
 export interface CreateIdentitySourceOutput {
@@ -640,8 +640,8 @@ export interface CreateIdentitySourceOutput {
   policyStoreId: string;
 }
 export interface StaticPolicyDefinition {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export interface TemplateLinkedPolicyDefinition {
   policyTemplateId: string;
@@ -674,7 +674,7 @@ export type ValidationMode = "OFF" | "STRICT" | (string & {});
 export interface ValidationSettings {
   mode: ValidationMode;
 }
-export type PolicyStoreDescription = string | redacted.Redacted<string>;
+export type PolicyStoreDescription = redacted.Redacted<string>;
 export type DeletionProtection = "ENABLED" | "DISABLED" | (string & {});
 export type KmsKey = string;
 export type EncryptionContextKey = string;
@@ -693,7 +693,7 @@ export type TagMap = { [key: string]: string | undefined };
 export interface CreatePolicyStoreInput {
   clientToken?: string | undefined;
   validationSettings: ValidationSettings;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deletionProtection?: DeletionProtection | undefined;
   encryptionSettings?: EncryptionSettings | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -716,13 +716,13 @@ export interface CreatePolicyStoreAliasOutput {
   aliasArn: string;
   createdAt: Date;
 }
-export type PolicyTemplateDescription = string | redacted.Redacted<string>;
+export type PolicyTemplateDescription = redacted.Redacted<string>;
 export type PolicyTemplateName = string;
 export interface CreatePolicyTemplateInput {
   clientToken?: string | undefined;
   policyStoreId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   name?: string | undefined;
 }
 export interface CreatePolicyTemplateOutput {
@@ -763,31 +763,31 @@ export interface GetIdentitySourceInput {
 export type DiscoveryUrl = string;
 export type OpenIdIssuer = "COGNITO" | (string & {});
 export interface IdentitySourceDetails {
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
 }
 export interface CognitoGroupConfigurationDetail {
-  groupEntityType?: string | redacted.Redacted<string> | undefined;
+  groupEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface CognitoUserPoolConfigurationDetail {
   userPoolArn: string;
-  clientIds: (string | redacted.Redacted<string>)[];
+  clientIds: redacted.Redacted<string>[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationDetail | undefined;
 }
 export interface OpenIdConnectGroupConfigurationDetail {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface OpenIdConnectAccessTokenConfigurationDetail {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfigurationDetail {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelectionDetail =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationDetail; identityTokenOnly?: undefined }
@@ -797,7 +797,7 @@ export type OpenIdConnectTokenSelectionDetail =
     };
 export interface OpenIdConnectConfigurationDetail {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfigurationDetail | undefined;
   tokenSelection: OpenIdConnectTokenSelectionDetail;
 }
@@ -816,7 +816,7 @@ export interface GetIdentitySourceOutput {
   identitySourceId: string;
   lastUpdatedDate: Date;
   policyStoreId: string;
-  principalEntityType: string | redacted.Redacted<string>;
+  principalEntityType: redacted.Redacted<string>;
   configuration?: ConfigurationDetail | undefined;
 }
 export interface GetPolicyInput {
@@ -854,7 +854,7 @@ export interface GetPolicyStoreOutput {
   validationSettings: ValidationSettings;
   createdDate: Date;
   lastUpdatedDate: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deletionProtection?: DeletionProtection | undefined;
   encryptionState?: EncryptionState | undefined;
   cedarVersion?: CedarVersion | undefined;
@@ -878,8 +878,8 @@ export interface GetPolicyTemplateInput {
 export interface GetPolicyTemplateOutput {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   createdDate: Date;
   lastUpdatedDate: Date;
   name?: string | undefined;
@@ -887,15 +887,15 @@ export interface GetPolicyTemplateOutput {
 export interface GetSchemaInput {
   policyStoreId: string;
 }
-export type SchemaJson = string | redacted.Redacted<string>;
-export type Namespace = string | redacted.Redacted<string>;
-export type NamespaceList = (string | redacted.Redacted<string>)[];
+export type SchemaJson = redacted.Redacted<string>;
+export type Namespace = redacted.Redacted<string>;
+export type NamespaceList = redacted.Redacted<string>[];
 export interface GetSchemaOutput {
   policyStoreId: string;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
   createdDate: Date;
   lastUpdatedDate: Date;
-  namespaces?: (string | redacted.Redacted<string>)[] | undefined;
+  namespaces?: redacted.Redacted<string>[] | undefined;
 }
 export interface IsAuthorizedInput {
   policyStoreId: string;
@@ -912,8 +912,8 @@ export interface IsAuthorizedOutput {
 }
 export interface IsAuthorizedWithTokenInput {
   policyStoreId: string;
-  identityToken?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  identityToken?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   action?: ActionIdentifier | undefined;
   resource?: EntityIdentifier | undefined;
   context?: ContextDefinition | undefined;
@@ -928,7 +928,7 @@ export interface IsAuthorizedWithTokenOutput {
 export type NextToken = string;
 export type ListIdentitySourcesMaxResults = number;
 export interface IdentitySourceFilter {
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export type IdentitySourceFilters = IdentitySourceFilter[];
 export interface ListIdentitySourcesInput {
@@ -938,38 +938,38 @@ export interface ListIdentitySourcesInput {
   filters?: IdentitySourceFilter[] | undefined;
 }
 export interface IdentitySourceItemDetails {
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   userPoolArn?: string | undefined;
   discoveryUrl?: string | undefined;
   openIdIssuer?: OpenIdIssuer | undefined;
 }
 export interface CognitoGroupConfigurationItem {
-  groupEntityType?: string | redacted.Redacted<string> | undefined;
+  groupEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface CognitoUserPoolConfigurationItem {
   userPoolArn: string;
-  clientIds: (string | redacted.Redacted<string>)[];
+  clientIds: redacted.Redacted<string>[];
   issuer: string;
   groupConfiguration?: CognitoGroupConfigurationItem | undefined;
 }
 export interface OpenIdConnectGroupConfigurationItem {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface OpenIdConnectAccessTokenConfigurationItem {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface OpenIdConnectIdentityTokenConfigurationItem {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type OpenIdConnectTokenSelectionItem =
   | { accessTokenOnly: OpenIdConnectAccessTokenConfigurationItem; identityTokenOnly?: undefined }
   | { accessTokenOnly?: undefined; identityTokenOnly: OpenIdConnectIdentityTokenConfigurationItem };
 export interface OpenIdConnectConfigurationItem {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: OpenIdConnectGroupConfigurationItem | undefined;
   tokenSelection: OpenIdConnectTokenSelectionItem;
 }
@@ -988,7 +988,7 @@ export interface IdentitySourceItem {
   identitySourceId: string;
   lastUpdatedDate: Date;
   policyStoreId: string;
-  principalEntityType: string | redacted.Redacted<string>;
+  principalEntityType: redacted.Redacted<string>;
   configuration?: ConfigurationItem | undefined;
 }
 export type IdentitySources = IdentitySourceItem[];
@@ -1013,7 +1013,7 @@ export interface ListPoliciesInput {
   filter?: PolicyFilter | undefined;
 }
 export interface StaticPolicyDefinitionItem {
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface TemplateLinkedPolicyDefinitionItem {
   policyTemplateId: string;
@@ -1070,7 +1070,7 @@ export interface PolicyStoreItem {
   arn: string;
   createdDate: Date;
   lastUpdatedDate?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type PolicyStoreList = PolicyStoreItem[];
 export interface ListPolicyStoresOutput {
@@ -1085,7 +1085,7 @@ export interface ListPolicyTemplatesInput {
 export interface PolicyTemplateItem {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdDate: Date;
   lastUpdatedDate: Date;
   name?: string | undefined;
@@ -1102,14 +1102,14 @@ export interface ListTagsForResourceInput {
 export interface ListTagsForResourceOutput {
   tags?: { [key: string]: string | undefined } | undefined;
 }
-export type SchemaDefinition = { cedarJson: string | redacted.Redacted<string> };
+export type SchemaDefinition = { cedarJson: redacted.Redacted<string> };
 export interface PutSchemaInput {
   policyStoreId: string;
   definition: SchemaDefinition;
 }
 export interface PutSchemaOutput {
   policyStoreId: string;
-  namespaces: (string | redacted.Redacted<string>)[];
+  namespaces: redacted.Redacted<string>[];
   createdDate: Date;
   lastUpdatedDate: Date;
 }
@@ -1125,24 +1125,24 @@ export interface UntagResourceInput {
 }
 export interface UntagResourceOutput {}
 export interface UpdateCognitoGroupConfiguration {
-  groupEntityType: string | redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface UpdateCognitoUserPoolConfiguration {
   userPoolArn: string;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
   groupConfiguration?: UpdateCognitoGroupConfiguration | undefined;
 }
 export interface UpdateOpenIdConnectGroupConfiguration {
-  groupClaim: string | redacted.Redacted<string>;
-  groupEntityType: string | redacted.Redacted<string>;
+  groupClaim: redacted.Redacted<string>;
+  groupEntityType: redacted.Redacted<string>;
 }
 export interface UpdateOpenIdConnectAccessTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
   audiences?: string[] | undefined;
 }
 export interface UpdateOpenIdConnectIdentityTokenConfiguration {
-  principalIdClaim?: string | redacted.Redacted<string> | undefined;
-  clientIds?: (string | redacted.Redacted<string>)[] | undefined;
+  principalIdClaim?: redacted.Redacted<string> | undefined;
+  clientIds?: redacted.Redacted<string>[] | undefined;
 }
 export type UpdateOpenIdConnectTokenSelection =
   | { accessTokenOnly: UpdateOpenIdConnectAccessTokenConfiguration; identityTokenOnly?: undefined }
@@ -1152,7 +1152,7 @@ export type UpdateOpenIdConnectTokenSelection =
     };
 export interface UpdateOpenIdConnectConfiguration {
   issuer: string;
-  entityIdPrefix?: string | redacted.Redacted<string> | undefined;
+  entityIdPrefix?: redacted.Redacted<string> | undefined;
   groupConfiguration?: UpdateOpenIdConnectGroupConfiguration | undefined;
   tokenSelection: UpdateOpenIdConnectTokenSelection;
 }
@@ -1169,7 +1169,7 @@ export interface UpdateIdentitySourceInput {
   policyStoreId: string;
   identitySourceId: string;
   updateConfiguration: UpdateConfiguration;
-  principalEntityType?: string | redacted.Redacted<string> | undefined;
+  principalEntityType?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateIdentitySourceOutput {
   createdDate: Date;
@@ -1178,8 +1178,8 @@ export interface UpdateIdentitySourceOutput {
   policyStoreId: string;
 }
 export interface UpdateStaticPolicyDefinition {
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
 }
 export type UpdatePolicyDefinition = { static: UpdateStaticPolicyDefinition };
 export interface UpdatePolicyInput {
@@ -1203,7 +1203,7 @@ export interface UpdatePolicyStoreInput {
   policyStoreId: string;
   validationSettings: ValidationSettings;
   deletionProtection?: DeletionProtection | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePolicyStoreOutput {
   policyStoreId: string;
@@ -1214,8 +1214,8 @@ export interface UpdatePolicyStoreOutput {
 export interface UpdatePolicyTemplateInput {
   policyStoreId: string;
   policyTemplateId: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  statement: string | redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
+  statement: redacted.Redacted<string>;
   name?: string | undefined;
 }
 export interface UpdatePolicyTemplateOutput {

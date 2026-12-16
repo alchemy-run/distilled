@@ -1,0 +1,49 @@
+{
+  "description": "getApplicationSettings returns the instance settings. The converter marks every member whose name holds `password` or ends in `token` sensitive, so these 11 settings decoded as Redacted. None is a secret: GitLab's application settings reference (https://docs.gitlab.com/api/settings/#available-settings) documents `disable_feed_token`, `allow_runner_registration_token`, `disable_password_authentication_for_users_with_sso_identities`, `password_authentication_enabled_for_git`, `password_authentication_enabled_for_web` and the four `password_*_required` settings as booleans, and `minimum_password_length` as an integer. `password_authentication_enabled` is the older name of `password_authentication_enabled_for_web` (the spec's own PUT description). This removes the marks; the settings that are secrets (`akismet_api_key`, `recaptcha_private_key`, `elasticsearch_password`, ...) keep theirs.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/disable_feed_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/allow_runner_registration_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/disable_password_authentication_for_users_with_sso_identities/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/minimum_password_length/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_authentication_enabled/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_authentication_enabled_for_git/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_authentication_enabled_for_web/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_lowercase_required/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_number_required/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_symbol_required/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.gitlab.instance#APIEntitiesApplicationSetting/members/password_uppercase_required/traits/smithy.api#sensitive"
+    }
+  ]
+}

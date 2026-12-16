@@ -163,11 +163,11 @@ export interface AcceptRule {
   rule?: AcceptRuleBehavior | undefined;
   threshold?: number | undefined;
 }
-export type EditedValue = string | redacted.Redacted<string>;
+export type EditedValue = redacted.Redacted<string>;
 export interface AcceptChoice {
   predictionTarget?: string | undefined;
   predictionChoice?: number | undefined;
-  editedValue?: string | redacted.Redacted<string> | undefined;
+  editedValue?: redacted.Redacted<string> | undefined;
 }
 export type AcceptChoices = AcceptChoice[];
 export type ClientToken = string;
@@ -186,7 +186,7 @@ export interface AcceptPredictionsOutput {
   revision: string;
 }
 export type SubscriptionRequestId = string;
-export type DecisionComment = string | redacted.Redacted<string>;
+export type DecisionComment = redacted.Redacted<string>;
 export type FilterId = string;
 export type FilterIds = string[];
 export interface AcceptedAssetScope {
@@ -205,7 +205,7 @@ export type AssetPermissions = AssetPermission[];
 export interface AcceptSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   assetScopes?: AcceptedAssetScope[] | undefined;
   assetPermissions?: AssetPermission[] | undefined;
 }
@@ -214,12 +214,12 @@ export type UpdatedBy = string;
 export type SubscriptionRequestStatus = "PENDING" | "ACCEPTED" | "REJECTED" | (string & {});
 export type CreatedAt = Date;
 export type UpdatedAt = Date;
-export type RequestReason = string | redacted.Redacted<string>;
+export type RequestReason = redacted.Redacted<string>;
 export type ProjectId = string;
-export type ProjectName = string | redacted.Redacted<string>;
+export type ProjectName = redacted.Redacted<string>;
 export interface SubscribedProject {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export type UserProfileId = string;
 export interface IamUserProfileDetails {
@@ -228,13 +228,13 @@ export interface IamUserProfileDetails {
   sessionName?: string | undefined;
   groupProfileId?: string | undefined;
 }
-export type UserProfileName = string | redacted.Redacted<string>;
-export type FirstName = string | redacted.Redacted<string>;
-export type LastName = string | redacted.Redacted<string>;
+export type UserProfileName = redacted.Redacted<string>;
+export type FirstName = redacted.Redacted<string>;
+export type LastName = redacted.Redacted<string>;
 export interface SsoUserProfileDetails {
-  username?: string | redacted.Redacted<string> | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
 }
 export type UserProfileDetails =
   | { iam: IamUserProfileDetails; sso?: undefined }
@@ -244,10 +244,10 @@ export interface SubscribedUser {
   details?: UserProfileDetails | undefined;
 }
 export type GroupProfileId = string;
-export type GroupProfileName = string | redacted.Redacted<string>;
+export type GroupProfileName = redacted.Redacted<string>;
 export interface SubscribedGroup {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export type IamPrincipalArn = string;
 export interface SubscribedIamPrincipal {
@@ -261,14 +261,14 @@ export type SubscribedPrincipal =
 export type SubscribedPrincipals = SubscribedPrincipal[];
 export type ListingId = string;
 export type ListingName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type TypeName = string;
 export type Forms = string;
-export type GlossaryTermName = string | redacted.Redacted<string>;
-export type ShortDescription = string | redacted.Redacted<string>;
+export type GlossaryTermName = redacted.Redacted<string>;
+export type ShortDescription = redacted.Redacted<string>;
 export interface DetailedGlossaryTerm {
-  name?: string | redacted.Redacted<string> | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
 }
 export type DetailedGlossaryTerms = DetailedGlossaryTerm[];
 export interface AssetScope {
@@ -308,7 +308,7 @@ export interface SubscribedListing {
   id: string;
   revision?: string | undefined;
   name: string;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   item: SubscribedListingItem;
   ownerProjectId: string;
   ownerProjectName?: string | undefined;
@@ -316,14 +316,20 @@ export interface SubscribedListing {
 export type SubscribedListings = SubscribedListing[];
 export type SubscriptionId = string;
 export type FormName = string;
-export type FormTypeName = string | redacted.Redacted<string>;
+export type FormTypeName = redacted.Redacted<string>;
 export interface FormOutput {
   formName: string;
-  typeName?: string | redacted.Redacted<string> | undefined;
+  typeName?: redacted.Redacted<string> | undefined;
   typeRevision?: string | undefined;
   content?: string | undefined;
 }
 export type MetadataForms = FormOutput[];
+export type AwsAccountId = string;
+export type AwsRegion = string;
+export interface SubscribedLocation {
+  accountId: string;
+  region: string;
+}
 export interface AcceptSubscriptionRequestOutput {
   id: string;
   createdBy: string;
@@ -332,13 +338,14 @@ export interface AcceptSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export type DataZoneEntityType = "DOMAIN_UNIT" | (string & {});
 export type UserIdentifier = string;
@@ -810,17 +817,16 @@ export interface CancelSubscriptionOutput {
   subscribedListing: SubscribedListing;
   subscriptionRequestId?: string | undefined;
   retainPermissions?: boolean | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type AccountPoolName = string | redacted.Redacted<string>;
+export type AccountPoolName = redacted.Redacted<string>;
 export type ResolutionStrategy = "MANUAL" | (string & {});
-export type AwsAccountId = string;
-export type AwsRegion = string;
 export type AwsRegionList = string[];
-export type AwsAccountName = string | redacted.Redacted<string>;
+export type AwsAccountName = redacted.Redacted<string>;
 export interface AccountInfo {
   awsAccountId: string;
   supportedRegions: string[];
-  awsAccountName?: string | redacted.Redacted<string> | undefined;
+  awsAccountName?: redacted.Redacted<string> | undefined;
 }
 export type AccountInfoList = AccountInfo[];
 export type LambdaFunctionArn = string;
@@ -834,17 +840,17 @@ export type AccountSource =
   | { accounts?: undefined; customAccountPoolHandler: CustomAccountPoolHandler };
 export interface CreateAccountPoolInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy: ResolutionStrategy;
   accountSource: AccountSource;
 }
 export type AccountPoolId = string;
 export interface CreateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -853,7 +859,7 @@ export interface CreateAccountPoolOutput {
   updatedBy?: string | undefined;
   domainUnitId?: string | undefined;
 }
-export type AssetName = string | redacted.Redacted<string>;
+export type AssetName = redacted.Redacted<string>;
 export type ExternalIdentifier = string;
 export type AssetTypeIdentifier = string;
 export type GlossaryTerms = string[];
@@ -864,12 +870,12 @@ export interface PredictionConfiguration {
   businessNameGeneration?: BusinessNameGenerationConfiguration | undefined;
 }
 export interface CreateAssetInput {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   domainIdentifier: string;
   externalIdentifier?: string | undefined;
   typeIdentifier: string;
   typeRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   owningProjectIdentifier: string;
@@ -894,12 +900,12 @@ export interface TimeSeriesDataPointSummaryFormOutput {
 export type TimeSeriesDataPointSummaryFormOutputList = TimeSeriesDataPointSummaryFormOutput[];
 export interface CreateAssetOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -914,7 +920,7 @@ export interface CreateAssetOutput {
   latestTimeSeriesDataPointFormsOutput?: TimeSeriesDataPointSummaryFormOutput[] | undefined;
   predictionConfiguration?: PredictionConfiguration | undefined;
 }
-export type FilterName = string | redacted.Redacted<string>;
+export type FilterName = redacted.Redacted<string>;
 export type ColumnNameList = string[];
 export interface ColumnFilterConfiguration {
   includedColumnNames?: string[] | undefined;
@@ -1150,8 +1156,8 @@ export type AssetFilterConfiguration =
 export interface CreateAssetFilterInput {
   domainIdentifier: string;
   assetIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   configuration: AssetFilterConfiguration;
   clientToken?: string | undefined;
 }
@@ -1160,8 +1166,8 @@ export interface CreateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -1170,11 +1176,11 @@ export interface CreateAssetFilterOutput {
   effectiveRowFilter?: string | undefined;
 }
 export interface CreateAssetRevisionInput {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   domainIdentifier: string;
   identifier: string;
   typeRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   predictionConfiguration?: PredictionConfiguration | undefined;
@@ -1182,12 +1188,12 @@ export interface CreateAssetRevisionInput {
 }
 export interface CreateAssetRevisionOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -1211,12 +1217,12 @@ export type FormsInputMap = { [key: string]: FormEntryInput | undefined };
 export interface CreateAssetTypeInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsInput: { [key: string]: FormEntryInput | undefined };
   owningProjectIdentifier: string;
 }
 export interface FormEntryOutput {
-  typeName: string | redacted.Redacted<string>;
+  typeName: redacted.Redacted<string>;
   typeRevision: string;
   required?: boolean | undefined;
 }
@@ -1225,7 +1231,7 @@ export interface CreateAssetTypeOutput {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId?: string | undefined;
   originDomainId?: string | undefined;
@@ -1354,10 +1360,10 @@ export interface IamPropertiesInput {
 export type RedshiftStorageProperties =
   | { clusterName: string; workgroupName?: undefined }
   | { clusterName?: undefined; workgroupName: string };
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export type Username = string;
 export interface UsernamePassword {
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
   username: string;
 }
 export type RedshiftCredentials =
@@ -1828,7 +1834,7 @@ export interface CreateConnectionInput {
   awsLocation?: AwsLocation | undefined;
   clientToken?: string | undefined;
   configurations?: Configuration[] | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainIdentifier: string;
   environmentIdentifier?: string | undefined;
   name: string;
@@ -2330,7 +2336,7 @@ export type ConnectionPropertiesOutput =
 export interface CreateConnectionOutput {
   connectionId: string;
   configurations?: Configuration[] | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -2341,8 +2347,8 @@ export interface CreateConnectionOutput {
   type: ConnectionType;
   scope?: ConnectionScope | undefined;
 }
-export type DataProductName = string | redacted.Redacted<string>;
-export type DataProductDescription = string | redacted.Redacted<string>;
+export type DataProductName = redacted.Redacted<string>;
+export type DataProductDescription = redacted.Redacted<string>;
 export type DataProductItemType = "ASSET" | (string & {});
 export type ItemGlossaryTerms = string[];
 export interface DataProductItem {
@@ -2354,9 +2360,9 @@ export interface DataProductItem {
 export type DataProductItems = DataProductItem[];
 export interface CreateDataProductInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   items?: DataProductItem[] | undefined;
@@ -2369,9 +2375,9 @@ export interface CreateDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -2383,8 +2389,8 @@ export interface CreateDataProductOutput {
 export interface CreateDataProductRevisionInput {
   domainIdentifier: string;
   identifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsInput?: FormInput[] | undefined;
@@ -2395,9 +2401,9 @@ export interface CreateDataProductRevisionOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -2406,7 +2412,7 @@ export interface CreateDataProductRevisionOutput {
   firstRevisionCreatedAt?: Date | undefined;
   firstRevisionCreatedBy?: string | undefined;
 }
-export type Name = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
 export type DataSourceType = string;
 export type FilterExpressionType = "INCLUDE" | "EXCLUDE" | (string & {});
 export interface FilterExpression {
@@ -2477,8 +2483,8 @@ export interface ScheduleConfiguration {
   schedule?: string | undefined;
 }
 export interface CreateDataSourceInput {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainIdentifier: string;
   projectIdentifier: string;
   environmentIdentifier?: string | undefined;
@@ -2564,8 +2570,8 @@ export interface CreateDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -2588,7 +2594,7 @@ export type CedarDesignationPolicy = string;
 export interface CreateDesignationInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   policy: string;
   deletionProtection?: boolean | undefined;
 }
@@ -2597,7 +2603,7 @@ export interface CreateDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -2651,13 +2657,13 @@ export interface CreateDomainOutput {
   domainVersion?: DomainVersion | undefined;
   serviceRole?: string | undefined;
 }
-export type DomainUnitName = string | redacted.Redacted<string>;
-export type DomainUnitDescription = string | redacted.Redacted<string>;
+export type DomainUnitName = redacted.Redacted<string>;
+export type DomainUnitDescription = redacted.Redacted<string>;
 export interface CreateDomainUnitInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface DomainUnitUserProperties {
@@ -2674,9 +2680,9 @@ export type DomainUnitIds = string[];
 export interface CreateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
   ancestorDomainUnitIds: string[];
   createdAt?: Date | undefined;
@@ -2688,7 +2694,7 @@ export interface EnvironmentParameter {
   value?: string | undefined;
 }
 export type EnvironmentParametersList = EnvironmentParameter[];
-export type EnvironmentConfigurationName = string | redacted.Redacted<string>;
+export type EnvironmentConfigurationName = redacted.Redacted<string>;
 export interface CreateEnvironmentInput {
   projectIdentifier: string;
   domainIdentifier: string;
@@ -2702,9 +2708,9 @@ export interface CreateEnvironmentInput {
   environmentBlueprintIdentifier?: string | undefined;
   deploymentOrder?: number | undefined;
   environmentConfigurationId?: string | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
-export type EnvironmentName = string | redacted.Redacted<string>;
+export type EnvironmentName = redacted.Redacted<string>;
 export interface Resource {
   provider?: string | undefined;
   name?: string | undefined;
@@ -2741,7 +2747,7 @@ export interface ConfigurableEnvironmentAction {
 export type EnvironmentActionList = ConfigurableEnvironmentAction[];
 export interface CustomParameter {
   keyName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   fieldType: string;
   defaultValue?: string | undefined;
   isEditable?: boolean | undefined;
@@ -2781,7 +2787,7 @@ export interface DeploymentProperties {
   endTimeoutMinutes?: number | undefined;
 }
 export type EnvironmentBlueprintId = string;
-export type EnvironmentConfigurationId = string | redacted.Redacted<string>;
+export type EnvironmentConfigurationId = redacted.Redacted<string>;
 export interface CreateEnvironmentOutput {
   projectId: string;
   id?: string | undefined;
@@ -2789,8 +2795,8 @@ export interface CreateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -2804,8 +2810,8 @@ export interface CreateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface AwsConsoleLinkParameters {
   uri?: string | undefined;
@@ -2832,7 +2838,7 @@ export type BlueprintCategory = "TOOLING" | (string & {});
 export interface CreateEnvironmentBlueprintInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provisioningProperties: ProvisioningProperties;
   userParameters?: CustomParameter[] | undefined;
   blueprintCategory?: BlueprintCategory | undefined;
@@ -2840,7 +2846,7 @@ export interface CreateEnvironmentBlueprintInput {
 export interface CreateEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -2850,11 +2856,11 @@ export interface CreateEnvironmentBlueprintOutput {
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
-export type EnvironmentProfileName = string | redacted.Redacted<string>;
+export type EnvironmentProfileName = redacted.Redacted<string>;
 export interface CreateEnvironmentProfileInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintIdentifier: string;
   projectIdentifier: string;
   userParameters?: EnvironmentParameter[] | undefined;
@@ -2869,8 +2875,8 @@ export interface CreateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -2880,31 +2886,31 @@ export type Model = { smithy: string };
 export type FormTypeStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateFormTypeInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   model: Model;
   owningProjectIdentifier: string;
   status?: FormTypeStatus | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface CreateFormTypeOutput {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owningProjectId?: string | undefined;
   originDomainId?: string | undefined;
   originProjectId?: string | undefined;
 }
-export type GlossaryName = string | redacted.Redacted<string>;
-export type GlossaryDescription = string | redacted.Redacted<string>;
+export type GlossaryName = redacted.Redacted<string>;
+export type GlossaryDescription = redacted.Redacted<string>;
 export type GlossaryStatus = "DISABLED" | "ENABLED" | (string & {});
 export type GlossaryUsageRestriction = "ASSET_GOVERNED_TERMS" | (string & {});
 export type GlossaryUsageRestrictions = GlossaryUsageRestriction[];
 export interface CreateGlossaryInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
   clientToken?: string | undefined;
@@ -2913,14 +2919,14 @@ export type GlossaryId = string;
 export interface CreateGlossaryOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
 export type GlossaryTermStatus = "ENABLED" | "DISABLED" | (string & {});
-export type LongDescription = string | redacted.Redacted<string>;
+export type LongDescription = redacted.Redacted<string>;
 export interface TermRelations {
   isA?: string[] | undefined;
   classifies?: string[] | undefined;
@@ -2928,10 +2934,10 @@ export interface TermRelations {
 export interface CreateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status?: GlossaryTermStatus | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   clientToken?: string | undefined;
 }
@@ -2939,10 +2945,10 @@ export interface CreateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: GlossaryTermStatus;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -2957,7 +2963,7 @@ export interface CreateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -2976,21 +2982,21 @@ export interface CreateListingChangeSetOutput {
   listingRevision: string;
   status: ListingStatus;
 }
-export type NotebookName = string | redacted.Redacted<string>;
+export type NotebookName = redacted.Redacted<string>;
 export type NotebookType = "DATA" | "SQL" | (string & {});
 export type MetadataKey = string;
-export type MetadataValue = string | redacted.Redacted<string>;
-export type Metadata = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type MetadataValue = redacted.Redacted<string>;
+export type Metadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type ParameterKey = string;
 export type ParameterValue = string;
 export type Parameters = { [key: string]: string | undefined };
 export interface CreateNotebookInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -3017,29 +3023,29 @@ export interface NotebookError {
   message: string;
 }
 export type GitConnectionId = string;
-export type GitRepository = string | redacted.Redacted<string>;
-export type GitBranch = string | redacted.Redacted<string>;
+export type GitRepository = redacted.Redacted<string>;
+export type GitBranch = redacted.Redacted<string>;
 export type CommitHash = string;
 export type FileName = string;
-export type CommitMessage = string | redacted.Redacted<string>;
+export type CommitMessage = redacted.Redacted<string>;
 export interface GitMetadata {
   connectionId: string;
-  repository: string | redacted.Redacted<string>;
-  branch: string | redacted.Redacted<string>;
+  repository: redacted.Redacted<string>;
+  branch: redacted.Redacted<string>;
   commitHash: string;
   fileName?: string | undefined;
   committedAt?: Date | undefined;
-  commitMessage?: string | redacted.Redacted<string> | undefined;
+  commitMessage?: redacted.Redacted<string> | undefined;
 }
 export interface CreateNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -3048,7 +3054,7 @@ export interface CreateNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -3064,7 +3070,7 @@ export interface EnvironmentConfigurationUserParameter {
   environmentId?: string | undefined;
   environmentBlueprintId?: string | undefined;
   environmentResolvedAccount?: EnvironmentResolvedAccount | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
   environmentParameters?: EnvironmentParameter[] | undefined;
 }
 export type EnvironmentConfigurationUserParametersList = EnvironmentConfigurationUserParameter[];
@@ -3087,8 +3093,8 @@ export interface ProjectMembershipAssignment {
 export type ProjectMembershipAssignments = ProjectMembershipAssignment[];
 export interface CreateProjectInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
   domainUnitId?: string | undefined;
@@ -3134,8 +3140,8 @@ export interface EnvironmentDeploymentDetails {
 export interface CreateProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -3157,7 +3163,7 @@ export interface CreateProjectMembershipInput {
   userCreatedDesignationId?: string | undefined;
 }
 export interface CreateProjectMembershipOutput {}
-export type ProjectProfileName = string | redacted.Redacted<string>;
+export type ProjectProfileName = redacted.Redacted<string>;
 export type Status = "ENABLED" | "DISABLED" | (string & {});
 export interface ResourceTagParameter {
   key: string;
@@ -3187,13 +3193,13 @@ export type RegionName = string;
 export type Region =
   | { regionName: string; regionNamePath?: undefined }
   | { regionName?: undefined; regionNamePath: string };
-const Region = /*@__PURE__*/ __L.at(__c267, 0);
+const Region = /*@__PURE__*/ __L.at(__c268, 0);
 export type DeploymentOrder = number;
 export interface EnvironmentConfiguration {
-  name: string | redacted.Redacted<string>;
-  id?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  id?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deploymentMode?: DeploymentMode | undefined;
   configurationParameters?: EnvironmentConfigurationParametersDetails | undefined;
   awsAccount?: AwsAccount | undefined;
@@ -3204,31 +3210,31 @@ export interface EnvironmentConfiguration {
 export type EnvironmentConfigurationsList = EnvironmentConfiguration[];
 export interface CreateProjectProfileInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   domainUnitIdentifier?: string | undefined;
 }
 export interface CreateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
   domainUnitId?: string | undefined;
 }
-export type RuleName = string | redacted.Redacted<string>;
+export type RuleName = redacted.Redacted<string>;
 export interface DomainUnitTarget {
   domainUnitId: string;
   includeChildDomainUnits?: boolean | undefined;
@@ -3277,12 +3283,12 @@ export type RuleDetail =
     };
 export interface CreateRuleInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export type RuleId = string;
@@ -3290,14 +3296,14 @@ export type RuleType = "METADATA_FORM_ENFORCEMENT" | "GLOSSARY_TERM_ENFORCEMENT"
 export type RuleTargetType = "DOMAIN_UNIT" | (string & {});
 export interface CreateRuleOutput {
   identifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
   targetType?: RuleTargetType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   createdBy: string;
 }
@@ -3312,6 +3318,23 @@ export interface AssetTargetNameMap {
   targetName: string;
 }
 export type AssetTargetNames = AssetTargetNameMap[];
+export interface SubscribedProjectInput {
+  identifier?: string | undefined;
+}
+export interface SubscribedUserInput {
+  identifier?: string | undefined;
+}
+export interface SubscribedGroupInput {
+  identifier?: string | undefined;
+}
+export interface SubscribedIamPrincipalInput {
+  identifier?: string | undefined;
+}
+export type SubscribedPrincipalInput =
+  | { project: SubscribedProjectInput; user?: undefined; group?: undefined; iam?: undefined }
+  | { project?: undefined; user: SubscribedUserInput; group?: undefined; iam?: undefined }
+  | { project?: undefined; user?: undefined; group: SubscribedGroupInput; iam?: undefined }
+  | { project?: undefined; user?: undefined; group?: undefined; iam: SubscribedIamPrincipalInput };
 export interface CreateSubscriptionGrantInput {
   domainIdentifier: string;
   environmentIdentifier: string;
@@ -3319,6 +3342,8 @@ export interface CreateSubscriptionGrantInput {
   grantedEntity: GrantedEntityInput;
   assetTargetNames?: AssetTargetNameMap[] | undefined;
   clientToken?: string | undefined;
+  subscribedPrincipal?: SubscribedPrincipalInput | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
 }
 export type SubscriptionGrantId = string;
 export interface ListingRevision {
@@ -3372,25 +3397,10 @@ export interface CreateSubscriptionGrantOutput {
   grantedEntity: GrantedEntity;
   status: SubscriptionGrantOverallStatus;
   assets?: SubscribedAsset[] | undefined;
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
   subscriptionId?: string | undefined;
 }
-export interface SubscribedProjectInput {
-  identifier?: string | undefined;
-}
-export interface SubscribedUserInput {
-  identifier?: string | undefined;
-}
-export interface SubscribedGroupInput {
-  identifier?: string | undefined;
-}
-export interface SubscribedIamPrincipalInput {
-  identifier?: string | undefined;
-}
-export type SubscribedPrincipalInput =
-  | { project: SubscribedProjectInput; user?: undefined; group?: undefined; iam?: undefined }
-  | { project?: undefined; user: SubscribedUserInput; group?: undefined; iam?: undefined }
-  | { project?: undefined; user?: undefined; group: SubscribedGroupInput; iam?: undefined }
-  | { project?: undefined; user?: undefined; group?: undefined; iam: SubscribedIamPrincipalInput };
 export type SubscribedPrincipalInputs = SubscribedPrincipalInput[];
 export interface SubscribedListingInput {
   identifier: string;
@@ -3401,11 +3411,12 @@ export interface CreateSubscriptionRequestInput {
   domainIdentifier: string;
   subscribedPrincipals: SubscribedPrincipalInput[];
   subscribedListings: SubscribedListingInput[];
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   clientToken?: string | undefined;
   metadataForms?: FormInput[] | undefined;
   assetPermissions?: AssetPermission[] | undefined;
   assetScopes?: AcceptedAssetScope[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export interface CreateSubscriptionRequestOutput {
   id: string;
@@ -3415,15 +3426,16 @@ export interface CreateSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type SubscriptionTargetName = string | redacted.Redacted<string>;
+export type SubscriptionTargetName = redacted.Redacted<string>;
 export interface SubscriptionTargetForm {
   formName: string;
   content: string;
@@ -3437,7 +3449,7 @@ export type SubscriptionGrantCreationMode = "AUTOMATIC" | "MANUAL" | (string & {
 export interface CreateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   subscriptionTargetConfig: SubscriptionTargetForm[];
   authorizedPrincipals: string[];
@@ -3453,7 +3465,7 @@ export interface CreateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -3559,8 +3571,8 @@ export interface DeleteDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -3703,6 +3715,8 @@ export interface DeleteSubscriptionGrantOutput {
   grantedEntity: GrantedEntity;
   status: SubscriptionGrantOverallStatus;
   assets?: SubscribedAsset[] | undefined;
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
   subscriptionId?: string | undefined;
 }
 export interface DeleteSubscriptionRequestInput {
@@ -3744,9 +3758,9 @@ export interface GetAccountPoolInput {
 }
 export interface GetAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -3770,12 +3784,12 @@ export interface AssetOwnershipTransfer {
 }
 export interface GetAssetOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -3799,8 +3813,8 @@ export interface GetAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -3817,7 +3831,7 @@ export interface GetAssetTypeOutput {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId: string;
   originDomainId?: string | undefined;
@@ -3834,15 +3848,15 @@ export interface GetConnectionInput {
 }
 export interface ConnectionCredentials {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
 }
 export interface GetConnectionOutput {
   connectionCredentials?: ConnectionCredentials | undefined;
   configurations?: Configuration[] | undefined;
   connectionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -3880,9 +3894,9 @@ export interface GetDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -3899,8 +3913,8 @@ export interface GetDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -3966,7 +3980,7 @@ export interface GetDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -4011,9 +4025,9 @@ export interface GetDomainUnitInput {
 export interface GetDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
@@ -4031,8 +4045,8 @@ export interface GetEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -4046,8 +4060,8 @@ export interface GetEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface GetEnvironmentActionInput {
   domainIdentifier: string;
@@ -4069,7 +4083,7 @@ export interface GetEnvironmentBlueprintInput {
 export interface GetEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -4128,8 +4142,8 @@ export interface GetEnvironmentCredentialsInput {
 }
 export interface GetEnvironmentCredentialsOutput {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
 }
 export interface GetEnvironmentProfileInput {
@@ -4144,8 +4158,8 @@ export interface GetEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -4156,13 +4170,13 @@ export interface GetFormTypeInput {
   revision?: string | undefined;
 }
 export interface Import {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
 }
 export type ImportList = Import[];
 export interface GetFormTypeOutput {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
   model: Model;
   owningProjectId?: string | undefined;
@@ -4171,7 +4185,7 @@ export interface GetFormTypeOutput {
   status?: FormTypeStatus | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   imports?: Import[] | undefined;
 }
 export interface GetGlossaryInput {
@@ -4182,8 +4196,8 @@ export interface GetGlossaryOutput {
   domainId: string;
   id: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
@@ -4199,9 +4213,9 @@ export interface GetGlossaryTermOutput {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status: GlossaryTermStatus;
   createdAt?: Date | undefined;
@@ -4218,7 +4232,7 @@ export interface GetGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -4361,7 +4375,7 @@ export interface GetListingOutput {
   updatedBy?: string | undefined;
   item?: ListingItem | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: ListingStatus | undefined;
 }
 export type MetadataGenerationRunType =
@@ -4413,13 +4427,13 @@ export interface GetNotebookInput {
 }
 export interface GetNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -4428,7 +4442,7 @@ export interface GetNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -4441,9 +4455,9 @@ export interface GetNotebookExportInput {
 }
 export type FileFormat = "PDF" | "IPYNB" | (string & {});
 export type NotebookExportStatus = "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | (string & {});
-export type NotebookS3Uri = string | redacted.Redacted<string>;
+export type NotebookS3Uri = redacted.Redacted<string>;
 export interface S3Destination {
-  uri?: string | redacted.Redacted<string> | undefined;
+  uri?: redacted.Redacted<string> | undefined;
 }
 export type OutputLocation = { s3: S3Destination };
 export interface NotebookExportError {
@@ -4529,7 +4543,7 @@ export interface GetNotebookRunOutput {
   scheduleId?: string | undefined;
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
@@ -4553,8 +4567,8 @@ export interface GetProjectInput {
 export interface GetProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -4575,12 +4589,12 @@ export interface GetProjectProfileInput {
 export interface GetProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -4595,14 +4609,14 @@ export interface GetRuleInput {
 export interface GetRuleOutput {
   identifier: string;
   revision: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
   targetType?: RuleTargetType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
@@ -4624,6 +4638,7 @@ export interface GetSubscriptionOutput {
   subscribedListing: SubscribedListing;
   subscriptionRequestId?: string | undefined;
   retainPermissions?: boolean | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export interface GetSubscriptionGrantInput {
   domainIdentifier: string;
@@ -4641,6 +4656,8 @@ export interface GetSubscriptionGrantOutput {
   grantedEntity: GrantedEntity;
   status: SubscriptionGrantOverallStatus;
   assets?: SubscribedAsset[] | undefined;
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
   subscriptionId?: string | undefined;
 }
 export interface GetSubscriptionRequestDetailsInput {
@@ -4655,13 +4672,14 @@ export interface GetSubscriptionRequestDetailsOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export interface GetSubscriptionTargetInput {
   domainIdentifier: string;
@@ -4674,7 +4692,7 @@ export interface GetSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -4728,7 +4746,7 @@ export type PaginationToken = string;
 export type MaxResults = number;
 export interface ListAccountPoolsInput {
   domainIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   sortBy?: SortFieldAccountPool | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -4737,7 +4755,7 @@ export interface ListAccountPoolsInput {
 export interface AccountPoolSummary {
   domainId?: string | undefined;
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   domainUnitId?: string | undefined;
   createdBy?: string | undefined;
@@ -4769,8 +4787,8 @@ export interface AssetFilterSummary {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   effectiveColumnNames?: string[] | undefined;
   effectiveRowFilter?: string | undefined;
@@ -4873,13 +4891,13 @@ export interface LineageInfo {
   errorMessage?: string | undefined;
 }
 export interface DataSourceRunActivity {
-  database: string | redacted.Redacted<string>;
+  database: redacted.Redacted<string>;
   dataSourceRunId: string;
-  technicalName: string | redacted.Redacted<string>;
+  technicalName: redacted.Redacted<string>;
   dataAssetStatus: DataAssetActivityStatus;
   projectId: string;
   dataAssetId?: string | undefined;
-  technicalDescription?: string | redacted.Redacted<string> | undefined;
+  technicalDescription?: redacted.Redacted<string> | undefined;
   errorMessage?: DataSourceErrorMessage | undefined;
   lineageSummary?: LineageInfo | undefined;
   createdAt: Date;
@@ -4923,7 +4941,7 @@ export interface ListDataSourcesInput {
   connectionIdentifier?: string | undefined;
   type?: string | undefined;
   status?: DataSourceStatus | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -4932,7 +4950,7 @@ export interface DataSourceSummary {
   environmentId?: string | undefined;
   connectionId?: string | undefined;
   dataSourceId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   status: DataSourceStatus;
   enableSetting?: EnableSetting | undefined;
@@ -4943,7 +4961,7 @@ export interface DataSourceSummary {
   lastRunAssetCount?: number | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type DataSourceSummaries = DataSourceSummary[];
 export interface ListDataSourcesOutput {
@@ -4960,7 +4978,7 @@ export interface DesignationSummary {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType?: DesignationType | undefined;
   deletionProtection: boolean;
   createdBy: string;
@@ -4978,12 +4996,12 @@ export interface ListDomainsInput {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type DomainName = string | redacted.Redacted<string>;
-export type DomainDescription = string | redacted.Redacted<string>;
+export type DomainName = redacted.Redacted<string>;
+export type DomainDescription = redacted.Redacted<string>;
 export interface DomainSummary {
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   managedAccountId: string;
   status: DomainStatus;
@@ -5088,7 +5106,7 @@ export interface ListEnvironmentBlueprintsInput {
 export interface EnvironmentBlueprintSummary {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   createdAt?: Date | undefined;
@@ -5106,7 +5124,7 @@ export interface ListEnvironmentProfilesInput {
   awsAccountRegion?: string | undefined;
   environmentBlueprintIdentifier?: string | undefined;
   projectIdentifier?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -5118,8 +5136,8 @@ export interface EnvironmentProfileSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
 }
@@ -5148,15 +5166,15 @@ export interface EnvironmentSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
   provider: string;
   status?: EnvironmentStatus | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export type EnvironmentSummaries = EnvironmentSummary[];
 export interface ListEnvironmentsOutput {
@@ -5330,12 +5348,12 @@ export interface ListNotebooksInput {
 }
 export interface NotebookSummary {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -5378,19 +5396,19 @@ export interface Topic {
   resource: NotificationResource;
   role: NotificationRole;
 }
-export type Title = string | redacted.Redacted<string>;
-export type Message = string | redacted.Redacted<string>;
-export type ActionLink = string | redacted.Redacted<string>;
+export type Title = redacted.Redacted<string>;
+export type Message = redacted.Redacted<string>;
+export type ActionLink = redacted.Redacted<string>;
 export type MetadataMap = { [key: string]: string | undefined };
 export interface NotificationOutput {
   identifier: string;
   domainIdentifier: string;
   type: NotificationType;
   topic: Topic;
-  title: string | redacted.Redacted<string>;
-  message: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   status?: TaskStatus | undefined;
-  actionLink: string | redacted.Redacted<string>;
+  actionLink: redacted.Redacted<string>;
   creationTimestamp: Date;
   lastUpdatedTimestamp: Date;
   metadata?: { [key: string]: string | undefined } | undefined;
@@ -5450,7 +5468,7 @@ export interface ListProjectMembershipsOutput {
 }
 export interface ListProjectProfilesInput {
   domainIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   sortBy?: SortFieldProject | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -5459,8 +5477,8 @@ export interface ListProjectProfilesInput {
 export interface ProjectProfileSummary {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -5476,7 +5494,7 @@ export interface ListProjectsInput {
   domainIdentifier: string;
   userIdentifier?: string | undefined;
   groupIdentifier?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   projectCategory?: string | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
@@ -5484,8 +5502,8 @@ export interface ListProjectsInput {
 export interface ProjectSummary {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -5518,7 +5536,7 @@ export interface RuleSummary {
   identifier?: string | undefined;
   revision?: string | undefined;
   ruleType?: RuleType | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   targetType?: RuleTargetType | undefined;
   target?: RuleTarget | undefined;
   action?: RuleAction | undefined;
@@ -5541,6 +5559,7 @@ export interface ListSubscriptionGrantsInput {
   owningIamPrincipalArn?: string | undefined;
   owningUserId?: string | undefined;
   owningGroupId?: string | undefined;
+  requesterId?: string | undefined;
   sortBy?: SortKey | undefined;
   sortOrder?: SortOrder | undefined;
   maxResults?: number | undefined;
@@ -5558,6 +5577,8 @@ export interface SubscriptionGrantSummary {
   grantedEntity: GrantedEntity;
   status: SubscriptionGrantOverallStatus;
   assets?: SubscribedAsset[] | undefined;
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
   subscriptionId?: string | undefined;
 }
 export type SubscriptionGrants = SubscriptionGrantSummary[];
@@ -5574,6 +5595,7 @@ export interface ListSubscriptionRequestsInput {
   approverProjectId?: string | undefined;
   owningUserId?: string | undefined;
   owningGroupId?: string | undefined;
+  requesterId?: string | undefined;
   sortBy?: SortKey | undefined;
   sortOrder?: SortOrder | undefined;
   maxResults?: number | undefined;
@@ -5581,7 +5603,7 @@ export interface ListSubscriptionRequestsInput {
 }
 export interface MetadataFormSummary {
   formName?: string | undefined;
-  typeName: string | redacted.Redacted<string>;
+  typeName: redacted.Redacted<string>;
   typeRevision: string;
 }
 export type MetadataFormsSummary = MetadataFormSummary[];
@@ -5593,13 +5615,14 @@ export interface SubscriptionRequestSummary {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataFormsSummary?: MetadataFormSummary[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export type SubscriptionRequests = SubscriptionRequestSummary[];
 export interface ListSubscriptionRequestsOutput {
@@ -5616,6 +5639,7 @@ export interface ListSubscriptionsInput {
   owningUserId?: string | undefined;
   owningGroupId?: string | undefined;
   approverProjectId?: string | undefined;
+  requesterId?: string | undefined;
   sortBy?: SortKey | undefined;
   sortOrder?: SortOrder | undefined;
   maxResults?: number | undefined;
@@ -5633,6 +5657,7 @@ export interface SubscriptionSummary {
   subscribedListing: SubscribedListing;
   subscriptionRequestId?: string | undefined;
   retainPermissions?: boolean | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export type Subscriptions = SubscriptionSummary[];
 export interface ListSubscriptionsOutput {
@@ -5653,7 +5678,7 @@ export interface SubscriptionTargetSummary {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -5859,7 +5884,7 @@ export interface RejectPredictionsOutput {
 export interface RejectSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
 }
 export interface RejectSubscriptionRequestOutput {
   id: string;
@@ -5869,13 +5894,14 @@ export interface RejectSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export interface RemoveEntityOwnerInput {
   domainIdentifier: string;
@@ -5912,6 +5938,7 @@ export interface RevokeSubscriptionOutput {
   subscribedListing: SubscribedListing;
   subscriptionRequestId?: string | undefined;
   retainPermissions?: boolean | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export type InventorySearchScope =
   | "ASSET"
@@ -5965,9 +5992,9 @@ export interface GlossaryItemAdditionalAttributes {
 export interface GlossaryItem {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
   createdAt?: Date | undefined;
@@ -5983,10 +6010,10 @@ export interface GlossaryTermItem {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  shortDescription?: redacted.Redacted<string> | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status: GlossaryTermStatus;
   createdAt?: Date | undefined;
@@ -6004,11 +6031,11 @@ export interface AssetItemAdditionalAttributes {
 export interface AssetItem {
   domainId: string;
   identifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -6024,9 +6051,9 @@ export interface DataProductItemAdditionalAttributes {
 export interface DataProductResultItem {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
@@ -6070,11 +6097,11 @@ export type GroupSearchType =
   | "DATAZONE_SSO_GROUP"
   | "IAM_ROLE_SESSION_GROUP"
   | (string & {});
-export type GroupSearchText = string | redacted.Redacted<string>;
+export type GroupSearchText = redacted.Redacted<string>;
 export interface SearchGroupProfilesInput {
   domainIdentifier: string;
   groupType: GroupSearchType;
-  searchText?: string | redacted.Redacted<string> | undefined;
+  searchText?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
@@ -6082,7 +6109,7 @@ export interface GroupProfileSummary {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -6116,11 +6143,11 @@ export interface AssetListingItemAdditionalAttributes {
 export interface AssetListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
   entityType?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   listingCreatedBy?: string | undefined;
   listingUpdatedBy?: string | undefined;
@@ -6142,10 +6169,10 @@ export type ListingSummaryItems = ListingSummaryItem[];
 export interface DataProductListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   listingCreatedBy?: string | undefined;
   listingUpdatedBy?: string | undefined;
@@ -6194,7 +6221,7 @@ export interface AssetTypeItem {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId: string;
   originDomainId?: string | undefined;
@@ -6206,7 +6233,7 @@ export interface AssetTypeItem {
 }
 export interface FormTypeData {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
   model?: Model | undefined;
   status?: FormTypeStatus | undefined;
@@ -6215,7 +6242,7 @@ export interface FormTypeData {
   originProjectId?: string | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   imports?: Import[] | undefined;
 }
 export interface LineageNodeTypeItem {
@@ -6249,11 +6276,11 @@ export type UserSearchType =
   | "DATAZONE_SSO_USER"
   | "DATAZONE_IAM_USER"
   | (string & {});
-export type UserSearchText = string | redacted.Redacted<string>;
+export type UserSearchText = redacted.Redacted<string>;
 export interface SearchUserProfilesInput {
   domainIdentifier: string;
   userType: UserSearchType;
-  searchText?: string | redacted.Redacted<string> | undefined;
+  searchText?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
@@ -6324,26 +6351,26 @@ export interface StartNotebookExportOutput {
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
 }
-export type S3SourceLocation = string | redacted.Redacted<string>;
-export type S3BucketName = string | redacted.Redacted<string>;
-export type S3ObjectKey = string | redacted.Redacted<string>;
+export type S3SourceLocation = redacted.Redacted<string>;
+export type S3BucketName = redacted.Redacted<string>;
+export type S3ObjectKey = redacted.Redacted<string>;
 export interface S3File {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export type S3FileList = S3File[];
 export interface S3FilesLocation {
-  bucket: string | redacted.Redacted<string>;
+  bucket: redacted.Redacted<string>;
   fileList: S3File[];
 }
 export type SourceLocation =
-  | { s3: string | redacted.Redacted<string>; s3Files?: undefined }
+  | { s3: redacted.Redacted<string>; s3Files?: undefined }
   | { s3?: undefined; s3Files: S3FilesLocation };
 export interface StartNotebookImportInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
   sourceLocation: SourceLocation;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   clientToken?: string | undefined;
 }
@@ -6352,8 +6379,8 @@ export interface StartNotebookImportOutput {
   status?: NotebookStatus | undefined;
   domainId?: string | undefined;
   owningProjectId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   sourceLocation?: SourceLocation | undefined;
   createdAt?: Date | undefined;
@@ -6369,7 +6396,7 @@ export interface StartNotebookRunInput {
   timeoutConfiguration?: TimeoutConfig | undefined;
   notificationConfiguration?: NotificationConfig | undefined;
   triggerSource?: TriggerSource | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -6381,7 +6408,7 @@ export interface StartNotebookRunOutput {
   scheduleId?: string | undefined;
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
@@ -6404,8 +6431,8 @@ export interface StartNotebookSyncInput {
   sourceLocation: SourceLocation;
   gitMetadata?: GitMetadata | undefined;
   notebookId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface StartNotebookSyncOutput {
@@ -6415,8 +6442,8 @@ export interface StartNotebookSyncOutput {
   owningProjectId?: string | undefined;
   sourceLocation?: SourceLocation | undefined;
   gitMetadata?: GitMetadata | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
 }
@@ -6445,16 +6472,16 @@ export interface UntagResourceResponse {}
 export interface UpdateAccountPoolInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource?: AccountSource | undefined;
 }
 export interface UpdateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -6468,15 +6495,15 @@ export interface UpdateAssetFilterInput {
   assetIdentifier: string;
   identifier: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   configuration?: AssetFilterConfiguration | undefined;
 }
 export interface UpdateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -6746,14 +6773,14 @@ export interface UpdateConnectionInput {
   configurations?: Configuration[] | undefined;
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   awsLocation?: AwsLocation | undefined;
   props?: ConnectionPropertiesPatch | undefined;
 }
 export interface UpdateConnectionOutput {
   configurations?: Configuration[] | undefined;
   connectionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -6767,8 +6794,8 @@ export interface UpdateConnectionOutput {
 export interface UpdateDataSourceInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   enableSetting?: EnableSetting | undefined;
   publishOnImport?: boolean | undefined;
   assetFormsInput?: FormInput[] | undefined;
@@ -6781,8 +6808,8 @@ export interface UpdateDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -6806,7 +6833,7 @@ export interface UpdateDesignationInput {
   domainIdentifier: string;
   identifier: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   policy?: string | undefined;
   deletionProtection?: boolean | undefined;
 }
@@ -6814,7 +6841,7 @@ export interface UpdateDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -6844,15 +6871,15 @@ export interface UpdateDomainOutput {
 export interface UpdateDomainUnitInput {
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owners: DomainUnitOwnerProperties[];
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   parentDomainUnitId?: string | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
@@ -6867,7 +6894,7 @@ export interface UpdateEnvironmentInput {
   glossaryTerms?: string[] | undefined;
   blueprintVersion?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateEnvironmentOutput {
   projectId: string;
@@ -6876,8 +6903,8 @@ export interface UpdateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -6891,8 +6918,8 @@ export interface UpdateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateEnvironmentActionInput {
   domainIdentifier: string;
@@ -6921,7 +6948,7 @@ export interface UpdateEnvironmentBlueprintInput {
 export interface UpdateEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -6934,7 +6961,7 @@ export interface UpdateEnvironmentBlueprintOutput {
 export interface UpdateEnvironmentProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
   awsAccountId?: string | undefined;
@@ -6948,8 +6975,8 @@ export interface UpdateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -6957,17 +6984,17 @@ export interface UpdateEnvironmentProfileOutput {
 export interface UpdateGlossaryInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateGlossaryOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -6975,9 +7002,9 @@ export interface UpdateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier?: string | undefined;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status?: GlossaryTermStatus | undefined;
 }
@@ -6985,10 +7012,10 @@ export interface UpdateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: GlossaryTermStatus;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -7001,32 +7028,32 @@ export interface UpdateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
 export interface UpdateNotebookInput {
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: NotebookStatus | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   cellOrder?: CellInformation[] | undefined;
   type?: NotebookType | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -7035,7 +7062,7 @@ export interface UpdateNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -7045,8 +7072,8 @@ export type ProjectProfileAction = "DISASSOCIATE" | (string & {});
 export interface UpdateProjectInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
   domainUnitId?: string | undefined;
@@ -7058,8 +7085,8 @@ export interface UpdateProjectInput {
 export interface UpdateProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -7076,24 +7103,24 @@ export interface UpdateProjectOutput {
 export interface UpdateProjectProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   domainUnitIdentifier?: string | undefined;
 }
 export interface UpdateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -7110,8 +7137,8 @@ export interface UpdateRootDomainUnitOwnerOutput {}
 export interface UpdateRuleInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   scope?: RuleScope | undefined;
   detail?: RuleDetail | undefined;
   includeChildDomainUnits?: boolean | undefined;
@@ -7119,13 +7146,13 @@ export interface UpdateRuleInput {
 export interface UpdateRuleOutput {
   identifier: string;
   revision: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
@@ -7151,12 +7178,14 @@ export interface UpdateSubscriptionGrantStatusOutput {
   grantedEntity: GrantedEntity;
   status: SubscriptionGrantOverallStatus;
   assets?: SubscribedAsset[] | undefined;
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+  subscribedLocation?: SubscribedLocation | undefined;
   subscriptionId?: string | undefined;
 }
 export interface UpdateSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
 }
 export interface UpdateSubscriptionRequestOutput {
   id: string;
@@ -7166,19 +7195,20 @@ export interface UpdateSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 export interface UpdateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   authorizedPrincipals?: string[] | undefined;
   applicableAssetTypes?: string[] | undefined;
   subscriptionTargetConfig?: SubscriptionTargetForm[] | undefined;
@@ -7192,7 +7222,7 @@ export interface UpdateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -7237,8 +7267,8 @@ export const acceptPredictions: API.OperationMethod<
   AcceptPredictionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8514, __c266, 2) as any as S.Schema<AcceptPredictionsInput>,
-  output: __S(8515, __c266, 3) as any as S.Schema<AcceptPredictionsOutput>,
+  input: __S(8546, __c267, 2) as any as S.Schema<AcceptPredictionsInput>,
+  output: __S(8547, __c267, 3) as any as S.Schema<AcceptPredictionsOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8748,7 +8778,7 @@ export const createSubscriptionGrant: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6756, __c211, 4) as any as S.Schema<CreateSubscriptionGrantInput>,
-  output: __S(6789, __c212, 5) as any as S.Schema<CreateSubscriptionGrantOutput>,
+  output: __S(6821, __c213, 5) as any as S.Schema<CreateSubscriptionGrantOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8786,7 +8816,7 @@ export const createSubscriptionRequest: API.OperationMethod<
   CreateSubscriptionRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6821, __c213, 5) as any as S.Schema<CreateSubscriptionRequestInput>,
+  input: __S(6851, __c214, 3) as any as S.Schema<CreateSubscriptionRequestInput>,
   output: __S(320, __c10, 0) as any as S.Schema<CreateSubscriptionRequestOutput>,
   errors: [
     ConflictException,
@@ -8825,8 +8855,8 @@ export const createSubscriptionTarget: API.OperationMethod<
   CreateSubscriptionTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<CreateSubscriptionTargetInput>,
-  output: __S(6882, __c215, 2) as any as S.Schema<CreateSubscriptionTargetOutput>,
+  input: __S(6880, __c215, 0) as any as S.Schema<CreateSubscriptionTargetInput>,
+  output: __S(6914, __c216, 2) as any as S.Schema<CreateSubscriptionTargetOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8862,8 +8892,8 @@ export const createUserProfile: API.OperationMethod<
   CreateUserProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<CreateUserProfileInput>,
-  output: __S(6944, __c217, 0) as any as S.Schema<CreateUserProfileOutput>,
+  input: __S(6944, __c217, 0) as any as S.Schema<CreateUserProfileInput>,
+  output: __S(6976, __c218, 0) as any as S.Schema<CreateUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -8894,7 +8924,7 @@ export const deleteAccountPool: API.OperationMethod<
   DeleteAccountPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<DeleteAccountPoolInput>,
+  input: __S(7008, __c219, 0) as any as S.Schema<DeleteAccountPoolInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAccountPoolOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -8937,7 +8967,7 @@ export const deleteAsset: API.OperationMethod<
   DeleteAssetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<DeleteAssetInput>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteAssetInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetOutput>,
   errors: [
     ConflictException,
@@ -8983,7 +9013,7 @@ export const deleteAssetFilter: API.OperationMethod<
   DeleteAssetFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DeleteAssetFilterInput>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteAssetFilterInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetFilterResponse>,
   errors: [
     ConflictException,
@@ -9031,7 +9061,7 @@ export const deleteAssetType: API.OperationMethod<
   DeleteAssetTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DeleteAssetTypeInput>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteAssetTypeInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetTypeOutput>,
   errors: [
     ConflictException,
@@ -9068,8 +9098,8 @@ export const deleteConnection: API.OperationMethod<
   DeleteConnectionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DeleteConnectionInput>,
-  output: __S(7105, __c222, 1) as any as S.Schema<DeleteConnectionOutput>,
+  input: __S(7136, __c223, 0) as any as S.Schema<DeleteConnectionInput>,
+  output: __S(7137, __c223, 1) as any as S.Schema<DeleteConnectionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -9105,7 +9135,7 @@ export const deleteDataExportConfiguration: API.OperationMethod<
   DeleteDataExportConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<DeleteDataExportConfigurationInput>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteDataExportConfigurationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDataExportConfigurationOutput>,
   errors: [
     ConflictException,
@@ -9151,7 +9181,7 @@ export const deleteDataProduct: API.OperationMethod<
   DeleteDataProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<DeleteDataProductInput>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DeleteDataProductInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDataProductOutput>,
   errors: [
     ConflictException,
@@ -9190,8 +9220,8 @@ export const deleteDataSource: API.OperationMethod<
   DeleteDataSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<DeleteDataSourceInput>,
-  output: __S(7201, __c225, 1) as any as S.Schema<DeleteDataSourceOutput>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeleteDataSourceInput>,
+  output: __S(7233, __c226, 1) as any as S.Schema<DeleteDataSourceOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9229,7 +9259,7 @@ export const deleteDesignation: API.OperationMethod<
   DeleteDesignationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<DeleteDesignationInput>,
+  input: __S(7296, __c228, 0) as any as S.Schema<DeleteDesignationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDesignationOutput>,
   errors: [
     ConflictException,
@@ -9267,8 +9297,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<DeleteDomainInput>,
-  output: __S(7297, __c228, 1) as any as S.Schema<DeleteDomainOutput>,
+  input: __S(7328, __c229, 0) as any as S.Schema<DeleteDomainInput>,
+  output: __S(7329, __c229, 1) as any as S.Schema<DeleteDomainOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9305,7 +9335,7 @@ export const deleteDomainUnit: API.OperationMethod<
   DeleteDomainUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<DeleteDomainUnitInput>,
+  input: __S(7360, __c230, 0) as any as S.Schema<DeleteDomainUnitInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDomainUnitOutput>,
   errors: [
     ConflictException,
@@ -9342,7 +9372,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<DeleteEnvironmentInput>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DeleteEnvironmentInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9375,7 +9405,7 @@ export const deleteEnvironmentAction: API.OperationMethod<
   DeleteEnvironmentActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<DeleteEnvironmentActionInput>,
+  input: __S(7424, __c232, 0) as any as S.Schema<DeleteEnvironmentActionInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentActionResponse>,
   errors: [
     ConflictException,
@@ -9413,7 +9443,7 @@ export const deleteEnvironmentBlueprint: API.OperationMethod<
   DeleteEnvironmentBlueprintError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<DeleteEnvironmentBlueprintInput>,
+  input: __S(7456, __c233, 0) as any as S.Schema<DeleteEnvironmentBlueprintInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentBlueprintResponse>,
   errors: [
     ConflictException,
@@ -9451,7 +9481,7 @@ export const deleteEnvironmentBlueprintConfiguration: API.OperationMethod<
   DeleteEnvironmentBlueprintConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationInput>,
+  input: __S(7488, __c234, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationOutput>,
   errors: [
     InternalServerException,
@@ -9488,7 +9518,7 @@ export const deleteEnvironmentProfile: API.OperationMethod<
   DeleteEnvironmentProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<DeleteEnvironmentProfileInput>,
+  input: __S(7520, __c235, 0) as any as S.Schema<DeleteEnvironmentProfileInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentProfileResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9533,7 +9563,7 @@ export const deleteFormType: API.OperationMethod<
   DeleteFormTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<DeleteFormTypeInput>,
+  input: __S(7552, __c236, 0) as any as S.Schema<DeleteFormTypeInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteFormTypeOutput>,
   errors: [
     ConflictException,
@@ -9583,7 +9613,7 @@ export const deleteGlossary: API.OperationMethod<
   DeleteGlossaryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<DeleteGlossaryInput>,
+  input: __S(7584, __c237, 0) as any as S.Schema<DeleteGlossaryInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteGlossaryOutput>,
   errors: [
     ConflictException,
@@ -9631,7 +9661,7 @@ export const deleteGlossaryTerm: API.OperationMethod<
   DeleteGlossaryTermError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<DeleteGlossaryTermInput>,
+  input: __S(7616, __c238, 0) as any as S.Schema<DeleteGlossaryTermInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteGlossaryTermOutput>,
   errors: [
     ConflictException,
@@ -9668,8 +9698,8 @@ export const deleteLineageEvent: API.OperationMethod<
   DeleteLineageEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<DeleteLineageEventInput>,
-  output: __S(7617, __c238, 1) as any as S.Schema<DeleteLineageEventOutput>,
+  input: __S(7648, __c239, 0) as any as S.Schema<DeleteLineageEventInput>,
+  output: __S(7649, __c239, 1) as any as S.Schema<DeleteLineageEventOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -9701,7 +9731,7 @@ export const deleteListing: API.OperationMethod<
   DeleteListingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<DeleteListingInput>,
+  input: __S(7680, __c240, 0) as any as S.Schema<DeleteListingInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteListingOutput>,
   errors: [
     ConflictException,
@@ -9738,7 +9768,7 @@ export const deleteNotebook: API.OperationMethod<
   DeleteNotebookError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<DeleteNotebookInput>,
+  input: __S(7712, __c241, 0) as any as S.Schema<DeleteNotebookInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteNotebookOutput>,
   errors: [ConflictException, InternalServerException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9770,7 +9800,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<DeleteProjectInput>,
+  input: __S(7744, __c242, 0) as any as S.Schema<DeleteProjectInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9803,7 +9833,7 @@ export const deleteProjectMembership: API.OperationMethod<
   DeleteProjectMembershipError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<DeleteProjectMembershipInput>,
+  input: __S(7776, __c243, 0) as any as S.Schema<DeleteProjectMembershipInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectMembershipOutput>,
   errors: [
     InternalServerException,
@@ -9840,7 +9870,7 @@ export const deleteProjectProfile: API.OperationMethod<
   DeleteProjectProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<DeleteProjectProfileInput>,
+  input: __S(7808, __c244, 0) as any as S.Schema<DeleteProjectProfileInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9873,7 +9903,7 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<DeleteRuleInput>,
+  input: __S(7840, __c245, 0) as any as S.Schema<DeleteRuleInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteRuleOutput>,
   errors: [
     ConflictException,
@@ -9911,8 +9941,8 @@ export const deleteSubscriptionGrant: API.OperationMethod<
   DeleteSubscriptionGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<DeleteSubscriptionGrantInput>,
-  output: __S(6789, __c212, 5) as any as S.Schema<DeleteSubscriptionGrantOutput>,
+  input: __S(7872, __c246, 0) as any as S.Schema<DeleteSubscriptionGrantInput>,
+  output: __S(6821, __c213, 5) as any as S.Schema<DeleteSubscriptionGrantOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9949,7 +9979,7 @@ export const deleteSubscriptionRequest: API.OperationMethod<
   DeleteSubscriptionRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<DeleteSubscriptionRequestInput>,
+  input: __S(7904, __c247, 0) as any as S.Schema<DeleteSubscriptionRequestInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteSubscriptionRequestResponse>,
   errors: [
     ConflictException,
@@ -9987,7 +10017,7 @@ export const deleteSubscriptionTarget: API.OperationMethod<
   DeleteSubscriptionTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<DeleteSubscriptionTargetInput>,
+  input: __S(7936, __c248, 0) as any as S.Schema<DeleteSubscriptionTargetInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteSubscriptionTargetResponse>,
   errors: [
     ConflictException,
@@ -10024,7 +10054,7 @@ export const deleteTimeSeriesDataPoints: API.OperationMethod<
   DeleteTimeSeriesDataPointsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<DeleteTimeSeriesDataPointsInput>,
+  input: __S(7968, __c249, 0) as any as S.Schema<DeleteTimeSeriesDataPointsInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteTimeSeriesDataPointsOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10057,7 +10087,7 @@ export const disassociateEnvironmentRole: API.OperationMethod<
   DisassociateEnvironmentRoleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<DisassociateEnvironmentRoleInput>,
+  input: __S(8000, __c250, 0) as any as S.Schema<DisassociateEnvironmentRoleInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DisassociateEnvironmentRoleOutput>,
   errors: [
     ConflictException,
@@ -10095,7 +10125,7 @@ export const disassociateGovernedTerms: API.OperationMethod<
   DisassociateGovernedTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<DisassociateGovernedTermsInput>,
+  input: __S(8032, __c251, 0) as any as S.Schema<DisassociateGovernedTermsInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DisassociateGovernedTermsOutput>,
   errors: [
     ConflictException,
@@ -10132,7 +10162,7 @@ export const getAccountPool: API.OperationMethod<
   GetAccountPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetAccountPoolInput>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetAccountPoolInput>,
   output: __S(4066, __c127, 2) as any as S.Schema<GetAccountPoolOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10174,8 +10204,8 @@ export const getAsset: API.OperationMethod<
   GetAssetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GetAssetInput>,
-  output: __S(8065, __c252, 1) as any as S.Schema<GetAssetOutput>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetAssetInput>,
+  output: __S(8097, __c253, 1) as any as S.Schema<GetAssetOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10214,7 +10244,7 @@ export const getAssetFilter: API.OperationMethod<
   GetAssetFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<GetAssetFilterInput>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetAssetFilterInput>,
   output: __S(4745, __c148, 9) as any as S.Schema<GetAssetFilterOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10256,8 +10286,8 @@ export const getAssetType: API.OperationMethod<
   GetAssetTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetAssetTypeInput>,
-  output: __S(8192, __c256, 0) as any as S.Schema<GetAssetTypeOutput>,
+  input: __S(8192, __c256, 0) as any as S.Schema<GetAssetTypeInput>,
+  output: __S(8224, __c257, 0) as any as S.Schema<GetAssetTypeOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10288,8 +10318,8 @@ export const getConnection: API.OperationMethod<
   GetConnectionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<GetConnectionInput>,
-  output: __S(8225, __c257, 1) as any as S.Schema<GetConnectionOutput>,
+  input: __S(8256, __c258, 0) as any as S.Schema<GetConnectionInput>,
+  output: __S(8257, __c258, 1) as any as S.Schema<GetConnectionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10320,8 +10350,8 @@ export const getDataExportConfiguration: API.OperationMethod<
   GetDataExportConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetDataExportConfigurationInput>,
-  output: __S(8289, __c259, 1) as any as S.Schema<GetDataExportConfigurationOutput>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetDataExportConfigurationInput>,
+  output: __S(8321, __c260, 1) as any as S.Schema<GetDataExportConfigurationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10360,7 +10390,7 @@ export const getDataProduct: API.OperationMethod<
   GetDataProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<GetDataProductInput>,
+  input: __S(8384, __c262, 0) as any as S.Schema<GetDataProductInput>,
   output: __S(5090, __c159, 2) as any as S.Schema<GetDataProductOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10394,8 +10424,8 @@ export const getDataSource: API.OperationMethod<
   GetDataSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetDataSourceInput>,
-  output: __S(8385, __c262, 1) as any as S.Schema<GetDataSourceOutput>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetDataSourceInput>,
+  output: __S(8417, __c263, 1) as any as S.Schema<GetDataSourceOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -10434,8 +10464,8 @@ export const getDataSourceRun: API.OperationMethod<
   GetDataSourceRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<GetDataSourceRunInput>,
-  output: __S(8417, __c263, 1) as any as S.Schema<GetDataSourceRunOutput>,
+  input: __S(8448, __c264, 0) as any as S.Schema<GetDataSourceRunInput>,
+  output: __S(8449, __c264, 1) as any as S.Schema<GetDataSourceRunOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -10472,7 +10502,7 @@ export const getDesignation: API.OperationMethod<
   GetDesignationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<GetDesignationInput>,
+  input: __S(8640, __c270, 0) as any as S.Schema<GetDesignationInput>,
   output: __S(5376, __c168, 0) as any as S.Schema<GetDesignationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10505,8 +10535,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetDomainInput>,
-  output: __S(8644, __c270, 4) as any as S.Schema<GetDomainOutput>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetDomainInput>,
+  output: __S(8676, __c271, 4) as any as S.Schema<GetDomainOutput>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -10542,8 +10572,8 @@ export const getDomainUnit: API.OperationMethod<
   GetDomainUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<GetDomainUnitInput>,
-  output: __S(8673, __c271, 1) as any as S.Schema<GetDomainUnitOutput>,
+  input: __S(8704, __c272, 0) as any as S.Schema<GetDomainUnitInput>,
+  output: __S(8705, __c272, 1) as any as S.Schema<GetDomainUnitOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10574,7 +10604,7 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<GetEnvironmentInput>,
+  input: __S(8736, __c273, 0) as any as S.Schema<GetEnvironmentInput>,
   output: __S(5735, __c179, 7) as any as S.Schema<GetEnvironmentOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10606,7 +10636,7 @@ export const getEnvironmentAction: API.OperationMethod<
   GetEnvironmentActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<GetEnvironmentActionInput>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetEnvironmentActionInput>,
   output: __S(5794, __c181, 2) as any as S.Schema<GetEnvironmentActionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10638,7 +10668,7 @@ export const getEnvironmentBlueprint: API.OperationMethod<
   GetEnvironmentBlueprintError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<GetEnvironmentBlueprintInput>,
+  input: __S(8800, __c275, 0) as any as S.Schema<GetEnvironmentBlueprintInput>,
   output: __S(5856, __c183, 0) as any as S.Schema<GetEnvironmentBlueprintOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10670,8 +10700,8 @@ export const getEnvironmentBlueprintConfiguration: API.OperationMethod<
   GetEnvironmentBlueprintConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<GetEnvironmentBlueprintConfigurationInput>,
-  output: __S(8838, __c276, 6) as any as S.Schema<GetEnvironmentBlueprintConfigurationOutput>,
+  input: __S(8832, __c276, 0) as any as S.Schema<GetEnvironmentBlueprintConfigurationInput>,
+  output: __S(8870, __c277, 6) as any as S.Schema<GetEnvironmentBlueprintConfigurationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10702,8 +10732,8 @@ export const getEnvironmentCredentials: API.OperationMethod<
   GetEnvironmentCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<GetEnvironmentCredentialsInput>,
-  output: __S(8256, __c258, 0) as any as S.Schema<GetEnvironmentCredentialsOutput>,
+  input: __S(8896, __c278, 0) as any as S.Schema<GetEnvironmentCredentialsInput>,
+  output: __S(8288, __c259, 0) as any as S.Schema<GetEnvironmentCredentialsOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10734,7 +10764,7 @@ export const getEnvironmentProfile: API.OperationMethod<
   GetEnvironmentProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<GetEnvironmentProfileInput>,
+  input: __S(8928, __c279, 0) as any as S.Schema<GetEnvironmentProfileInput>,
   output: __S(5920, __c185, 0) as any as S.Schema<GetEnvironmentProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10782,8 +10812,8 @@ export const getFormType: API.OperationMethod<
   GetFormTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<GetFormTypeInput>,
-  output: __S(8929, __c279, 1) as any as S.Schema<GetFormTypeOutput>,
+  input: __S(8960, __c280, 0) as any as S.Schema<GetFormTypeInput>,
+  output: __S(8961, __c280, 1) as any as S.Schema<GetFormTypeOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11355,7 +11385,7 @@ export const getSubscriptionGrant: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetSubscriptionGrantInput>,
-  output: __S(6789, __c212, 5) as any as S.Schema<GetSubscriptionGrantOutput>,
+  output: __S(6821, __c213, 5) as any as S.Schema<GetSubscriptionGrantOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11419,7 +11449,7 @@ export const getSubscriptionTarget: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GetSubscriptionTargetInput>,
-  output: __S(6882, __c215, 2) as any as S.Schema<GetSubscriptionTargetOutput>,
+  output: __S(6914, __c216, 2) as any as S.Schema<GetSubscriptionTargetOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11483,7 +11513,7 @@ export const getUserProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetUserProfileInput>,
-  output: __S(6944, __c217, 0) as any as S.Schema<GetUserProfileOutput>,
+  output: __S(6976, __c218, 0) as any as S.Schema<GetUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -13096,7 +13126,7 @@ export const putEnvironmentBlueprintConfiguration: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2818, __c88, 2) as any as S.Schema<PutEnvironmentBlueprintConfigurationInput>,
-  output: __S(8838, __c276, 6) as any as S.Schema<PutEnvironmentBlueprintConfigurationOutput>,
+  output: __S(8870, __c277, 6) as any as S.Schema<PutEnvironmentBlueprintConfigurationOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14750,7 +14780,7 @@ export const updateSubscriptionGrantStatus: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<UpdateSubscriptionGrantStatusInput>,
-  output: __S(6789, __c212, 5) as any as S.Schema<UpdateSubscriptionGrantStatusOutput>,
+  output: __S(6821, __c213, 5) as any as S.Schema<UpdateSubscriptionGrantStatusOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14826,7 +14856,7 @@ export const updateSubscriptionTarget: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4640, __c145, 0) as any as S.Schema<UpdateSubscriptionTargetInput>,
-  output: __S(6882, __c215, 2) as any as S.Schema<UpdateSubscriptionTargetOutput>,
+  output: __S(6914, __c216, 2) as any as S.Schema<UpdateSubscriptionTargetOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14863,7 +14893,7 @@ export const updateUserProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4672, __c146, 0) as any as S.Schema<UpdateUserProfileInput>,
-  output: __S(6944, __c217, 0) as any as S.Schema<UpdateUserProfileOutput>,
+  output: __S(6976, __c218, 0) as any as S.Schema<UpdateUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -14934,108 +14964,6 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(96, __c3, 0) })]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          assetId: S.String,
-          filterIds: __S(32, __c1, 0),
-          status: S.String,
-          scopeName: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssetScope" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(SensitiveString),
-          shortDescription: S.optional(SensitiveString),
-        }),
-      ).annotate({ identifier: "DetailedGlossaryTerm" });
-    case 1:
-      return S.Array(__S(160, __c5, 0));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), name: S.optional(SensitiveString) }),
-      ).annotate({ identifier: "SubscribedProject" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), details: S.optional(__S(226, __c7, 2)) }),
-      ).annotate({ identifier: "SubscribedUser" });
-    case 2:
-      return S.suspend(() => S.Struct({ principalArn: S.optional(S.String) })).annotate({
-        identifier: "SubscribedIamPrincipal",
-      });
-    case 3:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ project: __S(192, __c6, 0) }),
-        /*@__PURE__*/ S.Struct({ user: __S(193, __c6, 1) }),
-        /*@__PURE__*/ S.Struct({ group: __S(192, __c6, 0) }),
-        /*@__PURE__*/ S.Struct({ iam: __S(194, __c6, 2) }),
-      ]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          entityId: S.optional(S.String),
-          entityRevision: S.optional(S.String),
-          entityType: S.optional(S.String),
-          forms: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
-          assetScope: S.optional(__S(129, __c4, 1)),
-          permissions: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "SubscribedAssetListing" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          entityId: S.optional(S.String),
-          entityRevision: S.optional(S.String),
-          entityType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AssetInDataProductListingItem" });
-    case 6:
-      return S.Array(__S(197, __c6, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          entityId: S.optional(S.String),
-          entityRevision: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          assetListings: S.optional(__S(198, __c6, 6)),
-        }),
-      ).annotate({ identifier: "SubscribedProductListing" });
-    case 8:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ assetListing: __S(196, __c6, 4) }),
-        /*@__PURE__*/ S.Struct({ productListing: __S(199, __c6, 7) }),
-      ]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          revision: S.optional(S.String),
-          name: S.String,
-          description: SensitiveString,
-          item: __S(200, __c6, 8),
-          ownerProjectId: S.String,
-          ownerProjectName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubscribedListing" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           arn: S.optional(S.String),
@@ -15054,9 +14982,115 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SsoUserProfileDetails" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ iam: __S(224, __c7, 0) }),
-        /*@__PURE__*/ S.Struct({ sso: __S(225, __c7, 1) }),
+        /*@__PURE__*/ S.Struct({ iam: __S(128, __c4, 0) }),
+        /*@__PURE__*/ S.Struct({ sso: __S(129, __c4, 1) }),
       ]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(96, __c3, 0) })]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ id: S.optional(S.String), name: S.optional(SensitiveString) }),
+      ).annotate({ identifier: "SubscribedProject" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ id: S.optional(S.String), details: S.optional(__S(130, __c4, 2)) }),
+      ).annotate({ identifier: "SubscribedUser" });
+    case 3:
+      return S.suspend(() => S.Struct({ principalArn: S.optional(S.String) })).annotate({
+        identifier: "SubscribedIamPrincipal",
+      });
+    case 4:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ project: __S(161, __c5, 1) }),
+        /*@__PURE__*/ S.Struct({ user: __S(162, __c5, 2) }),
+        /*@__PURE__*/ S.Struct({ group: __S(161, __c5, 1) }),
+        /*@__PURE__*/ S.Struct({ iam: __S(163, __c5, 3) }),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          assetId: S.String,
+          filterIds: __S(32, __c1, 0),
+          status: S.String,
+          scopeName: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssetScope" });
+    case 6:
+      return S.suspend(() => S.Struct({ accountId: S.String, region: S.String })).annotate({
+        identifier: "SubscribedLocation",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(SensitiveString),
+          shortDescription: S.optional(SensitiveString),
+        }),
+      ).annotate({ identifier: "DetailedGlossaryTerm" });
+    case 1:
+      return S.Array(__S(192, __c6, 0));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          entityId: S.optional(S.String),
+          entityRevision: S.optional(S.String),
+          entityType: S.optional(S.String),
+          forms: S.optional(S.String),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
+          assetScope: S.optional(__S(165, __c5, 5)),
+          permissions: S.optional(__S(160, __c5, 0)),
+        }),
+      ).annotate({ identifier: "SubscribedAssetListing" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entityId: S.optional(S.String),
+          entityRevision: S.optional(S.String),
+          entityType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AssetInDataProductListingItem" });
+    case 2:
+      return S.Array(__S(225, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          entityId: S.optional(S.String),
+          entityRevision: S.optional(S.String),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          assetListings: S.optional(__S(226, __c7, 2)),
+        }),
+      ).annotate({ identifier: "SubscribedProductListing" });
+    case 4:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ assetListing: __S(224, __c7, 0) }),
+        /*@__PURE__*/ S.Struct({ productListing: __S(227, __c7, 3) }),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          revision: S.optional(S.String),
+          name: S.String,
+          description: SensitiveString,
+          item: __S(228, __c7, 4),
+          ownerProjectId: S.String,
+          ownerProjectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscribedListing" });
   }
 }
 function __c8(j: number): any {
@@ -15069,7 +15103,7 @@ function __c8(j: number): any {
       return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ assetId: S.String, permissions: __S(128, __c4, 0) }),
+        S.Struct({ assetId: S.String, permissions: __S(160, __c5, 0) }),
       ).annotate({ identifier: "AssetPermission" });
     case 3:
       return S.Array(__S(258, __c8, 2));
@@ -15078,9 +15112,9 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(195, __c6, 3));
+      return S.Array(__S(164, __c5, 4));
     case 1:
-      return S.Array(__S(201, __c6, 9));
+      return S.Array(__S(229, __c7, 5));
   }
 }
 function __c10(j: number): any {
@@ -15102,6 +15136,7 @@ function __c10(j: number): any {
           decisionComment: S.optional(SensitiveString),
           existingSubscriptionId: S.optional(S.String),
           metadataForms: S.optional(__S(65, __c2, 1)),
+          defaultSubscribedLocation: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "AcceptSubscriptionRequestOutput" });
   }
@@ -15405,8 +15440,8 @@ function __c18(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           forms: S.optional(S.String),
           latestTimeSeriesDataPointForms: S.optional(__S(4513, __c141, 1)),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
-          governedGlossaryTerms: S.optional(__S(161, __c5, 1)),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
+          governedGlossaryTerms: S.optional(__S(193, __c6, 1)),
           owningProjectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssetListing" });
@@ -15417,7 +15452,7 @@ function __c18(j: number): any {
           dataProductRevision: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           forms: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
           owningProjectId: S.optional(S.String),
           items: S.optional(__S(609, __c19, 1)),
         }),
@@ -15452,7 +15487,7 @@ function __c19(j: number): any {
         S.Struct({
           listingId: S.optional(S.String),
           listingRevision: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "ListingSummary" });
     case 1:
@@ -16415,13 +16450,13 @@ function __c50(j: number): any {
           type: S.String,
           status: S.String,
           projectId: S.String,
-          runStatisticsForAssets: S.optional(__S(8480, __c265, 0)),
+          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           startedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           stoppedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lineageSummary: S.optional(__S(8448, __c264, 0)),
+          lineageSummary: S.optional(__S(8480, __c265, 0)),
         }),
       ).annotate({ identifier: "DataSourceRunSummary" });
     case 2:
@@ -16700,7 +16735,7 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListEnvironmentBlueprintConfigurationsInput" });
     case 1:
-      return S.Array(__S(8838, __c276, 6));
+      return S.Array(__S(8870, __c277, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(1857, __c58, 1)), nextToken: S.optional(S.String) }),
@@ -17562,6 +17597,7 @@ function __c77(j: number): any {
           owningIamPrincipalArn: S.optional(S.String).pipe(T.HttpQuery("owningIamPrincipalArn")),
           owningUserId: S.optional(S.String).pipe(T.HttpQuery("owningUserId")),
           owningGroupId: S.optional(S.String).pipe(T.HttpQuery("owningGroupId")),
+          requesterId: S.optional(S.String).pipe(T.HttpQuery("requesterId")),
           sortBy: S.optional(S.String).pipe(T.HttpQuery("sortBy")),
           sortOrder: S.optional(S.String).pipe(T.HttpQuery("sortOrder")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -17578,7 +17614,7 @@ function __c77(j: number): any {
         ),
       ).annotate({ identifier: "ListSubscriptionGrantsInput" });
     case 1:
-      return S.Array(__S(6789, __c212, 5));
+      return S.Array(__S(6821, __c213, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: __S(2465, __c77, 1), nextToken: S.optional(S.String) }),
@@ -17598,6 +17634,7 @@ function __c78(j: number): any {
           approverProjectId: S.optional(S.String).pipe(T.HttpQuery("approverProjectId")),
           owningUserId: S.optional(S.String).pipe(T.HttpQuery("owningUserId")),
           owningGroupId: S.optional(S.String).pipe(T.HttpQuery("owningGroupId")),
+          requesterId: S.optional(S.String).pipe(T.HttpQuery("requesterId")),
           sortBy: S.optional(S.String).pipe(T.HttpQuery("sortBy")),
           sortOrder: S.optional(S.String).pipe(T.HttpQuery("sortOrder")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -17640,6 +17677,7 @@ function __c78(j: number): any {
           decisionComment: S.optional(SensitiveString),
           existingSubscriptionId: S.optional(S.String),
           metadataFormsSummary: S.optional(__S(2498, __c78, 2)),
+          defaultSubscribedLocation: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "SubscriptionRequestSummary" });
     case 4:
@@ -17666,6 +17704,7 @@ function __c79(j: number): any {
           owningUserId: S.optional(S.String).pipe(T.HttpQuery("owningUserId")),
           owningGroupId: S.optional(S.String).pipe(T.HttpQuery("owningGroupId")),
           approverProjectId: S.optional(S.String).pipe(T.HttpQuery("approverProjectId")),
+          requesterId: S.optional(S.String).pipe(T.HttpQuery("requesterId")),
           sortBy: S.optional(S.String).pipe(T.HttpQuery("sortBy")),
           sortOrder: S.optional(S.String).pipe(T.HttpQuery("sortOrder")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
@@ -17715,7 +17754,7 @@ function __c80(j: number): any {
         ),
       ).annotate({ identifier: "ListSubscriptionTargetsInput" });
     case 1:
-      return S.Array(__S(6882, __c215, 2));
+      return S.Array(__S(6914, __c216, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: __S(2561, __c80, 1), nextToken: S.optional(S.String) }),
@@ -17864,7 +17903,7 @@ function __c85(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           enableExport: S.Boolean,
-          encryptionConfiguration: S.optional(__S(8320, __c260, 0)),
+          encryptionConfiguration: S.optional(__S(8352, __c261, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -17966,11 +18005,11 @@ function __c88(j: number): any {
           manageAccessRoleArn: S.optional(S.String),
           environmentRolePermissionBoundary: S.optional(S.String),
           enabledRegions: __S(32, __c1, 0),
-          regionalParameters: S.optional(__S(8832, __c276, 0)),
+          regionalParameters: S.optional(__S(8864, __c277, 0)),
           resourceConfigurations: S.optional(__S(2817, __c88, 1)),
           allowUserProvidedConfigurations: S.optional(S.Boolean),
           globalParameters: S.optional(__S(4960, __c155, 0)),
-          provisioningConfigurations: S.optional(__S(8837, __c276, 5)),
+          provisioningConfigurations: S.optional(__S(8869, __c277, 5)),
         }).pipe(
           T.all(
             T.Http({
@@ -18115,7 +18154,7 @@ function __c91(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           revision: S.optional(S.String).pipe(T.HttpQuery("revision")),
-          rejectRule: S.optional(__S(8576, __c268, 0)),
+          rejectRule: S.optional(__S(8608, __c269, 0)),
           rejectChoices: S.optional(__S(2914, __c91, 2)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -18489,8 +18528,8 @@ function __c100(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           listingCreatedBy: S.optional(S.String),
           listingUpdatedBy: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
-          governedGlossaryTerms: S.optional(__S(161, __c5, 1)),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
+          governedGlossaryTerms: S.optional(__S(193, __c6, 1)),
           owningProjectId: S.optional(S.String),
           additionalAttributes: S.optional(__S(3203, __c100, 3)),
         }),
@@ -18511,7 +18550,7 @@ function __c100(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           listingCreatedBy: S.optional(S.String),
           listingUpdatedBy: S.optional(S.String),
-          glossaryTerms: S.optional(__S(161, __c5, 1)),
+          glossaryTerms: S.optional(__S(193, __c6, 1)),
           owningProjectId: S.optional(S.String),
           additionalAttributes: S.optional(__S(3205, __c100, 5)),
           items: S.optional(__S(609, __c19, 1)),
@@ -18617,7 +18656,7 @@ function __c102(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
           description: S.optional(SensitiveString),
-          imports: S.optional(__S(8961, __c280, 1)),
+          imports: S.optional(__S(8993, __c281, 1)),
         }),
       ).annotate({ identifier: "FormTypeData" });
     case 2:
@@ -18636,7 +18675,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "LineageNodeTypeItem" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ assetTypeItem: __S(8192, __c256, 0) }),
+        /*@__PURE__*/ S.Struct({ assetTypeItem: __S(8224, __c257, 0) }),
         /*@__PURE__*/ S.Struct({ formTypeItem: __S(3265, __c102, 1) }),
         /*@__PURE__*/ S.Struct({ lineageNodeTypeItem: __S(3266, __c102, 2) }),
       ]);
@@ -18674,7 +18713,7 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "SearchUserProfilesInput" });
     case 1:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(6976, __c218, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(3297, __c103, 1)), nextToken: S.optional(S.String) }),
@@ -18713,7 +18752,7 @@ function __c104(j: number): any {
           status: S.String,
           type: S.String,
           dataSourceConfigurationSnapshot: S.optional(S.String),
-          runStatisticsForAssets: S.optional(__S(8480, __c265, 0)),
+          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -19010,10 +19049,11 @@ function __c114(j: number): any {
           status: S.String,
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          subscribedPrincipal: __S(195, __c6, 3),
-          subscribedListing: __S(201, __c6, 9),
+          subscribedPrincipal: __S(164, __c5, 4),
+          subscribedListing: __S(229, __c7, 5),
           subscriptionRequestId: S.optional(S.String),
           retainPermissions: S.optional(S.Boolean),
+          defaultSubscribedLocation: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "CancelSubscriptionOutput" });
   }
@@ -19114,7 +19154,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateAssetOwnerInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ id: S.String, revision: S.String, ownershipTransfer: __S(8096, __c253, 0) }),
+        S.Struct({ id: S.String, revision: S.String, ownershipTransfer: __S(8128, __c254, 0) }),
       ).annotate({ identifier: "UpdateAssetOwnerOutput" });
   }
 }
@@ -19280,7 +19320,7 @@ function __c120(j: number): any {
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7235, __c226, 3)),
+          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
           retainPermissionsOnRevokeFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateDataSourceOutput" });
@@ -19911,7 +19951,7 @@ function __c143(j: number): any {
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           assetIdentifier: S.String.pipe(T.HttpLabel("assetIdentifier")),
           status: S.String,
-          failureCause: S.optional(__S(6786, __c212, 2)),
+          failureCause: S.optional(__S(6818, __c213, 2)),
           targetName: S.optional(S.String),
         }).pipe(
           T.all(
@@ -19964,7 +20004,7 @@ function __c145(j: number): any {
           name: S.optional(SensitiveString),
           authorizedPrincipals: S.optional(__S(32, __c1, 0)),
           applicableAssetTypes: S.optional(__S(32, __c1, 0)),
-          subscriptionTargetConfig: S.optional(__S(6881, __c215, 1)),
+          subscriptionTargetConfig: S.optional(__S(6913, __c216, 1)),
           manageAccessRole: S.optional(S.String),
           provider: S.optional(S.String),
           subscriptionGrantCreationMode: S.optional(S.String),
@@ -22094,6 +22134,8 @@ function __c211(j: number): any {
           grantedEntity: __S(6753, __c211, 1),
           assetTargetNames: S.optional(__S(6755, __c211, 3)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
+          subscribedPrincipal: S.optional(__S(6785, __c212, 1)),
+          subscribedLocation: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/domains/{domainIdentifier}/subscription-grants" }),
@@ -22110,11 +22152,26 @@ function __c211(j: number): any {
 function __c212(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ identifier: S.optional(S.String) })).annotate({
+        identifier: "SubscribedProjectInput",
+      });
+    case 1:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ project: __S(6784, __c212, 0) }),
+        /*@__PURE__*/ S.Struct({ user: __S(6784, __c212, 0) }),
+        /*@__PURE__*/ S.Struct({ group: __S(6784, __c212, 0) }),
+        /*@__PURE__*/ S.Struct({ iam: __S(6784, __c212, 0) }),
+      ]);
+  }
+}
+function __c213(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({ id: S.String, revision: S.String })).annotate({
         identifier: "ListingRevision",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6784, __c212, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6816, __c213, 0) })]);
     case 2:
       return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
         identifier: "FailureCause",
@@ -22126,15 +22183,15 @@ function __c212(j: number): any {
           assetRevision: S.String,
           status: S.String,
           targetName: S.optional(S.String),
-          failureCause: S.optional(__S(6786, __c212, 2)),
+          failureCause: S.optional(__S(6818, __c213, 2)),
           grantedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           failureTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          assetScope: S.optional(__S(129, __c4, 1)),
-          permissions: S.optional(__S(128, __c4, 0)),
+          assetScope: S.optional(__S(165, __c5, 5)),
+          permissions: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "SubscribedAsset" });
     case 4:
-      return S.Array(__S(6787, __c212, 3));
+      return S.Array(__S(6819, __c213, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -22146,46 +22203,38 @@ function __c212(j: number): any {
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           environmentId: S.optional(S.String),
           subscriptionTargetId: S.String,
-          grantedEntity: __S(6785, __c212, 1),
+          grantedEntity: __S(6817, __c213, 1),
           status: S.String,
-          assets: S.optional(__S(6788, __c212, 4)),
+          assets: S.optional(__S(6820, __c213, 4)),
+          subscribedPrincipal: S.optional(__S(164, __c5, 4)),
+          subscribedLocation: S.optional(__S(166, __c5, 6)),
           subscriptionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSubscriptionGrantOutput" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ identifier: S.optional(S.String) })).annotate({
-        identifier: "SubscribedProjectInput",
-      });
+      return S.Array(__S(6785, __c212, 1));
     case 1:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ project: __S(6816, __c213, 0) }),
-        /*@__PURE__*/ S.Struct({ user: __S(6816, __c213, 0) }),
-        /*@__PURE__*/ S.Struct({ group: __S(6816, __c213, 0) }),
-        /*@__PURE__*/ S.Struct({ iam: __S(6816, __c213, 0) }),
-      ]);
-    case 2:
-      return S.Array(__S(6817, __c213, 1));
-    case 3:
       return S.suspend(() => S.Struct({ identifier: S.String })).annotate({
         identifier: "SubscribedListingInput",
       });
-    case 4:
-      return S.Array(__S(6819, __c213, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(6849, __c214, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          subscribedPrincipals: __S(6818, __c213, 2),
-          subscribedListings: __S(6820, __c213, 4),
+          subscribedPrincipals: __S(6848, __c214, 0),
+          subscribedListings: __S(6850, __c214, 2),
           requestReason: SensitiveString,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           metadataForms: S.optional(__S(2785, __c87, 1)),
           assetPermissions: S.optional(__S(259, __c8, 3)),
           assetScopes: S.optional(__S(257, __c8, 1)),
+          defaultSubscribedLocation: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/domains/{domainIdentifier}/subscription-requests" }),
@@ -22199,7 +22248,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionRequestInput" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22208,7 +22257,7 @@ function __c214(j: number): any {
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
           name: SensitiveString,
           type: S.String,
-          subscriptionTargetConfig: __S(6881, __c215, 1),
+          subscriptionTargetConfig: __S(6913, __c216, 1),
           authorizedPrincipals: __S(32, __c1, 0),
           manageAccessRole: S.String,
           applicableAssetTypes: __S(32, __c1, 0),
@@ -22231,14 +22280,14 @@ function __c214(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionTargetInput" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ formName: S.String, content: S.String })).annotate({
         identifier: "SubscriptionTargetForm",
       });
     case 1:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(6912, __c216, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22255,14 +22304,14 @@ function __c215(j: number): any {
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           manageAccessRole: S.optional(S.String),
           applicableAssetTypes: __S(32, __c1, 0),
-          subscriptionTargetConfig: __S(6881, __c215, 1),
+          subscriptionTargetConfig: __S(6913, __c216, 1),
           provider: S.String,
           subscriptionGrantCreationMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSubscriptionTargetOutput" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22285,7 +22334,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "CreateUserProfileInput" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22294,12 +22343,12 @@ function __c217(j: number): any {
           id: S.optional(S.String),
           type: S.optional(S.String),
           status: S.optional(S.String),
-          details: S.optional(__S(226, __c7, 2)),
+          details: S.optional(__S(130, __c4, 2)),
         }),
       ).annotate({ identifier: "CreateUserProfileOutput" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22322,7 +22371,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "DeleteAccountPoolInput" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22342,7 +22391,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "DeleteAssetInput" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22366,7 +22415,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "DeleteAssetFilterInput" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22389,7 +22438,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "DeleteAssetTypeInput" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22416,7 +22465,7 @@ function __c222(j: number): any {
       });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22436,7 +22485,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "DeleteDataExportConfigurationInput" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22459,7 +22508,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "DeleteDataProductInput" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22507,13 +22556,13 @@ function __c225(j: number): any {
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7235, __c226, 3)),
+          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
           retainPermissionsOnRevokeFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeleteDataSourceOutput" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22525,19 +22574,19 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "SelfGrantStatusDetail" });
     case 1:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7264, __c227, 0));
     case 2:
-      return S.suspend(() => S.Struct({ selfGrantStatusDetails: __S(7233, __c226, 1) })).annotate({
+      return S.suspend(() => S.Struct({ selfGrantStatusDetails: __S(7265, __c227, 1) })).annotate({
         identifier: "GlueSelfGrantStatusOutput",
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ glueSelfGrantStatus: __S(7234, __c226, 2) }),
-        /*@__PURE__*/ S.Struct({ redshiftSelfGrantStatus: __S(7234, __c226, 2) }),
+        /*@__PURE__*/ S.Struct({ glueSelfGrantStatus: __S(7266, __c227, 2) }),
+        /*@__PURE__*/ S.Struct({ redshiftSelfGrantStatus: __S(7266, __c227, 2) }),
       ]);
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22560,7 +22609,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "DeleteDesignationInput" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22586,7 +22635,7 @@ function __c228(j: number): any {
       });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22609,7 +22658,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "DeleteDomainUnitInput" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22632,7 +22681,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentInput" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22656,7 +22705,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentActionInput" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22679,7 +22728,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentBlueprintInput" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22704,7 +22753,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentBlueprintConfigurationInput" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22727,7 +22776,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentProfileInput" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22750,7 +22799,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DeleteFormTypeInput" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22773,7 +22822,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "DeleteGlossaryInput" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22796,7 +22845,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "DeleteGlossaryTermInput" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22827,7 +22876,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "DeleteLineageEventOutput" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22850,7 +22899,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "DeleteListingInput" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22873,7 +22922,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "DeleteNotebookInput" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22897,7 +22946,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "DeleteProjectInput" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22921,7 +22970,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "DeleteProjectMembershipInput" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22944,7 +22993,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "DeleteProjectProfileInput" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22964,7 +23013,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "DeleteRuleInput" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22987,7 +23036,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionGrantInput" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23010,7 +23059,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequestInput" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23034,7 +23083,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionTargetInput" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23060,7 +23109,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "DeleteTimeSeriesDataPointsInput" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23084,7 +23133,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "DisassociateEnvironmentRoleInput" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23109,7 +23158,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "DisassociateGovernedTermsInput" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23132,7 +23181,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "GetAccountPoolInput" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23173,12 +23222,12 @@ function __c252(j: number): any {
           formsOutput: __S(65, __c2, 1),
           readOnlyFormsOutput: S.optional(__S(65, __c2, 1)),
           latestTimeSeriesDataPointFormsOutput: S.optional(__S(4513, __c141, 1)),
-          ownershipTransfer: S.optional(__S(8096, __c253, 0)),
+          ownershipTransfer: S.optional(__S(8128, __c254, 0)),
         }),
       ).annotate({ identifier: "GetAssetOutput" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23192,7 +23241,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "AssetOwnershipTransfer" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23216,7 +23265,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "GetAssetFilterInput" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23240,7 +23289,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GetAssetTypeInput" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23261,7 +23310,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "GetAssetTypeOutput" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23286,7 +23335,7 @@ function __c257(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectionCredentials: S.optional(__S(8256, __c258, 0)),
+          connectionCredentials: S.optional(__S(8288, __c259, 0)),
           configurations: S.optional(__S(4994, __c156, 2)),
           connectionId: S.String,
           description: S.optional(SensitiveString),
@@ -23304,7 +23353,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "GetConnectionOutput" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23317,7 +23366,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "ConnectionCredentials" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23340,7 +23389,7 @@ function __c259(j: number): any {
         S.Struct({
           isExportEnabled: S.optional(S.Boolean),
           status: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(8320, __c260, 0)),
+          encryptionConfiguration: S.optional(__S(8352, __c261, 0)),
           s3TableBucketArn: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -23348,7 +23397,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "GetDataExportConfigurationOutput" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23356,7 +23405,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "EncryptionConfiguration" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23380,7 +23429,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "GetDataProductInput" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23426,12 +23475,12 @@ function __c262(j: number): any {
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7235, __c226, 3)),
+          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
         }),
       ).annotate({ identifier: "GetDataSourceOutput" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23462,8 +23511,8 @@ function __c263(j: number): any {
           status: S.String,
           type: S.String,
           dataSourceConfigurationSnapshot: S.optional(S.String),
-          runStatisticsForAssets: S.optional(__S(8480, __c265, 0)),
-          lineageSummary: S.optional(__S(8448, __c264, 0)),
+          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
+          lineageSummary: S.optional(__S(8480, __c265, 0)),
           errorMessage: S.optional(__S(5280, __c165, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -23473,7 +23522,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "GetDataSourceRunOutput" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ importStatus: S.optional(S.String) })).annotate({
@@ -23481,7 +23530,7 @@ function __c264(j: number): any {
       });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23495,7 +23544,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "RunStatisticsForAssets" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23506,15 +23555,15 @@ function __c266(j: number): any {
         }),
       ).annotate({ identifier: "AcceptChoice" });
     case 1:
-      return S.Array(__S(8512, __c266, 0));
+      return S.Array(__S(8544, __c267, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           revision: S.optional(S.String).pipe(T.HttpQuery("revision")),
-          acceptRule: S.optional(__S(8576, __c268, 0)),
-          acceptChoices: S.optional(__S(8513, __c266, 1)),
+          acceptRule: S.optional(__S(8608, __c269, 0)),
+          acceptChoices: S.optional(__S(8545, __c267, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -23536,7 +23585,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "AcceptPredictionsOutput" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -23545,7 +23594,7 @@ function __c267(j: number): any {
       ]);
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23553,7 +23602,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "AcceptRule" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23576,7 +23625,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "GetDesignationInput" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23596,7 +23645,7 @@ function __c270(j: number): any {
         S.Struct({ id: S.optional(S.String), message: S.optional(S.String) }),
       ).annotate({ identifier: "FailureReason" });
     case 2:
-      return S.Array(__S(8641, __c270, 1));
+      return S.Array(__S(8673, __c271, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ successfullyDeletedProjectCount: S.optional(S.Number) }),
@@ -23619,13 +23668,13 @@ function __c270(j: number): any {
           tags: S.optional(__S(4960, __c155, 0)),
           domainVersion: S.optional(S.String),
           serviceRole: S.optional(S.String),
-          failureReasons: S.optional(__S(8642, __c270, 2)),
-          deleteProgress: S.optional(__S(8643, __c270, 3)),
+          failureReasons: S.optional(__S(8674, __c271, 2)),
+          deleteProgress: S.optional(__S(8675, __c271, 3)),
         }),
       ).annotate({ identifier: "GetDomainOutput" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23663,7 +23712,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "GetDomainUnitOutput" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23686,7 +23735,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "GetEnvironmentInput" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23710,7 +23759,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "GetEnvironmentActionInput" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23733,7 +23782,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "GetEnvironmentBlueprintInput" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23758,7 +23807,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "GetEnvironmentBlueprintConfigurationInput" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ __S(4960, __c155, 0).pipe(S.optional));
@@ -23773,7 +23822,7 @@ function __c276(j: number): any {
         }),
       ).annotate({ identifier: "ResourceConfiguration" });
     case 2:
-      return S.Array(__S(8833, __c276, 1));
+      return S.Array(__S(8865, __c277, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23783,10 +23832,10 @@ function __c276(j: number): any {
       ).annotate({ identifier: "LakeFormationConfiguration" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ lakeFormationConfiguration: __S(8835, __c276, 3) }),
+        /*@__PURE__*/ S.Struct({ lakeFormationConfiguration: __S(8867, __c277, 3) }),
       ]);
     case 5:
-      return S.Array(__S(8836, __c276, 4));
+      return S.Array(__S(8868, __c277, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -23796,17 +23845,17 @@ function __c276(j: number): any {
           environmentRolePermissionBoundary: S.optional(S.String),
           manageAccessRoleArn: S.optional(S.String),
           enabledRegions: S.optional(__S(32, __c1, 0)),
-          regionalParameters: S.optional(__S(8832, __c276, 0)),
+          regionalParameters: S.optional(__S(8864, __c277, 0)),
           allowUserProvidedConfigurations: S.optional(S.Boolean),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          resourceConfigurations: S.optional(__S(8834, __c276, 2)),
-          provisioningConfigurations: S.optional(__S(8837, __c276, 5)),
+          resourceConfigurations: S.optional(__S(8866, __c277, 2)),
+          provisioningConfigurations: S.optional(__S(8869, __c277, 5)),
         }),
       ).annotate({ identifier: "GetEnvironmentBlueprintConfigurationOutput" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23829,7 +23878,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "GetEnvironmentCredentialsInput" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23852,7 +23901,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "GetEnvironmentProfileInput" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23888,19 +23937,19 @@ function __c279(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
           description: S.optional(SensitiveString),
-          imports: S.optional(__S(8961, __c280, 1)),
+          imports: S.optional(__S(8993, __c281, 1)),
         }),
       ).annotate({ identifier: "GetFormTypeOutput" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: SensitiveString, revision: S.String })).annotate({
         identifier: "Import",
       });
     case 1:
-      return S.Array(__S(8960, __c280, 0));
+      return S.Array(__S(8992, __c281, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

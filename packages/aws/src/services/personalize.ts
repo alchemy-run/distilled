@@ -170,11 +170,11 @@ export interface BatchInferenceJobConfig {
   itemExplorationConfig?: { [key: string]: string | undefined } | undefined;
   rankingInfluence?: { [key: string]: number | undefined } | undefined;
 }
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  tagKey: string | redacted.Redacted<string>;
-  tagValue: string | redacted.Redacted<string>;
+  tagKey: redacted.Redacted<string>;
+  tagValue: redacted.Redacted<string>;
 }
 export type Tags = Tag[];
 export type BatchInferenceJobMode = "BATCH_INFERENCE" | "THEME_GENERATION" | (string & {});
@@ -311,11 +311,11 @@ export interface CreateEventTrackerResponse {
   eventTrackerArn?: string | undefined;
   trackingId?: string | undefined;
 }
-export type FilterExpression = string | redacted.Redacted<string>;
+export type FilterExpression = redacted.Redacted<string>;
 export interface CreateFilterRequest {
   name: string;
   datasetGroupArn: string;
-  filterExpression: string | redacted.Redacted<string>;
+  filterExpression: redacted.Redacted<string>;
   tags?: Tag[] | undefined;
 }
 export interface CreateFilterResponse {
@@ -785,7 +785,7 @@ export interface Filter {
   lastUpdatedDateTime?: Date | undefined;
   datasetGroupArn?: string | undefined;
   failureReason?: string | undefined;
-  filterExpression?: string | redacted.Redacted<string> | undefined;
+  filterExpression?: redacted.Redacted<string> | undefined;
   status?: string | undefined;
 }
 export interface DescribeFilterResponse {
@@ -1281,10 +1281,10 @@ export interface TagResourceRequest {
   tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeys = (string | redacted.Redacted<string>)[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: (string | redacted.Redacted<string>)[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateCampaignRequest {

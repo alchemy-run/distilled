@@ -43,7 +43,13 @@ export class BatchJobNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "JobNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The job schedule does not exist, or finished deleting (HTTP 404 `JobScheduleNotFound`). */
 export class BatchJobScheduleNotFound
@@ -55,7 +61,13 @@ export class BatchJobScheduleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "JobScheduleNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The caller's Entra identity has no role granting this operation on the account, or a new role assignment has not propagated yet (HTTP 403). */
 export class BatchPermissionDenied
@@ -67,7 +79,13 @@ export class BatchPermissionDenied
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The pool does not exist in the account (HTTP 404 `PoolNotFound`). */
 export class BatchPoolNotFound
@@ -79,7 +97,13 @@ export class BatchPoolNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "PoolNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The task does not exist in the job (HTTP 404 `TaskNotFound`). */
 export class BatchTaskNotFound
@@ -91,7 +115,13 @@ export class BatchTaskNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/code": "TaskNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The execution constraints for a Job. */
 export interface BatchJobConstraints {
@@ -110,7 +140,7 @@ export interface ContainerRegistryReference {
   /** The user name to log into the registry server. */
   username?: string | undefined;
   /** The password to log into the registry server. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The registry URL. If omitted, the default is "docker.io". */
   registryServer?: string | undefined;
   /** The reference to the user assigned identity to use to access an Azure Container Registry instead of username and password. */
@@ -741,7 +771,7 @@ export interface LinuxUserConfiguration {
   /** The group ID for the user Account. The uid and gid properties must be specified together or not at all. If not specified the underlying operating system picks the gid. */
   gid?: number | undefined;
   /** The SSH private key for the user Account. The private key must not be password protected. The private key is used to automatically configure asymmetric-key based authentication for SSH between Compute Nodes in a Linux Pool when the Pool's enableInterNodeCommunication property is true (it is ignored if enableInterNodeCommunication is false). It does this by placing the key pair into the user's .ssh directory. If not specified, password-less SSH is not configured between Compute Nodes (no modification of the user's .ssh directory is done). */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
 }
 /** LoginMode enums */
 export type LoginMode = "batch" | "interactive";
@@ -755,7 +785,7 @@ export interface UserAccount {
   /** The name of the user Account. Names can contain any Unicode characters up to a maximum length of 20. */
   name: string;
   /** The password for the user Account. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The elevation level of the user Account. The default value is nonAdmin. */
   elevationLevel?: ElevationLevel | (string & {}) | undefined;
   /** The Linux-specific user configuration for the user Account. This property is ignored if specified on a Windows Pool. If not specified, the user is created with the default options. */
@@ -781,9 +811,9 @@ export interface AzureBlobFileSystemConfiguration {
   /** The Azure Blob Storage Container name. */
   containerName: string;
   /** The Azure Storage Account key. This property is mutually exclusive with both sasKey and identity; exactly one must be specified. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** The Azure Storage SAS token. This property is mutually exclusive with both accountKey and identity; exactly one must be specified. */
-  sasKey?: string | Redacted.Redacted<string> | undefined;
+  sasKey?: Redacted.Redacted<string> | undefined;
   /** Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux. */
   blobfuseOptions?: string | undefined;
   /** The relative path on the compute node where the file system will be mounted. All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
@@ -811,14 +841,14 @@ export interface CifsMountConfiguration {
   /** Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux. */
   mountOptions?: string | undefined;
   /** The password to use for authentication against the CIFS file system. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Information used to connect to an Azure Fileshare. */
 export interface AzureFileShareConfiguration {
   /** The Azure Storage account name. */
   accountName: string;
   /** The Azure Storage account key. */
-  accountKey: string | Redacted.Redacted<string>;
+  accountKey: Redacted.Redacted<string>;
   /** The Azure Files URL. This is of the form 'https://{account}.file.core.windows.net/'. */
   azureFileUrl: string;
   /** The relative path on the compute node where the file system will be mounted. All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
@@ -1098,7 +1128,7 @@ export interface CreateNodeNodeUserRequest {
   /** The time at which the Account should expire. If omitted, the default is 1 day from the current time. For Linux Compute Nodes, the expiryTime has a precision up to a day. */
   expiryTime?: string | undefined;
   /** The password of the Account. The password is required for Windows Compute Nodes. For Linux Compute Nodes, the password can optionally be specified along with the sshPublicKey property. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH public key that can be used for remote login to the Compute Node. The public key should be compatible with OpenSSH encoding and should be base 64 encoded. This property can be specified only for Linux Compute Nodes. If this is specified for a Windows Compute Node, then the Batch service rejects the request; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). */
   sshPublicKey?: string | undefined;
 }
@@ -4270,7 +4300,7 @@ export interface ReplaceNodeNodeUserRequest {
   /** The time the request was issued. Client libraries typically set this to the current system clock time; set it explicitly if you are calling the REST API directly. */
   ocpDate?: string | undefined;
   /** The password of the Account. The password is required for Windows Compute Nodes. For Linux Compute Nodes, the password can optionally be specified along with the sshPublicKey property. If omitted, any existing password is removed. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The time at which the Account should expire. If omitted, the default is 1 day from the current time. For Linux Compute Nodes, the expiryTime has a precision up to a day. */
   expiryTime?: string | undefined;
   /** The SSH public key that can be used for remote login to the Compute Node. The public key should be compatible with OpenSSH encoding and should be base 64 encoded. This property can be specified only for Linux Compute Nodes. If this is specified for a Windows Compute Node, then the Batch service rejects the request; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). If omitted, any existing SSH public key is removed. */

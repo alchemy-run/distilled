@@ -234,9 +234,9 @@ export interface HanaDbProviderInstanceProperties {
   /** Gets or sets the database user name. */
   dbUsername?: string | undefined;
   /** Gets or sets the database password. */
-  dbPassword?: string | Redacted.Redacted<string> | undefined;
+  dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: string | Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the blob URI to SSL certificate for the DB. */
   sslCertificateUri?: string | undefined;
   /** Gets or sets the hostname(s) in the SSL certificate. */
@@ -264,9 +264,9 @@ export interface SapNetWeaverProviderInstanceProperties {
   /** Gets or sets the SAP user name. */
   sapUsername?: string | undefined;
   /** Sets the SAP password. */
-  sapPassword?: string | Redacted.Redacted<string> | undefined;
+  sapPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the SAP password. */
-  sapPasswordUri?: string | Redacted.Redacted<string> | undefined;
+  sapPasswordUri?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the SAP Client ID. */
   sapClientId?: string | undefined;
   /** Gets or sets the SAP HTTP port number. */
@@ -304,9 +304,9 @@ export interface DB2ProviderInstanceProperties {
   /** Gets or sets the db2 database user name. */
   dbUsername?: string | undefined;
   /** Gets or sets the db2 database password. */
-  dbPassword?: string | Redacted.Redacted<string> | undefined;
+  dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: string | Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the SAP System Identifier */
   sapSid?: string | undefined;
   sslPreference?: SslPreference | (string & {}) | undefined;
@@ -344,9 +344,9 @@ export interface MsSqlServerProviderInstanceProperties {
   /** Gets or sets the database user name. */
   dbUsername?: string | undefined;
   /** Gets or sets the database password. */
-  dbPassword?: string | Redacted.Redacted<string> | undefined;
+  dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: string | Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the SAP System Identifier */
   sapSid?: string | undefined;
   sslPreference?: SslPreference | (string & {}) | undefined;
@@ -1235,7 +1235,7 @@ export interface SshKeyPair {
   /** SSH public key */
   publicKey?: string | undefined;
   /** SSH private key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://learn.microsoft.com/azure/virtual-machines/linux/endorsed-distros). */
 export interface LinuxConfiguration {
@@ -1262,7 +1262,7 @@ export interface OSProfile {
   /** Specifies the name of the administrator account. <br><br> This property cannot be updated after the VM is created. <br><br> **Windows-only restriction:** Cannot end in "." <br><br> **Disallowed values:** "administrator", "admin", "user", "user1", "test", "user2", "test1", "user3", "admin1", "1", "123", "a", "actuser", "adm", "admin2", "aspnet", "backup", "console", "david", "guest", "john", "owner", "root", "server", "sql", "support", "support_388945a0", "sys", "test2", "test3", "user4", "user5". <br><br> **Minimum-length (Linux):** 1 character <br><br> **Max-length (Linux):** 64 characters <br><br> **Max-length (Windows):** 20 characters. */
   adminUsername?: string | undefined;
   /** Specifies the password of the administrator account. <br><br> **Minimum-length (Windows):** 8 characters <br><br> **Minimum-length (Linux):** 6 characters <br><br> **Max-length (Windows):** 123 characters <br><br> **Max-length (Linux):** 72 characters <br><br> **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled <br> Has lower characters <br>Has upper characters <br> Has a digit <br> Has a special character (Regex match [\W_]) <br><br> **Disallowed values:** "abc@123", "P@$$w0rd", "P@ssw0rd", "P@ssword123", "Pa$$word", "pass@word1", "Password!", "Password1", "Password22", "iloveyou!" <br><br> For resetting the password, see [How to reset the Remote Desktop service or its login password in a Windows VM](https://learn.microsoft.com/troubleshoot/azure/virtual-machines/reset-rdp) <br><br> For resetting root password, see [Manage users, SSH, and check or repair disks on Azure Linux VMs using the VMAccess Extension](https://learn.microsoft.com/troubleshoot/azure/virtual-machines/troubleshoot-ssh-connection) */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Specifies Windows operating system settings on the virtual machine. */
   osConfiguration?: OSConfiguration | undefined;
 }
@@ -1552,7 +1552,7 @@ export interface HighAvailabilitySoftwareConfiguration {
   /** The fencing client id. */
   fencingClientId: string;
   /** The fencing client id secret/password. The secret should never expire. This will be used pacemaker to start/stop the cluster VMs. */
-  fencingClientPassword: string | Redacted.Redacted<string>;
+  fencingClientPassword: Redacted.Redacted<string>;
 }
 /** The SAP Software configuration Input when the software is to be installed by service without OS Configurations */
 export interface SAPInstallWithoutOSConfigSoftwareConfiguration {
@@ -1582,7 +1582,7 @@ export interface ServiceInitiatedSoftwareConfiguration {
   /** The FQDN to set for the SAP system during install. */
   sapFqdn: string;
   /** The SSH private key. */
-  sshPrivateKey: string | Redacted.Redacted<string>;
+  sshPrivateKey: Redacted.Redacted<string>;
   /** Gets or sets the HA software configuration. */
   highAvailabilitySoftwareConfiguration?: HighAvailabilitySoftwareConfiguration | undefined;
 }
@@ -1864,7 +1864,7 @@ export interface OSProfile_2 {
   /** Specifies the name of the administrator account. <br><br> This property cannot be updated after the VM is created. <br><br> **Windows-only restriction:** Cannot end in "." <br><br> **Disallowed values:** "administrator", "admin", "user", "user1", "test", "user2", "test1", "user3", "admin1", "1", "123", "a", "actuser", "adm", "admin2", "aspnet", "backup", "console", "david", "guest", "john", "owner", "root", "server", "sql", "support", "support_388945a0", "sys", "test2", "test3", "user4", "user5". <br><br> **Minimum-length (Linux):** 1 character <br><br> **Max-length (Linux):** 64 characters <br><br> **Max-length (Windows):** 20 characters. */
   adminUsername?: string | undefined;
   /** Specifies the password of the administrator account. <br><br> **Minimum-length (Windows):** 8 characters <br><br> **Minimum-length (Linux):** 6 characters <br><br> **Max-length (Windows):** 123 characters <br><br> **Max-length (Linux):** 72 characters <br><br> **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled <br> Has lower characters <br>Has upper characters <br> Has a digit <br> Has a special character (Regex match [\W_]) <br><br> **Disallowed values:** "abc@123", "P@$$w0rd", "P@ssw0rd", "P@ssword123", "Pa$$word", "pass@word1", "Password!", "Password1", "Password22", "iloveyou!" <br><br> For resetting the password, see [How to reset the Remote Desktop service or its login password in a Windows VM](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/reset-rdp) <br><br> For resetting root password, see [Manage users, SSH, and check or repair disks on Azure Linux VMs using the VMAccess Extension](https://docs.microsoft.com/troubleshoot/azure/virtual-machines/troubleshoot-ssh-connection) */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Specifies Windows operating system settings on the virtual machine. */
   osConfiguration?: OSConfiguration_2 | undefined;
 }
@@ -2061,7 +2061,7 @@ export interface ServiceInitiatedSoftwareConfiguration_2 {
   /** The FQDN to set for the SAP system during install. */
   sapFqdn: string;
   /** The SSH private key. */
-  sshPrivateKey: string | Redacted.Redacted<string>;
+  sshPrivateKey: Redacted.Redacted<string>;
   highAvailabilitySoftwareConfiguration?: HighAvailabilitySoftwareConfiguration | undefined;
 }
 /** The SAP software installation Type. */

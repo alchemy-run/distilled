@@ -43,7 +43,7 @@ export interface DescribeIgOrderListResponse {
 }
 export interface GetLLMDiagnosisDrugRequest {
   PartnerId: string;
-  PartnerSecret: string | Redacted.Redacted<string>;
+  PartnerSecret: Redacted.Redacted<string>;
   HospitalAppId: string;
   DialogueId: string;
   Message?: string | undefined;
@@ -107,7 +107,7 @@ export interface GetLLMDiagnosisDrugResponse {
 }
 export interface GetLLMDiagnosisDrugChatRequest {
   PartnerId: string;
-  PartnerSecret: string | Redacted.Redacted<string>;
+  PartnerSecret: Redacted.Redacted<string>;
   HospitalAppId: string;
   DialogueId: string;
   Message: string;
@@ -124,7 +124,7 @@ export interface GetLLMDiagnosisDrugChatResponse {
 }
 export interface GetLLMDiagnosisHealthRequest {
   PartnerId: string;
-  PartnerSecret: string | Redacted.Redacted<string>;
+  PartnerSecret: Redacted.Redacted<string>;
   HospitalAppId: string;
   DialogueId: string;
   Message: string;
@@ -173,7 +173,7 @@ export interface ReportFileInfoReq {
 export type ReportFileInfoReqList = Array<ReportFileInfoReq>;
 export interface GetLLMReportInterpretationRequest {
   PartnerId: string;
-  PartnerSecret: string | Redacted.Redacted<string>;
+  PartnerSecret: Redacted.Redacted<string>;
   HospitalId: string;
   DialogueId: string;
   Message: string;
@@ -210,7 +210,7 @@ export interface GetLLMReportInterpretationResponse {
 }
 export interface QueryDrugInstructionsRequest {
   PartnerId: string;
-  PartnerSecret: string | Redacted.Redacted<string>;
+  PartnerSecret: Redacted.Redacted<string>;
   HospitalAppId: string;
   Message: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ssl#CertificatePacksGetResponseValidationMethod/members/CNAME",
+      "path": "/shapes/com.cloudflare.ssl#TlsCertificatesAndHostnamesValidationMethod/members/CNAME",
       "value": {
         "target": "smithy.api#Unit",
         "traits": {

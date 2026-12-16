@@ -353,7 +353,7 @@ export interface HybridConnectionConfig {
   /** Name of the notification service. */
   relay?: string | undefined;
   /** Listener access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Name which contains the role of the kubeconfig. */
 export type AccessProfileType = "clusterUser" | "clusterCustomerUser";
@@ -403,7 +403,7 @@ export interface SSHKey {
   /** Certificate expiration timestamp (Unix). */
   expirationTimeStamp?: number | undefined;
   /** Private Key. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Public Key. */
   publicKey?: string | undefined;
 }

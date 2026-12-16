@@ -406,7 +406,7 @@ export interface CreateInstanceRequest {
   /** Username created when the Database Instance is created. */
   user_name: string;
   /** Password of the user. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Type of node to use for the Database Instance. */
   node_type: string;
   /** Defines whether or not High-Availability is enabled. */
@@ -541,7 +541,7 @@ export interface CreateUserRequest {
   /** Name of the user you want to create. */
   name?: string | undefined;
   /** Password of the user you want to create. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Defines whether the user will have administrative privileges. */
   is_admin?: boolean | undefined;
 }
@@ -1300,7 +1300,7 @@ export interface UpdateUserRequest {
   /** Name of the database user. */
   name: string;
   /** Password of the database user. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Defines whether or not this user got administrative privileges. */
   is_admin?: boolean | null | undefined;
 }

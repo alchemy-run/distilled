@@ -141,7 +141,7 @@ export interface CreateDirectConnectResponse {
 export interface BgpPeer {
   CloudAsn?: number | undefined;
   Asn?: number | undefined;
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
 }
 export interface RouteFilterPrefix {
   Cidr?: string | undefined;

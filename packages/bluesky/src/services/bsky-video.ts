@@ -36,7 +36,14 @@ export class AlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/error": "already_exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly jobId: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `BadAspectRatio`. The advisory declared dimensions have an unsupported aspect ratio. */
 export class BadAspectRatio
@@ -47,7 +54,12 @@ export class BadAspectRatio
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "BadAspectRatio" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `DailyLimitExceeded`. The daily video or byte allowance, including active reservations, is exhausted. */
 export class DailyLimitExceeded
@@ -58,7 +70,12 @@ export class DailyLimitExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "DailyLimitExceeded" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidPartNumber`. The part number is outside the upload's valid part range. */
 export class InvalidPartNumber
@@ -69,7 +86,12 @@ export class InvalidPartNumber
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidPartNumber" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `MissingParts`. Not all parts are recorded; the error message lists the missing part numbers. */
 export class MissingParts
@@ -80,7 +102,12 @@ export class MissingParts
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "MissingParts" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `PartSizeMismatch`. Content-Length does not exactly match the expected size for this part. */
 export class PartSizeMismatch
@@ -91,7 +118,12 @@ export class PartSizeMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "PartSizeMismatch" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `ServiceOverloaded`. The service is draining or temporarily at capacity; retry later. */
 export class ServiceOverloaded
@@ -102,7 +134,12 @@ export class ServiceOverloaded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ServiceOverloaded" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `TooManyOpenUploads`. The account has reached its open multipart upload limit. */
 export class TooManyOpenUploads
@@ -113,7 +150,12 @@ export class TooManyOpenUploads
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "TooManyOpenUploads" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UnsupportedContentType`. The assembled object's detected content type is not supported. */
 export class UnsupportedContentType
@@ -124,7 +166,12 @@ export class UnsupportedContentType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UnsupportedContentType" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadAborted`. The session is known to have been aborted. */
 export class UploadAborted
@@ -135,7 +182,12 @@ export class UploadAborted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadAborted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadAlreadyCompleted`. The session is known to have already completed. */
 export class UploadAlreadyCompleted
@@ -146,7 +198,12 @@ export class UploadAlreadyCompleted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadAlreadyCompleted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadExpired`. The upload session expired before finalization began. */
 export class UploadExpired
@@ -157,7 +214,12 @@ export class UploadExpired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadExpired" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadFailed`. The session is known to have failed; the error carries its failure reason. */
 export class UploadFailed
@@ -168,7 +230,12 @@ export class UploadFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadFailed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadForbidden`. The account is not permitted to upload video. */
 export class UploadForbidden
@@ -179,7 +246,12 @@ export class UploadForbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadForbidden" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadNotFound`. The job ID is unknown or aged out of retention; known terminal sessions return their outcome and are never reported as not found. */
 export class UploadNotFound
@@ -190,7 +262,12 @@ export class UploadNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UploadNotReady`. A finish is in progress; check getUploadStatus and retry. */
 export class UploadNotReady
@@ -201,7 +278,12 @@ export class UploadNotReady
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UploadNotReady" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `VideoTooLarge`. The exact file size exceeds the per-file cap or remaining daily byte allowance. */
 export class VideoTooLarge
@@ -212,7 +294,12 @@ export class VideoTooLarge
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "VideoTooLarge" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `VideoTooLong`. The advisory declared duration exceeds the limit. */
 export class VideoTooLong
@@ -223,7 +310,12 @@ export class VideoTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "VideoTooLong" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AbortUploadRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */

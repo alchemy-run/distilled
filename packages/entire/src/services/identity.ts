@@ -242,6 +242,8 @@ export interface MeIdentityHandle {
   [key: string]: unknown;
 }
 export type MeGlobalHandlesList = Array<MeIdentityHandle>;
+/** The kind of account that the credential authenticates. */
+export type MeGlobalKind = "user" | "service_account";
 /** The providers the account may link a handle of now. Absent when none. */
 export type MeGlobalLinkableProvidersList = Array<string>;
 export interface MeManagingOrg {
@@ -251,6 +253,15 @@ export interface MeManagingOrg {
   name: string;
   [key: string]: unknown;
 }
+/** The primary verified email of each linked sign-in provider other than GitHub, keyed by provider. Absent when none has one. */
+export type MeGlobalProviderEmailsMap = { [key: string]: string | undefined };
+export interface MeServiceAccount {
+  /** The name of the service account. */
+  name: string;
+  /** The project that owns the service account. Absent for one that Entire operates. */
+  project_id?: string | undefined;
+  [key: string]: unknown;
+}
 export interface MeGlobal {
   accountId: string;
   avatarUrl?: string | undefined;
@@ -258,13 +269,22 @@ export interface MeGlobal {
   createdAt: string;
   /** The account-level Display Name: provider-asserted, not user-editable. Null until seeded. Distinct from regional.displayName, the free-editable provider-login mirror. */
   displayName?: string | undefined;
+  /** The account's contact email: a verified provider email, else the public email of a handle that signs in. Absent when it has none. */
+  email?: string | undefined;
   handle?: string | undefined;
   handles: MeGlobalHandlesList;
+  /** The account's home jurisdiction. For a service account it is the jurisdiction of the owning project, and absent when no project owns it. */
   homeJurisdiction?: string | undefined;
+  /** The kind of account that the credential authenticates. */
+  kind: MeGlobalKind;
   /** The providers the account may link a handle of now. Absent when none. */
   linkable_providers?: MeGlobalLinkableProvidersList | undefined;
   /** The organization that manages the account. Absent when the account has no recorded managing organization. */
   managing_org?: MeManagingOrg | undefined;
+  /** The primary verified email of each linked sign-in provider other than GitHub, keyed by provider. Absent when none has one. */
+  provider_emails?: MeGlobalProviderEmailsMap | undefined;
+  /** Present only for a service account. */
+  service_account?: MeServiceAccount | undefined;
   /** True when the organization's identity provider manages the account: a WorkOS handle is the only handle that signs in. A linked handle does not change it. DELETE /me refuses such an account. */
   sso_managed: boolean;
   /** The account's Entire username. Empty until claimed. */
@@ -272,13 +292,16 @@ export interface MeGlobal {
   [key: string]: unknown;
 }
 export type GetMeOutputBodyMode = "global" | "regional";
+/** Deprecated: use global.provider_emails. Sunset 30 June 2027. Same value. */
 export type MeRegionalProviderEmailsMap = { [key: string]: string | undefined };
 export interface MeRegional {
   bio?: string | undefined;
   company?: string | undefined;
   displayName?: string | undefined;
+  /** Deprecated: use global.email. Sunset 30 June 2027. Same value. */
   email?: string | undefined;
   location?: string | undefined;
+  /** Deprecated: use global.provider_emails. Sunset 30 June 2027. Same value. */
   providerEmails?: MeRegionalProviderEmailsMap | undefined;
   [key: string]: unknown;
 }
@@ -670,7 +693,7 @@ export const getMe: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(345, __c21, 9) as any as S.Schema<GetMeOutputBody>,
+  output: __S(346, __c21, 10) as any as S.Schema<GetMeOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1476,6 +1499,18 @@ function __c21(j: number): any {
     case 4:
       return S.Array(__S(339, __c21, 3));
     case 5:
+      return S.Record(S.String, S.String);
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            name: S.String,
+            project_id: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "MeServiceAccount" });
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1483,20 +1518,22 @@ function __c21(j: number): any {
             avatarUrl: S.optional(S.String),
             createdAt: S.String,
             displayName: S.optional(S.String),
+            email: S.optional(S.String),
             handle: S.optional(S.String),
             handles: __S(340, __c21, 4),
             homeJurisdiction: S.optional(S.String),
+            kind: S.String,
             linkable_providers: S.optional(__S(352, __c22, 0)),
             managing_org: S.optional(__S(304, __c19, 0)),
+            provider_emails: S.optional(__S(341, __c21, 5)),
+            service_account: S.optional(__S(342, __c21, 6)),
             sso_managed: S.Boolean,
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MeGlobal" });
-    case 6:
-      return S.Record(S.String, S.String);
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1505,12 +1542,12 @@ function __c21(j: number): any {
             displayName: S.optional(S.String),
             email: S.optional(S.String),
             location: S.optional(S.String),
-            providerEmails: S.optional(__S(342, __c21, 6)),
+            providerEmails: S.optional(__S(341, __c21, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MeRegional" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1522,18 +1559,18 @@ function __c21(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "MeRegionalUnavailable" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             auth: __S(337, __c21, 1),
             deletion: S.optional(__S(338, __c21, 2)),
-            global: __S(341, __c21, 5),
+            global: __S(343, __c21, 7),
             jurisdiction: S.optional(S.String),
             mode: S.optional(S.String),
-            regional: S.optional(__S(343, __c21, 7)),
-            regionalUnavailable: S.optional(__S(344, __c21, 8)),
+            regional: S.optional(__S(344, __c21, 8)),
+            regionalUnavailable: S.optional(__S(345, __c21, 9)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),

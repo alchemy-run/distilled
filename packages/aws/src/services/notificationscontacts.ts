@@ -174,19 +174,19 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type EmailContactArn = string;
-export type Token = string | redacted.Redacted<string>;
+export type Token = redacted.Redacted<string>;
 export interface ActivateEmailContactRequest {
   arn: string;
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
 }
 export interface ActivateEmailContactResponse {}
-export type EmailContactName = string | redacted.Redacted<string>;
+export type EmailContactName = redacted.Redacted<string>;
 export type EmailContactAddress = string;
 export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateEmailContactRequest {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   emailAddress: string;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -200,14 +200,14 @@ export interface DeleteEmailContactResponse {}
 export interface GetEmailContactRequest {
   arn: string;
 }
-export type SensitiveEmailContactAddress = string | redacted.Redacted<string>;
+export type SensitiveEmailContactAddress = redacted.Redacted<string>;
 export type EmailContactStatus = string;
 export type CreationTime = Date;
 export type UpdateTime = Date;
 export interface EmailContact {
   arn: string;
-  name: string | redacted.Redacted<string>;
-  address: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  address: redacted.Redacted<string>;
   status: string;
   creationTime: Date;
   updateTime: Date;

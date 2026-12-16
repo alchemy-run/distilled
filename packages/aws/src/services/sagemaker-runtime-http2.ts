@@ -396,9 +396,9 @@ export class ServiceUnavailableError
     },
     /*@__PURE__*/ T.HttpError(503),
   ).pipe(C.withServerError, C.withRetryableError) {}
-export type SensitiveBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type SensitiveBlob = redacted.Redacted<Uint8Array>;
 export interface RequestPayloadPart {
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
   DataType?: string | undefined;
   CompletionState?: string | undefined;
   P?: string | undefined;
@@ -412,7 +412,7 @@ export interface InvokeEndpointWithBidirectionalStreamInput {
   ModelQueryString?: string | undefined;
 }
 export interface ResponsePayloadPart {
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
   DataType?: string | undefined;
   CompletionState?: string | undefined;
   P?: string | undefined;

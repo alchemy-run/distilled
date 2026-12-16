@@ -204,7 +204,7 @@ export interface SharedAccessSignatureTokenConnectionInput {
   /** Azure Blob Storage container URL */
   containerUrl: string;
   /** SAS token */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
 }
 /** SAS Token ingestion source */
 export interface SharedAccessSignatureTokenIngestionSourceInput {
@@ -244,7 +244,7 @@ export interface SharedAccessSignatureTokenConnection {
   /** Azure Blob Storage container URL */
   containerUrl: string;
   /** SAS token */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** Azure Blob Storage SAS token expiration in UTC format */
   expiration?: string | undefined;
 }
@@ -1072,7 +1072,7 @@ export interface CreateStacSearchRequest {
   /** Filter language to use for the filter expression. */
   filter_lang?: CreateStacSearchRequestFilterLang | (string & {}) | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type CreateStacSearchResponseType = "FeatureCollection";
@@ -20441,7 +20441,7 @@ export interface SharedAccessSignatureToken {
   /** The expiration date and time of the SAS token in UTC. */
   msft_expiry: string;
   /** The SAS token string used for authentication. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetStacCollectionRequest {
   /** GeoCatalog endpoint, e.g. https://contoso-catalog.gwhqfdeddydpareu.uksouth.geocatalog.spatio.azure.com */
@@ -20661,7 +20661,7 @@ export interface GetStacItemFeaturesRequest {
   /** URL signature duration in minutes. */
   duration?: number | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type GetStacItemFeaturesResponseType = "FeatureCollection";
@@ -20780,7 +20780,7 @@ export interface GetStacSearchRequest {
   /** The CQL filter encoding that the 'filter' value uses. */
   filter_lang?: GetStacSearchRequestFilterLang | (string & {}) | undefined;
   /** Pagination token for fetching the next set of results. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Discriminator property for StacItemOrStacItemCollection. */
 export type GetStacSearchResponseType = "FeatureCollection";
@@ -25211,7 +25211,7 @@ export interface SharedAccessSignatureSignedLink {
   /** The expiry date of the signed link. This indicates when the link will no longer be valid. */
   msft_expiry?: string | undefined;
   /** The URL of the unsigned link. */
-  href: string | Redacted.Redacted<string>;
+  href: Redacted.Redacted<string>;
 }
 export interface UpdateIngestionRequest {
   /** GeoCatalog endpoint, e.g. https://contoso-catalog.gwhqfdeddydpareu.uksouth.geocatalog.spatio.azure.com */

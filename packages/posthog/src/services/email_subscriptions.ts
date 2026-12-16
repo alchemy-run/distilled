@@ -38,7 +38,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: MessagingError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `marketing` - Marketing * `transactional` - Transactional */

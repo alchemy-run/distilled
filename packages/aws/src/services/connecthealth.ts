@@ -304,23 +304,23 @@ export interface GetMedicalCodingJobRequest {
 }
 export type MedicalCodingJobArn = string;
 export type JobStatus = "SUBMITTED" | "IN_PROGRESS" | "FAILED" | "SUCCEEDED" | (string & {});
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type Sex = "MALE" | "FEMALE" | "NON_BINARY" | "UNKNOWN" | (string & {});
 export type PatientStatus = "NEW" | "ESTABLISHED" | (string & {});
-export type SensitiveIsoDateString = string | redacted.Redacted<string>;
+export type SensitiveIsoDateString = redacted.Redacted<string>;
 export interface MedicalCodesPatientContext {
   sex?: Sex | undefined;
   status?: PatientStatus | undefined;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
-  insurance?: string | redacted.Redacted<string> | undefined;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
+  insurance?: redacted.Redacted<string> | undefined;
 }
 export type EncounterType = "TELEHEALTH" | "IN_PERSON" | (string & {});
 export type SensitiveNonNegativeInteger = number;
 export interface MedicalCodesEncounterContext {
   encounterType?: EncounterType | undefined;
-  encounterReason?: string | redacted.Redacted<string> | undefined;
+  encounterReason?: redacted.Redacted<string> | undefined;
   afterHours?: boolean | undefined;
-  encounterDate?: string | redacted.Redacted<string> | undefined;
+  encounterDate?: redacted.Redacted<string> | undefined;
   encounterDurationMinutes?: number | undefined;
 }
 export interface MedicalCodingOutputDataConfig {
@@ -336,7 +336,7 @@ export interface GetMedicalCodingJobResponse {
   jobStatus: JobStatus;
   creationTime?: Date | undefined;
   updatedTime?: Date | undefined;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   patientContext?: MedicalCodesPatientContext | undefined;
   encounterContext?: MedicalCodesEncounterContext | undefined;
   outputDataConfig: MedicalCodingOutputDataConfig;
@@ -460,8 +460,8 @@ export interface InsightsOutput {
 }
 export type Pronouns = "HE_HIM" | "SHE_HER" | "THEY_THEM" | (string & {});
 export interface PatientInsightsPatientContext {
-  patientId: string | redacted.Redacted<string>;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
+  patientId: redacted.Redacted<string>;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
   pronouns?: Pronouns | undefined;
 }
 export type InsightsType = "PRE_VISIT" | (string & {});
@@ -469,18 +469,18 @@ export interface InsightsContext {
   insightsType: InsightsType;
 }
 export interface PatientInsightsEncounterContext {
-  encounterReason: string | redacted.Redacted<string>;
+  encounterReason: redacted.Redacted<string>;
 }
 export type ProviderRole = "CLINICIAN" | (string & {});
 export type Specialty = "PRIMARY_CARE" | (string & {});
 export interface UserContext {
   role: ProviderRole;
-  userId: string | redacted.Redacted<string>;
+  userId: redacted.Redacted<string>;
   specialty?: Specialty | undefined;
 }
 export interface FHIRServer {
   fhirEndpoint: string;
-  oauthToken?: string | redacted.Redacted<string> | undefined;
+  oauthToken?: redacted.Redacted<string> | undefined;
 }
 export interface S3Source {
   uri: string;
@@ -571,7 +571,7 @@ export interface ListTagsForResourceOutput {
 }
 export interface StartMedicalCodingJobRequest {
   domainId: string;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   patientContext?: MedicalCodesPatientContext | undefined;
   encounterContext?: MedicalCodesEncounterContext | undefined;
   outputDataConfig: MedicalCodingOutputDataConfig;
@@ -597,11 +597,11 @@ export interface MedicalScribeSessionControlEvent {
 export interface ManagedTemplate {
   templateType: ManagedNoteTemplate;
 }
-export type SensitiveSectionHeaderString = string | redacted.Redacted<string>;
-export type SensitiveMarkdownString = string | redacted.Redacted<string>;
+export type SensitiveSectionHeaderString = redacted.Redacted<string>;
+export type SensitiveMarkdownString = redacted.Redacted<string>;
 export interface TemplateSectionInstruction {
-  sectionHeader: string | redacted.Redacted<string>;
-  sectionInstruction: string | redacted.Redacted<string>;
+  sectionHeader: redacted.Redacted<string>;
+  sectionInstruction: redacted.Redacted<string>;
 }
 export type TemplateInstructions = TemplateSectionInstruction[];
 export interface CustomTemplate {
@@ -625,14 +625,14 @@ export interface MedicalScribePostStreamActionSettings {
 export interface MedicalCodingContext {
   sex?: Sex | undefined;
   status?: PatientStatus | undefined;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
   encounterType?: EncounterType | undefined;
-  encounterReason?: string | redacted.Redacted<string> | undefined;
+  encounterReason?: redacted.Redacted<string> | undefined;
   afterHours?: boolean | undefined;
-  encounterDate?: string | redacted.Redacted<string> | undefined;
+  encounterDate?: redacted.Redacted<string> | undefined;
 }
 export interface EncounterContext {
-  unstructuredContext?: string | redacted.Redacted<string> | undefined;
+  unstructuredContext?: redacted.Redacted<string> | undefined;
   medicalCodingContext?: MedicalCodingContext | undefined;
 }
 export interface MedicalScribeConfigurationEvent {
@@ -731,14 +731,14 @@ export interface MedicalScribePeriodontalChartEvent {
   reviewItems?: PeriodontalReview[] | undefined;
 }
 export type ChecklistId = string;
-export type ChecklistItemKey = string | redacted.Redacted<string>;
+export type ChecklistItemKey = redacted.Redacted<string>;
 export type ChecklistItemStatus =
   | "DISCUSSED"
   | "PARTIALLY_DISCUSSED"
   | "NOT_DISCUSSED"
   | (string & {});
 export interface ChecklistItem {
-  itemKey: string | redacted.Redacted<string>;
+  itemKey: redacted.Redacted<string>;
   status: ChecklistItemStatus;
 }
 export type ChecklistItemList = ChecklistItem[];
@@ -814,7 +814,7 @@ export interface StartPatientInsightsJobResponse {
 }
 export type ArtifactSourceId = string;
 export type FeedbackArtifactType = "CLINICAL_DOC" | "MEDICAL_CODES" | (string & {});
-export type FeedbackComments = string | redacted.Redacted<string>;
+export type FeedbackComments = redacted.Redacted<string>;
 export type IdempotencyToken = string;
 export interface SubmitFeedbackRequest {
   domainId: string;
@@ -823,7 +823,7 @@ export interface SubmitFeedbackRequest {
   artifactType: FeedbackArtifactType;
   signedArtifactS3Uri: string;
   generatedArtifactS3Uri?: string | undefined;
-  comments?: string | redacted.Redacted<string> | undefined;
+  comments?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface SubmitFeedbackResponse {}

@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Coinbase CDP credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * parses the API Key Secret and the base URL when it is built, so a bad
  * value is a `ConfigError` at setup and no call can fail for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

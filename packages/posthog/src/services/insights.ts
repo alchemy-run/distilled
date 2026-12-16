@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateInsightRequestFormat = "csv" | "json";
 export type BreakdownFilterBreakdownCase1Item = string | number;
@@ -979,8 +997,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -1249,6 +1271,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -3527,6 +3551,7 @@ export interface Response2 {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: Response2WarningsList | null | undefined;
 }
+export type Response3ColumnDescriptionsList = Array<string | null>;
 export type Response3ColumnFormatsList = Array<string | null>;
 export type Response3ColumnsList = Array<unknown>;
 export type Response3ExplainList = Array<string>;
@@ -3622,6 +3647,8 @@ export type Response3WarningsList = Array<Response3WarningsItem>;
 export interface Response3 {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: Response3ColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: Response3ColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -5823,6 +5850,7 @@ export interface HogQLFilters {
   interval?: IntervalType | (string & {}) | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
 export type HogQLQueryResponseExplainList = Array<string>;
@@ -5836,6 +5864,8 @@ export type HogQLQueryResponseWarningsList = Array<HogQLQueryResponseWarningsIte
 export interface HogQLQueryResponse {
   /** Executed ClickHouse query */
   clickhouse?: string | null | undefined;
+  /** Descriptions of returned columns, aligned with columns. Set for columns read straight from a data warehouse table or view column that has a description; null for the other columns. Not set when no column has one. */
+  column_descriptions?: HogQLQueryResponseColumnDescriptionsList | null | undefined;
   /** Display formats for directly selected virtual properties, aligned with columns. */
   column_formats?: HogQLQueryResponseColumnFormatsList | null | undefined;
   /** Returned columns */
@@ -8238,6 +8268,8 @@ export interface ChartSettings {
   scatter?: ScatterChartSettings | null | undefined;
   seriesBreakdownColumn?: string | null | undefined;
   showAnnotations?: boolean | null | undefined;
+  /** Dashes each line and area series into its last point, for a last row whose period is still in progress. */
+  showLastPointAsIncomplete?: boolean | null | undefined;
   showLegend?: boolean | null | undefined;
   showMovingAverage?: boolean | null | undefined;
   showNullsAsZero?: boolean | null | undefined;
@@ -8432,6 +8464,7 @@ export interface BIPaneSettings {
   /** Calculate reference lines from each pane or from all returned worksheet marks. */
   referenceLines?: ReferenceLines | (string & {}) | null | undefined;
 }
+export type PivotInitialState = "expanded" | "collapsed";
 export type BIConditionGroupFiltersList = Array<string>;
 export type BIConditionGroupGroupsList = Array<BIConditionGroup>;
 export type Operator1 = "AND" | "OR";
@@ -8540,6 +8573,8 @@ export interface BIConfig {
   missingDates?: MissingDates | (string & {}) | null | undefined;
   /** Split the returned groups into charts using these ordered dimension IDs. */
   panes?: BIPaneSettings | null | undefined;
+  /** Initial state of row and column groups, including on dashboard tiles. Unset means expanded. */
+  pivotInitialState?: PivotInitialState | (string & {}) | null | undefined;
   /** Executable catalog query snapshot. Dates and grouping belong to the definition, not the shelves. */
   querySnapshot?: HogQLQuery | null | undefined;
   resultFilterGroup?: BIConditionGroup | null | undefined;
@@ -9171,7 +9206,7 @@ export type SharingConfigurationSharePasswordsList = Array<SharePassword>;
 export interface SharingConfiguration {
   created_at?: string | undefined;
   enabled?: boolean | undefined;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
   share_passwords?: SharingConfigurationSharePasswordsList | undefined;
@@ -10166,7 +10201,7 @@ export const createInsightsSharingPassword: API.OperationMethod<
 }));
 
 export type CreateInsightsViewedError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Record that the current user has just viewed one or more insights. Submitted ids that do not belong to the current project or that point at deleted insights are silently dropped, as are views from impersonated staff-support sessions. Returns 201 on success regardless of how many ids were retained. */
+/** Record that the current user has just viewed one or more insights. Submitted ids that do not belong to the current project, that point at deleted insights, or that point at insights the current user cannot view are silently dropped, as are views from impersonated staff-support sessions. Returns 201 on success regardless of how many ids were retained. */
 export const createInsightsViewed: API.OperationMethod<
   CreateInsightsViewedRequest,
   CreateInsightsViewedResponse,
@@ -10219,7 +10254,7 @@ export const getInsightsActivity: API.OperationMethod<
 }));
 
 export type GetInsightsAllActivityError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Project-wide audit trail across all insights -- who created, edited, deleted, or restored insights, what changed (with before/after diffs), and when. Useful for surfacing what people (or agents) have been working on recently. */
+/** Project-wide audit trail across all insights the current user can view -- who created, edited, deleted, or restored insights, what changed (with before/after diffs), and when. Useful for surfacing what people (or agents) have been working on recently. */
 export const getInsightsAllActivity: API.OperationMethod<
   GetInsightsAllActivityRequest,
   ActivityLogPaginatedResponse,

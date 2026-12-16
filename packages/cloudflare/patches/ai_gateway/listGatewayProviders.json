@@ -1,0 +1,16 @@
+{
+  "description": "Align ai_gateway#ProviderConfigsList with distilled cloudflare/ai-gateway listProviderConfigs",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_gateway#ListGatewayProviders/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

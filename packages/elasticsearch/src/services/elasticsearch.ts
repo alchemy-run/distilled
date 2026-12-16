@@ -47,10 +47,13 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AsyncSearchTypesAsyncSearchResponseException
     | TypesErrorResponseBase
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -73,6 +76,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | AsyncSearchTypesAsyncSearchResponseException
     | Error404Body
@@ -80,6 +85,7 @@ export class NotFound
     | Error404Body2
     | Error404Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AsyncSearchDeleteRequest {
@@ -2100,6 +2106,7 @@ export interface GlobalSearchTypesHighlight {
   /** Set to `styled` to use the built-in tag schema. */
   tags_schema?: GlobalSearchTypesHighlighterTagsSchema | (string & {}) | undefined;
   encoder?: GlobalSearchTypesHighlighterEncoder | (string & {}) | undefined;
+  /** The fields to retrieve highlights for. You can use wildcards to specify fields. Elasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered. To be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each. */
   fields: GlobalSearchTypesHighlightFields;
 }
 export interface TypesScriptField {
@@ -2118,10 +2125,10 @@ export interface TypesScoreSort {
 export type TypesSortMode = "min" | "max" | "sum" | "avg" | "median";
 export type TypesDistanceUnit = "in" | "ft" | "yd" | "mi" | "nmi" | "km" | "m" | "cm" | "mm";
 export interface TypesNestedSortValue {
-  filter?: unknown | undefined;
+  filter?: TypesQueryDslQueryContainer | undefined;
   max_children?: number | undefined;
-  nested?: unknown | undefined;
-  path: unknown;
+  nested?: TypesNestedSortValue | undefined;
+  path: string;
 }
 export interface TypesGeoDistanceSort {
   mode?: TypesSortMode | (string & {}) | undefined;
@@ -3547,11 +3554,1200 @@ export type TypesAggregationsCartesianCentroidAggregation =
   TypesAggregationsCartesianBoundsAggregation;
 /** This property expects an array of regular expressions. The expressions are used to filter out matching sequences from the categorization field values. You can use this functionality to fine tune the categorization by excluding sequences from consideration when categories are defined. For example, you can exclude SQL statements that appear in your log files. This property cannot be used at the same time as categorization_analyzer. If you only want to define simple regular expression filters that are applied prior to tokenization, setting this property is the easiest method. If you also want to customize the tokenizer or post-tokenization filtering, use the categorization_analyzer property instead and include the filters as pattern_replace character filters. */
 export type TypesAggregationsCategorizeTextAggregationCategorizationFiltersList = Array<string>;
-export type TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList = Array<string>;
-export type TypesAggregationsCustomCategorizeTextAnalyzerFilterList = Array<string>;
+export type TypesAnalysisHtmlStripCharFilterType = "html_strip";
+export type TypesAnalysisHtmlStripCharFilterEscapedTagsList = Array<string>;
+export interface TypesAnalysisHtmlStripCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHtmlStripCharFilterType;
+  escaped_tags?: TypesAnalysisHtmlStripCharFilterEscapedTagsList | undefined;
+}
+export type TypesAnalysisMappingCharFilterType = "mapping";
+export type TypesAnalysisMappingCharFilterMappingsList = Array<string>;
+export interface TypesAnalysisMappingCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMappingCharFilterType;
+  mappings?: TypesAnalysisMappingCharFilterMappingsList | undefined;
+  mappings_path?: string | undefined;
+}
+export type TypesAnalysisPatternReplaceCharFilterType = "pattern_replace";
+export interface TypesAnalysisPatternReplaceCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternReplaceCharFilterType;
+  flags?: string | undefined;
+  pattern: string;
+  replacement?: string | undefined;
+}
+export type TypesAnalysisIcuNormalizationCharFilterType = "icu_normalizer";
+export type TypesAnalysisIcuNormalizationMode = "decompose" | "compose";
+export type TypesAnalysisIcuNormalizationType = "nfc" | "nfkc" | "nfkc_cf";
+export interface TypesAnalysisIcuNormalizationCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuNormalizationCharFilterType;
+  mode?: TypesAnalysisIcuNormalizationMode | (string & {}) | undefined;
+  name?: TypesAnalysisIcuNormalizationType | (string & {}) | undefined;
+  unicode_set_filter?: string | undefined;
+}
+export type TypesAnalysisKuromojiIterationMarkCharFilterType = "kuromoji_iteration_mark";
+export interface TypesAnalysisKuromojiIterationMarkCharFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiIterationMarkCharFilterType;
+  normalize_kana: boolean;
+  normalize_kanji: boolean;
+}
+export type TypesAnalysisCharFilterDefinition =
+  | TypesAnalysisHtmlStripCharFilter
+  | TypesAnalysisMappingCharFilter
+  | TypesAnalysisPatternReplaceCharFilter
+  | TypesAnalysisIcuNormalizationCharFilter
+  | TypesAnalysisKuromojiIterationMarkCharFilter;
+export type TypesAnalysisCharFilter = string | TypesAnalysisCharFilterDefinition;
+export type TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList =
+  Array<TypesAnalysisCharFilter>;
+export type TypesAnalysisCharGroupTokenizerType = "char_group";
+export type TypesAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
+export interface TypesAnalysisCharGroupTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisCharGroupTokenizerType;
+  tokenize_on_chars: TypesAnalysisCharGroupTokenizerTokenizeOnCharsList;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisClassicTokenizerType = "classic";
+export interface TypesAnalysisClassicTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisClassicTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisEdgeNGramTokenizerType = "edge_ngram";
+export type TypesAnalysisTokenChar =
+  | "letter"
+  | "digit"
+  | "whitespace"
+  | "punctuation"
+  | "symbol"
+  | "custom";
+export type TypesAnalysisEdgeNGramTokenizerTokenCharsList = Array<
+  TypesAnalysisTokenChar | (string & {})
+>;
+export interface TypesAnalysisEdgeNGramTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisEdgeNGramTokenizerType;
+  custom_token_chars?: string | undefined;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: TypesAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
+}
+export type TypesAnalysisKeywordTokenizerType = "keyword";
+export interface TypesAnalysisKeywordTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordTokenizerType;
+  buffer_size?: number | undefined;
+}
+export type TypesAnalysisLetterTokenizerType = "letter";
+export interface TypesAnalysisLetterTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisLetterTokenizerType;
+}
+export type TypesAnalysisLowercaseTokenizerType = "lowercase";
+export interface TypesAnalysisLowercaseTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisLowercaseTokenizerType;
+}
+export type TypesAnalysisNGramTokenizerType = "ngram";
+export type TypesAnalysisNGramTokenizerTokenCharsList = Array<
+  TypesAnalysisTokenChar | (string & {})
+>;
+export interface TypesAnalysisNGramTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisNGramTokenizerType;
+  custom_token_chars?: string | undefined;
+  max_gram?: number | undefined;
+  min_gram?: number | undefined;
+  token_chars?: TypesAnalysisNGramTokenizerTokenCharsList | undefined;
+}
+export type TypesAnalysisPathHierarchyTokenizerType = "path_hierarchy";
+/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
+export type SpecUtilsStringifiedinteger = number | string;
+/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
+export type SpecUtilsStringifiedboolean = boolean | string;
+export interface TypesAnalysisPathHierarchyTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisPathHierarchyTokenizerType;
+  buffer_size?: SpecUtilsStringifiedinteger | undefined;
+  delimiter?: string | undefined;
+  replacement?: string | undefined;
+  reverse?: SpecUtilsStringifiedboolean | undefined;
+  skip?: SpecUtilsStringifiedinteger | undefined;
+}
+export type TypesAnalysisPatternTokenizerType = "pattern";
+export interface TypesAnalysisPatternTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisPatternTokenizerType;
+  flags?: string | undefined;
+  group?: number | undefined;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisSimplePatternTokenizerType = "simple_pattern";
+export interface TypesAnalysisSimplePatternTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSimplePatternTokenizerType;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisSimplePatternSplitTokenizerType = "simple_pattern_split";
+export interface TypesAnalysisSimplePatternSplitTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSimplePatternSplitTokenizerType;
+  pattern?: string | undefined;
+}
+export type TypesAnalysisStandardTokenizerType = "standard";
+export interface TypesAnalysisStandardTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisStandardTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisThaiTokenizerType = "thai";
+export interface TypesAnalysisThaiTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisThaiTokenizerType;
+}
+export type TypesAnalysisUaxEmailUrlTokenizerType = "uax_url_email";
+export interface TypesAnalysisUaxEmailUrlTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisUaxEmailUrlTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisWhitespaceTokenizerType = "whitespace";
+export interface TypesAnalysisWhitespaceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisWhitespaceTokenizerType;
+  max_token_length?: number | undefined;
+}
+export type TypesAnalysisIcuTokenizerType = "icu_tokenizer";
+export interface TypesAnalysisIcuTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisIcuTokenizerType;
+  rule_files: string;
+}
+export type TypesAnalysisKuromojiTokenizerType = "kuromoji_tokenizer";
+export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
+export type TypesAnalysisKuromojiTokenizerUserDictionaryRulesList = Array<string>;
+export interface TypesAnalysisKuromojiTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiTokenizerType;
+  discard_punctuation?: boolean | undefined;
+  mode: TypesAnalysisKuromojiTokenizationMode | (string & {});
+  nbest_cost?: number | undefined;
+  nbest_examples?: string | undefined;
+  user_dictionary?: string | undefined;
+  user_dictionary_rules?: TypesAnalysisKuromojiTokenizerUserDictionaryRulesList | undefined;
+  discard_compound_token?: boolean | undefined;
+  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
+  lenient?: boolean | undefined;
+}
+export type TypesAnalysisNoriTokenizerType = "nori_tokenizer";
+export type TypesAnalysisNoriDecompoundMode = "discard" | "none" | "mixed";
+export type TypesAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
+export interface TypesAnalysisNoriTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisNoriTokenizerType;
+  decompound_mode?: TypesAnalysisNoriDecompoundMode | (string & {}) | undefined;
+  discard_punctuation?: boolean | undefined;
+  user_dictionary?: string | undefined;
+  user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
+}
+export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
+/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
+export interface TypesAnalysisSmartcnTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnTokenizerType;
+}
+export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
+/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
+export interface TypesAnalysisSmartcnSentenceTokenizer {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnSentenceTokenizerType;
+}
+export type TypesAnalysisTokenizerDefinition =
+  | TypesAnalysisCharGroupTokenizer
+  | TypesAnalysisClassicTokenizer
+  | TypesAnalysisEdgeNGramTokenizer
+  | TypesAnalysisKeywordTokenizer
+  | TypesAnalysisLetterTokenizer
+  | TypesAnalysisLowercaseTokenizer
+  | TypesAnalysisNGramTokenizer
+  | TypesAnalysisPathHierarchyTokenizer
+  | TypesAnalysisPatternTokenizer
+  | TypesAnalysisSimplePatternTokenizer
+  | TypesAnalysisSimplePatternSplitTokenizer
+  | TypesAnalysisStandardTokenizer
+  | TypesAnalysisThaiTokenizer
+  | TypesAnalysisUaxEmailUrlTokenizer
+  | TypesAnalysisWhitespaceTokenizer
+  | TypesAnalysisIcuTokenizer
+  | TypesAnalysisKuromojiTokenizer
+  | TypesAnalysisNoriTokenizer
+  | TypesAnalysisSmartcnTokenizer
+  | TypesAnalysisSmartcnSentenceTokenizer;
+export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
+export type TypesAnalysisApostropheTokenFilterType = "apostrophe";
+export interface TypesAnalysisApostropheTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisApostropheTokenFilterType;
+}
+export type TypesAnalysisArabicStemTokenFilterType = "arabic_stem";
+export interface TypesAnalysisArabicStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisArabicStemTokenFilterType;
+}
+export type TypesAnalysisArabicNormalizationTokenFilterType = "arabic_normalization";
+export interface TypesAnalysisArabicNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisArabicNormalizationTokenFilterType;
+}
+export type TypesAnalysisAsciiFoldingTokenFilterType = "asciifolding";
+export interface TypesAnalysisAsciiFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisAsciiFoldingTokenFilterType;
+  /** If `true`, emit both original tokens and folded tokens. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisBengaliNormalizationTokenFilterType = "bengali_normalization";
+export interface TypesAnalysisBengaliNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisBengaliNormalizationTokenFilterType;
+}
+export type TypesAnalysisBrazilianStemTokenFilterType = "brazilian_stem";
+export interface TypesAnalysisBrazilianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisBrazilianStemTokenFilterType;
+}
+export type TypesAnalysisCjkBigramTokenFilterType = "cjk_bigram";
+export type TypesAnalysisCjkBigramIgnoredScript = "han" | "hangul" | "hiragana" | "katakana";
+/** Array of character scripts for which to disable bigrams. */
+export type TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList = Array<
+  TypesAnalysisCjkBigramIgnoredScript | (string & {})
+>;
+export interface TypesAnalysisCjkBigramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCjkBigramTokenFilterType;
+  /** Array of character scripts for which to disable bigrams. */
+  ignored_scripts?: TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList | undefined;
+  /** If `true`, emit tokens in both bigram and unigram form. If `false`, a CJK character is output in unigram form when it has no adjacent characters. Defaults to `false`. */
+  output_unigrams?: boolean | undefined;
+}
+export type TypesAnalysisCjkWidthTokenFilterType = "cjk_width";
+export interface TypesAnalysisCjkWidthTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCjkWidthTokenFilterType;
+}
+export type TypesAnalysisClassicTokenFilterType = "classic";
+export interface TypesAnalysisClassicTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisClassicTokenFilterType;
+}
+export type TypesAnalysisCommonGramsTokenFilterType = "common_grams";
+export type TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List = Array<string>;
+/** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+export type TypesAnalysisCommonGramsTokenFilterCommonWords =
+  | string
+  | TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List;
+export interface TypesAnalysisCommonGramsTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCommonGramsTokenFilterType;
+  /** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
+  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWords | undefined;
+  /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required. */
+  common_words_path?: string | undefined;
+  /** If `true`, matches for common words matching are case-insensitive. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the filter excludes the following tokens from the output: - Unigrams for common words - Unigrams for terms followed by common words Defaults to `false`. We recommend enabling this parameter for search analyzers. */
+  query_mode?: boolean | undefined;
+}
+export type TypesAnalysisConditionTokenFilterType = "condition";
+/** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
+export type TypesAnalysisConditionTokenFilterFilterList = Array<string>;
+export interface TypesAnalysisConditionTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisConditionTokenFilterType;
+  /** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
+  filter: TypesAnalysisConditionTokenFilterFilterList;
+  /** Predicate script used to apply token filters. If a token matches this script, the filters in the `filter` parameter are applied to the token. */
+  script: TypesScript;
+}
+export type TypesAnalysisCzechStemTokenFilterType = "czech_stem";
+export interface TypesAnalysisCzechStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisCzechStemTokenFilterType;
+}
+export type TypesAnalysisDecimalDigitTokenFilterType = "decimal_digit";
+export interface TypesAnalysisDecimalDigitTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDecimalDigitTokenFilterType;
+}
+export type TypesAnalysisDelimitedPayloadTokenFilterType = "delimited_payload";
+export type TypesAnalysisDelimitedPayloadEncoding = "int" | "float" | "identity";
+export interface TypesAnalysisDelimitedPayloadTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDelimitedPayloadTokenFilterType;
+  /** Character used to separate tokens from payloads. Defaults to `|`. */
+  delimiter?: string | undefined;
+  /** Data type for the stored payload. */
+  encoding?: TypesAnalysisDelimitedPayloadEncoding | (string & {}) | undefined;
+}
+export type TypesAnalysisDutchStemTokenFilterType = "dutch_stem";
+export interface TypesAnalysisDutchStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisDutchStemTokenFilterType;
+}
+export type TypesAnalysisEdgeNGramTokenFilterType = "edge_ngram";
+export type TypesAnalysisEdgeNGramSide = "front" | "back";
+export interface TypesAnalysisEdgeNGramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisEdgeNGramTokenFilterType;
+  /** Maximum character length of a gram. For custom token filters, defaults to `2`. For the built-in edge_ngram filter, defaults to `1`. */
+  max_gram?: number | undefined;
+  /** Minimum character length of a gram. Defaults to `1`. */
+  min_gram?: number | undefined;
+  /** Indicates whether to truncate tokens from the `front` or `back`. Defaults to `front`. */
+  side?: TypesAnalysisEdgeNGramSide | (string & {}) | undefined;
+  /** Emits original token when set to `true`. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisElisionTokenFilterType = "elision";
+export type TypesAnalysisElisionTokenFilterArticlesCase1List = Array<string>;
+/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+export type TypesAnalysisElisionTokenFilterArticles =
+  | string
+  | TypesAnalysisElisionTokenFilterArticlesCase1List;
+export interface TypesAnalysisElisionTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisElisionTokenFilterType;
+  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
+  articles?: TypesAnalysisElisionTokenFilterArticles | undefined;
+  /** Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified. */
+  articles_path?: string | undefined;
+  /** If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`. */
+  articles_case?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisFingerprintTokenFilterType = "fingerprint";
+export interface TypesAnalysisFingerprintTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFingerprintTokenFilterType;
+  /** Maximum character length, including whitespace, of the output token. Defaults to `255`. Concatenated tokens longer than this will result in no token output. */
+  max_output_size?: number | undefined;
+  /** Character to use to concatenate the token stream input. Defaults to a space. */
+  separator?: string | undefined;
+}
+export type TypesAnalysisFlattenGraphTokenFilterType = "flatten_graph";
+export interface TypesAnalysisFlattenGraphTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFlattenGraphTokenFilterType;
+}
+export type TypesAnalysisFrenchStemTokenFilterType = "french_stem";
+export interface TypesAnalysisFrenchStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisFrenchStemTokenFilterType;
+}
+export type TypesAnalysisGermanNormalizationTokenFilterType = "german_normalization";
+export interface TypesAnalysisGermanNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisGermanNormalizationTokenFilterType;
+}
+export type TypesAnalysisGermanStemTokenFilterType = "german_stem";
+export interface TypesAnalysisGermanStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisGermanStemTokenFilterType;
+}
+export type TypesAnalysisHindiNormalizationTokenFilterType = "hindi_normalization";
+export interface TypesAnalysisHindiNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHindiNormalizationTokenFilterType;
+}
+export type TypesAnalysisHunspellTokenFilterType = "hunspell";
+export interface TypesAnalysisHunspellTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisHunspellTokenFilterType;
+  /** If `true`, duplicate tokens are removed from the filter's output. Defaults to `true`. */
+  dedup?: boolean | undefined;
+  /** One or more `.dic` files (e.g, `en_US.dic`, my_custom.dic) to use for the Hunspell dictionary. By default, the `hunspell` filter uses all `.dic` files in the `<$ES_PATH_CONF>/hunspell/<locale>` directory specified using the `lang`, `language`, or `locale` parameter. */
+  dictionary?: string | undefined;
+  /** Locale directory used to specify the `.aff` and `.dic` files for a Hunspell dictionary. */
+  locale: string;
+  /** If `true`, only the longest stemmed version of each token is included in the output. If `false`, all stemmed versions of the token are included. Defaults to `false`. */
+  longest_only?: boolean | undefined;
+}
+/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+export type TypesAnalysisHyphenationDecompounderTokenFilterWordListList = Array<string>;
+export type TypesAnalysisHyphenationDecompounderTokenFilterType = "hyphenation_decompounder";
+export interface TypesAnalysisHyphenationDecompounderTokenFilter {
+  version?: string | undefined;
+  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
+  max_subword_size?: number | undefined;
+  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
+  min_subword_size?: number | undefined;
+  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
+  min_word_size?: number | undefined;
+  /** If `true`, only include the longest matching subword. Defaults to `false`. */
+  only_longest_match?: boolean | undefined;
+  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+  word_list?: TypesAnalysisHyphenationDecompounderTokenFilterWordListList | undefined;
+  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
+  word_list_path?: string | undefined;
+  type: TypesAnalysisHyphenationDecompounderTokenFilterType;
+  /** Path to an Apache FOP (Formatting Objects Processor) XML hyphenation pattern file. This path must be absolute or relative to the `config` location. Only FOP v1.2 compatible files are supported. */
+  hyphenation_patterns_path: string;
+  /** If `true`, do not match sub tokens in tokens that are in the word list. Defaults to `false`. */
+  no_sub_matches?: boolean | undefined;
+  /** If `true`, do not allow overlapping tokens. Defaults to `false`. */
+  no_overlapping_matches?: boolean | undefined;
+}
+export type TypesAnalysisIndicNormalizationTokenFilterType = "indic_normalization";
+export interface TypesAnalysisIndicNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIndicNormalizationTokenFilterType;
+}
+export type TypesAnalysisKeepTypesTokenFilterType = "keep_types";
+export type TypesAnalysisKeepTypesMode = "include" | "exclude";
+/** List of token types to keep or remove. */
+export type TypesAnalysisKeepTypesTokenFilterTypesList = Array<string>;
+export interface TypesAnalysisKeepTypesTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeepTypesTokenFilterType;
+  /** Indicates whether to keep or remove the specified token types. */
+  mode?: TypesAnalysisKeepTypesMode | (string & {}) | undefined;
+  /** List of token types to keep or remove. */
+  types: TypesAnalysisKeepTypesTokenFilterTypesList;
+}
+export type TypesAnalysisKeepWordsTokenFilterType = "keep";
+/** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
+export type TypesAnalysisKeepWordsTokenFilterKeepWordsList = Array<string>;
+export interface TypesAnalysisKeepWordsTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeepWordsTokenFilterType;
+  /** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
+  keep_words?: TypesAnalysisKeepWordsTokenFilterKeepWordsList | undefined;
+  /** If `true`, lowercase all keep words. Defaults to `false`. */
+  keep_words_case?: boolean | undefined;
+  /** Path to a file that contains a list of words to keep. Only tokens that match words in this list are included in the output. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. Either this parameter or `keep_words` must be specified. */
+  keep_words_path?: string | undefined;
+}
+export type TypesAnalysisKeywordMarkerTokenFilterType = "keyword_marker";
+export type TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List = Array<string>;
+/** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+export type TypesAnalysisKeywordMarkerTokenFilterKeywords =
+  | string
+  | TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List;
+export interface TypesAnalysisKeywordMarkerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordMarkerTokenFilterType;
+  /** If `true`, matching for the `keywords` and `keywords_path` parameters ignores letter case. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+  keywords?: TypesAnalysisKeywordMarkerTokenFilterKeywords | undefined;
+  /** Path to a file that contains a list of keywords. Tokens that match these keywords are not stemmed. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. This parameter, `keywords`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
+  keywords_path?: string | undefined;
+  /** Java regular expression used to match tokens. Tokens that match this expression are marked as keywords and not stemmed. This parameter, `keywords`, or `keywords_path` must be specified. You cannot specify this parameter and `keywords` or `keywords_pattern`. */
+  keywords_pattern?: string | undefined;
+}
+export type TypesAnalysisKeywordRepeatTokenFilterType = "keyword_repeat";
+export interface TypesAnalysisKeywordRepeatTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKeywordRepeatTokenFilterType;
+}
+export type TypesAnalysisKStemTokenFilterType = "kstem";
+export interface TypesAnalysisKStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKStemTokenFilterType;
+}
+export type TypesAnalysisLengthTokenFilterType = "length";
+export interface TypesAnalysisLengthTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLengthTokenFilterType;
+  /** Maximum character length of a token. Longer tokens are excluded from the output. Defaults to `Integer.MAX_VALUE`, which is `2^31-1` or `2147483647`. */
+  max?: number | undefined;
+  /** Minimum character length of a token. Shorter tokens are excluded from the output. Defaults to `0`. */
+  min?: number | undefined;
+}
+export type TypesAnalysisLimitTokenCountTokenFilterType = "limit";
+export interface TypesAnalysisLimitTokenCountTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLimitTokenCountTokenFilterType;
+  /** If `true`, the limit filter exhausts the token stream, even if the `max_token_count` has already been reached. Defaults to `false`. */
+  consume_all_tokens?: boolean | undefined;
+  /** Maximum number of tokens to keep. Once this limit is reached, any remaining tokens are excluded from the output. Defaults to `1`. */
+  max_token_count?: SpecUtilsStringifiedinteger | undefined;
+}
+export type TypesAnalysisLowercaseTokenFilterType = "lowercase";
+export type TypesAnalysisLowercaseTokenFilterLanguages = "greek" | "irish" | "turkish";
+export interface TypesAnalysisLowercaseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisLowercaseTokenFilterType;
+  /** Language-specific lowercase token filter to use. */
+  language?: TypesAnalysisLowercaseTokenFilterLanguages | (string & {}) | undefined;
+}
+export type TypesAnalysisMinHashTokenFilterType = "min_hash";
+export interface TypesAnalysisMinHashTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMinHashTokenFilterType;
+  /** Number of buckets to which hashes are assigned. Defaults to `512`. */
+  bucket_count?: number | undefined;
+  /** Number of ways to hash each token in the stream. Defaults to `1`. */
+  hash_count?: number | undefined;
+  /** Number of hashes to keep from each bucket. Defaults to `1`. Hashes are retained by ascending size, starting with the bucket's smallest hash first. */
+  hash_set_size?: number | undefined;
+  /** If `true`, the filter fills empty buckets with the value of the first non-empty bucket to its circular right if the `hash_set_size` is `1`. If the `bucket_count` argument is greater than 1, this parameter defaults to `true`. Otherwise, this parameter defaults to `false`. */
+  with_rotation?: boolean | undefined;
+}
+export type TypesAnalysisMultiplexerTokenFilterType = "multiplexer";
+/** A list of token filters to apply to incoming tokens. */
+export type TypesAnalysisMultiplexerTokenFilterFiltersList = Array<string>;
+export interface TypesAnalysisMultiplexerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisMultiplexerTokenFilterType;
+  /** A list of token filters to apply to incoming tokens. */
+  filters: TypesAnalysisMultiplexerTokenFilterFiltersList;
+  /** If `true` (the default) then emit the original token in addition to the filtered tokens. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisNGramTokenFilterType = "ngram";
+export interface TypesAnalysisNGramTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisNGramTokenFilterType;
+  /** Maximum length of characters in a gram. Defaults to `2`. */
+  max_gram?: number | undefined;
+  /** Minimum length of characters in a gram. Defaults to `1`. */
+  min_gram?: number | undefined;
+  /** Emits original token when set to `true`. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisNoriPartOfSpeechTokenFilterType = "nori_part_of_speech";
+/** An array of part-of-speech tags that should be removed. */
+export type TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList = Array<string>;
+export interface TypesAnalysisNoriPartOfSpeechTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisNoriPartOfSpeechTokenFilterType;
+  /** An array of part-of-speech tags that should be removed. */
+  stoptags?: TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList | undefined;
+}
+export type TypesAnalysisPatternCaptureTokenFilterType = "pattern_capture";
+/** A list of regular expressions to match. */
+export type TypesAnalysisPatternCaptureTokenFilterPatternsList = Array<string>;
+export interface TypesAnalysisPatternCaptureTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternCaptureTokenFilterType;
+  /** A list of regular expressions to match. */
+  patterns: TypesAnalysisPatternCaptureTokenFilterPatternsList;
+  /** If set to `true` (the default) it will emit the original token. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+}
+export type TypesAnalysisPatternReplaceTokenFilterType = "pattern_replace";
+export interface TypesAnalysisPatternReplaceTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPatternReplaceTokenFilterType;
+  /** If `true`, all substrings matching the pattern parameter's regular expression are replaced. If `false`, the filter replaces only the first matching substring in each token. Defaults to `true`. */
+  all?: boolean | undefined;
+  flags?: string | undefined;
+  /** Regular expression, written in Java's regular expression syntax. The filter replaces token substrings matching this pattern with the substring in the `replacement` parameter. */
+  pattern: string;
+  /** Replacement substring. Defaults to an empty substring (`""`). */
+  replacement?: string | undefined;
+}
+export type TypesAnalysisPersianNormalizationTokenFilterType = "persian_normalization";
+export interface TypesAnalysisPersianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPersianNormalizationTokenFilterType;
+}
+export type TypesAnalysisPersianStemTokenFilterType = "persian_stem";
+export interface TypesAnalysisPersianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPersianStemTokenFilterType;
+}
+export type TypesAnalysisPorterStemTokenFilterType = "porter_stem";
+export interface TypesAnalysisPorterStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPorterStemTokenFilterType;
+}
+export type TypesAnalysisPredicateTokenFilterType = "predicate_token_filter";
+export interface TypesAnalysisPredicateTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPredicateTokenFilterType;
+  /** Script containing a condition used to filter incoming tokens. Only tokens that match this script are included in the output. */
+  script: TypesScript;
+}
+export type TypesAnalysisRemoveDuplicatesTokenFilterType = "remove_duplicates";
+export interface TypesAnalysisRemoveDuplicatesTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisRemoveDuplicatesTokenFilterType;
+}
+export type TypesAnalysisReverseTokenFilterType = "reverse";
+export interface TypesAnalysisReverseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisReverseTokenFilterType;
+}
+export type TypesAnalysisRussianStemTokenFilterType = "russian_stem";
+export interface TypesAnalysisRussianStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisRussianStemTokenFilterType;
+}
+export type TypesAnalysisScandinavianFoldingTokenFilterType = "scandinavian_folding";
+export interface TypesAnalysisScandinavianFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisScandinavianFoldingTokenFilterType;
+}
+export type TypesAnalysisScandinavianNormalizationTokenFilterType = "scandinavian_normalization";
+export interface TypesAnalysisScandinavianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisScandinavianNormalizationTokenFilterType;
+}
+export type TypesAnalysisSerbianNormalizationTokenFilterType = "serbian_normalization";
+export interface TypesAnalysisSerbianNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSerbianNormalizationTokenFilterType;
+}
+export type TypesAnalysisShingleTokenFilterType = "shingle";
+export interface TypesAnalysisShingleTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisShingleTokenFilterType;
+  /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
+  filler_token?: Redacted.Redacted<string> | undefined;
+  /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
+  max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
+  /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
+  min_shingle_size?: SpecUtilsStringifiedinteger | undefined;
+  /** If `true`, the output includes the original input tokens. If `false`, the output only includes shingles; the original input tokens are removed. Defaults to `true`. */
+  output_unigrams?: boolean | undefined;
+  /** If `true`, the output includes the original input tokens only if no shingles are produced; if shingles are produced, the output only includes shingles. Defaults to `false`. */
+  output_unigrams_if_no_shingles?: boolean | undefined;
+  /** Separator used to concatenate adjacent tokens to form a shingle. Defaults to a space (`" "`). */
+  token_separator?: string | undefined;
+}
+export type TypesAnalysisSnowballTokenFilterType = "snowball";
+export type TypesAnalysisSnowballLanguage =
+  | "Arabic"
+  | "Armenian"
+  | "Basque"
+  | "Catalan"
+  | "Danish"
+  | "Dutch"
+  | "English"
+  | "Estonian"
+  | "Finnish"
+  | "French"
+  | "German"
+  | "German2"
+  | "Hungarian"
+  | "Italian"
+  | "Irish"
+  | "Kp"
+  | "Lithuanian"
+  | "Lovins"
+  | "Norwegian"
+  | "Porter"
+  | "Portuguese"
+  | "Romanian"
+  | "Russian"
+  | "Serbian"
+  | "Spanish"
+  | "Swedish"
+  | "Turkish";
+export interface TypesAnalysisSnowballTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSnowballTokenFilterType;
+  /** Controls the language used by the stemmer. */
+  language?: TypesAnalysisSnowballLanguage | (string & {}) | undefined;
+}
+export type TypesAnalysisSoraniNormalizationTokenFilterType = "sorani_normalization";
+export interface TypesAnalysisSoraniNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSoraniNormalizationTokenFilterType;
+}
+export type TypesAnalysisStemmerOverrideTokenFilterType = "stemmer_override";
+/** A list of mapping rules to use. */
+export type TypesAnalysisStemmerOverrideTokenFilterRulesList = Array<string>;
+export interface TypesAnalysisStemmerOverrideTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStemmerOverrideTokenFilterType;
+  /** A list of mapping rules to use. */
+  rules?: TypesAnalysisStemmerOverrideTokenFilterRulesList | undefined;
+  /** A path (either relative to `config` location, or absolute) to a list of mappings. */
+  rules_path?: string | undefined;
+}
+export type TypesAnalysisStemmerTokenFilterType = "stemmer";
+export interface TypesAnalysisStemmerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStemmerTokenFilterType;
+  language?: string | undefined;
+}
+export type TypesAnalysisStopTokenFilterType = "stop";
+export type TypesAnalysisStopWordLanguageCase0 =
+  | "_arabic_"
+  | "_armenian_"
+  | "_basque_"
+  | "_bengali_"
+  | "_brazilian_"
+  | "_bulgarian_"
+  | "_catalan_"
+  | "_czech_"
+  | "_danish_"
+  | "_dutch_"
+  | "_english_"
+  | "_estonian_"
+  | "_finnish_"
+  | "_french_"
+  | "_galician_"
+  | "_german_"
+  | "_greek_"
+  | "_hindi_"
+  | "_hungarian_"
+  | "_indonesian_"
+  | "_irish_"
+  | "_italian_"
+  | "_latvian_"
+  | "_lithuanian_"
+  | "_norwegian_"
+  | "_persian_"
+  | "_portuguese_"
+  | "_romanian_"
+  | "_russian_"
+  | "_serbian_"
+  | "_sorani_"
+  | "_spanish_"
+  | "_swedish_"
+  | "_thai_"
+  | "_turkish_"
+  | "_none_";
+export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
+export type TypesAnalysisStopWordsCase1List = Array<string>;
+/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
+export type TypesAnalysisStopWords =
+  | TypesAnalysisStopWordLanguage
+  | TypesAnalysisStopWordsCase1List;
+export interface TypesAnalysisStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisStopTokenFilterType;
+  /** If `true`, stop word matching is case insensitive. For example, if `true`, a stop word of the matches and removes `The`, `THE`, or `the`. Defaults to `false`. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. Defaults to `true`. */
+  remove_trailing?: boolean | undefined;
+  /** Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** Path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+}
+export type TypesAnalysisSynonymFormat = "solr" | "wordnet";
+/** Used to define inline synonyms. */
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsList = Array<string>;
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List = Array<string>;
+/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+export type TypesAnalysisSynonymGraphTokenFilterSynonymsSet =
+  | string
+  | TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List;
+export type TypesAnalysisSynonymGraphTokenFilterType = "synonym_graph";
+export interface TypesAnalysisSynonymGraphTokenFilter {
+  version?: string | undefined;
+  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
+  expand?: boolean | undefined;
+  /** Sets the synonym rules format. */
+  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
+  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
+  lenient?: boolean | undefined;
+  /** Used to define inline synonyms. */
+  synonyms?: TypesAnalysisSynonymGraphTokenFilterSynonymsList | undefined;
+  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
+  synonyms_path?: string | undefined;
+  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+  synonyms_set?: TypesAnalysisSynonymGraphTokenFilterSynonymsSet | undefined;
+  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
+  tokenizer?: string | undefined;
+  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
+  updateable?: boolean | undefined;
+  type: TypesAnalysisSynonymGraphTokenFilterType;
+}
+/** Used to define inline synonyms. */
+export type TypesAnalysisSynonymTokenFilterSynonymsList = Array<string>;
+export type TypesAnalysisSynonymTokenFilterSynonymsSetCase1List = Array<string>;
+/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+export type TypesAnalysisSynonymTokenFilterSynonymsSet =
+  | string
+  | TypesAnalysisSynonymTokenFilterSynonymsSetCase1List;
+export type TypesAnalysisSynonymTokenFilterType = "synonym";
+export interface TypesAnalysisSynonymTokenFilter {
+  version?: string | undefined;
+  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
+  expand?: boolean | undefined;
+  /** Sets the synonym rules format. */
+  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
+  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
+  lenient?: boolean | undefined;
+  /** Used to define inline synonyms. */
+  synonyms?: TypesAnalysisSynonymTokenFilterSynonymsList | undefined;
+  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
+  synonyms_path?: string | undefined;
+  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
+  synonyms_set?: TypesAnalysisSynonymTokenFilterSynonymsSet | undefined;
+  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
+  tokenizer?: string | undefined;
+  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
+  updateable?: boolean | undefined;
+  type: TypesAnalysisSynonymTokenFilterType;
+}
+export type TypesAnalysisTrimTokenFilterType = "trim";
+export interface TypesAnalysisTrimTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisTrimTokenFilterType;
+}
+export type TypesAnalysisTruncateTokenFilterType = "truncate";
+export interface TypesAnalysisTruncateTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisTruncateTokenFilterType;
+  /** Character limit for each token. Tokens exceeding this limit are truncated. Defaults to `10`. */
+  length?: number | undefined;
+}
+export type TypesAnalysisUniqueTokenFilterType = "unique";
+export interface TypesAnalysisUniqueTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisUniqueTokenFilterType;
+  /** If `true`, only remove duplicate tokens in the same position. Defaults to `false`. */
+  only_on_same_position?: boolean | undefined;
+}
+export type TypesAnalysisUppercaseTokenFilterType = "uppercase";
+export interface TypesAnalysisUppercaseTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisUppercaseTokenFilterType;
+}
+/** Array of tokens the filter won't split. */
+export type TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList = Array<string>;
+/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+export type TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList = Array<string>;
+export type TypesAnalysisWordDelimiterGraphTokenFilterType = "word_delimiter_graph";
+export interface TypesAnalysisWordDelimiterGraphTokenFilter {
+  version?: string | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_all?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_numbers?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_words?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_number_parts?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_word_parts?: boolean | undefined;
+  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+  /** Array of tokens the filter won't split. */
+  protected_words?: TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList | undefined;
+  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
+  protected_words_path?: string | undefined;
+  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
+  split_on_case_change?: boolean | undefined;
+  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
+  split_on_numerics?: boolean | undefined;
+  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
+  stem_english_possessive?: boolean | undefined;
+  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table?: TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList | undefined;
+  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table_path?: string | undefined;
+  type: TypesAnalysisWordDelimiterGraphTokenFilterType;
+  /** If `true`, the filter adjusts the offsets of split or catenated tokens to better reflect their actual position in the token stream. Defaults to `true`. */
+  adjust_offsets?: boolean | undefined;
+  /** If `true`, the filter skips tokens with a keyword attribute of true. Defaults to `false`. */
+  ignore_keywords?: boolean | undefined;
+}
+/** Array of tokens the filter won't split. */
+export type TypesAnalysisWordDelimiterTokenFilterProtectedWordsList = Array<string>;
+/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+export type TypesAnalysisWordDelimiterTokenFilterTypeTableList = Array<string>;
+export type TypesAnalysisWordDelimiterTokenFilterType = "word_delimiter";
+export interface TypesAnalysisWordDelimiterTokenFilter {
+  version?: string | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_all?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_numbers?: boolean | undefined;
+  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
+  catenate_words?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_number_parts?: boolean | undefined;
+  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
+  generate_word_parts?: boolean | undefined;
+  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
+  preserve_original?: SpecUtilsStringifiedboolean | undefined;
+  /** Array of tokens the filter won't split. */
+  protected_words?: TypesAnalysisWordDelimiterTokenFilterProtectedWordsList | undefined;
+  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
+  protected_words_path?: string | undefined;
+  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
+  split_on_case_change?: boolean | undefined;
+  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
+  split_on_numerics?: boolean | undefined;
+  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
+  stem_english_possessive?: boolean | undefined;
+  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table?: TypesAnalysisWordDelimiterTokenFilterTypeTableList | undefined;
+  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
+  type_table_path?: string | undefined;
+  type: TypesAnalysisWordDelimiterTokenFilterType;
+}
+export type TypesAnalysisJaStopTokenFilterType = "ja_stop";
+export interface TypesAnalysisJaStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisJaStopTokenFilterType;
+  stopwords?: TypesAnalysisStopWords | undefined;
+}
+export type TypesAnalysisKuromojiStemmerTokenFilterType = "kuromoji_stemmer";
+export interface TypesAnalysisKuromojiStemmerTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiStemmerTokenFilterType;
+  minimum_length: number;
+}
+export type TypesAnalysisKuromojiReadingFormTokenFilterType = "kuromoji_readingform";
+export interface TypesAnalysisKuromojiReadingFormTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiReadingFormTokenFilterType;
+  use_romaji: boolean;
+}
+export type TypesAnalysisKuromojiPartOfSpeechTokenFilterType = "kuromoji_part_of_speech";
+export type TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList = Array<string>;
+export interface TypesAnalysisKuromojiPartOfSpeechTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisKuromojiPartOfSpeechTokenFilterType;
+  stoptags: TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList;
+}
+export type TypesAnalysisIcuCollationTokenFilterType = "icu_collation";
+export type TypesAnalysisIcuCollationAlternate = "shifted" | "non-ignorable";
+export type TypesAnalysisIcuCollationCaseFirst = "lower" | "upper";
+export type TypesAnalysisIcuCollationDecomposition = "no" | "identical";
+export type TypesAnalysisIcuCollationStrength =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "quaternary"
+  | "identical";
+export interface TypesAnalysisIcuCollationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuCollationTokenFilterType;
+  alternate?: TypesAnalysisIcuCollationAlternate | (string & {}) | undefined;
+  caseFirst?: TypesAnalysisIcuCollationCaseFirst | (string & {}) | undefined;
+  caseLevel?: boolean | undefined;
+  country?: string | undefined;
+  decomposition?: TypesAnalysisIcuCollationDecomposition | (string & {}) | undefined;
+  hiraganaQuaternaryMode?: boolean | undefined;
+  language?: string | undefined;
+  numeric?: boolean | undefined;
+  rules?: string | undefined;
+  strength?: TypesAnalysisIcuCollationStrength | (string & {}) | undefined;
+  variableTop?: string | undefined;
+  variant?: string | undefined;
+}
+export type TypesAnalysisIcuFoldingTokenFilterType = "icu_folding";
+export interface TypesAnalysisIcuFoldingTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuFoldingTokenFilterType;
+  unicode_set_filter: string;
+}
+export type TypesAnalysisIcuNormalizationTokenFilterType = "icu_normalizer";
+export interface TypesAnalysisIcuNormalizationTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuNormalizationTokenFilterType;
+  name: TypesAnalysisIcuNormalizationType | (string & {});
+}
+export type TypesAnalysisIcuTransformTokenFilterType = "icu_transform";
+export type TypesAnalysisIcuTransformDirection = "forward" | "reverse";
+export interface TypesAnalysisIcuTransformTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisIcuTransformTokenFilterType;
+  dir?: TypesAnalysisIcuTransformDirection | (string & {}) | undefined;
+  id: string;
+}
+export type TypesAnalysisPhoneticTokenFilterType = "phonetic";
+export type TypesAnalysisPhoneticEncoder =
+  | "metaphone"
+  | "double_metaphone"
+  | "soundex"
+  | "refined_soundex"
+  | "caverphone1"
+  | "caverphone2"
+  | "cologne"
+  | "nysiis"
+  | "koelnerphonetik"
+  | "haasephonetik"
+  | "beider_morse"
+  | "daitch_mokotoff";
+export type TypesAnalysisPhoneticLanguage =
+  | "any"
+  | "common"
+  | "cyrillic"
+  | "english"
+  | "french"
+  | "german"
+  | "hebrew"
+  | "hungarian"
+  | "polish"
+  | "romanian"
+  | "russian"
+  | "spanish";
+export type TypesAnalysisPhoneticTokenFilterLanguagesetCase1List = Array<
+  TypesAnalysisPhoneticLanguage | (string & {})
+>;
+export type TypesAnalysisPhoneticTokenFilterLanguageset =
+  | TypesAnalysisPhoneticLanguage
+  | TypesAnalysisPhoneticTokenFilterLanguagesetCase1List;
+export type TypesAnalysisPhoneticNameType = "generic" | "ashkenazi" | "sephardic";
+export type TypesAnalysisPhoneticRuleType = "approx" | "exact";
+export interface TypesAnalysisPhoneticTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPhoneticTokenFilterType;
+  encoder: TypesAnalysisPhoneticEncoder | (string & {});
+  languageset?: TypesAnalysisPhoneticTokenFilterLanguageset | undefined;
+  max_code_len?: number | undefined;
+  name_type?: TypesAnalysisPhoneticNameType | (string & {}) | undefined;
+  replace?: boolean | undefined;
+  rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
+}
+export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
+/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
+export interface TypesAnalysisPolishStemTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStemTokenFilterType;
+}
+export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
+/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
+export interface TypesAnalysisPolishStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisPolishStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
+export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
+export interface TypesAnalysisDictionaryDecompounderTokenFilter {
+  version?: string | undefined;
+  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
+  max_subword_size?: number | undefined;
+  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
+  min_subword_size?: number | undefined;
+  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
+  min_word_size?: number | undefined;
+  /** If `true`, only include the longest matching subword. Defaults to `false`. */
+  only_longest_match?: boolean | undefined;
+  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
+  word_list?: TypesAnalysisDictionaryDecompounderTokenFilterWordListList | undefined;
+  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
+  word_list_path?: string | undefined;
+  type: TypesAnalysisDictionaryDecompounderTokenFilterType;
+}
+export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
+/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
+export interface TypesAnalysisSmartcnStopTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnStopTokenFilterType;
+  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
+  stopwords?: TypesAnalysisStopWords | undefined;
+  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
+  stopwords_path?: string | undefined;
+  /** If `true`, stop word matching is case insensitive. */
+  ignore_case?: boolean | undefined;
+  /** If `true`, the last token of a stream is removed if it's a stop word. */
+  remove_trailing?: boolean | undefined;
+}
+export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
+/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
+export interface TypesAnalysisSmartcnWordTokenFilter {
+  version?: string | undefined;
+  type: TypesAnalysisSmartcnWordTokenFilterType;
+}
+export type TypesAnalysisTokenFilterDefinition =
+  | TypesAnalysisApostropheTokenFilter
+  | TypesAnalysisArabicStemTokenFilter
+  | TypesAnalysisArabicNormalizationTokenFilter
+  | TypesAnalysisAsciiFoldingTokenFilter
+  | TypesAnalysisBengaliNormalizationTokenFilter
+  | TypesAnalysisBrazilianStemTokenFilter
+  | TypesAnalysisCjkBigramTokenFilter
+  | TypesAnalysisCjkWidthTokenFilter
+  | TypesAnalysisClassicTokenFilter
+  | TypesAnalysisCommonGramsTokenFilter
+  | TypesAnalysisConditionTokenFilter
+  | TypesAnalysisCzechStemTokenFilter
+  | TypesAnalysisDecimalDigitTokenFilter
+  | TypesAnalysisDelimitedPayloadTokenFilter
+  | TypesAnalysisDutchStemTokenFilter
+  | TypesAnalysisEdgeNGramTokenFilter
+  | TypesAnalysisElisionTokenFilter
+  | TypesAnalysisFingerprintTokenFilter
+  | TypesAnalysisFlattenGraphTokenFilter
+  | TypesAnalysisFrenchStemTokenFilter
+  | TypesAnalysisGermanNormalizationTokenFilter
+  | TypesAnalysisGermanStemTokenFilter
+  | TypesAnalysisHindiNormalizationTokenFilter
+  | TypesAnalysisHunspellTokenFilter
+  | TypesAnalysisHyphenationDecompounderTokenFilter
+  | TypesAnalysisIndicNormalizationTokenFilter
+  | TypesAnalysisKeepTypesTokenFilter
+  | TypesAnalysisKeepWordsTokenFilter
+  | TypesAnalysisKeywordMarkerTokenFilter
+  | TypesAnalysisKeywordRepeatTokenFilter
+  | TypesAnalysisKStemTokenFilter
+  | TypesAnalysisLengthTokenFilter
+  | TypesAnalysisLimitTokenCountTokenFilter
+  | TypesAnalysisLowercaseTokenFilter
+  | TypesAnalysisMinHashTokenFilter
+  | TypesAnalysisMultiplexerTokenFilter
+  | TypesAnalysisNGramTokenFilter
+  | TypesAnalysisNoriPartOfSpeechTokenFilter
+  | TypesAnalysisPatternCaptureTokenFilter
+  | TypesAnalysisPatternReplaceTokenFilter
+  | TypesAnalysisPersianNormalizationTokenFilter
+  | TypesAnalysisPersianStemTokenFilter
+  | TypesAnalysisPorterStemTokenFilter
+  | TypesAnalysisPredicateTokenFilter
+  | TypesAnalysisRemoveDuplicatesTokenFilter
+  | TypesAnalysisReverseTokenFilter
+  | TypesAnalysisRussianStemTokenFilter
+  | TypesAnalysisScandinavianFoldingTokenFilter
+  | TypesAnalysisScandinavianNormalizationTokenFilter
+  | TypesAnalysisSerbianNormalizationTokenFilter
+  | TypesAnalysisShingleTokenFilter
+  | TypesAnalysisSnowballTokenFilter
+  | TypesAnalysisSoraniNormalizationTokenFilter
+  | TypesAnalysisStemmerOverrideTokenFilter
+  | TypesAnalysisStemmerTokenFilter
+  | TypesAnalysisStopTokenFilter
+  | TypesAnalysisSynonymGraphTokenFilter
+  | TypesAnalysisSynonymTokenFilter
+  | TypesAnalysisTrimTokenFilter
+  | TypesAnalysisTruncateTokenFilter
+  | TypesAnalysisUniqueTokenFilter
+  | TypesAnalysisUppercaseTokenFilter
+  | TypesAnalysisWordDelimiterGraphTokenFilter
+  | TypesAnalysisWordDelimiterTokenFilter
+  | TypesAnalysisJaStopTokenFilter
+  | TypesAnalysisKuromojiStemmerTokenFilter
+  | TypesAnalysisKuromojiReadingFormTokenFilter
+  | TypesAnalysisKuromojiPartOfSpeechTokenFilter
+  | TypesAnalysisIcuCollationTokenFilter
+  | TypesAnalysisIcuFoldingTokenFilter
+  | TypesAnalysisIcuNormalizationTokenFilter
+  | TypesAnalysisIcuTransformTokenFilter
+  | TypesAnalysisPhoneticTokenFilter
+  | TypesAnalysisPolishStemTokenFilter
+  | TypesAnalysisPolishStopTokenFilter
+  | TypesAnalysisDictionaryDecompounderTokenFilter
+  | TypesAnalysisSmartcnStopTokenFilter
+  | TypesAnalysisSmartcnWordTokenFilter;
+export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
+export type TypesAggregationsCustomCategorizeTextAnalyzerFilterList =
+  Array<TypesAnalysisTokenFilter>;
 export interface TypesAggregationsCustomCategorizeTextAnalyzer {
   char_filter?: TypesAggregationsCustomCategorizeTextAnalyzerCharFilterList | undefined;
-  tokenizer?: string | undefined;
+  tokenizer?: TypesAnalysisTokenizer | undefined;
   filter?: TypesAggregationsCustomCategorizeTextAnalyzerFilterList | undefined;
 }
 export type TypesAggregationsCategorizeTextAnalyzer =
@@ -5876,11 +7072,11 @@ export interface AuthenticateSecurityOidcRequest {
 }
 export interface AuthenticateSecurityOidcResponse {
   /** The Elasticsearch access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The duration (in seconds) of the tokens. */
   expires_in: number;
   /** The Elasticsearch refresh token. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The type of token. */
   type: string;
 }
@@ -5894,13 +7090,13 @@ export interface AuthenticateSecuritySamlRequest {
 }
 export interface AuthenticateSecuritySamlResponse {
   /** The access token that was generated by Elasticsearch. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The authenticated user's name. */
   username: string;
   /** The amount of time (in seconds) left until the token expires. */
   expires_in: number;
   /** The refresh token that was generated by Elasticsearch. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The name of the realm where the user was authenticated. */
   realm: string;
   /** The id of the request that initiated the authentication process. */
@@ -9644,7 +10840,7 @@ export interface CatShardsShardsRecord {
   node?: string | undefined;
   /** The sync identifier. */
   sync_id?: string | undefined;
-  /** The reason for the last change to the state of an unassigned shard. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
+  /** The reason the shard became unassigned. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
   unassigned_reason?: string | undefined;
   /** The time at which the shard became unassigned in Coordinated Universal Time (UTC). */
   unassigned_at?: string | undefined;
@@ -11005,9 +12201,9 @@ export interface IndicesTypesDataStreamLifecycleRolloverConditions {
 /** Data stream lifecycle with rollover can be used to display the configuration including the default rollover conditions, if asked. */
 export interface IndicesTypesDataStreamLifecycleWithRollover {
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** The least amount of time data should be kept by elasticsearch. */
-  effective_retention?: TypesDuration | undefined;
+  effective_retention?: string | undefined;
   /** Configuration source that can influence the retention of a data stream. */
   retention_determined_by?: IndicesTypesRetentionSource | undefined;
   /** The list of downsampling rounds to execute as part of this downsampling configuration */
@@ -11017,7 +12213,7 @@ export interface IndicesTypesDataStreamLifecycleWithRollover {
   /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
   enabled?: boolean | undefined;
   /** The period after which data stream backing indices are automatically converted to partially mounted searchable snapshots. This field is valid only on main data stream lifecycles and cannot be set on failure-store lifecycles. */
-  frozen_after?: TypesDuration | undefined;
+  frozen_after?: string | undefined;
   /** The conditions which will trigger the rollover of a backing index as configured by the cluster setting `cluster.lifecycle.default.rollover`. This property is an implementation detail and it will only be retrieved when the query param `include_defaults` is set to true. The contents of this field are subject to change. */
   rollover?: IndicesTypesDataStreamLifecycleRolloverConditions | undefined;
 }
@@ -11064,8 +12260,6 @@ export interface IndicesTypesIndexSegmentSort {
 export type IndicesTypesIndexSettingsNumberOfShards = number | string;
 export type IndicesTypesIndexSettingsNumberOfReplicas = number | string;
 export type IndicesTypesIndexCheckOnStartup = "true" | "false" | "checksum";
-/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
-export type SpecUtilsStringifiedinteger = number | string;
 export type IndicesTypesIndexSettingsHidden = boolean | string;
 export interface IndicesTypesMergeScheduler {
   max_thread_count?: SpecUtilsStringifiedinteger | undefined;
@@ -11097,8 +12291,6 @@ export interface IndicesTypesSettingsSearch {
   idle?: IndicesTypesSearchIdle | undefined;
   slowlog?: IndicesTypesSlowlogSettings | undefined;
 }
-/** Some APIs will return values such as numbers also as a string (notably epoch timestamps). This behavior is used to capture this behavior while keeping the semantics of the field type. Depending on the target language, code generators can keep the union or remove it and leniently parse strings to the target type. */
-export type SpecUtilsStringifiedboolean = boolean | string;
 export interface IndicesTypesIndexSettingBlocks {
   read_only?: SpecUtilsStringifiedboolean | undefined;
   read_only_allow_delete?: SpecUtilsStringifiedboolean | undefined;
@@ -11223,49 +12415,6 @@ export interface TypesAnalysisCustomAnalyzer {
   tokenizer: string;
 }
 export type TypesAnalysisFingerprintAnalyzerType = "fingerprint";
-export type TypesAnalysisStopWordLanguageCase0 =
-  | "_arabic_"
-  | "_armenian_"
-  | "_basque_"
-  | "_bengali_"
-  | "_brazilian_"
-  | "_bulgarian_"
-  | "_catalan_"
-  | "_czech_"
-  | "_danish_"
-  | "_dutch_"
-  | "_english_"
-  | "_estonian_"
-  | "_finnish_"
-  | "_french_"
-  | "_galician_"
-  | "_german_"
-  | "_greek_"
-  | "_hindi_"
-  | "_hungarian_"
-  | "_indonesian_"
-  | "_irish_"
-  | "_italian_"
-  | "_latvian_"
-  | "_lithuanian_"
-  | "_norwegian_"
-  | "_persian_"
-  | "_portuguese_"
-  | "_romanian_"
-  | "_russian_"
-  | "_serbian_"
-  | "_sorani_"
-  | "_spanish_"
-  | "_swedish_"
-  | "_thai_"
-  | "_turkish_"
-  | "_none_";
-export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
-export type TypesAnalysisStopWordsCase1List = Array<string>;
-/** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
-export type TypesAnalysisStopWords =
-  | TypesAnalysisStopWordLanguage
-  | TypesAnalysisStopWordsCase1List;
 export interface TypesAnalysisFingerprintAnalyzer {
   type: TypesAnalysisFingerprintAnalyzerType;
   version?: string | undefined;
@@ -11286,7 +12435,6 @@ export interface TypesAnalysisKeywordAnalyzer {
   version?: string | undefined;
 }
 export type TypesAnalysisNoriAnalyzerType = "nori";
-export type TypesAnalysisNoriDecompoundMode = "discard" | "none" | "mixed";
 export type TypesAnalysisNoriAnalyzerStoptagsList = Array<string>;
 export interface TypesAnalysisNoriAnalyzer {
   type: TypesAnalysisNoriAnalyzerType;
@@ -11346,8 +12494,6 @@ export interface TypesAnalysisWhitespaceAnalyzer {
   version?: string | undefined;
 }
 export type TypesAnalysisIcuAnalyzerType = "icu_analyzer";
-export type TypesAnalysisIcuNormalizationType = "nfc" | "nfkc" | "nfkc_cf";
-export type TypesAnalysisIcuNormalizationMode = "decompose" | "compose";
 export interface TypesAnalysisIcuAnalyzer {
   type: TypesAnalysisIcuAnalyzerType;
   method: TypesAnalysisIcuNormalizationType | (string & {});
@@ -11361,7 +12507,6 @@ export interface TypesAnalysisPolishAnalyzer {
 export type TypesAnalysisKuromojiAnalyzerType = "kuromoji";
 /** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
 export type TypesAnalysisKuromojiAnalyzerUserDictionaryRulesList = Array<string>;
-export type TypesAnalysisKuromojiTokenizationMode = "normal" | "search" | "extended";
 export interface TypesAnalysisKuromojiAnalyzer {
   type: TypesAnalysisKuromojiAnalyzerType;
   /** User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together. */
@@ -11383,34 +12528,6 @@ export interface TypesAnalysisSmartcnAnalyzer {
   type: TypesAnalysisSmartcnAnalyzerType;
 }
 export type TypesAnalysisSnowballAnalyzerType = "snowball";
-export type TypesAnalysisSnowballLanguage =
-  | "Arabic"
-  | "Armenian"
-  | "Basque"
-  | "Catalan"
-  | "Danish"
-  | "Dutch"
-  | "English"
-  | "Estonian"
-  | "Finnish"
-  | "French"
-  | "German"
-  | "German2"
-  | "Hungarian"
-  | "Italian"
-  | "Irish"
-  | "Kp"
-  | "Lithuanian"
-  | "Lovins"
-  | "Norwegian"
-  | "Porter"
-  | "Portuguese"
-  | "Romanian"
-  | "Russian"
-  | "Serbian"
-  | "Spanish"
-  | "Swedish"
-  | "Turkish";
 export interface TypesAnalysisSnowballAnalyzer {
   type: TypesAnalysisSnowballAnalyzerType;
   version?: string | undefined;
@@ -11845,940 +12962,11 @@ export type TypesAnalysisAnalyzer =
 export type IndicesTypesIndexSettingsAnalysisAnalyzerMap = {
   [key: string]: TypesAnalysisAnalyzer | undefined;
 };
-export type TypesAnalysisHtmlStripCharFilterType = "html_strip";
-export type TypesAnalysisHtmlStripCharFilterEscapedTagsList = Array<string>;
-export interface TypesAnalysisHtmlStripCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHtmlStripCharFilterType;
-  escaped_tags?: TypesAnalysisHtmlStripCharFilterEscapedTagsList | undefined;
-}
-export type TypesAnalysisMappingCharFilterType = "mapping";
-export type TypesAnalysisMappingCharFilterMappingsList = Array<string>;
-export interface TypesAnalysisMappingCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMappingCharFilterType;
-  mappings?: TypesAnalysisMappingCharFilterMappingsList | undefined;
-  mappings_path?: string | undefined;
-}
-export type TypesAnalysisPatternReplaceCharFilterType = "pattern_replace";
-export interface TypesAnalysisPatternReplaceCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternReplaceCharFilterType;
-  flags?: string | undefined;
-  pattern: string;
-  replacement?: string | undefined;
-}
-export type TypesAnalysisIcuNormalizationCharFilterType = "icu_normalizer";
-export interface TypesAnalysisIcuNormalizationCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuNormalizationCharFilterType;
-  mode?: TypesAnalysisIcuNormalizationMode | (string & {}) | undefined;
-  name?: TypesAnalysisIcuNormalizationType | (string & {}) | undefined;
-  unicode_set_filter?: string | undefined;
-}
-export type TypesAnalysisKuromojiIterationMarkCharFilterType = "kuromoji_iteration_mark";
-export interface TypesAnalysisKuromojiIterationMarkCharFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiIterationMarkCharFilterType;
-  normalize_kana: boolean;
-  normalize_kanji: boolean;
-}
-export type TypesAnalysisCharFilterDefinition =
-  | TypesAnalysisHtmlStripCharFilter
-  | TypesAnalysisMappingCharFilter
-  | TypesAnalysisPatternReplaceCharFilter
-  | TypesAnalysisIcuNormalizationCharFilter
-  | TypesAnalysisKuromojiIterationMarkCharFilter;
-export type TypesAnalysisCharFilter = string | TypesAnalysisCharFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisCharFilterMap = {
-  [key: string]: TypesAnalysisCharFilter | undefined;
+  [key: string]: TypesAnalysisCharFilterDefinition | undefined;
 };
-export type TypesAnalysisApostropheTokenFilterType = "apostrophe";
-export interface TypesAnalysisApostropheTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisApostropheTokenFilterType;
-}
-export type TypesAnalysisArabicStemTokenFilterType = "arabic_stem";
-export interface TypesAnalysisArabicStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisArabicStemTokenFilterType;
-}
-export type TypesAnalysisArabicNormalizationTokenFilterType = "arabic_normalization";
-export interface TypesAnalysisArabicNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisArabicNormalizationTokenFilterType;
-}
-export type TypesAnalysisAsciiFoldingTokenFilterType = "asciifolding";
-export interface TypesAnalysisAsciiFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisAsciiFoldingTokenFilterType;
-  /** If `true`, emit both original tokens and folded tokens. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisBengaliNormalizationTokenFilterType = "bengali_normalization";
-export interface TypesAnalysisBengaliNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisBengaliNormalizationTokenFilterType;
-}
-export type TypesAnalysisBrazilianStemTokenFilterType = "brazilian_stem";
-export interface TypesAnalysisBrazilianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisBrazilianStemTokenFilterType;
-}
-export type TypesAnalysisCjkBigramTokenFilterType = "cjk_bigram";
-export type TypesAnalysisCjkBigramIgnoredScript = "han" | "hangul" | "hiragana" | "katakana";
-/** Array of character scripts for which to disable bigrams. */
-export type TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList = Array<
-  TypesAnalysisCjkBigramIgnoredScript | (string & {})
->;
-export interface TypesAnalysisCjkBigramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCjkBigramTokenFilterType;
-  /** Array of character scripts for which to disable bigrams. */
-  ignored_scripts?: TypesAnalysisCjkBigramTokenFilterIgnoredScriptsList | undefined;
-  /** If `true`, emit tokens in both bigram and unigram form. If `false`, a CJK character is output in unigram form when it has no adjacent characters. Defaults to `false`. */
-  output_unigrams?: boolean | undefined;
-}
-export type TypesAnalysisCjkWidthTokenFilterType = "cjk_width";
-export interface TypesAnalysisCjkWidthTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCjkWidthTokenFilterType;
-}
-export type TypesAnalysisClassicTokenFilterType = "classic";
-export interface TypesAnalysisClassicTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisClassicTokenFilterType;
-}
-export type TypesAnalysisCommonGramsTokenFilterType = "common_grams";
-export type TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List = Array<string>;
-/** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
-export type TypesAnalysisCommonGramsTokenFilterCommonWords =
-  | string
-  | TypesAnalysisCommonGramsTokenFilterCommonWordsCase1List;
-export interface TypesAnalysisCommonGramsTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCommonGramsTokenFilterType;
-  /** A list of tokens. The filter generates bigrams for these tokens. Also accepts a single token, or a predefined stop words list like `_english_`. Either this or the `common_words_path` parameter is required. */
-  common_words?: TypesAnalysisCommonGramsTokenFilterCommonWords | undefined;
-  /** Path to a file containing a list of tokens. The filter generates bigrams for these tokens. This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this or the `common_words` parameter is required. */
-  common_words_path?: string | undefined;
-  /** If `true`, matches for common words matching are case-insensitive. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the filter excludes the following tokens from the output: - Unigrams for common words - Unigrams for terms followed by common words Defaults to `false`. We recommend enabling this parameter for search analyzers. */
-  query_mode?: boolean | undefined;
-}
-export type TypesAnalysisConditionTokenFilterType = "condition";
-/** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
-export type TypesAnalysisConditionTokenFilterFilterList = Array<string>;
-export interface TypesAnalysisConditionTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisConditionTokenFilterType;
-  /** Array of token filters. If a token matches the predicate script in the `script` parameter, these filters are applied to the token in the order provided. */
-  filter: TypesAnalysisConditionTokenFilterFilterList;
-  /** Predicate script used to apply token filters. If a token matches this script, the filters in the `filter` parameter are applied to the token. */
-  script: TypesScript;
-}
-export type TypesAnalysisCzechStemTokenFilterType = "czech_stem";
-export interface TypesAnalysisCzechStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisCzechStemTokenFilterType;
-}
-export type TypesAnalysisDecimalDigitTokenFilterType = "decimal_digit";
-export interface TypesAnalysisDecimalDigitTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDecimalDigitTokenFilterType;
-}
-export type TypesAnalysisDelimitedPayloadTokenFilterType = "delimited_payload";
-export type TypesAnalysisDelimitedPayloadEncoding = "int" | "float" | "identity";
-export interface TypesAnalysisDelimitedPayloadTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDelimitedPayloadTokenFilterType;
-  /** Character used to separate tokens from payloads. Defaults to `|`. */
-  delimiter?: string | undefined;
-  /** Data type for the stored payload. */
-  encoding?: TypesAnalysisDelimitedPayloadEncoding | (string & {}) | undefined;
-}
-export type TypesAnalysisDutchStemTokenFilterType = "dutch_stem";
-export interface TypesAnalysisDutchStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisDutchStemTokenFilterType;
-}
-export type TypesAnalysisEdgeNGramTokenFilterType = "edge_ngram";
-export type TypesAnalysisEdgeNGramSide = "front" | "back";
-export interface TypesAnalysisEdgeNGramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisEdgeNGramTokenFilterType;
-  /** Maximum character length of a gram. For custom token filters, defaults to `2`. For the built-in edge_ngram filter, defaults to `1`. */
-  max_gram?: number | undefined;
-  /** Minimum character length of a gram. Defaults to `1`. */
-  min_gram?: number | undefined;
-  /** Indicates whether to truncate tokens from the `front` or `back`. Defaults to `front`. */
-  side?: TypesAnalysisEdgeNGramSide | (string & {}) | undefined;
-  /** Emits original token when set to `true`. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisElisionTokenFilterType = "elision";
-export type TypesAnalysisElisionTokenFilterArticlesCase1List = Array<string>;
-/** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-export type TypesAnalysisElisionTokenFilterArticles =
-  | string
-  | TypesAnalysisElisionTokenFilterArticlesCase1List;
-export interface TypesAnalysisElisionTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisElisionTokenFilterType;
-  /** List of elisions to remove. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. Also accepts a single elision. For custom `elision` filters, either this parameter or `articles_path` must be specified. */
-  articles?: TypesAnalysisElisionTokenFilterArticles | undefined;
-  /** Path to a file that contains a list of elisions to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break. To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed. For custom `elision` filters, either this parameter or `articles` must be specified. */
-  articles_path?: string | undefined;
-  /** If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`. */
-  articles_case?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisFingerprintTokenFilterType = "fingerprint";
-export interface TypesAnalysisFingerprintTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFingerprintTokenFilterType;
-  /** Maximum character length, including whitespace, of the output token. Defaults to `255`. Concatenated tokens longer than this will result in no token output. */
-  max_output_size?: number | undefined;
-  /** Character to use to concatenate the token stream input. Defaults to a space. */
-  separator?: string | undefined;
-}
-export type TypesAnalysisFlattenGraphTokenFilterType = "flatten_graph";
-export interface TypesAnalysisFlattenGraphTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFlattenGraphTokenFilterType;
-}
-export type TypesAnalysisFrenchStemTokenFilterType = "french_stem";
-export interface TypesAnalysisFrenchStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisFrenchStemTokenFilterType;
-}
-export type TypesAnalysisGermanNormalizationTokenFilterType = "german_normalization";
-export interface TypesAnalysisGermanNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisGermanNormalizationTokenFilterType;
-}
-export type TypesAnalysisGermanStemTokenFilterType = "german_stem";
-export interface TypesAnalysisGermanStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisGermanStemTokenFilterType;
-}
-export type TypesAnalysisHindiNormalizationTokenFilterType = "hindi_normalization";
-export interface TypesAnalysisHindiNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHindiNormalizationTokenFilterType;
-}
-export type TypesAnalysisHunspellTokenFilterType = "hunspell";
-export interface TypesAnalysisHunspellTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisHunspellTokenFilterType;
-  /** If `true`, duplicate tokens are removed from the filter's output. Defaults to `true`. */
-  dedup?: boolean | undefined;
-  /** One or more `.dic` files (e.g, `en_US.dic`, my_custom.dic) to use for the Hunspell dictionary. By default, the `hunspell` filter uses all `.dic` files in the `<$ES_PATH_CONF>/hunspell/<locale>` directory specified using the `lang`, `language`, or `locale` parameter. */
-  dictionary?: string | undefined;
-  /** Locale directory used to specify the `.aff` and `.dic` files for a Hunspell dictionary. */
-  locale: string;
-  /** If `true`, only the longest stemmed version of each token is included in the output. If `false`, all stemmed versions of the token are included. Defaults to `false`. */
-  longest_only?: boolean | undefined;
-}
-/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-export type TypesAnalysisHyphenationDecompounderTokenFilterWordListList = Array<string>;
-export type TypesAnalysisHyphenationDecompounderTokenFilterType = "hyphenation_decompounder";
-export interface TypesAnalysisHyphenationDecompounderTokenFilter {
-  version?: string | undefined;
-  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
-  max_subword_size?: number | undefined;
-  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
-  min_subword_size?: number | undefined;
-  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
-  min_word_size?: number | undefined;
-  /** If `true`, only include the longest matching subword. Defaults to `false`. */
-  only_longest_match?: boolean | undefined;
-  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-  word_list?: TypesAnalysisHyphenationDecompounderTokenFilterWordListList | undefined;
-  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
-  word_list_path?: string | undefined;
-  type: TypesAnalysisHyphenationDecompounderTokenFilterType;
-  /** Path to an Apache FOP (Formatting Objects Processor) XML hyphenation pattern file. This path must be absolute or relative to the `config` location. Only FOP v1.2 compatible files are supported. */
-  hyphenation_patterns_path: string;
-  /** If `true`, do not match sub tokens in tokens that are in the word list. Defaults to `false`. */
-  no_sub_matches?: boolean | undefined;
-  /** If `true`, do not allow overlapping tokens. Defaults to `false`. */
-  no_overlapping_matches?: boolean | undefined;
-}
-export type TypesAnalysisIndicNormalizationTokenFilterType = "indic_normalization";
-export interface TypesAnalysisIndicNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIndicNormalizationTokenFilterType;
-}
-export type TypesAnalysisKeepTypesTokenFilterType = "keep_types";
-export type TypesAnalysisKeepTypesMode = "include" | "exclude";
-/** List of token types to keep or remove. */
-export type TypesAnalysisKeepTypesTokenFilterTypesList = Array<string>;
-export interface TypesAnalysisKeepTypesTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeepTypesTokenFilterType;
-  /** Indicates whether to keep or remove the specified token types. */
-  mode?: TypesAnalysisKeepTypesMode | (string & {}) | undefined;
-  /** List of token types to keep or remove. */
-  types: TypesAnalysisKeepTypesTokenFilterTypesList;
-}
-export type TypesAnalysisKeepWordsTokenFilterType = "keep";
-/** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
-export type TypesAnalysisKeepWordsTokenFilterKeepWordsList = Array<string>;
-export interface TypesAnalysisKeepWordsTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeepWordsTokenFilterType;
-  /** List of words to keep. Only tokens that match words in this list are included in the output. Either this parameter or `keep_words_path` must be specified. */
-  keep_words?: TypesAnalysisKeepWordsTokenFilterKeepWordsList | undefined;
-  /** If `true`, lowercase all keep words. Defaults to `false`. */
-  keep_words_case?: boolean | undefined;
-  /** Path to a file that contains a list of words to keep. Only tokens that match words in this list are included in the output. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. Either this parameter or `keep_words` must be specified. */
-  keep_words_path?: string | undefined;
-}
-export type TypesAnalysisKeywordMarkerTokenFilterType = "keyword_marker";
-export type TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List = Array<string>;
-/** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-export type TypesAnalysisKeywordMarkerTokenFilterKeywords =
-  | string
-  | TypesAnalysisKeywordMarkerTokenFilterKeywordsCase1List;
-export interface TypesAnalysisKeywordMarkerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordMarkerTokenFilterType;
-  /** If `true`, matching for the `keywords` and `keywords_path` parameters ignores letter case. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** Array of keywords. Tokens that match these keywords are not stemmed. This parameter, `keywords_path`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-  keywords?: TypesAnalysisKeywordMarkerTokenFilterKeywords | undefined;
-  /** Path to a file that contains a list of keywords. Tokens that match these keywords are not stemmed. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each word in the file must be separated by a line break. This parameter, `keywords`, or `keywords_pattern` must be specified. You cannot specify this parameter and `keywords_pattern`. */
-  keywords_path?: string | undefined;
-  /** Java regular expression used to match tokens. Tokens that match this expression are marked as keywords and not stemmed. This parameter, `keywords`, or `keywords_path` must be specified. You cannot specify this parameter and `keywords` or `keywords_pattern`. */
-  keywords_pattern?: string | undefined;
-}
-export type TypesAnalysisKeywordRepeatTokenFilterType = "keyword_repeat";
-export interface TypesAnalysisKeywordRepeatTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordRepeatTokenFilterType;
-}
-export type TypesAnalysisKStemTokenFilterType = "kstem";
-export interface TypesAnalysisKStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKStemTokenFilterType;
-}
-export type TypesAnalysisLengthTokenFilterType = "length";
-export interface TypesAnalysisLengthTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLengthTokenFilterType;
-  /** Maximum character length of a token. Longer tokens are excluded from the output. Defaults to `Integer.MAX_VALUE`, which is `2^31-1` or `2147483647`. */
-  max?: number | undefined;
-  /** Minimum character length of a token. Shorter tokens are excluded from the output. Defaults to `0`. */
-  min?: number | undefined;
-}
-export type TypesAnalysisLimitTokenCountTokenFilterType = "limit";
-export interface TypesAnalysisLimitTokenCountTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLimitTokenCountTokenFilterType;
-  /** If `true`, the limit filter exhausts the token stream, even if the `max_token_count` has already been reached. Defaults to `false`. */
-  consume_all_tokens?: boolean | undefined;
-  /** Maximum number of tokens to keep. Once this limit is reached, any remaining tokens are excluded from the output. Defaults to `1`. */
-  max_token_count?: SpecUtilsStringifiedinteger | undefined;
-}
-export type TypesAnalysisLowercaseTokenFilterType = "lowercase";
-export type TypesAnalysisLowercaseTokenFilterLanguages = "greek" | "irish" | "turkish";
-export interface TypesAnalysisLowercaseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisLowercaseTokenFilterType;
-  /** Language-specific lowercase token filter to use. */
-  language?: TypesAnalysisLowercaseTokenFilterLanguages | (string & {}) | undefined;
-}
-export type TypesAnalysisMinHashTokenFilterType = "min_hash";
-export interface TypesAnalysisMinHashTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMinHashTokenFilterType;
-  /** Number of buckets to which hashes are assigned. Defaults to `512`. */
-  bucket_count?: number | undefined;
-  /** Number of ways to hash each token in the stream. Defaults to `1`. */
-  hash_count?: number | undefined;
-  /** Number of hashes to keep from each bucket. Defaults to `1`. Hashes are retained by ascending size, starting with the bucket's smallest hash first. */
-  hash_set_size?: number | undefined;
-  /** If `true`, the filter fills empty buckets with the value of the first non-empty bucket to its circular right if the `hash_set_size` is `1`. If the `bucket_count` argument is greater than 1, this parameter defaults to `true`. Otherwise, this parameter defaults to `false`. */
-  with_rotation?: boolean | undefined;
-}
-export type TypesAnalysisMultiplexerTokenFilterType = "multiplexer";
-/** A list of token filters to apply to incoming tokens. */
-export type TypesAnalysisMultiplexerTokenFilterFiltersList = Array<string>;
-export interface TypesAnalysisMultiplexerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisMultiplexerTokenFilterType;
-  /** A list of token filters to apply to incoming tokens. */
-  filters: TypesAnalysisMultiplexerTokenFilterFiltersList;
-  /** If `true` (the default) then emit the original token in addition to the filtered tokens. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisNGramTokenFilterType = "ngram";
-export interface TypesAnalysisNGramTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisNGramTokenFilterType;
-  /** Maximum length of characters in a gram. Defaults to `2`. */
-  max_gram?: number | undefined;
-  /** Minimum length of characters in a gram. Defaults to `1`. */
-  min_gram?: number | undefined;
-  /** Emits original token when set to `true`. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisNoriPartOfSpeechTokenFilterType = "nori_part_of_speech";
-/** An array of part-of-speech tags that should be removed. */
-export type TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList = Array<string>;
-export interface TypesAnalysisNoriPartOfSpeechTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisNoriPartOfSpeechTokenFilterType;
-  /** An array of part-of-speech tags that should be removed. */
-  stoptags?: TypesAnalysisNoriPartOfSpeechTokenFilterStoptagsList | undefined;
-}
-export type TypesAnalysisPatternCaptureTokenFilterType = "pattern_capture";
-/** A list of regular expressions to match. */
-export type TypesAnalysisPatternCaptureTokenFilterPatternsList = Array<string>;
-export interface TypesAnalysisPatternCaptureTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternCaptureTokenFilterType;
-  /** A list of regular expressions to match. */
-  patterns: TypesAnalysisPatternCaptureTokenFilterPatternsList;
-  /** If set to `true` (the default) it will emit the original token. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-}
-export type TypesAnalysisPatternReplaceTokenFilterType = "pattern_replace";
-export interface TypesAnalysisPatternReplaceTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPatternReplaceTokenFilterType;
-  /** If `true`, all substrings matching the pattern parameter's regular expression are replaced. If `false`, the filter replaces only the first matching substring in each token. Defaults to `true`. */
-  all?: boolean | undefined;
-  flags?: string | undefined;
-  /** Regular expression, written in Java's regular expression syntax. The filter replaces token substrings matching this pattern with the substring in the `replacement` parameter. */
-  pattern: string;
-  /** Replacement substring. Defaults to an empty substring (`""`). */
-  replacement?: string | undefined;
-}
-export type TypesAnalysisPersianNormalizationTokenFilterType = "persian_normalization";
-export interface TypesAnalysisPersianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPersianNormalizationTokenFilterType;
-}
-export type TypesAnalysisPersianStemTokenFilterType = "persian_stem";
-export interface TypesAnalysisPersianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPersianStemTokenFilterType;
-}
-export type TypesAnalysisPorterStemTokenFilterType = "porter_stem";
-export interface TypesAnalysisPorterStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPorterStemTokenFilterType;
-}
-export type TypesAnalysisPredicateTokenFilterType = "predicate_token_filter";
-export interface TypesAnalysisPredicateTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPredicateTokenFilterType;
-  /** Script containing a condition used to filter incoming tokens. Only tokens that match this script are included in the output. */
-  script: TypesScript;
-}
-export type TypesAnalysisRemoveDuplicatesTokenFilterType = "remove_duplicates";
-export interface TypesAnalysisRemoveDuplicatesTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisRemoveDuplicatesTokenFilterType;
-}
-export type TypesAnalysisReverseTokenFilterType = "reverse";
-export interface TypesAnalysisReverseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisReverseTokenFilterType;
-}
-export type TypesAnalysisRussianStemTokenFilterType = "russian_stem";
-export interface TypesAnalysisRussianStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisRussianStemTokenFilterType;
-}
-export type TypesAnalysisScandinavianFoldingTokenFilterType = "scandinavian_folding";
-export interface TypesAnalysisScandinavianFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisScandinavianFoldingTokenFilterType;
-}
-export type TypesAnalysisScandinavianNormalizationTokenFilterType = "scandinavian_normalization";
-export interface TypesAnalysisScandinavianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisScandinavianNormalizationTokenFilterType;
-}
-export type TypesAnalysisSerbianNormalizationTokenFilterType = "serbian_normalization";
-export interface TypesAnalysisSerbianNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSerbianNormalizationTokenFilterType;
-}
-export type TypesAnalysisShingleTokenFilterType = "shingle";
-export interface TypesAnalysisShingleTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisShingleTokenFilterType;
-  /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
-  filler_token?: string | Redacted.Redacted<string> | undefined;
-  /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
-  max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
-  /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
-  min_shingle_size?: SpecUtilsStringifiedinteger | undefined;
-  /** If `true`, the output includes the original input tokens. If `false`, the output only includes shingles; the original input tokens are removed. Defaults to `true`. */
-  output_unigrams?: boolean | undefined;
-  /** If `true`, the output includes the original input tokens only if no shingles are produced; if shingles are produced, the output only includes shingles. Defaults to `false`. */
-  output_unigrams_if_no_shingles?: boolean | undefined;
-  /** Separator used to concatenate adjacent tokens to form a shingle. Defaults to a space (`" "`). */
-  token_separator?: string | undefined;
-}
-export type TypesAnalysisSnowballTokenFilterType = "snowball";
-export interface TypesAnalysisSnowballTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSnowballTokenFilterType;
-  /** Controls the language used by the stemmer. */
-  language?: TypesAnalysisSnowballLanguage | (string & {}) | undefined;
-}
-export type TypesAnalysisSoraniNormalizationTokenFilterType = "sorani_normalization";
-export interface TypesAnalysisSoraniNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSoraniNormalizationTokenFilterType;
-}
-export type TypesAnalysisStemmerOverrideTokenFilterType = "stemmer_override";
-/** A list of mapping rules to use. */
-export type TypesAnalysisStemmerOverrideTokenFilterRulesList = Array<string>;
-export interface TypesAnalysisStemmerOverrideTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStemmerOverrideTokenFilterType;
-  /** A list of mapping rules to use. */
-  rules?: TypesAnalysisStemmerOverrideTokenFilterRulesList | undefined;
-  /** A path (either relative to `config` location, or absolute) to a list of mappings. */
-  rules_path?: string | undefined;
-}
-export type TypesAnalysisStemmerTokenFilterType = "stemmer";
-export interface TypesAnalysisStemmerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStemmerTokenFilterType;
-  language?: string | undefined;
-}
-export type TypesAnalysisStopTokenFilterType = "stop";
-export interface TypesAnalysisStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisStopTokenFilterType;
-  /** If `true`, stop word matching is case insensitive. For example, if `true`, a stop word of the matches and removes `The`, `THE`, or `the`. Defaults to `false`. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. Defaults to `true`. */
-  remove_trailing?: boolean | undefined;
-  /** Language value, such as `_arabic_` or `_thai_`. Defaults to `_english_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** Path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-}
-export type TypesAnalysisSynonymFormat = "solr" | "wordnet";
-/** Used to define inline synonyms. */
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsList = Array<string>;
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List = Array<string>;
-/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-export type TypesAnalysisSynonymGraphTokenFilterSynonymsSet =
-  | string
-  | TypesAnalysisSynonymGraphTokenFilterSynonymsSetCase1List;
-export type TypesAnalysisSynonymGraphTokenFilterType = "synonym_graph";
-export interface TypesAnalysisSynonymGraphTokenFilter {
-  version?: string | undefined;
-  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
-  expand?: boolean | undefined;
-  /** Sets the synonym rules format. */
-  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
-  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
-  lenient?: boolean | undefined;
-  /** Used to define inline synonyms. */
-  synonyms?: TypesAnalysisSynonymGraphTokenFilterSynonymsList | undefined;
-  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
-  synonyms_path?: string | undefined;
-  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-  synonyms_set?: TypesAnalysisSynonymGraphTokenFilterSynonymsSet | undefined;
-  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
-  tokenizer?: string | undefined;
-  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
-  updateable?: boolean | undefined;
-  type: TypesAnalysisSynonymGraphTokenFilterType;
-}
-/** Used to define inline synonyms. */
-export type TypesAnalysisSynonymTokenFilterSynonymsList = Array<string>;
-export type TypesAnalysisSynonymTokenFilterSynonymsSetCase1List = Array<string>;
-/** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-export type TypesAnalysisSynonymTokenFilterSynonymsSet =
-  | string
-  | TypesAnalysisSynonymTokenFilterSynonymsSetCase1List;
-export type TypesAnalysisSynonymTokenFilterType = "synonym";
-export interface TypesAnalysisSynonymTokenFilter {
-  version?: string | undefined;
-  /** Expands definitions for equivalent synonym rules. Defaults to `true`. */
-  expand?: boolean | undefined;
-  /** Sets the synonym rules format. */
-  format?: TypesAnalysisSynonymFormat | (string & {}) | undefined;
-  /** If `true` ignores errors while parsing the synonym rules. It is important to note that only those synonym rules which cannot get parsed are ignored. Defaults to the value of the `updateable` setting. */
-  lenient?: boolean | undefined;
-  /** Used to define inline synonyms. */
-  synonyms?: TypesAnalysisSynonymTokenFilterSynonymsList | undefined;
-  /** Used to provide a synonym file. This path must be absolute or relative to the `config` location. */
-  synonyms_path?: string | undefined;
-  /** Provide one or more synonym sets created through the Synonyms Management APIs. Maximum 100 sets per filter. */
-  synonyms_set?: TypesAnalysisSynonymTokenFilterSynonymsSet | undefined;
-  /** Controls the tokenizers that will be used to tokenize the synonym, this parameter is for backwards compatibility for indices that created before 6.0. */
-  tokenizer?: string | undefined;
-  /** If `true` allows reloading search analyzers to pick up changes to synonym files. Only to be used for search analyzers. Defaults to `false`. */
-  updateable?: boolean | undefined;
-  type: TypesAnalysisSynonymTokenFilterType;
-}
-export type TypesAnalysisTrimTokenFilterType = "trim";
-export interface TypesAnalysisTrimTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisTrimTokenFilterType;
-}
-export type TypesAnalysisTruncateTokenFilterType = "truncate";
-export interface TypesAnalysisTruncateTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisTruncateTokenFilterType;
-  /** Character limit for each token. Tokens exceeding this limit are truncated. Defaults to `10`. */
-  length?: number | undefined;
-}
-export type TypesAnalysisUniqueTokenFilterType = "unique";
-export interface TypesAnalysisUniqueTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisUniqueTokenFilterType;
-  /** If `true`, only remove duplicate tokens in the same position. Defaults to `false`. */
-  only_on_same_position?: boolean | undefined;
-}
-export type TypesAnalysisUppercaseTokenFilterType = "uppercase";
-export interface TypesAnalysisUppercaseTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisUppercaseTokenFilterType;
-}
-/** Array of tokens the filter won't split. */
-export type TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList = Array<string>;
-/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-export type TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList = Array<string>;
-export type TypesAnalysisWordDelimiterGraphTokenFilterType = "word_delimiter_graph";
-export interface TypesAnalysisWordDelimiterGraphTokenFilter {
-  version?: string | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_all?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_numbers?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_words?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_number_parts?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_word_parts?: boolean | undefined;
-  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-  /** Array of tokens the filter won't split. */
-  protected_words?: TypesAnalysisWordDelimiterGraphTokenFilterProtectedWordsList | undefined;
-  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
-  protected_words_path?: string | undefined;
-  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
-  split_on_case_change?: boolean | undefined;
-  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
-  split_on_numerics?: boolean | undefined;
-  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
-  stem_english_possessive?: boolean | undefined;
-  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table?: TypesAnalysisWordDelimiterGraphTokenFilterTypeTableList | undefined;
-  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table_path?: string | undefined;
-  type: TypesAnalysisWordDelimiterGraphTokenFilterType;
-  /** If `true`, the filter adjusts the offsets of split or catenated tokens to better reflect their actual position in the token stream. Defaults to `true`. */
-  adjust_offsets?: boolean | undefined;
-  /** If `true`, the filter skips tokens with a keyword attribute of true. Defaults to `false`. */
-  ignore_keywords?: boolean | undefined;
-}
-/** Array of tokens the filter won't split. */
-export type TypesAnalysisWordDelimiterTokenFilterProtectedWordsList = Array<string>;
-/** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-export type TypesAnalysisWordDelimiterTokenFilterTypeTableList = Array<string>;
-export type TypesAnalysisWordDelimiterTokenFilterType = "word_delimiter";
-export interface TypesAnalysisWordDelimiterTokenFilter {
-  version?: string | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphanumeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_all?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of numeric characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_numbers?: boolean | undefined;
-  /** If `true`, the filter produces catenated tokens for chains of alphabetical characters separated by non-alphabetic delimiters. Defaults to `false`. */
-  catenate_words?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only numeric characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_number_parts?: boolean | undefined;
-  /** If `true`, the filter includes tokens consisting of only alphabetical characters in the output. If `false`, the filter excludes these tokens from the output. Defaults to `true`. */
-  generate_word_parts?: boolean | undefined;
-  /** If `true`, the filter includes the original version of any split tokens in the output. This original version includes non-alphanumeric delimiters. Defaults to `false`. */
-  preserve_original?: SpecUtilsStringifiedboolean | undefined;
-  /** Array of tokens the filter won't split. */
-  protected_words?: TypesAnalysisWordDelimiterTokenFilterProtectedWordsList | undefined;
-  /** Path to a file that contains a list of tokens the filter won't split. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. */
-  protected_words_path?: string | undefined;
-  /** If `true`, the filter splits tokens at letter case transitions. For example: camelCase -> [ camel, Case ]. Defaults to `true`. */
-  split_on_case_change?: boolean | undefined;
-  /** If `true`, the filter splits tokens at letter-number transitions. For example: j2se -> [ j, 2, se ]. Defaults to `true`. */
-  split_on_numerics?: boolean | undefined;
-  /** If `true`, the filter removes the English possessive (`'s`) from the end of each token. For example: O'Neil's -> [ O, Neil ]. Defaults to `true`. */
-  stem_english_possessive?: boolean | undefined;
-  /** Array of custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table?: TypesAnalysisWordDelimiterTokenFilterTypeTableList | undefined;
-  /** Path to a file that contains custom type mappings for characters. This allows you to map non-alphanumeric characters as numeric or alphanumeric to avoid splitting on those characters. */
-  type_table_path?: string | undefined;
-  type: TypesAnalysisWordDelimiterTokenFilterType;
-}
-export type TypesAnalysisJaStopTokenFilterType = "ja_stop";
-export interface TypesAnalysisJaStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisJaStopTokenFilterType;
-  stopwords?: TypesAnalysisStopWords | undefined;
-}
-export type TypesAnalysisKuromojiStemmerTokenFilterType = "kuromoji_stemmer";
-export interface TypesAnalysisKuromojiStemmerTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiStemmerTokenFilterType;
-  minimum_length: number;
-}
-export type TypesAnalysisKuromojiReadingFormTokenFilterType = "kuromoji_readingform";
-export interface TypesAnalysisKuromojiReadingFormTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiReadingFormTokenFilterType;
-  use_romaji: boolean;
-}
-export type TypesAnalysisKuromojiPartOfSpeechTokenFilterType = "kuromoji_part_of_speech";
-export type TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList = Array<string>;
-export interface TypesAnalysisKuromojiPartOfSpeechTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiPartOfSpeechTokenFilterType;
-  stoptags: TypesAnalysisKuromojiPartOfSpeechTokenFilterStoptagsList;
-}
-export type TypesAnalysisIcuCollationTokenFilterType = "icu_collation";
-export type TypesAnalysisIcuCollationAlternate = "shifted" | "non-ignorable";
-export type TypesAnalysisIcuCollationCaseFirst = "lower" | "upper";
-export type TypesAnalysisIcuCollationDecomposition = "no" | "identical";
-export type TypesAnalysisIcuCollationStrength =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "quaternary"
-  | "identical";
-export interface TypesAnalysisIcuCollationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuCollationTokenFilterType;
-  alternate?: TypesAnalysisIcuCollationAlternate | (string & {}) | undefined;
-  caseFirst?: TypesAnalysisIcuCollationCaseFirst | (string & {}) | undefined;
-  caseLevel?: boolean | undefined;
-  country?: string | undefined;
-  decomposition?: TypesAnalysisIcuCollationDecomposition | (string & {}) | undefined;
-  hiraganaQuaternaryMode?: boolean | undefined;
-  language?: string | undefined;
-  numeric?: boolean | undefined;
-  rules?: string | undefined;
-  strength?: TypesAnalysisIcuCollationStrength | (string & {}) | undefined;
-  variableTop?: string | undefined;
-  variant?: string | undefined;
-}
-export type TypesAnalysisIcuFoldingTokenFilterType = "icu_folding";
-export interface TypesAnalysisIcuFoldingTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuFoldingTokenFilterType;
-  unicode_set_filter: string;
-}
-export type TypesAnalysisIcuNormalizationTokenFilterType = "icu_normalizer";
-export interface TypesAnalysisIcuNormalizationTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuNormalizationTokenFilterType;
-  name: TypesAnalysisIcuNormalizationType | (string & {});
-}
-export type TypesAnalysisIcuTransformTokenFilterType = "icu_transform";
-export type TypesAnalysisIcuTransformDirection = "forward" | "reverse";
-export interface TypesAnalysisIcuTransformTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisIcuTransformTokenFilterType;
-  dir?: TypesAnalysisIcuTransformDirection | (string & {}) | undefined;
-  id: string;
-}
-export type TypesAnalysisPhoneticTokenFilterType = "phonetic";
-export type TypesAnalysisPhoneticEncoder =
-  | "metaphone"
-  | "double_metaphone"
-  | "soundex"
-  | "refined_soundex"
-  | "caverphone1"
-  | "caverphone2"
-  | "cologne"
-  | "nysiis"
-  | "koelnerphonetik"
-  | "haasephonetik"
-  | "beider_morse"
-  | "daitch_mokotoff";
-export type TypesAnalysisPhoneticLanguage =
-  | "any"
-  | "common"
-  | "cyrillic"
-  | "english"
-  | "french"
-  | "german"
-  | "hebrew"
-  | "hungarian"
-  | "polish"
-  | "romanian"
-  | "russian"
-  | "spanish";
-export type TypesAnalysisPhoneticTokenFilterLanguagesetCase1List = Array<
-  TypesAnalysisPhoneticLanguage | (string & {})
->;
-export type TypesAnalysisPhoneticTokenFilterLanguageset =
-  | TypesAnalysisPhoneticLanguage
-  | TypesAnalysisPhoneticTokenFilterLanguagesetCase1List;
-export type TypesAnalysisPhoneticNameType = "generic" | "ashkenazi" | "sephardic";
-export type TypesAnalysisPhoneticRuleType = "approx" | "exact";
-export interface TypesAnalysisPhoneticTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPhoneticTokenFilterType;
-  encoder: TypesAnalysisPhoneticEncoder | (string & {});
-  languageset?: TypesAnalysisPhoneticTokenFilterLanguageset | undefined;
-  max_code_len?: number | undefined;
-  name_type?: TypesAnalysisPhoneticNameType | (string & {}) | undefined;
-  replace?: boolean | undefined;
-  rule_type?: TypesAnalysisPhoneticRuleType | (string & {}) | undefined;
-}
-export type TypesAnalysisPolishStemTokenFilterType = "polish_stem";
-/** Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin. The token filter is not configurable. */
-export interface TypesAnalysisPolishStemTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPolishStemTokenFilterType;
-}
-export type TypesAnalysisPolishStopTokenFilterType = "polish_stop";
-/** Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin. */
-export interface TypesAnalysisPolishStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisPolishStopTokenFilterType;
-  /** The stop words to remove. This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_polish_` to add the predefined list to custom stop words. Defaults to `_polish_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-  /** If `true`, stop word matching is case insensitive. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. */
-  remove_trailing?: boolean | undefined;
-}
-/** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-export type TypesAnalysisDictionaryDecompounderTokenFilterWordListList = Array<string>;
-export type TypesAnalysisDictionaryDecompounderTokenFilterType = "dictionary_decompounder";
-export interface TypesAnalysisDictionaryDecompounderTokenFilter {
-  version?: string | undefined;
-  /** Maximum subword character length. Longer subword tokens are excluded from the output. Defaults to `15`. */
-  max_subword_size?: number | undefined;
-  /** Minimum subword character length. Shorter subword tokens are excluded from the output. Defaults to `2`. */
-  min_subword_size?: number | undefined;
-  /** Minimum word character length. Shorter word tokens are excluded from the output. Defaults to `5`. */
-  min_word_size?: number | undefined;
-  /** If `true`, only include the longest matching subword. Defaults to `false`. */
-  only_longest_match?: boolean | undefined;
-  /** A list of subwords to look for in the token stream. If found, the subword is included in the token output. Either this parameter or `word_list_path` must be specified. */
-  word_list?: TypesAnalysisDictionaryDecompounderTokenFilterWordListList | undefined;
-  /** Path to a file that contains a list of subwords to find in the token stream. If found, the subword is included in the token output. This path must be absolute or relative to the config location, and the file must be UTF-8 encoded. Each token in the file must be separated by a line break. Either this parameter or `word_list` must be specified. */
-  word_list_path?: string | undefined;
-  type: TypesAnalysisDictionaryDecompounderTokenFilterType;
-}
-export type TypesAnalysisSmartcnStopTokenFilterType = "smartcn_stop";
-/** Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin. */
-export interface TypesAnalysisSmartcnStopTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnStopTokenFilterType;
-  /** The stop words to remove. This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words that can include `_smartcn_` to add the predefined list to custom stop words. Defaults to `_smartcn_`. */
-  stopwords?: TypesAnalysisStopWords | undefined;
-  /** The path to a file that contains a list of stop words to remove. This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break. */
-  stopwords_path?: string | undefined;
-  /** If `true`, stop word matching is case insensitive. */
-  ignore_case?: boolean | undefined;
-  /** If `true`, the last token of a stream is removed if it's a stop word. */
-  remove_trailing?: boolean | undefined;
-}
-export type TypesAnalysisSmartcnWordTokenFilterType = "smartcn_word";
-/** Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility. */
-export interface TypesAnalysisSmartcnWordTokenFilter {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnWordTokenFilterType;
-}
-export type TypesAnalysisTokenFilterDefinition =
-  | TypesAnalysisApostropheTokenFilter
-  | TypesAnalysisArabicStemTokenFilter
-  | TypesAnalysisArabicNormalizationTokenFilter
-  | TypesAnalysisAsciiFoldingTokenFilter
-  | TypesAnalysisBengaliNormalizationTokenFilter
-  | TypesAnalysisBrazilianStemTokenFilter
-  | TypesAnalysisCjkBigramTokenFilter
-  | TypesAnalysisCjkWidthTokenFilter
-  | TypesAnalysisClassicTokenFilter
-  | TypesAnalysisCommonGramsTokenFilter
-  | TypesAnalysisConditionTokenFilter
-  | TypesAnalysisCzechStemTokenFilter
-  | TypesAnalysisDecimalDigitTokenFilter
-  | TypesAnalysisDelimitedPayloadTokenFilter
-  | TypesAnalysisDutchStemTokenFilter
-  | TypesAnalysisEdgeNGramTokenFilter
-  | TypesAnalysisElisionTokenFilter
-  | TypesAnalysisFingerprintTokenFilter
-  | TypesAnalysisFlattenGraphTokenFilter
-  | TypesAnalysisFrenchStemTokenFilter
-  | TypesAnalysisGermanNormalizationTokenFilter
-  | TypesAnalysisGermanStemTokenFilter
-  | TypesAnalysisHindiNormalizationTokenFilter
-  | TypesAnalysisHunspellTokenFilter
-  | TypesAnalysisHyphenationDecompounderTokenFilter
-  | TypesAnalysisIndicNormalizationTokenFilter
-  | TypesAnalysisKeepTypesTokenFilter
-  | TypesAnalysisKeepWordsTokenFilter
-  | TypesAnalysisKeywordMarkerTokenFilter
-  | TypesAnalysisKeywordRepeatTokenFilter
-  | TypesAnalysisKStemTokenFilter
-  | TypesAnalysisLengthTokenFilter
-  | TypesAnalysisLimitTokenCountTokenFilter
-  | TypesAnalysisLowercaseTokenFilter
-  | TypesAnalysisMinHashTokenFilter
-  | TypesAnalysisMultiplexerTokenFilter
-  | TypesAnalysisNGramTokenFilter
-  | TypesAnalysisNoriPartOfSpeechTokenFilter
-  | TypesAnalysisPatternCaptureTokenFilter
-  | TypesAnalysisPatternReplaceTokenFilter
-  | TypesAnalysisPersianNormalizationTokenFilter
-  | TypesAnalysisPersianStemTokenFilter
-  | TypesAnalysisPorterStemTokenFilter
-  | TypesAnalysisPredicateTokenFilter
-  | TypesAnalysisRemoveDuplicatesTokenFilter
-  | TypesAnalysisReverseTokenFilter
-  | TypesAnalysisRussianStemTokenFilter
-  | TypesAnalysisScandinavianFoldingTokenFilter
-  | TypesAnalysisScandinavianNormalizationTokenFilter
-  | TypesAnalysisSerbianNormalizationTokenFilter
-  | TypesAnalysisShingleTokenFilter
-  | TypesAnalysisSnowballTokenFilter
-  | TypesAnalysisSoraniNormalizationTokenFilter
-  | TypesAnalysisStemmerOverrideTokenFilter
-  | TypesAnalysisStemmerTokenFilter
-  | TypesAnalysisStopTokenFilter
-  | TypesAnalysisSynonymGraphTokenFilter
-  | TypesAnalysisSynonymTokenFilter
-  | TypesAnalysisTrimTokenFilter
-  | TypesAnalysisTruncateTokenFilter
-  | TypesAnalysisUniqueTokenFilter
-  | TypesAnalysisUppercaseTokenFilter
-  | TypesAnalysisWordDelimiterGraphTokenFilter
-  | TypesAnalysisWordDelimiterTokenFilter
-  | TypesAnalysisJaStopTokenFilter
-  | TypesAnalysisKuromojiStemmerTokenFilter
-  | TypesAnalysisKuromojiReadingFormTokenFilter
-  | TypesAnalysisKuromojiPartOfSpeechTokenFilter
-  | TypesAnalysisIcuCollationTokenFilter
-  | TypesAnalysisIcuFoldingTokenFilter
-  | TypesAnalysisIcuNormalizationTokenFilter
-  | TypesAnalysisIcuTransformTokenFilter
-  | TypesAnalysisPhoneticTokenFilter
-  | TypesAnalysisPolishStemTokenFilter
-  | TypesAnalysisPolishStopTokenFilter
-  | TypesAnalysisDictionaryDecompounderTokenFilter
-  | TypesAnalysisSmartcnStopTokenFilter
-  | TypesAnalysisSmartcnWordTokenFilter;
-export type TypesAnalysisTokenFilter = string | TypesAnalysisTokenFilterDefinition;
 export type IndicesTypesIndexSettingsAnalysisFilterMap = {
-  [key: string]: TypesAnalysisTokenFilter | undefined;
+  [key: string]: TypesAnalysisTokenFilterDefinition | undefined;
 };
 export type TypesAnalysisLowercaseNormalizerType = "lowercase";
 export interface TypesAnalysisLowercaseNormalizer {
@@ -12798,187 +12986,8 @@ export type TypesAnalysisNormalizer =
 export type IndicesTypesIndexSettingsAnalysisNormalizerMap = {
   [key: string]: TypesAnalysisNormalizer | undefined;
 };
-export type TypesAnalysisCharGroupTokenizerType = "char_group";
-export type TypesAnalysisCharGroupTokenizerTokenizeOnCharsList = Array<string>;
-export interface TypesAnalysisCharGroupTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisCharGroupTokenizerType;
-  tokenize_on_chars: TypesAnalysisCharGroupTokenizerTokenizeOnCharsList;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisClassicTokenizerType = "classic";
-export interface TypesAnalysisClassicTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisClassicTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisEdgeNGramTokenizerType = "edge_ngram";
-export type TypesAnalysisTokenChar =
-  | "letter"
-  | "digit"
-  | "whitespace"
-  | "punctuation"
-  | "symbol"
-  | "custom";
-export type TypesAnalysisEdgeNGramTokenizerTokenCharsList = Array<
-  TypesAnalysisTokenChar | (string & {})
->;
-export interface TypesAnalysisEdgeNGramTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisEdgeNGramTokenizerType;
-  custom_token_chars?: string | undefined;
-  max_gram?: number | undefined;
-  min_gram?: number | undefined;
-  token_chars?: TypesAnalysisEdgeNGramTokenizerTokenCharsList | undefined;
-}
-export type TypesAnalysisKeywordTokenizerType = "keyword";
-export interface TypesAnalysisKeywordTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisKeywordTokenizerType;
-  buffer_size?: number | undefined;
-}
-export type TypesAnalysisLetterTokenizerType = "letter";
-export interface TypesAnalysisLetterTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisLetterTokenizerType;
-}
-export type TypesAnalysisLowercaseTokenizerType = "lowercase";
-export interface TypesAnalysisLowercaseTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisLowercaseTokenizerType;
-}
-export type TypesAnalysisNGramTokenizerType = "ngram";
-export type TypesAnalysisNGramTokenizerTokenCharsList = Array<
-  TypesAnalysisTokenChar | (string & {})
->;
-export interface TypesAnalysisNGramTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisNGramTokenizerType;
-  custom_token_chars?: string | undefined;
-  max_gram?: number | undefined;
-  min_gram?: number | undefined;
-  token_chars?: TypesAnalysisNGramTokenizerTokenCharsList | undefined;
-}
-export type TypesAnalysisPathHierarchyTokenizerType = "path_hierarchy";
-export interface TypesAnalysisPathHierarchyTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisPathHierarchyTokenizerType;
-  buffer_size?: SpecUtilsStringifiedinteger | undefined;
-  delimiter?: string | undefined;
-  replacement?: string | undefined;
-  reverse?: SpecUtilsStringifiedboolean | undefined;
-  skip?: SpecUtilsStringifiedinteger | undefined;
-}
-export type TypesAnalysisPatternTokenizerType = "pattern";
-export interface TypesAnalysisPatternTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisPatternTokenizerType;
-  flags?: string | undefined;
-  group?: number | undefined;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisSimplePatternTokenizerType = "simple_pattern";
-export interface TypesAnalysisSimplePatternTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSimplePatternTokenizerType;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisSimplePatternSplitTokenizerType = "simple_pattern_split";
-export interface TypesAnalysisSimplePatternSplitTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSimplePatternSplitTokenizerType;
-  pattern?: string | undefined;
-}
-export type TypesAnalysisStandardTokenizerType = "standard";
-export interface TypesAnalysisStandardTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisStandardTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisThaiTokenizerType = "thai";
-export interface TypesAnalysisThaiTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisThaiTokenizerType;
-}
-export type TypesAnalysisUaxEmailUrlTokenizerType = "uax_url_email";
-export interface TypesAnalysisUaxEmailUrlTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisUaxEmailUrlTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisWhitespaceTokenizerType = "whitespace";
-export interface TypesAnalysisWhitespaceTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisWhitespaceTokenizerType;
-  max_token_length?: number | undefined;
-}
-export type TypesAnalysisIcuTokenizerType = "icu_tokenizer";
-export interface TypesAnalysisIcuTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisIcuTokenizerType;
-  rule_files: string;
-}
-export type TypesAnalysisKuromojiTokenizerType = "kuromoji_tokenizer";
-export type TypesAnalysisKuromojiTokenizerUserDictionaryRulesList = Array<string>;
-export interface TypesAnalysisKuromojiTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisKuromojiTokenizerType;
-  discard_punctuation?: boolean | undefined;
-  mode: TypesAnalysisKuromojiTokenizationMode | (string & {});
-  nbest_cost?: number | undefined;
-  nbest_examples?: string | undefined;
-  user_dictionary?: string | undefined;
-  user_dictionary_rules?: TypesAnalysisKuromojiTokenizerUserDictionaryRulesList | undefined;
-  discard_compound_token?: boolean | undefined;
-  /** If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error. */
-  lenient?: boolean | undefined;
-}
-export type TypesAnalysisNoriTokenizerType = "nori_tokenizer";
-export type TypesAnalysisNoriTokenizerUserDictionaryRulesList = Array<string>;
-export interface TypesAnalysisNoriTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisNoriTokenizerType;
-  decompound_mode?: TypesAnalysisNoriDecompoundMode | (string & {}) | undefined;
-  discard_punctuation?: boolean | undefined;
-  user_dictionary?: string | undefined;
-  user_dictionary_rules?: TypesAnalysisNoriTokenizerUserDictionaryRulesList | undefined;
-}
-export type TypesAnalysisSmartcnTokenizerType = "smartcn_tokenizer";
-/** Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin. The tokenizer is not configurable. */
-export interface TypesAnalysisSmartcnTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnTokenizerType;
-}
-export type TypesAnalysisSmartcnSentenceTokenizerType = "smartcn_sentence";
-/** Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility. Use `smartcn_tokenizer` instead. */
-export interface TypesAnalysisSmartcnSentenceTokenizer {
-  version?: string | undefined;
-  type: TypesAnalysisSmartcnSentenceTokenizerType;
-}
-export type TypesAnalysisTokenizerDefinition =
-  | TypesAnalysisCharGroupTokenizer
-  | TypesAnalysisClassicTokenizer
-  | TypesAnalysisEdgeNGramTokenizer
-  | TypesAnalysisKeywordTokenizer
-  | TypesAnalysisLetterTokenizer
-  | TypesAnalysisLowercaseTokenizer
-  | TypesAnalysisNGramTokenizer
-  | TypesAnalysisPathHierarchyTokenizer
-  | TypesAnalysisPatternTokenizer
-  | TypesAnalysisSimplePatternTokenizer
-  | TypesAnalysisSimplePatternSplitTokenizer
-  | TypesAnalysisStandardTokenizer
-  | TypesAnalysisThaiTokenizer
-  | TypesAnalysisUaxEmailUrlTokenizer
-  | TypesAnalysisWhitespaceTokenizer
-  | TypesAnalysisIcuTokenizer
-  | TypesAnalysisKuromojiTokenizer
-  | TypesAnalysisNoriTokenizer
-  | TypesAnalysisSmartcnTokenizer
-  | TypesAnalysisSmartcnSentenceTokenizer;
-export type TypesAnalysisTokenizer = string | TypesAnalysisTokenizerDefinition;
 export type IndicesTypesIndexSettingsAnalysisTokenizerMap = {
-  [key: string]: TypesAnalysisTokenizer | undefined;
+  [key: string]: TypesAnalysisTokenizerDefinition | undefined;
 };
 export interface IndicesTypesIndexSettingsAnalysis {
   analyzer?: IndicesTypesIndexSettingsAnalysisAnalyzerMap | undefined;
@@ -14956,7 +14965,7 @@ export type ClusterTypesComponentTemplateSummaryResAliasesMap = {
 /** The failure store lifecycle configures the data stream lifecycle configuration for failure indices. */
 export interface IndicesTypesFailureStoreLifecycle {
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
   enabled?: boolean | undefined;
 }
@@ -15401,9 +15410,9 @@ export type IndicesTypesDataStreamLifecycleDownsamplingList = Array<IndicesTypes
 /** Data stream lifecycle denotes that a data stream is managed by the data stream lifecycle and contains the configuration. */
 export interface IndicesTypesDataStreamLifecycle {
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** The least amount of time data should be kept by elasticsearch. */
-  effective_retention?: TypesDuration | undefined;
+  effective_retention?: string | undefined;
   /** Configuration source that can influence the retention of a data stream. */
   retention_determined_by?: IndicesTypesRetentionSource | (string & {}) | undefined;
   /** The list of downsampling rounds to execute as part of this downsampling configuration */
@@ -15413,22 +15422,15 @@ export interface IndicesTypesDataStreamLifecycle {
   /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
   enabled?: boolean | undefined;
   /** The period after which data stream backing indices are automatically converted to partially mounted searchable snapshots. This field is valid only on main data stream lifecycles and cannot be set on failure-store lifecycles. */
-  frozen_after?: TypesDuration | undefined;
+  frozen_after?: string | undefined;
 }
 /** If defined, it turns the failure store on/off (`true`/`false`) for this data stream. A data stream failure store that's disabled (enabled: `false`) will redirect no new failed indices to the failure store; however, it will not remove any existing data from the failure store. */
 export type IndicesTypesDataStreamFailureStoreTemplateEnabled = boolean | string;
-/** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-export type IndicesTypesFailureStoreLifecycleTemplateDataRetention = TypesDuration | string;
 /** Template equivalent of FailureStoreLifecycle that allows nullable values. */
-export interface IndicesTypesFailureStoreLifecycleTemplate {
-  /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: IndicesTypesFailureStoreLifecycleTemplateDataRetention | undefined;
-  /** If defined, it turns data stream lifecycle on/off (`true`/`false`) for this data stream. A data stream lifecycle that's disabled (enabled: `false`) will have no effect on the data stream. */
-  enabled?: boolean | undefined;
-}
+export type IndicesTypesFailureStoreLifecycleTemplate = IndicesTypesFailureStoreLifecycle;
 /** If defined, it specifies the lifecycle configuration for the failure store of this data stream. */
 export type IndicesTypesDataStreamFailureStoreTemplateLifecycle =
-  | IndicesTypesFailureStoreLifecycleTemplate
+  | IndicesTypesFailureStoreLifecycle
   | string;
 /** Template equivalent of DataStreamFailureStore that allows nullable values. */
 export interface IndicesTypesDataStreamFailureStoreTemplate {
@@ -15556,7 +15558,7 @@ export interface ClusterRemoteInfoClusterRemoteProxyInfo {
   /** The maximum number of socket connections to the remote cluster when proxy mode is configured. */
   max_proxy_socket_connections: number;
   /** This field is present and has a value of `::es_redacted::` only when the remote cluster is configured with the API key based model. Otherwise, the field is not present. */
-  cluster_credentials?: string | Redacted.Redacted<string> | undefined;
+  cluster_credentials?: Redacted.Redacted<string> | undefined;
 }
 export type ClusterRemoteInfoClusterRemoteInfo =
   | ClusterRemoteInfoClusterRemoteSniffInfo
@@ -19496,11 +19498,11 @@ export type GlobalHealthReportProjectEncryptionKeyIndicatorDiagnosisList =
   Array<GlobalHealthReportDiagnosis>;
 export interface GlobalHealthReportProjectEncryptionKeyDetails {
   active_key_id?: string | undefined;
-  active_password_id: string | Redacted.Redacted<string>;
+  active_password_id: Redacted.Redacted<string>;
   /** Whether callers must refuse to store secrets when the service is not ready. If `false`, callers may fall back to storing secrets in plaintext (with a warning). */
   encryption_required: boolean;
   key_count?: number | undefined;
-  metadata_password_id?: string | Redacted.Redacted<string> | undefined;
+  metadata_password_id?: Redacted.Redacted<string> | undefined;
   state: string;
 }
 /** PROJECT_ENCRYPTION_KEY */
@@ -19937,7 +19939,7 @@ export interface IndicesAnalyzeExplainAnalyzeToken {
   positionLength: number;
   start_offset: number;
   termFrequency: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: string;
 }
 export type IndicesAnalyzeAnalyzerDetailTokensList = Array<IndicesAnalyzeExplainAnalyzeToken>;
@@ -19969,7 +19971,7 @@ export interface IndicesAnalyzeAnalyzeToken {
   position: number;
   positionLength?: number | undefined;
   start_offset: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: string;
 }
 export type IndicesAnalyzeResponseTokensList = Array<IndicesAnalyzeAnalyzeToken>;
@@ -20550,8 +20552,8 @@ export interface IndicesGetDataLifecycleDataStreamWithLifecycle {
 export type IndicesGetDataLifecycleResponseDataStreamsList =
   Array<IndicesGetDataLifecycleDataStreamWithLifecycle>;
 export interface IndicesGetDataLifecycleTypesGlobalRetention {
-  max_retention?: TypesDuration | undefined;
-  default_retention?: TypesDuration | undefined;
+  max_retention?: string | undefined;
+  default_retention?: string | undefined;
 }
 export interface IndicesGetDataLifecycleResponse {
   data_streams: IndicesGetDataLifecycleResponseDataStreamsList;
@@ -21122,7 +21124,7 @@ export interface IndicesPutDataLifecycleRequest {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** If defined, every document added to this data stream will be stored at least for this time frame. Any time after this duration the document could be deleted. When empty, every document in this data stream will be stored indefinitely. */
-  data_retention?: TypesDuration | undefined;
+  data_retention?: string | undefined;
   /** The downsampling configuration to execute for the managed backing index after rollover. */
   downsampling?: IndicesPutDataLifecycleRequestDownsamplingList | undefined;
   /** The method used to downsample the data. There are two options `aggregate` and `last_value`. It requires `downsampling` to be defined. Defaults to `aggregate`. */
@@ -22988,8 +22990,6 @@ export interface IndicesUpdateAliasesAddAction {
   routing?: string | undefined;
   /** Value used to route search operations to a specific shard. If specified, this overwrites the `routing` value for search operations. Data stream aliases don't support this parameter. */
   search_routing?: string | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export type IndicesUpdateAliasesRemoveActionAliasesCase1List = Array<string>;
 /** Aliases for the action. Index alias names support date math. */
@@ -23005,7 +23005,7 @@ export interface IndicesUpdateAliasesRemoveAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
+  /** If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied. */
   must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesRemoveIndexAction {
@@ -23013,8 +23013,6 @@ export interface IndicesUpdateAliasesRemoveIndexAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesAction {
   /** Adds a data stream or index to an alias. If the alias doesn't exist, the `add` action creates it. */
@@ -23093,7 +23091,7 @@ export interface IndicesValidateQueryRequest {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export interface IndicesValidateQueryIndicesValidationExplanation {
@@ -23138,7 +23136,7 @@ export interface IndicesValidateQuery1Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery1ResponseExplanationsList =
@@ -23178,7 +23176,7 @@ export interface IndicesValidateQuery2Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery2ResponseExplanationsList =
@@ -23218,7 +23216,7 @@ export interface IndicesValidateQuery3Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery3ResponseExplanationsList =
@@ -23829,7 +23827,7 @@ export interface InferenceTypesAi21ServiceSettings {
   /** The name of the model to use for the inference task. Refer to the AI21 models documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `jamba-mini` * `jamba-large` */
   model_id: string;
   /** A valid API key for accessing AI21 API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the AI21 API. By default, the `ai21` service sets the number of requests allowed per minute to 200. Please refer to AI21 documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -23868,7 +23866,7 @@ export type InferencePutAlibabacloudRequestTaskType =
 export type InferenceTypesAlibabaCloudServiceType = "alibabacloud-ai-search";
 export interface InferenceTypesAlibabaCloudServiceSettings {
   /** A valid API key for the AlibabaCloud AI Search API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the host address used for the inference task. You can find the host address in the API keys section of the documentation. */
   host: string;
   /** This setting helps to minimize the number of rate limit errors returned from AlibabaCloud AI Search. By default, the `alibabacloud-ai-search` service sets the number of requests allowed per minute to `1000`. */
@@ -23936,7 +23934,7 @@ export interface InferenceTypesAmazonBedrockServiceSettings {
   /** This setting helps to minimize the number of rate limit errors returned from Amazon Bedrock. By default, the `amazonbedrock` service sets the number of requests allowed per minute to 240. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** A valid AWS secret key that is paired with the `access_key`. For informationg about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface InferenceTypesAmazonBedrockTaskSettings {
   /** For `chat_completion` and `completion` tasks, it sets the maximum number for the output tokens to be generated. */
@@ -24002,7 +24000,7 @@ export interface InferenceTypesAmazonSageMakerServiceSettings {
   /** The region that your endpoint or Amazon Resource Name (ARN) is deployed in. The list of available regions per model can be found in the Amazon SageMaker documentation. */
   region: string;
   /** A valid AWS secret key that is paired with the `access_key`. For information about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The similarity measure used when invoking the `text_embedding` task type. */
   similarity?: InferenceTypesAmazonSageMakerSimilarity | (string & {}) | undefined;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The data type returned by the text embedding model. This value is used when parsing the response back to Elasticsearch data structures. */
@@ -24070,7 +24068,7 @@ export type InferencePutAnthropicRequestTaskType = "completion" | "chat_completi
 export type InferenceTypesAnthropicServiceType = "anthropic";
 export interface InferenceTypesAnthropicServiceSettings {
   /** A valid API key for the Anthropic API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Anthropic documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Anthropic. By default, the `anthropic` service sets the number of requests allowed per minute to 50. */
@@ -24119,7 +24117,7 @@ export type InferencePutAzureaistudioRequestTaskType = "completion" | "rerank" |
 export type InferenceTypesAzureAiStudioServiceType = "azureaistudio";
 export interface InferenceTypesAzureAiStudioServiceSettings {
   /** A valid API key of your Azure AI Studio model deployment. This key can be found on the overview page for your deployment in the management section of your Azure AI Studio account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The type of endpoint that is available for deployment through Azure AI Studio: `token` or `realtime`. The `token` endpoint type is for "pay as you go" endpoints that are billed per token. The `realtime` endpoint type is for "real-time" endpoints that are billed per hour of usage. */
   endpoint_type: string;
   /** The target URL of your Azure AI Studio model deployment. This can be found on the overview page for your deployment in the management section of your Azure AI Studio account. */
@@ -24185,13 +24183,13 @@ export type InferenceTypesAzureOpenAIServiceType = "azureopenai";
 export type InferenceTypesAzureOpenAIServiceSettingsScopesList = Array<string>;
 export interface InferenceTypesAzureOpenAIServiceSettings {
   /** A valid API key for your Azure OpenAI account. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The Azure API version ID to use. It is recommended to use the latest supported non-preview version. */
   api_version: string;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created in the Microsoft app registration portal for your app. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The deployment name of your deployed models. Your Azure OpenAI deployments can be found though the Azure OpenAI Studio portal that is linked to your subscription. */
   deployment_id: string;
   /** A valid Microsoft Entra token. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
@@ -24250,7 +24248,7 @@ export type InferenceTypesCohereEmbeddingType = "binary" | "bit" | "byte" | "flo
 export type InferenceTypesCohereSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesCohereServiceSettings {
   /** A valid API key for your Cohere account. You can find or create your Cohere API keys on the Cohere API key settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `text_embedding` task, the types of embeddings you want to get back. Use `binary` for binary embeddings, which are encoded as bytes with signed int8 precision. Use `bit` for binary embeddings, which are encoded as bytes with signed int8 precision (this is a synonym of `binary`). Use `byte` for signed int8 embeddings (this is a synonym of `int8`). Use `float` for the default float embeddings. Use `int8` for signed int8 embeddings. */
   embedding_type?: InferenceTypesCohereEmbeddingType | (string & {}) | undefined;
   /** For a `completion`, `rerank`, or `text_embedding` task, the name of the model to use for the inference task. * For the available `completion` models, refer to the [Cohere command docs](https://docs.cohere.com/docs/models#command). * For the available `rerank` models, refer to the [Cohere rerank docs](https://docs.cohere.com/reference/rerank-1). * For the available `text_embedding` models, refer to [Cohere embed docs](https://docs.cohere.com/reference/embed). */
@@ -24307,7 +24305,7 @@ export type InferencePutContextualaiRequestTaskType = "rerank";
 export type InferenceTypesContextualAIServiceType = "contextualai";
 export interface InferenceTypesContextualAIServiceSettings {
   /** A valid API key for your Contexutual AI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Contextual AI documentation for the list of available rerank models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Contextual AI. The `contextualai` service sets a default number of requests allowed per minute depending on the task type. For `rerank`, it is set to `1000`. */
@@ -24440,7 +24438,7 @@ export type InferencePutDeepseekRequestTaskType = "completion" | "chat_completio
 export type InferenceTypesDeepSeekServiceType = "deepseek";
 export interface InferenceTypesDeepSeekServiceSettings {
   /** A valid API key for your DeepSeek account. You can find or create your DeepSeek API keys on the DeepSeek API key page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `completion` or `chat_completion` task, the name of the model to use for the inference task. For the available `completion` and `chat_completion` models, refer to the [DeepSeek Models & Pricing docs](https://api-docs.deepseek.com/quick_start/pricing). */
   model_id: string;
   /** The URL endpoint to use for the requests. Defaults to `https://api.deepseek.com/chat/completions`. */
@@ -24545,7 +24543,7 @@ export type InferenceTypesFireworksAIServiceType = "fireworksai";
 export type InferenceTypesFireworksAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesFireworksAIServiceSettings {
   /** A valid API key for your Fireworks AI account. You can find or create your API keys in the Fireworks AI dashboard. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Fireworks AI documentation for the list of available models for chat completion, completion, and text embedding. For text embedding, supported models include the Qwen3 embedding family (e.g. `fireworks/qwen3-embedding-8b`) and other models in the Fireworks model library. */
   model_id: string;
   /** The URL endpoint to use for the requests. If not provided, the default Fireworks AI API endpoint is used. */
@@ -24600,7 +24598,7 @@ export type InferencePutGoogleaistudioRequestTaskType = "completion" | "text_emb
 export type InferenceTypesGoogleAiServiceType = "googleaistudio";
 export interface InferenceTypesGoogleAiStudioServiceSettings {
   /** A valid API key of your Google Gemini account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Google documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Google AI Studio. By default, the `googleaistudio` service sets the number of requests allowed per minute to 360. */
@@ -24725,7 +24723,7 @@ export interface InferenceTypesGroqServiceSettings {
   /** The name of the model to use for the inference task. Refer to the Groq model documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `llama-3.3-70b-versatile` */
   model_id: string;
   /** A valid API key for accessing Groq API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the Groq API. By default, the `groq` service sets the number of requests allowed per minute to 1000. Refer to Groq documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -24764,7 +24762,7 @@ export type InferencePutHuggingFaceRequestTaskType =
 export type InferenceTypesHuggingFaceServiceType = "hugging_face";
 export interface InferenceTypesHuggingFaceServiceSettings {
   /** A valid access token for your HuggingFace account. You can create or find your access tokens on the HuggingFace settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** This setting helps to minimize the number of rate limit errors returned from Hugging Face. By default, the `hugging_face` service sets the number of requests allowed per minute to 3000 for all supported tasks. Hugging Face does not publish a universal rate limit -- actual limits may vary. It is recommended to adjust this value based on the capacity and limits of your specific deployment environment. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** The URL endpoint to use for the requests. For `completion` and `chat_completion` tasks, the deployed model must be compatible with the Hugging Face Chat Completion interface (see the linked external documentation for details). The endpoint URL for the request must include `/v1/chat/completions`. If the model supports the OpenAI Chat Completion schema, a toggle should appear in the interface. Enabling this toggle doesn't change any model behavior, it reveals the full endpoint URL needed (which should include `/v1/chat/completions`) when configuring the inference endpoint in Elasticsearch. If the model doesn't support this schema, the toggle may not be shown. */
@@ -24819,7 +24817,7 @@ export type InferenceTypesJinaAISimilarityType = "cosine" | "dot_product" | "l2_
 export type InferenceTypesJinaAIElementType = "binary" | "bit" | "float";
 export interface InferenceTypesJinaAIServiceSettings {
   /** A valid API key of your JinaAI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from JinaAI. By default, the `jinaai` service sets the number of requests allowed per minute to 2000 for all task types. */
@@ -24930,7 +24928,7 @@ export type InferencePutMistralRequestTaskType =
 export type InferenceTypesMistralServiceType = "mistral";
 export interface InferenceTypesMistralServiceSettings {
   /** A valid API key of your Mistral account. You can find your Mistral API keys or you can create a new one on the API Keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The maximum number of tokens per input before chunking occurs. */
   max_input_tokens?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the Mistral models documentation for the list of available models. */
@@ -24976,7 +24974,7 @@ export type InferenceTypesNvidiaServiceType = "nvidia";
 export type InferenceTypesNvidiaSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesNvidiaServiceSettings {
   /** A valid API key for your Nvidia endpoint. Can be found in `API Keys` section of Nvidia account settings. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the Nvidia model endpoint. If not provided, the default endpoint URL is used depending on the task type: * For `text_embedding` task - `https://integrate.api.nvidia.com/v1/embeddings`. * For `completion` and `chat_completion` tasks - `https://integrate.api.nvidia.com/v1/chat/completions`. * For `rerank` task - `https://ai.api.nvidia.com/v1/retrieval/nvidia/reranking`. */
   url?: string | undefined;
   /** The name of the model to use for the inference task. Refer to the model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `nvidia/llama-3.2-nv-embedqa-1b-v2`. * For `completion` and `chat_completion` tasks - `microsoft/phi-3-mini-128k-instruct`. * For `rerank` task - `nv-rerank-qa-mistral-4b:1`. Service doesn't support `text_embedding` task `baai/bge-m3` and `nvidia/nvclip` models due to them not recognizing the `input_type` parameter. */
@@ -25041,11 +25039,11 @@ export type InferenceTypesOpenAIServiceSettingsScopesList = Array<string>;
 export type InferenceTypesOpenAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenAIServiceSettings {
   /** A valid API key of your OpenAI account. You can find your OpenAI API keys in your OpenAI account under the API keys section. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created for your app. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** For a `text_embedding` or `embedding` task, the number of dimensions the resulting output embeddings should have. It is supported only in `text-embedding-3` and later models. If it is not set, the OpenAI defined default for the model is used. */
   dimensions?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the OpenAI documentation for the list of available text embedding models. */
@@ -25115,7 +25113,7 @@ export type InferenceTypesOpenShiftAiServiceType = "openshift_ai";
 export type InferenceTypesOpenShiftAiSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenShiftAiServiceSettings {
   /** A valid API key for your OpenShift AI endpoint. Can be found in `Token authentication` section of model related information. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the OpenShift AI hosted model endpoint. */
   url: string;
   /** The name of the model to use for the inference task. Refer to the hosted model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `gritlm-7b`. * For `completion` and `chat_completion` tasks - `llama-31-8b-instruct`. * For `rerank` task - `bge-reranker-v2-m3`. */
@@ -25235,7 +25233,7 @@ export type InferencePutWatsonxRequestTaskType =
 export type InferenceTypesWatsonxServiceType = "watsonxai";
 export interface InferenceTypesWatsonxServiceSettings {
   /** A valid API key of your Watsonx account. You can find your Watsonx API keys or you can create a new one on the API keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A version parameter that takes a version date in the format of `YYYY-MM-DD`. For the active version data parameters, refer to the Wastonx documentation. */
   api_version: string;
   /** The name of the model to use for the inference task. Refer to the IBM Embedding Models section in the Watsonx documentation for the list of available text embedding models. Refer to the IBM library - Foundation models in Watsonx.ai. */
@@ -27354,9 +27352,9 @@ export interface ListReindexResponse {
 }
 export interface LogoutSecurityOidcRequest {
   /** The access token to be invalidated. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token to be invalidated. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecurityOidcResponse {
   /** A URI that points to the end session endpoint of the OpenID Connect Provider with all the parameters of the logout request as HTTP GET parameters. */
@@ -27364,9 +27362,9 @@ export interface LogoutSecurityOidcResponse {
 }
 export interface LogoutSecuritySamlRequest {
   /** The access token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent token that was received after refreshing the original one by using a `refresh_token`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent refresh token that was received after refreshing the original access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecuritySamlResponse {
   /** A URL that contains a SAML logout request as a parameter. You can use this URL to be redirected back to the SAML IdP and to initiate Single Logout. */
@@ -30142,6 +30140,8 @@ export interface MlTypesAnomaly {
   is_interim: boolean;
   /** Identifier for the anomaly detection job. */
   job_id: string;
+  /** An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results. */
+  multi_bucket_impact?: number | undefined;
   /** The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits. */
   over_field_name?: string | undefined;
   /** The value of `over_field_name`. */
@@ -30304,7 +30304,7 @@ export interface MlTypesZeroShotClassificationInferenceOptions {
 /** Fill mask inference options */
 export interface MlTypesFillMaskInferenceOptions {
   /** The string/token which will be removed from incoming documents and replaced with the inference prediction(s). In a response, this field contains the mask token for the specified model/tokenizer. Each model and tokenizer has a predefined mask token which cannot be changed. Thus, it is recommended not to set this value in requests. However, if this field is present in a request, its value must match the predefined value for that model/tokenizer, otherwise the request will fail. */
-  mask_token?: string | Redacted.Redacted<string> | undefined;
+  mask_token?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of top class predictions to return. Defaults to 0. */
   num_top_classes?: number | undefined;
   /** The tokenization options to update when inferring */
@@ -32946,7 +32946,7 @@ export interface NodesReloadSecureSettingsRequest {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 /** The names of the secure settings that were reloaded. */
 export type NodesTypesNodeReloadResultSecureSettingNamesList = Array<string>;
@@ -32977,7 +32977,7 @@ export interface NodesReloadSecureSettings1Request {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 export type NodesReloadSecureSettings1ResponseNodesMap = {
   [key: string]: NodesTypesNodeReloadResult | undefined;
@@ -34211,6 +34211,7 @@ export interface QueryRulesTypesQueryRule {
   criteria: QueryRulesTypesQueryRuleCriteria2;
   /** The actions to take when the rule is matched. The format of this action depends on the rule type. */
   actions: QueryRulesTypesQueryRuleActions;
+  /** The priority of the rule. Rules with a priority are applied first, in ascending order of priority. Rules without a priority are applied next, in the order they appear in the ruleset. The value must be between 0 and 1000000. */
   priority?: number | undefined;
 }
 export interface QueryRulesGetRulesetRequest {
@@ -34271,6 +34272,7 @@ export interface QueryRulesPutRuleRequest {
   criteria: QueryRulesPutRuleRequestCriteria;
   /** The actions to take when the rule is matched. The format of this action depends on the rule type. */
   actions: QueryRulesTypesQueryRuleActions;
+  /** The priority of the rule. Rules with a priority are applied first, in ascending order of priority. Rules without a priority are applied next, in the order they appear in the ruleset. The value must be between 0 and 1000000. If the rule has no priority, updating it with this API moves it to the end of the ruleset. */
   priority?: number | undefined;
 }
 export interface QueryRulesPutRuleResponse {
@@ -34582,9 +34584,9 @@ export interface GlobalReindexRemoteSource {
   /** The username to use for authentication with the remote host (required when using basic auth). */
   username?: string | undefined;
   /** The password to use for authentication with the remote host (required when using basic auth). */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The API key to use for authentication with the remote host (as an alternative to basic auth when the remote cluster is in Elastic Cloud). (It is not permitted to set this and also to set an `Authorization` header via `headers`.) */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The remote socket read timeout. */
   socket_timeout?: TypesDuration | undefined;
 }
@@ -36179,11 +36181,11 @@ export interface SearchTemplate3Response {
 export type SecurityTypesGrantType = "password" | "access_token";
 export interface SecurityActivateUserProfileRequest {
   /** The user's Elasticsearch access token or JWT. Both `access` and `id` JWT token types are supported and they depend on the underlying JWT realm configuration. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of grant. */
   grant_type: SecurityTypesGrantType | (string & {});
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
 }
@@ -36591,9 +36593,9 @@ export interface SecurityChangePasswordRequest {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePasswordResponse = unknown;
 export interface SecurityChangePassword1Request {
@@ -36602,27 +36604,27 @@ export interface SecurityChangePassword1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword1Response = unknown;
 export interface SecurityChangePassword2Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword2Response = unknown;
 export interface SecurityChangePassword3Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword3Response = unknown;
 export interface SecurityClearApiKeyCacheRequest {
@@ -36711,7 +36713,7 @@ export interface SecurityCreateApiKeyRequest {
 }
 export interface SecurityCreateApiKeyResponse {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36719,7 +36721,7 @@ export interface SecurityCreateApiKeyResponse {
   /** Specifies the name for this API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 /** An array of role descriptors for this API key. When it is not specified or it is an empty array, the API key will have a point in time snapshot of permissions of the authenticated user. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the authenticated user's permissions thereby limiting the access scope for API keys. The structure of role descriptor is the same as the request for the create role API. For more details, refer to the create or update roles API. NOTE: Due to the way in which this permission intersection is calculated, it is not possible to create an API key that is a child of another API key, unless the derived key is created without any privileges. In this case, you must explicitly specify a role descriptor with no privileges. The derived API key can be used for authentication; it will not have authority to call Elasticsearch APIs. */
 export type SecurityCreateApiKey1RequestRoleDescriptorsMap = {
@@ -36739,7 +36741,7 @@ export interface SecurityCreateApiKey1Request {
 }
 export interface SecurityCreateApiKey1Response {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36797,7 +36799,7 @@ export interface SecurityCreateCrossClusterApiKeyRequest {
 }
 export interface SecurityCreateCrossClusterApiKeyResponse {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36805,7 +36807,7 @@ export interface SecurityCreateCrossClusterApiKeyResponse {
   /** Specifies the name for this API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 export interface SecurityCreateServiceTokenRequest {
   /** The name of the namespace, which is a top-level grouping of service accounts. */
@@ -36819,7 +36821,7 @@ export interface SecurityCreateServiceTokenRequest {
 }
 export interface SecurityCreateServiceTokenToken {
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SecurityCreateServiceTokenResponse {
   created: boolean;
@@ -36859,7 +36861,7 @@ export interface SecurityDelegatePkiRequest {
 }
 export type SecurityDelegatePkiAuthenticationRolesList = Array<string>;
 export type SecurityDelegatePkiAuthenticationTokenMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface SecurityDelegatePkiAuthenticationRealm {
   name: string;
@@ -36867,7 +36869,7 @@ export interface SecurityDelegatePkiAuthenticationRealm {
   domain?: string | undefined;
 }
 export type SecurityDelegatePkiAuthenticationApiKeyMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface SecurityDelegatePkiAuthentication {
   username: string;
@@ -36884,7 +36886,7 @@ export interface SecurityDelegatePkiAuthentication {
 }
 export interface SecurityDelegatePkiResponse {
   /** An access token associated with the subject distinguished name of the client's certificate. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The amount of time (in seconds) before the token expires. */
   expires_in: number;
   /** The type of token. */
@@ -37024,7 +37026,7 @@ export interface SecurityEnrollKibanaToken {
   /** The name of the bearer token for the `elastic/kibana` service account. */
   name: string;
   /** The value of the bearer token for the `elastic/kibana` service account. Use this value to authenticate the service account with Elasticsearch. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SecurityEnrollKibanaResponse {
   token: SecurityEnrollKibanaToken;
@@ -37516,13 +37518,13 @@ export interface SecurityGetTokenRequest {
   /** The scope of the token. Currently tokens are only issued for a scope of FULL regardless of the value sent with the request. */
   scope?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The base64 encoded kerberos ticket. If you specify the `_kerberos` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   kerberos_ticket?: string | undefined;
   /** The string that was returned when you created the token, which enables you to extend its life. If you specify the `refresh_token` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   username?: string | undefined;
 }
@@ -37550,12 +37552,12 @@ export interface SecurityGetTokenAuthenticatedUser {
   token?: SecurityAuthenticateToken | undefined;
 }
 export interface SecurityGetTokenResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope?: string | undefined;
   type: string;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
-  kerberos_authentication_response_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
+  kerberos_authentication_response_token?: Redacted.Redacted<string> | undefined;
   authentication: SecurityGetTokenAuthenticatedUser;
 }
 export interface SecurityGetUserRequest {
@@ -37689,24 +37691,16 @@ export interface SecurityGetUserProfileResponse {
   profiles: SecurityGetUserProfileResponseProfilesList;
   errors?: SecurityGetUserProfileGetUserProfileErrors | undefined;
 }
-export type SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase0Map = {
+/** The role descriptors for this API key. When it is not specified or is an empty object, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token. */
+export type SecurityGrantApiKeyGrantApiKeyRoleDescriptorsMap = {
   [key: string]: SecurityTypesRoleDescriptor | undefined;
 };
-export type SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase1ItemMap = {
-  [key: string]: SecurityTypesRoleDescriptor | undefined;
-};
-export type SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase1List =
-  Array<SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase1ItemMap>;
-/** The role descriptors for this API key. When it is not specified or is an empty array, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token. */
-export type SecurityGrantApiKeyGrantApiKeyRoleDescriptors =
-  | SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase0Map
-  | SecurityGrantApiKeyGrantApiKeyRoleDescriptorsCase1List;
 export interface SecurityGrantApiKeyGrantApiKey {
   name: string;
   /** Expiration time for the API key. By default, API keys never expire. */
   expiration?: string | undefined;
-  /** The role descriptors for this API key. When it is not specified or is an empty array, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token. */
-  role_descriptors?: SecurityGrantApiKeyGrantApiKeyRoleDescriptors | undefined;
+  /** The role descriptors for this API key. When it is not specified or is an empty object, the API key has a point in time snapshot of permissions of the specified user or access token. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the permissions of the user or access token. */
+  role_descriptors?: SecurityGrantApiKeyGrantApiKeyRoleDescriptorsMap | undefined;
   /** Arbitrary metadata that you want to associate with the API key. It supports nested data structure. Within the `metadata` object, keys beginning with `_` are reserved for system usage. */
   metadata?: TypesMetadata | undefined;
 }
@@ -37729,24 +37723,24 @@ export interface SecurityGrantApiKeyRequest {
   /** The type of grant. Supported grant types are: `access_token`, `password`, and `_user_managed_service_account`. */
   grant_type: SecurityGrantApiKeyApiKeyGrantType | (string & {});
   /** The user's access token. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The client authentication for a JWT that requires it, which is what is normally sent in the `ES-Client-Authentication` request header. It is valid only with the `access_token` grant type, when the access token is a JWT. */
   client_authentication?: SecurityGrantApiKeyGrantApiKeyClientAuthentication | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. It is not valid with other grant types. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The user name that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The name of the user to be impersonated. It is not valid with the `_user_managed_service_account` grant type. */
   run_as?: string | undefined;
 }
 export interface SecurityGrantApiKeyResponse {
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   id: string;
   name: string;
   expiration?: number | undefined;
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 /** A list of the privileges that you want to check for the specified resources. It may be either application privilege names or the names of actions that are granted by those privileges */
 export type SecurityHasPrivilegesApplicationPrivilegesCheckPrivilegesList = Array<string>;
@@ -37959,9 +37953,9 @@ export interface SecurityInvalidateApiKeyResponse {
 }
 export interface SecurityInvalidateTokenRequest {
   /** An access token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A refresh token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The name of an authentication realm. This parameter cannot be used with either `refresh_token` or `token`. */
   realm_name?: string | undefined;
   /** The username of a user. This parameter cannot be used with either `refresh_token` or `token`. */
@@ -38195,9 +38189,9 @@ export interface SecurityPutUserRequest {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUserRequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -38221,9 +38215,9 @@ export interface SecurityPutUser1Request {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUser1RequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -41273,7 +41267,7 @@ export type WatcherTypesEmailActionReplyTo = string | WatcherTypesEmailActionRep
 export type WatcherTypesEmailActionToCase1List = Array<string>;
 export type WatcherTypesEmailActionTo = string | WatcherTypesEmailActionToCase1List;
 export interface WatcherTypesHttpInputBasicAuthentication {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface WatcherTypesHttpInputAuthentication {
@@ -44195,7 +44189,7 @@ export const clearScroll1: API.OperationMethod<
 }));
 
 export type CloneIndexError = ElasticsearchOpError;
-/** Clone an index Clone an existing index into a new index. Each original primary shard is cloned into a new primary shard in the new index. IMPORTANT: Elasticsearch does not apply index templates to the resulting index. The API also does not copy index metadata from the original index. Index metadata includes aliases, index lifecycle management phase definitions, and cross-cluster replication (CCR) follower information. For example, if you clone a CCR follower index, the resulting clone will not be a follower index. The clone API copies most index settings from the source index to the resulting index, with the exception of `index.number_of_replicas` and `index.auto_expand_replicas`. To set the number of replicas in the resulting index, configure these settings in the clone request. Cloning works as follows: * First, it creates a new target index with the same definition as the source index. * Then it hard-links segments from the source index into the target index. If the file system does not support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Finally, it recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be cloned if they meet the following requirements: * The index must be marked as read-only and have a cluster health status of green. * The target index must not exist. * The source index must have the same number of primary shards as the target index. * The node handling the clone process must have sufficient free disk space to accommodate a second copy of the existing index. The current write index on a data stream cannot be cloned. In order to clone the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be cloned. NOTE: Mappings cannot be specified in the `_clone` request. The mappings of the source index will be used for the target index. **Monitor the cloning process** The cloning process can be monitored with the cat recovery API or the cluster health API can be used to wait until all primary shards have been allocated by setting the `wait_for_status` parameter to `yellow`. The `_clone` API returns as soon as the target index has been added to the cluster state, before any shards have been allocated. At this point, all shards are in the state unassigned. If, for any reason, the target index can't be allocated, its primary shard will remain unassigned until it can be allocated on that node. Once the primary shard is allocated, it moves to state initializing, and the clone process begins. When the clone operation completes, the shard will become active. At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node. **Wait for active shards** Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well. ## Required authorization * Index privileges: `manage` */
+/** Clone an index Clone an existing index into a new index. Each original primary shard is cloned into a new primary shard in the new index. IMPORTANT: Elasticsearch does not apply index templates to the resulting index. The API also does not copy index metadata from the original index. Index metadata includes aliases, index lifecycle management phase definitions, and cross-cluster replication (CCR) follower information. For example, if you clone a CCR follower index, the resulting clone will not be a follower index. The clone API copies most index settings from the source index to the resulting index, with the exception of `index.number_of_replicas` and `index.auto_expand_replicas`. To set the number of replicas in the resulting index, configure these settings in the clone request. Cloning works as follows: * First, it creates a new target index with the same definition as the source index. * Then it hard-links segments from the source index into the target index. If the file system does not support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Finally, it recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be cloned if they meet the following requirements: * The index must be marked as read-only and have a cluster health status of green. * The target index must not exist. * The source index must have the same number of primary shards as the target index. * The node handling the clone process must have sufficient free disk space to accommodate a second copy of the existing index. The current write index on a data stream cannot be cloned. In order to clone the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be cloned. NOTE: Mappings cannot be specified in the `_clone` request. The mappings of the source index will be used for the target index. **Monitor the cloning process** The cloning process can be monitored with the cat recovery API or the cluster health API can be used to wait until all primary shards have been allocated by setting the `wait_for_status` parameter to `yellow`. The `_clone` API returns as soon as the target index has been added to the cluster state, before any shards have been allocated. At this point, all shards are in the state unassigned. If, for any reason, the target index can't be allocated, its primary shard will remain unassigned until it can be allocated on that node. Once the primary shard is allocated, it moves to state initializing, and the clone process begins. When the clone operation completes, the shard will become active. At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node. **Wait for active shards** Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const cloneIndex: API.OperationMethod<
   CloneIndexRequest,
   CloneIndexResponse,
@@ -46283,7 +46277,7 @@ export const indicesClearCache1: API.OperationMethod<
 }));
 
 export type IndicesClone1Error = ElasticsearchOpError;
-/** Clone an index Clone an existing index into a new index. Each original primary shard is cloned into a new primary shard in the new index. IMPORTANT: Elasticsearch does not apply index templates to the resulting index. The API also does not copy index metadata from the original index. Index metadata includes aliases, index lifecycle management phase definitions, and cross-cluster replication (CCR) follower information. For example, if you clone a CCR follower index, the resulting clone will not be a follower index. The clone API copies most index settings from the source index to the resulting index, with the exception of `index.number_of_replicas` and `index.auto_expand_replicas`. To set the number of replicas in the resulting index, configure these settings in the clone request. Cloning works as follows: * First, it creates a new target index with the same definition as the source index. * Then it hard-links segments from the source index into the target index. If the file system does not support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Finally, it recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be cloned if they meet the following requirements: * The index must be marked as read-only and have a cluster health status of green. * The target index must not exist. * The source index must have the same number of primary shards as the target index. * The node handling the clone process must have sufficient free disk space to accommodate a second copy of the existing index. The current write index on a data stream cannot be cloned. In order to clone the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be cloned. NOTE: Mappings cannot be specified in the `_clone` request. The mappings of the source index will be used for the target index. **Monitor the cloning process** The cloning process can be monitored with the cat recovery API or the cluster health API can be used to wait until all primary shards have been allocated by setting the `wait_for_status` parameter to `yellow`. The `_clone` API returns as soon as the target index has been added to the cluster state, before any shards have been allocated. At this point, all shards are in the state unassigned. If, for any reason, the target index can't be allocated, its primary shard will remain unassigned until it can be allocated on that node. Once the primary shard is allocated, it moves to state initializing, and the clone process begins. When the clone operation completes, the shard will become active. At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node. **Wait for active shards** Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well. ## Required authorization * Index privileges: `manage` */
+/** Clone an index Clone an existing index into a new index. Each original primary shard is cloned into a new primary shard in the new index. IMPORTANT: Elasticsearch does not apply index templates to the resulting index. The API also does not copy index metadata from the original index. Index metadata includes aliases, index lifecycle management phase definitions, and cross-cluster replication (CCR) follower information. For example, if you clone a CCR follower index, the resulting clone will not be a follower index. The clone API copies most index settings from the source index to the resulting index, with the exception of `index.number_of_replicas` and `index.auto_expand_replicas`. To set the number of replicas in the resulting index, configure these settings in the clone request. Cloning works as follows: * First, it creates a new target index with the same definition as the source index. * Then it hard-links segments from the source index into the target index. If the file system does not support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Finally, it recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be cloned if they meet the following requirements: * The index must be marked as read-only and have a cluster health status of green. * The target index must not exist. * The source index must have the same number of primary shards as the target index. * The node handling the clone process must have sufficient free disk space to accommodate a second copy of the existing index. The current write index on a data stream cannot be cloned. In order to clone the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be cloned. NOTE: Mappings cannot be specified in the `_clone` request. The mappings of the source index will be used for the target index. **Monitor the cloning process** The cloning process can be monitored with the cat recovery API or the cluster health API can be used to wait until all primary shards have been allocated by setting the `wait_for_status` parameter to `yellow`. The `_clone` API returns as soon as the target index has been added to the cluster state, before any shards have been allocated. At this point, all shards are in the state unassigned. If, for any reason, the target index can't be allocated, its primary shard will remain unassigned until it can be allocated on that node. Once the primary shard is allocated, it moves to state initializing, and the clone process begins. When the clone operation completes, the shard will become active. At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node. **Wait for active shards** Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const indicesClone1: API.OperationMethod<
   IndicesClone1Request,
   IndicesClone1Response,
@@ -47507,7 +47501,7 @@ export const indicesResolveIndex1: API.OperationMethod<
 }));
 
 export type IndicesRolloverError = ElasticsearchOpError;
-/** Roll over to a new index TIP: To automate rollovers, use index lifecycle management (ILM) in deployments that support it. Serverless does not support ILM. For data streams in Serverless, use data stream lifecycle instead. The rollover API creates a new index for a data stream or index alias. The API behavior depends on the rollover target. **Roll over a data stream** If you roll over a data stream, the API creates a new write index for the stream. The stream's previous write index becomes a regular backing index. A rollover also increments the data stream's generation. **Roll over an index alias with a write index** TIP: Prior to Elasticsearch 7.9, you'd typically use an index alias with a write index to manage time series data. Data streams replace this functionality, require less maintenance, and automatically integrate with data tiers. If an index alias points to multiple indices, one of the indices must be a write index. The rollover API creates a new write index for the alias with `is_write_index` set to `true`. The API also `sets is_write_index` to `false` for the previous write index. **Roll over an index alias with one index** If you roll over an index alias that points to only one index, the API creates a new index for the alias and removes the original index from the alias. NOTE: A rollover creates a new index and is subject to the `wait_for_active_shards` setting. **Increment index names for an alias** When you roll over an index alias, you can specify a name for the new index. If you don't specify a name and the current index ends with `-` and a number, such as `my-index-000001` or `my-index-3`, the new index name increments that number. For example, if you roll over an alias with a current index of `my-index-000001`, the rollover creates a new index named `my-index-000002`. This number is always six characters and zero-padded, regardless of the previous index's name. If you use an index alias for time series data, you can use date math in the index name to track the rollover date. For example, you can create an alias that points to an index named `<my-index-{now/d}-000001>`. If you create the index on May 6, 2099, the index's name is `my-index-2099.05.06-000001`. If you roll over the alias on May 7, 2099, the new index's name is `my-index-2099.05.07-000002`. ## Required authorization * Index privileges: `manage` */
+/** Roll over to a new index TIP: To automate rollovers, use index lifecycle management (ILM) in deployments that support it. Serverless does not support ILM. For data streams in Serverless, use data stream lifecycle instead. The rollover API creates a new index for a data stream or index alias. The API behavior depends on the rollover target. **Roll over a data stream** If you roll over a data stream, the API creates a new write index for the stream. The stream's previous write index becomes a regular backing index. A rollover also increments the data stream's generation. **Roll over an index alias with a write index** TIP: Prior to Elasticsearch 7.9, you'd typically use an index alias with a write index to manage time series data. Data streams replace this functionality, require less maintenance, and automatically integrate with data tiers. If an index alias points to multiple indices, one of the indices must be a write index. The rollover API creates a new write index for the alias with `is_write_index` set to `true`. The API also `sets is_write_index` to `false` for the previous write index. **Roll over an index alias with one index** If you roll over an index alias that points to only one index, the API creates a new index for the alias and removes the original index from the alias. NOTE: A rollover creates a new index and is subject to the `wait_for_active_shards` setting. **Security requirements for the new index and its aliases** If the request specifies the name of the new index, you also need the `create_index` index privilege on that name. If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases, on the rollover target, and on the name of the new index when the request specifies one. Your permissions on each alias must be a subset of your permissions on the rollover target. If the request body defines `aliases`, the request is rejected if the rollover target is restricted by document level security or field level security. **Increment index names for an alias** When you roll over an index alias, you can specify a name for the new index. If you don't specify a name and the current index ends with `-` and a number, such as `my-index-000001` or `my-index-3`, the new index name increments that number. For example, if you roll over an alias with a current index of `my-index-000001`, the rollover creates a new index named `my-index-000002`. This number is always six characters and zero-padded, regardless of the previous index's name. If you use an index alias for time series data, you can use date math in the index name to track the rollover date. For example, you can create an alias that points to an index named `<my-index-{now/d}-000001>`. If you create the index on May 6, 2099, the index's name is `my-index-2099.05.06-000001`. If you roll over the alias on May 7, 2099, the new index's name is `my-index-2099.05.07-000002`. ## Required authorization * Index privileges: `create_index`,`manage` */
 export const indicesRollover: API.OperationMethod<
   IndicesRolloverRequest,
   IndicesRolloverResponse,
@@ -47525,7 +47519,7 @@ export const indicesRollover: API.OperationMethod<
 }));
 
 export type IndicesRollover1Error = ElasticsearchOpError;
-/** Roll over to a new index TIP: To automate rollovers, use index lifecycle management (ILM) in deployments that support it. Serverless does not support ILM. For data streams in Serverless, use data stream lifecycle instead. The rollover API creates a new index for a data stream or index alias. The API behavior depends on the rollover target. **Roll over a data stream** If you roll over a data stream, the API creates a new write index for the stream. The stream's previous write index becomes a regular backing index. A rollover also increments the data stream's generation. **Roll over an index alias with a write index** TIP: Prior to Elasticsearch 7.9, you'd typically use an index alias with a write index to manage time series data. Data streams replace this functionality, require less maintenance, and automatically integrate with data tiers. If an index alias points to multiple indices, one of the indices must be a write index. The rollover API creates a new write index for the alias with `is_write_index` set to `true`. The API also `sets is_write_index` to `false` for the previous write index. **Roll over an index alias with one index** If you roll over an index alias that points to only one index, the API creates a new index for the alias and removes the original index from the alias. NOTE: A rollover creates a new index and is subject to the `wait_for_active_shards` setting. **Increment index names for an alias** When you roll over an index alias, you can specify a name for the new index. If you don't specify a name and the current index ends with `-` and a number, such as `my-index-000001` or `my-index-3`, the new index name increments that number. For example, if you roll over an alias with a current index of `my-index-000001`, the rollover creates a new index named `my-index-000002`. This number is always six characters and zero-padded, regardless of the previous index's name. If you use an index alias for time series data, you can use date math in the index name to track the rollover date. For example, you can create an alias that points to an index named `<my-index-{now/d}-000001>`. If you create the index on May 6, 2099, the index's name is `my-index-2099.05.06-000001`. If you roll over the alias on May 7, 2099, the new index's name is `my-index-2099.05.07-000002`. ## Required authorization * Index privileges: `manage` */
+/** Roll over to a new index TIP: To automate rollovers, use index lifecycle management (ILM) in deployments that support it. Serverless does not support ILM. For data streams in Serverless, use data stream lifecycle instead. The rollover API creates a new index for a data stream or index alias. The API behavior depends on the rollover target. **Roll over a data stream** If you roll over a data stream, the API creates a new write index for the stream. The stream's previous write index becomes a regular backing index. A rollover also increments the data stream's generation. **Roll over an index alias with a write index** TIP: Prior to Elasticsearch 7.9, you'd typically use an index alias with a write index to manage time series data. Data streams replace this functionality, require less maintenance, and automatically integrate with data tiers. If an index alias points to multiple indices, one of the indices must be a write index. The rollover API creates a new write index for the alias with `is_write_index` set to `true`. The API also `sets is_write_index` to `false` for the previous write index. **Roll over an index alias with one index** If you roll over an index alias that points to only one index, the API creates a new index for the alias and removes the original index from the alias. NOTE: A rollover creates a new index and is subject to the `wait_for_active_shards` setting. **Security requirements for the new index and its aliases** If the request specifies the name of the new index, you also need the `create_index` index privilege on that name. If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases, on the rollover target, and on the name of the new index when the request specifies one. Your permissions on each alias must be a subset of your permissions on the rollover target. If the request body defines `aliases`, the request is rejected if the rollover target is restricted by document level security or field level security. **Increment index names for an alias** When you roll over an index alias, you can specify a name for the new index. If you don't specify a name and the current index ends with `-` and a number, such as `my-index-000001` or `my-index-3`, the new index name increments that number. For example, if you roll over an alias with a current index of `my-index-000001`, the rollover creates a new index named `my-index-000002`. This number is always six characters and zero-padded, regardless of the previous index's name. If you use an index alias for time series data, you can use date math in the index name to track the rollover date. For example, you can create an alias that points to an index named `<my-index-{now/d}-000001>`. If you create the index on May 6, 2099, the index's name is `my-index-2099.05.06-000001`. If you roll over the alias on May 7, 2099, the new index's name is `my-index-2099.05.07-000002`. ## Required authorization * Index privileges: `create_index`,`manage` */
 export const indicesRollover1: API.OperationMethod<
   IndicesRollover1Request,
   IndicesRollover1Response,
@@ -47615,7 +47609,7 @@ export const indicesShardStores1: API.OperationMethod<
 }));
 
 export type IndicesShrinkError = ElasticsearchOpError;
-/** Shrink an index Shrink an index into a new index with fewer primary shards. Before you can shrink an index: * The index must be read-only. * A copy of every shard in the index must reside on the same node. * The index must have a green health status. To make shard allocation easier, we recommend you also remove the index's replica shards. You can later re-add replica shards as part of the shrink operation. The requested number of primary shards in the target index must be a factor of the number of shards in the source index. For example an index with 8 primary shards can be shrunk into 4, 2 or 1 primary shards or an index with 15 primary shards can be shrunk into 5, 3 or 1. If the number of shards in the index is a prime number it can only be shrunk into a single primary shard Before shrinking, a (primary or replica) copy of every shard in the index must be present on the same node. IMPORTANT: If the source index already has one primary shard, configuring the shrink operation with 'index.number_of_shards: 1' will cause the request to fail. An index with one primary shard cannot be shrunk further. The current write index on a data stream cannot be shrunk. In order to shrink the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be shrunk. A shrink operation: * Creates a new target index with the same definition as the source index, but with a smaller number of primary shards. * Hard-links segments from the source index into the target index. If the file system does not support hard-linking, then all segments are copied into the new index, which is a much more time consuming process. Also if using multiple data paths, shards on different data paths require a full copy of segment files if they are not on the same disk since hardlinks do not work across disks. * Recovers the target index as though it were a closed index which had just been re-opened. Recovers shards to the `.routing.allocation.initial_recovery._id` index setting. IMPORTANT: Indices can only be shrunk if they satisfy the following requirements: * The target index must not exist. * The source index must have more primary shards than the target index. * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index. * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard. * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index. ## Required authorization * Index privileges: `manage` */
+/** Shrink an index Shrink an index into a new index with fewer primary shards. Before you can shrink an index: * The index must be read-only. * A copy of every shard in the index must reside on the same node. * The index must have a green health status. To make shard allocation easier, we recommend you also remove the index's replica shards. You can later re-add replica shards as part of the shrink operation. The requested number of primary shards in the target index must be a factor of the number of shards in the source index. For example an index with 8 primary shards can be shrunk into 4, 2 or 1 primary shards or an index with 15 primary shards can be shrunk into 5, 3 or 1. If the number of shards in the index is a prime number it can only be shrunk into a single primary shard Before shrinking, a (primary or replica) copy of every shard in the index must be present on the same node. IMPORTANT: If the source index already has one primary shard, configuring the shrink operation with 'index.number_of_shards: 1' will cause the request to fail. An index with one primary shard cannot be shrunk further. The current write index on a data stream cannot be shrunk. In order to shrink the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be shrunk. A shrink operation: * Creates a new target index with the same definition as the source index, but with a smaller number of primary shards. * Hard-links segments from the source index into the target index. If the file system does not support hard-linking, then all segments are copied into the new index, which is a much more time consuming process. Also if using multiple data paths, shards on different data paths require a full copy of segment files if they are not on the same disk since hardlinks do not work across disks. * Recovers the target index as though it were a closed index which had just been re-opened. Recovers shards to the `.routing.allocation.initial_recovery._id` index setting. IMPORTANT: Indices can only be shrunk if they satisfy the following requirements: * The target index must not exist. * The source index must have more primary shards than the target index. * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index. * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard. * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const indicesShrink: API.OperationMethod<
   IndicesShrinkRequest,
   IndicesShrinkResponse,
@@ -47633,7 +47627,7 @@ export const indicesShrink: API.OperationMethod<
 }));
 
 export type IndicesShrink1Error = ElasticsearchOpError;
-/** Shrink an index Shrink an index into a new index with fewer primary shards. Before you can shrink an index: * The index must be read-only. * A copy of every shard in the index must reside on the same node. * The index must have a green health status. To make shard allocation easier, we recommend you also remove the index's replica shards. You can later re-add replica shards as part of the shrink operation. The requested number of primary shards in the target index must be a factor of the number of shards in the source index. For example an index with 8 primary shards can be shrunk into 4, 2 or 1 primary shards or an index with 15 primary shards can be shrunk into 5, 3 or 1. If the number of shards in the index is a prime number it can only be shrunk into a single primary shard Before shrinking, a (primary or replica) copy of every shard in the index must be present on the same node. IMPORTANT: If the source index already has one primary shard, configuring the shrink operation with 'index.number_of_shards: 1' will cause the request to fail. An index with one primary shard cannot be shrunk further. The current write index on a data stream cannot be shrunk. In order to shrink the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be shrunk. A shrink operation: * Creates a new target index with the same definition as the source index, but with a smaller number of primary shards. * Hard-links segments from the source index into the target index. If the file system does not support hard-linking, then all segments are copied into the new index, which is a much more time consuming process. Also if using multiple data paths, shards on different data paths require a full copy of segment files if they are not on the same disk since hardlinks do not work across disks. * Recovers the target index as though it were a closed index which had just been re-opened. Recovers shards to the `.routing.allocation.initial_recovery._id` index setting. IMPORTANT: Indices can only be shrunk if they satisfy the following requirements: * The target index must not exist. * The source index must have more primary shards than the target index. * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index. * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard. * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index. ## Required authorization * Index privileges: `manage` */
+/** Shrink an index Shrink an index into a new index with fewer primary shards. Before you can shrink an index: * The index must be read-only. * A copy of every shard in the index must reside on the same node. * The index must have a green health status. To make shard allocation easier, we recommend you also remove the index's replica shards. You can later re-add replica shards as part of the shrink operation. The requested number of primary shards in the target index must be a factor of the number of shards in the source index. For example an index with 8 primary shards can be shrunk into 4, 2 or 1 primary shards or an index with 15 primary shards can be shrunk into 5, 3 or 1. If the number of shards in the index is a prime number it can only be shrunk into a single primary shard Before shrinking, a (primary or replica) copy of every shard in the index must be present on the same node. IMPORTANT: If the source index already has one primary shard, configuring the shrink operation with 'index.number_of_shards: 1' will cause the request to fail. An index with one primary shard cannot be shrunk further. The current write index on a data stream cannot be shrunk. In order to shrink the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be shrunk. A shrink operation: * Creates a new target index with the same definition as the source index, but with a smaller number of primary shards. * Hard-links segments from the source index into the target index. If the file system does not support hard-linking, then all segments are copied into the new index, which is a much more time consuming process. Also if using multiple data paths, shards on different data paths require a full copy of segment files if they are not on the same disk since hardlinks do not work across disks. * Recovers the target index as though it were a closed index which had just been re-opened. Recovers shards to the `.routing.allocation.initial_recovery._id` index setting. IMPORTANT: Indices can only be shrunk if they satisfy the following requirements: * The target index must not exist. * The source index must have more primary shards than the target index. * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index. * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard. * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const indicesShrink1: API.OperationMethod<
   IndicesShrink1Request,
   IndicesShrink1Response,
@@ -47705,7 +47699,7 @@ export const indicesSimulateTemplate1: API.OperationMethod<
 }));
 
 export type IndicesSplitError = ElasticsearchOpError;
-/** Split an index Split an index into a new index with more primary shards. * Before you can split an index: * The index must be read-only. * The cluster health status must be green. You can do make an index read-only with the following request using the add index block API: ``` PUT /my_source_index/_block/write ``` The current write index on a data stream cannot be split. In order to split the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be split. The number of times the index can be split (and the number of shards that each original shard can be split into) is determined by the `index.number_of_routing_shards` setting. The number of routing shards specifies the hashing space that is used internally to distribute documents across shards with consistent hashing. For instance, a 5 shard index with `number_of_routing_shards` set to 30 (5 x 2 x 3) could be split by a factor of 2 or 3. A split operation: * Creates a new target index with the same definition as the source index, but with a larger number of primary shards. * Hard-links segments from the source index into the target index. If the file system doesn't support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Hashes all documents again, after low level files are created, to delete documents that belong to a different shard. * Recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be split if they satisfy the following requirements: * The target index must not exist. * The source index must have fewer primary shards than the target index. * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index. * The number of primary shards in the target index must be a divisor of the source index's `index.number_of_routing_shards`. * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index. ## Required authorization * Index privileges: `manage` */
+/** Split an index Split an index into a new index with more primary shards. * Before you can split an index: * The index must be read-only. * The cluster health status must be green. You can do make an index read-only with the following request using the add index block API: ``` PUT /my_source_index/_block/write ``` The current write index on a data stream cannot be split. In order to split the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be split. The number of times the index can be split (and the number of shards that each original shard can be split into) is determined by the `index.number_of_routing_shards` setting. The number of routing shards specifies the hashing space that is used internally to distribute documents across shards with consistent hashing. For instance, a 5 shard index with `number_of_routing_shards` set to 30 (5 x 2 x 3) could be split by a factor of 2 or 3. A split operation: * Creates a new target index with the same definition as the source index, but with a larger number of primary shards. * Hard-links segments from the source index into the target index. If the file system doesn't support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Hashes all documents again, after low level files are created, to delete documents that belong to a different shard. * Recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be split if they satisfy the following requirements: * The target index must not exist. * The source index must have fewer primary shards than the target index. * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index. * The number of primary shards in the target index must be a divisor of the source index's `index.number_of_routing_shards`. * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const indicesSplit: API.OperationMethod<
   IndicesSplitRequest,
   IndicesSplitResponse,
@@ -47723,7 +47717,7 @@ export const indicesSplit: API.OperationMethod<
 }));
 
 export type IndicesSplit1Error = ElasticsearchOpError;
-/** Split an index Split an index into a new index with more primary shards. * Before you can split an index: * The index must be read-only. * The cluster health status must be green. You can do make an index read-only with the following request using the add index block API: ``` PUT /my_source_index/_block/write ``` The current write index on a data stream cannot be split. In order to split the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be split. The number of times the index can be split (and the number of shards that each original shard can be split into) is determined by the `index.number_of_routing_shards` setting. The number of routing shards specifies the hashing space that is used internally to distribute documents across shards with consistent hashing. For instance, a 5 shard index with `number_of_routing_shards` set to 30 (5 x 2 x 3) could be split by a factor of 2 or 3. A split operation: * Creates a new target index with the same definition as the source index, but with a larger number of primary shards. * Hard-links segments from the source index into the target index. If the file system doesn't support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Hashes all documents again, after low level files are created, to delete documents that belong to a different shard. * Recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be split if they satisfy the following requirements: * The target index must not exist. * The source index must have fewer primary shards than the target index. * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index. * The number of primary shards in the target index must be a divisor of the source index's `index.number_of_routing_shards`. * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index. ## Required authorization * Index privileges: `manage` */
+/** Split an index Split an index into a new index with more primary shards. * Before you can split an index: * The index must be read-only. * The cluster health status must be green. You can do make an index read-only with the following request using the add index block API: ``` PUT /my_source_index/_block/write ``` The current write index on a data stream cannot be split. In order to split the current write index, the data stream must first be rolled over so that a new write index is created and then the previous write index can be split. The number of times the index can be split (and the number of shards that each original shard can be split into) is determined by the `index.number_of_routing_shards` setting. The number of routing shards specifies the hashing space that is used internally to distribute documents across shards with consistent hashing. For instance, a 5 shard index with `number_of_routing_shards` set to 30 (5 x 2 x 3) could be split by a factor of 2 or 3. A split operation: * Creates a new target index with the same definition as the source index, but with a larger number of primary shards. * Hard-links segments from the source index into the target index. If the file system doesn't support hard-linking, all segments are copied into the new index, which is a much more time consuming process. * Hashes all documents again, after low level files are created, to delete documents that belong to a different shard. * Recovers the target index as though it were a closed index which had just been re-opened. IMPORTANT: Indices can only be split if they satisfy the following requirements: * The target index must not exist. * The source index must have fewer primary shards than the target index. * The number of primary shards in the target index must be a multiple of the number of primary shards in the source index. * The number of primary shards in the target index must be a divisor of the source index's `index.number_of_routing_shards`. * The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index. **Security requirements for aliases** If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index. Your permissions on each alias must be a subset of your permissions on the target index. ## Required authorization * Index privileges: `manage` */
 export const indicesSplit1: API.OperationMethod<
   IndicesSplit1Request,
   IndicesSplit1Response,
@@ -51071,7 +51065,7 @@ export const mlPutTrainedModelVocabulary: API.OperationMethod<
 }));
 
 export type MlResetJobError = ElasticsearchOpError;
-/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
+/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. The job must be closed. If it is open, the request returns a `409` conflict error. To close it, use the close anomaly detection jobs API. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
 export const mlResetJob: API.OperationMethod<
   MlResetJobRequest,
   TypesAcknowledgedResponseBase,
@@ -52223,7 +52217,7 @@ export const queryRulesPutRule: API.OperationMethod<
 }));
 
 export type QueryRulesPutRulesetError = ElasticsearchOpError;
-/** Create or update a query ruleset There is a limit of 100 rules per ruleset. This limit can be increased by using the `xpack.applications.rules.max_rules_per_ruleset` cluster setting. IMPORTANT: Due to limitations within pinned queries, you can only select documents using `ids` or `docs`, but cannot use both in single rule. It is advised to use one or the other in query rulesets, to avoid errors. Additionally, pinned queries have a maximum limit of 100 pinned hits. If multiple matching rules pin more than 100 documents, only the first 100 documents are pinned in the order they are specified in the ruleset. ## Required authorization * Cluster privileges: `manage_search_query_rules` */
+/** Create or update a query ruleset If the ruleset already exists, this request replaces the whole ruleset and deletes any rules that are not in the request body. To add or update one rule without changing the others, use the create or update query rule API. There is a limit of 100 rules per ruleset. This limit can be increased by using the `xpack.applications.rules.max_rules_per_ruleset` cluster setting. IMPORTANT: Due to limitations within pinned queries, you can only select documents using `ids` or `docs`, but cannot use both in single rule. It is advised to use one or the other in query rulesets, to avoid errors. Additionally, pinned queries have a maximum limit of 100 pinned hits. If multiple matching rules pin more than 100 documents, only the first 100 documents are pinned in the order they are specified in the ruleset. ## Required authorization * Cluster privileges: `manage_search_query_rules` */
 export const queryRulesPutRuleset: API.OperationMethod<
   QueryRulesPutRulesetRequest,
   QueryRulesPutRulesetResponse,
@@ -63441,8 +63435,8 @@ function __c217(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          max_retention: S.optional(S.Unknown),
-          default_retention: S.optional(S.Unknown),
+          max_retention: S.optional(S.String),
+          default_retention: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesGetDataLifecycleTypesGlobalRetention" });
     case 4:
@@ -64098,7 +64092,7 @@ function __c250(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           master_timeout: S.optional(S.Unknown.pipe(T.Query())),
           timeout: S.optional(S.Unknown.pipe(T.Query())),
-          data_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
           downsampling: S.optional(__S(32897, __c1028, 1)),
           downsampling_method: S.optional(S.String),
           enabled: S.optional(S.Boolean),
@@ -65794,7 +65788,6 @@ function __c304(j: number): any {
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
           search_routing: S.optional(S.String),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesAddAction" });
     case 1:
@@ -65812,7 +65805,6 @@ function __c304(j: number): any {
         S.Struct({
           index: S.optional(S.String),
           indices: S.optional(S.Unknown),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesRemoveIndexAction" });
     case 3:
@@ -72434,6 +72426,7 @@ function __c544(j: number): any {
           initial_record_score: S.Number,
           is_interim: S.Boolean,
           job_id: S.String,
+          multi_bucket_impact: S.optional(S.Number),
           over_field_name: S.optional(S.String),
           over_field_value: S.optional(S.String),
           partition_field_name: S.optional(S.String),
@@ -79910,7 +79903,7 @@ function __c822(j: number): any {
         S.Struct({
           name: S.String,
           expiration: S.optional(S.String),
-          role_descriptors: S.optional(S.Unknown),
+          role_descriptors: S.optional(__S(23745, __c742, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "SecurityGrantApiKeyGrantApiKey" });
@@ -85186,13 +85179,13 @@ function __c1017(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data_retention: S.optional(S.Unknown),
-          effective_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
+          effective_retention: S.optional(S.String),
           retention_determined_by: S.optional(S.String),
           downsampling: S.optional(__S(32897, __c1028, 1)),
           downsampling_method: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          frozen_after: S.optional(S.Unknown),
+          frozen_after: S.optional(S.String),
           rollover: S.optional(__S(32544, __c1017, 0)),
         }),
       ).annotate({ identifier: "IndicesTypesDataStreamLifecycleWithRollover" });
@@ -85203,7 +85196,7 @@ function __c1018(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesTypesFailureStoreLifecycle" });
@@ -86133,13 +86126,13 @@ function __c1040(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data_retention: S.optional(S.Unknown),
-          effective_retention: S.optional(S.Unknown),
+          data_retention: S.optional(S.String),
+          effective_retention: S.optional(S.String),
           retention_determined_by: S.optional(S.String),
           downsampling: S.optional(__S(32897, __c1028, 1)),
           downsampling_method: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          frozen_after: S.optional(S.Unknown),
+          frozen_after: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesDataStreamLifecycle" });
   }

@@ -165,6 +165,54 @@ export interface NewContact {
   extension_it?: ContactExtensionIT | undefined;
   questions?: NewContactQuestionsList | undefined;
 }
+export interface UpdateContactRequestQuestion {
+  question?: string | null | undefined;
+  answer?: string | null | undefined;
+}
+export type OwnerContactUpdateQuestionsList = Array<UpdateContactRequestQuestion>;
+export interface OwnerContactUpdate {
+  /** ID of the contact to update. */
+  contact_id: string;
+  /** Email address of the contact. */
+  email?: string | null | undefined;
+  /** Alternative email address of the contact. */
+  email_alt?: string | null | undefined;
+  /** Phone number of the contact, normalized to +CC.NationalNumber format. */
+  phone_number?: string | null | undefined;
+  /** Fax number of the contact, normalized to +CC.NationalNumber format. */
+  fax_number?: string | null | undefined;
+  /** First line of the contact's address. */
+  address_line_1?: string | null | undefined;
+  /** Second line of the contact's address. */
+  address_line_2?: string | null | undefined;
+  /** Postal code of the contact. */
+  zip?: string | null | undefined;
+  /** City of the contact. */
+  city?: string | null | undefined;
+  /** Country code of the contact (ISO 3166-1 alpha-2 format). Not updatable; returns an error if changed. */
+  country?: string | null | undefined;
+  /** VAT identification code of the contact. */
+  vat_identification_code?: string | null | undefined;
+  /** Company identification code of the contact (SIRET/SIREN for French contacts, any format for others). */
+  company_identification_code?: string | null | undefined;
+  /** Preferred language of the contact. */
+  lang?: ScalewayStdLanguageCode | (string & {}) | undefined;
+  /** Indicates whether the contact's information can be resold. */
+  resale?: boolean | null | undefined;
+  /** Additional information required for AFNIC-managed TLDs (.fr, .re, .pm, .yt, .wf, .tf). */
+  extension_fr?: ContactExtensionFR | undefined;
+  /** Additional information required for .eu domains. Conditionally required. */
+  extension_eu?: ContactExtensionEU | undefined;
+  /** Additional information required for .nl domains. Auto-populated for individuals. */
+  extension_nl?: ContactExtensionNL | undefined;
+  /** Additional information required for .it domains. Contains a PIN. */
+  extension_it?: ContactExtensionIT | undefined;
+  /** Indicates whether the contact's information is published in the WHOIS database. */
+  whois_opt_in?: boolean | null | undefined;
+  /** State or region of the contact. */
+  state?: string | null | undefined;
+  questions?: OwnerContactUpdateQuestionsList | undefined;
+}
 export interface BuyDomainsRequest {
   /** List of domains to purchase. */
   domains: BuyDomainsRequestDomainsList;
@@ -172,10 +220,12 @@ export interface BuyDomainsRequest {
   duration_in_years?: number | undefined;
   /** Project ID to create the domains in. */
   project_id?: string | undefined;
-  /** ID of the existing contact to use as the domain's owner. Precisely one of owner_contact_id, owner_contact can be set. */
+  /** ID of the existing contact to use as the domain's owner. Precisely one of owner_contact_id, owner_contact, owner_contact_update can be set. */
   owner_contact_id?: string | null | undefined;
-  /** New contact to create and use as the domain's owner. Precisely one of owner_contact_id, owner_contact can be set. */
+  /** New contact to create and use as the domain's owner. Precisely one of owner_contact_id, owner_contact, owner_contact_update can be set. */
   owner_contact?: NewContact | null | undefined;
+  /** Existing owner contact to update during the purchase, without a separate UpdateContact call. Only the fields you set are changed; unset fields keep their current values. The update is applied as soon as the payment is confirmed, even if the domain registration later fails. Precisely one of owner_contact_id, owner_contact, owner_contact_update can be set. */
+  owner_contact_update?: OwnerContactUpdate | null | undefined;
   /** ID of the existing contact to use as the domain's administrative contact. Optional; falls back to the owner contact if omitted. Precisely one of administrative_contact_id, administrative_contact can be set. */
   administrative_contact_id?: string | null | undefined;
   /** New contact to create and use as the domain's administrative contact. Optional; falls back to the owner contact if omitted. Precisely one of administrative_contact_id, administrative_contact can be set. */
@@ -223,9 +273,35 @@ export interface CheckContactsCompatibilityRequest {
   /** New contact to check as the domain's technical contact. Precisely one of technical_contact_id, technical_contact can be set. */
   technical_contact?: NewContact | null | undefined;
 }
+export type ContactCheckState =
+  | "unknown_contact_check_state"
+  | "compatible"
+  | "missing_parameters"
+  | "incompatible";
+export interface CheckContactsCompatibilityResponseContactCheckFinding {
+  /** Name of the evaluated rule. */
+  rule?: string | undefined;
+  /** TLD the rule applies to. */
+  tld?: string | undefined;
+  /** State of the finding. */
+  state?: ContactCheckState | undefined;
+  /** Name of the missing contact field (e.g. extension_it.pin). */
+  missing_field?: string | undefined;
+  /** Message helping the user fix the incompatibility or provide the missing information. */
+  help_message?: string | undefined;
+}
+/** Detailed findings of the check, one per evaluated rule. */
+export type CheckContactsCompatibilityResponseContactCheckResultFindingsList =
+  Array<CheckContactsCompatibilityResponseContactCheckFinding>;
 export interface CheckContactsCompatibilityResponseContactCheckResult {
+  /** Indicates whether the contact is compatible with the domains or TLDs. */
   compatible?: boolean | undefined;
+  /** Error message when the contact is not compatible. Superseded by state and findings. */
   error_message?: string | null | undefined;
+  /** State of the contact check (compatible, missing_parameters or incompatible). */
+  state?: ContactCheckState | undefined;
+  /** Detailed findings of the check, one per evaluated rule. */
+  findings?: CheckContactsCompatibilityResponseContactCheckResultFindingsList | undefined;
 }
 export interface CheckContactsCompatibilityResponse {
   /** Indicates whether all contacts are compatible with the domains or TLDs. */
@@ -297,6 +373,10 @@ export type ContactQuestionsList = Array<ContactQuestion>;
 export interface Contact {
   /** The unique identifier of the contact. */
   id?: string | undefined;
+  /** The organization ID associated with the contact. (UUID format) */
+  organization_id?: string | undefined;
+  /** The project ID associated with the contact. (UUID format) */
+  project_id?: string | undefined;
   /** Legal form of the contact (individual, corporate, association, other). */
   legal_form?: ContactLegalForm | undefined;
   /** First name of the contact. */
@@ -482,7 +562,7 @@ export interface DNSZone {
 export type DomainDnsZonesList = Array<DNSZone>;
 export interface DomainRegistrationStatusExternalDomain {
   /** Validation token for the external domain registration. */
-  validation_token?: string | Redacted.Redacted<string> | undefined;
+  validation_token?: Redacted.Redacted<string> | undefined;
 }
 export type DomainRegistrationStatusTransferStatus =
   | "status_unknown"
@@ -615,7 +695,10 @@ export type ListContactsRequestOrderBy =
   | "created_at_asc"
   | "created_at_desc"
   | "email_asc"
-  | "email_desc";
+  | "email_desc"
+  | "domains_count_asc"
+  | "domains_count_desc";
+export type ListContactsRequestCompatibilityDomainsList = Array<string>;
 export interface ListContactsRequest {
   /** Page number for the returned contacts. */
   page?: number | undefined;
@@ -641,6 +724,10 @@ export interface ListContactsRequest {
   email?: string | undefined;
   /** Fuzzy search in firstname, lastname, email, and company_name. */
   search?: string | undefined;
+  /** Reference domains to evaluate each listed contact against. Does not filter the list. */
+  compatibility_domains?: ListContactsRequestCompatibilityDomainsList | undefined;
+  /** Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner. */
+  compatibility_role?: ListContactsRequestRole | (string & {}) | undefined;
 }
 export interface ContactRolesRoles {
   /** Indicates whether the contact is the owner of the domain. */
@@ -652,11 +739,17 @@ export interface ContactRolesRoles {
 }
 /** Map of domain names to the contact's roles on each domain. */
 export type ContactRolesRolesMap = { [key: string]: ContactRolesRoles | undefined };
+/** Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role. */
+export type ContactRolesCompatibilityStatesMap = { [key: string]: ContactCheckState | undefined };
 export interface ContactRoles {
   /** The contact information. */
   contact?: Contact | undefined;
   /** Map of domain names to the contact's roles on each domain. */
   roles?: ContactRolesRolesMap | undefined;
+  /** Number of domains the contact is linked to. */
+  domains_count?: number | undefined;
+  /** Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role. */
+  compatibility_states?: ContactRolesCompatibilityStatesMap | undefined;
 }
 /** List of contacts with their associated roles. */
 export type ListContactsResponseContactsList = Array<ContactRoles>;
@@ -974,7 +1067,7 @@ export interface RegisterExternalDomainResponse {
   /** The project ID associated with the external domain. */
   project_id?: string | undefined;
   /** The validation token to set as a DNS TXT record at _scaleway-challenge.<domain> to validate the external domain. */
-  validation_token?: string | Redacted.Redacted<string> | undefined;
+  validation_token?: Redacted.Redacted<string> | undefined;
   /** The creation date of the external domain registration. (RFC 3339 format) */
   created_at?: string | null | undefined;
 }
@@ -1063,10 +1156,6 @@ export interface UnlockDomainTransferRequest {
   /** The domain name to unlock for transfer. */
   domain: string;
 }
-export interface UpdateContactRequestQuestion {
-  question?: string | null | undefined;
-  answer?: string | null | undefined;
-}
 export type UpdateContactRequestQuestionsList = Array<UpdateContactRequestQuestion>;
 export interface UpdateContactRequest {
   /** ID of the contact to update. */
@@ -1145,7 +1234,7 @@ export const buyDomains: API.OperationMethod<
   BuyDomainsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BuyDomainsRequest>,
+  input: __S(1, __c0, 1) as any as S.Schema<BuyDomainsRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<OrderResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1163,8 +1252,8 @@ export const checkContactsCompatibility: API.OperationMethod<
   CheckContactsCompatibilityError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CheckContactsCompatibilityRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<CheckContactsCompatibilityResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CheckContactsCompatibilityRequest>,
+  output: __S(100, __c6, 4) as any as S.Schema<CheckContactsCompatibilityResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1181,8 +1270,8 @@ export const createContact: API.OperationMethod<
   CreateContactError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<CreateContactRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<Contact>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateContactRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<Contact>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1199,8 +1288,8 @@ export const createDomainHost: API.OperationMethod<
   CreateDomainHostError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateDomainHostRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<Host>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateDomainHostRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Host>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1217,8 +1306,8 @@ export const deleteDomainHost: API.OperationMethod<
   DeleteDomainHostError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeleteDomainHostRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<Host>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteDomainHostRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Host>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1235,8 +1324,8 @@ export const deleteExternalDomain: API.OperationMethod<
   DeleteExternalDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DeleteExternalDomainRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<DeleteExternalDomainResponse2>,
+  input: __S(528, __c33, 0) as any as S.Schema<DeleteExternalDomainRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<DeleteExternalDomainResponse2>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1253,8 +1342,8 @@ export const disableDomainAutoRenew: API.OperationMethod<
   DisableDomainAutoRenewError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DisableDomainAutoRenewRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(560, __c35, 0) as any as S.Schema<DisableDomainAutoRenewRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1271,8 +1360,8 @@ export const disableDomainDNSSEC: API.OperationMethod<
   DisableDomainDNSSECError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DisableDomainDNSSECRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(640, __c40, 0) as any as S.Schema<DisableDomainDNSSECRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1289,8 +1378,8 @@ export const enableDomainAutoRenew: API.OperationMethod<
   EnableDomainAutoRenewError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<EnableDomainAutoRenewRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(656, __c41, 0) as any as S.Schema<EnableDomainAutoRenewRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1307,8 +1396,8 @@ export const enableDomainDNSSEC: API.OperationMethod<
   EnableDomainDNSSECError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<EnableDomainDNSSECRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(672, __c42, 0) as any as S.Schema<EnableDomainDNSSECRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1325,8 +1414,8 @@ export const getContact: API.OperationMethod<
   GetContactError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetContactRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<Contact>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetContactRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<Contact>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1343,8 +1432,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1361,8 +1450,8 @@ export const getDomainAuthCode: API.OperationMethod<
   GetDomainAuthCodeError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1381,8 +1470,8 @@ export const listContacts: API.PaginatedOperationMethod<
   ContactRoles
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListContactsRequest>,
-    output: __S(149, __c9, 5) as any as S.Schema<ListContactsResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListContactsRequest>,
+    output: __S(166, __c10, 6) as any as S.Schema<ListContactsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1410,8 +1499,8 @@ export const listDomainHosts: API.PaginatedOperationMethod<
   Host
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListDomainHostsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ListDomainHostsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListDomainHostsRequest>,
+    output: __S(178, __c11, 2) as any as S.Schema<ListDomainHostsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1439,8 +1528,8 @@ export const listDomains: API.PaginatedOperationMethod<
   DomainSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(179, __c11, 3) as any as S.Schema<ListDomainsResponse>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(195, __c12, 3) as any as S.Schema<ListDomainsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1468,8 +1557,8 @@ export const listInboundTransfers: API.PaginatedOperationMethod<
   InboundTransfer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c12, 0) as any as S.Schema<ListInboundTransfersRequest>,
-    output: __S(195, __c12, 3) as any as S.Schema<ListInboundTransfersResponse>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListInboundTransfersRequest>,
+    output: __S(211, __c13, 3) as any as S.Schema<ListInboundTransfersResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1497,8 +1586,8 @@ export const listRenewableDomains: API.PaginatedOperationMethod<
   RenewableDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListRenewableDomainsRequest>,
-    output: __S(211, __c13, 3) as any as S.Schema<ListRenewableDomainsResponse>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListRenewableDomainsRequest>,
+    output: __S(227, __c14, 3) as any as S.Schema<ListRenewableDomainsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1526,8 +1615,8 @@ export const listTasks: API.PaginatedOperationMethod<
   Task
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c14, 0) as any as S.Schema<ListTasksRequest>,
-    output: __S(227, __c14, 3) as any as S.Schema<ListTasksResponse>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListTasksRequest>,
+    output: __S(243, __c15, 3) as any as S.Schema<ListTasksResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1555,8 +1644,8 @@ export const listTlds: API.PaginatedOperationMethod<
   Tld
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListTldsRequest>,
-    output: __S(242, __c15, 2) as any as S.Schema<ListTldsResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListTldsRequest>,
+    output: __S(258, __c16, 2) as any as S.Schema<ListTldsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1582,8 +1671,8 @@ export const lockDomainTransfer: API.OperationMethod<
   LockDomainTransferError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<LockDomainTransferRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(304, __c19, 0) as any as S.Schema<LockDomainTransferRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1600,8 +1689,8 @@ export const registerExternalDomain: API.OperationMethod<
   RegisterExternalDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<RegisterExternalDomainRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<RegisterExternalDomainResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<RegisterExternalDomainRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<RegisterExternalDomainResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1618,7 +1707,7 @@ export const renewDomains: API.OperationMethod<
   RenewDomainsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<RenewDomainsRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<RenewDomainsRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<OrderResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1636,8 +1725,8 @@ export const retryInboundTransfer: API.OperationMethod<
   RetryInboundTransferError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<RetryInboundTransferRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<RetryInboundTransferResponse2>,
+  input: __S(352, __c22, 0) as any as S.Schema<RetryInboundTransferRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<RetryInboundTransferResponse2>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1654,8 +1743,8 @@ export const searchAvailableDomains: API.OperationMethod<
   SearchAvailableDomainsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<SearchAvailableDomainsRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<SearchAvailableDomainsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<SearchAvailableDomainsRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<SearchAvailableDomainsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1672,7 +1761,7 @@ export const tradeDomain: API.OperationMethod<
   TradeDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<TradeDomainRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<TradeDomainRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<OrderResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1690,7 +1779,7 @@ export const transferInDomain: API.OperationMethod<
   TransferInDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c24, 2) as any as S.Schema<TransferInDomainRequest>,
+  input: __S(402, __c25, 2) as any as S.Schema<TransferInDomainRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<OrderResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1708,8 +1797,8 @@ export const unlockDomainTransfer: API.OperationMethod<
   UnlockDomainTransferError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UnlockDomainTransferRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(416, __c26, 0) as any as S.Schema<UnlockDomainTransferRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1726,8 +1815,8 @@ export const updateContact: API.OperationMethod<
   UpdateContactError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c26, 2) as any as S.Schema<UpdateContactRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<Contact>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateContactRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<Contact>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1744,8 +1833,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(615, __c38, 7) as any as S.Schema<Domain>,
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(631, __c39, 7) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1762,8 +1851,8 @@ export const updateDomainHost: API.OperationMethod<
   UpdateDomainHostError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(481, __c30, 1) as any as S.Schema<UpdateDomainHostRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<Host>,
+  input: __S(497, __c31, 1) as any as S.Schema<UpdateDomainHostRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<Host>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1778,11 +1867,38 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          contact_id: S.String,
+          email: S.optional(S.NullOr(S.String)),
+          email_alt: S.optional(S.NullOr(S.String)),
+          phone_number: S.optional(S.NullOr(S.String)),
+          fax_number: S.optional(S.NullOr(S.String)),
+          address_line_1: S.optional(S.NullOr(S.String)),
+          address_line_2: S.optional(S.NullOr(S.String)),
+          zip: S.optional(S.NullOr(S.String)),
+          city: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          vat_identification_code: S.optional(S.NullOr(S.String)),
+          company_identification_code: S.optional(S.NullOr(S.String)),
+          lang: S.optional(S.String),
+          resale: S.optional(S.NullOr(S.Boolean)),
+          extension_fr: S.optional(__S(21, __c1, 5)),
+          extension_eu: S.optional(__S(22, __c1, 6)),
+          extension_nl: S.optional(__S(23, __c1, 7)),
+          extension_it: S.optional(__S(24, __c1, 8)),
+          whois_opt_in: S.optional(S.NullOr(S.Boolean)),
+          state: S.optional(S.NullOr(S.String)),
+          questions: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "OwnerContactUpdate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           domains: __S(48, __c3, 0),
           duration_in_years: S.optional(S.Number),
           project_id: S.optional(S.String),
           owner_contact_id: S.optional(S.NullOr(S.String)),
           owner_contact: S.optional(S.NullOr(__S(32, __c2, 0))),
+          owner_contact_update: S.optional(S.NullOr(__S(0, __c0, 0))),
           administrative_contact_id: S.optional(S.NullOr(S.String)),
           administrative_contact: S.optional(S.NullOr(__S(32, __c2, 0))),
           technical_contact_id: S.optional(S.NullOr(S.String)),
@@ -1934,6 +2050,19 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          question: S.optional(S.NullOr(S.String)),
+          answer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateContactRequestQuestion" });
+    case 1:
+      return S.Array(__S(80, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           domains: S.optional(__S(48, __c3, 0)),
           tlds: S.optional(__S(48, __c3, 0)),
           owner_contact_id: S.optional(S.NullOr(S.String)),
@@ -1954,22 +2083,36 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compatible: S.optional(S.Boolean),
-          error_message: S.optional(S.NullOr(S.String)),
+          rule: S.optional(S.String),
+          tld: S.optional(S.String),
+          state: S.optional(S.String),
+          missing_field: S.optional(S.String),
+          help_message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckResult" });
+      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckFinding" });
     case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           compatible: S.optional(S.Boolean),
-          owner_check_result: S.optional(__S(81, __c5, 1)),
-          administrative_check_result: S.optional(__S(81, __c5, 1)),
-          technical_check_result: S.optional(__S(81, __c5, 1)),
+          error_message: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.String),
+          findings: S.optional(__S(98, __c6, 2)),
+        }),
+      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckResult" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          compatible: S.optional(S.Boolean),
+          owner_check_result: S.optional(__S(99, __c6, 3)),
+          administrative_check_result: S.optional(__S(99, __c6, 3)),
+          technical_check_result: S.optional(__S(99, __c6, 3)),
         }),
       ).annotate({ identifier: "CheckContactsCompatibilityResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1986,7 +2129,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetContactRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2003,7 +2146,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2026,7 +2169,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetDomainAuthCodeResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2043,6 +2186,8 @@ function __c9(j: number): any {
           legal_form: S.optional(S.String.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          compatibility_domains: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          compatibility_role: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2061,26 +2206,30 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ContactRolesRoles" });
     case 2:
-      return S.Record(S.String, __S(145, __c9, 1));
+      return S.Record(S.String, __S(161, __c10, 1));
     case 3:
+      return S.Record(S.String, S.String);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          contact: S.optional(__S(272, __c17, 0)),
-          roles: S.optional(__S(146, __c9, 2)),
+          contact: S.optional(__S(288, __c18, 0)),
+          roles: S.optional(__S(162, __c10, 2)),
+          domains_count: S.optional(S.Number),
+          compatibility_states: S.optional(__S(163, __c10, 3)),
         }),
       ).annotate({ identifier: "ContactRoles" });
-    case 4:
-      return S.Array(__S(147, __c9, 3));
     case 5:
+      return S.Array(__S(164, __c10, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          contacts: __S(148, __c9, 4),
+          contacts: __S(165, __c10, 5),
         }),
       ).annotate({ identifier: "ListContactsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2098,17 +2247,17 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListDomainHostsRequest" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          hosts: __S(161, __c10, 1),
+          hosts: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "ListDomainHostsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2146,24 +2295,24 @@ function __c11(j: number): any {
           registrar: S.optional(S.String),
           is_external: S.optional(S.Boolean),
           status: S.optional(S.String),
-          external_domain_registration_status: S.optional(S.NullOr(__S(560, __c35, 0))),
-          transfer_registration_status: S.optional(S.NullOr(__S(561, __c35, 1))),
+          external_domain_registration_status: S.optional(S.NullOr(__S(576, __c36, 0))),
+          transfer_registration_status: S.optional(S.NullOr(__S(577, __c36, 1))),
           pending_trade: S.optional(S.Boolean),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainSummary" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          domains: __S(178, __c11, 2),
+          domains: __S(194, __c12, 2),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2196,17 +2345,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "InboundTransfer" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          inbound_transfers: __S(194, __c12, 2),
+          inbound_transfers: __S(210, __c13, 2),
         }),
       ).annotate({ identifier: "ListInboundTransfersResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2237,22 +2386,22 @@ function __c13(j: number): any {
           limit_renew_at: S.optional(S.NullOr(S.String)),
           limit_redemption_at: S.optional(S.NullOr(S.String)),
           estimated_delete_at: S.optional(S.NullOr(S.String)),
-          tld: S.optional(__S(580, __c36, 4)),
+          tld: S.optional(__S(596, __c37, 4)),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "RenewableDomain" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          domains: __S(210, __c13, 2),
+          domains: __S(226, __c14, 2),
         }),
       ).annotate({ identifier: "ListRenewableDomainsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2262,8 +2411,8 @@ function __c14(j: number): any {
           project_id: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
-          types: S.optional(__S(592, __c37, 0).pipe(T.Query())),
-          statuses: S.optional(__S(592, __c37, 0).pipe(T.Query())),
+          types: S.optional(__S(608, __c38, 0).pipe(T.Query())),
+          statuses: S.optional(__S(608, __c38, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2291,17 +2440,17 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "Task" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          tasks: __S(226, __c14, 2),
+          tasks: __S(242, __c15, 2),
         }),
       ).annotate({ identifier: "ListTasksResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2320,17 +2469,17 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListTldsRequest" });
     case 1:
-      return S.Array(__S(580, __c36, 4));
+      return S.Array(__S(596, __c37, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tlds: __S(241, __c15, 1),
+          tlds: __S(257, __c16, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListTldsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2370,12 +2519,14 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateContactRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          project_id: S.optional(S.String),
           legal_form: S.optional(S.String),
           firstname: S.optional(S.String),
           lastname: S.optional(S.String),
@@ -2407,7 +2558,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "Contact" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2424,7 +2575,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "LockDomainTransferRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2452,7 +2603,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RegisterExternalDomainResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2471,7 +2622,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RenewDomainsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2490,7 +2641,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "RetryInboundTransferRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2513,21 +2664,21 @@ function __c22(j: number): any {
         S.Struct({
           domain: S.optional(S.String),
           available: S.optional(S.Boolean),
-          tld: S.optional(__S(580, __c36, 4)),
+          tld: S.optional(__S(596, __c37, 4)),
         }),
       ).annotate({ identifier: "AvailableDomain" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          available_domains: S.optional(__S(354, __c22, 2)),
-          exact_match_domain: S.optional(__S(353, __c22, 1)),
+          available_domains: S.optional(__S(370, __c23, 2)),
+          exact_match_domain: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "SearchAvailableDomainsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2547,7 +2698,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "TradeDomainRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2557,11 +2708,11 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "TransferInDomainRequestTransferRequest" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
+      return S.Array(__S(400, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(385, __c24, 1),
+          domains: __S(401, __c25, 1),
           project_id: S.optional(S.String),
           owner_contact_id: S.optional(S.NullOr(S.String)),
           owner_contact: S.optional(S.NullOr(__S(32, __c2, 0))),
@@ -2580,7 +2731,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "TransferInDomainRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2597,18 +2748,9 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UnlockDomainTransferRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          question: S.optional(S.NullOr(S.String)),
-          answer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "UpdateContactRequestQuestion" });
-    case 1:
-      return S.Array(__S(416, __c26, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           contact_id: S.String.pipe(T.Label()),
@@ -2631,7 +2773,7 @@ function __c26(j: number): any {
           extension_it: S.optional(__S(24, __c1, 8)),
           whois_opt_in: S.optional(S.NullOr(S.Boolean)),
           state: S.optional(S.NullOr(S.String)),
-          questions: S.optional(__S(417, __c26, 1)),
+          questions: S.optional(__S(81, __c5, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2643,7 +2785,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateContactRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2666,7 +2808,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateDomainRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2685,7 +2827,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateDomainHostRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2698,7 +2840,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "Host" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -2707,7 +2849,7 @@ function __c30(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          ips: S.optional(S.NullOr(__S(480, __c30, 0))),
+          ips: S.optional(S.NullOr(__S(496, __c31, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2719,7 +2861,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateDomainHostRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2737,7 +2879,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteDomainHostRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2754,7 +2896,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteExternalDomainRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -2762,7 +2904,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2779,7 +2921,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DisableDomainAutoRenewRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2797,7 +2939,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DomainRegistrationStatusTransfer" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2812,11 +2954,11 @@ function __c36(j: number): any {
         S.Struct({
           action: S.optional(S.String),
           operation_path: S.optional(S.String),
-          price: S.optional(__S(576, __c36, 0)),
+          price: S.optional(__S(592, __c37, 0)),
         }),
       ).annotate({ identifier: "TldOffer" });
     case 2:
-      return S.Record(S.String, __S(577, __c36, 1));
+      return S.Record(S.String, __S(593, __c37, 1));
     case 3:
       return S.Record(S.String, S.String);
     case 4:
@@ -2827,20 +2969,20 @@ function __c36(j: number): any {
           duration_in_years_min: S.optional(S.Number),
           duration_in_years_max: S.optional(S.Number),
           idn_support: S.optional(S.Boolean),
-          offers: S.optional(__S(578, __c36, 2)),
-          specifications: S.optional(__S(579, __c36, 3)),
+          offers: S.optional(__S(594, __c37, 2)),
+          specifications: S.optional(__S(595, __c37, 3)),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tld" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2853,7 +2995,7 @@ function __c38(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           digest: S.optional(S.String),
-          public_key: S.optional(__S(608, __c38, 0)),
+          public_key: S.optional(__S(624, __c39, 0)),
         }),
       ).annotate({ identifier: "DSRecordDigest" });
     case 2:
@@ -2861,17 +3003,17 @@ function __c38(j: number): any {
         S.Struct({
           key_id: S.optional(S.Number),
           algorithm: S.optional(S.String),
-          digest: S.optional(S.NullOr(__S(609, __c38, 1))),
-          public_key: S.optional(S.NullOr(__S(608, __c38, 0))),
+          digest: S.optional(S.NullOr(__S(625, __c39, 1))),
+          public_key: S.optional(S.NullOr(__S(624, __c39, 0))),
         }),
       ).annotate({ identifier: "DSRecord" });
     case 3:
-      return S.Array(__S(610, __c38, 2));
+      return S.Array(__S(626, __c39, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          ds_records: S.optional(__S(611, __c38, 3)),
+          ds_records: S.optional(__S(627, __c39, 3)),
         }),
       ).annotate({ identifier: "DomainDNSSEC" });
     case 5:
@@ -2886,13 +3028,13 @@ function __c38(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           project_id: S.optional(S.String),
-          linked_products: S.optional(__S(592, __c37, 0)),
+          linked_products: S.optional(__S(608, __c38, 0)),
           srn: S.optional(S.String),
           dns_zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "DNSZone" });
     case 6:
-      return S.Array(__S(613, __c38, 5));
+      return S.Array(__S(629, __c39, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2900,28 +3042,28 @@ function __c38(j: number): any {
           organization_id: S.optional(S.String),
           project_id: S.optional(S.String),
           auto_renew_status: S.optional(S.String),
-          dnssec: S.optional(__S(612, __c38, 4)),
+          dnssec: S.optional(__S(628, __c39, 4)),
           epp_code: S.optional(__S(48, __c3, 0)),
           expired_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           registrar: S.optional(S.String),
           is_external: S.optional(S.Boolean),
           status: S.optional(S.String),
-          dns_zones: S.optional(__S(614, __c38, 6)),
-          owner_contact: S.optional(__S(272, __c17, 0)),
-          technical_contact: S.optional(__S(272, __c17, 0)),
-          administrative_contact: S.optional(__S(272, __c17, 0)),
-          external_domain_registration_status: S.optional(S.NullOr(__S(560, __c35, 0))),
-          transfer_registration_status: S.optional(S.NullOr(__S(561, __c35, 1))),
-          tld: S.optional(__S(580, __c36, 4)),
-          linked_products: S.optional(__S(592, __c37, 0)),
+          dns_zones: S.optional(__S(630, __c39, 6)),
+          owner_contact: S.optional(__S(288, __c18, 0)),
+          technical_contact: S.optional(__S(288, __c18, 0)),
+          administrative_contact: S.optional(__S(288, __c18, 0)),
+          external_domain_registration_status: S.optional(S.NullOr(__S(576, __c36, 0))),
+          transfer_registration_status: S.optional(S.NullOr(__S(577, __c36, 1))),
+          tld: S.optional(__S(596, __c37, 4)),
+          linked_products: S.optional(__S(608, __c38, 0)),
           pending_trade: S.optional(S.Boolean),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Domain" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2938,7 +3080,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DisableDomainDNSSECRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2955,13 +3097,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "EnableDomainAutoRenewRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
-          ds_record: S.optional(__S(610, __c38, 2)),
+          ds_record: S.optional(__S(626, __c39, 2)),
         }).pipe(
           T.Http({
             method: "POST",

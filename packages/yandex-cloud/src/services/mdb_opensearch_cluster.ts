@@ -301,7 +301,7 @@ export interface ConfigCreateSpec {
   /** OpenSearch version. */
   version?: string | undefined;
   /** OpenSearch admin password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** OpenSearch configuration. */
   opensearchSpec?: OpenSearchCreateSpec | undefined;
   /** Dashboards configuration. */
@@ -1361,7 +1361,7 @@ export interface ConfigUpdateSpec {
   /** OpenSearch version. */
   version?: string | undefined;
   /** OpenSearch admin password. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** OpenSearch configuration. */
   opensearchSpec?: OpenSearchClusterUpdateSpec | undefined;
   /** Dashboards configuration. */

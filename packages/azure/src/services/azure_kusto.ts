@@ -664,7 +664,7 @@ export interface ClusterPropertiesInput {
   /** Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6) */
   publicIPType?: ClusterPropertiesInputPublicIPType | (string & {}) | undefined;
   /** Virtual Cluster graduation properties */
-  virtualClusterGraduationProperties?: string | Redacted.Redacted<string> | undefined;
+  virtualClusterGraduationProperties?: Redacted.Redacted<string> | undefined;
 }
 /** SKU name. */
 export type AzureSkuName =
@@ -932,7 +932,7 @@ export interface ClusterProperties {
   /** Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6) */
   publicIPType?: ClusterPropertiesPublicIPType | undefined;
   /** Virtual Cluster graduation properties */
-  virtualClusterGraduationProperties?: string | Redacted.Redacted<string> | undefined;
+  virtualClusterGraduationProperties?: Redacted.Redacted<string> | undefined;
   /** A list of private endpoint connections. */
   privateEndpointConnections?: ClusterPropertiesPrivateEndpointConnectionsList | undefined;
   /** Properties of the peer cluster involved in a migration to/from this cluster. */
@@ -2415,9 +2415,9 @@ export interface ScriptProperties {
   /** The url to the KQL script blob file. Must not be used together with scriptContent property */
   scriptUrl?: string | undefined;
   /** The SaS token that provide read access to the file which contain the script. Must be provided when using scriptUrl property. */
-  scriptUrlSasToken?: string | Redacted.Redacted<string> | undefined;
+  scriptUrlSasToken?: Redacted.Redacted<string> | undefined;
   /** The script content. This property should be used when the script is provide inline and not through file in a SA. Must not be used together with scriptUrl and scriptUrlSasToken properties. */
-  scriptContent?: string | Redacted.Redacted<string> | undefined;
+  scriptContent?: Redacted.Redacted<string> | undefined;
   /** A unique string. If changed the script will be applied again. */
   forceUpdateTag?: string | undefined;
   /** Flag that indicates whether to continue if one of the command fails. */

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate -- turn the Smithy JSON models in .generated-specs into the
  * Twitch Effect SDK.
@@ -16,6 +15,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * stay that way on the TS surface. Module files are named after the page
  * (`channel_points.ts`); the barrel exports them camelCased (`channelPoints`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { camel } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -53,16 +54,12 @@ const spec: SdkSpec = {
     },
   },
 
-  // Sensitive strings (secrets the converter recognizes by name): Redacted on the way
-  // out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // Sensitive strings (secrets the converter recognizes by name): Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // No reference table describes a union; any a patch introduces decodes
   // passthrough (wire names are the TS names).

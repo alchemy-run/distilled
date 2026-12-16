@@ -1,11 +1,3 @@
-import { TooManyRequests } from "@distilled.cloud/core/errors";
-import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorEnvelope,
-  type RestErrorInfo,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Telegram protocol -- the shared REST protocol with the Bot API's envelope.
  *
@@ -30,6 +22,15 @@ import {
  * request. The protocol replaces the token in that error's request URL with
  * `<token>` before the error leaves the SDK.
  */
+
+import { TooManyRequests } from "@distilled.cloud/core/errors";
+import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

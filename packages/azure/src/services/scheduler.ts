@@ -94,7 +94,7 @@ export interface ClientCertAuthentication {
   /** Gets or sets the HTTP authentication type. */
   type: ClientCertAuthenticationType;
   /** Gets or sets the certificate password, return value will always be empty. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the pfx certificate. Accepts certification in base64 encoding, return value will always be empty. */
   pfx?: string | undefined;
   /** Gets or sets the certificate thumbprint. */
@@ -112,7 +112,7 @@ export interface BasicAuthentication {
   /** Gets or sets the username. */
   username?: string | undefined;
   /** Gets or sets the password, return value will always be empty. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Gets or sets the HTTP authentication type. */
 export type OAuthAuthenticationType = "ActiveDirectoryOAuth";
@@ -120,7 +120,7 @@ export interface OAuthAuthentication {
   /** Gets or sets the HTTP authentication type. */
   type: OAuthAuthenticationType;
   /** Gets or sets the secret, return value will always be empty. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the tenant. */
   tenant?: string | undefined;
   /** Gets or sets the audience. */
@@ -152,7 +152,7 @@ export interface StorageQueueMessage {
   /** Gets or sets the queue name. */
   queueName?: string | undefined;
   /** Gets or sets the SAS key. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the message. */
   message?: string | undefined;
 }

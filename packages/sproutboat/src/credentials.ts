@@ -7,6 +7,7 @@
  * one team and every call acts on that team's apps. `SPROUTBOAT_API_KEY`
  * holds it; `SPROUTBOAT_BASE_URL` points at another Cloud.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

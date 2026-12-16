@@ -186,10 +186,10 @@ export interface ConnectionCredentials {
   Expiry?: string | undefined;
 }
 export type AttendeeId = string;
-export type JoinToken = string | redacted.Redacted<string>;
+export type JoinToken = redacted.Redacted<string>;
 export interface Attendee {
   AttendeeId?: string | undefined;
-  JoinToken?: string | redacted.Redacted<string> | undefined;
+  JoinToken?: redacted.Redacted<string> | undefined;
 }
 export type URI = string;
 export interface WebRTCMediaPlacement {
@@ -227,21 +227,21 @@ export interface DescribeViewRequest {
 }
 export type ViewId = string;
 export type ARN = string;
-export type ViewName = string | redacted.Redacted<string>;
+export type ViewName = redacted.Redacted<string>;
 export type ViewVersion = number;
-export type ViewInputSchema = string | redacted.Redacted<string>;
-export type ViewTemplate = string | redacted.Redacted<string>;
-export type ViewAction = string | redacted.Redacted<string>;
-export type ViewActions = (string | redacted.Redacted<string>)[];
+export type ViewInputSchema = redacted.Redacted<string>;
+export type ViewTemplate = redacted.Redacted<string>;
+export type ViewAction = redacted.Redacted<string>;
+export type ViewActions = redacted.Redacted<string>[];
 export interface ViewContent {
-  InputSchema?: string | redacted.Redacted<string> | undefined;
-  Template?: string | redacted.Redacted<string> | undefined;
-  Actions?: (string | redacted.Redacted<string>)[] | undefined;
+  InputSchema?: redacted.Redacted<string> | undefined;
+  Template?: redacted.Redacted<string> | undefined;
+  Actions?: redacted.Redacted<string>[] | undefined;
 }
 export interface View {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Version?: number | undefined;
   Content?: ViewContent | undefined;
 }

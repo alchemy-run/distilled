@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateEventRequestEventCase0Type = "installation.updated";
 export interface CreateEventRequestEventCase0 {
@@ -406,7 +430,7 @@ export interface GetInvoiceRequest {
 }
 /** Invoice discounts. */
 export interface GetInvoiceResponseDiscountsItem {
-  /** Discount amount. A dollar-based decimal string. */
+  /** Discount amount as submitted by the partner (unrounded). A dollar-based decimal string. */
   amount: string;
   /** Partner's billing plan ID. */
   billingPlanId: string;
@@ -433,7 +457,7 @@ export interface GetInvoiceResponseItemsItem {
   end?: string | undefined;
   /** Invoice item name. */
   name: string;
-  /** Item price. A dollar-based decimal string. */
+  /** Item price as submitted by the partner (unrounded). A dollar-based decimal string. */
   price: string;
   /** Item quantity. */
   quantity: number;
@@ -441,7 +465,7 @@ export interface GetInvoiceResponseItemsItem {
   resourceId?: string | undefined;
   /** Start and end are only needed if different from the period's start/end. ISO 8601 timestamp. */
   start?: string | undefined;
-  /** Item total. A dollar-based decimal string. */
+  /** Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string. */
   total: string;
   /** Units for item's quantity. */
   units: string;
@@ -503,7 +527,7 @@ export interface GetInvoiceResponse {
   state: GetInvoiceResponseState;
   /** Whether the invoice is in the testmode (no real transaction created). */
   test?: boolean | undefined;
-  /** Invoice total amount. A dollar-based decimal string. */
+  /** Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places. */
   total: string;
   /** System update date. ISO 8601 timestamp. */
   updated: string;
@@ -578,7 +602,7 @@ export interface ImportResourceRequestSecretsItemEnvironmentOverrides {
 }
 export interface ImportResourceRequestSecretsItem {
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   prefix?: string | undefined;
   /** A map of environments to override values for the secret, used for setting different values across deployments in production, preview, and development environments. Note: the same value will be used for all deployments in the given environment. */
   environmentOverrides?: ImportResourceRequestSecretsItemEnvironmentOverrides | undefined;
@@ -665,8 +689,8 @@ export interface ReplaceInstallationsByIntegrationConfigurationIdResourcesByReso
 }
 export interface RevokeInstallationCredentialRequest {
   integrationConfigurationId: string;
-  token: string | Redacted.Redacted<string>;
-  client_secret: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export interface RevokeInstallationCredentialResponse {
@@ -675,12 +699,12 @@ export interface RevokeInstallationCredentialResponse {
 }
 export interface RotateInstallationCredentialRequest {
   integrationConfigurationId: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   client_id?: string | undefined;
 }
 export type RotateInstallationCredentialResponseTokenType = "oauth2-token";
 export interface RotateInstallationCredentialResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope: string;
   token_type: RotateInstallationCredentialResponseTokenType;
@@ -789,11 +813,11 @@ export interface SubmitInvoiceRequestItemsItem {
   end?: string | undefined;
   name: string;
   details?: string | undefined;
-  /** Currency amount as a decimal string. */
+  /** Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`). */
   price: string;
   quantity: number;
   units: string;
-  /** Currency amount as a decimal string. */
+  /** Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field. */
   total: string;
 }
 export type SubmitInvoiceRequestItemsList = Array<SubmitInvoiceRequestItemsItem>;
@@ -808,14 +832,18 @@ export interface SubmitInvoiceRequestDiscountsItem {
   end?: string | undefined;
   name: string;
   details?: string | undefined;
-  /** Currency amount as a decimal string. */
+  /** Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended. */
   amount: string;
 }
+/** Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items. */
 export type SubmitInvoiceRequestDiscountsList = Array<SubmitInvoiceRequestDiscountsItem>;
+/** Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration). */
 export type SubmitInvoiceRequestTestResult = "paid" | "notpaid" | "overdue";
-/** Test mode */
+/** Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation. */
 export interface SubmitInvoiceRequestTest {
+  /** When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record. */
   validate?: boolean | undefined;
+  /** Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration). */
   result?: SubmitInvoiceRequestTestResult | (string & {}) | undefined;
 }
 export interface SubmitInvoiceRequest {
@@ -829,10 +857,11 @@ export interface SubmitInvoiceRequest {
   /** Subscription period for this billing cycle. */
   period: SubmitBillingDataRequestPeriod;
   items: SubmitInvoiceRequestItemsList;
+  /** Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items. */
   discounts?: SubmitInvoiceRequestDiscountsList | undefined;
   /** Set this to `true` if this is the final invoice for the installation. Can only be set when the installation is pending deletion. */
   final?: boolean | undefined;
-  /** Test mode */
+  /** Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation. */
   test?: SubmitInvoiceRequestTest | undefined;
 }
 export type SubmitInvoiceResponseValidationErrorsList = Array<string>;
@@ -1552,7 +1581,7 @@ export const updateInstallationsByIntegrationConfigurationIdResourcesByResourceI
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
-/** Invoice Actions This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api). */
+/** Invoice Actions This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api).<br/> <br/> We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   UpdateInvoiceResponse,

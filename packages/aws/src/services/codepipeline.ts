@@ -741,13 +741,13 @@ export interface Artifact {
   location?: ArtifactLocation | undefined;
 }
 export type ArtifactList = Artifact[];
-export type AccessKeyId = string | redacted.Redacted<string>;
-export type SecretAccessKey = string | redacted.Redacted<string>;
-export type SessionToken = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
+export type SecretAccessKey = redacted.Redacted<string>;
+export type SessionToken = redacted.Redacted<string>;
 export interface AWSSessionCredentials {
-  accessKeyId: string | redacted.Redacted<string>;
-  secretAccessKey: string | redacted.Redacted<string>;
-  sessionToken: string | redacted.Redacted<string>;
+  accessKeyId: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
 }
 export type ContinuationToken = string;
 export interface JobData {
@@ -1312,7 +1312,7 @@ export type WebhookAuthConfigurationAllowedIPRange = string;
 export type WebhookAuthConfigurationSecretToken = string;
 export interface WebhookAuthConfiguration {
   AllowedIPRange?: string | undefined;
-  SecretToken?: string | redacted.Redacted<string> | undefined;
+  SecretToken?: redacted.Redacted<string> | undefined;
 }
 export interface WebhookDefinition {
   name: string;

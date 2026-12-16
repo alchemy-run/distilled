@@ -32,9 +32,9 @@ const TELEMETRY = {
 export interface CkUserAlterInfo {
   InstanceId: string;
   UserName: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   Describe?: string | undefined;
-  OriginalPassword?: string | Redacted.Redacted<string> | undefined;
+  OriginalPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ActionAlterCkUserRequest {
   UserInfo: CkUserAlterInfo;
@@ -432,7 +432,7 @@ export interface InstanceInfo {
   UpgradeVersions?: string | undefined;
   EsIndexId?: string | undefined;
   EsIndexUsername?: string | undefined;
-  EsIndexPassword?: string | Redacted.Redacted<string> | undefined;
+  EsIndexPassword?: Redacted.Redacted<string> | undefined;
   HasEsIndex?: boolean | undefined;
   IsSecondaryZone?: boolean | undefined;
   SecondaryZoneInfo?: string | undefined;

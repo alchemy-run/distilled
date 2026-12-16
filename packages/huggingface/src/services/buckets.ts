@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -75,7 +81,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -91,7 +100,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AssignResourceGroupRequest {
@@ -180,7 +192,7 @@ export interface DuplicateXetFilesRequestTarget {
 }
 export interface DuplicateXetFilesRequestFilesItem {
   xetHash: string;
-  sha256: string;
+  sha256?: string | undefined;
   filename?: string | undefined;
 }
 export type DuplicateXetFilesRequestFilesList = Array<DuplicateXetFilesRequestFilesItem>;
@@ -193,8 +205,8 @@ export interface DuplicateXetFilesRequest {
 export interface DuplicateXetFilesResponseFailedItem {
   /** Xet content hash of the file that failed */
   xetHash: string;
-  /** sha256 of the file that failed */
-  sha256: string;
+  /** sha256 of the file that failed, if given */
+  sha256?: string | undefined;
   /** Error message */
   error: string;
 }
@@ -435,7 +447,7 @@ export interface XetReadTokenRequest {
 export interface XetReadTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface XetWriteTokenRequest {
   namespace: string;
@@ -444,7 +456,7 @@ export interface XetWriteTokenRequest {
 export interface XetWriteTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface Error400Body {
   error: string;
@@ -1140,7 +1152,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "DuplicateXetFilesRequestFilesItem" });
@@ -1165,7 +1177,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           error: S.String,
         }),
       ).annotate({ identifier: "DuplicateXetFilesResponseFailedItem" });

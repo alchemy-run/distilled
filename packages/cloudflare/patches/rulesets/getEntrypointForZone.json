@@ -1,0 +1,17 @@
+{
+  "description": "Align rulesets#PhasesGetForZone with distilled cloudflare/rulesets getPhasForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#GetZoneEntrypointRuleset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rulesets#RulesetNotFound"
+        },
+        {
+          "target": "com.cloudflare.rulesets#Forbidden"
+        }
+      ]
+    }
+  ]
+}

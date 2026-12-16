@@ -9,6 +9,7 @@
  * Bundles fixtures/credential-cache-worker.mjs from source and runs it with
  * `workerd serve` beside a token Worker that answers after a second.
  */
+
 import { spawn, type ChildProcess } from "node:child_process";
 import * as fs from "node:fs";
 import * as http from "node:http";

@@ -40,7 +40,7 @@ export type BlameRunCheckpointIdsList = Array<string>;
 export interface BlameRun {
   start_line: number;
   end_line: number;
-  /** 40-character hex commit SHA */
+  /** Full hex commit id. 40 characters in a SHA-1 repository, 64 in a SHA-256 one. */
   sha: string;
   author: string;
   timestamp: number;
@@ -242,6 +242,22 @@ export interface SearchResponse {
   repo_stats: SearchResponseRepoStatsList;
   results: SearchResponseResultsList;
 }
+export type SearchCodeStreamRequestRepoList = Array<string>;
+export interface SearchCodeStreamRequest {
+  /** Search query */
+  q: string;
+  /** Organization ID filter */
+  org_id?: string | undefined;
+  /** Repository ID(s) to search in */
+  repo?: SearchCodeStreamRequestRepoList | undefined;
+  /** Maximum hits emitted across all frames */
+  max_results?: number | undefined;
+  /** Maximum distinct files across all emitted hits; also the early-stop bound for the search itself */
+  max_files?: number | undefined;
+  /** Enable case-sensitive matching (default is case-insensitive) */
+  case_sensitive?: boolean | undefined;
+}
+export interface SearchCodeStreamResponse {}
 export type SearchFuzzyRequestRepoList = Array<string>;
 export interface SearchFuzzyRequest {
   /** Search query */
@@ -317,8 +333,8 @@ export const getHover: API.OperationMethod<
   GetHoverError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetHoverRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<HoverResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetHoverRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<HoverResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -335,8 +351,8 @@ export const getRepo: API.OperationMethod<
   GetRepoError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetRepoRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<RepoEntry>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetRepoRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<RepoEntry>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -353,8 +369,8 @@ export const getSymbols: API.OperationMethod<
   GetSymbolsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetSymbolsRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<SymbolsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetSymbolsRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<SymbolsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -371,8 +387,8 @@ export const getUsages: API.OperationMethod<
   GetUsagesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetUsagesRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<UsagesResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetUsagesRequest>,
+  output: __S(76, __c9, 4) as any as S.Schema<UsagesResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -389,8 +405,8 @@ export const listRepos: API.OperationMethod<
   ListReposError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListReposRequest>,
-  output: __S(74, __c9, 2) as any as S.Schema<ReposResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListReposRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<ReposResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -407,8 +423,8 @@ export const resolveReferences: API.OperationMethod<
   ResolveReferencesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ResolveReferencesRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<ResolveResult>,
+  input: __S(88, __c11, 0) as any as S.Schema<ResolveReferencesRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<ResolveResult>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -425,14 +441,32 @@ export const searchCode: API.OperationMethod<
   SearchCodeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<SearchCodeRequest>,
-  output: __S(94, __c11, 6) as any as S.Schema<SearchResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<SearchCodeRequest>,
+  output: __S(102, __c12, 6) as any as S.Schema<SearchResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCode",
+}));
+
+export type SearchCodeStreamError = EntireOpError;
+/** Full-text code search, streamed as NDJSON frames Same query surface as /api/search. The response body is application/x-ndjson: one `meta` frame (query, accessible_repos), then a `hits` frame per searched batch as repositories become ready (hot repositories first, cold ones as they hydrate), then a terminal `stats` frame carrying the same totals the buffered route reports. Within a frame hits are score-ordered; global ranking and cross-frame deduplication (best score per repo+path+line) are the consumer's job. */
+export const searchCodeStream: API.OperationMethod<
+  SearchCodeStreamRequest,
+  SearchCodeStreamResponse,
+  SearchCodeStreamError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<SearchCodeStreamRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<SearchCodeStreamResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SearchCodeStream",
 }));
 
 export type SearchFuzzyError = EntireOpError;
@@ -443,8 +477,8 @@ export const searchFuzzy: API.OperationMethod<
   SearchFuzzyError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<SearchFuzzyRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<FuzzyResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<SearchFuzzyRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<FuzzyResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -550,6 +584,44 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          q: S.String.pipe(T.Query()),
+          org_id: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          max_results: S.optional(S.Number.pipe(T.Query())),
+          symbols: S.optional(S.Boolean.pipe(T.Query())),
+          kind: S.optional(S.String.pipe(T.Query())),
+          defs: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/search/api/fuzzy", code: 200 })),
+      ).annotate({ identifier: "SearchFuzzyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repo: S.String,
+          path: S.String,
+          symbol: S.optional(S.String),
+          kind: S.optional(S.String),
+          line: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FuzzyHit" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.String,
+          results: __S(34, __c4, 2),
+          duration_ms: S.Number,
+          repos_failed: S.Number,
+          matches_exact: S.Boolean,
+        }),
+      ).annotate({ identifier: "FuzzyResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           repo: S.String.pipe(T.Query()),
           path: S.String.pipe(T.Query()),
           line: S.Number.pipe(T.Query()),
@@ -569,7 +641,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "HoverResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -579,7 +651,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetRepoRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -596,7 +668,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RepoEntry" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -613,7 +685,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SymbolsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -644,19 +716,19 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UsageEntry" });
     case 3:
-      return S.Array(__S(66, __c8, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          definition: __S(65, __c8, 1),
-          usages: __S(67, __c8, 3),
+          definition: __S(73, __c9, 1),
+          usages: __S(75, __c9, 3),
           total_count: S.Number,
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "UsagesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -665,16 +737,16 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/search/api/repos", code: 200 })),
       ).annotate({ identifier: "ListReposRequest" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repos: __S(73, __c9, 1),
+          repos: __S(81, __c10, 1),
         }),
       ).annotate({ identifier: "ReposResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -696,7 +768,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ResolvedRef" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -708,17 +780,17 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ExternalRef" });
     case 4:
-      return S.Array(__S(83, __c10, 3));
+      return S.Array(__S(91, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resolved: __S(82, __c10, 2),
-          external: __S(84, __c10, 4),
+          resolved: __S(90, __c11, 2),
+          external: __S(92, __c11, 4),
         }),
       ).annotate({ identifier: "ResolveResult" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -749,7 +821,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "RepoStat" });
     case 3:
-      return S.Array(__S(90, __c11, 2));
+      return S.Array(__S(98, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -764,19 +836,19 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "SearchHit" });
     case 5:
-      return S.Array(__S(92, __c11, 4));
+      return S.Array(__S(100, __c12, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           query: S.String,
-          stats: __S(89, __c11, 1),
-          repo_stats: __S(91, __c11, 3),
-          results: __S(93, __c11, 5),
+          stats: __S(97, __c12, 1),
+          repo_stats: __S(99, __c12, 3),
+          results: __S(101, __c12, 5),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -785,33 +857,12 @@ function __c12(j: number): any {
           org_id: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(__S(8, __c1, 0).pipe(T.Query())),
           max_results: S.optional(S.Number.pipe(T.Query())),
-          symbols: S.optional(S.Boolean.pipe(T.Query())),
-          kind: S.optional(S.String.pipe(T.Query())),
-          defs: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/search/api/fuzzy", code: 200 })),
-      ).annotate({ identifier: "SearchFuzzyRequest" });
+          max_files: S.optional(S.Number.pipe(T.Query())),
+          case_sensitive: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/search/api/search/stream", code: 200 })),
+      ).annotate({ identifier: "SearchCodeStreamRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          repo: S.String,
-          path: S.String,
-          symbol: S.optional(S.String),
-          kind: S.optional(S.String),
-          line: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FuzzyHit" });
-    case 2:
-      return S.Array(__S(97, __c12, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.String,
-          results: __S(98, __c12, 2),
-          duration_ms: S.Number,
-          repos_failed: S.Number,
-          matches_exact: S.Boolean,
-        }),
-      ).annotate({ identifier: "FuzzyResponse" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "SearchCodeStreamResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

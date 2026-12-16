@@ -39,7 +39,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +54,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +69,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +84,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Kafka broker addresses */
 export type CreateKafkaIngestSourceRequestKafkaBrokersList = Array<string>;
@@ -85,7 +105,7 @@ export interface KafkaAuthSaslPlainAuth {
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type KafkaAuthSaslScramAuthAuthType = "saslScramAuth";
 export type ScramType = "Sha256" | "Sha512";
@@ -95,7 +115,7 @@ export interface KafkaAuthSaslScramAuth {
   /** SASL username */
   username: string;
   /** SASL password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SCRAM hash algorithm */
   scramType: ScramType | (string & {});
 }
@@ -173,7 +193,7 @@ export interface KafkaAuthPatchSaslPlainAuthPatch {
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type KafkaAuthPatchSaslScramAuthPatchAuthType = "saslScramAuth";
 /** SASL/SCRAM authentication over TLS */
@@ -182,7 +202,7 @@ export interface KafkaAuthPatchSaslScramAuthPatch {
   /** SASL username */
   username?: string | undefined;
   /** SASL password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SCRAM hash algorithm */
   scramType?: ScramType | (string & {}) | undefined;
 }

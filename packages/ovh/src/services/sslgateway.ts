@@ -59,7 +59,7 @@ export interface ConfirmSslGatewayTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmSslGatewayTerminationResponse = string;
 export interface CreateSslGatewayChangeContactRequest {
@@ -190,7 +190,7 @@ export interface SslGatewaySslGatewayWithIAM {
   /** The IPv6 you need to put in the AAAA field of your domain name */
   ipv6?: string | null | undefined;
   /** The metrics token associated with your SSL Gateway */
-  metricsToken?: string | Redacted.Redacted<string> | null | undefined;
+  metricsToken?: Redacted.Redacted<string> | null | undefined;
   /** Current offer for your SSL Gateway */
   offer?: SslGatewayOfferEnum | undefined;
   /** Custom reverse for your SSL Gateway */

@@ -10,6 +10,7 @@
  * fields take the arguments (`byId(accountId)`); the Query SDK selects
  * through them as ordinary nested fields: `Eas.account().byId({ accountId })`.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import {

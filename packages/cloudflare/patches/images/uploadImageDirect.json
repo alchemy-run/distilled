@@ -1,0 +1,20 @@
+{
+  "description": "Align images#V2DirectUploadsCreate with distilled cloudflare/images createV2DirectUpload",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#UploadImageDirect/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#ImageAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.images#InvalidUploadFormat"
+        }
+      ]
+    }
+  ]
+}

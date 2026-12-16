@@ -40,7 +40,12 @@ export class FeatureUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Not a byoc organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Region in which the BYOC infrastructure will be located */
 export type CreateByocInfrastructureRequestRegionId =
@@ -117,8 +122,6 @@ export interface ByocRestrictedFacts {
   scraperEndpoint?: string | undefined;
   /** Install the monitoring components. Default true */
   enableMonitoring?: boolean | undefined;
-  /** Install the volume snapshot controller. Default true */
-  enableSnapshotController?: boolean | undefined;
   /** Install the ClickHouse autoscaler. Default false */
   enableAutoscaler?: boolean | undefined;
 }
@@ -346,6 +349,8 @@ export interface Organization {
   enableCoreDumps?: boolean | undefined;
   /** Whether PCI compliance is turned on for the organization. Creating a service with `complianceType` `pci` requires it, along with the Enterprise tier and a region that supports PCI. */
   isPciEnabled?: boolean | undefined;
+  /** Whether the organization has a signed HIPAA business associate agreement. Creating a service with `complianceType` `hipaa` requires it, along with the Enterprise tier and a region that supports HIPAA. */
+  isHipaaEnabled?: boolean | undefined;
   /** Status of the organization's HIPAA business associate agreement. Current values: 'not_requested', 'in_progress', 'signed'. New values may be added over time. Creating a service with `complianceType` `hipaa` requires `signed`. Read-only. */
   hipaaContractStatus?: string | undefined;
   capabilities?: OrganizationCapabilities | undefined;
@@ -637,7 +642,6 @@ function __c0(j: number): any {
           storageRoleArn: S.String,
           scraperEndpoint: S.optional(S.String),
           enableMonitoring: S.optional(S.Boolean),
-          enableSnapshotController: S.optional(S.Boolean),
           enableAutoscaler: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ByocRestrictedFacts" });
@@ -808,6 +812,7 @@ function __c8(j: number): any {
           byocConfig: S.optional(__S(66, __c8, 2)),
           enableCoreDumps: S.optional(S.Boolean),
           isPciEnabled: S.optional(S.Boolean),
+          isHipaaEnabled: S.optional(S.Boolean),
           hipaaContractStatus: S.optional(S.String),
           capabilities: S.optional(__S(67, __c8, 3)),
           knowledgeBasedAiSupportEnabled: S.optional(S.Boolean),

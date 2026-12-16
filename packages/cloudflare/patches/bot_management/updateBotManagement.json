@@ -1,0 +1,14 @@
+{
+  "description": "Align bot_management#Update with distilled cloudflare/bot-management putBotManagement",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.bot_management#UpdateBotManagement/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.bot_management#Forbidden"
+        }
+      ]
+    }
+  ]
+}

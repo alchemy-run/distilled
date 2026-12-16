@@ -212,7 +212,7 @@ export class ValidationException
     },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type Position = number[];
 export type BoundingBox = number[];
 export type DistanceMeters = number;
@@ -220,8 +220,8 @@ export interface FilterCircle {
   Center: number[];
   Radius: number;
 }
-export type CountryCode = string | redacted.Redacted<string>;
-export type CountryCodeList = (string | redacted.Redacted<string>)[];
+export type CountryCode = redacted.Redacted<string>;
+export type CountryCodeList = redacted.Redacted<string>[];
 export type AutocompleteFilterPlaceType =
   | "Locality"
   | "PostalCode"
@@ -236,7 +236,7 @@ export type AutocompleteFilterPlaceTypeList = AutocompleteFilterPlaceType[];
 export interface AutocompleteFilter {
   BoundingBox?: number[] | undefined;
   Circle?: FilterCircle | undefined;
-  IncludeCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  IncludeCountries?: redacted.Redacted<string>[] | undefined;
   IncludePlaceTypes?: AutocompleteFilterPlaceType[] | undefined;
 }
 export type PostalCodeMode =
@@ -248,18 +248,18 @@ export type AutocompleteAdditionalFeature = "Core" | (string & {});
 export type AutocompleteAdditionalFeatureList = AutocompleteAdditionalFeature[];
 export type LanguageTag = string;
 export type AutocompleteIntendedUse = "SingleUse" | (string & {});
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export interface AutocompleteRequest {
-  QueryText: string | redacted.Redacted<string>;
+  QueryText: redacted.Redacted<string>;
   MaxResults?: number | undefined;
   BiasPosition?: number[] | undefined;
   Filter?: AutocompleteFilter | undefined;
   PostalCodeMode?: PostalCodeMode | undefined;
   AdditionalFeatures?: AutocompleteAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: AutocompleteIntendedUse | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type PlaceType =
   | "Country"
@@ -279,21 +279,21 @@ export type PlaceType =
   | "SecondaryAddress"
   | "InferredSecondaryAddress"
   | (string & {});
-export type CountryCode2 = string | redacted.Redacted<string>;
-export type CountryCode3 = string | redacted.Redacted<string>;
+export type CountryCode2 = redacted.Redacted<string>;
+export type CountryCode3 = redacted.Redacted<string>;
 export interface Country {
-  Code2?: string | redacted.Redacted<string> | undefined;
-  Code3?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Code2?: redacted.Redacted<string> | undefined;
+  Code3?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface Region {
-  Code?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Code?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 const Region = /*@__PURE__*/ __L.at(__c4, 3) as any as S.Schema<Region>;
 export interface SubRegion {
-  Code?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Code?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 const SubRegion = Region as any as S.Schema<SubRegion>;
 export type IntersectionStreet = string;
@@ -301,43 +301,43 @@ export type IntersectionStreetList = string[];
 export type TypePlacement = "BeforeBaseName" | "AfterBaseName" | (string & {});
 export type TypeSeparator = string;
 export interface StreetComponents {
-  BaseName?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
+  BaseName?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
   TypePlacement?: TypePlacement | undefined;
   TypeSeparator?: string | undefined;
-  Prefix?: string | redacted.Redacted<string> | undefined;
-  Suffix?: string | redacted.Redacted<string> | undefined;
-  Direction?: string | redacted.Redacted<string> | undefined;
+  Prefix?: redacted.Redacted<string> | undefined;
+  Suffix?: redacted.Redacted<string> | undefined;
+  Direction?: redacted.Redacted<string> | undefined;
   Language?: string | undefined;
 }
 export type StreetComponentsList = StreetComponents[];
 export interface SecondaryAddressComponent {
-  Number: string | redacted.Redacted<string>;
-  Designator?: string | redacted.Redacted<string> | undefined;
+  Number: redacted.Redacted<string>;
+  Designator?: redacted.Redacted<string> | undefined;
 }
 export type SecondaryAddressComponentList = SecondaryAddressComponent[];
 export interface Address {
-  Label?: string | redacted.Redacted<string> | undefined;
+  Label?: redacted.Redacted<string> | undefined;
   Country?: Country | undefined;
   Region?: Region | undefined;
   SubRegion?: SubRegion | undefined;
-  Locality?: string | redacted.Redacted<string> | undefined;
-  District?: string | redacted.Redacted<string> | undefined;
-  SubDistrict?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
-  Block?: string | redacted.Redacted<string> | undefined;
-  SubBlock?: string | redacted.Redacted<string> | undefined;
+  Locality?: redacted.Redacted<string> | undefined;
+  District?: redacted.Redacted<string> | undefined;
+  SubDistrict?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
+  Block?: redacted.Redacted<string> | undefined;
+  SubBlock?: redacted.Redacted<string> | undefined;
   Intersection?: string[] | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
   StreetComponents?: StreetComponents[] | undefined;
-  AddressNumber?: string | redacted.Redacted<string> | undefined;
-  Building?: string | redacted.Redacted<string> | undefined;
+  AddressNumber?: redacted.Redacted<string> | undefined;
+  Building?: redacted.Redacted<string> | undefined;
   SecondaryAddressComponents?: SecondaryAddressComponent[] | undefined;
 }
 export interface Highlight {
   StartIndex?: number | undefined;
   EndIndex?: number | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type HighlightList = Highlight[];
 export interface CountryHighlights {
@@ -375,13 +375,13 @@ export interface AutocompleteHighlights {
 }
 export type SensitiveBoolean = boolean;
 export interface AutocompleteResultItem {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   Distance?: number | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Highlights?: AutocompleteHighlights | undefined;
   EstimatedPointAddress?: boolean | undefined;
 }
@@ -391,14 +391,14 @@ export interface AutocompleteResponse {
   ResultItems?: AutocompleteResultItem[] | undefined;
 }
 export interface GeocodeQueryComponents {
-  Country?: string | redacted.Redacted<string> | undefined;
-  Region?: string | redacted.Redacted<string> | undefined;
-  SubRegion?: string | redacted.Redacted<string> | undefined;
-  Locality?: string | redacted.Redacted<string> | undefined;
-  District?: string | redacted.Redacted<string> | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
-  AddressNumber?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  Region?: redacted.Redacted<string> | undefined;
+  SubRegion?: redacted.Redacted<string> | undefined;
+  Locality?: redacted.Redacted<string> | undefined;
+  District?: redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
+  AddressNumber?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
 }
 export type GeocodeFilterPlaceType =
   | "Locality"
@@ -414,7 +414,7 @@ export type GeocodeFilterPlaceType =
   | (string & {});
 export type GeocodeFilterPlaceTypeList = GeocodeFilterPlaceType[];
 export interface GeocodeFilter {
-  IncludeCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  IncludeCountries?: redacted.Redacted<string>[] | undefined;
   IncludePlaceTypes?: GeocodeFilterPlaceType[] | undefined;
 }
 export type GeocodeAdditionalFeature =
@@ -434,16 +434,16 @@ export type AddressTranslationComponent =
 export type AddressTranslationComponentList = AddressTranslationComponent[];
 export type GeocodeAddressNamesMode = "Matched" | "Administrative" | (string & {});
 export interface GeocodeRequest {
-  QueryText?: string | redacted.Redacted<string> | undefined;
+  QueryText?: redacted.Redacted<string> | undefined;
   QueryComponents?: GeocodeQueryComponents | undefined;
   MaxResults?: number | undefined;
   BiasPosition?: number[] | undefined;
   Filter?: GeocodeFilter | undefined;
   AdditionalFeatures?: GeocodeAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: GeocodeIntendedUse | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   PostalCodeMode?: PostalCodeMode | undefined;
   AddressTranslations?: AddressTranslationComponent[] | undefined;
   AddressNamesMode?: GeocodeAddressNamesMode | undefined;
@@ -466,7 +466,7 @@ export interface UspsZipPlus4 {
   RecordTypeCode?: RecordTypeCode | undefined;
 }
 export interface PostalCodeDetails {
-  PostalCode?: string | redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
   PostalAuthority?: PostalAuthority | undefined;
   PostalCodeType?: PostalCodeType | undefined;
   UspsZip?: UspsZip | undefined;
@@ -474,15 +474,15 @@ export interface PostalCodeDetails {
 }
 export type PostalCodeDetailsList = PostalCodeDetails[];
 export interface Category {
-  Id: string | redacted.Redacted<string>;
-  Name: string | redacted.Redacted<string>;
-  LocalizedName?: string | redacted.Redacted<string> | undefined;
+  Id: redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  LocalizedName?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type CategoryList = Category[];
 export interface FoodType {
-  LocalizedName: string | redacted.Redacted<string>;
-  Id?: string | redacted.Redacted<string> | undefined;
+  LocalizedName: redacted.Redacted<string>;
+  Id?: redacted.Redacted<string> | undefined;
   Primary?: boolean | undefined;
 }
 export type FoodTypeList = FoodType[];
@@ -499,13 +499,13 @@ export interface AccessPoint {
   Position?: number[] | undefined;
   Type?: AccessPointType | undefined;
   Primary?: boolean | undefined;
-  Label?: string | redacted.Redacted<string> | undefined;
+  Label?: redacted.Redacted<string> | undefined;
 }
 export type AccessPointList = AccessPoint[];
 export type DurationSeconds = number;
 export interface TimeZone {
-  Name: string | redacted.Redacted<string>;
-  Offset?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  Offset?: redacted.Redacted<string> | undefined;
   OffsetSeconds?: number | undefined;
 }
 export type MatchScore = number;
@@ -540,16 +540,16 @@ export interface MatchScoreDetails {
 export interface ParsedQueryComponent {
   StartIndex?: number | undefined;
   EndIndex?: number | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
-  QueryComponent?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
+  QueryComponent?: redacted.Redacted<string> | undefined;
 }
 export type ParsedQueryComponentList = ParsedQueryComponent[];
 export interface ParsedQuerySecondaryAddressComponent {
   StartIndex: number;
   EndIndex: number;
-  Value: string | redacted.Redacted<string>;
-  Number: string | redacted.Redacted<string>;
-  Designator: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
+  Number: redacted.Redacted<string>;
+  Designator: redacted.Redacted<string>;
 }
 export type ParsedQuerySecondaryAddressComponentList = ParsedQuerySecondaryAddressComponent[];
 export interface GeocodeParsedQueryAddressComponents {
@@ -573,8 +573,8 @@ export interface GeocodeParsedQuery {
   Address?: GeocodeParsedQueryAddressComponents | undefined;
 }
 export interface Intersection {
-  PlaceId: string | redacted.Redacted<string>;
-  Title: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   Position?: number[] | undefined;
   Distance?: number | undefined;
@@ -584,9 +584,9 @@ export interface Intersection {
 }
 export type IntersectionList = Intersection[];
 export interface RelatedPlace {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   Position?: number[] | undefined;
   AccessPoints?: AccessPoint[] | undefined;
@@ -601,7 +601,7 @@ export type TranslationNameType =
   | "Synonym"
   | (string & {});
 export interface TranslationName {
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   Language?: string | undefined;
   Type: TranslationNameType;
   Primary?: boolean | undefined;
@@ -621,9 +621,9 @@ export interface TranslationDetails {
   SubRegion?: AdminNames[] | undefined;
 }
 export interface GeocodeResultItem {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   AddressNumberCorrected?: boolean | undefined;
   PostalCodeDetails?: PostalCodeDetails[] | undefined;
@@ -634,7 +634,7 @@ export interface GeocodeResultItem {
   FoodTypes?: FoodType[] | undefined;
   AccessPoints?: AccessPoint[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   MatchScores?: MatchScoreDetails | undefined;
   ParsedQuery?: GeocodeParsedQuery | undefined;
   Intersections?: Intersection[] | undefined;
@@ -660,22 +660,22 @@ export type GetPlaceAdditionalFeatureList = GetPlaceAdditionalFeature[];
 export type GetPlaceIntendedUse = "SingleUse" | "Storage" | (string & {});
 export type GetPlaceAddressNamesMode = "Administrative" | (string & {});
 export interface GetPlaceRequest {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   AdditionalFeatures?: GetPlaceAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: GetPlaceIntendedUse | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   AddressNamesMode?: GetPlaceAddressNamesMode | undefined;
 }
 export interface BusinessChain {
-  Name?: string | redacted.Redacted<string> | undefined;
-  Id?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Id?: redacted.Redacted<string> | undefined;
 }
 export type BusinessChainList = BusinessChain[];
 export interface ContactDetails {
-  Label?: string | redacted.Redacted<string> | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Label?: redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Categories?: Category[] | undefined;
 }
 export type ContactDetailsList = ContactDetails[];
@@ -685,16 +685,16 @@ export interface Contacts {
   Websites?: ContactDetails[] | undefined;
   Emails?: ContactDetails[] | undefined;
 }
-export type OpeningHoursDisplay = string | redacted.Redacted<string>;
-export type OpeningHoursDisplayList = (string | redacted.Redacted<string>)[];
+export type OpeningHoursDisplay = redacted.Redacted<string>;
+export type OpeningHoursDisplayList = redacted.Redacted<string>[];
 export interface OpeningHoursComponents {
-  OpenTime?: string | redacted.Redacted<string> | undefined;
-  OpenDuration?: string | redacted.Redacted<string> | undefined;
-  Recurrence?: string | redacted.Redacted<string> | undefined;
+  OpenTime?: redacted.Redacted<string> | undefined;
+  OpenDuration?: redacted.Redacted<string> | undefined;
+  Recurrence?: redacted.Redacted<string> | undefined;
 }
 export type OpeningHoursComponentsList = OpeningHoursComponents[];
 export interface OpeningHours {
-  Display?: (string | redacted.Redacted<string>)[] | undefined;
+  Display?: redacted.Redacted<string>[] | undefined;
   OpenNow?: boolean | undefined;
   Components?: OpeningHoursComponents[] | undefined;
   Categories?: Category[] | undefined;
@@ -706,7 +706,7 @@ export interface AccessRestriction {
 }
 export type AccessRestrictionList = AccessRestriction[];
 export interface PhonemeTranscription {
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Language?: string | undefined;
   Preferred?: boolean | undefined;
 }
@@ -729,15 +729,15 @@ export interface PhonemeDetails {
 export type PlaceAttribute = "DriveThrough" | (string & {});
 export type PlaceAttributeList = PlaceAttribute[];
 export interface CrossReference {
-  Source: string | redacted.Redacted<string>;
-  SourcePlaceId: string | redacted.Redacted<string>;
+  Source: redacted.Redacted<string>;
+  SourcePlaceId: redacted.Redacted<string>;
   SourceCategories?: Category[] | undefined;
 }
 export type CrossReferenceList = CrossReference[];
 export interface GetPlaceResponse {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   PricingBucket: string;
   Address?: Address | undefined;
   AddressNumberCorrected?: boolean | undefined;
@@ -752,7 +752,7 @@ export interface GetPlaceResponse {
   AccessPoints?: AccessPoint[] | undefined;
   AccessRestrictions?: AccessRestriction[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Phonemes?: PhonemeDetails | undefined;
   MainAddress?: RelatedPlace | undefined;
   SecondaryAddresses?: RelatedPlace[] | undefined;
@@ -789,16 +789,16 @@ export interface ReverseGeocodeRequest {
   Filter?: ReverseGeocodeFilter | undefined;
   AdditionalFeatures?: ReverseGeocodeAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: ReverseGeocodeIntendedUse | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
   Heading?: number | undefined;
   AddressNamesMode?: ReverseGeocodeAddressNamesMode | undefined;
 }
 export interface ReverseGeocodeResultItem {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   AddressNumberCorrected?: boolean | undefined;
   PostalCodeDetails?: PostalCodeDetails[] | undefined;
@@ -809,7 +809,7 @@ export interface ReverseGeocodeResultItem {
   FoodTypes?: FoodType[] | undefined;
   AccessPoints?: AccessPoint[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Intersections?: Intersection[] | undefined;
   MainAddress?: RelatedPlace | undefined;
   EstimatedPointAddress?: boolean | undefined;
@@ -819,18 +819,18 @@ export interface ReverseGeocodeResponse {
   PricingBucket: string;
   ResultItems?: ReverseGeocodeResultItem[] | undefined;
 }
-export type FilterCategoryList = (string | redacted.Redacted<string>)[];
-export type FilterBusinessChainList = (string | redacted.Redacted<string>)[];
-export type FilterFoodTypeList = (string | redacted.Redacted<string>)[];
+export type FilterCategoryList = redacted.Redacted<string>[];
+export type FilterBusinessChainList = redacted.Redacted<string>[];
+export type FilterFoodTypeList = redacted.Redacted<string>[];
 export interface SearchNearbyFilter {
   BoundingBox?: number[] | undefined;
-  IncludeCountries?: (string | redacted.Redacted<string>)[] | undefined;
-  IncludeCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  ExcludeCategories?: (string | redacted.Redacted<string>)[] | undefined;
-  IncludeBusinessChains?: (string | redacted.Redacted<string>)[] | undefined;
-  ExcludeBusinessChains?: (string | redacted.Redacted<string>)[] | undefined;
-  IncludeFoodTypes?: (string | redacted.Redacted<string>)[] | undefined;
-  ExcludeFoodTypes?: (string | redacted.Redacted<string>)[] | undefined;
+  IncludeCountries?: redacted.Redacted<string>[] | undefined;
+  IncludeCategories?: redacted.Redacted<string>[] | undefined;
+  ExcludeCategories?: redacted.Redacted<string>[] | undefined;
+  IncludeBusinessChains?: redacted.Redacted<string>[] | undefined;
+  ExcludeBusinessChains?: redacted.Redacted<string>[] | undefined;
+  IncludeFoodTypes?: redacted.Redacted<string>[] | undefined;
+  ExcludeFoodTypes?: redacted.Redacted<string>[] | undefined;
 }
 export type SearchNearbyAdditionalFeature =
   | "TimeZone"
@@ -849,15 +849,15 @@ export interface SearchNearbyRequest {
   Filter?: SearchNearbyFilter | undefined;
   AdditionalFeatures?: SearchNearbyAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: SearchNearbyIntendedUse | undefined;
   NextToken?: string | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchNearbyResultItem {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   AddressNumberCorrected?: boolean | undefined;
   Position?: number[] | undefined;
@@ -871,7 +871,7 @@ export interface SearchNearbyResultItem {
   AccessPoints?: AccessPoint[] | undefined;
   AccessRestrictions?: AccessRestriction[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Phonemes?: PhonemeDetails | undefined;
   PlaceAttributes?: PlaceAttribute[] | undefined;
   CrossReferences?: CrossReference[] | undefined;
@@ -885,7 +885,7 @@ export interface SearchNearbyResponse {
 export interface SearchTextFilter {
   BoundingBox?: number[] | undefined;
   Circle?: FilterCircle | undefined;
-  IncludeCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  IncludeCountries?: redacted.Redacted<string>[] | undefined;
 }
 export type SearchTextAdditionalFeature =
   | "TimeZone"
@@ -898,23 +898,23 @@ export type SearchTextAdditionalFeatureList = SearchTextAdditionalFeature[];
 export type SearchTextIntendedUse = "SingleUse" | "Storage" | (string & {});
 export type SearchTextTravelMode = "Car" | "Scooter" | "Truck" | (string & {});
 export interface SearchTextRequest {
-  QueryText?: string | redacted.Redacted<string> | undefined;
-  QueryId?: string | redacted.Redacted<string> | undefined;
+  QueryText?: redacted.Redacted<string> | undefined;
+  QueryId?: redacted.Redacted<string> | undefined;
   MaxResults?: number | undefined;
   BiasPosition?: number[] | undefined;
   Filter?: SearchTextFilter | undefined;
   AdditionalFeatures?: SearchTextAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: SearchTextIntendedUse | undefined;
   NextToken?: string | undefined;
   TravelMode?: SearchTextTravelMode | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export interface SearchTextResultItem {
-  PlaceId: string | redacted.Redacted<string>;
+  PlaceId: redacted.Redacted<string>;
   PlaceType: PlaceType;
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   Address?: Address | undefined;
   AddressNumberCorrected?: boolean | undefined;
   Position?: number[] | undefined;
@@ -928,7 +928,7 @@ export interface SearchTextResultItem {
   AccessPoints?: AccessPoint[] | undefined;
   AccessRestrictions?: AccessRestriction[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Phonemes?: PhonemeDetails | undefined;
   PlaceAttributes?: PlaceAttribute[] | undefined;
   CrossReferences?: CrossReference[] | undefined;
@@ -942,7 +942,7 @@ export interface SearchTextResponse {
 export interface SuggestFilter {
   BoundingBox?: number[] | undefined;
   Circle?: FilterCircle | undefined;
-  IncludeCountries?: (string | redacted.Redacted<string>)[] | undefined;
+  IncludeCountries?: redacted.Redacted<string>[] | undefined;
 }
 export type SuggestAdditionalFeature =
   | "Core"
@@ -955,21 +955,21 @@ export type SuggestAdditionalFeatureList = SuggestAdditionalFeature[];
 export type SuggestIntendedUse = "SingleUse" | (string & {});
 export type SuggestTravelMode = "Car" | "Scooter" | "Truck" | (string & {});
 export interface SuggestRequest {
-  QueryText: string | redacted.Redacted<string>;
+  QueryText: redacted.Redacted<string>;
   MaxResults?: number | undefined;
   MaxQueryRefinements?: number | undefined;
   BiasPosition?: number[] | undefined;
   Filter?: SuggestFilter | undefined;
   AdditionalFeatures?: SuggestAdditionalFeature[] | undefined;
   Language?: string | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   IntendedUse?: SuggestIntendedUse | undefined;
   TravelMode?: SuggestTravelMode | undefined;
-  Key?: string | redacted.Redacted<string> | undefined;
+  Key?: redacted.Redacted<string> | undefined;
 }
 export type SuggestResultItemType = "Place" | "Query" | (string & {});
 export interface SuggestPlaceResult {
-  PlaceId?: string | redacted.Redacted<string> | undefined;
+  PlaceId?: redacted.Redacted<string> | undefined;
   PlaceType?: PlaceType | undefined;
   Address?: Address | undefined;
   Position?: number[] | undefined;
@@ -981,14 +981,14 @@ export interface SuggestPlaceResult {
   AccessPoints?: AccessPoint[] | undefined;
   AccessRestrictions?: AccessRestriction[] | undefined;
   TimeZone?: TimeZone | undefined;
-  PoliticalView?: string | redacted.Redacted<string> | undefined;
+  PoliticalView?: redacted.Redacted<string> | undefined;
   Phonemes?: PhonemeDetails | undefined;
   PlaceAttributes?: PlaceAttribute[] | undefined;
   CrossReferences?: CrossReference[] | undefined;
 }
 export type QueryType = "Category" | "BusinessChain" | (string & {});
 export interface SuggestQueryResult {
-  QueryId?: string | redacted.Redacted<string> | undefined;
+  QueryId?: redacted.Redacted<string> | undefined;
   QueryType?: QueryType | undefined;
 }
 export interface SuggestAddressHighlights {
@@ -999,7 +999,7 @@ export interface SuggestHighlights {
   Address?: SuggestAddressHighlights | undefined;
 }
 export interface SuggestResultItem {
-  Title: string | redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
   SuggestResultItemType: SuggestResultItemType;
   Place?: SuggestPlaceResult | undefined;
   Query?: SuggestQueryResult | undefined;
@@ -1007,8 +1007,8 @@ export interface SuggestResultItem {
 }
 export type SuggestResultItemList = SuggestResultItem[];
 export interface QueryRefinement {
-  RefinedTerm: string | redacted.Redacted<string>;
-  OriginalTerm: string | redacted.Redacted<string>;
+  RefinedTerm: redacted.Redacted<string>;
+  OriginalTerm: redacted.Redacted<string>;
   StartIndex: number;
   EndIndex: number;
 }

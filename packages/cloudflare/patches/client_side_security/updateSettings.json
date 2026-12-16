@@ -1,0 +1,17 @@
+{
+  "description": "Align page_shield#Update with distilled cloudflare/page-shield putPageShield",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#UpdateSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#NotEntitled"
+        },
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

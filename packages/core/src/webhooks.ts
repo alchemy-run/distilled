@@ -1,15 +1,16 @@
 /**
  * The pieces every SDK's webhook verifier shares: the raw request body in
- * any of the forms a server hands it over, and the endpoint's secret as text
- * or `Redacted`. Each SDK keeps its own signature scheme and error class.
+ * any of the forms a server hands it over, and the endpoint's secret as a
+ * `Redacted`. Each SDK keeps its own signature scheme and error class.
  */
+
 import type * as Redacted from "effect/Redacted";
 
 /** The raw request body, exactly as it was sent. */
 export type WebhookPayload = string | Uint8Array | ArrayBuffer;
 
-/** An endpoint's signing secret. */
-export type WebhookSecret = string | Redacted.Redacted<string>;
+/** An endpoint's signing secret: wrap a plain one with `Redacted.make`. */
+export type WebhookSecret = Redacted.Redacted<string>;
 
 const encoder = /*@__PURE__*/ new TextEncoder();
 

@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Dated API version used when requests authenticated with this key omit the `Api-Version-Date` header. New keys default to the latest version. */
@@ -223,7 +235,24 @@ export type CreateApiKeyRequestApiVersionDate =
   | "2026-12-04"
   | "2026-12-04-1"
   | "2026-12-04-2"
-  | "2026-12-04-3";
+  | "2026-12-04-3"
+  | "2026-12-07"
+  | "2026-12-08"
+  | "2026-12-08-1"
+  | "2026-12-08-2"
+  | "2026-12-08-3"
+  | "2026-12-08-4"
+  | "2026-12-08-5"
+  | "2026-12-09"
+  | "2026-12-09-1"
+  | "2026-12-09-2"
+  | "2026-12-09-3"
+  | "2026-12-13"
+  | "2026-12-13-1"
+  | "2026-12-14"
+  | "2026-12-15"
+  | "2026-12-16-1"
+  | "2026-12-16-2";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type CreateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -407,7 +436,24 @@ export type ApiKeyApiVersionDate =
   | "2026-12-04"
   | "2026-12-04-1"
   | "2026-12-04-2"
-  | "2026-12-04-3";
+  | "2026-12-04-3"
+  | "2026-12-07"
+  | "2026-12-08"
+  | "2026-12-08-1"
+  | "2026-12-08-2"
+  | "2026-12-08-3"
+  | "2026-12-08-4"
+  | "2026-12-08-5"
+  | "2026-12-09"
+  | "2026-12-09-1"
+  | "2026-12-09-2"
+  | "2026-12-09-3"
+  | "2026-12-13"
+  | "2026-12-13-1"
+  | "2026-12-14"
+  | "2026-12-15"
+  | "2026-12-16-1"
+  | "2026-12-16-2";
 export interface ApiKeyGrantAction {
   /** The permission action's identifier, for example `company:basic:read`. */
   action: string;
@@ -444,9 +490,9 @@ export interface ApiKey {
   /** Human-readable name identifying the API key, or `null` when none was set. */
   name: string | null;
   /** Masked version of the secret key, so the key can be recognized without revealing the full secret. */
-  obfuscated_secret_key: string | Redacted.Redacted<string>;
+  obfuscated_secret_key: Redacted.Redacted<string>;
   /** The full secret used to authenticate requests. Returned only once, on create and rotate responses -- store it immediately. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** System role the key inherits its permissions from, or `null` when it uses an explicit permissions policy. Only account API keys can use a system role. */
   system_role: ApiKeySystemRole | null;
   /** When the API key was last updated, as an ISO 8601 timestamp. */
@@ -673,7 +719,24 @@ export type UpdateApiKeyRequestApiVersionDate =
   | "2026-12-04"
   | "2026-12-04-1"
   | "2026-12-04-2"
-  | "2026-12-04-3";
+  | "2026-12-04-3"
+  | "2026-12-07"
+  | "2026-12-08"
+  | "2026-12-08-1"
+  | "2026-12-08-2"
+  | "2026-12-08-3"
+  | "2026-12-08-4"
+  | "2026-12-08-5"
+  | "2026-12-09"
+  | "2026-12-09-1"
+  | "2026-12-09-2"
+  | "2026-12-09-3"
+  | "2026-12-13"
+  | "2026-12-13-1"
+  | "2026-12-14"
+  | "2026-12-15"
+  | "2026-12-16-1"
+  | "2026-12-16-2";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type UpdateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -731,7 +794,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateApiKeyError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create API Key Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `identity_token:create`, `member:journey:read`. The response is the only place the full `secret_key` is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys. */
+/** Create API Key Creates an API key for an account, an app, or your own user. A user API key acts as you, with only the permissions you give it. The response is the only place the full `secret_key` is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys. */
 export const createApiKey: API.OperationMethod<
   CreateApiKeyRequest,
   ApiKey,

@@ -1,0 +1,20 @@
+{
+  "description": "Align images#V1VariantsDelete with distilled cloudflare/images deleteV1Variant",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#DeleteVariant/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#VariantNameNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.images#VariantNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
  * Output: src/graphql.ts — TypeMeta + Linear.viewer / Linear.teams / …
  *         src/graphql-telemetry.ts — the model's span facts (TELEMETRY)
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { stampGeneratedAt } from "../../dev/src/codegen/generated-at.ts";

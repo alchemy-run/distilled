@@ -437,7 +437,7 @@ export interface AzureKeyVaultS3WithHmacCredentials {
   /** The Azure Key Vault secret URI which stores the username. Use empty string to clean-up existing value. */
   accessKeyUri?: string | undefined;
   /** The Azure Key Vault secret URI which stores the password. Use empty string to clean-up existing value. */
-  secretKeyUri?: string | Redacted.Redacted<string> | undefined;
+  secretKeyUri?: Redacted.Redacted<string> | undefined;
 }
 /** The source type of S3WithHmac endpoint. */
 export type S3WithHmacSourceType = "MINIO" | "IBM" | "GCS" | "ALIBABA" | "DELL_EMC" | "OTHER";
@@ -469,7 +469,7 @@ export interface AzureKeyVaultSmbCredentials {
   /** The Azure Key Vault secret URI which stores the username. Use empty string to clean-up existing value. */
   usernameUri?: string | undefined;
   /** The Azure Key Vault secret URI which stores the password. Use empty string to clean-up existing value. */
-  passwordUri?: string | Redacted.Redacted<string> | undefined;
+  passwordUri?: Redacted.Redacted<string> | undefined;
 }
 /** Source type to differentiate SMBMount and FSX-SMB endpoints. Default is SMBMount. */
 export type SmbMountEndpointPropertiesInputSourceType = "SmbMount" | "FSX-SMB";

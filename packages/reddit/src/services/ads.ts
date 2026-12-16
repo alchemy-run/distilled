@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ComponentsErrors400 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -55,7 +58,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ComponentsErrors403 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ComponentsErrors404 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The [campaign objective](https://business.reddithelp.com/s/article/Ad-campaign-objectives). */
@@ -3283,7 +3292,7 @@ export interface ComponentsSchemaProductFeedInput {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedInputMode | (string & {}) | undefined;
   /** When to update the feed. */
@@ -3339,7 +3348,7 @@ export interface ComponentsSchemaProductFeed {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedMode | undefined;
   /** When to update the feed. */
@@ -9710,7 +9719,7 @@ export interface ComponentsSchemaProductFeedUpdateInput {
   name?: string | null | undefined;
   url?: string | undefined;
   username?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   mode?: Mode | (string & {}) | undefined;
   schedule?: Schedule3Input | null | undefined;
 }

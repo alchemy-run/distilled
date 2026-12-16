@@ -7,6 +7,7 @@
  * The mirror's `api-structure.json` is the schema from the API viewer's
  * `apidoc.js` with its documentation text removed.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

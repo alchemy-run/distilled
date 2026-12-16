@@ -35,7 +35,13 @@ export class FunctionCallNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The function (or its app) doesn't exist (gRPC NOT_FOUND). */
 export class FunctionNotFound
@@ -47,7 +53,13 @@ export class FunctionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelFunctionCallRequest {
   functionCallId?: string | undefined;
@@ -729,7 +741,7 @@ export interface FunctionBindParamsRequest {
   functionOptions?: FunctionOptions | undefined;
   environmentName?: string | undefined;
   /** Only used for the input plane. */
-  authSecret?: string | Redacted.Redacted<string> | undefined;
+  authSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface FunctionBindParamsResponse {
   boundFunctionId: string;
@@ -904,7 +916,7 @@ export interface FunctionGetFlashAuthTokenRequest {
   functionId?: string | undefined;
 }
 export interface FunctionGetFlashAuthTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface FunctionGetMetricsRequest {
   functionId?: string | undefined;

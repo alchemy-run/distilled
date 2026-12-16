@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -80,7 +86,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization has no Gradle snapshot under this key. */
@@ -92,7 +101,12 @@ export class GradleSnapshotNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "no Gradle snapshot under this key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InstanceChanged
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -102,7 +116,12 @@ export class InstanceChanged
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no instance with this id, or it has ended and can no longer be updated. */
 export class InstanceNotFound
@@ -113,7 +132,12 @@ export class InstanceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/message": { matches: "^instance .*not found$" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The instance is terminating, and a terminating instance cannot be updated. */
 export class InstanceTerminating
@@ -129,7 +153,12 @@ export class InstanceTerminating
         body: { "/message": { includes: "terminating instances cannot be updated" } },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The id is not an instance id (a TypeID such as `macos_useb_01m909bbhnf3r8jzgp6vdftmmx`). */
 export class InvalidInstanceId
@@ -140,7 +169,12 @@ export class InvalidInstanceId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/message": { matches: "^failed to parse id " } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `labelSelector` is not a list of `key=value` pairs with valid label keys. Keys may hold only alphanumerics, `-`, `_` and `.`, and start and end with an alphanumeric, although creation accepts other keys such as `alchemy::stack`. */
 export class InvalidLabelSelector
@@ -156,7 +190,12 @@ export class InvalidLabelSelector
         body: { "/message": { matches: "^(invalid label (key|format)|empty label key)" } },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The secret API refused the request body, such as a missing name, a type outside 1 to 64 characters, or an action other than `read` or `write`. */
 export class InvalidSecret
@@ -167,7 +206,12 @@ export class InvalidSecret
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tunnel API refused the request body, such as a name that is not lowercase letters, digits and dashes, at most 63 characters. */
 export class InvalidTunnel
@@ -178,7 +222,12 @@ export class InvalidTunnel
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -193,7 +242,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BackendAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The credential belongs to another organization than the one in the path. */
@@ -205,7 +257,12 @@ export class OrganizationMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "does not match the requested organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization already has a secret with this name. */
 export class SecretAlreadyExists
@@ -216,7 +273,12 @@ export class SecretAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no secret with this ID or name. */
 export class SecretNotFound
@@ -227,7 +289,12 @@ export class SecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: "secret not found" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization already has a tunnel with this name. */
 export class TunnelAlreadyExists
@@ -238,7 +305,12 @@ export class TunnelAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no tunnel with this id. */
 export class TunnelNotFound
@@ -249,7 +321,12 @@ export class TunnelNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^tunnel .* not found$" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateAccessTokenRequestPermissionsList = Array<string>;
 export type CreateAccessTokenRequestScopesList = Array<string>;
@@ -262,7 +339,7 @@ export type AccessTokenPermissionsList = Array<string>;
 export type AccessTokenScopesList = Array<string>;
 export interface AccessToken {
   id: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   permissions?: AccessTokenPermissionsList | undefined;
   scopes?: AccessTokenScopesList | undefined;
   tokenType?: string | undefined;
@@ -392,11 +469,11 @@ export interface AndroidInstanceStatus {
   apiUrl?: string | undefined;
   adbWebSocketUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
-  signedStreamUrl?: string | Redacted.Redacted<string> | undefined;
+  signedStreamUrl?: Redacted.Redacted<string> | undefined;
   mcpUrl?: string | undefined;
   targetHttpPortUrlPrefix?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   sandbox?: AndroidSandboxStatus | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
@@ -459,7 +536,7 @@ export type GradleInstanceState =
 export interface GradleInstanceStatus {
   state: GradleInstanceState;
   apiUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -505,7 +582,7 @@ export interface CreateIosInstanceRequestSpecInitialAssetsItem {
   url?: string | undefined;
   assetName?: string | undefined;
   assetId?: string | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   launchMode?: CreateIosInstanceRequestSpecInitialAssetsItemLaunchMode | (string & {}) | undefined;
 }
 export type CreateIosInstanceRequestSpecInitialAssetsList =
@@ -553,7 +630,7 @@ export type IOSInstanceState =
   | "terminated";
 export type IOSDeviceStateRestoreStatusPhase = "pending" | "restored" | "empty" | "failed";
 export interface IOSDeviceStateRestoreStatus {
-  downloadUrl?: string | Redacted.Redacted<string> | undefined;
+  downloadUrl?: Redacted.Redacted<string> | undefined;
   key?: string | undefined;
   phase: IOSDeviceStateRestoreStatusPhase;
   reason?: string | undefined;
@@ -582,12 +659,12 @@ export interface IOSInstanceStatus {
   state: IOSInstanceState;
   apiUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
-  signedStreamUrl?: string | Redacted.Redacted<string> | undefined;
+  signedStreamUrl?: Redacted.Redacted<string> | undefined;
   targetHttpPortUrlPrefix?: string | undefined;
   mcpUrl?: string | undefined;
   deviceState?: IOSDeviceStateStatus | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -684,8 +761,8 @@ export interface MacOSInstanceStatus {
   apiUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
   mcpUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -727,7 +804,7 @@ export interface CreateSecretAccessTokenRequest {
 export type SecretAccessTokenAction = "read" | "write";
 export interface SecretAccessToken {
   /** A Google OAuth access token for the one secret. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresAt: string;
   /** The Secret Manager resource, `projects/<project>/secrets/<secretId>`. */
   resource: string;
@@ -776,7 +853,7 @@ export interface Tunnel {
 }
 export interface TunnelToken {
   /** The connector token, run with `lim tunnel run --token`. Limrun does not store it. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: string;
 }
 export interface CreatedTunnel {
@@ -842,7 +919,7 @@ export type XcodeInstanceState =
 export interface XcodeInstanceStatus {
   state: XcodeInstanceState;
   apiUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -1051,9 +1128,9 @@ export interface Asset {
   targetSdk?: string | undefined;
   md5?: string | undefined;
   expiresAt?: string | undefined;
-  signedUploadUrl?: string | Redacted.Redacted<string> | undefined;
-  signedDownloadUrl?: string | Redacted.Redacted<string> | undefined;
-  signedIconUrl?: string | Redacted.Redacted<string> | undefined;
+  signedUploadUrl?: Redacted.Redacted<string> | undefined;
+  signedDownloadUrl?: Redacted.Redacted<string> | undefined;
+  signedIconUrl?: Redacted.Redacted<string> | undefined;
   metadata?: AssetSnapshotMetadata | undefined;
   sha256?: string | undefined;
   sizeBytes?: number | undefined;
@@ -1064,8 +1141,8 @@ export interface GetAssetUploadUrlsRequest {
 }
 export interface AssetUploadUrls {
   md5?: string | undefined;
-  signedUploadUrl: string | Redacted.Redacted<string>;
-  signedIconUploadUrl: string | Redacted.Redacted<string>;
+  signedUploadUrl: Redacted.Redacted<string>;
+  signedIconUploadUrl: Redacted.Redacted<string>;
   iconUrl?: string | undefined;
 }
 export interface GetGradleInstanceRequest {
@@ -1279,7 +1356,7 @@ export interface SessionArtifact {
   stoppedAt?: string | undefined;
   expiresAt?: string | undefined;
   sizeBytes?: number | undefined;
-  downloadUrl: string | Redacted.Redacted<string>;
+  downloadUrl: Redacted.Redacted<string>;
 }
 export type ListAndroidInstanceSessionArtifactsResponseBodyList = Array<SessionArtifact>;
 export type ListAndroidInstanceSessionArtifactsResponse =
@@ -1448,8 +1525,8 @@ export interface AssetPutResult {
   platform?: AssetPlatform | undefined;
   md5?: string | undefined;
   expiresAt?: string | undefined;
-  signedUploadUrl: string | Redacted.Redacted<string>;
-  signedDownloadUrl: string | Redacted.Redacted<string>;
+  signedUploadUrl: Redacted.Redacted<string>;
+  signedDownloadUrl: Redacted.Redacted<string>;
 }
 export interface PutXcodeInstanceCacheRequest {
   id: string;

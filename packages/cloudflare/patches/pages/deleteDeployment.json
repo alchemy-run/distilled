@@ -1,0 +1,23 @@
+{
+  "description": "Align pages#ProjectsDeploymentsDelete with distilled cloudflare/pages deleteProjectDeployment",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pages#DeleteDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pages#DeploymentNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#ProjectNotFound"
+        },
+        {
+          "target": "com.cloudflare.pages#ActiveProductionDeployment"
+        },
+        {
+          "target": "com.cloudflare.pages#Forbidden"
+        }
+      ]
+    }
+  ]
+}

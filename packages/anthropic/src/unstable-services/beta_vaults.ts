@@ -83,9 +83,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -251,13 +255,13 @@ export type BetaManagedAgentsTokenEndpointAuthNoneParam =
 export interface BetaManagedAgentsTokenEndpointAuthBasicParam {
   type: string;
   /** The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Token endpoint uses POST body authentication with client credentials. */
 export interface BetaManagedAgentsTokenEndpointAuthPostParam {
   type: string;
   /** The OAuth client secret, sent to `token_endpoint` in the POST body. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth =
   | BetaManagedAgentsTokenEndpointAuthNoneResponse
@@ -266,7 +270,7 @@ export type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth =
 /** OAuth refresh token parameters for creating a credential with refresh support. */
 export interface BetaManagedAgentsMcpOauthRefreshParams {
   /** The OAuth refresh token that the API uses to get a new access token when the current one expires. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** Token endpoint URL used to refresh the access token. */
   token_endpoint: string;
   /** The OAuth client ID to use when refreshing the access token. It can't be changed after the credential is created. */
@@ -283,7 +287,7 @@ export interface BetaManagedAgentsMcpOauthCreateParams {
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
   /** The OAuth access token to send to the MCP server. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** When `access_token` expires, in RFC 3339. Must be in the future. */
   expires_at?: string | null | undefined;
   /** Refresh token configuration, if the credential supports token refresh. */
@@ -293,7 +297,7 @@ export interface BetaManagedAgentsMcpOauthCreateParams {
 export interface BetaManagedAgentsStaticBearerCreateParams {
   type: string;
   /** The static bearer token to send to the MCP server, such as an API key or personal access token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
 }
@@ -324,7 +328,7 @@ export interface BetaManagedAgentsEnvironmentVariableCreateParams {
   /** Name of the environment variable. Immutable after create. */
   secret_name: string;
   /** The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses. */
-  secret_value: string | Redacted.Redacted<string>;
+  secret_value: Redacted.Redacted<string>;
   /** Outbound hosts the secret value is substituted on. */
   networking: BetaManagedAgentsCredentialNetworkingParams;
   /** Where in the outbound request the secret value may be substituted. */
@@ -503,7 +507,7 @@ export type UpdateCredentialRequestMetadataMap = { [key: string]: string | null 
 export interface BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
   type: string;
   /** A new OAuth client secret to replace the stored one. The credential must already use `client_secret_basic` or `client_secret_post`. It keeps its current `token_endpoint_auth` type, even if the `type` sent with this secret is the other one. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Updated POST body authentication parameters for the token endpoint. */
 export type BetaManagedAgentsTokenEndpointAuthPostUpdateParam =
@@ -514,7 +518,7 @@ export type BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth =
 /** Parameters for updating OAuth refresh token configuration. */
 export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
   /** The new OAuth refresh token to replace the stored one. */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The new OAuth scope for refresh requests. Send an empty string to clear the stored scope. */
   scope?: string | null | undefined;
   token_endpoint_auth?: BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth | undefined;
@@ -523,7 +527,7 @@ export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
 export interface BetaManagedAgentsMcpOauthUpdateParams {
   type: string;
   /** The new OAuth access token to replace the stored one. */
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   /** When the credential's access token expires, in RFC 3339. Leave it out to keep the stored expiry. If you send a new `access_token`, send its `expires_at` too, or the new token keeps the old expiry. Must be in the future. */
   expires_at?: string | null | undefined;
   /** Updated refresh token configuration. */
@@ -533,7 +537,7 @@ export interface BetaManagedAgentsMcpOauthUpdateParams {
 export interface BetaManagedAgentsStaticBearerUpdateParams {
   type: string;
   /** The new static bearer token to replace the stored one. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 /** Changes which parts of an outbound request the secret is substituted into. A location you leave out keeps its current setting. After the change, at least one location must be enabled. See [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults#add-a-credential) to learn more about injection locations. */
 export type BetaManagedAgentsInjectionLocationUpdateParams =
@@ -542,7 +546,7 @@ export type BetaManagedAgentsInjectionLocationUpdateParams =
 export interface BetaManagedAgentsEnvironmentVariableUpdateParams {
   type: string;
   /** The new secret value to replace the stored one. */
-  secret_value?: string | Redacted.Redacted<string> | null | undefined;
+  secret_value?: Redacted.Redacted<string> | null | undefined;
   /** The new networking scope, which replaces the stored one as a whole. */
   networking?: BetaManagedAgentsCredentialNetworkingParams | null | undefined;
   /** Updated injection location. */

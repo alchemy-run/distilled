@@ -1,4 +1,3 @@
-import * as Pagination from "@distilled.cloud/core/pagination";
 /**
  * Resend pagination -- hand-written.
  *
@@ -8,6 +7,8 @@ import * as Pagination from "@distilled.cloud/core/pagination";
  * generated operations pass {@link paginateResend} rather than core's
  * paginateCursor.
  */
+
+import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

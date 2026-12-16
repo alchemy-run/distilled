@@ -54,6 +54,8 @@ export interface ServiceAccount {
   _schema?: string | undefined;
   accountId: string;
   createdAt: string;
+  /** Account that created the service account. Absent when unknown. The service account outlives its creator. */
+  created_by?: string | undefined;
   name: string;
   /** Deprecated: use the project's owner. Removal after 2027-05-01. */
   orgId?: string | undefined;
@@ -82,7 +84,7 @@ export interface CreateServiceAccountSecretOutputBody {
   /** User-Agent of the last exchange. */
   last_used_user_agent?: string | undefined;
   /** The secret. Store it now: it is not shown again. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   [key: string]: unknown;
 }
 export interface DeleteBindingRequest {
@@ -108,6 +110,8 @@ export type GrantServiceAccountAccessRequestResourceType = "repo" | "project";
 export type GrantServiceAccountAccessRequestRole = "reader" | "writer" | "admin";
 export interface GrantServiceAccountAccessRequest {
   accountId: string;
+  /** Repo grants only. Create the grant only if the account holds no direct grant on the repo. Otherwise answer 409 with type https://entire.com/errors/service-account/grant-exists and change nothing. Omit it to set the role of an existing grant. */
+  create_only?: boolean | undefined;
   /** Permissions to hold beside the role, such as deployments:write. Repo grants only. Omit it to keep the permissions the grant holds; send [] to remove them all. */
   permissions?: GrantServiceAccountAccessRequestPermissionsList | undefined;
   resourceId: string;
@@ -146,6 +150,10 @@ export interface ListServiceAccountGrantsRequest {
 /** Permissions the grant holds beside its role, such as deployments:write. Empty for a project grant. A Core from before repo grant permissions omits it. */
 export type ServiceAccountGrantPermissionsList = Array<string>;
 export interface ServiceAccountGrant {
+  /** When the grant was first made. Absent when unknown. */
+  created_at?: string | undefined;
+  /** Account that first made the grant. Absent when unknown. */
+  created_by?: string | undefined;
   /** Permissions the grant holds beside its role, such as deployments:write. Empty for a project grant. A Core from before repo grant permissions omits it. */
   permissions?: ServiceAccountGrantPermissionsList | undefined;
   resourceId: string;
@@ -209,11 +217,15 @@ export interface ListServiceAccountsRequest {
   orgId?: string | undefined;
   /** List the project's service accounts. */
   project_id?: string | undefined;
+  /** With project_id, leave out accounts that Entire manages (system_managed true) before counting and paging. Ignored for orgId. */
+  exclude_system_managed?: boolean | undefined;
 }
 export type ServiceAccountWithGrantsGrantsList = Array<string>;
 export interface ServiceAccountWithGrants {
   accountId: string;
   createdAt: string;
+  /** Account that created the service account. Absent when unknown. The service account outlives its creator. */
+  created_by?: string | undefined;
   grants: ServiceAccountWithGrantsGrantsList;
   name: string;
   /** Deprecated: use the project's owner. Removal after 2027-05-01. */
@@ -270,7 +282,7 @@ export interface RevokeServiceAccountAccessRequest {
 }
 export interface RevokeServiceAccountAccessResponse {}
 export type CreateBindingError = EntireOpError;
-/** Create OIDC binding **Accepted credentials:** User token. Lets workloads that hold a token from an OIDC identity provider sign in as the service account. The attribute filter must pin the attributes that the provider requires. A provider without self_serve set returns 403. A token issued from a service account secret cannot create a binding. */
+/** Create OIDC binding **Accepted credentials:** User token. Lets workloads that hold a token from an OIDC identity provider sign in as the service account. The attribute filter must pin the attributes that the provider requires. A provider without self_serve set returns 403. A token issued from a service account secret cannot create a binding. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const createBinding: API.OperationMethod<
   CreateBindingRequest,
   Binding,
@@ -288,7 +300,7 @@ export const createBinding: API.OperationMethod<
 }));
 
 export type CreateServiceAccountError = EntireOpError;
-/** Create service account **Accepted credentials:** User token. Creates a service account in a project. Requires permission to manage the project. A project that does not exist or that the caller cannot manage returns 403. */
+/** Create service account **Accepted credentials:** User token. Creates a service account in a project. Requires permission to manage the project. A project that does not exist or that the caller cannot manage returns 403. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountRequest,
   ServiceAccount,
@@ -306,7 +318,7 @@ export const createServiceAccount: API.OperationMethod<
 }));
 
 export type CreateServiceAccountSecretError = EntireOpError;
-/** Create service account secret **Accepted credentials:** User token. Returns the secret once. Exchange it at /oauth/token for a short-lived service account token. Only a person's own login session can create a secret. Any other token returns 403. A request to a region other than the service account's home region returns 421 with the home region's URL. */
+/** Create service account secret **Accepted credentials:** User token. Returns the secret once. Exchange it at /oauth/token for a short-lived service account token. Only a person's own login session can create a secret. Any other token returns 403. A request to a region other than the service account's home region returns 421 with the home region's URL. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const createServiceAccountSecret: API.OperationMethod<
   CreateServiceAccountSecretRequest,
   CreateServiceAccountSecretOutputBody,
@@ -324,7 +336,7 @@ export const createServiceAccountSecret: API.OperationMethod<
 }));
 
 export type DeleteBindingError = EntireOpError;
-/** Delete OIDC binding **Accepted credentials:** User token. Removes an OIDC binding. A binding that does not exist answers 404. */
+/** Delete OIDC binding **Accepted credentials:** User token. Removes an OIDC binding. A binding that does not exist answers 404. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const deleteBinding: API.OperationMethod<
   DeleteBindingRequest,
   DeleteBindingResponse,
@@ -342,7 +354,7 @@ export const deleteBinding: API.OperationMethod<
 }));
 
 export type DeleteServiceAccountError = EntireOpError;
-/** Delete service account **Accepted credentials:** User token. Deletes the service account and revokes its repo and project grants. Its secrets and OIDC bindings stop working. Requires permission to manage the service account's project. */
+/** Delete service account **Accepted credentials:** User token. Deletes the service account and revokes its repo and project grants. Its secrets and OIDC bindings stop working. Requires permission to manage the service account's project. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const deleteServiceAccount: API.OperationMethod<
   DeleteServiceAccountRequest,
   DeleteServiceAccountResponse,
@@ -360,7 +372,7 @@ export const deleteServiceAccount: API.OperationMethod<
 }));
 
 export type DeleteServiceAccountSecretError = EntireOpError;
-/** Delete service account secret **Accepted credentials:** User token. Revokes one secret. Access tokens already issued from the secret stay valid until they expire. A secret that does not exist answers 404. A request to a region other than the service account's home region returns 421 with the home region's URL. */
+/** Delete service account secret **Accepted credentials:** User token. Revokes one secret. Access tokens already issued from the secret stay valid until they expire. A secret that does not exist answers 404. A request to a region other than the service account's home region returns 421 with the home region's URL. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const deleteServiceAccountSecret: API.OperationMethod<
   DeleteServiceAccountSecretRequest,
   DeleteServiceAccountSecretResponse,
@@ -396,7 +408,7 @@ export const getServiceAccount: API.OperationMethod<
 }));
 
 export type GrantServiceAccountAccessError = EntireOpError;
-/** Grant service account access on a repo or project **Accepted credentials:** User token. Gives the service account a role on a repo or project. The resource must belong to the service account's project. Requires permission to manage the resource. */
+/** Grant service account access on a repo or project **Accepted credentials:** User token. Gives the service account a role on a repo or project. The resource must belong to the service account's project. A repo grant needs permission to manage the repo. A project grant needs permission to manage the project. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const grantServiceAccountAccess: API.OperationMethod<
   GrantServiceAccountAccessRequest,
   GrantServiceAccountAccessOutputBody,
@@ -544,7 +556,7 @@ export const listServiceAccountSecrets: API.PaginatedOperationMethod<
 ) as any;
 
 export type RevokeServiceAccountAccessError = EntireOpError;
-/** Revoke service account access **Accepted credentials:** User token. Removes the service account's role on a repo or project. Requires permission to manage the resource. */
+/** Revoke service account access **Accepted credentials:** User token. Removes the service account's role on a repo or project. A repo grant needs permission to manage the repo. A project grant needs permission to manage the project. On a project that comes from GitHub, the caller must also own the GitHub organization, or the call returns 403. A project that comes from another external forge holds no service accounts and returns 409. */
 export const revokeServiceAccountAccess: API.OperationMethod<
   RevokeServiceAccountAccessRequest,
   RevokeServiceAccountAccessResponse,
@@ -619,6 +631,7 @@ function __c3(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             accountId: S.String,
             createdAt: S.String,
+            created_by: S.optional(S.String),
             name: S.String,
             orgId: S.optional(S.String),
             project_id: S.optional(S.String),
@@ -687,6 +700,7 @@ function __c5(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           orgId: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
+          exclude_system_managed: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/service-accounts", code: 200 })),
       ).annotate({ identifier: "ListServiceAccountsRequest" });
     case 1:
@@ -695,6 +709,7 @@ function __c5(j: number): any {
           S.Struct({
             accountId: S.String,
             createdAt: S.String,
+            created_by: S.optional(S.String),
             grants: __S(120, __c15, 0),
             name: S.String,
             orgId: S.optional(S.String),
@@ -882,6 +897,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label()),
+          create_only: S.optional(S.Boolean),
           permissions: S.optional(__S(120, __c15, 0)),
           resourceId: S.String,
           resourceType: S.String,
@@ -955,6 +971,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            created_at: S.optional(S.String),
+            created_by: S.optional(S.String),
             permissions: S.optional(__S(120, __c15, 0)),
             resourceId: S.String,
             resourceName: S.optional(S.String),

@@ -1,0 +1,20 @@
+{
+  "description": "Align api_gateway#UserSchemasEdit with distilled cloudflare/api-gateway patchUserSchema",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#SetSchemaValidationLegacySchemaValidation/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.api_security#SchemaNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

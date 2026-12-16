@@ -220,7 +220,7 @@ export interface ServerRescueServer {
   /** Rescue user name. */
   user?: string | undefined;
   /** Rescue password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CommitmentPeriod =
   | "unknown_period"
@@ -324,11 +324,11 @@ export interface CreateServerRequestInstall {
   /** User for the installation. */
   user?: string | null | undefined;
   /** Password for the installation. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Regular user that runs the service to be installed on the server. */
   service_user?: string | null | undefined;
   /** Password used for the service to install. */
-  service_password?: string | Redacted.Redacted<string> | null | undefined;
+  service_password?: Redacted.Redacted<string> | null | undefined;
   /** Partitioning schema. */
   partitioning_schema?: Schema | undefined;
   /** URL of the network service to which the server should forward its boot request. */
@@ -468,7 +468,7 @@ export interface BMCAccess {
   /** The login to use for the BMC (Baseboard Management Controller) access authentication. */
   login?: string | undefined;
   /** The password to use for the BMC (Baseboard Management Controller) access authentication. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The date after which the BMC (Baseboard Management Controller) access will be closed. (RFC 3339 format) */
   expires_at?: string | null | undefined;
   /** ID of the server. */
@@ -841,11 +841,11 @@ export interface InstallServerRequest {
   /** User used for the installation. */
   user?: string | null | undefined;
   /** Password used for the installation. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** User used for the service to install. */
   service_user?: string | null | undefined;
   /** Password used for the service to install. */
-  service_password?: string | Redacted.Redacted<string> | null | undefined;
+  service_password?: Redacted.Redacted<string> | null | undefined;
   /** Partitioning schema. */
   partitioning_schema?: Schema | undefined;
   /** Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script. */

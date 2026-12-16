@@ -1,0 +1,15 @@
+{
+  "description": "Align resource_tagging#ValuesList with distilled cloudflare/resource-tagging listValues",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#ListValues/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "resultInfo.cursors.after",
+        "items": "result"
+      }
+    }
+  ]
+}

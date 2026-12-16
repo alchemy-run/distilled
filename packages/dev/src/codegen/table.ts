@@ -17,6 +17,7 @@
  * a module allocates nothing per schema; a schema's lazy wrapper is made the
  * first time any code reaches it, and is the same object every time after.
  */
+
 import { parseAst } from "rolldown/parseAst";
 import { applyEdits, type Edit } from "./edits.ts";
 

@@ -1,0 +1,17 @@
+{
+  "description": "Align images#V1BlobsGet with distilled cloudflare/images getV1Blob",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.images#GetImageBlob/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.images#ImagesAccessNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.images#ImageNotFound"
+        }
+      ]
+    }
+  ]
+}

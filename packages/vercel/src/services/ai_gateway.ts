@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +74,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -74,18 +89,24 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The budget scope to archive. */
 export type ArchiveAiGatewayBudgetRequestScopeType = "team" | "project" | "user" | "app";
 export interface ArchiveAiGatewayBudgetRequest {
   /** The budget scope to archive. */
   scopeType: ArchiveAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */
   justification?: string | undefined;
@@ -458,6 +479,7 @@ export interface AiGatewayVirtualModelConfigInferenceRegion {
 export type AiGatewayVirtualModelConfigModelsItemCase1Effort =
   | "high"
   | "low"
+  | "max"
   | "medium"
   | "minimal"
   | "none"
@@ -793,7 +815,7 @@ export interface ListAiGatewayByokCredentialsRequest {
   ownerId?: string | undefined;
   /** Optional provider slug to filter credentials by */
   providerSlug?: string | undefined;
-  /** Whether to include soft-deleted credentials */
+  /** Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial. */
   includeDeleted?: boolean | undefined;
   /** Not supported. Credential values are never returned. */
   decrypt?: boolean | undefined;
@@ -813,7 +835,7 @@ export type ListAiGatewayByokCredentialsResponseCredentialsItemModelMappingsList
 export interface ListAiGatewayByokCredentialsResponseCredentialsItem {
   active: boolean;
   createdAt: number;
-  credential: string | Redacted.Redacted<string> | null;
+  credential: Redacted.Redacted<string> | null;
   credentialId: string;
   deleted: boolean;
   lastFourChars: string;
@@ -1436,11 +1458,11 @@ export interface UpsertAiGatewayBudgetRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   scopeType: UpsertAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Budget limit in dollars. Provide this or `increaseBy`, not both. */
   limitAmount?: number | undefined;

@@ -4121,14 +4121,14 @@ export interface PostAttributeCollectionUploadClientCertificateRequest {
   /** The unique identifier of b2xIdentityUserFlow */
   b2xIdentityUserFlowId: string;
   pkcs12Value?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type PostAttributeCollectionUploadClientCertificateResponse = IdentityApiConnector | null;
 export interface PostFederationSignupUploadClientCertificateRequest {
   /** The unique identifier of b2xIdentityUserFlow */
   b2xIdentityUserFlowId: string;
   pkcs12Value?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type PostFederationSignupUploadClientCertificateResponse = IdentityApiConnector | null;
 export interface RestoreRequest {
@@ -4970,7 +4970,7 @@ export interface UploadClientCertificateRequest {
   /** The unique identifier of identityApiConnector */
   identityApiConnectorId: string;
   pkcs12Value?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type UploadClientCertificateResponse = IdentityApiConnector | null;
 export interface UsageRequest {

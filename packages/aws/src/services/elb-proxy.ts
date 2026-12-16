@@ -185,13 +185,13 @@ export type ProxyName = string;
 export type ProxyType = "envoy" | (string & {});
 export type ProxyVersion = string;
 export type IamRoleArn = string;
-export type ConfigurationFileBytes = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ConfigurationFileBytes = redacted.Redacted<Uint8Array>;
 export interface ConfigurationFile {
-  configurationBytes: Uint8Array | redacted.Redacted<Uint8Array>;
+  configurationBytes: redacted.Redacted<Uint8Array>;
 }
-export type ConfigurationArchiveBytes = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ConfigurationArchiveBytes = redacted.Redacted<Uint8Array>;
 export interface ConfigurationArchive {
-  configurationBytes: Uint8Array | redacted.Redacted<Uint8Array>;
+  configurationBytes: redacted.Redacted<Uint8Array>;
 }
 export interface ProxyConfiguration {
   configurationFile?: ConfigurationFile | undefined;
@@ -352,8 +352,8 @@ export interface GetProxyConfigurationContentsRequest {
   includeConfigArchive?: boolean | undefined;
 }
 export interface GetProxyConfigurationContentsResponse {
-  configurationFileContents?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  configurationArchiveContents?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  configurationFileContents?: redacted.Redacted<Uint8Array> | undefined;
+  configurationArchiveContents?: redacted.Redacted<Uint8Array> | undefined;
   configurationMetadata?: ConfigurationMetadata | undefined;
   customerKmsKeyArn?: string | undefined;
 }

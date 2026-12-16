@@ -342,6 +342,7 @@ export type CreateProjectTrailRequestChangesList = Array<InitialTrailChangeBody>
 export type CreateProjectTrailRequestMetadataMap = { [key: string]: unknown | undefined };
 export type CreateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type CreateProjectTrailRequestRepoIdsList = Array<string>;
+/** Use closed only to create a dismissed plan without Changes. */
 export type CreateProjectTrailRequestStatus = "open" | "closed";
 export type CreateProjectTrailRequestType = "bug" | "feature" | "task";
 export interface CreateProjectTrailRequest {
@@ -359,11 +360,12 @@ export interface CreateProjectTrailRequest {
   body?: string | undefined;
   /** Initial branch-backed Changes; all database writes commit together */
   changes?: CreateProjectTrailRequestChangesList | null | undefined;
-  /** Markdown, stored as written. Standalone attachment image references are resolved when the intent is converted to rich content. See docs/project-trail-attachments.md. */
+  /** Markdown, stored as written. Standalone attachment image references are resolved when the intent is converted to rich content. */
   intent?: string | undefined;
   metadata?: CreateProjectTrailRequestMetadataMap | undefined;
   priority?: CreateProjectTrailRequestPriority | (string & {}) | undefined;
   repoIds?: CreateProjectTrailRequestRepoIdsList | null | undefined;
+  /** Use closed only to create a dismissed plan without Changes. */
   status?: CreateProjectTrailRequestStatus | (string & {}) | undefined;
   title: string;
   type?: CreateProjectTrailRequestType | (string & {}) | undefined;
@@ -381,6 +383,8 @@ export interface TrailPersonResponse {
 export type TrailResponseAssigneeProfilesList = Array<TrailPersonResponse>;
 export type TrailResponseAssigneesList = Array<string>;
 export interface TrailResponseBodyDocument {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
   content_json: unknown;
   document_key: string;
   etag: string;
@@ -390,6 +394,8 @@ export interface TrailResponseBodyDocument {
   updated_at: string;
 }
 export interface ProjectTrailCapabilitiesResponse {
+  /** Whether the caller may open or close this Trail by setting status. True only when canEdit is true and the Trail has no linked Changes, including Changes the caller cannot see. Once a Trail has Changes its phase follows them. */
+  canChangeStatus: boolean;
   canEdit: boolean;
   canManageScope: boolean;
 }
@@ -469,7 +475,7 @@ export interface ProjectTrailChangeReadiness {
 export type TrailResponseChangesList = Array<ProjectTrailChangeReadiness>;
 export type TrailResponseIntentDocument = TrailResponseBodyDocument;
 export type TrailResponseMetadataMap = { [key: string]: unknown | undefined };
-/** Derived project lifecycle phase; closed follows the project Trail status, while other phases inherit repository Change progress */
+/** Derived lifecycle. Building while any visible Change is active. When all are terminal, complete if any merged, otherwise closed. Without visible Changes: closed if status is closed (a dismissed plan), otherwise planning. A Trail whose Changes are all hidden from the caller can therefore read as planning even though its status cannot be changed; see capabilities.canChangeStatus. */
 export type TrailResponsePhase = "planning" | "building" | "complete" | "closed";
 export type TrailResponsePriority = "urgent" | "high" | "medium" | "low" | "none";
 export interface GlobalTrailProjectCapabilitiesResponse {
@@ -492,6 +498,7 @@ export interface GlobalTrailProjectResponse {
   reference: GlobalTrailProjectReferenceResponse;
 }
 export type TrailResponseRepoIdsList = Array<string>;
+/** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type TrailResponseStatus = "open" | "closed";
 export type TrailResponseType = "bug" | "feature" | "task";
 export interface TrailResponse {
@@ -525,12 +532,13 @@ export interface TrailResponse {
   /** When this Trail's own fields last changed; use the response ETag for If-Match */
   metadataUpdatedAt: string;
   number: number;
-  /** Derived project lifecycle phase; closed follows the project Trail status, while other phases inherit repository Change progress */
+  /** Derived lifecycle. Building while any visible Change is active. When all are terminal, complete if any merged, otherwise closed. Without visible Changes: closed if status is closed (a dismissed plan), otherwise planning. A Trail whose Changes are all hidden from the caller can therefore read as planning even though its status cannot be changed; see capabilities.canChangeStatus. */
   phase: TrailResponsePhase;
   priority: TrailResponsePriority;
   project?: GlobalTrailProjectResponse | undefined;
   projectId: string;
   repoIds: TrailResponseRepoIdsList | null;
+  /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
   status: TrailResponseStatus;
   title: string;
   type: TrailResponseType;
@@ -679,6 +687,11 @@ export interface TrailActionAvailability {
   reason: string | null;
   state: TrailActionAvailabilityState;
 }
+export type ChangeResponseActionsEditMemoriesState = "enabled" | "blocked" | "unavailable";
+export interface ChangeResponseActionsEditMemories {
+  reason: string | null;
+  state: ChangeResponseActionsEditMemoriesState;
+}
 export type ChangeResponseActionsSetAutoMergeState = "enabled" | "blocked" | "unavailable";
 export interface ChangeResponseActionsSetAutoMerge {
   reason: string | null;
@@ -688,6 +701,7 @@ export interface ChangeResponseActions {
   approve: TrailActionAvailability;
   create_ci_pr: TrailActionAvailability;
   delete_branch: TrailActionAvailability;
+  edit_memories: ChangeResponseActionsEditMemories;
   merge: TrailActionAvailability;
   merge_with_bypass: TrailActionAvailability;
   restore_branch: TrailActionAvailability;
@@ -707,6 +721,8 @@ export interface TrailAgentRefJSON {
   name: string;
   preset: TrailAgentRefJSONPreset;
 }
+/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+export type TrailAgentHistoryEntryJSONFieldsMap = { [key: string]: unknown | undefined };
 /** reading = a succeeded run that produced a signal value; canceled = a canceled run preserved on the chart. */
 export type TrailAgentHistoryEntryJSONKind = "reading" | "canceled";
 export type TrailAgentHistoryEntryJSONSizeValue = "small" | "medium" | "large";
@@ -719,10 +735,14 @@ export interface TrailAgentHistoryEntryJSONVerdicts {
 }
 export interface TrailAgentHistoryEntryJSON {
   boolean_value: boolean | null;
+  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  fields?: TrailAgentHistoryEntryJSONFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
   /** reading = a succeeded run that produced a signal value; canceled = a canceled run preserved on the chart. */
   kind?: TrailAgentHistoryEntryJSONKind | undefined;
+  /** Set for value_type level: one of the signal's levels. */
+  level_value: string | null;
   percent_value: number | null;
   rationale: string | null;
   /** The run that produced it. */
@@ -736,7 +756,7 @@ export interface TrailAgentHistoryEntryJSON {
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
 export type TrailAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
 export interface TrailAgentJSONLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -755,12 +775,18 @@ export interface TrailAgentJSONLatestRun {
   id: string;
   status: TrailAgentJSONLatestRunStatus;
 }
+/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+export type TrailAgentJSONReadingFieldsMap = { [key: string]: unknown | undefined };
 export type TrailAgentJSONReadingSizeValue = "small" | "medium" | "large";
 export type TrailAgentJSONReadingVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentJSONReading {
   boolean_value: boolean | null;
+  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  fields?: TrailAgentJSONReadingFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
+  /** Set for value_type level: one of the signal's levels. */
+  level_value: string | null;
   percent_value: number | null;
   rationale: string | null;
   /** The run that produced it. */
@@ -771,17 +797,21 @@ export interface TrailAgentJSONReading {
   updated_at: string;
   verdicts: TrailAgentHistoryEntryJSONVerdicts;
 }
+/** level only: the levels, lowest first. */
+export type TrailAgentJSONSignalLevelsList = Array<string>;
 /** Which readings are good. */
 export type TrailAgentJSONSignalPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** boolean (true/false), percent (0-100) or size (small, medium, large). */
-export type TrailAgentJSONSignalValueType = "boolean" | "percent" | "size";
+/** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
+export type TrailAgentJSONSignalValueType = "boolean" | "percent" | "size" | "level";
 export interface TrailAgentJSONSignal {
+  /** level only: the levels, lowest first. */
+  levels?: TrailAgentJSONSignalLevelsList | null | undefined;
   /** Which readings are good. */
   polarity: TrailAgentJSONSignalPolarity;
-  /** boolean (true/false), percent (0-100) or size (small, medium, large). */
+  /** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
   value_type: TrailAgentJSONSignalValueType;
 }
-/** Set while the agent has no run on the Change: ready, it runs once the Change is ready for review; not_ready, it runs only before the Change is ready for review, so not on this one while it stays ready; push, it runs on the next push (or run it now). */
+/** Set while the agent waits: ready, it runs once the Change is ready for review; not_ready, it runs only before the Change is ready for review, so not on this one while it stays ready; push, it runs on the next push (or run it now). */
 export type TrailAgentJSONWaitingFor = "ready" | "not_ready" | "push";
 export interface TrailAgentJSON {
   agent: TrailAgentRefJSON;
@@ -792,10 +822,10 @@ export interface TrailAgentJSON {
   signal: TrailAgentJSONSignal;
   /** The reading minus the one before it (percent points, or steps of small/medium/large, false/true); null without two. Canceled entries do not contribute. */
   trend_delta: number | null;
-  /** Set while the agent has no run on the Change: ready, it runs once the Change is ready for review; not_ready, it runs only before the Change is ready for review, so not on this one while it stays ready; push, it runs on the next push (or run it now). */
+  /** Set while the agent waits: ready, it runs once the Change is ready for review; not_ready, it runs only before the Change is ready for review, so not on this one while it stays ready; push, it runs on the next push (or run it now). */
   waiting_for: TrailAgentJSONWaitingFor | null;
 }
-/** Saved agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
+/** Dashboard agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
 export type ChangeResponseAgentsList = Array<TrailAgentJSON>;
 export interface TrailAuthor {
   id: string;
@@ -830,41 +860,53 @@ export type ChangeResponseBranchState = "present" | "deleted" | "unlinked" | "un
 export type ChangeResponseCodeChanges = "present" | "none" | "unknown" | "not_applicable";
 /** available: read succeeded (possibly empty). unavailable: the read failed; not zero deployments. not_applicable: no head SHA. */
 export type ChangeResponseDeploymentsAvailability = "available" | "unavailable" | "not_applicable";
-export type TrailDeploymentConclusion = "success" | "failure" | "cancelled" | "skipped";
-export interface DeploymentGroup {
+export interface TrailDeploymentGroup {
+  /** Stable id of the project at the provider. */
   key: string;
+  /** Display name of the project. */
   name: string;
 }
-/** inactive: the resource no longer exists, such as a torn-down preview; do not offer its links. */
-export type TrailDeploymentStatus = "queued" | "in_progress" | "completed" | "inactive";
 export interface TrailDeployment {
+  /** When the deployment finished at the provider, in UTC. Not before started_at. */
   completed_at?: string | undefined;
-  conclusion?: TrailDeploymentConclusion | undefined;
+  /** Set only when status is completed, and required then. Open set: success means the resource is deployed; failure means the deployment failed; cancelled means it was stopped before it finished; skipped means the writer chose not to deploy the resource for this commit. Writes accept only these values. Unknown future values must be tolerated. */
+  conclusion?: string | undefined;
+  /** When a queued or in_progress deployment should have finished, in UTC, at most 24 hours ahead. Past it, the Change marks the resource stale. Omitting it keeps the stored deadline; it is cleared once status is completed or inactive. */
   deadline_at?: string | undefined;
   /** Defaults to preview; the only documented environment in v0. */
   environment?: string | undefined;
+  /** Where the deployed resource can be visited. An https URL without credentials. */
   environment_url?: string | undefined;
+  /** When the provider last changed the resource, in UTC, at most 60 seconds ahead. A write older than the stored resource is ignored, as is one at the same time whose status is earlier in the order queued, in_progress, completed, inactive. */
   external_updated_at: string;
-  group?: DeploymentGroup | undefined;
+  group?: TrailDeploymentGroup | undefined;
+  /** Entire's id for the stored resource. */
   id: string;
-  /** Stable resource id, unique per plugin and commit. At most 255 characters. */
+  /** Stable resource id chosen by the writer, unique per writer and commit. Writing the same key again updates that resource. */
   key: string;
+  /** The provider's build or deployment logs. An https URL without credentials. */
   logs_url?: string | undefined;
+  /** Display name of the resource. */
   name: string;
+  /** The plugin that reported this resource. Empty on a resource a service account reported. */
   plugin: string;
+  /** The service account that reported this resource; null on a plugin's resource, whose plugin names its writer. */
+  service_account_id: string | null;
   /** queued or in_progress past deadline_at; the reported status is unchanged. */
   stale: boolean;
+  /** When the deployment started at the provider, in UTC. */
   started_at?: string | undefined;
-  /** inactive: the resource no longer exists, such as a torn-down preview; do not offer its links. */
-  status: TrailDeploymentStatus;
+  /** Open set: queued means the deployment has not started; in_progress means it is deploying; completed means it finished, and conclusion says how; inactive means the resource no longer exists, such as a torn-down preview, so its links must not be offered. Writes accept only these values. Unknown future values must be tolerated. */
+  status: string;
+  /** Free-text kind of resource, such as worker. */
   type?: string | undefined;
 }
-/** Latest resource per plugin and key on this SHA; always an array. */
+/** Latest resource per writer (plugin or service account) and key on this SHA; always an array. */
 export type ChangeResponseDeploymentsItemsList = Array<TrailDeployment>;
 export interface ChangeResponseDeployments {
   /** available: read succeeded (possibly empty). unavailable: the read failed; not zero deployments. not_applicable: no head SHA. */
   availability: ChangeResponseDeploymentsAvailability;
-  /** Latest resource per plugin and key on this SHA; always an array. */
+  /** Latest resource per writer (plugin or service account) and key on this SHA; always an array. */
   items: ChangeResponseDeploymentsItemsList | null;
   /** Resources completed with conclusion success. */
   ready: number;
@@ -1055,11 +1097,185 @@ export interface TrailRunnerItemJSON {
   state: string;
 }
 export type ChangeResponseRunnersList = Array<TrailRunnerItemJSON>;
+/** The least value that holds: a level's name for a levels field, a number for percent and number. */
+export type WorkflowAfterFieldAtLeast = string | number;
+export interface WorkflowAfterField {
+  /** The least value that holds: a level's name for a levels field, a number for percent and number. */
+  at_least?: WorkflowAfterFieldAtLeast | undefined;
+  /** The most value that holds, for percent and number. */
+  at_most?: number | undefined;
+  /** The output field's name. */
+  field: string;
+  /** A boolean field's expected value. */
+  is?: boolean | undefined;
+}
+/** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
+export type WorkflowAfterAgentFieldsList = Array<WorkflowAfterField>;
+/** finished: it finished, whatever the outcome. clean: it finished without findings. findings: it finished with findings. errored: it failed or timed out. Absent when fields is set. */
+export type WorkflowAfterAgentOutcome = "finished" | "clean" | "findings" | "errored";
+export interface WorkflowAfterAgent {
+  /** The other agent's name in the workflow. */
+  agent: string;
+  /** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
+  fields?: WorkflowAfterAgentFieldsList | null | undefined;
+  /** finished: it finished, whatever the outcome. clean: it finished without findings. findings: it finished with findings. errored: it failed or timed out. Absent when fields is set. */
+  outcome?: WorkflowAfterAgentOutcome | undefined;
+}
+/** In the order written. */
+export type WorkflowAfterAgentsList = Array<WorkflowAfterAgent>;
+/** all: every entry must hold. any: one must. */
+export type WorkflowAfterMatch = "all" | "any";
+export interface WorkflowAfter {
+  /** In the order written. */
+  agents: WorkflowAfterAgentsList | null;
+  /** all: every entry must hold. any: one must. */
+  match: WorkflowAfterMatch;
+}
+/** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
+export type ChangeWorkflowAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
+export type TrailAgentRunJSONError = TrailAgentJSONLatestRunError;
+export type TrailAgentRunJSONStatus =
+  | "queued"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "timed_out"
+  | "canceled";
+export interface TrailAgentRunJSON {
+  created_at: string;
+  error: TrailAgentJSONLatestRunError;
+  head_sha: string | null;
+  /** The run (GET .../runs/{id}). */
+  id: string;
+  status: TrailAgentRunJSONStatus;
+}
+/** level only: the levels, lowest first. */
+export type WorkflowOutputFieldLevelsList = Array<string>;
+/** eval only, and always on it: which readings are good, as a run's signal says it. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better" | "neutral";
+/** level: one of levels. text_list: a list of texts. */
+export type WorkflowOutputFieldType =
+  | "boolean"
+  | "percent"
+  | "number"
+  | "level"
+  | "text"
+  | "text_list";
+export interface WorkflowOutputField {
+  /** eval only: the name a Change shows for the reading; absent when the file sets none. */
+  label?: string | undefined;
+  /** level only: the levels, lowest first. */
+  levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  /** The field's name; eval is the reading a Change shows. */
+  name: string;
+  /** eval only, and always on it: which readings are good, as a run's signal says it. */
+  polarity?: WorkflowOutputFieldPolarity | undefined;
+  /** level: one of levels. text_list: a list of texts. */
+  type: WorkflowOutputFieldType;
+}
+/** The fields each run reports, as GET .../workflows/{id} serves them; the one named eval is the reading the agent's runs show. */
+export type ChangeWorkflowAgentJSONOutputList = Array<WorkflowOutputField>;
+/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+export type TrailAgentReadingJSONFieldsMap = { [key: string]: unknown | undefined };
+export type TrailAgentReadingJSONSizeValue = "small" | "medium" | "large";
+export type TrailAgentReadingJSONVerdicts = TrailAgentHistoryEntryJSONVerdicts;
+export interface TrailAgentReadingJSON {
+  boolean_value: boolean | null;
+  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  fields?: TrailAgentReadingJSONFieldsMap | undefined;
+  /** The head it reviewed. */
+  head_sha: string | null;
+  /** Set for value_type level: one of the signal's levels. */
+  level_value: string | null;
+  percent_value: number | null;
+  rationale: string | null;
+  /** The run that produced it. */
+  run_id: string;
+  size_value: TrailAgentReadingJSONSizeValue | null;
+  /** The review as a whole; null for a result from before summaries. */
+  summary: string | null;
+  updated_at: string;
+  verdicts: TrailAgentHistoryEntryJSONVerdicts;
+}
+/** What did not hold: if, an entry of its if (a classifier's answer); after, an entry of its after (how an agent it names ended, or what it reported); paths, none of its own paths changed; author_unknown, the Change's author has no Entire account to run it as; change_closed, the Change is merged or closed. */
+export type AgentSkippedJSONReason = "if" | "after" | "paths" | "author_unknown" | "change_closed";
+export interface AgentSkippedJSON {
+  /** One sentence for a person naming what did not hold, as in: risky was no. */
+  message: string;
+  /** What did not hold: if, an entry of its if (a classifier's answer); after, an entry of its after (how an agent it names ended, or what it reported); paths, none of its own paths changed; author_unknown, the Change's author has no Entire account to run it as; change_closed, the Change is merged or closed. */
+  reason: AgentSkippedJSONReason;
+}
+/** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
+export type ChangeWorkflowAgentJSONState = "pending" | "starting" | "ran" | "skipped" | "waiting";
+/** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; agents, its after names agents that have not finished at the Change's head. Null otherwise. */
+export type ChangeWorkflowAgentJSONWaitingFor = "ready" | "not_ready" | "agents";
+export interface ChangeWorkflowAgentJSON {
+  /** The agents it runs after and how they must end, as GET .../workflows/{id} serves it; null when it has none. */
+  after: WorkflowAfter | null;
+  /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
+  history: ChangeWorkflowAgentJSONHistoryList | null;
+  /** The agent (ULID), as runs and findings name it. */
+  id: string;
+  /** The agent's latest run on the Change, finished or not; null while it waits for its first. */
+  latest_run: TrailAgentRunJSON | null;
+  name: string;
+  /** The fields each run reports, as GET .../workflows/{id} serves them; the one named eval is the reading the agent's runs show. */
+  output: ChangeWorkflowAgentJSONOutputList | null;
+  /** The latest finished reading of the signal's current value type; null until one exists. */
+  reading: TrailAgentReadingJSON | null;
+  /** Why it will not run at the Change's head, with state skipped; null otherwise, and when its workflow was skipped, whose skipped says why. */
+  skipped: AgentSkippedJSON | null;
+  /** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
+  state: ChangeWorkflowAgentJSONState;
+  /** The reading minus the one before it (percent points, or steps of small/medium/large, false/true); null without two. Canceled entries do not contribute. */
+  trend_delta: number | null;
+  /** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; agents, its after names agents that have not finished at the Change's head. Null otherwise. */
+  waiting_for: ChangeWorkflowAgentJSONWaitingFor | null;
+}
+/** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
+export type ChangeWorkflowJSONAgentsList = Array<ChangeWorkflowAgentJSON>;
+export type ChangeWorkflowClassifierJSONAnswer = boolean | string;
+export type ChangeWorkflowClassifierJSONKind = "yes_no" | "one_of" | "level";
+export interface ChangeWorkflowClassifierJSON {
+  /** As an if writes it: true or false for yes_no, the option for one_of, the level's name for level. Null until asked, or when unanswered. */
+  answer: ChangeWorkflowClassifierJSONAnswer | null;
+  kind: ChangeWorkflowClassifierJSONKind;
+  /** The decision model that answers, as the workflow's file names it. */
+  model: string;
+  name: string;
+  /** The model's probability, from 0 to 1: of yes for yes_no (true when at or above threshold), of the answer otherwise. Null with answer. */
+  probability: number | null;
+  /** yes_no only: the probability of yes at or above which the answer is yes, as the file sets it. Null for one_of and level. */
+  threshold: number | null;
+}
+/** Each classifier with its answer at the Change's head, in file order. */
+export type ChangeWorkflowJSONClassifiersList = Array<ChangeWorkflowClassifierJSON>;
+export type WorkflowSkippedJSONReason = "invalid" | "disabled" | "base" | "head" | "paths";
+export interface WorkflowSkippedJSON {
+  /** One sentence, as in: This Change touches none of src/**. */
+  message: string;
+  reason: WorkflowSkippedJSONReason;
+}
+export interface ChangeWorkflowJSON {
+  /** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
+  agents: ChangeWorkflowJSONAgentsList | null;
+  /** Why the classifiers could not be answered at the head, for a person; every entry of an if then counted as true. Null when they were answered or not asked. */
+  classifier_error: string | null;
+  /** Each classifier with its answer at the Change's head, in file order. */
+  classifiers: ChangeWorkflowJSONClassifiersList | null;
+  /** The workflow (GET .../workflows/{id}). */
+  id: string;
+  name: string;
+  /** Why the workflow was not considered for this Change; null when it was. A skipped workflow asks no classifiers, has no agent skips and blocks nothing. */
+  skipped: WorkflowSkippedJSON | null;
+}
+/** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+export type ChangeResponseWorkflowsList = Array<ChangeWorkflowJSON>;
 export interface ChangeResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   actions: ChangeResponseActions;
-  /** Saved agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
+  /** Dashboard agents with a run on this Change, apart from the repository runners' monitors: each one's latest run, its signal's readings and who it is. */
   agents: ChangeResponseAgentsList | null;
   author: TrailAuthor;
   auto_merge: ChangeResponseAutoMerge;
@@ -1105,6 +1321,8 @@ export interface ChangeResponse {
   updated_at: string;
   /** Web app page for this code work; absent when this deployment has no frontend origin */
   url?: string | undefined;
+  /** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+  workflows: ChangeResponseWorkflowsList | null;
 }
 export interface ListProjectDiscussionEventsRequest {
   /** Trail host slug (gh or et) */
@@ -1359,12 +1577,13 @@ export type ProjectTrailListItemResponseBodyDocument = TrailResponseBodyDocument
 export type ProjectTrailListItemResponseChangesList = Array<ProjectTrailChangeReadiness>;
 export type ProjectTrailListItemResponseIntentDocument = TrailResponseBodyDocument;
 export type ProjectTrailListItemResponseMetadataMap = { [key: string]: unknown | undefined };
-/** Derived project lifecycle phase; closed follows the project Trail status, while other phases inherit repository Change progress */
+/** Derived lifecycle. Building while any visible Change is active. When all are terminal, complete if any merged, otherwise closed. Without visible Changes: closed if status is closed (a dismissed plan), otherwise planning. A Trail whose Changes are all hidden from the caller can therefore read as planning even though its status cannot be changed; see capabilities.canChangeStatus. */
 export type ProjectTrailListItemResponsePhase = "planning" | "building" | "complete" | "closed";
 export type ProjectTrailListItemResponsePriority = "urgent" | "high" | "medium" | "low" | "none";
 /** Stored gate/conflict readiness plus current base-branch checks; unknown when required evidence is unavailable or stale */
 export type ProjectTrailListItemResponseReadiness = "ready" | "in_review" | "none" | "unknown";
 export type ProjectTrailListItemResponseRepoIdsList = Array<string>;
+/** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type ProjectTrailListItemResponseStatus = "open" | "closed";
 export type ProjectTrailListItemResponseType = "bug" | "feature" | "task";
 export interface ProjectTrailListItemResponse {
@@ -1398,7 +1617,7 @@ export interface ProjectTrailListItemResponse {
   /** When this Trail's own fields last changed; use the response ETag for If-Match */
   metadataUpdatedAt: string;
   number: number;
-  /** Derived project lifecycle phase; closed follows the project Trail status, while other phases inherit repository Change progress */
+  /** Derived lifecycle. Building while any visible Change is active. When all are terminal, complete if any merged, otherwise closed. Without visible Changes: closed if status is closed (a dismissed plan), otherwise planning. A Trail whose Changes are all hidden from the caller can therefore read as planning even though its status cannot be changed; see capabilities.canChangeStatus. */
   phase: ProjectTrailListItemResponsePhase;
   priority: ProjectTrailListItemResponsePriority;
   project?: GlobalTrailProjectResponse | undefined;
@@ -1406,6 +1625,7 @@ export interface ProjectTrailListItemResponse {
   /** Stored gate/conflict readiness plus current base-branch checks; unknown when required evidence is unavailable or stale */
   readiness: ProjectTrailListItemResponseReadiness;
   repoIds: ProjectTrailListItemResponseRepoIdsList | null;
+  /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
   status: ProjectTrailListItemResponseStatus;
   title: string;
   type: ProjectTrailListItemResponseType;
@@ -1481,6 +1701,7 @@ export type UpdateProjectTrailRequestAssigneesList = Array<string>;
 export type UpdateProjectTrailRequestMetadataMap = { [key: string]: unknown | undefined };
 export type UpdateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type UpdateProjectTrailRequestRepoIdsList = Array<string>;
+/** Only when capabilities.canChangeStatus is true: closed dismisses a plan and open restores it. Restore a dismissed plan before adding Changes. Changing status on a linked Trail returns 409 trail_has_changes. */
 export type UpdateProjectTrailRequestStatus = "open" | "closed";
 export type UpdateProjectTrailRequestType = "bug" | "feature" | "task";
 export interface UpdateProjectTrailRequest {
@@ -1504,6 +1725,7 @@ export interface UpdateProjectTrailRequest {
   metadata?: UpdateProjectTrailRequestMetadataMap | undefined;
   priority?: UpdateProjectTrailRequestPriority | (string & {}) | undefined;
   repoIds?: UpdateProjectTrailRequestRepoIdsList | undefined;
+  /** Only when capabilities.canChangeStatus is true: closed dismisses a plan and open restores it. Restore a dismissed plan before adding Changes. Changing status on a linked Trail returns 409 trail_has_changes. */
   status?: UpdateProjectTrailRequestStatus | (string & {}) | undefined;
   title?: string | undefined;
   type?: UpdateProjectTrailRequestType | (string & {}) | undefined;
@@ -1581,7 +1803,7 @@ export const createProjectTrail: API.OperationMethod<
 }));
 
 export type CreateTrailChangeError = EntireOpError;
-/** Create a Change within a Trail Create a new branch-backed Change, or use branchAction=link to reuse existing repository work. Linking preserves existing fields, returns same-parent work unchanged, and rejects another parent. Creation fields are validated but only applied to new work. A legacy body field is ignored; descriptions belong to the project Trail. Trail editors with write access to a repository in the same project may create Changes and add that repository to the scope. Scope removal/replacement remains project-managed. */
+/** Create a Change within a Trail Create a new branch-backed Change, or use branchAction=link to reuse existing repository work. Linking preserves existing fields, returns same-parent work unchanged, and rejects another parent. Creation fields are validated but only applied to new work. A legacy body field is ignored; set the Change description after creation with PUT /repos/{repo_id}/changes/{number}/body. Trail editors with write access to a repository in the same project may create Changes and add that repository to the scope. Scope removal/replacement remains project-managed. */
 export const createTrailChange: API.OperationMethod<
   CreateTrailChangeRequest,
   TrailChangeCreateOutputBody,
@@ -1689,7 +1911,7 @@ export const getTrailChange: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetTrailChangeRequest>,
-  output: __S(937, __c29, 9) as any as S.Schema<ChangeResponse>,
+  output: __S(951, __c29, 23) as any as S.Schema<ChangeResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2389,30 +2611,30 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          assigneeAccountIds: S.NullOr(__S(609, __c19, 1)),
-          assigneeProfiles: S.optional(S.NullOr(__S(611, __c19, 3))),
+          assigneeAccountIds: S.NullOr(__S(608, __c19, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(610, __c19, 2))),
           assignees: S.NullOr(__S(672, __c21, 0)),
-          author: S.optional(__S(610, __c19, 2)),
+          author: S.optional(__S(609, __c19, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(704, __c22, 0)),
-          capabilities: S.optional(__S(612, __c19, 4)),
-          changes: S.NullOr(__S(615, __c19, 7)),
+          bodyDocument: S.optional(__S(705, __c22, 1)),
+          capabilities: S.optional(__S(611, __c19, 3)),
+          changes: S.NullOr(__S(614, __c19, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           groupKey: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(704, __c22, 0)),
+          intentDocument: S.optional(__S(705, __c22, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(608, __c19, 0),
+          metadata: __S(704, __c22, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(618, __c19, 10)),
+          project: S.optional(__S(617, __c19, 9)),
           projectId: S.String,
           readiness: S.String,
           repoIds: S.NullOr(__S(672, __c21, 0)),
@@ -2428,7 +2650,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          capabilities: __S(616, __c19, 8),
+          capabilities: __S(615, __c19, 7),
           groupBy: S.String,
           groupTotals: S.NullOr(__S(354, __c11, 2)),
           groups: S.NullOr(__S(356, __c11, 4)),
@@ -2536,7 +2758,7 @@ function __c15(j: number): any {
           assignees: S.optional(__S(672, __c21, 0)),
           body: S.optional(S.String),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(608, __c19, 0)),
+          metadata: S.optional(__S(704, __c22, 0)),
           priority: S.optional(S.String),
           repoIds: S.optional(__S(672, __c21, 0)),
           status: S.optional(S.String),
@@ -2610,7 +2832,7 @@ function __c18(j: number): any {
           body: S.optional(S.String),
           changes: S.optional(S.NullOr(__S(577, __c18, 1))),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(608, __c19, 0)),
+          metadata: S.optional(__S(704, __c22, 0)),
           priority: S.optional(S.String),
           repoIds: S.optional(S.NullOr(__S(672, __c21, 0))),
           status: S.optional(S.String),
@@ -2623,10 +2845,8 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.String),
@@ -2637,16 +2857,17 @@ function __c19(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrailPersonResponse" });
+    case 2:
+      return S.Array(__S(609, __c19, 1));
     case 3:
-      return S.Array(__S(610, __c19, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
+          canChangeStatus: S.Boolean,
           canEdit: S.Boolean,
           canManageScope: S.Boolean,
         }),
       ).annotate({ identifier: "ProjectTrailCapabilitiesResponse" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           conflict_status: S.String,
@@ -2655,7 +2876,7 @@ function __c19(j: number): any {
           refreshed_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ProjectTrailChangeReadinessMergeability" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           autoMerge: __S(65, __c2, 1),
@@ -2667,7 +2888,7 @@ function __c19(j: number): any {
           hasCodeChanges: S.Boolean,
           id: S.String,
           lastActivityAt: S.String,
-          mergeability: __S(613, __c19, 5),
+          mergeability: __S(612, __c19, 4),
           mergedBase: S.optional(S.String),
           number: S.Number,
           originalBranch: S.String,
@@ -2679,31 +2900,31 @@ function __c19(j: number): any {
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "ProjectTrailChangeReadiness" });
+    case 6:
+      return S.Array(__S(613, __c19, 5));
     case 7:
-      return S.Array(__S(614, __c19, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           canManageTrails: S.Boolean,
         }),
       ).annotate({ identifier: "GlobalTrailProjectCapabilitiesResponse" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           forge: S.String,
           project: S.String,
         }),
       ).annotate({ identifier: "GlobalTrailProjectReferenceResponse" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          capabilities: __S(616, __c19, 8),
+          capabilities: __S(615, __c19, 7),
           id: S.String,
           jurisdiction: S.String,
           name: S.String,
           primaryProcessingCell: S.optional(S.String),
           provider: S.String,
-          reference: __S(617, __c19, 9),
+          reference: __S(616, __c19, 8),
         }),
       ).annotate({ identifier: "GlobalTrailProjectResponse" });
   }
@@ -2714,29 +2935,29 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          assigneeAccountIds: S.NullOr(__S(609, __c19, 1)),
-          assigneeProfiles: S.optional(S.NullOr(__S(611, __c19, 3))),
+          assigneeAccountIds: S.NullOr(__S(608, __c19, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(610, __c19, 2))),
           assignees: S.NullOr(__S(672, __c21, 0)),
-          author: S.optional(__S(610, __c19, 2)),
+          author: S.optional(__S(609, __c19, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(704, __c22, 0)),
-          capabilities: S.optional(__S(612, __c19, 4)),
-          changes: S.optional(__S(615, __c19, 7)),
+          bodyDocument: S.optional(__S(705, __c22, 1)),
+          capabilities: S.optional(__S(611, __c19, 3)),
+          changes: S.optional(__S(614, __c19, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(704, __c22, 0)),
+          intentDocument: S.optional(__S(705, __c22, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(608, __c19, 0),
+          metadata: __S(704, __c22, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(618, __c19, 10)),
+          project: S.optional(__S(617, __c19, 9)),
           projectId: S.String,
           repoIds: S.NullOr(__S(672, __c21, 0)),
           status: S.String,
@@ -2756,8 +2977,11 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           content_json: S.Unknown,
           document_key: S.String,
           etag: S.String,
@@ -2945,6 +3169,7 @@ function __c28(j: number): any {
           approve: __S(897, __c28, 1),
           create_ci_pr: __S(897, __c28, 1),
           delete_branch: __S(897, __c28, 1),
+          edit_memories: __S(897, __c28, 1),
           merge: __S(897, __c28, 1),
           merge_with_bypass: __S(897, __c28, 1),
           restore_branch: __S(897, __c28, 1),
@@ -2980,8 +3205,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolean_value: S.NullOr(S.Boolean),
+          fields: S.optional(__S(704, __c22, 0)),
           head_sha: S.NullOr(S.String),
           kind: S.optional(S.String),
+          level_value: S.NullOr(S.String),
           percent_value: S.NullOr(S.Number),
           rationale: S.NullOr(S.String),
           run_id: S.String,
@@ -3014,7 +3241,9 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boolean_value: S.NullOr(S.Boolean),
+          fields: S.optional(__S(704, __c22, 0)),
           head_sha: S.NullOr(S.String),
+          level_value: S.NullOr(S.String),
           percent_value: S.NullOr(S.Number),
           rationale: S.NullOr(S.String),
           run_id: S.String,
@@ -3027,6 +3256,7 @@ function __c28(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          levels: S.optional(S.NullOr(__S(672, __c21, 0))),
           polarity: S.String,
           value_type: S.String,
         }),
@@ -3070,7 +3300,7 @@ function __c28(j: number): any {
           key: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "DeploymentGroup" });
+      ).annotate({ identifier: "TrailDeploymentGroup" });
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -3086,6 +3316,7 @@ function __c28(j: number): any {
           logs_url: S.optional(S.String),
           name: S.String,
           plugin: S.String,
+          service_account_id: S.NullOr(S.String),
           stale: S.Boolean,
           started_at: S.optional(S.String),
           status: S.String,
@@ -3297,6 +3528,97 @@ function __c29(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          at_least: S.optional(S.Unknown),
+          at_most: S.optional(S.Number),
+          field: S.String,
+          is: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkflowAfterField" });
+    case 10:
+      return S.Array(__S(937, __c29, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.String,
+          fields: S.optional(S.NullOr(__S(938, __c29, 10))),
+          outcome: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkflowAfterAgent" });
+    case 12:
+      return S.Array(__S(939, __c29, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          agents: S.NullOr(__S(940, __c29, 12)),
+          match: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowAfter" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          levels: S.optional(S.NullOr(__S(672, __c21, 0))),
+          name: S.String,
+          polarity: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowOutputField" });
+    case 15:
+      return S.Array(__S(942, __c29, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "AgentSkippedJSON" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.NullOr(__S(941, __c29, 13)),
+          history: S.NullOr(__S(903, __c28, 7)),
+          id: S.String,
+          latest_run: S.NullOr(__S(905, __c28, 9)),
+          name: S.String,
+          output: S.NullOr(__S(943, __c29, 15)),
+          reading: S.NullOr(__S(906, __c28, 10)),
+          skipped: S.NullOr(__S(944, __c29, 16)),
+          state: S.String,
+          trend_delta: S.NullOr(S.Number),
+          waiting_for: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ChangeWorkflowAgentJSON" });
+    case 18:
+      return S.Array(__S(945, __c29, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          answer: S.NullOr(S.Unknown),
+          kind: S.String,
+          model: S.String,
+          name: S.String,
+          probability: S.NullOr(S.Number),
+          threshold: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
+    case 20:
+      return S.Array(__S(947, __c29, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          agents: S.NullOr(__S(946, __c29, 18)),
+          classifier_error: S.NullOr(S.String),
+          classifiers: S.NullOr(__S(948, __c29, 20)),
+          id: S.String,
+          name: S.String,
+          skipped: S.NullOr(__S(944, __c29, 16)),
+        }),
+      ).annotate({ identifier: "ChangeWorkflowJSON" });
+    case 22:
+      return S.Array(__S(949, __c29, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           actions: __S(898, __c28, 2),
           agents: S.NullOr(__S(909, __c28, 13)),
@@ -3305,7 +3627,7 @@ function __c29(j: number): any {
           base: S.String,
           base_missing: S.Boolean,
           base_sha: S.NullOr(S.String),
-          body_document: __S(704, __c22, 0),
+          body_document: __S(705, __c22, 1),
           branch: S.NullOr(S.String),
           branch_state: S.String,
           code_changes: S.String,
@@ -3336,6 +3658,7 @@ function __c29(j: number): any {
           trailId: S.String,
           updated_at: S.String,
           url: S.optional(S.String),
+          workflows: S.NullOr(__S(950, __c29, 22)),
         }),
       ).annotate({ identifier: "ChangeResponse" });
   }

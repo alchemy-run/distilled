@@ -180,7 +180,7 @@ export interface AnalysisSchema {
   referencedTables?: string[] | undefined;
 }
 export type AnalysisFormat = "SQL" | "PYSPARK_1_0" | "PYSPARK_2_0" | (string & {});
-export type AnalysisTemplateText = string | redacted.Redacted<string>;
+export type AnalysisTemplateText = redacted.Redacted<string>;
 export interface S3Location {
   bucket: string;
   key: string;
@@ -196,7 +196,7 @@ export interface AnalysisTemplateArtifacts {
   roleArn: string;
 }
 export type AnalysisSource =
-  | { text: string | redacted.Redacted<string>; artifacts?: undefined }
+  | { text: redacted.Redacted<string>; artifacts?: undefined }
   | { text?: undefined; artifacts: AnalysisTemplateArtifacts };
 export interface Hash {
   sha256?: string | undefined;

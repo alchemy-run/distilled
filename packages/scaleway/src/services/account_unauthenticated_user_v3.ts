@@ -28,7 +28,7 @@ const TELEMETRY = {
 export type OIDCIdentityProvider = "unknown_identity_provider" | "google" | "microsoft" | "github";
 export interface CreateAccountRequestOIDC {
   identity_provider?: OIDCIdentityProvider | (string & {}) | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateAccountRequestEmailValidationMethod =
   | "unknown_email_validation_method"
@@ -63,7 +63,7 @@ export interface Account {
   /** Email used for the account request. */
   email?: string | undefined;
   /** Token used to validate the account without email validation. */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** The SRN of the account. */
   srn?: string | undefined;
 }
@@ -71,7 +71,7 @@ export interface CreateLoginSessionRequestPassword {
   /** Email of the user. */
   email?: string | undefined;
   /** Password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Origin of the login request. */
   redirect_url?: string | undefined;
   /** Captcha response. */
@@ -81,7 +81,7 @@ export interface CreateLoginSessionRequestPasswordless {
   /** Email of the user. */
   email?: string | undefined;
   /** Token of the magic link. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateLoginSessionRequestOIDC {
   /** Code received from the identity provider. */
@@ -159,9 +159,9 @@ export interface OrganizationLogin {
   /** Data of the JWT created by the login request. */
   jwt?: JWT | undefined;
   /** Encoded JWT token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Encoded JWT renew token. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of organizations and their associated login information. */
 export type LogInOrganizationsResponseOrganizationsLoginInformationList = Array<OrganizationLogin>;
@@ -188,7 +188,7 @@ export interface InitiateOIDCSignupResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface FinishWebAuthnAuthenticationRequest2 {
   /** ID of the authentication ceremony to finish. */
@@ -202,7 +202,7 @@ export interface LogInRequest {
   /** ID of the login session. */
   login_session_id?: string | undefined;
   /** OTP of the user. Precisely one of otp, webauthn can be set. */
-  otp?: string | Redacted.Redacted<string> | null | undefined;
+  otp?: Redacted.Redacted<string> | null | undefined;
   /** Optional organization_id to specify the organization we want to log in. */
   organization_id?: string | null | undefined;
   /** WebAuthn response to the authentication ceremony. Precisely one of otp, webauthn can be set. */
@@ -212,9 +212,9 @@ export interface LogInResponse {
   /** Data of the JWT created by the login request. */
   jwt?: JWT | undefined;
   /** Encoded JWT token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Encoded JWT renew token. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiateAuthenticationCodeRequest {
   /** Email of the user to login. */
@@ -233,7 +233,7 @@ export interface InitiateOIDCLoginResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiatePasswordlessRequest {
   /** Email of the user. */
@@ -246,7 +246,7 @@ export interface LogInOrganizationsRequest {
   /** ID of the login session. */
   login_session_id?: string | undefined;
   /** OTP of the user. Precisely one of otp, webauthn can be set. */
-  otp?: string | Redacted.Redacted<string> | null | undefined;
+  otp?: Redacted.Redacted<string> | null | undefined;
   /** WebAuthn response to the authentication ceremony. Precisely one of otp, webauthn can be set. */
   webauthn?: FinishWebAuthnAuthenticationRequest2 | null | undefined;
 }
@@ -259,7 +259,7 @@ export interface RejectEmailUpdateRequest {
   /** ID of the user. */
   account_root_user_id: string;
   /** Token received to reject the email update. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RejectEmailUpdateResponse {}
 export type ResendAuthenticationCodeRequestOperation = "unknown_operation" | "sign_up" | "sign_in";
@@ -272,9 +272,9 @@ export interface ResendAuthenticationCodeRequest {
 export interface ResendAuthenticationCodeResponse {}
 export interface ResetPasswordRequest {
   /** Token received to reset the password. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** New password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetPasswordResponse {}
 export interface SendResetPasswordEmailRequest {
@@ -354,7 +354,7 @@ export interface ValidateAccountRequest {
   /** Email used for the account request. */
   email?: string | undefined;
   /** Token received to validate the account. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Details of the professional organization. Precisely one of professional_organization, personal_organization can be set. */
   professional_organization?: ProfessionalOrganization | null | undefined;
   /** Details of the personal organization. Precisely one of professional_organization, personal_organization can be set. */
@@ -442,7 +442,7 @@ export interface ValidateAuthenticationCodeSignUpRequest {
 }
 export interface ValidateAuthenticationCodeSignUpResponse {
   /** Secret authenticating the user. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** First name of the user. */
   first_name?: string | undefined;
   /** Last name of the user. */
@@ -452,7 +452,7 @@ export interface ValidateEmailUpdateRequest {
   /** ID of the user. */
   account_root_user_id: string;
   /** Token received to validate the email update. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ValidateEmailUpdateResponse {}
 export interface ValidateOIDCSignupRequest {
@@ -467,7 +467,7 @@ export interface ValidateOIDCSignupResponse {
   /** Email to sign-up. */
   email?: string | undefined;
   /** Access token to get user's protected resources. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User first name as reported by the OIDC provider. */
   first_name?: string | null | undefined;
   /** User last name as reported by the OIDC provider. */

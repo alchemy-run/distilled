@@ -496,8 +496,8 @@ export type IntegrationType =
   | "GITHUB"
   | "GITHUB_ENTERPRISE_SERVER"
   | (string & {});
-export type InstanceUrl = string | redacted.Redacted<string>;
-export type GitLabAccessToken = string | redacted.Redacted<string>;
+export type InstanceUrl = redacted.Redacted<string>;
+export type GitLabAccessToken = redacted.Redacted<string>;
 export type VpcId = string;
 export type VpcEndpointId = string;
 export type CodeConnectionsHostArn = string;
@@ -505,22 +505,22 @@ export type SubnetId = string;
 export type SubnetIdList = string[];
 export type SecurityGroupId = string;
 export type SecurityGroupIdList = string[];
-export type TlsCertificate = string | redacted.Redacted<string>;
+export type TlsCertificate = redacted.Redacted<string>;
 export interface CodeSecurityIntegrationVpcConfiguration {
   vpcId: string;
   vpcEndpointId: string;
   codeConnectionsHostArn?: string | undefined;
   subnetIds?: string[] | undefined;
   securityGroups?: string[] | undefined;
-  tlsCertificate?: string | redacted.Redacted<string> | undefined;
+  tlsCertificate?: redacted.Redacted<string> | undefined;
 }
 export interface CreateGitLabSelfManagedIntegrationDetail {
-  instanceUrl: string | redacted.Redacted<string>;
-  accessToken: string | redacted.Redacted<string>;
+  instanceUrl: redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   vpcConfiguration?: CodeSecurityIntegrationVpcConfiguration | undefined;
 }
 export interface CreateGitHubEnterpriseIntegrationDetail {
-  instanceUrl: string | redacted.Redacted<string>;
+  instanceUrl: redacted.Redacted<string>;
   vpcConfiguration?: CodeSecurityIntegrationVpcConfiguration | undefined;
 }
 export type CreateIntegrationDetail =
@@ -547,11 +547,11 @@ export type IntegrationStatus =
   | "DELETE_IN_PROGRESS"
   | "DELETE_FAILED"
   | (string & {});
-export type AuthorizationUrl = string | redacted.Redacted<string>;
+export type AuthorizationUrl = redacted.Redacted<string>;
 export interface CreateCodeSecurityIntegrationResponse {
   integrationArn: string;
   status: IntegrationStatus;
-  authorizationUrl?: string | redacted.Redacted<string> | undefined;
+  authorizationUrl?: redacted.Redacted<string> | undefined;
 }
 export type ScanConfigurationName = string;
 export type ConfigurationLevel = "ORGANIZATION" | "ACCOUNT" | (string & {});
@@ -1071,9 +1071,9 @@ export interface GetCodeSecurityIntegrationResponse {
   statusReason: string;
   createdOn: Date;
   lastUpdateOn: Date;
-  authorizationUrl?: string | redacted.Redacted<string> | undefined;
+  authorizationUrl?: redacted.Redacted<string> | undefined;
   vpcConfiguration?: CodeSecurityIntegrationVpcConfiguration | undefined;
-  instanceUrl?: string | redacted.Redacted<string> | undefined;
+  instanceUrl?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type CodeSecurityUuid = string;
@@ -1548,7 +1548,7 @@ export interface ListCodeSecurityScanConfigurationsResponse {
   configurations?: CodeSecurityScanConfigurationSummary[] | undefined;
   nextToken?: string | undefined;
 }
-export type ConnectorNextToken = string | redacted.Redacted<string>;
+export type ConnectorNextToken = redacted.Redacted<string>;
 export type ConnectorArnComparison = "EQUALS" | (string & {});
 export interface ConnectorArnFilter {
   comparison: ConnectorArnComparison;
@@ -1583,7 +1583,7 @@ export interface ConnectorFilterCriteria {
 }
 export interface ListConnectorsRequest {
   maxResults?: number | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
   filterCriteria?: ConnectorFilterCriteria | undefined;
 }
 export type EnablementStatus =
@@ -1653,14 +1653,14 @@ export interface Connector {
 export type ConnectorList = Connector[];
 export interface ListConnectorsResponse {
   items: Connector[];
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export type AwsConfigConnectorArnList = string[];
 export type ListConnectorScanConfigurationsMaxResults = number;
 export interface ListConnectorScanConfigurationsRequest {
   awsConfigConnectorArns?: string[] | undefined;
   maxResults?: number | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export type ConnectorArnList = string[];
 export type ContainerImageRescanDuration = string;
@@ -1680,7 +1680,7 @@ export interface ConnectorScanConfigurationItem {
 export type ConnectorScanConfigurationItemList = ConnectorScanConfigurationItem[];
 export interface ListConnectorScanConfigurationsResponse {
   scanConfigurations: ConnectorScanConfigurationItem[];
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export type ListCoverageMaxResults = number;
 export type CoverageStringComparison = string;
@@ -3362,27 +3362,27 @@ export interface UpdateCisScanConfigurationRequest {
 export interface UpdateCisScanConfigurationResponse {
   scanConfigurationArn: string;
 }
-export type GitLabAuthCode = string | redacted.Redacted<string>;
-export type PkceState = string | redacted.Redacted<string>;
+export type GitLabAuthCode = redacted.Redacted<string>;
+export type PkceState = redacted.Redacted<string>;
 export interface UpdateGitLabSelfManagedIntegrationDetail {
-  authCode: string | redacted.Redacted<string>;
-  stateToken?: string | redacted.Redacted<string> | undefined;
+  authCode: redacted.Redacted<string>;
+  stateToken?: redacted.Redacted<string> | undefined;
 }
-export type GitHubAuthCode = string | redacted.Redacted<string>;
+export type GitHubAuthCode = redacted.Redacted<string>;
 export type GitHubInstallationId = string;
 export interface UpdateGitHubIntegrationDetail {
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
   installationId: string;
-  stateToken?: string | redacted.Redacted<string> | undefined;
+  stateToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateGitHubEnterpriseServerAppInstallationDetail {
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
   installationId: string;
-  stateToken?: string | redacted.Redacted<string> | undefined;
+  stateToken?: redacted.Redacted<string> | undefined;
 }
-export type GitHubEnterpriseServerManifestCode = string | redacted.Redacted<string>;
+export type GitHubEnterpriseServerManifestCode = redacted.Redacted<string>;
 export interface GitHubEnterpriseServerAppRegistrationDetail {
-  manifestCode: string | redacted.Redacted<string>;
+  manifestCode: redacted.Redacted<string>;
 }
 export type UpdateGitHubEnterpriseServerIntegrationDetail =
   | {

@@ -963,7 +963,7 @@ export interface PublishRecipeResponse {
 }
 export type Preview = boolean;
 export type StepIndex = number;
-export type ClientSessionId = string | redacted.Redacted<string>;
+export type ClientSessionId = redacted.Redacted<string>;
 export type StartColumnIndex = number;
 export type ColumnRange = number;
 export type HiddenColumnList = string[];
@@ -983,7 +983,7 @@ export interface SendProjectSessionActionRequest {
   Name: string;
   RecipeStep?: RecipeStep | undefined;
   StepIndex?: number | undefined;
-  ClientSessionId?: string | redacted.Redacted<string> | undefined;
+  ClientSessionId?: redacted.Redacted<string> | undefined;
   ViewFrame?: ViewFrame | undefined;
 }
 export type Result = string;
@@ -1006,7 +1006,7 @@ export interface StartProjectSessionRequest {
 }
 export interface StartProjectSessionResponse {
   Name: string;
-  ClientSessionId?: string | redacted.Redacted<string> | undefined;
+  ClientSessionId?: redacted.Redacted<string> | undefined;
 }
 export interface StopJobRunRequest {
   Name: string;

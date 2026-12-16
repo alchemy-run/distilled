@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#NetworksVirtualNetworksCreate with distilled cloudflare/zero-trust createNetworkVirtualNetwork",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.network#CreateVirtualNetwork/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.network#VirtualNetworkConflict"
+        }
+      ]
+    }
+  ]
+}

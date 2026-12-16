@@ -33,7 +33,12 @@ export class AccountNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "AccountNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `AccountTakedown`. */
 export class AccountTakedown
@@ -44,7 +49,12 @@ export class AccountTakedown
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "AccountTakedown" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `AuthFactorTokenRequired`. */
 export class AuthFactorTokenRequired
@@ -55,7 +65,12 @@ export class AuthFactorTokenRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "AuthFactorTokenRequired" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `BadExpiration`. Indicates that the requested expiration date is not a valid. May be in the past or may be reliant on the requested scopes. */
 export class BadExpiration
@@ -66,7 +81,12 @@ export class BadExpiration
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "BadExpiration" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `DuplicateCreate`. */
 export class DuplicateCreate
@@ -77,7 +97,12 @@ export class DuplicateCreate
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "DuplicateCreate" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `ExpiredToken`. */
 export class ExpiredToken
@@ -88,7 +113,12 @@ export class ExpiredToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ExpiredToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `HandleNotAvailable`. */
 export class HandleNotAvailable
@@ -99,7 +129,12 @@ export class HandleNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "HandleNotAvailable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `IncompatibleDidDoc`. */
 export class IncompatibleDidDoc
@@ -110,7 +145,12 @@ export class IncompatibleDidDoc
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "IncompatibleDidDoc" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidEmail`. */
 export class InvalidEmail
@@ -121,7 +161,12 @@ export class InvalidEmail
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidEmail" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidHandle`. */
 export class InvalidHandle
@@ -132,7 +177,12 @@ export class InvalidHandle
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidHandle" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidInviteCode`. */
 export class InvalidInviteCode
@@ -143,7 +193,12 @@ export class InvalidInviteCode
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidInviteCode" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidPassword`. */
 export class InvalidPassword
@@ -154,7 +209,12 @@ export class InvalidPassword
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidPassword" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidToken`. */
 export class InvalidToken
@@ -165,7 +225,12 @@ export class InvalidToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `TokenRequired`. */
 export class TokenRequired
@@ -176,7 +241,12 @@ export class TokenRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "TokenRequired" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UnresolvableDid`. */
 export class UnresolvableDid
@@ -187,7 +257,12 @@ export class UnresolvableDid
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UnresolvableDid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `UnsupportedDomain`. */
 export class UnsupportedDomain
@@ -198,7 +273,12 @@ export class UnsupportedDomain
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "UnsupportedDomain" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ActivateAccountRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
@@ -224,7 +304,7 @@ export interface ConfirmEmailRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   email: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ConfirmEmailResponse {}
 export interface CreateAccountRequest {
@@ -239,15 +319,15 @@ export interface CreateAccountRequest {
   verificationCode?: string | undefined;
   verificationPhone?: string | undefined;
   /** Initial account password. May need to meet instance-specific password strength requirements. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** DID PLC rotation key (aka, recovery key) to be included in PLC creation operation. */
   recoveryKey?: string | undefined;
   /** A signed DID PLC operation to be submitted as part of importing an existing account to this instance. NOTE: this optional field may be updated when full account migration is implemented. */
   plcOp?: unknown | undefined;
 }
 export interface CreateAccountResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   /** The DID of the new account. */
   did: string;
@@ -264,7 +344,7 @@ export interface CreateAppPasswordRequest {
 }
 export interface CreateAppPasswordAppPassword {
   name: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   createdAt: string;
   privileged?: boolean | undefined;
 }
@@ -299,14 +379,14 @@ export interface CreateSessionRequest {
   atprotoProxy?: string | undefined;
   /** Handle or other identifier supported by the server for the authenticating user. */
   identifier: string;
-  password: string | Redacted.Redacted<string>;
-  authFactorToken?: string | Redacted.Redacted<string> | undefined;
+  password: Redacted.Redacted<string>;
+  authFactorToken?: Redacted.Redacted<string> | undefined;
   /** When true, instead of throwing error for takendown accounts, a valid response with a narrow scoped token will be returned */
   allowTakendown?: boolean | undefined;
 }
 export interface CreateSessionResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   did: string;
   didDoc?: unknown | undefined;
@@ -328,8 +408,8 @@ export interface DeleteAccountRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   did: string;
-  password: string | Redacted.Redacted<string>;
-  token: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteAccountResponse {}
 export interface DeleteSessionRequest {
@@ -399,7 +479,7 @@ export interface GetServiceAuthRequest {
   atprotoProxy?: string | undefined;
 }
 export interface GetServiceAuthResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSessionRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
@@ -434,8 +514,8 @@ export interface RefreshSessionRequest {
   atprotoProxy?: string | undefined;
 }
 export interface RefreshSessionResponse {
-  accessJwt: string | Redacted.Redacted<string>;
-  refreshJwt: string | Redacted.Redacted<string>;
+  accessJwt: Redacted.Redacted<string>;
+  refreshJwt: Redacted.Redacted<string>;
   handle: string;
   did: string;
   didDoc?: unknown | undefined;
@@ -487,13 +567,13 @@ export interface ReserveSigningKeyRequest {
 }
 export interface ReserveSigningKeyResponse {
   /** The public key for the reserved signing key, in did:key serialization. */
-  signingKey: string | Redacted.Redacted<string>;
+  signingKey: Redacted.Redacted<string>;
 }
 export interface ResetPasswordRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
-  token: string | Redacted.Redacted<string>;
-  password: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ResetPasswordResponse {}
 export interface RevokeAppPasswordRequest {
@@ -508,7 +588,7 @@ export interface UpdateEmailRequest {
   email: string;
   emailAuthFactor?: boolean | undefined;
   /** Requires a token from com.atproto.sever.requestEmailUpdate if the account's email has been confirmed. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateEmailResponse {}
 export type ActivateAccountError = BlueskyOpError;

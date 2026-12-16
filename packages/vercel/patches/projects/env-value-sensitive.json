@@ -48,7 +48,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.vercel.projects#FilterProjectEnvsResponseBodyCase0/members/value/traits/smithy.api#sensitive",
+      "path": "/shapes/com.vercel.projects#FilterProjectEnvsResponseBodyCase0Item/members/value/traits/smithy.api#sensitive",
       "value": {}
     },
     {

@@ -499,7 +499,7 @@ export interface CreateDeviceRequest {
 export interface DeviceData {
   DeviceCert?: string | undefined;
   DeviceName?: string | undefined;
-  DevicePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  DevicePrivateKey?: Redacted.Redacted<string> | undefined;
   DevicePsk?: string | undefined;
 }
 export interface CreateDeviceResponse {
@@ -828,7 +828,7 @@ export interface TRTCParams {
   UserId?: string | undefined;
   UserSig?: string | undefined;
   StrRoomId?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
 }
 export type TRTCParamsList = Array<TRTCParams>;
 export interface CreateTRTCSignaturesWithRoomIdResponse {
@@ -843,7 +843,7 @@ export interface SeeCallbackCKafkaConfig {
 export interface CreateTWeSeeCallbackRequest {
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackCKafka?: SeeCallbackCKafkaConfig | undefined;
   ProductId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -892,11 +892,11 @@ export interface CreateTWeSeeDirectUploadCredentialRequest {
 export interface CreateTWeSeeDirectUploadCredentialResponse {
   ExpiredTime?: number | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   StorageBucket?: string | undefined;
   StoragePath?: string | undefined;
   StorageRegion?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateTWeSeePersonRequest {
@@ -1035,7 +1035,7 @@ export interface TalkLLMConfig {
   Timeout?: number | undefined;
   BaseUrl?: string | undefined;
   Model?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ExtraBody?: string | undefined;
   ADP?: ADPConfig | undefined;
 }
@@ -1071,7 +1071,7 @@ export interface TalkWebhookAuth {
   Type: string;
   SignKey?: string | undefined;
   Headers?: string | undefined;
-  BearerToken?: string | Redacted.Redacted<string> | undefined;
+  BearerToken?: Redacted.Redacted<string> | undefined;
 }
 export interface TalkWebhookTool {
   Name: string;
@@ -1574,7 +1574,7 @@ export interface DescribeCloudStorageAIServiceCallbackRequest {
 export interface DescribeCloudStorageAIServiceCallbackResponse {
   Type?: string | undefined;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeCloudStorageAIServiceTaskRequest {
@@ -2520,7 +2520,7 @@ export interface DescribeProductDynamicRegisterRequest {
 }
 export interface DescribeProductDynamicRegisterResponse {
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -2628,7 +2628,7 @@ export interface SeeCallbackInfo {
   CallbackId?: string | undefined;
   Type?: string | undefined;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackCKafka?: SeeCallbackCKafkaConfig | undefined;
   CreateTime?: number | undefined;
   UpdateTime?: number | undefined;
@@ -3337,6 +3337,8 @@ export interface VodCloudStorageEvent {
   EventEndTime?: number | undefined;
   VideoList?: VideoListList | undefined;
   IsStaticEvent?: boolean | undefined;
+  Data?: string | undefined;
+  UploadStatus?: string | undefined;
 }
 export type VodCloudStorageEventList = Array<VodCloudStorageEvent>;
 export interface GetVodCloudStorageEventListResponse {
@@ -3752,13 +3754,13 @@ export interface ModifyApplicationRequest {
   Description?: string | undefined;
   Products?: string | undefined;
   PushSecretID?: string | undefined;
-  PushSecretKey?: string | Redacted.Redacted<string> | undefined;
+  PushSecretKey?: Redacted.Redacted<string> | undefined;
   PushEnvironment?: string | undefined;
   TPNSiOSAccessID?: string | undefined;
-  TPNSiOSSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSiOSSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSPushEnvironment?: string | undefined;
   TPNSAndroidAccessID?: string | undefined;
-  TPNSAndroidSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSAndroidSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSRegion?: string | undefined;
   TPNSAndroidRegion?: string | undefined;
   TurnKeySwitch?: number | undefined;
@@ -3771,22 +3773,22 @@ export interface IotApplication {
   Description?: string | undefined;
   DevMode?: number | undefined;
   IOSAppKey?: string | undefined;
-  IOSAppSecret?: string | Redacted.Redacted<string> | undefined;
+  IOSAppSecret?: Redacted.Redacted<string> | undefined;
   AndroidAppKey?: string | undefined;
-  AndroidAppSecret?: string | Redacted.Redacted<string> | undefined;
+  AndroidAppSecret?: Redacted.Redacted<string> | undefined;
   Products?: string | undefined;
   CreateTime?: string | undefined;
   ProjectId?: string | undefined;
   PushSecretID?: string | undefined;
-  PushSecretKey?: string | Redacted.Redacted<string> | undefined;
+  PushSecretKey?: Redacted.Redacted<string> | undefined;
   PushEnvironment?: string | undefined;
   MiniProgramAppKey?: string | undefined;
-  MiniProgramAppSecret?: string | Redacted.Redacted<string> | undefined;
+  MiniProgramAppSecret?: Redacted.Redacted<string> | undefined;
   TPNSiOSAccessID?: string | undefined;
-  TPNSiOSSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSiOSSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSPushEnvironment?: string | undefined;
   TPNSAndroidAccessID?: string | undefined;
-  TPNSAndroidSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TPNSAndroidSecretKey?: Redacted.Redacted<string> | undefined;
   TPNSiOSRegion?: string | undefined;
   TPNSAndroidRegion?: string | undefined;
   SelfSmsAppId?: string | undefined;
@@ -3824,7 +3826,7 @@ export interface ModifyCloudStorageAIServiceCallbackRequest {
   ProductId: string;
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3920,7 +3922,7 @@ export interface ModifyProductDynamicRegisterRequest {
 }
 export interface ModifyProductDynamicRegisterResponse {
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -3983,7 +3985,7 @@ export interface ModifyTWeSeeCallbackRequest {
   CallbackId: string;
   Type: string;
   CallbackUrl?: string | undefined;
-  CallbackToken?: string | Redacted.Redacted<string> | undefined;
+  CallbackToken?: Redacted.Redacted<string> | undefined;
   CallbackCKafka?: SeeCallbackCKafkaConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -11913,6 +11915,8 @@ function __c108(j: number): any {
           EventEndTime: S.optional(S.Number),
           VideoList: S.optional(__S(1745, __c109, 1)),
           IsStaticEvent: S.optional(S.Boolean),
+          Data: S.optional(S.String),
+          UploadStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "VodCloudStorageEvent" });
     case 2:

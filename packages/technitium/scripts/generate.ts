@@ -10,6 +10,7 @@
  * members: inputs accept a string or a `Redacted` value, outputs are
  * `Redacted`.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { REDACTED_OUTPUT_TRAIT, SENSITIVE_TRAIT } from "./schema.ts";
@@ -23,11 +24,7 @@ const spec: SdkSpec = {
   unionStyle: "primitive",
   memberTraitPipes: { [SENSITIVE_TRAIT]: "T.SensitiveValue" },
   memberTsType: (member) =>
-    REDACTED_OUTPUT_TRAIT in member.traits
-      ? "Redacted.Redacted<string>"
-      : SENSITIVE_TRAIT in member.traits
-        ? "string | Redacted.Redacted<string>"
-        : undefined,
+    REDACTED_OUTPUT_TRAIT in member.traits ? "Redacted.Redacted<string>" : undefined,
   structPipes: ({ httpTrait }) =>
     typeof httpTrait === "object" && httpTrait !== null
       ? [`T.Http(${JSON.stringify({ ...httpTrait, contentType: "form-urlencoded" })})`]

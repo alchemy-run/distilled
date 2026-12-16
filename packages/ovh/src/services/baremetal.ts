@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivateDedicatedServerAntiDDosGameRequest {
@@ -223,7 +235,7 @@ export interface ConfirmDedicatedServerTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmDedicatedServerTerminationResponse = string;
 export interface CreateDedicatedServerAuthenticationSecretRequest {
@@ -242,7 +254,7 @@ export type DedicatedServerAccessTypeEnum =
 /** A structure describing the server's access */
 export interface DedicatedServerAccess {
   /** Password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Application access type */
   type?: DedicatedServerAccessTypeEnum | undefined;
   /** Url */
@@ -330,7 +342,7 @@ export interface DedicatedServerBackupBackupQuota {
 /** A structure describing the SFTP access to a container */
 export interface DedicatedServerBackupBackupSftp {
   /** Sftp password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Url */
   url?: string | null | undefined;
   /** Username */
@@ -341,7 +353,7 @@ export interface DedicatedServerBackupBackupSwift {
   /** Auth url. */
   authUrl?: string | null | undefined;
   /** Openstack password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Openstack username to use swift. */
   username?: string | null | undefined;
 }
@@ -396,13 +408,13 @@ export interface CreateDedicatedServerFeatureBackupCloudPasswordRequest {
 /** A structure describing regenerated passwords */
 export interface DedicatedServerBackupBackupPassword {
   /** Password to reach the archive container through the sftp gw. */
-  sftpArchive?: string | Redacted.Redacted<string> | null | undefined;
+  sftpArchive?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the storage container through the sftp gw. */
-  sftpStorage?: string | Redacted.Redacted<string> | null | undefined;
+  sftpStorage?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the archive container through swift. */
-  swiftArchive?: string | Redacted.Redacted<string> | null | undefined;
+  swiftArchive?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the storage container through swift. */
-  swiftStorage?: string | Redacted.Redacted<string> | null | undefined;
+  swiftStorage?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDedicatedServerFeatureBackupFTPRequest {
   /** The internal name of your dedicated server */

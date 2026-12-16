@@ -27,7 +27,7 @@ const TELEMETRY = {
 
 export interface GetAuthTokenRequest {}
 export interface GetAuthTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetAuthTokenError = ModalOpError;
 /** Auth Token */

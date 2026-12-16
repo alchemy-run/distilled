@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy models from scripts/convert.ts into an Effect SDK.
  *
@@ -8,6 +7,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Patches apply in convert, so this script only compiles. Each service uses
  * its own protocol (see src/protocol.ts).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { camel, lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -110,11 +111,6 @@ const makeSpec = (protocol: string): SdkSpec => ({
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     [KEY_DICTIONARY_TRAIT]: "T.KeyDictionary",
   },
-  // ...so their TS type is the Redacted the protocol actually delivers.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's oneOf unions are plain value alternatives. Emit the TS union
   // with an opaque schema: the REST protocol passes union content through.

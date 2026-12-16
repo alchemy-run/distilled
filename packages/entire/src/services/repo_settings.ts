@@ -39,7 +39,9 @@ export class RepoNotInRegion
     [{ status: 404, message: { includes: "not in this region" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ApiError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface DeleteRepoSecretRequest {
@@ -71,7 +73,7 @@ export interface SetRepoSecretRequest {
   repo_id: string;
   secretKey: string;
   /** The secret value to store (e.g. an Anthropic or OpenAI API key). Stored encrypted; never returned by any endpoint. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SetRepoSecretResponse {}
 export interface UpdateRepoPublicSharingRequest {

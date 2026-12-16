@@ -150,7 +150,7 @@ export interface ListAnomaliesInput {
   sourceAccountId?: string[] | undefined;
   anomalyIds?: string[] | undefined;
 }
-export type AnomalyDescription = string | redacted.Redacted<string>;
+export type AnomalyDescription = redacted.Redacted<string>;
 export type AnomalyDetails = { [key: string]: string | undefined };
 export type NodeType = "SERVICE" | "RESOURCE" | "REMOTE_SERVICE" | (string & {});
 export type MeasurementQuantity = string;
@@ -173,17 +173,17 @@ export interface EvidenceMeasurement {
 }
 export type EvidenceSource = string;
 export type ContributorDimension = string;
-export type ContributorName = string | redacted.Redacted<string>;
+export type ContributorName = redacted.Redacted<string>;
 export interface TopContributor {
   dimension?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   share?: number | undefined;
 }
 export type TopContributorList = TopContributor[];
-export type TelemetrySampleText = string | redacted.Redacted<string>;
+export type TelemetrySampleText = redacted.Redacted<string>;
 export interface TelemetrySample {
   recordedAt?: Date | undefined;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
 }
 export type TelemetrySampleList = TelemetrySample[];
 export interface LogEvidenceDetails {
@@ -208,11 +208,11 @@ export interface MetricEvidenceDetails {
   signalOnset?: MetricSignalOnset | undefined;
   countDrop?: MetricCountDrop | undefined;
 }
-export type ToolName = string | redacted.Redacted<string>;
-export type ToolNameList = (string | redacted.Redacted<string>)[];
+export type ToolName = redacted.Redacted<string>;
+export type ToolNameList = redacted.Redacted<string>[];
 export interface TraceEvidenceDetails {
   errorCount?: number | undefined;
-  alarmedTools?: (string | redacted.Redacted<string>)[] | undefined;
+  alarmedTools?: redacted.Redacted<string>[] | undefined;
   alarmedToolsOmitted?: number | undefined;
 }
 export type EvidenceDetails =
@@ -238,11 +238,11 @@ export interface Anomaly {
   signalType: AnomalySignalType;
   anomalyType?: string | undefined;
   severity?: Severity | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   lastSeenAt?: Date | undefined;
   firstSeenAt?: Date | undefined;
   details?: { [key: string]: string | undefined } | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   occurrenceCount?: number | undefined;
   sourceAccountId?: string | undefined;
   sourceRegion?: string | undefined;
@@ -275,9 +275,9 @@ export interface ListObservationsInput {
   observationIds?: string[] | undefined;
 }
 export type AccountId = string;
-export type ObservationTitle = string | redacted.Redacted<string>;
-export type ObservationSummaryText = string | redacted.Redacted<string>;
-export type ObservationReasoning = string | redacted.Redacted<string>;
+export type ObservationTitle = redacted.Redacted<string>;
+export type ObservationSummaryText = redacted.Redacted<string>;
+export type ObservationReasoning = redacted.Redacted<string>;
 export type ObservationAnomalyList = string[];
 export interface ObservationNode {
   name: string;
@@ -292,24 +292,24 @@ export type ObservationNodeList = ObservationNode[];
 export type RelatedChangeId = string;
 export type RelatedChangeType = "DEPLOY" | "CONFIG_CHANGE" | (string & {});
 export type RelatedChangeSource = string;
-export type RelatedChangeSummary = string | redacted.Redacted<string>;
+export type RelatedChangeSummary = redacted.Redacted<string>;
 export interface RelatedChange {
   changeId: string;
   changedAt: Date;
   type: RelatedChangeType;
   source: string;
-  summary: string | redacted.Redacted<string>;
+  summary: redacted.Redacted<string>;
   node: ObservationNode;
 }
 export type RelatedChangeList = RelatedChange[];
 export interface Observation {
   observationId: string;
   accountId: string;
-  title: string | redacted.Redacted<string>;
-  summary: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  summary: redacted.Redacted<string>;
   severity: ObservationSeverity;
   status: ObservationStatus;
-  reasoning: string | redacted.Redacted<string>;
+  reasoning: redacted.Redacted<string>;
   anomalies: string[];
   affectedNodes?: ObservationNode[] | undefined;
   relatedChanges?: RelatedChange[] | undefined;
@@ -321,9 +321,9 @@ export interface ListObservationsOutput {
   items: Observation[];
   nextToken?: string | undefined;
 }
-export type FeedbackText = string | redacted.Redacted<string>;
+export type FeedbackText = redacted.Redacted<string>;
 export interface SubmitFeedbackInput {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
 }
 export interface SubmitFeedbackOutput {}
 export type ListAnomaliesError =

@@ -1,0 +1,32 @@
+{
+  "description": "Align r2#BucketsObjectsDelete with distilled cloudflare/r2 deleteBucketObject, and type the missing-bucket / missing-key rejections",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#DeleteObjectRequest/members/object_key",
+      "path": "/shapes/com.cloudflare.r2#DeleteObjectRequest/members/object_name"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.r2#DeleteObject/traits/smithy.api#http/uri",
+      "value": "/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#DeleteObject/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#NoSuchKey"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#DeleteObjectRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#DeleteObjectRequest/members/jurisdiction"
+    }
+  ]
+}

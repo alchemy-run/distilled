@@ -14,6 +14,7 @@
  *   files — the site build runs this step. Without a browser it warns and
  *   skips, and `build/site-data.ts` falls back to the generic card.
  */
+
 import { spawn } from "node:child_process";
 import { constants, existsSync } from "node:fs";
 import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";

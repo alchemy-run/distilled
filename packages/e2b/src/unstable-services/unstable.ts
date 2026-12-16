@@ -41,6 +41,14 @@ export interface BuildInfo {
   status: BuildStatus;
   /** Failure message when status is `failed`, otherwise `null`. */
   statusMessage: string | null;
+  /** CPU cores configured for the build. */
+  cpuCount: number;
+  /** Maximum CPU count for resizable templates; absent for fixed-size builds. */
+  maxCpuCount?: number | undefined;
+  /** Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. */
+  memoryMB: number;
+  /** Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow. */
+  maxMemoryMB?: number | undefined;
 }
 export type ListUnstableBuildsRequestStatusesList = Array<BuildStatus | (string & {})>;
 export interface ListUnstableBuildsRequest {
@@ -69,8 +77,12 @@ export interface ListedBuild {
   finishedAt: string | null;
   /** CPU cores configured for the build. */
   cpuCount: number;
-  /** Memory in MiB configured for the build. */
+  /** Maximum CPU count for resizable templates; absent for fixed-size builds. */
+  maxCpuCount?: number | undefined;
+  /** Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. */
   memoryMB: number;
+  /** Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow. */
+  maxMemoryMB?: number | undefined;
   /** Disk size in MiB configured for the build, if recorded. */
   diskSizeMB: number | null;
   /** envd version the build was created with, if recorded. */
@@ -263,6 +275,10 @@ function __c0(j: number): any {
           finishedAt: S.NullOr(S.String),
           status: S.String,
           statusMessage: S.NullOr(S.String),
+          cpuCount: S.Number,
+          maxCpuCount: S.optional(S.Number),
+          memoryMB: S.Number,
+          maxMemoryMB: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BuildInfo" });
   }
@@ -297,7 +313,9 @@ function __c2(j: number): any {
           createdAt: S.String,
           finishedAt: S.NullOr(S.String),
           cpuCount: S.Number,
+          maxCpuCount: S.optional(S.Number),
           memoryMB: S.Number,
+          maxMemoryMB: S.optional(S.Number),
           diskSizeMB: S.NullOr(S.Number),
           envdVersion: S.NullOr(S.String),
         }),

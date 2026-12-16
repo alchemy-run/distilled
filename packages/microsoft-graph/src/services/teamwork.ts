@@ -175,7 +175,12 @@ export interface CreateAllMembersResponse {
   visibleHistoryStartDateTime?: string | null | undefined;
 }
 export type ChannelLayoutType = "post" | "chat" | "unknownFutureValue";
-export type ChannelMembershipType = "standard" | "private" | "unknownFutureValue" | "shared";
+export type ChannelMembershipType =
+  | "standard"
+  | "private"
+  | "unknownFutureValue"
+  | "shared"
+  | "unTyped";
 export type MigrationMode = "inProgress" | "completed" | "unknownFutureValue";
 export interface ChannelSummary {
   /** Count of guests in a channel. */
@@ -806,7 +811,7 @@ export interface WorkforceIntegrationEncryption {
   /** The possible values are: sharedSecret, unknownFutureValue. */
   protocol?: WorkforceIntegrationEncryptionProtocol | (string & {}) | null | undefined;
   /** Encryption shared secret. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   odataType?: string | undefined;
 }
 export type WorkforceIntegrationSupportedEntities =

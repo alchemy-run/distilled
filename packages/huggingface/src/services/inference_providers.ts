@@ -196,7 +196,7 @@ export interface ReorderInferenceProvidersResponse {}
 export type SetProviderKeyRequestProvider = "fal-ai" | "replicate" | "wavespeed";
 export interface SetProviderKeyRequest {
   provider: SetProviderKeyRequestProvider | (string & {});
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface SetProviderKeyResponse {}
 export interface SetSpendingLimitRequest {

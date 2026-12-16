@@ -1,17 +1,3 @@
-import * as API from "@distilled.cloud/core/api";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  Operation as ProtocolOperation,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import * as Send from "@distilled.cloud/core/send";
-import * as Telemetry from "@distilled.cloud/core/telemetry";
 /**
  * AwsProtocol -- AWS's implementation of `@distilled.cloud/core`'s Protocol.
  *
@@ -44,6 +30,21 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
  * rules) is keyed off the operation config's identity, which `API.make`
  * memoizes -- so it runs once per operation per process.
  */
+
+import * as API from "@distilled.cloud/core/api";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  Operation as ProtocolOperation,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
+import * as Telemetry from "@distilled.cloud/core/telemetry";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -58,6 +59,7 @@ import * as Stream from "effect/Stream";
 import type { Operation } from "./client/operation.ts";
 import { type PresignSettings, Presigning } from "./client/presigning.ts";
 import {
+  ErrorDocument,
   loadHandler,
   serializeFailure,
   type LazyHandler,
@@ -88,6 +90,7 @@ import {
   getAwsAuthSigv4,
   getProtocol,
   hasHttpPayload,
+  hasNoAuth,
   isStreamingType,
   type ProtocolAnnotationValue,
   protocolSymbol,
@@ -132,6 +135,8 @@ interface Prepared {
   readonly sigv4: { name: string } | undefined;
   /** Legacy SigV2 (SimpleDB only) -- signs via body parameters, no header. */
   readonly sigv2: AwsAuthSigv2Trait | undefined;
+  /** The model lists no auth scheme for the operation: it is sent unsigned. */
+  readonly noAuth: boolean;
   readonly serviceSdkId: string | undefined;
   readonly resolveEndpoint: ReturnType<typeof makeEndpointResolver>;
   /**
@@ -182,6 +187,7 @@ const prepare = (config: API.ProtocolOperationConfig): Prepared => {
     ownErrors: config.errors?.length ?? 0,
     sigv4: getAwsAuthSigv4(inputAst),
     sigv2: getAwsAuthSigv2(inputAst),
+    noAuth: hasNoAuth(inputAst),
     serviceSdkId,
     resolveEndpoint: makeEndpointResolver(op),
     textBody:
@@ -415,6 +421,19 @@ const toHttpRequest = (
   // For streaming bodies, we can't compute a hash
   // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer
   const isStreamingBody = isStreamBody(resolvedRequest.body);
+  if (prepared.noAuth) {
+    // Lower-case names, as the signer returns them: `httpRequestOf` reads
+    // `content-type` and `content-length` by that name.
+    const headers: Record<string, string> = {};
+    for (const name of Object.keys(resolvedRequest.headers)) {
+      headers[name.toLowerCase()] = resolvedRequest.headers[name]!;
+    }
+    return httpRequestOf(
+      { method: resolvedRequest.method, url: `${endpoint}${fullPath}`, headers },
+      resolvedRequest.body,
+      isStreamingBody,
+    );
+  }
   // Check if content-sha256 header is already set (e.g., by checksum middleware)
   // Check if service provides its own checksum (e.g., EBS x-amz-Checksum header)
   // In this case, the body should not be included in SigV4 signing
@@ -613,7 +632,7 @@ interface Plan {
     input: unknown,
   ) => Request | Effect.Effect<Request, ParseError | InvalidInput | SdkError>;
   readonly decodeText:
-    | ((context: Context.Context<any>, response: Response, text: string) => Decoded)
+    | ((context: Context.Context<any>, response: Response, text: string) => Decoded | ErrorDocument)
     | undefined;
 }
 
@@ -632,16 +651,15 @@ const planOf = (prepared: Prepared): Effect.Effect<Plan, SdkError> => {
       protocol,
       build: makeRequestBuilder(prepared.op, protocol),
       decodeText: prepared.textBody
-        ? (context, response, text) =>
-            decodeSuccess(
-              context,
-              protocol.deserializeText({
-                status: response.status,
-                statusText: "OK",
-                headers: response.headers as Record<string, string>,
-                body: text,
-              }),
-            )
+        ? (context, response, text) => {
+            const read = protocol.deserializeText({
+              status: response.status,
+              statusText: "OK",
+              headers: response.headers as Record<string, string>,
+              body: text,
+            });
+            return read instanceof ErrorDocument ? read : decodeSuccess(context, read);
+          }
         : undefined,
     };
     return ((prepared as { plan?: Plan }).plan = plan);
@@ -767,6 +785,8 @@ const decodeWith = (
       return parse(text);
     }
     const decoded = plan.decodeText(context, response as unknown as Response, text);
+    // A 2xx error body fails like the error response it is.
+    if (decoded instanceof ErrorDocument) return parse(text);
     return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(stampRetryAfter(decoded.error));
   };
   const decoded = prepared.textBody

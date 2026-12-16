@@ -10,7 +10,7 @@
  * refuses. `keepAlive` messages get no reply. The message set mirrors
  * `MacosClient` in Limrun's TypeScript SDK.
  */
-import { reveal } from "@distilled.cloud/core/redacted";
+
 import * as CoreSchema from "@distilled.cloud/core/schema-lite-typed";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
@@ -132,9 +132,13 @@ export type LaunchMode = "ForegroundIfRunning" | "RelaunchIfRunning";
  */
 export type Persist = boolean | { readonly ttlSeconds?: number };
 
-/** An app archive: a download URL, or an asset the instance's role may read. */
+/**
+ * An app archive: a download URL (a presigned one, such as an asset's
+ * `signedDownloadUrl`, carries its credential, so it is `Redacted`), or an
+ * asset the instance's role may read.
+ */
 export type AppSource =
-  | { readonly url: Redacted.Redacted<string> | string }
+  | { readonly url: Redacted.Redacted<string> }
   | { readonly assetName: string };
 
 /** A signaling session with one instance. It closes with the scope it was opened in. */
@@ -185,7 +189,7 @@ export interface Signaling {
     options?: {
       readonly mode?: LaunchMode;
       readonly arguments?: ReadonlyArray<string>;
-      readonly env?: Readonly<Record<string, string | Redacted.Redacted<string>>>;
+      readonly env?: Readonly<Record<string, string>>;
     },
   ) => Effect.Effect<LaunchedApp, SignalingError>;
   /** Installs a Mac app into `~/Applications` from a tar.gz or zip of one `.app` bundle. */
@@ -437,9 +441,7 @@ export const openSignaling = (): Effect.Effect<
             ...(options?.mode !== undefined && { mode: options.mode }),
             ...(options?.arguments !== undefined && { args: options.arguments }),
             ...(options?.env !== undefined && {
-              env: Object.fromEntries(
-                Object.entries(options.env).map(([name, value]) => [name, reveal(value)]),
-              ),
+              env: options.env,
             }),
           },
           LaunchedApp,
@@ -449,7 +451,9 @@ export const openSignaling = (): Effect.Effect<
         request(
           "appInstallation",
           {
-            ...("url" in source ? { url: reveal(source.url) } : { assetName: source.assetName }),
+            ...("url" in source
+              ? { url: Redacted.value(source.url) }
+              : { assetName: source.assetName }),
             ...(options?.md5 !== undefined && { md5: options.md5 }),
             ...(options?.launchMode !== undefined && { launchMode: options.launchMode }),
           },

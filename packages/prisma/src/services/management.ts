@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -63,7 +66,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error409Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -79,7 +85,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -95,7 +104,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -111,7 +123,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateBucketRequest {
@@ -163,8 +178,8 @@ export interface CreateBucketKeyResponseData {
   valueHint: string;
   role: CreateBucketKeyResponseDataRole;
   createdAt: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
-  accessKeyId: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   endpoint: string;
   bucketName: string;
 }
@@ -179,7 +194,7 @@ export type CreateConnectionResponseDataKind = "postgres" | "accelerate";
 export interface CreateConnectionResponseDataEndpointsDirect {
   host: string;
   port: number;
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 export type CreateConnectionResponseDataEndpointsPooled =
   CreateConnectionResponseDataEndpointsDirect;
@@ -206,7 +221,7 @@ export interface CreateConnectionResponseData {
   kind: CreateConnectionResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -244,7 +259,7 @@ export interface CreateConnectionRotateResponseData {
   kind: CreateConnectionRotateResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -318,7 +333,7 @@ export type CreateDatabaseResponseDataConnectionsItemKind = "postgres" | "accele
 export interface CreateDatabaseResponseDataConnectionsItemEndpointsDirect {
   host: string;
   port: number;
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDatabaseResponseDataConnectionsItemEndpointsPooled =
   CreateDatabaseResponseDataConnectionsItemEndpointsDirect;
@@ -363,10 +378,18 @@ export interface CreateDatabaseResponseDataSourceCase2 {
   type: string;
   databaseId: string;
 }
+export interface CreateDatabaseResponseDataSourceCase3 {
+  type: string;
+  /** ID of the database that was restored from */
+  databaseId: string;
+  /** The time the database was restored to, as an ISO 8601 date-time string */
+  targetTime: string;
+}
 export type CreateDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface CreateDatabaseResponseData {
   id: string;
   type: string;
@@ -411,7 +434,7 @@ export interface CreateDatabaseConnectionResponseData {
   kind: CreateDatabaseConnectionResponseDataKind;
   endpoints: CreateConnectionResponseDataEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
   database: CreateBucketResponseDataProject;
@@ -542,10 +565,12 @@ export type CreateProjectResponseDataDatabaseRegion = CreateDatabaseResponseData
 export type CreateProjectResponseDataDatabaseSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type CreateProjectResponseDataDatabaseSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type CreateProjectResponseDataDatabaseSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type CreateProjectResponseDataDatabaseSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectResponseDataDatabaseSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectResponseDataDatabaseApiKeysItemKind = "postgres" | "accelerate";
 export type CreateProjectResponseDataDatabaseApiKeysItemEndpointsDirect =
   CreateDatabaseRestoreResponseDataConnectionsItemEndpointsDirect;
@@ -567,7 +592,7 @@ export interface CreateProjectResponseDataDatabaseApiKeysItem {
   kind: CreateProjectResponseDataDatabaseApiKeysItemKind;
   endpoints: CreateDatabaseRestoreResponseDataConnectionsItemEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
 }
@@ -594,7 +619,7 @@ export interface CreateProjectResponseDataDatabase {
   /** Deprecated: use `connections[]` instead. */
   apiKeys: CreateProjectResponseDataDatabaseApiKeysList;
   /** Deprecated: use `connections[].endpoints.direct.connectionString` or `connections[].endpoints.pooled.connectionString`. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string> | null;
   /** Deprecated: use `connections[].endpoints.direct` instead. */
   directConnection: CreateConnectionResponseDataDirectConnection | null;
 }
@@ -679,10 +704,12 @@ export type CreateProjectDatabaseResponseDataRegion = CreateDatabaseResponseData
 export type CreateProjectDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type CreateProjectDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type CreateProjectDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type CreateProjectDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectDatabaseResponseDataApiKeysItemKind = "postgres" | "accelerate";
 export type CreateProjectDatabaseResponseDataApiKeysItemEndpointsDirect =
   CreateDatabaseRestoreResponseDataConnectionsItemEndpointsDirect;
@@ -704,7 +731,7 @@ export interface CreateProjectDatabaseResponseDataApiKeysItem {
   kind: CreateProjectDatabaseResponseDataApiKeysItemKind;
   endpoints: CreateDatabaseRestoreResponseDataConnectionsItemEndpoints;
   /** Deprecated: use `endpoints.direct.connectionString` or `endpoints.pooled.connectionString` instead. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** Deprecated: use `endpoints.direct` instead. */
   directConnection?: CreateConnectionResponseDataDirectConnection | null | undefined;
 }
@@ -732,7 +759,7 @@ export interface CreateProjectDatabaseResponseData {
   /** Deprecated: use `connections[]` instead. */
   apiKeys: CreateProjectDatabaseResponseDataApiKeysList;
   /** Deprecated: use `connections[].endpoints.direct.connectionString` or `connections[].endpoints.pooled.connectionString`. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string> | null;
   /** Deprecated: use `connections[].endpoints.direct` instead. */
   directConnection: CreateConnectionResponseDataDirectConnection | null;
 }
@@ -741,7 +768,7 @@ export interface CreateProjectDatabaseResponse {
 }
 export interface CreateProjectTransferRequest {
   id: string;
-  recipientAccessToken: string | Redacted.Redacted<string>;
+  recipientAccessToken: Redacted.Redacted<string>;
 }
 export interface CreateProjectTransferResponse {}
 export interface CreateWorkspaceServiceTokenRequest {
@@ -763,7 +790,7 @@ export interface CreateWorkspaceServiceTokenResponseData {
   valueHint: string;
   createdAt: string;
   expiresAt?: string | null | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateWorkspaceServiceTokenResponse {
   data: CreateWorkspaceServiceTokenResponseData;
@@ -980,10 +1007,12 @@ export type GetDatabaseResponseDataRegion = CreateDatabaseResponseDataRegion;
 export type GetDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetDatabaseResponseData {
   id: string;
   type: string;
@@ -1050,7 +1079,7 @@ export interface GetDatabaseBackupsPitrResponseData {
 }
 export interface GetDatabaseBackupsPitrResponseMeta {
   backupRetentionDays: number;
-  /** Whether the workspace's plan includes point in time recovery. It needs the Pro plan or higher. */
+  /** Whether the workspace's plan includes point in time recovery. How far back the window reaches depends on the plan. */
   availableOnPlan: boolean;
 }
 export interface GetDatabaseBackupsPitrResponse {
@@ -1144,10 +1173,12 @@ export type GetDatabasesResponseDataItemRegion = CreateDatabaseResponseDataRegio
 export type GetDatabasesResponseDataItemSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetDatabasesResponseDataItemSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetDatabasesResponseDataItemSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetDatabasesResponseDataItemSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetDatabasesResponseDataItemSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetDatabasesResponseDataItem {
   id: string;
   type: string;
@@ -1331,10 +1362,12 @@ export type GetProjectDatabasesResponseDataItemRegion = CreateDatabaseResponseDa
 export type GetProjectDatabasesResponseDataItemSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetProjectDatabasesResponseDataItemSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetProjectDatabasesResponseDataItemSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetProjectDatabasesResponseDataItemSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetProjectDatabasesResponseDataItemSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetProjectDatabasesResponseDataItem {
   id: string;
   type: string;
@@ -1559,10 +1592,12 @@ export type UpdateDatabaseResponseDataRegion = CreateDatabaseResponseDataRegion;
 export type UpdateDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type UpdateDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type UpdateDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type UpdateDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type UpdateDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface UpdateDatabaseResponseData {
   id: string;
   type: string;
@@ -2155,7 +2190,7 @@ export const getDatabase: API.OperationMethod<
 }));
 
 export type GetDatabaseBackupsError = BadRequest | NotFound | UnprocessableEntity | PrismaOpError;
-/** Get list of backups Returns backups for the specified database. */
+/** Get list of backups Returns backups for the specified database. The list is empty when the workspace's plan does not include daily backups (`meta.backupRetentionDays` is 0). An empty list does not mean the database cannot be restored: `GET /v1/databases/{databaseId}/backups/pitr` returns the times it can be restored to. */
 export const getDatabaseBackups: API.OperationMethod<
   GetDatabaseBackupsRequest,
   GetDatabaseBackupsResponse,
@@ -2739,7 +2774,9 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2814,7 +2851,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateProjectDatabaseRequestFromDatabase" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
       );
     case 2:
       return S.suspend(() =>
@@ -2828,7 +2865,9 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "CreateProjectDatabaseRequest" });
     case 3:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3156,7 +3195,9 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "GetDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3296,7 +3337,9 @@ function __c34(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "GetDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3528,7 +3571,9 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "GetProjectDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3863,7 +3908,9 @@ function __c60(j: number): any {
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "UpdateDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4019,7 +4066,7 @@ function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
       );
     case 1:
       return S.suspend(() =>
@@ -4035,7 +4082,9 @@ function __c67(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRequest" });
     case 2:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4137,11 +4186,7 @@ function __c71(j: number): any {
           databaseId: S.String,
         }),
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase2" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,

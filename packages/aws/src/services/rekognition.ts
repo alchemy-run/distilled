@@ -1344,9 +1344,9 @@ export type LivenessSessionStatus =
   | "FAILED"
   | "EXPIRED"
   | (string & {});
-export type LivenessImageBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type LivenessImageBlob = redacted.Redacted<Uint8Array>;
 export interface AuditImage {
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
   S3Object?: S3Object | undefined;
   BoundingBox?: BoundingBox | undefined;
 }

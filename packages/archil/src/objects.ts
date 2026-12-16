@@ -19,6 +19,7 @@
  * segment, and an empty key or disk, fail with {@link InvalidInput} before
  * anything is sent.
  */
+
 import * as AwsClient from "@distilled.cloud/aws4signer/AwsClient";
 import * as Category from "@distilled.cloud/core/category";
 import { ConfigError } from "@distilled.cloud/core/errors";

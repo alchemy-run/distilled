@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,75 +105,95 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
+export type DatabaseInstanceTypeEnum =
+  | "DATABASE_INSTANCE_TYPE_UNSPECIFIED"
+  | "DEFAULT_DATABASE"
+  | "USER_DATABASE";
 export type DatabaseInstanceStateEnum =
   | "LIFECYCLE_STATE_UNSPECIFIED"
   | "ACTIVE"
   | "DISABLED"
   | "DELETED";
-export type DatabaseInstanceTypeEnum =
-  | "DATABASE_INSTANCE_TYPE_UNSPECIFIED"
-  | "DEFAULT_DATABASE"
-  | "USER_DATABASE";
 /** Representation of a Realtime Database instance. Details on interacting with contents of a DatabaseInstance can be found at: https://firebase.google.com/docs/database/rest/start. */
 export interface DatabaseInstance {
-  /** Output only. The database's lifecycle state. Read-only. */
-  state?: DatabaseInstanceStateEnum | (string & {}) | undefined;
+  /** Output only. The resource name of the project this instance belongs to. For example: `projects/{project-number}`. */
+  project?: string | undefined;
   /** The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}`. */
   name?: string | undefined;
   /** Immutable. The database instance type. On creation only USER_DATABASE is allowed, which is also the default when omitted. */
   type?: DatabaseInstanceTypeEnum | (string & {}) | undefined;
-  /** Output only. The resource name of the project this instance belongs to. For example: `projects/{project-number}`. */
-  project?: string | undefined;
   /** Output only. Output Only. The globally unique hostname of the database. */
   databaseUrl?: string | undefined;
+  /** Output only. The database's lifecycle state. Read-only. */
+  state?: DatabaseInstanceStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends DatabaseInstance {
-  /** Required. The parent project for which to create a database instance, in the form: `projects/{project-number}/locations/{location-id}`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The globally unique identifier of the database instance. */
   databaseId?: string | undefined;
+  /** Required. The parent project for which to create a database instance, in the form: `projects/{project-number}/locations/{location-id}`. */
+  parent: string;
   /** When set to true, the request will be validated but not submitted. */
   validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
 }
 /** The request sent to the DisableDatabaseInstance method. */
 export interface DisableDatabaseInstanceRequest {}
 export interface DisableProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
   body?: DisableDatabaseInstanceRequest | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}`. `database-id` is a globally unique identifier across all parent collections. For convenience, this method allows you to supply `-` as a wildcard character in place of specific collections under `projects` and `locations`. The resulting wildcarding form of the method is: `projects/-/locations/-/instances/{database-id}`. */
   name: string;
 }
 export interface ListProjectsLocationsInstancesRequest {
-  /** Token returned from a previous call to `ListDatabaseInstances` indicating where in the set of database instances to resume listing. */
-  pageToken?: string | undefined;
-  /** Indicate that DatabaseInstances in the `DELETED` state should also be returned. */
-  showDeleted?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent project for which to list database instances, in the form: `projects/{project-number}/locations/{location-id}` To list across all locations, use a parent in the form: `projects/{project-number}/locations/-` */
   parent: string;
+  /** Indicate that DatabaseInstances in the `DELETED` state should also be returned. */
+  showDeleted?: boolean | undefined;
+  /** Token returned from a previous call to `ListDatabaseInstances` indicating where in the set of database instances to resume listing. */
+  pageToken?: string | undefined;
   /** The maximum number of database instances to return in the response. The server may return fewer than this at its discretion. If no value is specified (or too large a value is specified), then the server will impose its own limit. */
   pageSize?: number | undefined;
 }
 export type DatabaseInstanceList = Array<DatabaseInstance>;
 /** The response from the ListDatabaseInstances method. */
 export interface ListDatabaseInstancesResponse {
-  /** List of each DatabaseInstance that is in the parent Firebase project. */
-  instances?: DatabaseInstanceList | undefined;
   /** If the result list is too large to fit in a single response, then a token is returned. If the string is empty, then this response is the last page of results. This token can be used in a subsequent call to `ListDatabaseInstances` to find the next group of database instances. Page tokens are short-lived and should not be persisted. */
   nextPageToken?: string | undefined;
+  /** List of each DatabaseInstance that is in the parent Firebase project. */
+  instances?: DatabaseInstanceList | undefined;
 }
 /** The request sent to the ReenableDatabaseInstance method. */
 export type ReenableDatabaseInstanceRequest = DisableDatabaseInstanceRequest;
 export interface ReenableProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
@@ -158,6 +202,8 @@ export interface ReenableProjectsLocationsInstancesRequest {
 /** The request sent to UndeleteDatabaseInstance method. */
 export type UndeleteDatabaseInstanceRequest = DisableDatabaseInstanceRequest;
 export interface UndeleteProjectsLocationsInstancesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The fully qualified resource name of the database instance, in the form: `projects/{project-number}/locations/{location-id}/instances/{database-id}` */
   name: string;
   /** Request body */
@@ -322,6 +368,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -341,8 +388,9 @@ function __c1(j: number): any {
         S.Extend(
           __S(8, __c2, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             databaseId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -360,11 +408,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          project: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          project: S.optional(S.String),
           databaseUrl: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseInstance" });
   }
@@ -374,6 +422,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -390,6 +439,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -415,6 +465,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -431,9 +482,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -448,8 +500,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(29, __c7, 1)),
           nextPageToken: S.optional(S.String),
+          instances: S.optional(__S(29, __c7, 1)),
         }),
       ).annotate({ identifier: "ListDatabaseInstancesResponse" });
   }
@@ -459,6 +511,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(20, __c5, 0).pipe(T.HttpBody())),
         }).pipe(

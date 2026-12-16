@@ -1,4 +1,3 @@
-import { type Policy, throttlingFactory, transientFactory } from "@distilled.cloud/core/retry";
 /**
  * Scaleway retry configuration.
  *
@@ -13,6 +12,8 @@ import { type Policy, throttlingFactory, transientFactory } from "@distilled.clo
  * myEffect.pipe(Scaleway.Retry.transient);
  * ```
  */
+
+import { type Policy, throttlingFactory, transientFactory } from "@distilled.cloud/core/retry";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

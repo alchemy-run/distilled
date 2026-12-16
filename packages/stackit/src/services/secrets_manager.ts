@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BadRequest2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Conflict2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: NotFound2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateACLRequest {
@@ -188,7 +197,7 @@ export interface User {
   /** A auto generated unique id which identifies the users. */
   id: string;
   /** A auto generated password for logging in with the user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** A auto generated username for logging in with the user. */
   username: string;
   /** Is true if the user has write access to the secrets engine. Is false for a read-only user. */

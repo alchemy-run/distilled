@@ -1599,7 +1599,7 @@ export interface CreateDocumentResult {
   DocumentDescription?: DocumentDescription | undefined;
 }
 export type MaintenanceWindowName = string;
-export type MaintenanceWindowDescription = string | redacted.Redacted<string>;
+export type MaintenanceWindowDescription = redacted.Redacted<string>;
 export type MaintenanceWindowStringDateTime = string;
 export type MaintenanceWindowSchedule = string;
 export type MaintenanceWindowTimezone = string;
@@ -1610,7 +1610,7 @@ export type MaintenanceWindowAllowUnassociatedTargets = boolean;
 export type ClientToken = string;
 export interface CreateMaintenanceWindowRequest {
   Name: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   StartDate?: string | undefined;
   EndDate?: string | undefined;
   Schedule: string;
@@ -1766,11 +1766,11 @@ export type BaselineDescription = string;
 export type PatchSourceName = string;
 export type PatchSourceProduct = string;
 export type PatchSourceProductList = string[];
-export type PatchSourceConfiguration = string | redacted.Redacted<string>;
+export type PatchSourceConfiguration = redacted.Redacted<string>;
 export interface PatchSource {
   Name: string;
   Products: string[];
-  Configuration: string | redacted.Redacted<string>;
+  Configuration: redacted.Redacted<string>;
 }
 export type PatchSourceList = PatchSource[];
 export type PatchComplianceStatus = "COMPLIANT" | "NON_COMPLIANT" | (string & {});
@@ -2496,7 +2496,7 @@ export interface DescribeInstanceInformationRequest {
 export type PingStatus = "Online" | "ConnectionLost" | "Inactive" | (string & {});
 export type Version = string;
 export type ResourceType = "ManagedInstance" | "EC2Instance" | (string & {});
-export type IPAddress = string | redacted.Redacted<string>;
+export type IPAddress = redacted.Redacted<string>;
 export type ComputerName = string;
 export type InstanceAssociationStatusAggregatedCount = { [key: string]: number | undefined };
 export interface InstanceAggregatedAssociationOverview {
@@ -2526,7 +2526,7 @@ export interface InstanceInformation {
   RegistrationDate?: Date | undefined;
   ResourceType?: ResourceType | undefined;
   Name?: string | undefined;
-  IPAddress?: string | redacted.Redacted<string> | undefined;
+  IPAddress?: redacted.Redacted<string> | undefined;
   ComputerName?: string | undefined;
   AssociationStatus?: string | undefined;
   LastAssociationExecutionDate?: Date | undefined;
@@ -2580,7 +2580,7 @@ export interface DescribeInstancePatchStatesRequest {
 }
 export type SnapshotId = string;
 export type InstallOverrideList = string;
-export type OwnerInformation = string | redacted.Redacted<string>;
+export type OwnerInformation = redacted.Redacted<string>;
 export type PatchInstalledCount = number;
 export type PatchInstalledOtherCount = number;
 export type PatchInstalledPendingRebootCount = number;
@@ -2601,7 +2601,7 @@ export interface InstancePatchState {
   BaselineId: string;
   SnapshotId?: string | undefined;
   InstallOverrideList?: string | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   InstalledCount?: number | undefined;
   InstalledOtherCount?: number | undefined;
   InstalledPendingRebootCount?: number | undefined;
@@ -2707,7 +2707,7 @@ export interface InstanceProperty {
   KeyName?: string | undefined;
   InstanceState?: string | undefined;
   Architecture?: string | undefined;
-  IPAddress?: string | redacted.Redacted<string> | undefined;
+  IPAddress?: redacted.Redacted<string> | undefined;
   LaunchTime?: Date | undefined;
   PingStatus?: PingStatus | undefined;
   LastPingDateTime?: Date | undefined;
@@ -2812,7 +2812,7 @@ export type MaintenanceWindowTaskType =
   | "STEP_FUNCTIONS"
   | "LAMBDA"
   | (string & {});
-export type MaintenanceWindowExecutionTaskInvocationParameters = string | redacted.Redacted<string>;
+export type MaintenanceWindowExecutionTaskInvocationParameters = redacted.Redacted<string>;
 export type MaintenanceWindowTaskTargetId = string;
 export interface MaintenanceWindowExecutionTaskInvocationIdentity {
   WindowExecutionId?: string | undefined;
@@ -2820,12 +2820,12 @@ export interface MaintenanceWindowExecutionTaskInvocationIdentity {
   InvocationId?: string | undefined;
   ExecutionId?: string | undefined;
   TaskType?: MaintenanceWindowTaskType | undefined;
-  Parameters?: string | redacted.Redacted<string> | undefined;
+  Parameters?: redacted.Redacted<string> | undefined;
   Status?: MaintenanceWindowExecutionStatus | undefined;
   StatusDetails?: string | undefined;
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   WindowTargetId?: string | undefined;
 }
 export type MaintenanceWindowExecutionTaskInvocationIdentityList =
@@ -2869,7 +2869,7 @@ export type MaintenanceWindowEnabled = boolean;
 export interface MaintenanceWindowIdentity {
   WindowId?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
   Duration?: number | undefined;
   Cutoff?: number | undefined;
@@ -2931,9 +2931,9 @@ export interface MaintenanceWindowTarget {
   WindowTargetId?: string | undefined;
   ResourceType?: MaintenanceWindowResourceType | undefined;
   Targets?: Target[] | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type MaintenanceWindowTargetList = MaintenanceWindowTarget[];
 export interface DescribeMaintenanceWindowTargetsResult {
@@ -2947,10 +2947,10 @@ export interface DescribeMaintenanceWindowTasksRequest {
   NextToken?: string | undefined;
 }
 export type MaintenanceWindowTaskParameterName = string;
-export type MaintenanceWindowTaskParameterValue = string | redacted.Redacted<string>;
-export type MaintenanceWindowTaskParameterValueList = (string | redacted.Redacted<string>)[];
+export type MaintenanceWindowTaskParameterValue = redacted.Redacted<string>;
+export type MaintenanceWindowTaskParameterValueList = redacted.Redacted<string>[];
 export interface MaintenanceWindowTaskParameterValueExpression {
-  Values?: (string | redacted.Redacted<string>)[] | undefined;
+  Values?: redacted.Redacted<string>[] | undefined;
 }
 export type MaintenanceWindowTaskParameters = {
   [key: string]: MaintenanceWindowTaskParameterValueExpression | undefined;
@@ -2978,7 +2978,7 @@ export interface MaintenanceWindowTask {
   MaxConcurrency?: string | undefined;
   MaxErrors?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior | undefined;
   AlarmConfiguration?: AlarmConfiguration | undefined;
 }
@@ -3297,12 +3297,12 @@ export interface GetAccessTokenRequest {
   AccessRequestId: string;
 }
 export type AccessKeyIdType = string;
-export type AccessKeySecretType = string | redacted.Redacted<string>;
-export type SessionTokenType = string | redacted.Redacted<string>;
+export type AccessKeySecretType = redacted.Redacted<string>;
+export type SessionTokenType = redacted.Redacted<string>;
 export interface Credentials {
   AccessKeyId: string;
-  SecretAccessKey: string | redacted.Redacted<string>;
-  SessionToken: string | redacted.Redacted<string>;
+  SecretAccessKey: redacted.Redacted<string>;
+  SessionToken: redacted.Redacted<string>;
   ExpirationTime: Date;
 }
 export type AccessRequestStatus =
@@ -3653,7 +3653,7 @@ export interface GetMaintenanceWindowRequest {
 export interface GetMaintenanceWindowResult {
   WindowId?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   StartDate?: string | undefined;
   EndDate?: string | undefined;
   Schedule?: string | undefined;
@@ -3716,12 +3716,12 @@ export interface GetMaintenanceWindowExecutionTaskInvocationResult {
   InvocationId?: string | undefined;
   ExecutionId?: string | undefined;
   TaskType?: MaintenanceWindowTaskType | undefined;
-  Parameters?: string | redacted.Redacted<string> | undefined;
+  Parameters?: redacted.Redacted<string> | undefined;
   Status?: MaintenanceWindowExecutionStatus | undefined;
   StatusDetails?: string | undefined;
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   WindowTargetId?: string | undefined;
 }
 export interface GetMaintenanceWindowTaskRequest {
@@ -3762,19 +3762,19 @@ export interface MaintenanceWindowAutomationParameters {
   DocumentVersion?: string | undefined;
   Parameters?: { [key: string]: string[] | undefined } | undefined;
 }
-export type MaintenanceWindowStepFunctionsInput = string | redacted.Redacted<string>;
+export type MaintenanceWindowStepFunctionsInput = redacted.Redacted<string>;
 export type MaintenanceWindowStepFunctionsName = string;
 export interface MaintenanceWindowStepFunctionsParameters {
-  Input?: string | redacted.Redacted<string> | undefined;
+  Input?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
 }
 export type MaintenanceWindowLambdaClientContext = string;
 export type MaintenanceWindowLambdaQualifier = string;
-export type MaintenanceWindowLambdaPayload = Uint8Array | redacted.Redacted<Uint8Array>;
+export type MaintenanceWindowLambdaPayload = redacted.Redacted<Uint8Array>;
 export interface MaintenanceWindowLambdaParameters {
   ClientContext?: string | undefined;
   Qualifier?: string | undefined;
-  Payload?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Payload?: redacted.Redacted<Uint8Array> | undefined;
 }
 export interface MaintenanceWindowTaskInvocationParameters {
   RunCommand?: MaintenanceWindowRunCommandParameters | undefined;
@@ -3798,7 +3798,7 @@ export interface GetMaintenanceWindowTaskResult {
   MaxErrors?: string | undefined;
   LoggingInfo?: LoggingInfo | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior | undefined;
   AlarmConfiguration?: AlarmConfiguration | undefined;
 }
@@ -3911,12 +3911,12 @@ export interface GetParameterRequest {
   Name: string;
   WithDecryption?: boolean | undefined;
 }
-export type PSParameterValue = string | redacted.Redacted<string>;
+export type PSParameterValue = redacted.Redacted<string>;
 export type PSParameterSelector = string;
 export interface Parameter {
   Name?: string | undefined;
   Type?: ParameterType | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   Version?: number | undefined;
   Selector?: string | undefined;
   SourceResult?: string | undefined;
@@ -3942,7 +3942,7 @@ export interface ParameterHistory {
   LastModifiedDate?: Date | undefined;
   LastModifiedUser?: string | undefined;
   Description?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   AllowedPattern?: string | undefined;
   Version?: number | undefined;
   Labels?: string[] | undefined;
@@ -4553,7 +4553,7 @@ export interface InstanceInfo {
   AgentVersion?: string | undefined;
   ComputerName?: string | undefined;
   InstanceStatus?: string | undefined;
-  IpAddress?: string | redacted.Redacted<string> | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
   ManagedStatus?: ManagedStatus | undefined;
   Name?: string | undefined;
   PlatformType?: PlatformType | undefined;
@@ -4821,7 +4821,7 @@ export type ParameterPolicies = string;
 export interface PutParameterRequest {
   Name: string;
   Description?: string | undefined;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   Type?: ParameterType | undefined;
   KeyId?: string | undefined;
   Overwrite?: boolean | undefined;
@@ -4873,9 +4873,9 @@ export interface RegisterTargetWithMaintenanceWindowRequest {
   WindowId: string;
   ResourceType: MaintenanceWindowResourceType;
   Targets: Target[];
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
 }
 export interface RegisterTargetWithMaintenanceWindowResult {
@@ -4896,7 +4896,7 @@ export interface RegisterTaskWithMaintenanceWindowRequest {
   MaxErrors?: string | undefined;
   LoggingInfo?: LoggingInfo | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
   CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior | undefined;
   AlarmConfiguration?: AlarmConfiguration | undefined;
@@ -5158,7 +5158,7 @@ export interface UpdateDocumentMetadataResponse {}
 export interface UpdateMaintenanceWindowRequest {
   WindowId: string;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   StartDate?: string | undefined;
   EndDate?: string | undefined;
   Schedule?: string | undefined;
@@ -5173,7 +5173,7 @@ export interface UpdateMaintenanceWindowRequest {
 export interface UpdateMaintenanceWindowResult {
   WindowId?: string | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   StartDate?: string | undefined;
   EndDate?: string | undefined;
   Schedule?: string | undefined;
@@ -5188,18 +5188,18 @@ export interface UpdateMaintenanceWindowTargetRequest {
   WindowId: string;
   WindowTargetId: string;
   Targets?: Target[] | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Replace?: boolean | undefined;
 }
 export interface UpdateMaintenanceWindowTargetResult {
   WindowId?: string | undefined;
   WindowTargetId?: string | undefined;
   Targets?: Target[] | undefined;
-  OwnerInformation?: string | redacted.Redacted<string> | undefined;
+  OwnerInformation?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateMaintenanceWindowTaskRequest {
   WindowId: string;
@@ -5216,7 +5216,7 @@ export interface UpdateMaintenanceWindowTaskRequest {
   MaxErrors?: string | undefined;
   LoggingInfo?: LoggingInfo | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Replace?: boolean | undefined;
   CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior | undefined;
   AlarmConfiguration?: AlarmConfiguration | undefined;
@@ -5236,7 +5236,7 @@ export interface UpdateMaintenanceWindowTaskResult {
   MaxErrors?: string | undefined;
   LoggingInfo?: LoggingInfo | undefined;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CutoffBehavior?: MaintenanceWindowTaskCutoffBehavior | undefined;
   AlarmConfiguration?: AlarmConfiguration | undefined;
 }

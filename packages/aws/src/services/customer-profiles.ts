@@ -215,12 +215,12 @@ export interface BatchGetIntentForProfileRequest {
   KeyName: string;
   KeyValues: string[];
 }
-export type SensitiveString1To4000 = string | redacted.Redacted<string>;
-export type SensitiveString1To255 = string | redacted.Redacted<string>;
+export type SensitiveString1To4000 = redacted.Redacted<string>;
+export type SensitiveString1To255 = redacted.Redacted<string>;
 export interface IntentResult {
   IntentType: IntentType;
-  Summary?: string | redacted.Redacted<string> | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Summary?: redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type IntentResultList = IntentResult[];
 export type IntentErrorCode =
@@ -250,7 +250,7 @@ export interface BatchGetProfileError_ {
   ProfileId: string;
 }
 export type BatchGetProfileErrorList = BatchGetProfileError_[];
-export type SensitiveString1To1000 = string | redacted.Redacted<string>;
+export type SensitiveString1To1000 = redacted.Redacted<string>;
 export type PartyType = "INDIVIDUAL" | "BUSINESS" | "OTHER" | (string & {});
 export type Gender = "MALE" | "FEMALE" | "UNSPECIFIED" | (string & {});
 export interface Address {
@@ -295,30 +295,30 @@ export interface EngagementPreferences {
 }
 export interface Profile {
   ProfileId?: string | undefined;
-  AccountNumber?: string | redacted.Redacted<string> | undefined;
-  AdditionalInformation?: string | redacted.Redacted<string> | undefined;
+  AccountNumber?: redacted.Redacted<string> | undefined;
+  AdditionalInformation?: redacted.Redacted<string> | undefined;
   PartyType?: PartyType | undefined;
-  BusinessName?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  MiddleName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BirthDate?: string | redacted.Redacted<string> | undefined;
+  BusinessName?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  MiddleName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BirthDate?: redacted.Redacted<string> | undefined;
   Gender?: Gender | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  MobilePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  HomePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  BusinessPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  PersonalEmailAddress?: string | redacted.Redacted<string> | undefined;
-  BusinessEmailAddress?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  MobilePhoneNumber?: redacted.Redacted<string> | undefined;
+  HomePhoneNumber?: redacted.Redacted<string> | undefined;
+  BusinessPhoneNumber?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  PersonalEmailAddress?: redacted.Redacted<string> | undefined;
+  BusinessEmailAddress?: redacted.Redacted<string> | undefined;
   Address?: Address | undefined;
   ShippingAddress?: Address | undefined;
   MailingAddress?: Address | undefined;
   BillingAddress?: Address | undefined;
   Attributes?: { [key: string]: string | undefined } | undefined;
   FoundByItems?: FoundByKeyValue[] | undefined;
-  PartyTypeString?: string | redacted.Redacted<string> | undefined;
-  GenderString?: string | redacted.Redacted<string> | undefined;
+  PartyTypeString?: redacted.Redacted<string> | undefined;
+  GenderString?: redacted.Redacted<string> | undefined;
   ProfileType?: ProfileType | undefined;
   EngagementPreferences?: EngagementPreferences | undefined;
 }
@@ -327,10 +327,10 @@ export interface BatchGetProfileResponse {
   Errors?: BatchGetProfileError_[] | undefined;
   Profiles?: Profile[] | undefined;
 }
-export type StringifiedJson = string | redacted.Redacted<string>;
+export type StringifiedJson = redacted.Redacted<string>;
 export interface BatchPutProfileObjectRequestItem {
   Id: string;
-  Object: string | redacted.Redacted<string>;
+  Object: redacted.Redacted<string>;
 }
 export type BatchPutProfileObjectRequestItemList = BatchPutProfileObjectRequestItem[];
 export interface BatchPutProfileObjectRequest {
@@ -355,7 +355,7 @@ export interface BatchPutProfileObjectResponse {
   Successful?: BatchPutProfileObjectResponseItem[] | undefined;
   Failed?: BatchPutProfileObjectErrorItem[] | undefined;
 }
-export type SensitiveText = string | redacted.Redacted<string>;
+export type SensitiveText = redacted.Redacted<string>;
 export type AttributeName = string;
 export interface AttributeItem {
   Name: string;
@@ -448,7 +448,7 @@ export interface CreateCalculatedAttributeDefinitionRequest {
   DomainName: string;
   CalculatedAttributeName: string;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   AttributeDetails: AttributeDetails;
   Conditions?: Conditions | undefined;
   Filter?: Filter | undefined;
@@ -465,7 +465,7 @@ export interface Readiness {
 export interface CreateCalculatedAttributeDefinitionResponse {
   CalculatedAttributeName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   AttributeDetails?: AttributeDetails | undefined;
   Conditions?: Conditions | undefined;
   Filter?: Filter | undefined;
@@ -599,24 +599,24 @@ export interface CreateDomainResponse {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type LayoutType = "PROFILE_EXPLORER" | (string & {});
-export type SensitiveString1To2000000 = string | redacted.Redacted<string>;
+export type SensitiveString1To2000000 = redacted.Redacted<string>;
 export interface CreateDomainLayoutRequest {
   DomainName: string;
   LayoutDefinitionName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   DisplayName: string;
   IsDefault?: boolean | undefined;
   LayoutType: LayoutType;
-  Layout: string | redacted.Redacted<string>;
+  Layout: redacted.Redacted<string>;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateDomainLayoutResponse {
   LayoutDefinitionName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   DisplayName: string;
   IsDefault?: boolean | undefined;
   LayoutType: LayoutType;
-  Layout: string | redacted.Redacted<string>;
+  Layout: redacted.Redacted<string>;
   Version: string;
   Tags?: { [key: string]: string | undefined } | undefined;
   CreatedAt: Date;
@@ -734,7 +734,7 @@ export interface CreateEventTriggerRequest {
   DomainName: string;
   EventTriggerName: string;
   ObjectTypeName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EventTriggerConditions: EventTriggerCondition[];
   SegmentFilter?: string | undefined;
   IntentFilterDefinition?: IntentFilterDefinition | undefined;
@@ -744,7 +744,7 @@ export interface CreateEventTriggerRequest {
 export interface CreateEventTriggerResponse {
   EventTriggerName?: string | undefined;
   ObjectTypeName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EventTriggerConditions?: EventTriggerCondition[] | undefined;
   SegmentFilter?: string | undefined;
   IntentFilterDefinition?: IntentFilterDefinition | undefined;
@@ -1005,29 +1005,29 @@ export interface CreateIntegrationWorkflowResponse {
 }
 export interface CreateProfileRequest {
   DomainName: string;
-  AccountNumber?: string | redacted.Redacted<string> | undefined;
-  AdditionalInformation?: string | redacted.Redacted<string> | undefined;
+  AccountNumber?: redacted.Redacted<string> | undefined;
+  AdditionalInformation?: redacted.Redacted<string> | undefined;
   PartyType?: PartyType | undefined;
-  BusinessName?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  MiddleName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BirthDate?: string | redacted.Redacted<string> | undefined;
+  BusinessName?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  MiddleName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BirthDate?: redacted.Redacted<string> | undefined;
   Gender?: Gender | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  MobilePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  HomePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  BusinessPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  PersonalEmailAddress?: string | redacted.Redacted<string> | undefined;
-  BusinessEmailAddress?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  MobilePhoneNumber?: redacted.Redacted<string> | undefined;
+  HomePhoneNumber?: redacted.Redacted<string> | undefined;
+  BusinessPhoneNumber?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  PersonalEmailAddress?: redacted.Redacted<string> | undefined;
+  BusinessEmailAddress?: redacted.Redacted<string> | undefined;
   Address?: Address | undefined;
   ShippingAddress?: Address | undefined;
   MailingAddress?: Address | undefined;
   BillingAddress?: Address | undefined;
   Attributes?: { [key: string]: string | undefined } | undefined;
-  PartyTypeString?: string | redacted.Redacted<string> | undefined;
-  GenderString?: string | redacted.Redacted<string> | undefined;
+  PartyTypeString?: redacted.Redacted<string> | undefined;
+  GenderString?: redacted.Redacted<string> | undefined;
   ProfileType?: ProfileType | undefined;
   EngagementPreferences?: EngagementPreferences | undefined;
 }
@@ -1084,7 +1084,7 @@ export interface CreateRecommenderRequest {
   RecommenderName: string;
   RecommenderRecipeName: RecommenderRecipeName;
   RecommenderConfig?: RecommenderConfig | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   RecommenderSchemaName?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1094,13 +1094,13 @@ export interface CreateRecommenderResponse {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type RecommenderFilterName = string;
-export type RecommenderFilterExpression = string | redacted.Redacted<string>;
+export type RecommenderFilterExpression = redacted.Redacted<string>;
 export interface CreateRecommenderFilterRequest {
   DomainName: string;
   RecommenderFilterName: string;
-  RecommenderFilterExpression: string | redacted.Redacted<string>;
+  RecommenderFilterExpression: redacted.Redacted<string>;
   RecommenderSchemaName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateRecommenderFilterResponse {
@@ -1253,7 +1253,7 @@ export interface SegmentGroup {
   Groups?: Group[] | undefined;
   Include?: IncludeOptions | undefined;
 }
-export type SensitiveString1To50000 = string | redacted.Redacted<string>;
+export type SensitiveString1To50000 = redacted.Redacted<string>;
 export type SegmentSortDataType = "STRING" | "NUMBER" | "DATE" | (string & {});
 export type SegmentSortOrder = "ASC" | "DESC" | (string & {});
 export type SortAttributeType = "PROFILE" | "CALCULATED" | (string & {});
@@ -1271,9 +1271,9 @@ export interface CreateSegmentDefinitionRequest {
   DomainName: string;
   SegmentDefinitionName: string;
   DisplayName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   SegmentGroups?: SegmentGroup | undefined;
-  SegmentSqlQuery?: string | redacted.Redacted<string> | undefined;
+  SegmentSqlQuery?: redacted.Redacted<string> | undefined;
   SegmentSort?: SegmentSort | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1281,7 +1281,7 @@ export type SegmentDefinitionArn = string;
 export interface CreateSegmentDefinitionResponse {
   SegmentDefinitionName: string;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   SegmentDefinitionArn?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -1293,7 +1293,7 @@ export interface SegmentGroupStructure {
 export interface CreateSegmentEstimateRequest {
   DomainName: string;
   SegmentQuery?: SegmentGroupStructure | undefined;
-  SegmentSqlQuery?: string | redacted.Redacted<string> | undefined;
+  SegmentSqlQuery?: redacted.Redacted<string> | undefined;
 }
 export type StatusCode = number;
 export interface CreateSegmentEstimateResponse {
@@ -1452,9 +1452,9 @@ export interface DeleteWorkflowRequest {
   WorkflowId: string;
 }
 export interface DeleteWorkflowResponse {}
-export type Objects = (string | redacted.Redacted<string>)[];
+export type Objects = redacted.Redacted<string>[];
 export interface DetectProfileObjectTypeRequest {
-  Objects: (string | redacted.Redacted<string>)[];
+  Objects: redacted.Redacted<string>[];
   DomainName: string;
 }
 export type StandardIdentifier =
@@ -1521,7 +1521,7 @@ export interface GetCalculatedAttributeDefinitionRequest {
 export interface GetCalculatedAttributeDefinitionResponse {
   CalculatedAttributeName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
   Statistic?: Statistic | undefined;
@@ -1573,11 +1573,11 @@ export interface GetDomainLayoutRequest {
 }
 export interface GetDomainLayoutResponse {
   LayoutDefinitionName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   DisplayName: string;
   IsDefault?: boolean | undefined;
   LayoutType: LayoutType;
-  Layout: string | redacted.Redacted<string>;
+  Layout: redacted.Redacted<string>;
   Version: string;
   CreatedAt: Date;
   LastUpdatedAt: Date;
@@ -1587,7 +1587,7 @@ export interface GetDomainObjectTypeRequest {
   DomainName: string;
   ObjectTypeName: string;
 }
-export type SensitiveString1To10000 = string | redacted.Redacted<string>;
+export type SensitiveString1To10000 = redacted.Redacted<string>;
 export type DomainObjectTypeFieldName = string;
 export interface DomainObjectTypeField {
   Source: string;
@@ -1598,7 +1598,7 @@ export interface DomainObjectTypeField {
 export type DomainObjectTypeFields = { [key: string]: DomainObjectTypeField | undefined };
 export interface GetDomainObjectTypeResponse {
   ObjectTypeName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EncryptionKey?: string | undefined;
   Fields?: { [key: string]: DomainObjectTypeField | undefined } | undefined;
   CreatedAt?: Date | undefined;
@@ -1640,7 +1640,7 @@ export interface GetEventTriggerRequest {
 export interface GetEventTriggerResponse {
   EventTriggerName?: string | undefined;
   ObjectTypeName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EventTriggerConditions?: EventTriggerCondition[] | undefined;
   SegmentFilter?: string | undefined;
   IntentFilterDefinition?: IntentFilterDefinition | undefined;
@@ -1825,7 +1825,7 @@ export interface GetProfileHistoryRecordResponse {
   LastUpdatedAt?: Date | undefined;
   ActionType: ActionType;
   ProfileObjectUniqueKey?: string | undefined;
-  Content?: string | redacted.Redacted<string> | undefined;
+  Content?: redacted.Redacted<string> | undefined;
   PerformedBy?: string | undefined;
 }
 export interface GetProfileObjectTypeRequest {
@@ -1836,7 +1836,7 @@ export type MinSize0 = number;
 export type MinSize1 = number;
 export interface GetProfileObjectTypeResponse {
   ObjectTypeName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   TemplateId?: string | undefined;
   ExpirationDays?: number | undefined;
   EncryptionKey?: string | undefined;
@@ -1869,19 +1869,17 @@ export interface GetProfileObjectTypeTemplateResponse {
 export type ContextKey = string;
 export type RecommenderContext = { [key: string]: string | undefined };
 export type RecommenderFilterAttributeName = string;
-export type RecommenderFilterAttributeValue = string | redacted.Redacted<string>;
-export type RecommenderFilterValues = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type RecommenderFilterAttributeValue = redacted.Redacted<string>;
+export type RecommenderFilterValues = { [key: string]: redacted.Redacted<string> | undefined };
 export interface RecommenderFilter {
   Name?: string | undefined;
-  Values?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Values?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RecommenderFilters = RecommenderFilter[];
 export type PercentPromotedItems = number;
 export interface RecommenderPromotionalFilter {
   Name?: string | undefined;
-  Values?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Values?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   PromotionName?: string | undefined;
   PercentPromotedItems?: number | undefined;
 }
@@ -1913,18 +1911,18 @@ export interface GetProfileRecommendationsRequest {
   DiversityConfig?: RecommendationDiversityConfig | undefined;
 }
 export interface CatalogItem {
-  Id?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Code?: string | redacted.Redacted<string> | undefined;
-  Type?: string | redacted.Redacted<string> | undefined;
-  Category?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  AdditionalInformation?: string | redacted.Redacted<string> | undefined;
-  ImageLink?: string | redacted.Redacted<string> | undefined;
-  Link?: string | redacted.Redacted<string> | undefined;
+  Id?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Code?: redacted.Redacted<string> | undefined;
+  Type?: redacted.Redacted<string> | undefined;
+  Category?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  AdditionalInformation?: redacted.Redacted<string> | undefined;
+  ImageLink?: redacted.Redacted<string> | undefined;
+  Link?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
-  Price?: string | redacted.Redacted<string> | undefined;
+  Price?: redacted.Redacted<string> | undefined;
   Attributes?: { [key: string]: string | undefined } | undefined;
 }
 export interface Recommendation {
@@ -1987,7 +1985,7 @@ export interface GetRecommenderResponse {
   RecommenderRecipeName: RecommenderRecipeName;
   RecommenderSchemaName?: string | undefined;
   RecommenderConfig?: RecommenderConfig | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Status?: RecommenderStatus | undefined;
   LastUpdatedAt?: Date | undefined;
   CreatedAt?: Date | undefined;
@@ -2010,11 +2008,11 @@ export type RecommenderFilterStatus =
   | (string & {});
 export interface GetRecommenderFilterResponse {
   RecommenderFilterName: string;
-  RecommenderFilterExpression: string | redacted.Redacted<string>;
+  RecommenderFilterExpression: redacted.Redacted<string>;
   RecommenderSchemaName?: string | undefined;
   CreatedAt: Date;
   Status: RecommenderFilterStatus;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   FailureReason?: string | undefined;
   Tags: { [key: string]: string | undefined };
 }
@@ -2036,13 +2034,13 @@ export type SegmentType = "CLASSIC" | "ENHANCED" | (string & {});
 export interface GetSegmentDefinitionResponse {
   SegmentDefinitionName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   SegmentGroups?: SegmentGroup | undefined;
   SegmentSort?: SegmentSort | undefined;
   SegmentDefinitionArn: string;
   CreatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
-  SegmentSqlQuery?: string | redacted.Redacted<string> | undefined;
+  SegmentSqlQuery?: redacted.Redacted<string> | undefined;
   SegmentType?: SegmentType | undefined;
 }
 export interface GetSegmentEstimateRequest {
@@ -2310,7 +2308,7 @@ export interface ListCalculatedAttributeDefinitionsRequest {
 export interface ListCalculatedAttributeDefinitionItem {
   CalculatedAttributeName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
   UseHistoricalData?: boolean | undefined;
@@ -2347,7 +2345,7 @@ export interface ListDomainLayoutsRequest {
 }
 export interface LayoutItem {
   LayoutDefinitionName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   DisplayName: string;
   IsDefault?: boolean | undefined;
   LayoutType: LayoutType;
@@ -2367,7 +2365,7 @@ export interface ListDomainObjectTypesRequest {
 }
 export interface DomainObjectTypesListItem {
   ObjectTypeName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -2517,7 +2515,7 @@ export interface ListObjectTypeAttributeValuesRequest {
   AttributeName: string;
 }
 export interface ListObjectTypeAttributeValuesItem {
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   LastUpdatedAt: Date;
 }
 export type ListObjectTypeAttributeValuesList = ListObjectTypeAttributeValuesItem[];
@@ -2577,7 +2575,7 @@ export interface ListProfileObjectsRequest {
 export interface ListProfileObjectsItem {
   ObjectTypeName?: string | undefined;
   ProfileObjectUniqueKey?: string | undefined;
-  Object?: string | redacted.Redacted<string> | undefined;
+  Object?: redacted.Redacted<string> | undefined;
 }
 export type ProfileObjectList = ListProfileObjectsItem[];
 export interface ListProfileObjectsResponse {
@@ -2626,9 +2624,9 @@ export interface ListRecommenderFiltersRequest {
 export interface RecommenderFilterSummary {
   RecommenderFilterName?: string | undefined;
   RecommenderSchemaName?: string | undefined;
-  RecommenderFilterExpression?: string | redacted.Redacted<string> | undefined;
+  RecommenderFilterExpression?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Status?: RecommenderFilterStatus | undefined;
   FailureReason?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -2664,7 +2662,7 @@ export interface RecommenderSummary {
   RecommenderSchemaName?: string | undefined;
   RecommenderConfig?: RecommenderConfig | undefined;
   CreatedAt?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Status?: RecommenderStatus | undefined;
   LastUpdatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -2710,7 +2708,7 @@ export interface ListSegmentDefinitionsRequest {
 export interface SegmentDefinitionItem {
   SegmentDefinitionName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   SegmentDefinitionArn?: string | undefined;
   CreatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -2827,14 +2825,14 @@ export interface MergeProfilesResponse {
 export interface PutDomainObjectTypeRequest {
   DomainName: string;
   ObjectTypeName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EncryptionKey?: string | undefined;
   Fields: { [key: string]: DomainObjectTypeField | undefined };
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface PutDomainObjectTypeResponse {
   ObjectTypeName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EncryptionKey?: string | undefined;
   Fields?: { [key: string]: DomainObjectTypeField | undefined } | undefined;
   CreatedAt?: Date | undefined;
@@ -2883,7 +2881,7 @@ export interface PutIntentDefinitionResponse {
 }
 export interface PutProfileObjectRequest {
   ObjectTypeName: string;
-  Object: string | redacted.Redacted<string>;
+  Object: redacted.Redacted<string>;
   DomainName: string;
 }
 export interface PutProfileObjectResponse {
@@ -2892,7 +2890,7 @@ export interface PutProfileObjectResponse {
 export interface PutProfileObjectTypeRequest {
   DomainName: string;
   ObjectTypeName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   TemplateId?: string | undefined;
   ExpirationDays?: number | undefined;
   EncryptionKey?: string | undefined;
@@ -2906,7 +2904,7 @@ export interface PutProfileObjectTypeRequest {
 }
 export interface PutProfileObjectTypeResponse {
   ObjectTypeName: string;
-  Description: string | redacted.Redacted<string>;
+  Description: redacted.Redacted<string>;
   TemplateId?: string | undefined;
   ExpirationDays?: number | undefined;
   EncryptionKey?: string | undefined;
@@ -3009,13 +3007,13 @@ export interface UpdateCalculatedAttributeDefinitionRequest {
   DomainName: string;
   CalculatedAttributeName: string;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Conditions?: Conditions | undefined;
 }
 export interface UpdateCalculatedAttributeDefinitionResponse {
   CalculatedAttributeName?: string | undefined;
   DisplayName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
   Statistic?: Statistic | undefined;
@@ -3051,19 +3049,19 @@ export interface UpdateDomainResponse {
 export interface UpdateDomainLayoutRequest {
   DomainName: string;
   LayoutDefinitionName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DisplayName?: string | undefined;
   IsDefault?: boolean | undefined;
   LayoutType?: LayoutType | undefined;
-  Layout?: string | redacted.Redacted<string> | undefined;
+  Layout?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateDomainLayoutResponse {
   LayoutDefinitionName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   DisplayName?: string | undefined;
   IsDefault?: boolean | undefined;
   LayoutType?: LayoutType | undefined;
-  Layout?: string | redacted.Redacted<string> | undefined;
+  Layout?: redacted.Redacted<string> | undefined;
   Version?: string | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
@@ -3081,7 +3079,7 @@ export interface UpdateEventTriggerRequest {
   DomainName: string;
   EventTriggerName: string;
   ObjectTypeName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EventTriggerConditions?: EventTriggerCondition[] | undefined;
   SegmentFilter?: string | undefined;
   IntentFilterDefinition?: IntentFilterDefinition | undefined;
@@ -3090,7 +3088,7 @@ export interface UpdateEventTriggerRequest {
 export interface UpdateEventTriggerResponse {
   EventTriggerName?: string | undefined;
   ObjectTypeName?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   EventTriggerConditions?: EventTriggerCondition[] | undefined;
   SegmentFilter?: string | undefined;
   IntentFilterDefinition?: IntentFilterDefinition | undefined;
@@ -3099,8 +3097,8 @@ export interface UpdateEventTriggerResponse {
   LastUpdatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
-export type SensitiveString0To1000 = string | redacted.Redacted<string>;
-export type SensitiveString0To255 = string | redacted.Redacted<string>;
+export type SensitiveString0To1000 = redacted.Redacted<string>;
+export type SensitiveString0To255 = redacted.Redacted<string>;
 export type String0To255 = string;
 export interface UpdateAddress {
   Address1?: string | undefined;
@@ -3118,29 +3116,29 @@ export type UpdateAttributes = { [key: string]: string | undefined };
 export interface UpdateProfileRequest {
   DomainName: string;
   ProfileId: string;
-  AdditionalInformation?: string | redacted.Redacted<string> | undefined;
-  AccountNumber?: string | redacted.Redacted<string> | undefined;
+  AdditionalInformation?: redacted.Redacted<string> | undefined;
+  AccountNumber?: redacted.Redacted<string> | undefined;
   PartyType?: PartyType | undefined;
-  BusinessName?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  MiddleName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BirthDate?: string | redacted.Redacted<string> | undefined;
+  BusinessName?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  MiddleName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BirthDate?: redacted.Redacted<string> | undefined;
   Gender?: Gender | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  MobilePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  HomePhoneNumber?: string | redacted.Redacted<string> | undefined;
-  BusinessPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  PersonalEmailAddress?: string | redacted.Redacted<string> | undefined;
-  BusinessEmailAddress?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  MobilePhoneNumber?: redacted.Redacted<string> | undefined;
+  HomePhoneNumber?: redacted.Redacted<string> | undefined;
+  BusinessPhoneNumber?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  PersonalEmailAddress?: redacted.Redacted<string> | undefined;
+  BusinessEmailAddress?: redacted.Redacted<string> | undefined;
   Address?: UpdateAddress | undefined;
   ShippingAddress?: UpdateAddress | undefined;
   MailingAddress?: UpdateAddress | undefined;
   BillingAddress?: UpdateAddress | undefined;
   Attributes?: { [key: string]: string | undefined } | undefined;
-  PartyTypeString?: string | redacted.Redacted<string> | undefined;
-  GenderString?: string | redacted.Redacted<string> | undefined;
+  PartyTypeString?: redacted.Redacted<string> | undefined;
+  GenderString?: redacted.Redacted<string> | undefined;
   ProfileType?: ProfileType | undefined;
   EngagementPreferences?: EngagementPreferences | undefined;
 }
@@ -3150,7 +3148,7 @@ export interface UpdateProfileResponse {
 export interface UpdateRecommenderRequest {
   DomainName: string;
   RecommenderName: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   RecommenderConfig?: RecommenderConfig | undefined;
   RecommenderVersionName?: string | undefined;
 }

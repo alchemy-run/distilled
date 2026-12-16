@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,15 +106,24 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** An SSL certificate obtained from a certificate authority. */
 export interface CertificateRawData {
-  /** Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
   /** PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE----- */
   publicCertificate?: string | undefined;
+  /** Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly */
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
+export type StringList = Array<string>;
 export type ManagedCertificateStatusEnum =
   | "UNSPECIFIED_STATUS"
   | "OK"
@@ -107,29 +140,30 @@ export interface ManagedCertificate {
   /** Status of certificate management. Refers to the most recent certificate acquisition or renewal attempt.@OutputOnly */
   status?: ManagedCertificateStatusEnum | (string & {}) | undefined;
 }
-export type StringList = Array<string>;
 /** An SSL certificate that a user has been authorized to administer. A user is authorized to administer any certificate that applies to one of their authorized domains. */
 export interface AuthorizedCertificate {
-  /** The SSL certificate serving the AuthorizedCertificate resource. This must be obtained independently from a certificate authority. */
-  certificateRawData?: CertificateRawData | undefined;
   /** The user-specified display name of the certificate. This is not guaranteed to be unique. Example: My Certificate. */
   displayName?: string | undefined;
-  /** The time when this certificate expires. To update the renewal time on this certificate, upload an SSL certificate with a different expiration time using AuthorizedCertificates.UpdateAuthorizedCertificate.@OutputOnly */
-  expireTime?: string | undefined;
-  /** Only applicable if this certificate is managed by App Engine. Managed certificates are tied to the lifecycle of a DomainMapping and cannot be updated or deleted via the AuthorizedCertificates API. If this certificate is manually administered by the user, this field will be empty.@OutputOnly */
-  managedCertificate?: ManagedCertificate | undefined;
-  /** Output only. Topmost applicable domains of this certificate. This certificate applies to these domains and their subdomains. Example: example.com.@OutputOnly */
-  domainNames?: StringList | undefined;
-  /** Output only. The full paths to user visible Domain Mapping resources that have this certificate mapped. Example: apps/myapp/domainMappings/example.com.This may not represent the full list of mapped domain mappings if the user does not have VIEWER permissions on all of the applications that have this certificate mapped. See domain_mappings_count for a complete count.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
-  visibleDomainMappings?: StringList | undefined;
-  /** Output only. Full path to the AuthorizedCertificate resource in the API. Example: apps/myapp/authorizedCertificates/12345.@OutputOnly */
-  name?: string | undefined;
+  /** The SSL certificate serving the AuthorizedCertificate resource. This must be obtained independently from a certificate authority. */
+  certificateRawData?: CertificateRawData | undefined;
   /** Aggregate count of the domain mappings with this certificate mapped. This count includes domain mappings on applications for which the user does not have VIEWER permissions.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
   domainMappingsCount?: number | undefined;
+  /** Output only. Topmost applicable domains of this certificate. This certificate applies to these domains and their subdomains. Example: example.com.@OutputOnly */
+  domainNames?: StringList | undefined;
+  /** Output only. Full path to the AuthorizedCertificate resource in the API. Example: apps/myapp/authorizedCertificates/12345.@OutputOnly */
+  name?: string | undefined;
+  /** The time when this certificate expires. To update the renewal time on this certificate, upload an SSL certificate with a different expiration time using AuthorizedCertificates.UpdateAuthorizedCertificate.@OutputOnly */
+  expireTime?: string | undefined;
   /** Output only. Relative name of the certificate. This is a unique value autogenerated on AuthorizedCertificate resource creation. Example: 12345.@OutputOnly */
   id?: string | undefined;
+  /** Only applicable if this certificate is managed by App Engine. Managed certificates are tied to the lifecycle of a DomainMapping and cannot be updated or deleted via the AuthorizedCertificates API. If this certificate is manually administered by the user, this field will be empty.@OutputOnly */
+  managedCertificate?: ManagedCertificate | undefined;
+  /** Output only. The full paths to user visible Domain Mapping resources that have this certificate mapped. Example: apps/myapp/domainMappings/example.com.This may not represent the full list of mapped domain mappings if the user does not have VIEWER permissions on all of the applications that have this certificate mapped. See domain_mappings_count for a complete count.Only returned by GET or LIST requests when specifically requested by the view=FULL_CERTIFICATE option.@OutputOnly */
+  visibleDomainMappings?: StringList | undefined;
 }
 export interface CreateAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
@@ -137,6 +171,13 @@ export type CreateAppsDomainMappingsOverrideStrategyEnum =
   | "UNSPECIFIED_DOMAIN_OVERRIDE_STRATEGY"
   | "STRICT"
   | "OVERRIDE";
+/** SSL configuration for a DomainMapping resource. */
+export interface SslSettings {
+  /** Output only. Whether the mapped certificate is an App Engine managed certificate. Managed certificates are created by default with a domain mapping. To opt out, specify no_managed_certificate on a CREATE or UPDATE request.@OutputOnly */
+  isManagedCertificate?: boolean | undefined;
+  /** ID of the AuthorizedCertificate resource configuring SSL for the application. Clearing this field will remove SSL support.By default, a managed certificate is automatically created for every domain mapping. To omit SSL support or to configure SSL manually, specify no_managed_certificate on a CREATE or UPDATE request. You must be authorized to administer the AuthorizedCertificate resource to manually map it to a DomainMapping resource. Example: 12345. */
+  certificateId?: string | undefined;
+}
 export type ResourceRecordTypeEnum = "A" | "AAAA" | "CNAME";
 /** A DNS resource record. */
 export interface ResourceRecord {
@@ -148,31 +189,26 @@ export interface ResourceRecord {
   type?: ResourceRecordTypeEnum | (string & {}) | undefined;
 }
 export type ResourceRecordList = Array<ResourceRecord>;
-/** SSL configuration for a DomainMapping resource. */
-export interface SslSettings {
-  /** Output only. Whether the mapped certificate is an App Engine managed certificate. Managed certificates are created by default with a domain mapping. To opt out, specify no_managed_certificate on a CREATE or UPDATE request.@OutputOnly */
-  isManagedCertificate?: boolean | undefined;
-  /** ID of the AuthorizedCertificate resource configuring SSL for the application. Clearing this field will remove SSL support.By default, a managed certificate is automatically created for every domain mapping. To omit SSL support or to configure SSL manually, specify no_managed_certificate on a CREATE or UPDATE request. You must be authorized to administer the AuthorizedCertificate resource to manually map it to a DomainMapping resource. Example: 12345. */
-  certificateId?: string | undefined;
-}
 /** A domain serving an App Engine application. */
 export interface DomainMapping {
   /** Relative name of the domain serving the application. Example: example.com. */
   id?: string | undefined;
-  /** Output only. The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping.@OutputOnly */
-  resourceRecords?: ResourceRecordList | undefined;
   /** SSL configuration for this domain. If unconfigured, this domain will not serve with SSL. */
   sslSettings?: SslSettings | undefined;
   /** Output only. Full path to the DomainMapping resource in the API. Example: apps/myapp/domainMapping/example.com.@OutputOnly */
   name?: string | undefined;
+  /** Output only. The resource records required to configure this domain mapping. These records must be added to the domain's DNS configuration in order to serve the application via this domain mapping.@OutputOnly */
+  resourceRecords?: ResourceRecordList | undefined;
 }
 export interface CreateAppsDomainMappingsRequest extends DomainMapping {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  appsId: string;
   /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. */
   noManagedCertificate?: boolean | undefined;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
   overrideStrategy?: CreateAppsDomainMappingsOverrideStrategyEnum | (string & {}) | undefined;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  appsId: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -180,25 +216,27 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as Delete, the response is google.protobuf.Empty. If the original method is standard Get/Create/Update, the response should be the resource. For other methods, the response should have the type XxxResponse, where Xxx is the original method name. For example, if the original method name is TakeSnapshot(), the inferred response type is TakeSnapshotResponse. */
   response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the name should be a resource name ending with operations/{unique_id}. */
   name?: string | undefined;
   /** If the value is false, it means the operation is still in progress. If true, the operation is completed, and either error or response is available. */
   done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 export interface CreateProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
@@ -211,70 +249,86 @@ export type CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnu
   | "STRICT"
   | "OVERRIDE";
 export interface CreateProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
-  /** Part of `parent`. See documentation of `projectsId`. */
-  locationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Whether the domain creation should override any existing mappings for this domain. By default, overrides are rejected. */
   overrideStrategy?:
     | CreateProjectsLocationsApplicationsDomainMappingsOverrideStrategyEnum
     | (string & {})
     | undefined;
+  /** Part of `parent`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. */
+  noManagedCertificate?: boolean | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   projectsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manaually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. */
-  noManagedCertificate?: boolean | undefined;
 }
 export interface DeleteAppsAuthorizedCertificatesRequest {
-  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
+  /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
+  appsId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
 }
 export interface DeleteProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  domainMappingsId: string;
   /** Part of `name`. Required. Name of the resource to delete. Example: apps/myapp/domainMappings/example.com. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  domainMappingsId: string;
 }
 export type GetAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface GetAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
+  appsId: string;
   /** Controls the set of fields returned in the GET response. */
   view?: GetAppsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   authorizedCertificatesId: string;
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
-  appsId: string;
 }
 export interface GetAppsDomainMappingsRequest {
-  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
+  /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
+  appsId: string;
 }
 export interface GetAppsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Resource name for the location. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
@@ -283,72 +337,84 @@ export interface GetAppsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
-  /** The canonical id for this location. For example: "us-east1". */
-  locationId?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: "projects/example-project/locations/us-east1" */
   name?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: "us-east1". */
+  locationId?: string | undefined;
 }
 export interface GetAppsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The name of the operation resource. */
   appsId: string;
   /** Part of `name`. See documentation of `appsId`. */
   operationsId: string;
 }
 export interface GetProjectsLocationsRequest {
-  /** Part of `name`. Resource name for the location. */
-  projectsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
+  /** Part of `name`. Resource name for the location. */
+  projectsId: string;
 }
 export type GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface GetProjectsLocationsApplicationsAuthorizedCertificatesRequest {
-  /** Controls the set of fields returned in the GET response. */
-  view?: GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
-}
-export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
+  /** Controls the set of fields returned in the GET response. */
+  view?: GetProjectsLocationsApplicationsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
+}
+export interface GetProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
   /** Part of `name`. Required. Name of the resource requested. Example: apps/myapp/domainMappings/example.com. */
   projectsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The name of the operation resource. */
   projectsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Part of `name`. See documentation of `projectsId`. */
   operationsId: string;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
 }
 export type ListAppsAuthorizedCertificatesViewEnum = "BASIC_CERTIFICATE" | "FULL_CERTIFICATE";
 export interface ListAppsAuthorizedCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  appsId: string;
   /** Controls the set of fields returned in the LIST response. */
   view?: ListAppsAuthorizedCertificatesViewEnum | (string & {}) | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  appsId: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
 }
 export type AuthorizedCertificateList = Array<AuthorizedCertificate>;
 /** Response message for AuthorizedCertificates.ListAuthorizedCertificates. */
@@ -359,10 +425,12 @@ export interface ListAuthorizedCertificatesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsAuthorizedDomainsRequest {
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
 }
@@ -382,12 +450,14 @@ export interface ListAuthorizedDomainsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
   /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
   appsId: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
 }
 export type DomainMappingList = Array<DomainMapping>;
 /** Response message for DomainMappings.ListDomainMappings. */
@@ -398,12 +468,14 @@ export interface ListDomainMappingsResponse {
   domainMappings?: DomainMappingList | undefined;
 }
 export interface ListAppsLocationsRequest {
-  /** A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Part of `name`. The resource that owns the locations collection, if applicable. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** Part of `name`. The resource that owns the locations collection, if applicable. */
+  appsId: string;
+  /** A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
@@ -418,140 +490,160 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAppsOperationsRequest {
-  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** Part of `name`. The name of the operation's parent resource. */
-  appsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** Part of `name`. The name of the operation's parent resource. */
+  appsId: string;
+  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets ListOperationsRequest.return_partial_success and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets ListOperationsRequest.return_partial_success and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** Part of `name`. The resource that owns the locations collection, if applicable. */
+  projectsId: string;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A page token received from the next_page_token field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like "displayName=tokyo", and is documented in more detail in AIP-160 (https://google.aip.dev/160). */
-  filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** Part of `name`. The resource that owns the locations collection, if applicable. */
-  projectsId: string;
 }
 export type ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum =
   | "BASIC_CERTIFICATE"
   | "FULL_CERTIFICATE";
 export interface ListProjectsLocationsApplicationsAuthorizedCertificatesRequest {
-  /** Part of `parent`. See documentation of `projectsId`. */
-  locationsId: string;
-  /** Maximum results to return per page. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
-  applicationsId: string;
+  locationsId: string;
   /** Controls the set of fields returned in the LIST response. */
   view?:
     | ListProjectsLocationsApplicationsAuthorizedCertificatesViewEnum
     | (string & {})
     | undefined;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
-}
-export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
-  /** Part of `parent`. See documentation of `projectsId`. */
-  locationsId: string;
   /** Part of `parent`. See documentation of `projectsId`. */
   applicationsId: string;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
+  /** Maximum results to return per page. */
+  pageSize?: number | undefined;
+}
+export interface ListProjectsLocationsApplicationsAuthorizedDomainsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Continuation token for fetching the next page of results. */
   pageToken?: string | undefined;
+  /** Part of `parent`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
+  /** Part of `parent`. See documentation of `projectsId`. */
+  applicationsId: string;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsApplicationsDomainMappingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
-  locationsId: string;
+  applicationsId: string;
+  /** Continuation token for fetching the next page of results. */
+  pageToken?: string | undefined;
+  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
+  projectsId: string;
   /** Maximum results to return per page. */
   pageSize?: number | undefined;
   /** Part of `parent`. See documentation of `projectsId`. */
-  applicationsId: string;
-  /** Part of `parent`. Required. Name of the parent Application resource. Example: apps/myapp. */
-  projectsId: string;
-  /** Continuation token for fetching the next page of results. */
-  pageToken?: string | undefined;
+  locationsId: string;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. The name of the operation's parent resource. */
   projectsId: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
 }
 export interface PatchAppsAuthorizedCertificatesRequest extends AuthorizedCertificate {
-  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
-  updateMask?: string | undefined;
-  /** Part of `name`. See documentation of `appsId`. */
-  authorizedCertificatesId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
   appsId: string;
+  /** Part of `name`. See documentation of `appsId`. */
+  authorizedCertificatesId: string;
+  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
+  updateMask?: string | undefined;
 }
 export interface PatchAppsDomainMappingsRequest extends DomainMapping {
-  /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
-  appsId: string;
-  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. */
-  noManagedCertificate?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `appsId`. */
   domainMappingsId: string;
+  /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
+  appsId: string;
   /** Required. Standard field mask for the set of fields to be updated. */
   updateMask?: string | undefined;
+  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. */
+  noManagedCertificate?: boolean | undefined;
 }
 export interface PatchProjectsLocationsApplicationsAuthorizedCertificatesRequest extends AuthorizedCertificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   locationsId: string;
-  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
-  updateMask?: string | undefined;
-  /** Part of `name`. See documentation of `projectsId`. */
-  applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   authorizedCertificatesId: string;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/authorizedCertificates/12345. */
   projectsId: string;
+  /** Standard field mask for the set of fields to be updated. Updates are only supported on the certificate_raw_data and display_name fields. */
+  updateMask?: string | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  applicationsId: string;
 }
 export interface PatchProjectsLocationsApplicationsDomainMappingsRequest extends DomainMapping {
-  /** Part of `name`. See documentation of `projectsId`. */
-  locationsId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. */
+  noManagedCertificate?: boolean | undefined;
   /** Part of `name`. See documentation of `projectsId`. */
   applicationsId: string;
   /** Part of `name`. See documentation of `projectsId`. */
   domainMappingsId: string;
-  /** Required. Standard field mask for the set of fields to be updated. */
-  updateMask?: string | undefined;
   /** Part of `name`. Required. Name of the resource to update. Example: apps/myapp/domainMappings/example.com. */
   projectsId: string;
-  /** Whether a managed certificate should be provided by App Engine. If true, a certificate ID must be manually set in the DomainMapping resource to configure SSL for this domain. If false, a managed certificate will be provisioned and a certificate ID will be automatically populated. Only applicable if ssl_settings.certificate_id is specified in the update mask. */
-  noManagedCertificate?: boolean | undefined;
+  /** Part of `name`. See documentation of `projectsId`. */
+  locationsId: string;
+  /** Required. Standard field mask for the set of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export type CreateAppsAuthorizedCertificatesError =
   | NotFound
@@ -1231,10 +1323,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
-          locationsId: S.String.pipe(T.Label()),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           applicationsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1252,10 +1345,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
+          domainMappingsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
-          domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1271,9 +1365,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
-          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1289,8 +1384,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1306,6 +1402,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           locationsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1325,11 +1422,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(20, __c5, 0)),
           displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          metadata: S.optional(__S(140, __c35, 0)),
+          labels: S.optional(__S(20, __c5, 0)),
           name: S.optional(S.String),
+          metadata: S.optional(__S(140, __c35, 0)),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1339,6 +1436,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           operationsId: S.String.pipe(T.Label()),
         }).pipe(
@@ -1356,8 +1454,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           locationsId: S.String.pipe(T.Label()),
+          projectsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1373,11 +1472,12 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
-          locationsId: S.String.pipe(T.Label()),
-          applicationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          applicationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1393,10 +1493,11 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          applicationsId: S.String.pipe(T.Label()),
-          locationsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           domainMappingsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
           projectsId: S.String.pipe(T.Label()),
+          applicationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1412,9 +1513,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
-          locationsId: S.String.pipe(T.Label()),
           operationsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1430,10 +1532,11 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          appsId: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1462,8 +1565,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1500,9 +1604,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1531,9 +1636,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(124, __c31, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1564,10 +1670,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          appsId: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1586,9 +1693,9 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(124, __c31, 0)),
           operations: S.optional(__S(80, __c20, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(124, __c31, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1598,11 +1705,12 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          projectsId: S.String.pipe(T.Label()),
+          extraLocationTypes: S.optional(__S(124, __c31, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(124, __c31, 0).pipe(T.Query())),
-          projectsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1618,12 +1726,13 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          applicationsId: S.String.pipe(T.Label()),
-          view: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
+          locationsId: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          applicationsId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1639,10 +1748,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
-          applicationsId: S.String.pipe(T.Label()),
-          projectsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          locationsId: S.String.pipe(T.Label()),
+          projectsId: S.String.pipe(T.Label()),
+          applicationsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1659,11 +1769,12 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationsId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           applicationsId: S.String.pipe(T.Label()),
-          projectsId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          projectsId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          locationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1679,12 +1790,13 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           projectsId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          locationsId: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          locationsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1702,9 +1814,10 @@ function __c26(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            authorizedCertificatesId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
+            authorizedCertificatesId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1723,10 +1836,11 @@ function __c27(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
-            appsId: S.String.pipe(T.Label()),
-            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             domainMappingsId: S.String.pipe(T.Label()),
+            appsId: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1745,11 +1859,12 @@ function __c28(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             locationsId: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            applicationsId: S.String.pipe(T.Label()),
             authorizedCertificatesId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            applicationsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1768,12 +1883,13 @@ function __c29(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
-            locationsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
+            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
             domainMappingsId: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             projectsId: S.String.pipe(T.Label()),
-            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
+            locationsId: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1792,6 +1908,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1815,8 +1932,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           publicCertificate: S.optional(S.String),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CertificateRawData" });
     case 1:
@@ -1829,15 +1946,15 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificateRawData: S.optional(__S(128, __c32, 0)),
           displayName: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          managedCertificate: S.optional(__S(129, __c32, 1)),
-          domainNames: S.optional(__S(124, __c31, 0)),
-          visibleDomainMappings: S.optional(__S(124, __c31, 0)),
-          name: S.optional(S.String),
+          certificateRawData: S.optional(__S(128, __c32, 0)),
           domainMappingsCount: S.optional(S.Number),
+          domainNames: S.optional(__S(124, __c31, 0)),
+          name: S.optional(S.String),
+          expireTime: S.optional(S.String),
           id: S.optional(S.String),
+          managedCertificate: S.optional(__S(129, __c32, 1)),
+          visibleDomainMappings: S.optional(__S(124, __c31, 0)),
         }),
       ).annotate({ identifier: "AuthorizedCertificate" });
   }
@@ -1849,9 +1966,10 @@ function __c33(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            appsId: S.String.pipe(T.Label()),
             noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
-            appsId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1868,27 +1986,27 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          isManagedCertificate: S.optional(S.Boolean),
+          certificateId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SslSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           rrdata: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceRecord" });
-    case 1:
-      return S.Array(__S(136, __c34, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          isManagedCertificate: S.optional(S.Boolean),
-          certificateId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SslSettings" });
+      return S.Array(__S(137, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          resourceRecords: S.optional(__S(137, __c34, 1)),
-          sslSettings: S.optional(__S(138, __c34, 2)),
+          sslSettings: S.optional(__S(136, __c34, 0)),
           name: S.optional(S.String),
+          resourceRecords: S.optional(__S(138, __c34, 2)),
         }),
       ).annotate({ identifier: "DomainMapping" });
   }
@@ -1907,18 +2025,18 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(144, __c36, 0)),
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           response: S.optional(__S(140, __c35, 0)),
-          metadata: S.optional(__S(140, __c35, 0)),
-          error: S.optional(__S(145, __c36, 1)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(145, __c36, 1)),
+          metadata: S.optional(__S(140, __c35, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1930,6 +2048,7 @@ function __c37(j: number): any {
         S.Extend(
           __S(130, __c32, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationsId: S.String.pipe(T.Label()),
             projectsId: S.String.pipe(T.Label()),
             locationsId: S.String.pipe(T.Label()),
@@ -1953,11 +2072,12 @@ function __c38(j: number): any {
         S.Extend(
           __S(139, __c34, 3),
           S.Struct({
-            locationsId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             overrideStrategy: S.optional(S.String.pipe(T.Query())),
+            locationsId: S.String.pipe(T.Label()),
+            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
             projectsId: S.String.pipe(T.Label()),
             applicationsId: S.String.pipe(T.Label()),
-            noManagedCertificate: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1974,8 +2094,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appsId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           authorizedCertificatesId: S.String.pipe(T.Label()),
+          appsId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1997,6 +2118,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           appsId: S.String.pipe(T.Label()),
           domainMappingsId: S.String.pipe(T.Label()),
         }).pipe(

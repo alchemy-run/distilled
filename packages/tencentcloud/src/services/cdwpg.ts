@@ -59,7 +59,7 @@ export interface CreateInstanceByApiRequest {
   UserVPCId: string;
   UserSubnetId: string;
   ChargeProperties: ChargeProperties;
-  AdminPassword: string | Redacted.Redacted<string>;
+  AdminPassword: Redacted.Redacted<string>;
   Resources: ResourceSpecNewList;
   ProductVersion?: string | undefined;
   TagItems?: TagList | undefined;
@@ -579,7 +579,7 @@ export interface ModifyUserHbaResponse {
 export interface ResetAccountPasswordRequest {
   InstanceId: string;
   UserName: string;
-  NewPassword: string | Redacted.Redacted<string>;
+  NewPassword: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

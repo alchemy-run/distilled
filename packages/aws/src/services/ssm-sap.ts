@@ -326,11 +326,11 @@ export interface GetDatabaseInput {
 }
 export type DatabaseName = string;
 export type CredentialType = "ADMIN" | (string & {});
-export type SecretId = string | redacted.Redacted<string>;
+export type SecretId = redacted.Redacted<string>;
 export interface ApplicationCredential {
   DatabaseName: string;
   CredentialType: CredentialType;
-  SecretId: string | redacted.Redacted<string>;
+  SecretId: redacted.Redacted<string>;
 }
 export type ApplicationCredentialList = ApplicationCredential[];
 export type DatabaseType = "SYSTEM" | "TENANT" | (string & {});

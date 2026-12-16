@@ -537,6 +537,13 @@ export type CustomDomainStatus = "ACTIVE" | "ERROR" | "PENDING" | "TIMED_OUT";
 
 export type DashboardViewPin = "ACTIVITY" | "OVERVIEW";
 
+/** Why a client stopped a session, as reported by that client. Recorded for analytics only
+and never used for authorization. */
+export type DeviceRunSessionClientStopReason =
+  | "CLIENT_ERROR"
+  | "CLIENT_STARTUP_TIMEOUT"
+  | "USER_STOPPED";
+
 /** Where the virtual device's proxied network traffic exits to the internet. When
 unset, all traffic exits from EAS infrastructure. */
 export type DeviceRunSessionEgress = "LOCAL";
@@ -1103,7 +1110,7 @@ export interface AccountSSOConfigurationData {
     | "RIPPLING"
     | "STUB_IDP";
   readonly clientIdentifier: string;
-  readonly clientSecret: string | Redacted.Redacted<string>;
+  readonly clientSecret: Redacted.Redacted<string>;
   readonly issuer: string;
 }
 
@@ -1148,7 +1155,7 @@ export interface AndroidBuilderEnvironmentInput {
 }
 
 export interface AndroidFcmInput {
-  readonly credential: string | Redacted.Redacted<string>;
+  readonly credential: Redacted.Redacted<string>;
   readonly version: "LEGACY" | "V1";
 }
 
@@ -1185,8 +1192,8 @@ export interface AndroidJobInput {
 export interface AndroidJobKeystoreInput {
   readonly dataBase64: string;
   readonly keyAlias: string;
-  readonly keyPassword?: string | Redacted.Redacted<string> | null | undefined;
-  readonly keystorePassword: string | Redacted.Redacted<string>;
+  readonly keyPassword?: Redacted.Redacted<string> | null | undefined;
+  readonly keystorePassword: Redacted.Redacted<string>;
 }
 
 export interface AndroidJobOverridesInput {
@@ -1221,8 +1228,8 @@ export interface AndroidJobVersionInput {
 export interface AndroidKeystoreInput {
   readonly base64EncodedKeystore: string;
   readonly keyAlias: string;
-  readonly keyPassword?: string | Redacted.Redacted<string> | null | undefined;
-  readonly keystorePassword: string | Redacted.Redacted<string>;
+  readonly keyPassword?: Redacted.Redacted<string> | null | undefined;
+  readonly keystorePassword: Redacted.Redacted<string>;
 }
 
 export interface AndroidSubmissionConfigInput {
@@ -1230,7 +1237,7 @@ export interface AndroidSubmissionConfigInput {
   readonly changelog?: string | null | undefined;
   readonly changesNotSentForReview?: boolean | null | undefined;
   readonly googleServiceAccountKeyId?: string | null | undefined;
-  readonly googleServiceAccountKeyJson?: string | Redacted.Redacted<string> | null | undefined;
+  readonly googleServiceAccountKeyJson?: Redacted.Redacted<string> | null | undefined;
   readonly isVerboseFastlaneEnabled?: boolean | null | undefined;
   readonly releaseStatus?: "COMPLETED" | "DRAFT" | "HALTED" | "IN_PROGRESS" | null | undefined;
   readonly rollout?: number | null | undefined;
@@ -1335,6 +1342,11 @@ export interface AppObserveEngagementInput {
   readonly startTime: string;
 }
 
+export interface AppObserveErrorAttributeFilter {
+  readonly key: string;
+  readonly value: string;
+}
+
 /** Filters for the per-group breakdown. Same release/time/platform filters used across Observe. */
 export interface AppObserveErrorGroupBreakdownInput {
   readonly appBuildNumber?: string | null | undefined;
@@ -1382,6 +1394,7 @@ export interface AppObserveErrorOccurrencesFilter {
   readonly appEasBuildId?: string | null | undefined;
   readonly appUpdateId?: string | null | undefined;
   readonly appVersion?: string | null | undefined;
+  readonly attributeFilters?: ReadonlyArray<AppObserveErrorAttributeFilter> | null | undefined;
   readonly countryCode?: string | null | undefined;
   readonly deviceModel?: string | null | undefined;
   readonly easClientId?: string | null | undefined;
@@ -2013,8 +2026,8 @@ export interface AppleDeviceUpdateInput {
 export interface AppleDistributionCertificateInput {
   readonly appleTeamId?: string | null | undefined;
   readonly certP12: string;
-  readonly certPassword: string | Redacted.Redacted<string>;
-  readonly certPrivateSigningKey?: string | Redacted.Redacted<string> | null | undefined;
+  readonly certPassword: Redacted.Redacted<string>;
+  readonly certPrivateSigningKey?: Redacted.Redacted<string> | null | undefined;
   readonly developerPortalIdentifier?: string | null | undefined;
 }
 
@@ -2431,7 +2444,7 @@ export interface CreateDeviceRunSessionInput {
 export interface CreateEnvironmentSecretInput {
   readonly name: string;
   readonly type?: "FILE_BASE64" | "STRING" | null | undefined;
-  readonly value: string | Redacted.Redacted<string>;
+  readonly value: Redacted.Redacted<string>;
 }
 
 export interface CreateEnvironmentVariableInput {
@@ -2774,7 +2787,7 @@ export interface IosBuilderEnvironmentInput {
 
 export interface IosJobDistributionCertificateInput {
   readonly dataBase64: string;
-  readonly password: string | Redacted.Redacted<string>;
+  readonly password: Redacted.Redacted<string>;
 }
 
 export interface IosJobInput {
@@ -2847,7 +2860,7 @@ export interface IosJobVersionInput {
 }
 
 export interface IosSubmissionConfigInput {
-  readonly appleAppSpecificPassword?: string | Redacted.Redacted<string> | null | undefined;
+  readonly appleAppSpecificPassword?: Redacted.Redacted<string> | null | undefined;
   readonly appleIdUsername?: string | null | undefined;
   readonly ascApiKey?: AscApiKeyInput | null | undefined;
   readonly ascApiKeyId?: string | null | undefined;
@@ -2860,7 +2873,7 @@ export interface IosSubmissionConfigInput {
 export interface LinkLogRocketOrganizationToExpoAccountInput {
   readonly accountId: string;
   readonly client_id: string;
-  readonly client_secret: string | Redacted.Redacted<string>;
+  readonly client_secret: Redacted.Redacted<string>;
   readonly orgName: string;
   readonly orgSlug: string;
   readonly state: string;
@@ -2905,7 +2918,7 @@ export interface PartialManifestAsset {
   readonly contentType: string;
   readonly fileExtension?: string | null | undefined;
   readonly fileSHA256: string;
-  readonly storageKey: string | Redacted.Redacted<string>;
+  readonly storageKey: Redacted.Redacted<string>;
 }
 
 export interface ProjectArchiveSourceInput {
@@ -3131,7 +3144,7 @@ export interface TimelineActivityFilterInput {
 
 export interface TurtleSshConnectionConfigInput {
   readonly reconnecting?: boolean | null | undefined;
-  readonly secret: string | Redacted.Redacted<string>;
+  readonly secret: Redacted.Redacted<string>;
   readonly type: "UPTERM_V1";
 }
 
@@ -3351,7 +3364,7 @@ export interface WebhookFilter {
 
 export interface WebhookInput {
   readonly event: "BUILD" | "SUBMIT";
-  readonly secret: string | Redacted.Redacted<string>;
+  readonly secret: Redacted.Redacted<string>;
   readonly url: string;
 }
 
@@ -3966,7 +3979,7 @@ export interface AccountSSOConfigurationMutation {
   >;
   readonly updateAccountSSOConfigurationClientSecret: FieldWithArgs<
     AccountSSOConfiguration,
-    { readonly clientSecret: string | Redacted.Redacted<string>; readonly id: string }
+    { readonly clientSecret: Redacted.Redacted<string>; readonly id: string }
   >;
 }
 
@@ -4231,10 +4244,7 @@ export interface AndroidAppCredentialsMutation {
   >;
   readonly createFcmV1Credential: FieldWithArgs<
     AndroidAppCredentials,
-    {
-      readonly androidAppCredentialsId: string;
-      readonly credential: string | Redacted.Redacted<string>;
-    }
+    { readonly androidAppCredentialsId: string; readonly credential: Redacted.Redacted<string> }
   >;
   readonly deleteAndroidAppCredentials: FieldWithArgs<
     DeleteAndroidAppCredentialsResult,
@@ -4626,6 +4636,7 @@ export interface AppObserve {
     AppObserveErrorGroups,
     { readonly input: AppObserveErrorGroupsInput }
   >;
+  readonly errorQueryAccess: AppObserveQueryAccess;
   readonly errors: AppObserveErrors;
   readonly errorStats: FieldWithArgs<
     AppObserveErrorStats,
@@ -5210,6 +5221,11 @@ export interface AppObserveOverviewVersionSummary {
   readonly appVersion: string;
   readonly firstSeenAt: string;
   readonly uniqueUserCount: number;
+}
+
+export interface AppObserveQueryAccess {
+  readonly earliestAccessibleTime: string | null;
+  readonly maxLookbackDays: number | null;
 }
 
 export interface AppObserveSession {
@@ -6967,7 +6983,15 @@ export interface DeviceRunSessionMutation {
   >;
   readonly ensureDeviceRunSessionStopped: FieldWithArgs<
     DeviceRunSession,
-    { readonly deviceRunSessionId: string }
+    {
+      readonly deviceRunSessionId: string;
+      readonly reason?:
+        | "CLIENT_ERROR"
+        | "CLIENT_STARTUP_TIMEOUT"
+        | "USER_STOPPED"
+        | null
+        | undefined;
+    }
   >;
   readonly updateDeviceRunSession: FieldWithArgs<
     DeviceRunSession,
@@ -7950,39 +7974,39 @@ export interface MeMutation {
     SecondFactorDeviceConfigurationResult,
     {
       readonly deviceConfiguration: SecondFactorDeviceConfiguration;
-      readonly otp?: string | Redacted.Redacted<string> | null | undefined;
+      readonly otp?: Redacted.Redacted<string> | null | undefined;
     }
   >;
   readonly certifySecondFactorDevice: FieldWithArgs<
     SecondFactorBooleanResult,
-    { readonly otp: string | Redacted.Redacted<string> }
+    { readonly otp: Redacted.Redacted<string> }
   >;
   readonly createAccount: FieldWithArgs<Account, { readonly accountData: AccountDataInput }>;
   readonly deleteSecondFactorDevice: FieldWithArgs<
     SecondFactorBooleanResult,
     {
       readonly userSecondFactorDeviceId: string;
-      readonly otp?: string | Redacted.Redacted<string> | null | undefined;
+      readonly otp?: Redacted.Redacted<string> | null | undefined;
     }
   >;
   readonly deleteSnack: FieldWithArgs<Snack, { readonly snackId: string }>;
   readonly disableSecondFactorAuthentication: FieldWithArgs<
     SecondFactorBooleanResult,
-    { readonly otp?: string | Redacted.Redacted<string> | null | undefined },
+    { readonly otp?: Redacted.Redacted<string> | null | undefined },
     false
   >;
   readonly initiateSecondFactorAuthentication: FieldWithArgs<
     SecondFactorInitiationResult,
     {
       readonly deviceConfigurations: ReadonlyArray<SecondFactorDeviceConfiguration>;
-      readonly recaptchaResponseToken?: string | Redacted.Redacted<string> | null | undefined;
+      readonly recaptchaResponseToken?: Redacted.Redacted<string> | null | undefined;
     }
   >;
   readonly leaveAccount: FieldWithArgs<LeaveAccountResult, { readonly accountId: string }>;
   readonly purgeUnfinishedSecondFactorAuthentication: SecondFactorBooleanResult;
   readonly regenerateSecondFactorBackupCodes: FieldWithArgs<
     SecondFactorRegenerateBackupCodesResult,
-    { readonly otp?: string | Redacted.Redacted<string> | null | undefined },
+    { readonly otp?: Redacted.Redacted<string> | null | undefined },
     false
   >;
   readonly scheduleAccountDeletion: FieldWithArgs<
@@ -9412,7 +9436,7 @@ export interface UserInvitationMutation {
   >;
   readonly acceptUserInvitationByTokenAsViewer: FieldWithArgs<
     AcceptUserInvitationResult,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
   readonly createUserInvitationForAccount: FieldWithArgs<
     UserInvitation,
@@ -9430,7 +9454,7 @@ export interface UserInvitationMutation {
   >;
   readonly deleteUserInvitationByToken: FieldWithArgs<
     RescindUserInvitationResult,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
   readonly resendUserInvitation: FieldWithArgs<UserInvitation, { readonly id: string }>;
   readonly updateUserInvitationPermissions: FieldWithArgs<
@@ -9460,7 +9484,7 @@ export interface UserInvitationPublicData {
 export interface UserInvitationPublicDataQuery {
   readonly byToken: FieldWithArgs<
     UserInvitationPublicData,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
 }
 
@@ -11485,6 +11509,12 @@ export const AppObserveOverviewVersionSummary: TypeMeta = {
   name: "AppObserveOverviewVersionSummary",
   get fields() {
     return AppObserveOverviewVersionSummaryFields;
+  },
+};
+export const AppObserveQueryAccess: TypeMeta = {
+  name: "AppObserveQueryAccess",
+  get fields() {
+    return AppObserveQueryAccessFields;
   },
 };
 export const AppObserveSession: TypeMeta = {
@@ -15989,6 +16019,7 @@ const AppObserveFields: TypeMeta["fields"] = {
   errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
     input: "AppObserveErrorGroupsInput!",
   }),
+  errorQueryAccess: objectField("errorQueryAccess", AppObserveQueryAccess),
   errors: objectField("errors", AppObserveErrors),
   errorStats: objectField("errorStats", AppObserveErrorStats, {
     input: "AppObserveErrorStatsInput!",
@@ -16582,6 +16613,11 @@ const AppObserveOverviewVersionSummaryFields: TypeMeta["fields"] = {
   appVersion: scalarField("appVersion"),
   firstSeenAt: scalarField("firstSeenAt"),
   uniqueUserCount: scalarField("uniqueUserCount"),
+};
+
+const AppObserveQueryAccessFields: TypeMeta["fields"] = {
+  earliestAccessibleTime: scalarField("earliestAccessibleTime"),
+  maxLookbackDays: scalarField("maxLookbackDays"),
 };
 
 const AppObserveSessionFields: TypeMeta["fields"] = {
@@ -18154,6 +18190,7 @@ const DeviceRunSessionMutationFields: TypeMeta["fields"] = {
   }),
   ensureDeviceRunSessionStopped: objectField("ensureDeviceRunSessionStopped", DeviceRunSession, {
     deviceRunSessionId: "ID!",
+    reason: "DeviceRunSessionClientStopReason",
   }),
   updateDeviceRunSession: objectField("updateDeviceRunSession", DeviceRunSession, {
     deviceRunSessionId: "ID!",
@@ -19678,7 +19715,7 @@ const StatuspageIncidentUpdateFields: TypeMeta["fields"] = {
 const StatuspageServiceFields: TypeMeta["fields"] = {
   description: scalarField("description"),
   id: scalarField("id"),
-  incidents: listField("incidents", StatuspageIncident),
+  incidents: listField("incidents", StatuspageIncident, { activeOnly: "Boolean!" }),
   name: scalarField("name"),
   status: scalarField("status"),
 };

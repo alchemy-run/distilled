@@ -735,7 +735,7 @@ export interface CacheActiveDirectorySettingsCredentials {
   /** Username of the Active Directory domain administrator. This value is stored encrypted and not returned on response. */
   username: string;
   /** Plain text password of the Active Directory domain administrator. This value is stored encrypted and not returned on response. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Active Directory settings used to join a cache to a domain. */
 export interface CacheActiveDirectorySettings {
@@ -763,7 +763,7 @@ export interface CacheUsernameDownloadSettingsCredentials {
   /** The Bind Distinguished Name identity to be used in the secure LDAP connection. This value is stored encrypted and not returned on response. */
   bindDn?: string | undefined;
   /** The Bind password to be used in the secure LDAP connection. This value is stored encrypted and not returned on response. */
-  bindPassword?: string | Redacted.Redacted<string> | undefined;
+  bindPassword?: Redacted.Redacted<string> | undefined;
 }
 /** Settings for Extended Groups username and group download. */
 export interface CacheUsernameDownloadSettings {
@@ -806,7 +806,7 @@ export interface PrimingJobInput {
   /** The priming job name. */
   primingJobName: string;
   /** The URL for the priming manifest file to download. This file must be readable from the HPC Cache. When the file is in Azure blob storage the URL should include a Shared Access Signature (SAS) granting read permissions on the blob. */
-  primingManifestUrl: string | Redacted.Redacted<string>;
+  primingManifestUrl: Redacted.Redacted<string>;
 }
 /** Specifies the priming jobs defined in the cache. */
 export type CachePropertiesInputPrimingJobsList = Array<PrimingJobInput>;
@@ -956,7 +956,7 @@ export interface PrimingJob {
   /** The priming job name. */
   primingJobName: string;
   /** The URL for the priming manifest file to download. This file must be readable from the HPC Cache. When the file is in Azure blob storage the URL should include a Shared Access Signature (SAS) granting read permissions on the blob. */
-  primingManifestUrl: string | Redacted.Redacted<string>;
+  primingManifestUrl: Redacted.Redacted<string>;
   /** The unique identifier of the priming job. */
   primingJobId?: string | undefined;
   /** The state of the priming operation. */
@@ -2617,7 +2617,7 @@ export interface StartCachPrimingJobRequest {
   /** The priming job name. */
   primingJobName: string;
   /** The URL for the priming manifest file to download. This file must be readable from the HPC Cache. When the file is in Azure blob storage the URL should include a Shared Access Signature (SAS) granting read permissions on the blob. */
-  primingManifestUrl: string | Redacted.Redacted<string>;
+  primingManifestUrl: Redacted.Redacted<string>;
 }
 export interface StartCachPrimingJobResponse {
   /** A link to the status monitor */

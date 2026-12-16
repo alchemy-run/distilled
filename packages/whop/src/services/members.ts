@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateMemberRequest {
@@ -113,6 +125,21 @@ export interface UserEarningsAmount {
   /** All-time gross income in USD. */
   lifetime: string;
 }
+/** What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it. */
+export type MemberExternalResourceType = "chat";
+export interface MemberExternalResource {
+  /** The external account the resource is linked through, prefixed `sacc_`. */
+  external_account_id: string;
+  /** The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. */
+  external_id: string;
+  /** The teammate whose external account the resource is linked through. Replies to the customer post in Slack as them. */
+  linked_by_user_id: string | null;
+  /** The resource's name when it was linked, such as the Slack channel's name without the `#`. */
+  name: string | null;
+  /** What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it. */
+  type: MemberExternalResourceType;
+}
+export type MemberExternalResourcesList = Array<MemberExternalResource>;
 /** Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program. */
 export type UserBadgeType = "whop_team" | "verified_partner";
 export interface UserBadge {
@@ -151,6 +178,25 @@ export interface MemberLastActivityMessage {
   /** Always `message`. */
   type: MemberLastActivityMessageType;
 }
+/** The event. */
+export type MemberLastActivityEventEventName =
+  | "payment.completed"
+  | "payment.disputed"
+  | "payment.resolution.created"
+  | "pixel.checkout_started"
+  | "pixel.custom";
+/** Always `event`. */
+export type MemberLastActivityEventType = "event";
+export interface MemberLastActivityEvent {
+  /** The event. */
+  event_name: MemberLastActivityEventEventName;
+  /** The event ID. */
+  id: string;
+  /** Always `event`. */
+  type: MemberLastActivityEventType;
+}
+/** What happened at the member's `last_activity_at`. `type` says which kind it is. */
+export type MemberLastActivity = MemberLastActivityMessage | MemberLastActivityEvent;
 /** The member's latest lifecycle state on the account, derived from their memberships, such as `paid_subscriber`, `canceling`, or `churned`. `null` until it is first computed. */
 export type MemberMostRecentAction =
   | "canceling"
@@ -213,14 +259,15 @@ export interface Member {
   earnings_usd: UserEarningsAmount | null;
   /** The user's email address. `null` without `member:email:read` on the account, when the buyer is another business, or when the user has no assigned email. */
   email: string | null;
+  external_resources: MemberExternalResourcesList | null;
   /** Member ID, prefixed `mber_`. */
   id: string;
   /** When the member first joined the account, as an ISO 8601 timestamp. */
   joined_at: string;
   /** When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have. */
   last_accessed_at: string | null;
-  /** What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`. */
-  last_activity: MemberLastActivityMessage | null;
+  /** What happened at `last_activity_at`: a message in the member's support chat, or an event such as a successful payment. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`. */
+  last_activity: MemberLastActivity | null;
   /** When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat. */
   last_activity_at: string | null;
   /** Your own key-value data stored on this member. `null` when none is set. */
@@ -437,11 +484,24 @@ export interface UnsubscribeMemberRequest {
   /** The member to unsubscribe, prefixed `mber_`. */
   id: string;
   /** The token from the member's unsubscribe link. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
 export interface UnsubscribeMemberResponse {}
+/** `chat` is a Slack channel. */
+export type UpdateMemberRequestExternalResourcesItemType = "chat";
+export interface UpdateMemberRequestExternalResourcesItem {
+  /** Your own external account to link the resource through, prefixed `sacc_`. */
+  external_account_id: string;
+  /** The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. */
+  external_id: string;
+  /** `chat` is a Slack channel. */
+  type: UpdateMemberRequestExternalResourcesItemType | (string & {});
+}
+/** What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`. */
+export type UpdateMemberRequestExternalResourcesList =
+  Array<UpdateMemberRequestExternalResourcesItem>;
 /** Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`. */
 export type UpdateMemberRequestMetadataMap = { [key: string]: unknown | null | undefined };
 /** `unsubscribed` to opt out of the account's marketing, `null` to opt back in. Only the member can set it, with `user:notifications:update`. */
@@ -449,6 +509,8 @@ export type UpdateMemberRequestUnsubscribeStatus = "unsubscribed";
 export interface UpdateMemberRequest {
   /** Member ID (`mber_` tag). */
   id: string;
+  /** What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`. */
+  external_resources?: UpdateMemberRequestExternalResourcesList | undefined;
   /** Your own key-value data on this member. Up to 50 keys of at most 100 characters. Values are strings of at most 500 characters, numbers, `true`, `false`, or `null`. At most 200 KB. Replaces existing metadata, and `null` clears it. Requires `member:manage`. */
   metadata?: UpdateMemberRequestMetadataMap | null | undefined;
   /** The name invoices show for this member, in place of the user's own. `null` clears it. Requires `member:manage`. */
@@ -476,7 +538,7 @@ export const createMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<CreateMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  output: __S(53, __c6, 5) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -494,7 +556,7 @@ export const createMemberNote: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<CreateMemberNoteRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<MemberNote>,
+  output: __S(65, __c8, 1) as any as S.Schema<MemberNote>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -530,7 +592,7 @@ export const getMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  output: __S(53, __c6, 5) as any as S.Schema<Member>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -655,8 +717,8 @@ export const updateMember: API.OperationMethod<
   UpdateMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c3, 1) as any as S.Schema<UpdateMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  input: __S(27, __c3, 3) as any as S.Schema<UpdateMemberRequest>,
+  output: __S(53, __c6, 5) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -719,7 +781,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members", code: 200 })),
       ).annotate({ identifier: "ListMembersRequest" });
     case 3:
-      return S.Array(__S(52, __c6, 4));
+      return S.Array(__S(53, __c6, 5));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -748,12 +810,23 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.suspend(() =>
+        S.Struct({
+          external_account_id: S.String,
+          external_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UpdateMemberRequestExternalResourcesItem" });
     case 1:
+      return S.Array(__S(24, __c3, 0));
+    case 2:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          metadata: S.optional(S.NullOr(__S(24, __c3, 0))),
+          external_resources: S.optional(__S(25, __c3, 1)),
+          metadata: S.optional(S.NullOr(__S(26, __c3, 2))),
           name: S.optional(S.NullOr(S.String)),
           unsubscribe_status: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/members/{id}", code: 200 })),
@@ -791,16 +864,6 @@ function __c5(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "UserProfilePicture" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          badges: __S(41, __c5, 1),
-          id: S.String,
-          name: S.NullOr(S.String),
-          profile_picture: __S(42, __c5, 2),
-          username: S.String,
-        }),
-      ).annotate({ identifier: "UserSummary" });
   }
 }
 function __c6(j: number): any {
@@ -817,15 +880,16 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(43, __c5, 3)),
-          channel_id: S.String,
-          created_at: S.String,
-          id: S.String,
-          plain_content: S.NullOr(S.String),
+          external_account_id: S.String,
+          external_id: S.String,
+          linked_by_user_id: S.NullOr(S.String),
+          name: S.NullOr(S.String),
           type: S.String,
         }),
-      ).annotate({ identifier: "MemberLastActivityMessage" });
+      ).annotate({ identifier: "MemberExternalResource" });
     case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -834,7 +898,7 @@ function __c6(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           badges: __S(41, __c5, 1),
@@ -847,7 +911,7 @@ function __c6(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "MemberUser" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           access_level: S.String,
@@ -857,10 +921,11 @@ function __c6(j: number): any {
           display_name: S.String,
           earnings_usd: S.NullOr(__S(48, __c6, 0)),
           email: S.NullOr(S.String),
+          external_resources: S.NullOr(__S(50, __c6, 2)),
           id: S.String,
           joined_at: S.String,
           last_accessed_at: S.NullOr(S.String),
-          last_activity: S.NullOr(__S(49, __c6, 1)),
+          last_activity: S.NullOr(S.Unknown),
           last_activity_at: S.NullOr(S.String),
           metadata: S.NullOr(S.Unknown),
           most_recent_action: S.NullOr(S.String),
@@ -870,8 +935,8 @@ function __c6(j: number): any {
           status: S.String,
           token_balance: S.Number,
           unsubscribe_status: S.NullOr(S.String),
-          usd_total_spent: __S(50, __c6, 2),
-          user: S.NullOr(__S(51, __c6, 3)),
+          usd_total_spent: __S(51, __c6, 3),
+          user: S.NullOr(__S(52, __c6, 4)),
         }),
       ).annotate({ identifier: "Member" });
   }
@@ -895,7 +960,17 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(43, __c5, 3)),
+          badges: __S(41, __c5, 1),
+          id: S.String,
+          name: S.NullOr(S.String),
+          profile_picture: __S(42, __c5, 2),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserSummary" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.NullOr(__S(64, __c8, 0)),
           content: S.String,
           created_at: S.String,
           id: S.String,
@@ -995,7 +1070,7 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members/{member_id}/notes", code: 200 })),
       ).annotate({ identifier: "ListMemberNotesRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(65, __c8, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({

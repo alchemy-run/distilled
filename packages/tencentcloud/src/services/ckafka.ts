@@ -215,7 +215,7 @@ export interface DtsConnectParam {
   Port: number;
   GroupId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   Topic: string;
   IsUpdate?: boolean | undefined;
@@ -223,7 +223,7 @@ export interface DtsConnectParam {
 export interface MongoDBConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   SelfBuilt: boolean;
   ServiceVip?: string | undefined;
@@ -233,7 +233,7 @@ export interface MongoDBConnectParam {
 export interface EsConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   SelfBuilt: boolean;
   ServiceVip?: string | undefined;
@@ -247,7 +247,7 @@ export interface EsConnectParam {
 export interface ClickHouseConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   SelfBuilt: boolean;
   ServiceVip?: string | undefined;
@@ -257,7 +257,7 @@ export interface ClickHouseConnectParam {
 export interface MySQLConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
@@ -268,7 +268,7 @@ export interface MySQLConnectParam {
 export interface PostgreSQLConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
@@ -279,7 +279,7 @@ export interface PostgreSQLConnectParam {
 export interface MariaDBConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
@@ -289,7 +289,7 @@ export type SQLServerConnectParam = MariaDBConnectParam;
 export interface DorisConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
@@ -314,7 +314,7 @@ export interface KafkaConnectParam {
 export interface MqttConnectParam {
   Port: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Resource: string;
   ServiceVip: string;
   UniqVpcId: string;
@@ -427,7 +427,7 @@ export interface MongoDBParam {
   Ip?: string | undefined;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ListeningEvent?: string | undefined;
   ReadPreference?: string | undefined;
   Pipeline?: string | undefined;
@@ -466,7 +466,7 @@ export interface EsParam {
   Resource: string;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SelfBuilt?: boolean | undefined;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
@@ -500,7 +500,7 @@ export interface DtsParam {
   Topic?: string | undefined;
   GroupId?: string | undefined;
   GroupUser?: string | undefined;
-  GroupPassword?: string | Redacted.Redacted<string> | undefined;
+  GroupPassword?: Redacted.Redacted<string> | undefined;
   TranSql?: boolean | undefined;
 }
 export interface ClickHouseSchema {
@@ -519,7 +519,7 @@ export interface ClickHouseParam {
   Ip?: string | undefined;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   SelfBuilt?: boolean | undefined;
@@ -642,7 +642,7 @@ export interface MqttParam {
   Ip?: string | undefined;
   Port?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Qos?: number | undefined;
   MaxTasks?: number | undefined;
   ServiceVip?: string | undefined;
@@ -1089,7 +1089,7 @@ export interface CreateTopicIpWhiteListResponse {
 export interface CreateUserRequest {
   InstanceId: string;
   Name: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1412,7 +1412,7 @@ export interface CtsdbConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Resource?: string | undefined;
 }
 export interface IcebergDatabaseInfo {
@@ -1688,7 +1688,7 @@ export interface DescribeDatahubTopicResp {
   RetentionMs?: number | undefined;
   Note?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Status?: number | undefined;
   Address?: string | undefined;
 }
@@ -2592,7 +2592,7 @@ export interface DtsModifyConnectParam {
   Port?: number | undefined;
   GroupId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   IsUpdate?: boolean | undefined;
   Topic?: string | undefined;
 }
@@ -2602,7 +2602,7 @@ export interface MongoDBModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SelfBuilt?: boolean | undefined;
   IsUpdate?: boolean | undefined;
 }
@@ -2612,7 +2612,7 @@ export interface EsModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SelfBuilt?: boolean | undefined;
   IsUpdate?: boolean | undefined;
   EsType?: string | undefined;
@@ -2627,7 +2627,7 @@ export interface MySQLModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   IsUpdate?: boolean | undefined;
   ClusterId?: string | undefined;
   SelfBuilt?: boolean | undefined;
@@ -2638,7 +2638,7 @@ export interface PostgreSQLModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ClusterId?: string | undefined;
   IsUpdate?: boolean | undefined;
   SelfBuilt?: boolean | undefined;
@@ -2649,7 +2649,7 @@ export interface MariaDBModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   IsUpdate?: boolean | undefined;
 }
 export type SQLServerModifyConnectParam = MariaDBModifyConnectParam;
@@ -2660,7 +2660,7 @@ export interface DorisModifyConnectParam {
   ServiceVip?: string | undefined;
   UniqVpcId?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   IsUpdate?: boolean | undefined;
   SelfBuilt?: boolean | undefined;
   BePort?: number | undefined;
@@ -2773,8 +2773,8 @@ export interface ModifyInstancePreResponse {
 export interface ModifyPasswordRequest {
   InstanceId: string;
   Name: string;
-  Password: string | Redacted.Redacted<string>;
-  PasswordNew: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
+  PasswordNew: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

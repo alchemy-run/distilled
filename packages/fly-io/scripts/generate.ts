@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn Smithy JSON models in .generated-specs into Effect SDKs.
  *
@@ -11,6 +10,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * compiles the already-patched Smithy models. The GraphQL Query SDK
  * (src/graphql.ts) comes from scripts/generate-graphql.ts, which runs first.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -62,8 +63,6 @@ const restSpec = (opts: {
   errorType: string;
   sourceNote: string;
   pagination?: boolean;
-  /** Surface sensitive strings as `string | Redacted`. */
-  sensitiveTs?: boolean;
   /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
   unionStyle?: SdkSpec["unionStyle"];
 }): SdkSpec => ({
@@ -82,16 +81,6 @@ const restSpec = (opts: {
   memberTraitPipes: {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
-  ...(opts.sensitiveTs
-    ? {
-        memberTsType: (m: { traits?: Record<string, unknown>; nullable?: boolean }) => {
-          if (opts.sensitiveTs && "smithy.api#sensitive" in (m.traits ?? {})) {
-            return `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`;
-          }
-          return undefined;
-        },
-      }
-    : {}),
   errors: {
     override: ({ name }) => (CORE_ERROR_CLASSES.includes(name) ? [] : undefined),
   },
@@ -147,7 +136,6 @@ const machinesSpec = restSpec({
   contextType: "FlyIoOpContext",
   errorType: "FlyIoOpError",
   sourceNote: ".generated-specs",
-  sensitiveTs: true,
 });
 
 runGeneratorCli({
@@ -165,7 +153,6 @@ runGeneratorCli({
         errorType: "SpritesOpError",
         sourceNote: ".generated-specs (sprites OpenAPI)",
         pagination: true,
-        sensitiveTs: true,
         unionStyle: "untagged",
       });
     }
@@ -175,7 +162,6 @@ runGeneratorCli({
         contextType: "FlyIoOpContext",
         errorType: "FlyIoOpError",
         sourceNote: ".generated-specs (mpg UI-EX OpenAPI)",
-        sensitiveTs: true,
       });
     }
     return machinesSpec;

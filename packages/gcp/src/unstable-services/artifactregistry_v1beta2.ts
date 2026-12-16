@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type RepositoryFormatEnum =
   | "FORMAT_UNSPECIFIED"
@@ -107,30 +139,32 @@ export interface MavenRepositoryConfig {
 }
 /** A Repository for storing artifacts with a specific format. */
 export interface Repository {
-  /** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. This value may not be changed after the Repository has been created. */
-  kmsKeyName?: string | undefined;
-  /** The user-provided description of the repository. */
-  description?: string | undefined;
-  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
-  name?: string | undefined;
-  /** Output only. Whether or not this repository satisfies PZS. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The time when the repository was last updated. */
-  updateTime?: string | undefined;
-  /** Output only. Whether or not this repository satisfies PZI. */
-  satisfiesPzi?: boolean | undefined;
   /** Optional. The format of packages that are stored in the repository. */
   format?: RepositoryFormatEnum | (string & {}) | undefined;
+  /** Output only. Whether or not this repository satisfies PZS. */
+  satisfiesPzs?: boolean | undefined;
+  /** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. This value may not be changed after the Repository has been created. */
+  kmsKeyName?: string | undefined;
   /** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. */
   labels?: StringMap | undefined;
+  /** The user-provided description of the repository. */
+  description?: string | undefined;
   /** Output only. The time when the repository was created. */
   createTime?: string | undefined;
-  /** Maven repository config contains repository level configuration for the repositories of maven type. */
-  mavenConfig?: MavenRepositoryConfig | undefined;
   /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
   sizeBytes?: string | undefined;
+  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
+  name?: string | undefined;
+  /** Output only. Whether or not this repository satisfies PZI. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The time when the repository was last updated. */
+  updateTime?: string | undefined;
+  /** Maven repository config contains repository level configuration for the repositories of maven type. */
+  mavenConfig?: MavenRepositoryConfig | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource where the repository will be created. */
   parent: string;
   /** Required. The repository id to use for this repository. */
@@ -151,55 +185,69 @@ export interface Status {
 export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** Tags point to a version and represent an alternative name that can be used to access the version. */
 export interface Tag {
-  /** The name of the version the tag refers to, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/sha256:5243811` If the package or version ID parts contain slashes, the slashes are escaped. */
-  version?: string | undefined;
   /** The name of the tag, for example: "projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/tags/tag1". If the package part contains slashes, the slashes are escaped. The tag part can only have characters in [a-zA-Z0-9\-._~:@], anything else must be URL encoded. */
   name?: string | undefined;
+  /** The name of the version the tag refers to, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/sha256:5243811` If the package or version ID parts contain slashes, the slashes are escaped. */
+  version?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesPackagesTagsRequest extends Tag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The tag id to use for this repository. */
   tagId?: string | undefined;
   /** The name of the parent resource where the tag will be created. */
   parent: string;
 }
 export interface DeleteProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the repository to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the package to delete. */
   name: string;
 }
 export interface DeleteProjectsLocationsRepositoriesPackagesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the tag to delete. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsRepositoriesPackagesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** By default, a version that is tagged may not be deleted. If force=true, the version and any tags pointing to the version are deleted. */
   force?: boolean | undefined;
   /** The name of the version to delete. */
   name: string;
 }
 export interface DownloadProjectsLocationsRepositoriesFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the file to download. */
   name: string;
 }
 /** The response to download a file. */
 export interface DownloadFileResponse {}
 export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
@@ -208,14 +256,14 @@ export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
 export type StringList = Array<string>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -237,6 +285,8 @@ export interface Policy {
   etag?: string | undefined;
 }
 export interface GetProjectSettingsProjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the projectSettings resource. */
   name: string;
 }
@@ -249,84 +299,96 @@ export type ProjectSettingsLegacyRedirectionStateEnum =
   | "REDIRECTION_FROM_GCR_IO_PARTIAL_AND_COPYING";
 /** The Artifact Registry settings that apply to a Project. */
 export interface ProjectSettings {
-  /** The redirection state of the legacy repositories in this project. */
-  legacyRedirectionState?: ProjectSettingsLegacyRedirectionStateEnum | (string & {}) | undefined;
   /** The percentage of pull traffic to redirect from GCR to AR when using partial redirection. */
   pullPercent?: number | undefined;
+  /** The redirection state of the legacy repositories in this project. */
+  legacyRedirectionState?: ProjectSettingsLegacyRedirectionStateEnum | (string & {}) | undefined;
   /** The name of the project's settings. Always of the form: projects/{project-id}/projectSettings In update request: never set In response: always set */
   name?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the repository to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsRepositoriesFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the file to retrieve. */
   name: string;
 }
 export type HashTypeEnum = "HASH_TYPE_UNSPECIFIED" | "SHA256" | "MD5" | "DIRSUM_SHA256";
 /** A hash of file content. */
 export interface Hash {
-  /** The algorithm used to compute the hash value. */
-  type?: HashTypeEnum | undefined;
   /** The hash value. */
   value?: string | undefined;
+  /** The algorithm used to compute the hash value. */
+  type?: HashTypeEnum | undefined;
 }
 export type HashList = Array<Hash>;
 /** Files store content that is potentially associated with Packages or Versions. */
 export interface GoogleDevtoolsArtifactregistryV1beta2File {
-  /** The name of the Package or Version that owns this file, if any. */
-  owner?: string | undefined;
-  /** The hashes of the file content. */
-  hashes?: HashList | undefined;
   /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
   name?: string | undefined;
   /** Output only. The time when the File was created. */
   createTime?: string | undefined;
-  /** The size of the File in bytes. */
-  sizeBytes?: string | undefined;
+  /** The name of the Package or Version that owns this file, if any. */
+  owner?: string | undefined;
   /** Output only. The time when the File was last updated. */
   updateTime?: string | undefined;
+  /** The hashes of the file content. */
+  hashes?: HashList | undefined;
+  /** The size of the File in bytes. */
+  sizeBytes?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the package to retrieve. */
   name: string;
 }
 /** Packages are named collections of versions. */
 export interface Package {
-  /** Optional. Client specified annotations. */
-  annotations?: StringMap | undefined;
-  /** The name of the package, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. If the package ID part contains slashes, the slashes are escaped. */
-  name?: string | undefined;
   /** The time when the package was created. */
   createTime?: string | undefined;
-  /** The display name of the package. */
-  displayName?: string | undefined;
+  /** The name of the package, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. If the package ID part contains slashes, the slashes are escaped. */
+  name?: string | undefined;
   /** The time when the package was last updated. This includes publishing a new version of the package. */
   updateTime?: string | undefined;
+  /** Optional. Client specified annotations. */
+  annotations?: StringMap | undefined;
+  /** The display name of the package. */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesPackagesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the tag to retrieve. */
   name: string;
 }
@@ -335,6 +397,8 @@ export type GetProjectsLocationsRepositoriesPackagesVersionsViewEnum =
   | "BASIC"
   | "FULL";
 export interface GetProjectsLocationsRepositoriesPackagesVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The view that should be returned in the response. */
   view?: GetProjectsLocationsRepositoriesPackagesVersionsViewEnum | (string & {}) | undefined;
   /** The name of the version to retrieve. */
@@ -343,25 +407,25 @@ export interface GetProjectsLocationsRepositoriesPackagesVersionsRequest {
 export type TagList = Array<Tag>;
 /** The body of a version resource. A version resource represents a collection of components, such as files and other data. This may correspond to a version in many package management schemes. */
 export interface Version {
-  /** Output only. Repository-specific Metadata stored against this version. The fields returned are defined by the underlying repository-specific resource. Currently, the resources could be: DockerImage MavenArtifact */
-  metadata?: DocumentMap | undefined;
-  /** The time when the version was created. */
-  createTime?: string | undefined;
   /** The time when the version was last updated. */
   updateTime?: string | undefined;
-  /** Optional. Description of the version, as specified in its metadata. */
-  description?: string | undefined;
   /** The name of the version, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/art1`. If the package or version ID parts contain slashes, the slashes are escaped. */
   name?: string | undefined;
   /** Output only. A list of related tags. Will contain up to 100 tags that reference this version. */
   relatedTags?: TagList | undefined;
+  /** The time when the version was created. */
+  createTime?: string | undefined;
+  /** Optional. Description of the version, as specified in its metadata. */
+  description?: string | undefined;
+  /** Output only. Repository-specific Metadata stored against this version. The fields returned are defined by the underlying repository-specific resource. Currently, the resources could be: DockerImage MavenArtifact */
+  metadata?: DocumentMap | undefined;
 }
 /** Google Cloud Storage location where the artifacts currently reside. */
 export interface ImportAptArtifactsGcsSource {
-  /** Cloud Storage paths URI (e.g., gs://my_bucket//my_object). */
-  uris?: StringList | undefined;
   /** Supports URI wildcards for matching multiple objects from a single URI. */
   useWildcards?: boolean | undefined;
+  /** Cloud Storage paths URI (e.g., gs://my_bucket//my_object). */
+  uris?: StringList | undefined;
 }
 /** The request to import new apt artifacts. */
 export interface ImportAptArtifactsRequest {
@@ -369,15 +433,17 @@ export interface ImportAptArtifactsRequest {
   gcsSource?: ImportAptArtifactsGcsSource | undefined;
 }
 export interface ImportProjectsLocationsRepositoriesAptArtifactsRequest extends ImportAptArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the parent resource where the artifacts will be imported. */
   parent: string;
 }
 /** Google Cloud Storage location where the artifacts currently reside. */
 export interface ImportYumArtifactsGcsSource {
-  /** Supports URI wildcards for matching multiple objects from a single URI. */
-  useWildcards?: boolean | undefined;
   /** Cloud Storage paths URI (e.g., gs://my_bucket//my_object). */
   uris?: StringList | undefined;
+  /** Supports URI wildcards for matching multiple objects from a single URI. */
+  useWildcards?: boolean | undefined;
 }
 /** The request to import new yum artifacts. */
 export interface ImportYumArtifactsRequest {
@@ -385,138 +451,158 @@ export interface ImportYumArtifactsRequest {
   gcsSource?: ImportYumArtifactsGcsSource | undefined;
 }
 export interface ImportProjectsLocationsRepositoriesYumArtifactsRequest extends ImportYumArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the parent resource where the artifacts will be imported. */
   parent: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
   /** Required. The name of the parent resource whose repositories will be listed. */
   parent: string;
   /** Optional. The field to order the results by. */
   orderBy?: string | undefined;
   /** The maximum number of repositories to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
 }
 export type RepositoryList = Array<Repository>;
 /** The response from listing repositories. */
 export interface ListRepositoriesResponse {
-  /** The repositories returned. */
-  repositories?: RepositoryList | undefined;
   /** The token to retrieve the next page of repositories, or empty if there are no more repositories to return. */
   nextPageToken?: string | undefined;
+  /** The repositories returned. */
+  repositories?: RepositoryList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The maximum number of files to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
   /** Required. The name of the repository whose files will be listed. For example: "projects/p1/locations/us-central1/repositories/repo1 */
   parent: string;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
   /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `owner` * `annotations` Examples of using a filter: To filter the results of your request to files with the name `my_file.txt` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file.txt"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file*"` To filter the results of your request to files owned by the version `1.0` in package `pkg1`, append the following filter expression to your request: * `owner="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` To filter the results of your request to files with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request: * `"annotations.external_link:external_link_value"` To filter just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to files with the annotation key-value pair [`external.link`:`https://example.com/my-file`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-file`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
   filter?: string | undefined;
-  /** The maximum number of files to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
 }
 export type GoogleDevtoolsArtifactregistryV1beta2FileList =
   Array<GoogleDevtoolsArtifactregistryV1beta2File>;
 /** The response from listing files. */
 export interface ListFilesResponse {
-  /** The token to retrieve the next page of files, or empty if there are no more files to return. */
-  nextPageToken?: string | undefined;
   /** The files returned. */
   files?: GoogleDevtoolsArtifactregistryV1beta2FileList | undefined;
+  /** The token to retrieve the next page of files, or empty if there are no more files to return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRepositoriesPackagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The field to order the results by. */
   orderBy?: string | undefined;
-  /** The maximum number of packages to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
   /** Required. The name of the parent resource whose packages will be listed. */
   parent: string;
+  /** The maximum number of packages to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
 }
 export type PackageList = Array<Package>;
 /** The response from listing packages. */
 export interface ListPackagesResponse {
-  /** The packages returned. */
-  packages?: PackageList | undefined;
   /** The token to retrieve the next page of packages, or empty if there are no more packages to return. */
   nextPageToken?: string | undefined;
+  /** The packages returned. */
+  packages?: PackageList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesPackagesTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of tags to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
-  /** The name of the parent package whose tags will be listed. For example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. */
-  parent: string;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `version` Examples of using a filter: To filter the results of your request to tags with the name `my-tag` in package `my-package` in repository `my-repo` in project "`y-project` in the us-central region, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag*"` To filter the results of your request to tags applied to the version `1.0` in package `my-package`, append the following filter expression to your request: * `version="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` */
   filter?: string | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
+  /** The name of the parent package whose tags will be listed. For example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. */
+  parent: string;
 }
 /** The response from listing tags. */
 export interface ListTagsResponse {
-  /** The token to retrieve the next page of tags, or empty if there are no more tags to return. */
-  nextPageToken?: string | undefined;
   /** The tags returned. */
   tags?: TagList | undefined;
+  /** The token to retrieve the next page of tags, or empty if there are no more tags to return. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsLocationsRepositoriesPackagesVersionsViewEnum =
   | "VERSION_VIEW_UNSPECIFIED"
   | "BASIC"
   | "FULL";
 export interface ListProjectsLocationsRepositoriesPackagesVersionsRequest {
-  /** The maximum number of versions to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
-  /** The view that should be returned in the response. */
-  view?: ListProjectsLocationsRepositoriesPackagesVersionsViewEnum | (string & {}) | undefined;
-  /** Optional. The field to order the results by. */
-  orderBy?: string | undefined;
   /** The name of the parent resource whose versions will be listed. */
   parent: string;
+  /** The maximum number of versions to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
+  /** Optional. The field to order the results by. */
+  orderBy?: string | undefined;
+  /** The view that should be returned in the response. */
+  view?: ListProjectsLocationsRepositoriesPackagesVersionsViewEnum | (string & {}) | undefined;
 }
 export type VersionList = Array<Version>;
 /** The response from listing versions. */
 export interface ListVersionsResponse {
-  /** The token to retrieve the next page of versions, or empty if there are no more versions to return. */
-  nextPageToken?: string | undefined;
   /** The versions returned. */
   versions?: VersionList | undefined;
+  /** The token to retrieve the next page of versions, or empty if there are no more versions to return. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesRequest extends Omit<Repository, "name"> {
-  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
+  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
+  name: string;
 }
 export interface PatchProjectsLocationsRepositoriesPackagesRequest extends Omit<Package, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the package, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. If the package ID part contains slashes, the slashes are escaped. */
   name: string;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesPackagesTagsRequest extends Omit<Tag, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the tag, for example: "projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/tags/tag1". If the package part contains slashes, the slashes are escaped. The tag part can only have characters in [a-zA-Z0-9\-._~:@], anything else must be URL encoded. */
   name: string;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
@@ -528,6 +614,8 @@ export interface SetIamPolicyRequest {
   policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsRepositoriesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -537,6 +625,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsRepositoriesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -546,14 +636,18 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface UpdateProjectSettingsProjectsRequest extends Omit<ProjectSettings, "name"> {
-  /** The name of the project's settings. Always of the form: projects/{project-id}/projectSettings In update request: never set In response: always set */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field mask to support partial updates. */
   updateMask?: string | undefined;
+  /** The name of the project's settings. Always of the form: projects/{project-id}/projectSettings In update request: never set In response: always set */
+  name: string;
 }
 /** The request to upload an artifact. */
 export interface UploadAptArtifactRequest {}
 export interface UploadProjectsLocationsRepositoriesAptArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the parent resource where the artifacts will be uploaded. */
   parent: string;
   /** Request body */
@@ -571,6 +665,8 @@ export interface UploadAptArtifactMediaResponse {
 /** The request to upload an artifact. */
 export type UploadYumArtifactRequest = UploadAptArtifactRequest;
 export interface UploadProjectsLocationsRepositoriesYumArtifactsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the parent resource where the artifacts will be uploaded. */
   parent: string;
   /** Request body */
@@ -1314,6 +1410,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1330,6 +1427,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1353,10 +1451,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
           location: S.optional(S.String),
+          expression: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
@@ -1384,6 +1482,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1400,8 +1499,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          legacyRedirectionState: S.optional(S.String),
           pullPercent: S.optional(S.Number),
+          legacyRedirectionState: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectSettings" });
@@ -1412,6 +1511,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1428,11 +1528,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           metadata: S.optional(__S(152, __c38, 0)),
+          labels: S.optional(__S(144, __c36, 0)),
           displayName: S.optional(S.String),
           locationId: S.optional(S.String),
-          labels: S.optional(__S(144, __c36, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1442,6 +1542,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1458,6 +1559,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1474,6 +1576,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1490,8 +1593,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           value: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Hash" });
     case 1:
@@ -1499,12 +1602,12 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(S.String),
-          hashes: S.optional(__S(45, __c11, 1)),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          owner: S.optional(S.String),
           updateTime: S.optional(S.String),
+          hashes: S.optional(__S(45, __c11, 1)),
+          sizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDevtoolsArtifactregistryV1beta2File" });
   }
@@ -1514,6 +1617,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1530,11 +1634,11 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(144, __c36, 0)),
-          name: S.optional(S.String),
           createTime: S.optional(S.String),
-          displayName: S.optional(S.String),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          annotations: S.optional(__S(144, __c36, 0)),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Package" });
   }
@@ -1544,6 +1648,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1560,6 +1665,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1583,12 +1689,12 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(152, __c38, 0)),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          description: S.optional(S.String),
           name: S.optional(S.String),
           relatedTags: S.optional(__S(64, __c16, 0)),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          metadata: S.optional(__S(152, __c38, 0)),
         }),
       ).annotate({ identifier: "Version" });
   }
@@ -1598,8 +1704,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uris: S.optional(__S(8, __c2, 0)),
           useWildcards: S.optional(S.Boolean),
+          uris: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "ImportAptArtifactsGcsSource" });
     case 1:
@@ -1613,6 +1719,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(73, __c18, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1630,8 +1737,8 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useWildcards: S.optional(S.Boolean),
           uris: S.optional(__S(8, __c2, 0)),
+          useWildcards: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImportYumArtifactsGcsSource" });
     case 1:
@@ -1645,6 +1752,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(77, __c19, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1662,11 +1770,12 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(8, __c2, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1680,8 +1789,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(81, __c20, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1691,10 +1800,11 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1708,8 +1818,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(85, __c21, 1)),
           nextPageToken: S.optional(S.String),
+          repositories: S.optional(__S(85, __c21, 1)),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
   }
@@ -1719,10 +1829,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1736,8 +1847,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           files: S.optional(__S(89, __c22, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
@@ -1747,10 +1858,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1764,8 +1876,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          packages: S.optional(__S(93, __c23, 1)),
           nextPageToken: S.optional(S.String),
+          packages: S.optional(__S(93, __c23, 1)),
         }),
       ).annotate({ identifier: "ListPackagesResponse" });
   }
@@ -1775,10 +1887,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1790,8 +1903,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           tags: S.optional(__S(64, __c16, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTagsResponse" });
   }
@@ -1801,11 +1914,12 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1819,8 +1933,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           versions: S.optional(__S(101, __c25, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
@@ -1832,8 +1946,9 @@ function __c26(j: number): any {
         S.Extend(
           __S(149, __c37, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1852,6 +1967,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(52, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1872,6 +1988,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(164, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1898,6 +2015,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(116, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1923,6 +2041,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(120, __c30, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1942,8 +2061,9 @@ function __c31(j: number): any {
         S.Extend(
           __S(20, __c5, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1960,6 +2080,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(180, __c45, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
@@ -1994,6 +2115,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           body: S.optional(__S(180, __c45, 0).pipe(T.HttpBody())),
           media: S.optional(RawBody.pipe(T.Media())),
@@ -2020,6 +2142,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(149, __c37, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             repositoryId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2051,17 +2174,17 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kmsKeyName: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          updateTime: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
           format: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          kmsKeyName: S.optional(S.String),
           labels: S.optional(__S(144, __c36, 0)),
+          description: S.optional(S.String),
           createTime: S.optional(S.String),
-          mavenConfig: S.optional(__S(148, __c37, 0)),
           sizeBytes: S.optional(S.String),
+          name: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          mavenConfig: S.optional(__S(148, __c37, 0)),
         }),
       ).annotate({ identifier: "Repository" });
   }
@@ -2088,10 +2211,10 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(152, __c38, 0)),
-          error: S.optional(__S(157, __c39, 1)),
           done: S.optional(S.Boolean),
-          response: S.optional(__S(152, __c38, 0)),
           name: S.optional(S.String),
+          error: S.optional(__S(157, __c39, 1)),
+          response: S.optional(__S(152, __c38, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2103,6 +2226,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(164, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tagId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2121,8 +2245,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           name: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tag" });
   }
@@ -2132,6 +2256,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2148,6 +2273,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2164,6 +2290,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2186,6 +2313,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(

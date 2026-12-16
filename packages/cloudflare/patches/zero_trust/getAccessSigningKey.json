@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#AccessKeysGet with distilled cloudflare/zero-trust getAccessKey",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessSigningKey/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -74,7 +74,8 @@ export type RouteType =
   | "default"
   | "custom"
   | "interlink"
-  | "s2s_vpn";
+  | "s2s_vpn"
+  | "pgwy_vpc";
 export interface Route {
   /** Route ID. (UUID format) */
   id?: string | undefined;

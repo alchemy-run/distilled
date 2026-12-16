@@ -34,7 +34,7 @@ export interface AddUserRequest {
   Remark?: string | undefined;
   ConsoleLogin?: number | undefined;
   UseApi?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NeedResetPassword?: number | undefined;
   PhoneNum?: string | undefined;
   CountryCode?: string | undefined;
@@ -45,9 +45,9 @@ export interface AddUserRequest {
 export interface AddUserResponse {
   Uin?: number | undefined;
   Name?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   Uid?: number | undefined;
   PhoneNumVerifyLink?: string | undefined;
   RequestId?: string | undefined;
@@ -103,7 +103,7 @@ export interface BuildDataFlowAuthTokenRequest {
   region?: string | undefined;
 }
 export interface AuthToken {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   CurrentTime?: number | null | undefined;
   NextRotationTime?: number | null | undefined;
   LastRotationTimeCost?: number | null | undefined;
@@ -115,7 +115,7 @@ export interface BuildDataFlowAuthTokenResponse {
   RequestId?: string | undefined;
 }
 export interface ConsumeCustomMFATokenRequest {
-  MFAToken: string | Redacted.Redacted<string>;
+  MFAToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -129,8 +129,8 @@ export interface CreateAccessKeyRequest {
   region?: string | undefined;
 }
 export interface AccessKeyDetail {
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  SecretAccessKey?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   CreateTime?: string | undefined;
   Description?: string | null | undefined;
@@ -151,9 +151,9 @@ export interface CreateGroupResponse {
 }
 export interface CreateMessageReceiverRequest {
   Name: string;
-  CountryCode: string;
   Email: string;
-  PhoneNumber: string;
+  CountryCode?: string | undefined;
+  PhoneNumber?: string | undefined;
   Remark?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -288,7 +288,7 @@ export interface CreateUserSAMLConfigResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteAccessKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   TargetUin?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -582,7 +582,7 @@ export interface GetAccountSummaryResponse {
   RequestId?: string | undefined;
 }
 export interface GetCustomMFATokenInfoRequest {
-  MFAToken: string | Redacted.Redacted<string>;
+  MFAToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -780,7 +780,7 @@ export interface ListAccessKeysRequest {
   region?: string | undefined;
 }
 export interface AccessKey {
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   CreateTime?: string | undefined;
   Description?: string | null | undefined;
@@ -1230,7 +1230,7 @@ export interface UntagRoleResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateAccessKeyRequest {
-  AccessKeyId: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
   Status: string;
   TargetUin?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1337,7 +1337,7 @@ export interface UpdateUserRequest {
   Name: string;
   Remark?: string | undefined;
   ConsoleLogin?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NeedResetPassword?: number | undefined;
   PhoneNum?: string | undefined;
   CountryCode?: string | undefined;
@@ -5067,9 +5067,9 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          CountryCode: S.String,
           Email: S.String,
-          PhoneNumber: S.String,
+          CountryCode: S.optional(S.String),
+          PhoneNumber: S.optional(S.String),
           Remark: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(

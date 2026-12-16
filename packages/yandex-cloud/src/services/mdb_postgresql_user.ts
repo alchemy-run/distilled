@@ -125,7 +125,7 @@ export interface UserSpec {
   /** Name of the PostgreSQL user. */
   name?: string | undefined;
   /** Password of the PostgreSQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user to access specific databases. */
   permissions?: PermissionList | undefined;
   /** Maximum number of database connections that should be available to the user. When used in session pooling, this setting limits the number of connections to every single host in PostgreSQL cluster. In this case, the setting's value must be greater than the total number of connections that backend services can open to access the PostgreSQL cluster. The setting's value should not exceed the value of the [Cluster.config.postgresql_config_12.effective_config.max_connections] setting. When used in transaction pooling, this setting limits the number of user's active transactions; therefore, in this mode user can open thousands of connections, but only `N` concurrent connections will be opened, where `N` is the value of the setting. Minimum value: `10` (default: `50`), when used in session pooling. */
@@ -139,9 +139,9 @@ export interface UserSpec {
   /** Deletion Protection inhibits deletion of the user Default value: `unspecified` (inherits cluster's deletion_protection) */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption?: string | Redacted.Redacted<string> | undefined;
+  userPasswordEncryption?: Redacted.Redacted<UserPasswordEncryption> | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Auth method for user */
   authMethod?: AuthMethod | (string & {}) | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -237,7 +237,7 @@ export interface GetUserResponse {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -300,7 +300,7 @@ export interface User {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -351,7 +351,7 @@ export interface UpdateUserRequest {
   /** Field mask that specifies which fields of the PostgreSQL User resource should be updated. */
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user to access specific databases. */
   permissions?: PermissionList | undefined;
   /** Maximum number of database connections available to the user. When used in session pooling, this setting limits the number of connections to every single host in PostgreSQL cluster. In this case, the setting's value must be greater than the total number of connections that backend services can open to access the PostgreSQL cluster. The setting's value should not exceed the value of the [Cluster.config.postgresql_config.max_connections] setting. When used in transaction pooling, this setting limits the number of user's active transactions; therefore, in this mode user can open thousands of connections, but only `N` concurrent connections will be opened, where `N` is the value of the setting. Minimum value: `10` (default: `50`), when used in session pooling. */
@@ -365,9 +365,9 @@ export interface UpdateUserRequest {
   /** Deletion Protection inhibits deletion of the user Default value: `unspecified` (inherits cluster's deletion_protection) */
   deletionProtection?: boolean | undefined;
   /** New password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  userPasswordEncryption?: string | Redacted.Redacted<string> | undefined;
+  userPasswordEncryption?: Redacted.Redacted<UserPasswordEncryption> | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** User Auth method */
   authMethod?: AuthMethod | (string & {}) | undefined;
 }

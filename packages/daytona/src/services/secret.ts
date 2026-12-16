@@ -36,7 +36,12 @@ export class SecretAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The secret does not exist (HTTP 404). */
 export class SecretNotFound
@@ -47,7 +52,12 @@ export class SecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Allowed hosts this secret may be sent to */
 export type CreateSecretRequestHostsList = Array<string>;
@@ -57,7 +67,7 @@ export interface CreateSecretRequest {
   /** Secret name (alphanumeric, hyphens, underscores) */
   name: string;
   /** Secret value */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Optional description of the secret */
   description?: string | undefined;
   /** Allowed hosts this secret may be sent to */
@@ -128,7 +138,7 @@ export interface UpdateSecretRequest {
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
   /** New secret value */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Optional description of the secret */
   description?: string | undefined;
   /** Allowed hosts this secret may be sent to */

@@ -116,7 +116,7 @@ export interface RequestAdminRoleRequest {
   /** The member email. */
   email?: string | undefined;
   /** The member password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface RequestAdminRoleResponse {}
 export interface UnlockOrganizationRequest {

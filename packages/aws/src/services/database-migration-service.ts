@@ -373,7 +373,7 @@ export interface TargetDataSetting {
   TablePreparationMode?: TablePreparationMode | undefined;
 }
 export type TargetDataSettings = TargetDataSetting[];
-export type SecretString = string | redacted.Redacted<string>;
+export type SecretString = redacted.Redacted<string>;
 export interface CreateDataMigrationMessage {
   DataMigrationName?: string | undefined;
   MigrationProjectIdentifier: string;
@@ -384,12 +384,12 @@ export interface CreateDataMigrationMessage {
   TargetDataSettings?: TargetDataSetting[] | undefined;
   NumberOfJobs?: number | undefined;
   Tags?: Tag[] | undefined;
-  SelectionRules?: string | redacted.Redacted<string> | undefined;
+  SelectionRules?: redacted.Redacted<string> | undefined;
 }
 export interface DataMigrationSettings {
   NumberOfJobs?: number | undefined;
   CloudwatchLogsEnabled?: boolean | undefined;
-  SelectionRules?: string | redacted.Redacted<string> | undefined;
+  SelectionRules?: redacted.Redacted<string> | undefined;
 }
 export interface DataMigrationStatistics {
   TablesLoaded?: number | undefined;
@@ -770,7 +770,7 @@ export interface DmsTransferSettings {
 export type NestingLevelValue = "none" | "one" | (string & {});
 export interface MongoDbSettings {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   ServerName?: string | undefined;
   Port?: number | undefined;
   DatabaseName?: string | undefined;
@@ -822,10 +822,10 @@ export interface KafkaSettings {
   SecurityProtocol?: KafkaSecurityProtocol | undefined;
   SslClientCertificateArn?: string | undefined;
   SslClientKeyArn?: string | undefined;
-  SslClientKeyPassword?: string | redacted.Redacted<string> | undefined;
+  SslClientKeyPassword?: redacted.Redacted<string> | undefined;
   SslCaCertificateArn?: string | undefined;
   SaslUsername?: string | undefined;
-  SaslPassword?: string | redacted.Redacted<string> | undefined;
+  SaslPassword?: redacted.Redacted<string> | undefined;
   NoHexPrefix?: boolean | undefined;
   SaslMechanism?: KafkaSaslMechanism | undefined;
   SslEndpointIdentificationAlgorithm?: KafkaSslEndpointIdentificationAlgorithm | undefined;
@@ -863,7 +863,7 @@ export interface RedshiftSettings {
   FileTransferUploadStreams?: number | undefined;
   LoadTimeout?: number | undefined;
   MaxFileSize?: number | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   RemoveQuotes?: boolean | undefined;
   ReplaceInvalidChars?: string | undefined;
@@ -895,7 +895,7 @@ export interface PostgreSQLSettings {
   HeartbeatEnable?: boolean | undefined;
   HeartbeatSchema?: string | undefined;
   HeartbeatFrequency?: number | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ServerName?: string | undefined;
   Username?: string | undefined;
@@ -923,7 +923,7 @@ export interface MySQLSettings {
   TargetDbType?: TargetDbType | undefined;
   MaxFileSize?: number | undefined;
   ParallelLoadThreads?: number | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ServerName?: string | undefined;
   ServerTimezone?: string | undefined;
@@ -953,7 +953,7 @@ export interface OracleSettings {
   EnableHomogenousTablespace?: boolean | undefined;
   DirectPathNoLog?: boolean | undefined;
   ArchivedLogsOnly?: boolean | undefined;
-  AsmPassword?: string | redacted.Redacted<string> | undefined;
+  AsmPassword?: redacted.Redacted<string> | undefined;
   AsmServer?: string | undefined;
   AsmUser?: string | undefined;
   CharLengthSemantics?: CharLengthSemantics | undefined;
@@ -961,11 +961,11 @@ export interface OracleSettings {
   DirectPathParallelLoad?: boolean | undefined;
   FailTasksOnLobTruncation?: boolean | undefined;
   NumberDatatypeScale?: number | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ReadTableSpaceName?: boolean | undefined;
   RetryInterval?: number | undefined;
-  SecurityDbEncryption?: string | redacted.Redacted<string> | undefined;
+  SecurityDbEncryption?: redacted.Redacted<string> | undefined;
   SecurityDbEncryptionName?: string | undefined;
   ServerName?: string | undefined;
   SpatialDataOptionToGeoJsonFunctionName?: string | undefined;
@@ -985,7 +985,7 @@ export interface OracleSettings {
 }
 export interface SybaseSettings {
   DatabaseName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ServerName?: string | undefined;
   Username?: string | undefined;
@@ -1009,7 +1009,7 @@ export interface MicrosoftSQLServerSettings {
   BcpPacketSize?: number | undefined;
   DatabaseName?: string | undefined;
   ControlTablesFileGroup?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   QuerySingleAlwaysOnNode?: boolean | undefined;
   ReadBackupOnly?: boolean | undefined;
   SafeguardPolicy?: SafeguardPolicy | undefined;
@@ -1026,7 +1026,7 @@ export interface MicrosoftSQLServerSettings {
 }
 export interface IBMDb2Settings {
   DatabaseName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ServerName?: string | undefined;
   SetDataCaptureChanges?: boolean | undefined;
@@ -1042,7 +1042,7 @@ export interface IBMDb2Settings {
 }
 export interface DocDbSettings {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   ServerName?: string | undefined;
   Port?: number | undefined;
   DatabaseName?: string | undefined;
@@ -1063,7 +1063,7 @@ export interface RedisSettings {
   SslSecurityProtocol?: SslSecurityProtocolValue | undefined;
   AuthType?: RedisAuthTypeValue | undefined;
   AuthUserName?: string | undefined;
-  AuthPassword?: string | redacted.Redacted<string> | undefined;
+  AuthPassword?: redacted.Redacted<string> | undefined;
   SslCaCertificateArn?: string | undefined;
 }
 export interface GcpMySQLSettings {
@@ -1074,7 +1074,7 @@ export interface GcpMySQLSettings {
   TargetDbType?: TargetDbType | undefined;
   MaxFileSize?: number | undefined;
   ParallelLoadThreads?: number | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   ServerName?: string | undefined;
   ServerTimezone?: string | undefined;
@@ -1094,7 +1094,7 @@ export interface CreateEndpointMessage {
   EndpointType: ReplicationEndpointTypeValue;
   EngineName: string;
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   ServerName?: string | undefined;
   Port?: number | undefined;
   DatabaseName?: string | undefined;
@@ -2317,7 +2317,7 @@ export interface ReplicationTaskAssessmentResult {
   AssessmentStatus?: string | undefined;
   AssessmentResultsFile?: string | undefined;
   AssessmentResults?: string | undefined;
-  S3ObjectUrl?: string | redacted.Redacted<string> | undefined;
+  S3ObjectUrl?: redacted.Redacted<string> | undefined;
 }
 export type ReplicationTaskAssessmentResultList = ReplicationTaskAssessmentResult[];
 export interface DescribeReplicationTaskAssessmentResultsResponse {
@@ -2410,7 +2410,7 @@ export interface GetTargetSelectionRulesResponse {
 }
 export interface ImportCertificateMessage {
   CertificateIdentifier: string;
-  CertificatePem?: string | redacted.Redacted<string> | undefined;
+  CertificatePem?: redacted.Redacted<string> | undefined;
   CertificateWallet?: Uint8Array | undefined;
   Tags?: Tag[] | undefined;
   KmsKeyId?: string | undefined;
@@ -2442,7 +2442,7 @@ export interface ModifyDataMigrationMessage {
   SourceDataSettings?: SourceDataSetting[] | undefined;
   TargetDataSettings?: TargetDataSetting[] | undefined;
   NumberOfJobs?: number | undefined;
-  SelectionRules?: string | redacted.Redacted<string> | undefined;
+  SelectionRules?: redacted.Redacted<string> | undefined;
 }
 export interface ModifyDataMigrationResponse {
   DataMigration?: DataMigration | undefined;
@@ -2465,7 +2465,7 @@ export interface ModifyEndpointMessage {
   EndpointType?: ReplicationEndpointTypeValue | undefined;
   EngineName?: string | undefined;
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   ServerName?: string | undefined;
   Port?: number | undefined;
   DatabaseName?: string | undefined;

@@ -1,0 +1,13 @@
+{
+  "description": "Align api_gateway#OperationsLabelsBulkCreate with distilled cloudflare/api-gateway bulkCreateOperationLabels",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.web_assets#BulkCreateOperationLabels/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

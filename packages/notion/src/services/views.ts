@@ -1270,143 +1270,47 @@ export interface PartialUserObjectResponse {
   object: string;
 }
 /** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export interface ViewFilterResponseCase0 {
+export interface ViewPropertyFilterResponse {
   /** The name or ID of the property to filter on. */
   property: string;
   [key: string]: unknown;
 }
 /** The timestamp to filter on. */
-export type ViewFilterResponseCase1Timestamp = "created_time" | "last_edited_time";
+export type ViewTimestampFilterResponseTimestamp = "created_time" | "last_edited_time";
 /** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase1 {
+export interface ViewTimestampFilterResponse {
   /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase1Timestamp;
-  [key: string]: unknown;
-}
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2OrItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2OrItemCase1Timestamp = "created_time" | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2OrItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2OrItemCase1Timestamp;
-  [key: string]: unknown;
-}
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2OrItemCase2OrItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2OrItemCase2OrItemCase1Timestamp =
-  | "created_time"
-  | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2OrItemCase2OrItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2OrItemCase2OrItemCase1Timestamp;
+  timestamp: ViewTimestampFilterResponseTimestamp;
   [key: string]: unknown;
 }
 /** A property filter or timestamp filter. */
-export type ViewFilterResponseCase2OrItemCase2OrItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2OrItemCase2OrItemCase1;
+export type ViewNestedFilterResponseCase2OrItem =
+  | ViewPropertyFilterResponse
+  | ViewTimestampFilterResponse;
 /** Filters combined with OR logic. */
-export type ViewFilterResponseCase2OrItemCase2OrList =
-  Array<ViewFilterResponseCase2OrItemCase2OrItem>;
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2OrItemCase2AndItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2OrItemCase2AndItemCase1Timestamp =
-  | "created_time"
-  | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2OrItemCase2AndItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2OrItemCase2AndItemCase1Timestamp;
-  [key: string]: unknown;
-}
+export type ViewNestedFilterResponseCase2OrList = Array<ViewNestedFilterResponseCase2OrItem>;
 /** A property filter or timestamp filter. */
-export type ViewFilterResponseCase2OrItemCase2AndItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2OrItemCase2AndItemCase1;
+export type ViewNestedFilterResponseCase2AndItem =
+  | ViewPropertyFilterResponse
+  | ViewTimestampFilterResponse;
 /** Filters combined with AND logic. */
-export type ViewFilterResponseCase2OrItemCase2AndList =
-  Array<ViewFilterResponseCase2OrItemCase2AndItem>;
+export type ViewNestedFilterResponseCase2AndList = Array<ViewNestedFilterResponseCase2AndItem>;
 /** A compound filter at the deepest nesting level. Can only contain property or timestamp filters (no further nesting). */
-export interface ViewFilterResponseCase2OrItemCase2 {
+export interface ViewNestedFilterResponseCase2 {
   /** Filters combined with OR logic. */
-  or?: ViewFilterResponseCase2OrItemCase2OrList | undefined;
+  or?: ViewNestedFilterResponseCase2OrList | undefined;
   /** Filters combined with AND logic. */
-  and?: ViewFilterResponseCase2OrItemCase2AndList | undefined;
+  and?: ViewNestedFilterResponseCase2AndList | undefined;
 }
 /** A filter that can be a property filter, timestamp filter, or nested compound filter. */
-export type ViewFilterResponseCase2OrItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2OrItemCase1
-  | ViewFilterResponseCase2OrItemCase2;
+export type ViewNestedFilterResponse =
+  | ViewPropertyFilterResponse
+  | ViewTimestampFilterResponse
+  | ViewNestedFilterResponseCase2;
 /** Filters combined with OR logic. */
-export type ViewFilterResponseCase2OrList = Array<ViewFilterResponseCase2OrItem>;
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2AndItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2AndItemCase1Timestamp = "created_time" | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2AndItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2AndItemCase1Timestamp;
-  [key: string]: unknown;
-}
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2AndItemCase2OrItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2AndItemCase2OrItemCase1Timestamp =
-  | "created_time"
-  | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2AndItemCase2OrItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2AndItemCase2OrItemCase1Timestamp;
-  [key: string]: unknown;
-}
-/** A property filter or timestamp filter. */
-export type ViewFilterResponseCase2AndItemCase2OrItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2AndItemCase2OrItemCase1;
-/** Filters combined with OR logic. */
-export type ViewFilterResponseCase2AndItemCase2OrList =
-  Array<ViewFilterResponseCase2AndItemCase2OrItem>;
-/** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
-export type ViewFilterResponseCase2AndItemCase2AndItemCase0 = ViewFilterResponseCase0;
-/** The timestamp to filter on. */
-export type ViewFilterResponseCase2AndItemCase2AndItemCase1Timestamp =
-  | "created_time"
-  | "last_edited_time";
-/** A filter condition on a timestamp (created_time or last_edited_time). The timestamp field specifies which timestamp, and a matching field contains the date filter condition. */
-export interface ViewFilterResponseCase2AndItemCase2AndItemCase1 {
-  /** The timestamp to filter on. */
-  timestamp: ViewFilterResponseCase2AndItemCase2AndItemCase1Timestamp;
-  [key: string]: unknown;
-}
-/** A property filter or timestamp filter. */
-export type ViewFilterResponseCase2AndItemCase2AndItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2AndItemCase2AndItemCase1;
+export type ViewFilterResponseCase2OrList = Array<ViewNestedFilterResponse>;
 /** Filters combined with AND logic. */
-export type ViewFilterResponseCase2AndItemCase2AndList =
-  Array<ViewFilterResponseCase2AndItemCase2AndItem>;
-/** A compound filter at the deepest nesting level. Can only contain property or timestamp filters (no further nesting). */
-export interface ViewFilterResponseCase2AndItemCase2 {
-  /** Filters combined with OR logic. */
-  or?: ViewFilterResponseCase2AndItemCase2OrList | undefined;
-  /** Filters combined with AND logic. */
-  and?: ViewFilterResponseCase2AndItemCase2AndList | undefined;
-}
-/** A filter that can be a property filter, timestamp filter, or nested compound filter. */
-export type ViewFilterResponseCase2AndItem =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase2AndItemCase1
-  | ViewFilterResponseCase2AndItemCase2;
-/** Filters combined with AND logic. */
-export type ViewFilterResponseCase2AndList = Array<ViewFilterResponseCase2AndItem>;
+export type ViewFilterResponseCase2AndList = Array<ViewNestedFilterResponse>;
 /** A compound filter that combines multiple filters with AND or OR logic. Supports up to 2 levels of nesting. */
 export interface ViewFilterResponseCase2 {
   /** Filters combined with OR logic. */
@@ -1416,8 +1320,8 @@ export interface ViewFilterResponseCase2 {
 }
 /** Filter for the view. Can be a property filter (filter by property value), timestamp filter (filter by created_time or last_edited_time), or compound filter (combine filters with and/or logic). Compound filters support up to 2 levels of nesting. */
 export type ViewFilterResponse =
-  | ViewFilterResponseCase0
-  | ViewFilterResponseCase1
+  | ViewPropertyFilterResponse
+  | ViewTimestampFilterResponse
   | ViewFilterResponseCase2;
 /** Sort direction. */
 export type PropertySortResponseDirection = "ascending" | "descending";

@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,11 +106,21 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Message for fetching SCM read token. */
 export interface FetchReadTokenRequest {}
 export interface AccessReadTokenProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the repository in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   repository: string;
   /** Request body */
@@ -97,11 +131,13 @@ export interface FetchReadTokenResponse {
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Message for fetching SCM read/write token. */
 export type FetchReadWriteTokenRequest = FetchReadTokenRequest;
 export interface AccessReadWriteTokenProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the repository in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   repository: string;
   /** Request body */
@@ -112,32 +148,32 @@ export interface FetchReadWriteTokenResponse {
   /** Expiration timestamp. Can be empty if unknown or non-expiring. */
   expirationTime?: string | undefined;
   /** The token content. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** A repository associated to a parent connection. */
 export interface Repository {
-  /** Output only. Server assigned timestamp for when the connection was updated. */
-  updateTime?: string | undefined;
-  /** Output only. Server assigned timestamp for when the connection was created. */
-  createTime?: string | undefined;
-  /** Optional. Allows clients to store small amounts of arbitrary data. */
-  annotations?: StringMap | undefined;
   /** Immutable. Resource name of the repository, in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   name?: string | undefined;
+  /** Output only. Server assigned timestamp for when the connection was created. */
+  createTime?: string | undefined;
+  /** Output only. Server assigned timestamp for when the connection was updated. */
+  updateTime?: string | undefined;
   /** Required. Git Clone HTTPS URI. */
   remoteUri?: string | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
   /** Output only. External ID of the webhook created for the repository. */
   webhookId?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. Allows clients to store small amounts of arbitrary data. */
+  annotations?: StringMap | undefined;
 }
 /** Message for creating a Repository. */
 export interface CreateRepositoryRequest {
-  /** Required. The repository to create. */
-  repository?: Repository | undefined;
   /** Required. The connection to contain the repository. If the request is part of a BatchCreateRepositoriesRequest, this field should be empty or match the parent specified there. */
   parent?: string | undefined;
+  /** Required. The repository to create. */
+  repository?: Repository | undefined;
   /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. This ID should be unique in the connection. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
   repositoryId?: string | undefined;
 }
@@ -148,6 +184,8 @@ export interface BatchCreateRepositoriesRequest {
   requests?: CreateRepositoryRequestList | undefined;
 }
 export interface BatchCreateProjectsLocationsConnectionsRepositoriesRequest extends BatchCreateRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The connection to contain all the repositories being created. Format: projects/*\/locations/*\/connections/* The parent field in the CreateRepositoryRequest messages must either be empty or match this field. */
   parent: string;
 }
@@ -155,29 +193,31 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** The request message for Operations.CancelOperation. */
 export type CancelOperationRequest = FetchReadTokenRequest;
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -185,21 +225,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type InstallationStateStageEnum =
-  | "STAGE_UNSPECIFIED"
-  | "PENDING_CREATE_APP"
-  | "PENDING_USER_OAUTH"
-  | "PENDING_INSTALL_APP"
-  | "COMPLETE";
-/** Describes stage and necessary actions to be taken by the user to complete the installation. Used for GitHub and GitHub Enterprise based connections. */
-export interface InstallationState {
-  /** Output only. Current step of the installation process. */
-  stage?: InstallationStateStageEnum | (string & {}) | undefined;
-  /** Output only. Link to follow for next action. Empty string if the installation is already complete. */
-  actionUri?: string | undefined;
-  /** Output only. Message of what the user should do next to continue the installation. Empty string if the installation is already complete. */
-  message?: string | undefined;
-}
 /** ServiceDirectoryConfig represents Service Directory configuration for a connection. */
 export interface GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig {
   /** Required. The Service Directory service name. Format: projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}. */
@@ -212,150 +237,177 @@ export interface UserCredential {
   /** Output only. The username associated to this token. */
   username?: string | undefined;
 }
-/** Configuration for connections to Bitbucket Data Center. */
-export interface BitbucketDataCenterConfig {
-  /** Optional. Configuration for using Service Directory to privately connect to a Bitbucket Data Center. This should only be set if the Bitbucket Data Center is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the Bitbucket Data Center will be made over the public internet. */
-  serviceDirectoryConfig?: GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig | undefined;
-  /** Output only. Version of the Bitbucket Data Center running on the `host_uri`. */
-  serverVersion?: string | undefined;
-  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*`. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Required. A http access token with the `REPO_ADMIN` scope access. */
-  authorizerCredential?: UserCredential | undefined;
-  /** Required. The URI of the Bitbucket Data Center instance or cluster this connection is for. */
-  hostUri?: string | undefined;
-  /** Optional. SSL certificate to use for requests to the Bitbucket Data Center. */
-  sslCa?: string | undefined;
-  /** Required. A http access token with the `REPO_READ` access. */
-  readAuthorizerCredential?: UserCredential | undefined;
-}
-/** Configuration for connections to an instance of GitHub Enterprise. */
-export interface GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig {
-  /** Output only. GitHub Enterprise version installed at the host_uri. */
-  serverVersion?: string | undefined;
-  /** Optional. Id of the GitHub App created from the manifest. */
-  appId?: string | undefined;
-  /** Optional. Configuration for using Service Directory to privately connect to a GitHub Enterprise server. This should only be set if the GitHub Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitHub Enterprise server will be made over the public internet. */
-  serviceDirectoryConfig?: GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig | undefined;
-  /** Required. API Key used for authentication of webhook events. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
-  /** Optional. ID of the installation of the GitHub App. */
-  appInstallationId?: string | undefined;
-  /** Optional. SecretManager resource containing the webhook secret of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*`. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Optional. SSL certificate to use for requests to GitHub Enterprise. */
-  sslCa?: string | undefined;
-  /** Optional. The URL-friendly name of the GitHub App. */
-  appSlug?: string | undefined;
-  /** Optional. SecretManager resource containing the private key of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*`. */
-  privateKeySecretVersion?: string | undefined;
-  /** Required. The URI of the GitHub Enterprise host this connection is for. */
-  hostUri?: string | undefined;
-}
-/** Configuration for connections to Bitbucket Cloud. */
-export interface BitbucketCloudConfig {
-  /** Required. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*`. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Required. The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. */
-  workspace?: string | undefined;
-  /** Required. An access token with the `repository` access. It can be either a workspace, project or repository access token. It's recommended to use a system account to generate the credentials. */
-  readAuthorizerCredential?: UserCredential | undefined;
-  /** Required. An access token with the `webhook`, `repository`, `repository:admin` and `pullrequest` scope access. It can be either a workspace, project or repository access token. It's recommended to use a system account to generate these credentials. */
-  authorizerCredential?: UserCredential | undefined;
-}
-/** Represents an OAuth token of the account that authorized the Connection, and associated metadata. */
-export interface OAuthCredential {
-  /** Output only. The username associated to this token. */
-  username?: string | undefined;
-  /** Optional. A SecretManager resource containing the OAuth token that authorizes the Cloud Build connection. Format: `projects/*\/secrets/*\/versions/*`. */
-  oauthTokenSecretVersion?: string | undefined;
-}
-/** Configuration for connections to github.com. */
-export interface GitHubConfig {
-  /** Optional. GitHub App installation id. */
-  appInstallationId?: string | undefined;
-  /** Optional. OAuth credential of the account that authorized the Cloud Build GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the Cloud Build GitHub App. */
-  authorizerCredential?: OAuthCredential | undefined;
-}
 /** Configuration for connections to gitlab.com or an instance of GitLab Enterprise. */
 export interface GoogleDevtoolsCloudbuildV2GitLabConfig {
   /** Optional. SSL certificate to use for requests to GitLab Enterprise. */
   sslCa?: string | undefined;
+  /** Optional. Configuration for using Service Directory to privately connect to a GitLab Enterprise server. This should only be set if the GitLab Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitLab Enterprise server will be made over the public internet. */
+  serviceDirectoryConfig?: GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig | undefined;
+  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab Enterprise project, formatted as `projects/*\/secrets/*\/versions/*`. */
+  webhookSecretSecretVersion?: string | undefined;
   /** Output only. Version of the GitLab Enterprise server running on the `host_uri`. */
   serverVersion?: string | undefined;
+  /** Optional. The URI of the GitLab Enterprise host this connection is for. If not specified, the default value is https://gitlab.com. */
+  hostUri?: string | undefined;
   /** Required. A GitLab personal access token with the `api` scope access. */
   authorizerCredential?: UserCredential | undefined;
   /** Required. A GitLab personal access token with the minimum `read_api` scope access. */
   readAuthorizerCredential?: UserCredential | undefined;
-  /** Optional. The URI of the GitLab Enterprise host this connection is for. If not specified, the default value is https://gitlab.com. */
-  hostUri?: string | undefined;
-  /** Required. Immutable. SecretManager resource containing the webhook secret of a GitLab Enterprise project, formatted as `projects/*\/secrets/*\/versions/*`. */
-  webhookSecretSecretVersion?: string | undefined;
-  /** Optional. Configuration for using Service Directory to privately connect to a GitLab Enterprise server. This should only be set if the GitLab Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitLab Enterprise server will be made over the public internet. */
+}
+/** Configuration for connections to Bitbucket Data Center. */
+export interface BitbucketDataCenterConfig {
+  /** Optional. Configuration for using Service Directory to privately connect to a Bitbucket Data Center. This should only be set if the Bitbucket Data Center is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the Bitbucket Data Center will be made over the public internet. */
   serviceDirectoryConfig?: GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig | undefined;
+  /** Required. A http access token with the `REPO_READ` access. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. A http access token with the `REPO_ADMIN` scope access. */
+  authorizerCredential?: UserCredential | undefined;
+  /** Output only. Version of the Bitbucket Data Center running on the `host_uri`. */
+  serverVersion?: string | undefined;
+  /** Required. The URI of the Bitbucket Data Center instance or cluster this connection is for. */
+  hostUri?: string | undefined;
+  /** Required. Immutable. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*`. */
+  webhookSecretSecretVersion?: string | undefined;
+  /** Optional. SSL certificate to use for requests to the Bitbucket Data Center. */
+  sslCa?: string | undefined;
+}
+/** Configuration for connections to Bitbucket Cloud. */
+export interface BitbucketCloudConfig {
+  /** Required. An access token with the `repository` access. It can be either a workspace, project or repository access token. It's recommended to use a system account to generate the credentials. */
+  readAuthorizerCredential?: UserCredential | undefined;
+  /** Required. The Bitbucket Cloud Workspace ID to be connected to Google Cloud Platform. */
+  workspace?: string | undefined;
+  /** Required. An access token with the `webhook`, `repository`, `repository:admin` and `pullrequest` scope access. It can be either a workspace, project or repository access token. It's recommended to use a system account to generate these credentials. */
+  authorizerCredential?: UserCredential | undefined;
+  /** Required. SecretManager resource containing the webhook secret used to verify webhook events, formatted as `projects/*\/secrets/*\/versions/*`. */
+  webhookSecretSecretVersion?: string | undefined;
+}
+export type InstallationStateStageEnum =
+  | "STAGE_UNSPECIFIED"
+  | "PENDING_CREATE_APP"
+  | "PENDING_USER_OAUTH"
+  | "PENDING_INSTALL_APP"
+  | "COMPLETE";
+/** Describes stage and necessary actions to be taken by the user to complete the installation. Used for GitHub and GitHub Enterprise based connections. */
+export interface InstallationState {
+  /** Output only. Message of what the user should do next to continue the installation. Empty string if the installation is already complete. */
+  message?: string | undefined;
+  /** Output only. Link to follow for next action. Empty string if the installation is already complete. */
+  actionUri?: string | undefined;
+  /** Output only. Current step of the installation process. */
+  stage?: InstallationStateStageEnum | (string & {}) | undefined;
+}
+/** Represents an OAuth token of the account that authorized the Connection, and associated metadata. */
+export interface OAuthCredential {
+  /** Optional. A SecretManager resource containing the OAuth token that authorizes the Cloud Build connection. Format: `projects/*\/secrets/*\/versions/*`. */
+  oauthTokenSecretVersion?: string | undefined;
+  /** Output only. The username associated to this token. */
+  username?: string | undefined;
+}
+/** Configuration for connections to github.com. */
+export interface GitHubConfig {
+  /** Optional. OAuth credential of the account that authorized the Cloud Build GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the Cloud Build GitHub App. */
+  authorizerCredential?: OAuthCredential | undefined;
+  /** Optional. GitHub App installation id. */
+  appInstallationId?: string | undefined;
+}
+/** Configuration for connections to an instance of GitHub Enterprise. */
+export interface GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig {
+  /** Optional. SecretManager resource containing the webhook secret of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*`. */
+  webhookSecretSecretVersion?: string | undefined;
+  /** Optional. Configuration for using Service Directory to privately connect to a GitHub Enterprise server. This should only be set if the GitHub Enterprise server is hosted on-premises and not reachable by public internet. If this field is left empty, calls to the GitHub Enterprise server will be made over the public internet. */
+  serviceDirectoryConfig?: GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig | undefined;
+  /** Optional. ID of the installation of the GitHub App. */
+  appInstallationId?: string | undefined;
+  /** Required. The URI of the GitHub Enterprise host this connection is for. */
+  hostUri?: string | undefined;
+  /** Optional. Id of the GitHub App created from the manifest. */
+  appId?: string | undefined;
+  /** Optional. SSL certificate to use for requests to GitHub Enterprise. */
+  sslCa?: string | undefined;
+  /** Optional. The URL-friendly name of the GitHub App. */
+  appSlug?: string | undefined;
+  /** Output only. GitHub Enterprise version installed at the host_uri. */
+  serverVersion?: string | undefined;
+  /** Optional. SecretManager resource containing the private key of the GitHub App, formatted as `projects/*\/secrets/*\/versions/*`. */
+  privateKeySecretVersion?: string | undefined;
+  /** Required. API Key used for authentication of webhook events. */
+  apiKey?: Redacted.Redacted<string> | undefined;
 }
 /** A connection to a SCM like GitHub, GitHub Enterprise, Bitbucket Data Center, Bitbucket Cloud or GitLab. */
 export interface Connection {
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Output only. Installation state of the Connection. */
-  installationState?: InstallationState | undefined;
-  /** Configuration for connections to Bitbucket Data Center. */
-  bitbucketDataCenterConfig?: BitbucketDataCenterConfig | undefined;
-  /** Configuration for connections to an instance of GitHub Enterprise. */
-  githubEnterpriseConfig?: GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig | undefined;
-  /** Output only. Server assigned timestamp for when the connection was created. */
-  createTime?: string | undefined;
-  /** Configuration for connections to Bitbucket Cloud. */
-  bitbucketCloudConfig?: BitbucketCloudConfig | undefined;
-  /** Output only. Set to true when the connection is being set up or updated in the background. */
-  reconciling?: boolean | undefined;
-  /** Configuration for connections to github.com. */
-  githubConfig?: GitHubConfig | undefined;
   /** Configuration for connections to gitlab.com or an instance of GitLab Enterprise. */
   gitlabConfig?: GoogleDevtoolsCloudbuildV2GitLabConfig | undefined;
-  /** Immutable. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
-  name?: string | undefined;
-  /** Optional. If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. */
-  disabled?: boolean | undefined;
   /** Optional. Allows clients to store small amounts of arbitrary data. */
   annotations?: StringMap | undefined;
+  /** Configuration for connections to Bitbucket Data Center. */
+  bitbucketDataCenterConfig?: BitbucketDataCenterConfig | undefined;
+  /** Configuration for connections to Bitbucket Cloud. */
+  bitbucketCloudConfig?: BitbucketCloudConfig | undefined;
+  /** Output only. Server assigned timestamp for when the connection was created. */
+  createTime?: string | undefined;
   /** Output only. Server assigned timestamp for when the connection was updated. */
   updateTime?: string | undefined;
+  /** Output only. Set to true when the connection is being set up or updated in the background. */
+  reconciling?: boolean | undefined;
+  /** Output only. Installation state of the Connection. */
+  installationState?: InstallationState | undefined;
+  /** Optional. If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. */
+  disabled?: boolean | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Configuration for connections to github.com. */
+  githubConfig?: GitHubConfig | undefined;
+  /** Configuration for connections to an instance of GitHub Enterprise. */
+  githubEnterpriseConfig?: GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig | undefined;
+  /** Immutable. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRequest extends Connection {
-  /** Required. The ID to use for the Connection, which will become the final component of the Connection's resource name. Names must be unique per-project per-location. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
-  connectionId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Project and location where the connection will be created. Format: `projects/*\/locations/*`. */
   parent: string;
+  /** Required. The ID to use for the Connection, which will become the final component of the Connection's resource name. Names must be unique per-project per-location. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
+  connectionId?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectionsRepositoriesRequest extends Repository {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The connection to contain the repository. If the request is part of a BatchCreateRepositoriesRequest, this field should be empty or match the parent specified there. */
   parent: string;
   /** Required. The ID to use for the repository, which will become the final component of the repository's resource name. This ID should be unique in the connection. Allows alphanumeric characters and any of -._~%!$&'()*+,;=@. */
   repositoryId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The name of the Connection to delete. Format: `projects/*\/locations/*\/connections/*`. */
+  name: string;
   /** The current etag of the connection. If an etag is provided and does not match the current etag of the connection, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
-  /** Required. The name of the Connection to delete. Format: `projects/*\/locations/*\/connections/*`. */
-  name: string;
 }
 export interface DeleteProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The name of the Repository to delete. Format: `projects/*\/locations/*\/connections/*\/repositories/*`. */
+  name: string;
   /** The current etag of the repository. If an etag is provided and does not match the current etag of the repository, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
   /** If set, validate the request, but do not actually post it. */
   validateOnly?: boolean | undefined;
-  /** Required. The name of the Repository to delete. Format: `projects/*\/locations/*\/connections/*\/repositories/*`. */
-  name: string;
 }
 export type FetchGitRefsProjectsLocationsConnectionsRepositoriesRefTypeEnum =
   | "REF_TYPE_UNSPECIFIED"
   | "TAG"
   | "BRANCH";
 export interface FetchGitRefsProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Number of results to return in the list. Default to 20. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the repository in the format `projects/*\/locations/*\/connections/*\/repositories/*`. */
   repository: string;
   /** Type of refs to fetch */
@@ -365,8 +417,6 @@ export interface FetchGitRefsProjectsLocationsConnectionsRepositoriesRequest {
     | undefined;
   /** Optional. Page start. */
   pageToken?: string | undefined;
-  /** Optional. Number of results to return in the list. Default to 20. */
-  pageSize?: number | undefined;
 }
 export type StringList = Array<string>;
 /** Response for fetching git refs */
@@ -377,22 +427,26 @@ export interface FetchGitRefsResponse {
   nextPageToken?: string | undefined;
 }
 export interface FetchLinkableRepositoriesProjectsLocationsConnectionsRequest {
-  /** Number of results to return in the list. Default to 20. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page start. */
   pageToken?: string | undefined;
+  /** Number of results to return in the list. Default to 20. */
+  pageSize?: number | undefined;
   /** Required. The name of the Connection. Format: `projects/*\/locations/*\/connections/*`. */
   connection: string;
 }
 export type RepositoryList = Array<Repository>;
 /** Response message for FetchLinkableRepositories. */
 export interface FetchLinkableRepositoriesResponse {
-  /** A token identifying a page of results the server should return. */
-  nextPageToken?: string | undefined;
   /** repositories ready to be created. */
   repositories?: RepositoryList | undefined;
+  /** A token identifying a page of results the server should return. */
+  nextPageToken?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -402,10 +456,10 @@ export interface GetIamPolicyProjectsLocationsConnectionsRequest {
 export interface Expr {
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
 }
@@ -442,55 +496,65 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsConnectionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Connection to retrieve. Format: `projects/*\/locations/*\/connections/*`. */
   name: string;
 }
 export interface GetProjectsLocationsConnectionsRepositoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Repository to retrieve. Format: `projects/*\/locations/*\/connections/*\/repositories/*`. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -501,10 +565,12 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRequest {
-  /** Required. The parent, which owns this collection of Connections. Format: `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Page start. */
   pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of Connections. Format: `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. If set to true, the response will return partial results when some regions are unreachable. If set to false, the response will fail if any region is unreachable. */
   returnPartialSuccess?: boolean | undefined;
   /** Number of results to return in the list. */
@@ -513,31 +579,33 @@ export interface ListProjectsLocationsConnectionsRequest {
 export type ConnectionList = Array<Connection>;
 /** Message for response to listing Connections. */
 export interface ListConnectionsResponse {
-  /** The list of Connections. */
-  connections?: ConnectionList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The list of Connections. */
+  connections?: ConnectionList | undefined;
 }
 export interface ListProjectsLocationsConnectionsRepositoriesRequest {
-  /** Optional. If set to true, the response will return partial results when some regions are unreachable. If set to false, the response will fail if any region is unreachable. */
-  returnPartialSuccess?: boolean | undefined;
-  /** Required. The parent, which owns this collection of Repositories. Format: `projects/*\/locations/*\/connections/*`. */
-  parent: string;
-  /** Page start. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter expression that filters resources listed in the response. Expressions must follow API improvement proposal [AIP-160](https://google.aip.dev/160). e.g. `remote_uri:"https://github.com*"`. */
   filter?: string | undefined;
+  /** Optional. If set to true, the response will return partial results when some regions are unreachable. If set to false, the response will fail if any region is unreachable. */
+  returnPartialSuccess?: boolean | undefined;
+  /** Page start. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of Repositories. Format: `projects/*\/locations/*\/connections/*`. */
+  parent: string;
   /** Number of results to return in the list. */
   pageSize?: number | undefined;
 }
 /** Message for response to listing Repositories. */
 export interface ListRepositoriesResponse {
-  /** The list of Repositories. */
-  repositories?: RepositoryList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of Repositories. */
+  repositories?: RepositoryList | undefined;
   /** A token identifying a page of results the server should return. */
   nextPageToken?: string | undefined;
 }
@@ -545,25 +613,29 @@ export interface PatchProjectsLocationsConnectionsRequest extends Omit<
   Connection,
   "etag" | "name"
 > {
-  /** If set to true, and the connection is not found a new connection will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input connection has all the necessary information (e.g a github_config with both user_oauth_token and installation_id properties). */
-  allowMissing?: boolean | undefined;
-  /** The current etag of the connection. If an etag is provided and does not match the current etag of the connection, update will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The list of fields to be updated. */
   updateMask?: string | undefined;
   /** Immutable. The resource name of the connection, in the format `projects/{project}/locations/{location}/connections/{connection_id}`. */
   name: string;
+  /** The current etag of the connection. If an etag is provided and does not match the current etag of the connection, update will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** If set to true, and the connection is not found a new connection will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input connection has all the necessary information (e.g a github_config with both user_oauth_token and installation_id properties). */
+  allowMissing?: boolean | undefined;
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
-  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
-  extensions?: DocumentMapList | undefined;
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
+  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
+  extensions?: DocumentMapList | undefined;
 }
 export interface ProcessWebhookProjectsLocationsConnectionsRequest extends HttpBody {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Arbitrary additional key to find the matching repository for a webhook event if needed. */
   webhookKey?: string | undefined;
   /** Required. Project and location where the webhook will be received. Format: `projects/*\/locations/*`. */
@@ -571,12 +643,14 @@ export interface ProcessWebhookProjectsLocationsConnectionsRequest extends HttpB
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsConnectionsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -586,6 +660,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsConnectionsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -1105,9 +1181,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1123,9 +1200,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1141,10 +1219,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
           refType: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1173,8 +1252,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           connection: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1187,8 +1267,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           repositories: S.optional(__S(80, __c5, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchLinkableRepositoriesResponse" });
   }
@@ -1204,6 +1284,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -1222,8 +1303,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          description: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
@@ -1258,9 +1339,9 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(114, __c7, 2)),
-          version: S.optional(S.Number),
           etag: S.optional(S.String),
+          version: S.optional(S.Number),
+          bindings: S.optional(__S(114, __c7, 2)),
           auditConfigs: S.optional(__S(118, __c7, 6)),
         }),
       ).annotate({ identifier: "Policy" });
@@ -1271,6 +1352,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1287,11 +1369,11 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
           metadata: S.optional(__S(400, __c25, 0)),
           locationId: S.optional(S.String),
           labels: S.optional(__S(448, __c28, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1301,6 +1383,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1317,6 +1400,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1333,6 +1417,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1349,11 +1434,12 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1378,8 +1464,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1395,9 +1482,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connections: S.optional(__S(225, __c14, 1)),
-          unreachable: S.optional(__S(48, __c3, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(48, __c3, 0)),
+          connections: S.optional(__S(225, __c14, 1)),
         }),
       ).annotate({ identifier: "ListConnectionsResponse" });
   }
@@ -1407,10 +1494,11 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1423,8 +1511,8 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(80, __c5, 0)),
           unreachable: S.optional(__S(48, __c3, 0)),
+          repositories: S.optional(__S(80, __c5, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
@@ -1437,10 +1525,11 @@ function __c16(j: number): any {
         S.Extend(
           __S(521, __c32, 9),
           S.Struct({
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            etag: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            etag: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1457,9 +1546,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extensions: S.optional(__S(432, __c27, 0)),
           data: S.optional(S.String),
           contentType: S.optional(S.String),
+          extensions: S.optional(__S(432, __c27, 0)),
         }),
       ).annotate({ identifier: "HttpBody" });
     case 1:
@@ -1467,6 +1556,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(272, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             webhookKey: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -1485,8 +1575,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(119, __c7, 7)),
           updateMask: S.optional(S.String),
+          policy: S.optional(__S(119, __c7, 7)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
@@ -1494,6 +1584,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(288, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1519,6 +1610,7 @@ function __c19(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1536,6 +1628,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1570,6 +1663,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           repository: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1589,8 +1683,8 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(__S(464, __c29, 0)),
           parent: S.optional(S.String),
+          repository: S.optional(__S(464, __c29, 0)),
           repositoryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRepositoryRequest" });
@@ -1607,6 +1701,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(386, __c24, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1630,19 +1725,19 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(432, __c27, 0)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(400, __c25, 0)),
+          done: S.optional(S.Boolean),
           error: S.optional(__S(416, __c26, 0)),
           name: S.optional(S.String),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(400, __c25, 0)),
+          response: S.optional(__S(400, __c25, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1664,13 +1759,13 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          annotations: S.optional(__S(448, __c28, 0)),
           name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           remoteUri: S.optional(S.String),
-          etag: S.optional(S.String),
           webhookId: S.optional(S.String),
+          etag: S.optional(S.String),
+          annotations: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "Repository" });
   }
@@ -1680,6 +1775,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(352, __c22, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1699,8 +1795,9 @@ function __c31(j: number): any {
         S.Extend(
           __S(521, __c32, 9),
           S.Struct({
-            connectionId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            connectionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1717,102 +1814,102 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stage: S.optional(S.String),
-          actionUri: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstallationState" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           service: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2ServiceDirectoryConfig" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           userTokenSecretVersion: S.optional(S.String),
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserCredential" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sslCa: S.optional(S.String),
+          serviceDirectoryConfig: S.optional(__S(512, __c32, 0)),
+          webhookSecretSecretVersion: S.optional(S.String),
+          serverVersion: S.optional(S.String),
+          hostUri: S.optional(S.String),
+          authorizerCredential: S.optional(__S(513, __c32, 1)),
+          readAuthorizerCredential: S.optional(__S(513, __c32, 1)),
+        }),
+      ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2GitLabConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          serviceDirectoryConfig: S.optional(__S(513, __c32, 1)),
+          serviceDirectoryConfig: S.optional(__S(512, __c32, 0)),
+          readAuthorizerCredential: S.optional(__S(513, __c32, 1)),
+          authorizerCredential: S.optional(__S(513, __c32, 1)),
           serverVersion: S.optional(S.String),
-          webhookSecretSecretVersion: S.optional(S.String),
-          authorizerCredential: S.optional(__S(514, __c32, 2)),
           hostUri: S.optional(S.String),
+          webhookSecretSecretVersion: S.optional(S.String),
           sslCa: S.optional(S.String),
-          readAuthorizerCredential: S.optional(__S(514, __c32, 2)),
         }),
       ).annotate({ identifier: "BitbucketDataCenterConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serverVersion: S.optional(S.String),
-          appId: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(513, __c32, 1)),
-          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          appInstallationId: S.optional(S.String),
+          readAuthorizerCredential: S.optional(__S(513, __c32, 1)),
+          workspace: S.optional(S.String),
+          authorizerCredential: S.optional(__S(513, __c32, 1)),
           webhookSecretSecretVersion: S.optional(S.String),
-          sslCa: S.optional(S.String),
-          appSlug: S.optional(S.String),
-          privateKeySecretVersion: S.optional(S.String),
-          hostUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig" });
+      ).annotate({ identifier: "BitbucketCloudConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          webhookSecretSecretVersion: S.optional(S.String),
-          workspace: S.optional(S.String),
-          readAuthorizerCredential: S.optional(__S(514, __c32, 2)),
-          authorizerCredential: S.optional(__S(514, __c32, 2)),
+          message: S.optional(S.String),
+          actionUri: S.optional(S.String),
+          stage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BitbucketCloudConfig" });
+      ).annotate({ identifier: "InstallationState" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
           oauthTokenSecretVersion: S.optional(S.String),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "OAuthCredential" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          appInstallationId: S.optional(S.String),
           authorizerCredential: S.optional(__S(518, __c32, 6)),
+          appInstallationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GitHubConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          sslCa: S.optional(S.String),
-          serverVersion: S.optional(S.String),
-          authorizerCredential: S.optional(__S(514, __c32, 2)),
-          readAuthorizerCredential: S.optional(__S(514, __c32, 2)),
-          hostUri: S.optional(S.String),
           webhookSecretSecretVersion: S.optional(S.String),
-          serviceDirectoryConfig: S.optional(__S(513, __c32, 1)),
+          serviceDirectoryConfig: S.optional(__S(512, __c32, 0)),
+          appInstallationId: S.optional(S.String),
+          hostUri: S.optional(S.String),
+          appId: S.optional(S.String),
+          sslCa: S.optional(S.String),
+          appSlug: S.optional(S.String),
+          serverVersion: S.optional(S.String),
+          privateKeySecretVersion: S.optional(S.String),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2GitLabConfig" });
+      ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          installationState: S.optional(__S(512, __c32, 0)),
-          bitbucketDataCenterConfig: S.optional(__S(515, __c32, 3)),
-          githubEnterpriseConfig: S.optional(__S(516, __c32, 4)),
-          createTime: S.optional(S.String),
-          bitbucketCloudConfig: S.optional(__S(517, __c32, 5)),
-          reconciling: S.optional(S.Boolean),
-          githubConfig: S.optional(__S(519, __c32, 7)),
-          gitlabConfig: S.optional(__S(520, __c32, 8)),
-          name: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
+          gitlabConfig: S.optional(__S(514, __c32, 2)),
           annotations: S.optional(__S(448, __c28, 0)),
+          bitbucketDataCenterConfig: S.optional(__S(515, __c32, 3)),
+          bitbucketCloudConfig: S.optional(__S(516, __c32, 4)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          installationState: S.optional(__S(517, __c32, 5)),
+          disabled: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          githubConfig: S.optional(__S(519, __c32, 7)),
+          githubEnterpriseConfig: S.optional(__S(520, __c32, 8)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connection" });
   }
@@ -1824,6 +1921,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(464, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             repositoryId: S.optional(S.String.pipe(T.Query())),
           }),

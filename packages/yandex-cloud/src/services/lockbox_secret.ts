@@ -131,7 +131,7 @@ export interface CancelVersionDestructionResponse {
 }
 export interface PasswordPayloadSpecification {
   /** key of the entry to store generated password value */
-  passwordKey?: string | Redacted.Redacted<string> | undefined;
+  passwordKey?: Redacted.Redacted<string> | undefined;
   /** password length; by default, a reasonable length will be decided */
   length?: string | undefined;
   /** whether at least one A..Z character is included in the password, true by default */
@@ -149,7 +149,7 @@ export interface PasswordPayloadSpecification {
 }
 export type StringMap = { [key: string]: string | undefined };
 export interface CreateSecretRequest {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the folder to create a secret in. */
   folderId?: string | undefined;
   /** Name of the secret. */
@@ -249,7 +249,7 @@ export type VersionStatus =
   | "DESTROYED";
 export type StringList = Array<string>;
 export interface Version {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the version. */
   id: string;
   /** ID of the secret that the version belongs to. */
@@ -266,7 +266,7 @@ export interface Version {
   payloadEntryKeys: StringList;
 }
 export interface GetSecretResponse {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */
@@ -364,7 +364,7 @@ export interface ListSecretsRequest {
 }
 /** A secret that may contain several versions of the payload. */
 export interface Secret {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */
@@ -523,7 +523,7 @@ export interface UpdateAccessBindingsResponse {
   response?: unknown | undefined;
 }
 export interface UpdateSecretRequest {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret to update. */
   secretId: string;
   /** Field mask that specifies which attributes of the secret are going to be updated. */

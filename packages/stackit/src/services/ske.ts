@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CompleteCredentialsRotationRequest {
   projectId: string;
@@ -62,7 +74,7 @@ export interface CreateKubeconfigRequest {
 }
 export interface Kubeconfig {
   expirationTimestamp?: string | undefined;
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface IDP {
   /** Enable IDP integration for the cluster. */
@@ -371,7 +383,7 @@ export interface GetIDPKubeconfigRequest {
   clusterName: string;
 }
 export interface IDPKubeconfig {
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface GetLoginKubeconfigRequest {
   projectId: string;
@@ -379,7 +391,7 @@ export interface GetLoginKubeconfigRequest {
   clusterName: string;
 }
 export interface LoginKubeconfig {
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface ListClustersRequest {
   projectId: string;

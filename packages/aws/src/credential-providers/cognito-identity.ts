@@ -1,7 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import { loadModule } from "@distilled.cloud/core/sdk-error";
-import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 /**
  * The Amazon Cognito Identity calls the two Cognito providers share.
  *
@@ -11,8 +7,12 @@ import * as Redacted from "effect/Redacted";
  * only its region is used. The generated `cognito-identity` service is
  * imported on first use.
  */
+
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import { Credentials, fromAwsCredentialIdentity } from "../credentials-service.ts";
+import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../credentials-service.ts";
 import * as Region from "../region.ts";
 import {
   type CredentialSource,
@@ -84,7 +84,9 @@ export const unsigned =
     Effect.provideService(
       effect,
       Credentials,
-      Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
+      Effect.succeed(
+        fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: Redacted.make("") }, region),
+      ),
     );
 
 /** `cognito-identity:GetCredentialsForIdentity` for a known identity id. */
@@ -113,7 +115,11 @@ export const getCredentialsForIdentity = (
       ...(options.customRoleArn && { CustomRoleArn: options.customRoleArn }),
     }).pipe(unsigned(region), withHttpClient, Effect.mapError(cognitoFailure));
     const credentials = response.Credentials;
-    if (!credentials?.AccessKeyId || !credentials.SecretKey) {
+    if (
+      !credentials?.AccessKeyId ||
+      !credentials.SecretKey ||
+      isBlankSecret(credentials.SecretKey)
+    ) {
       return yield* new CredentialSourceError({
         message: `Cognito Identity returned no credentials for identity ${identityId}.`,
         tryNextLink: false,
@@ -121,10 +127,8 @@ export const getCredentialsForIdentity = (
     }
     return {
       accessKeyId: credentials.AccessKeyId,
-      secretAccessKey: reveal(credentials.SecretKey),
-      ...(credentials.SessionToken && {
-        sessionToken: reveal(credentials.SessionToken),
-      }),
+      secretAccessKey: credentials.SecretKey,
+      ...(!isBlankSecret(credentials.SessionToken) && { sessionToken: credentials.SessionToken }),
       ...(credentials.Expiration && { expiration: credentials.Expiration }),
     } satisfies AwsCredentialIdentity;
   });

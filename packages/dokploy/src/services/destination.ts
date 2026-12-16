@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateDestinationRequestAdditionalFlagsList = Array<string>;
@@ -81,11 +90,11 @@ export interface CreateDestinationRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   additionalFlags: CreateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDestinationResponse = unknown;
 export interface DeleteDestinationRequest {
@@ -106,11 +115,11 @@ export interface TestDestinationConnectionRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   additionalFlags: TestDestinationConnectionRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type TestDestinationConnectionResponse = unknown;
 export type UpdateDestinationRequestAdditionalFlagsList = Array<string>;
@@ -120,13 +129,13 @@ export interface UpdateDestinationRequest {
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   destinationId: string;
   provider: string | null;
   additionalFlags: UpdateDestinationRequestAdditionalFlagsList | null;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateDestinationResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {

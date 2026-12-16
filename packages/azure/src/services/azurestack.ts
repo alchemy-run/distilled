@@ -597,7 +597,7 @@ export interface ListRegistrationsRequest {
 /** Properties of the Azure Stack registration resource */
 export interface RegistrationParameterProperties {
   /** The token identifying registered Azure Stack */
-  registrationToken: string | Redacted.Redacted<string>;
+  registrationToken: Redacted.Redacted<string>;
 }
 /** Location of the resource. */
 export type RegistrationsCreateOrUpdateRequestLocation = "global";

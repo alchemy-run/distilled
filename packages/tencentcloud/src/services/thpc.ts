@@ -98,7 +98,7 @@ export interface InternetAccessible {
   InternetMaxBandwidthOut?: number | null | undefined;
 }
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
 }
 export interface AddNodesRequest {

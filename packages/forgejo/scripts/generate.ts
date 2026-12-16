@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Forgejo
  * Effect SDK.
@@ -27,6 +26,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * page strategies can drive that. `page`/`limit` stay plain input fields;
  * callers advance them until an empty page comes back.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -71,16 +72,12 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings — the `sha1` an access-token create answers with, the
-  // `token` a runner registration returns, webhook secrets: Redacted on the
-  // way out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // `token` a runner registration returns, webhook secrets: Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Swagger 2.0 has no `oneOf`, so unions only ever arise from nullable
   // alternates the converter synthesizes; they are decoded passthrough — the

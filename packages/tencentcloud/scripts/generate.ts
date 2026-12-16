@@ -17,6 +17,7 @@
  * spelling Tencent's own docs and SDKs use, so there is no memberName
  * mapping.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
@@ -34,15 +35,11 @@ const spec: SdkSpec = {
     ".generated-specs (specs/spec-mirror-tencentcloud/specs/<product>/<version>/api.json)",
 
   // Sensitive strings (passwords, keys, tokens): the schema member carries
-  // T.SensitiveValue; the protocol delivers Redacted values and accepts
-  // string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
   // Sensitive member types reference Redacted; pull the import in when used.
   postProcess: (code) =>
     code.includes("Redacted.Redacted<")

@@ -32,14 +32,16 @@ export class AppIdMismatch
     /*@__PURE__*/ S.TaggedError<AppIdMismatch>()("AppIdMismatch", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, body: { "/errors/0/code": "app_mismatch" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The app does not exist in the environment (Inngest `not_found`, HTTP 404). */
@@ -51,7 +53,12 @@ export class AppNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errors/0/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The app at the sync URL rejected Inngest because it signs with a different signing key (Inngest `unauthorized`, HTTP 422). */
 export class AppUnauthorized
@@ -59,14 +66,16 @@ export class AppUnauthorized
     /*@__PURE__*/ S.TaggedError<AppUnauthorized>()("AppUnauthorized", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, body: { "/errors/0/code": "unauthorized" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Inngest could not reach the sync URL (HTTP 422 `http_unreachable`, or "We could not reach your URL"). */
@@ -75,7 +84,7 @@ export class AppUnreachable
     /*@__PURE__*/ S.TaggedError<AppUnreachable>()("AppUnreachable", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -85,7 +94,9 @@ export class AppUnreachable
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class BadRequest
@@ -94,14 +105,17 @@ export class BadRequest
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(961, __c60, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -110,14 +124,17 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(961, __c60, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The function (or its app) does not exist in the environment (Inngest `not_found`, HTTP 404). */
@@ -129,7 +146,12 @@ export class FunctionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errors/0/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -137,14 +159,17 @@ export class NotFound
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(961, __c60, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -154,8 +179,8 @@ export class UnprocessableEntity
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(961, __c60, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)),
           S.String,
         ]),
       ),
@@ -164,9 +189,113 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface ArchiveV2FunctionRequest {
+  appId: string;
+  functionId: string;
+  /** Environment name or ID */
+  xInngestEnv?: string | undefined;
+}
+export interface V2FunctionApp {
+  id?: string | undefined;
+}
+export interface V2FunctionCancellationConfiguration {
+  condition?: string | undefined;
+  event?: string | undefined;
+  timeout?: string | undefined;
+}
+export type V2FunctionConfigurationCancellationsList = Array<V2FunctionCancellationConfiguration>;
+export interface V2FunctionConcurrencyLimitConfiguration {
+  isPlanLimit?: boolean | undefined;
+  value?: number | undefined;
+}
+export type V2FunctionConcurrencyScope = "UNSPECIFIED" | "ACCOUNT" | "ENVIRONMENT" | "FUNCTION";
+export interface V2FunctionConcurrencyConfiguration {
+  key?: string | undefined;
+  limit?: V2FunctionConcurrencyLimitConfiguration | undefined;
+  scope?: V2FunctionConcurrencyScope | undefined;
+}
+export type V2FunctionConfigurationConcurrencyList = Array<V2FunctionConcurrencyConfiguration>;
+export interface V2FunctionDebounceConfiguration {
+  key?: string | undefined;
+  period?: string | undefined;
+}
+export interface V2FunctionEventsBatchConfiguration {
+  key?: string | undefined;
+  maxSize?: number | undefined;
+  timeout?: string | undefined;
+}
+export interface V2FunctionRateLimitConfiguration {
+  key?: string | undefined;
+  limit?: number | undefined;
+  period?: string | undefined;
+}
+export interface V2FunctionRetryConfiguration {
+  isDefault?: boolean | undefined;
+  value?: number | undefined;
+}
+export type V2FunctionSingletonMode = "UNSPECIFIED" | "SKIP" | "CANCEL";
+export interface V2FunctionSingletonConfiguration {
+  key?: string | undefined;
+  mode?: V2FunctionSingletonMode | undefined;
+}
+export interface V2FunctionThrottleConfiguration {
+  burst?: number | undefined;
+  key?: string | undefined;
+  limit?: number | undefined;
+  period?: string | undefined;
+}
+export interface V2FunctionConfiguration {
+  cancellations?: V2FunctionConfigurationCancellationsList | undefined;
+  concurrency?: V2FunctionConfigurationConcurrencyList | undefined;
+  debounce?: V2FunctionDebounceConfiguration | undefined;
+  eventsBatch?: V2FunctionEventsBatchConfiguration | undefined;
+  priority?: string | undefined;
+  rateLimit?: V2FunctionRateLimitConfiguration | undefined;
+  retries?: V2FunctionRetryConfiguration | undefined;
+  singleton?: V2FunctionSingletonConfiguration | undefined;
+  throttle?: V2FunctionThrottleConfiguration | undefined;
+}
+export interface V2FunctionFailureHandler {
+  name?: string | undefined;
+  slug?: string | undefined;
+}
+export type V2FunctionTriggerType = "UNSPECIFIED" | "EVENT" | "CRON";
+export interface V2FunctionTrigger {
+  if?: string | undefined;
+  type?: V2FunctionTriggerType | undefined;
+  value?: string | undefined;
+}
+export type V2FunctionTriggersList = Array<V2FunctionTrigger>;
+export interface V2Function {
+  app?: V2FunctionApp | undefined;
+  configuration?: V2FunctionConfiguration | undefined;
+  failureHandler?: V2FunctionFailureHandler | undefined;
+  id?: string | undefined;
+  isArchived?: boolean | undefined;
+  isPaused?: boolean | undefined;
+  name?: string | undefined;
+  slug?: string | undefined;
+  triggers?: V2FunctionTriggersList | undefined;
+}
+export interface V2TimeRange {
+  from?: string | undefined;
+  until?: string | undefined;
+}
+export interface V2ResponseMetadata {
+  cachedUntil?: string | undefined;
+  fetchedAt?: string | undefined;
+  timeRange?: V2TimeRange | undefined;
+}
+export interface V2ArchiveFunctionResponse {
+  data?: V2Function | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
 export interface CancelV2BuildRequest {
   buildId: string;
 }
@@ -193,15 +322,6 @@ export interface V2CancelRunData {
   /** Cancelled run ID */
   runId?: string | undefined;
 }
-export interface V2TimeRange {
-  from?: string | undefined;
-  until?: string | undefined;
-}
-export interface V2ResponseMetadata {
-  cachedUntil?: string | undefined;
-  fetchedAt?: string | undefined;
-  timeRange?: V2TimeRange | undefined;
-}
 export interface V2CancelRunResponse {
   data?: V2CancelRunData | undefined;
   metadata?: V2ResponseMetadata | undefined;
@@ -211,14 +331,19 @@ export interface CommitV2BuildRequest {
   name: string;
   buildId: string;
 }
+/** Architecture of the single linux/amd64 image in the docker-save archive. */
+export type CreateV2BuildRequestArchitecture = "amd64";
 export interface CreateV2BuildRequest {
-  /** A workspace-local name, without an account or inngest/ prefix. */
+  /** Workspace-local app or image name, without an account, registry, or inngest/ prefix. */
   name: string;
-  architecture?: string | undefined;
-  tag?: string | undefined;
-  /** Lowercase SHA256 of the uploaded archive bytes. commit fails when the uploaded bytes have a different hash. */
-  uploadSha256?: string | undefined;
-  uploadSizeBytes?: string | undefined;
+  /** Architecture of the single linux/amd64 image in the docker-save archive. */
+  architecture: CreateV2BuildRequestArchitecture | (string & {});
+  /** Tag only, such as v1 or local; not hello-compute:local or a registry URL. Use 1-128 lowercase letters, digits, dots, underscores, or hyphens, starting with a letter or digit. */
+  tag: string;
+  /** SHA256 of the exact archive bytes to upload: 64 lowercase hexadecimal characters without a sha256: prefix. Not the Docker image or published artifact digest. Do not modify the archive after hashing it. */
+  uploadSha256: string;
+  /** Size in bytes of the exact tar or tar.gz archive to upload, between 1 byte and 5 GiB (5368709120 bytes), inclusive. */
+  uploadSizeBytes: string;
 }
 /** send each header with its exact value. the server can add a header, such as a checksum of the archive, without a client change. */
 export type V2CreateBuildResponseUploadHeadersMap = { [key: string]: string | undefined };
@@ -422,34 +547,9 @@ export interface V2CreateScoreResponse {
   data?: V2CreateScoreResponseDataList | undefined;
   metadata?: V2ResponseMetadata | undefined;
 }
-export interface DeleteV2SandboxSnapshotRequest {
-  snapshotId: string;
-}
-export type DeleteV2SandboxSnapshotResponse = unknown;
-export type ExecV2SandboxRequestCommandList = Array<string>;
-export type ExecV2SandboxRequestEnvironmentMap = { [key: string]: string | undefined };
-export interface ExecV2SandboxRequest {
-  sandboxId: string;
-  command?: ExecV2SandboxRequestCommandList | undefined;
-  cwd?: string | undefined;
-  environment?: ExecV2SandboxRequestEnvironmentMap | undefined;
-  timeout?: string | undefined;
-}
-export interface V2ExecSandboxData {
-  encoding?: string | undefined;
-  exitCode?: number | undefined;
-  stderr?: string | undefined;
-  stdout?: string | undefined;
-}
-export interface V2ExecSandboxResponse {
-  data?: V2ExecSandboxData | undefined;
-  metadata?: V2SandboxResponseMetadata | undefined;
-}
-export interface GetV2AppRequest {
+export interface DeleteV2AppRequest {
   /** The user-defined app ID */
   appId: string;
-  /** Scope the request to an environment by name (e.g. a branch environment) */
-  xInngestEnv?: string | undefined;
 }
 /** Status of the latest sync. `success` and `duplicate` are successful terminal states. `duplicate` means the sync payload matched the previous successful sync, so no function configuration changes were applied. `error` is a failed terminal state, and `pending` means the sync is still in progress. */
 export type V2AppSyncStatus = "pending" | "success" | "error" | "duplicate";
@@ -489,6 +589,39 @@ export interface V2App {
   method?: V2AppMethod | undefined;
   /** App name */
   name?: string | undefined;
+}
+export interface V2DeleteAppResponse {
+  data?: V2App | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
+export interface DeleteV2SandboxSnapshotRequest {
+  snapshotId: string;
+}
+export type DeleteV2SandboxSnapshotResponse = unknown;
+export type ExecV2SandboxRequestCommandList = Array<string>;
+export type ExecV2SandboxRequestEnvironmentMap = { [key: string]: string | undefined };
+export interface ExecV2SandboxRequest {
+  sandboxId: string;
+  command?: ExecV2SandboxRequestCommandList | undefined;
+  cwd?: string | undefined;
+  environment?: ExecV2SandboxRequestEnvironmentMap | undefined;
+  timeout?: string | undefined;
+}
+export interface V2ExecSandboxData {
+  encoding?: string | undefined;
+  exitCode?: number | undefined;
+  stderr?: string | undefined;
+  stdout?: string | undefined;
+}
+export interface V2ExecSandboxResponse {
+  data?: V2ExecSandboxData | undefined;
+  metadata?: V2SandboxResponseMetadata | undefined;
+}
+export interface GetV2AppRequest {
+  /** The user-defined app ID */
+  appId: string;
+  /** Scope the request to an environment by name (e.g. a branch environment) */
+  xInngestEnv?: string | undefined;
 }
 export interface V2GetAppResponse {
   data?: V2App | undefined;
@@ -598,15 +731,13 @@ export interface GetV2EventRunsRequest {
   /** Optional run expansions selected by their lowerCamelCase API names. */
   include?: GetV2EventRunsRequestIncludeList | undefined;
 }
-export interface V2AppRef {
-  id?: string | undefined;
-}
+export type V2AppRef = V2FunctionApp;
 export interface V2RunDeferredFrom {
   functionName?: string | undefined;
   functionSlug?: string | undefined;
 }
 export interface V2FunctionRef {
-  app?: V2AppRef | undefined;
+  app?: V2FunctionApp | undefined;
   id?: string | undefined;
   name?: string | undefined;
   slug?: string | undefined;
@@ -631,7 +762,7 @@ export interface V2RunTrigger {
   isBatch?: boolean | undefined;
 }
 export interface V2FunctionRun {
-  app?: V2AppRef | undefined;
+  app?: V2FunctionApp | undefined;
   deferredFrom?: V2RunDeferredFrom | undefined;
   durationMs?: string | undefined;
   endedAt?: string | undefined;
@@ -694,86 +825,6 @@ export interface GetV2FunctionRequest {
   functionId: string;
   /** Scope the request to an environment by name (e.g. a branch environment) */
   xInngestEnv?: string | undefined;
-}
-export type V2FunctionApp = V2AppRef;
-export interface V2FunctionCancellationConfiguration {
-  condition?: string | undefined;
-  event?: string | undefined;
-  timeout?: string | undefined;
-}
-export type V2FunctionConfigurationCancellationsList = Array<V2FunctionCancellationConfiguration>;
-export interface V2FunctionConcurrencyLimitConfiguration {
-  isPlanLimit?: boolean | undefined;
-  value?: number | undefined;
-}
-export type V2FunctionConcurrencyScope = "UNSPECIFIED" | "ACCOUNT" | "ENVIRONMENT" | "FUNCTION";
-export interface V2FunctionConcurrencyConfiguration {
-  key?: string | undefined;
-  limit?: V2FunctionConcurrencyLimitConfiguration | undefined;
-  scope?: V2FunctionConcurrencyScope | undefined;
-}
-export type V2FunctionConfigurationConcurrencyList = Array<V2FunctionConcurrencyConfiguration>;
-export interface V2FunctionDebounceConfiguration {
-  key?: string | undefined;
-  period?: string | undefined;
-}
-export interface V2FunctionEventsBatchConfiguration {
-  key?: string | undefined;
-  maxSize?: number | undefined;
-  timeout?: string | undefined;
-}
-export interface V2FunctionRateLimitConfiguration {
-  key?: string | undefined;
-  limit?: number | undefined;
-  period?: string | undefined;
-}
-export interface V2FunctionRetryConfiguration {
-  isDefault?: boolean | undefined;
-  value?: number | undefined;
-}
-export type V2FunctionSingletonMode = "UNSPECIFIED" | "SKIP" | "CANCEL";
-export interface V2FunctionSingletonConfiguration {
-  key?: string | undefined;
-  mode?: V2FunctionSingletonMode | undefined;
-}
-export interface V2FunctionThrottleConfiguration {
-  burst?: number | undefined;
-  key?: string | undefined;
-  limit?: number | undefined;
-  period?: string | undefined;
-}
-export interface V2FunctionConfiguration {
-  cancellations?: V2FunctionConfigurationCancellationsList | undefined;
-  concurrency?: V2FunctionConfigurationConcurrencyList | undefined;
-  debounce?: V2FunctionDebounceConfiguration | undefined;
-  eventsBatch?: V2FunctionEventsBatchConfiguration | undefined;
-  priority?: string | undefined;
-  rateLimit?: V2FunctionRateLimitConfiguration | undefined;
-  retries?: V2FunctionRetryConfiguration | undefined;
-  singleton?: V2FunctionSingletonConfiguration | undefined;
-  throttle?: V2FunctionThrottleConfiguration | undefined;
-}
-export interface V2FunctionFailureHandler {
-  name?: string | undefined;
-  slug?: string | undefined;
-}
-export type V2FunctionTriggerType = "UNSPECIFIED" | "EVENT" | "CRON";
-export interface V2FunctionTrigger {
-  if?: string | undefined;
-  type?: V2FunctionTriggerType | undefined;
-  value?: string | undefined;
-}
-export type V2FunctionTriggersList = Array<V2FunctionTrigger>;
-export interface V2Function {
-  app?: V2AppRef | undefined;
-  configuration?: V2FunctionConfiguration | undefined;
-  failureHandler?: V2FunctionFailureHandler | undefined;
-  id?: string | undefined;
-  isArchived?: boolean | undefined;
-  isPaused?: boolean | undefined;
-  name?: string | undefined;
-  slug?: string | undefined;
-  triggers?: V2FunctionTriggersList | undefined;
 }
 export interface V2GetFunctionResponse {
   data?: V2Function | undefined;
@@ -873,6 +924,49 @@ export interface V2GetFunctionTraceResponse {
   data?: V2FunctionTrace | undefined;
   metadata?: V2ResponseMetadata | undefined;
 }
+export interface GetV2ObjectInboxRequest {
+  /** ULID of the object run */
+  runId: string;
+  /** Subscribed inbox name */
+  inbox: string;
+  /** Maximum number of events to return */
+  limit?: number | undefined;
+}
+export interface V2ObjectInboxEvent {
+  /** Event payload as delivered to the SDK */
+  event?: unknown | undefined;
+  /** Internal ULID of the event in the inbox, echoed back in ObjectReturn.Read */
+  id?: string | undefined;
+}
+export type V2GetObjectInboxResponseDataList = Array<V2ObjectInboxEvent>;
+export interface V2GetObjectInboxResponse {
+  data?: V2GetObjectInboxResponseDataList | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
+export interface GetV2ObjectStateRequest {
+  /** App ID defined in user code */
+  appId: string;
+  /** User-defined ID of the object function */
+  functionId: string;
+  /** Key of the object instance */
+  key: string;
+  /** Version the caller already has, as an earlier read returned it. When it is the current version, the state is left out and unchanged is true */
+  version?: string | undefined;
+  /** Scope of the object instance, for an object function that sets a scope expression. Leave it out for an unscoped object */
+  scope?: string | undefined;
+}
+export interface V2ObjectState {
+  /** Committed state of the instance. Null when there is none, and left out when unchanged is true */
+  state?: unknown | undefined;
+  /** True when the caller's version is the current one */
+  unchanged?: boolean | undefined;
+  /** Opaque version of the committed state. It changes on every commit and is never repeated by a later instance of the key. Empty when nothing has been committed */
+  version?: string | undefined;
+}
+export interface V2GetObjectStateResponse {
+  data?: V2ObjectState | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
 export interface GetV2SandboxRequest {
   sandboxId: string;
 }
@@ -956,6 +1050,14 @@ export interface V2ListBuildsResponse {
   data?: V2ListBuildsResponseDataList | undefined;
 }
 export interface ListV2DeploysRequest {}
+export interface V2DeploySync {
+  /** error says why a failed sync failed. */
+  error?: string | undefined;
+  /** syncing, synced, or failed. */
+  status?: string | undefined;
+  /** url is the sync's page in the Inngest dashboard. it is empty while the sync has no page yet. */
+  url?: string | undefined;
+}
 export interface V2Deploy {
   architecture?: string | undefined;
   artifactDigest?: string | undefined;
@@ -966,6 +1068,7 @@ export interface V2Deploy {
   name?: string | undefined;
   /** ready confirms artifact publication. the post-deploy step runs after publication. */
   status?: string | undefined;
+  sync?: V2DeploySync | undefined;
   tag?: string | undefined;
   updatedAt?: string | undefined;
 }
@@ -1365,6 +1468,16 @@ export interface V2SyncAppResponse {
   data?: V2SyncAppData | undefined;
   metadata?: V2ResponseMetadata | undefined;
 }
+export interface UnarchiveV2FunctionRequest {
+  appId: string;
+  functionId: string;
+  /** Environment name or ID */
+  xInngestEnv?: string | undefined;
+}
+export interface V2UnarchiveFunctionResponse {
+  data?: V2Function | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
 export interface V2CancelDeployRequest {
   deployId: string;
 }
@@ -1376,6 +1489,8 @@ export interface V2CommitDeployRequest {
   name: string;
   deployId: string;
 }
+/** Architecture of the single linux/amd64 image in the docker-save archive. */
+export type V2CreateDeployRequestArchitecture = "amd64";
 export interface V2DeployConnectConfig {
   /** omission uses one replica. an explicit zero is invalid. */
   replicas?: number | undefined;
@@ -1383,7 +1498,7 @@ export interface V2DeployConnectConfig {
 export interface V2DeployServeConfig {
   /** omission uses /api/inngest inside the workload. */
   path?: string | undefined;
-  /** omission selects a port from the image's exposed ports at launch. */
+  /** omission probes each port that the app listens on at launch. */
   port?: number | undefined;
 }
 export interface V2DeployServeRuntimeConfig {
@@ -1396,7 +1511,7 @@ export interface V2DeployServeRuntimeConfig {
 export interface V2DeploySpec {
   /** cpu is in vCPUs. omission uses 1 vCPU. */
   cpu?: number | undefined;
-  /** memory is in MiB. omission uses 2048 MiB. */
+  /** memory is in MiB. omission uses 1024 MiB per vCPU, and at least 2048 MiB. */
   memory?: number | undefined;
 }
 export interface V2DeployConfig {
@@ -1407,14 +1522,17 @@ export interface V2DeployConfig {
   spec?: V2DeploySpec | undefined;
 }
 export interface V2CreateDeployRequest {
-  /** use a workspace-local name so the deploy stays in the selected workspace. */
+  /** Workspace-local app or image name, without an account, registry, or inngest/ prefix. */
   name: string;
-  architecture?: string | undefined;
-  config?: V2DeployConfig | undefined;
-  tag?: string | undefined;
-  /** use lowercase SHA256 of the uploaded archive bytes. commit fails when the uploaded bytes have a different hash. */
-  uploadSha256?: string | undefined;
-  uploadSizeBytes?: string | undefined;
+  /** Architecture of the single linux/amd64 image in the docker-save archive. */
+  architecture: V2CreateDeployRequestArchitecture | (string & {});
+  config: V2DeployConfig;
+  /** Tag only, such as v1 or local; not hello-compute:local or a registry URL. Use 1-128 lowercase letters, digits, dots, underscores, or hyphens, starting with a letter or digit. */
+  tag: string;
+  /** SHA256 of the exact archive bytes to upload: 64 lowercase hexadecimal characters without a sha256: prefix. Not the Docker image or published artifact digest. Do not modify the archive after hashing it. */
+  uploadSha256: string;
+  /** Size in bytes of the exact tar or tar.gz archive to upload, between 1 byte and 5 GiB (5368709120 bytes), inclusive. */
+  uploadSizeBytes: string;
 }
 /** send each header with its exact value. the server can add a header, such as a checksum of the archive, without a client change. */
 export type V2CreateDeployResponseUploadHeadersMap = { [key: string]: string | undefined };
@@ -1630,6 +1748,24 @@ export type V2ErrorResponseErrorsList = Array<V2SyncAppError>;
 export interface V2ErrorResponse {
   errors?: V2ErrorResponseErrorsList | undefined;
 }
+export type ArchiveV2FunctionError = BadRequest | Forbidden | NotFound | InngestOpError;
+/** Archive a function Archives a function. Idempotent: archiving an archived function returns 200 and changes nothing. Archived functions stop receiving new runs from events and crons. In-flight runs are not cancelled. Pause state is kept. Syncing an app that still includes the function unarchives it. Send no request body. The dev server returns 501. */
+export const archiveV2Function: API.OperationMethod<
+  ArchiveV2FunctionRequest,
+  V2ArchiveFunctionResponse,
+  ArchiveV2FunctionError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1648, __c103, 0) as any as S.Schema<ArchiveV2FunctionRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<V2ArchiveFunctionResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ArchiveV2Function",
+}));
+
 export type CancelV2BuildError = InngestOpError;
 /** Cancel an unfinished build */
 export const cancelV2Build: API.OperationMethod<
@@ -1638,8 +1774,8 @@ export const cancelV2Build: API.OperationMethod<
   CancelV2BuildError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<CancelV2BuildRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2BuildResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CancelV2BuildRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<V2BuildResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1656,8 +1792,8 @@ export const cancelV2Run: API.OperationMethod<
   CancelV2RunError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CancelV2RunRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<V2CancelRunResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CancelV2RunRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<V2CancelRunResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1674,8 +1810,8 @@ export const commitV2Build: API.OperationMethod<
   CommitV2BuildError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CommitV2BuildRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2BuildResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<CommitV2BuildRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<V2BuildResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1685,15 +1821,15 @@ export const commitV2Build: API.OperationMethod<
 }));
 
 export type CreateV2BuildError = InngestOpError;
-/** Create a build Upload one linux/amd64 docker-save tar or tar.gz to upload_url in a PUT request with every header in upload_headers, then commit the upload to start conversion. Requires image-build access. */
+/** Create a build Build and docker save one linux/amd64 image locally. All image fields are required: tag (tag only, e.g. local), architecture (amd64), uploadSizeBytes (archive byte count), and uploadSha256 (archive SHA256, 64 lowercase hex characters without a prefix). Example: {"name":"python-tools","tag":"local","architecture":"amd64","uploadSizeBytes":123,"uploadSha256":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}. Use the actual size and hash of your archive. PUT the tar or tar.gz to uploadUrl with every uploadHeaders entry and Content-Length equal to uploadSizeBytes; allow enough time for large uploads. After the PUT succeeds, call commit_build with name and data.id, then poll get_build until ready or failed. Requires image-build access. */
 export const createV2Build: API.OperationMethod<
   CreateV2BuildRequest,
   V2CreateBuildResponse,
   CreateV2BuildError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateV2BuildRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<V2CreateBuildResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<CreateV2BuildRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<V2CreateBuildResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1710,8 +1846,8 @@ export const createV2Cancellation: API.OperationMethod<
   CreateV2CancellationError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateV2CancellationRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<V2CreateCancellationResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateV2CancellationRequest>,
+  output: __S(178, __c11, 2) as any as S.Schema<V2CreateCancellationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1728,8 +1864,8 @@ export const createV2Replay: API.OperationMethod<
   CreateV2ReplayError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateV2ReplayRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<V2CreateReplayResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateV2ReplayRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<V2CreateReplayResponse>,
   errors: [BadRequest],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1746,8 +1882,8 @@ export const createV2Sandbox: API.OperationMethod<
   CreateV2SandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CreateV2SandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<V2CreateSandboxResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<CreateV2SandboxRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<V2CreateSandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1764,8 +1900,8 @@ export const createV2SandboxSnapshot: API.OperationMethod<
   CreateV2SandboxSnapshotError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateV2SandboxSnapshotRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<V2CreateSandboxSnapshotResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateV2SandboxSnapshotRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<V2CreateSandboxSnapshotResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1782,14 +1918,32 @@ export const createV2Score: API.OperationMethod<
   CreateV2ScoreError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(339, __c21, 3) as any as S.Schema<CreateV2ScoreRequest>,
-  output: __S(342, __c21, 6) as any as S.Schema<V2CreateScoreResponse>,
+  input: __S(371, __c23, 3) as any as S.Schema<CreateV2ScoreRequest>,
+  output: __S(374, __c23, 6) as any as S.Schema<V2CreateScoreResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateV2Score",
+}));
+
+export type DeleteV2AppError = InngestOpError;
+/** Delete app Deletes an app that Inngest compute runs as a connect app. The app is archived, which cancels its runs and stops new ones, and its workers stop within about a minute and stop counting toward compute usage. Unarchiving the app does not start them again: unarchive it and deploy it to run it again. Run history and builds are kept. Deleting an app that is already deleted, or archived with no workers, returns 200 and changes nothing. An active app that compute does not run as a connect app returns 400; archive it instead. Send no request body. The dev server returns 501. */
+export const deleteV2App: API.OperationMethod<
+  DeleteV2AppRequest,
+  V2DeleteAppResponse,
+  DeleteV2AppError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteV2AppRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<V2DeleteAppResponse>,
+  errors: [],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteV2App",
 }));
 
 export type DeleteV2SandboxSnapshotError = InngestOpError;
@@ -1800,8 +1954,8 @@ export const deleteV2SandboxSnapshot: API.OperationMethod<
   DeleteV2SandboxSnapshotError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteV2SandboxSnapshotRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<DeleteV2SandboxSnapshotResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteV2SandboxSnapshotRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<DeleteV2SandboxSnapshotResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1818,8 +1972,8 @@ export const execV2Sandbox: API.OperationMethod<
   ExecV2SandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ExecV2SandboxRequest>,
-  output: __S(386, __c24, 2) as any as S.Schema<V2ExecSandboxResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<ExecV2SandboxRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<V2ExecSandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1836,8 +1990,8 @@ export const getV2App: API.OperationMethod<
   GetV2AppError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetV2AppRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<V2GetAppResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetV2AppRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<V2GetAppResponse>,
   errors: [AppNotFound],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1856,8 +2010,8 @@ export const getV2Apps: API.PaginatedOperationMethod<
   V2App
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(432, __c27, 0) as any as S.Schema<GetV2AppsRequest>,
-    output: __S(434, __c27, 2) as any as S.Schema<V2GetAppsResponse>,
+    input: __S(496, __c31, 0) as any as S.Schema<GetV2AppsRequest>,
+    output: __S(498, __c31, 2) as any as S.Schema<V2GetAppsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -1883,8 +2037,8 @@ export const getV2AppSync: API.OperationMethod<
   GetV2AppSyncError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetV2AppSyncRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<V2GetAppSyncResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetV2AppSyncRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<V2GetAppSyncResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1901,8 +2055,8 @@ export const getV2Build: API.OperationMethod<
   GetV2BuildError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetV2BuildRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2BuildResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetV2BuildRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<V2BuildResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1919,8 +2073,8 @@ export const getV2Event: API.OperationMethod<
   GetV2EventError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetV2EventRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<V2GetEventResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetV2EventRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<V2GetEventResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1939,8 +2093,8 @@ export const getV2EventRuns: API.PaginatedOperationMethod<
   V2FunctionRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c34, 0) as any as S.Schema<GetV2EventRunsRequest>,
-    output: __S(609, __c38, 1) as any as S.Schema<V2GetEventRunsResponse>,
+    input: __S(608, __c38, 0) as any as S.Schema<GetV2EventRunsRequest>,
+    output: __S(657, __c41, 1) as any as S.Schema<V2GetEventRunsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -1966,8 +2120,8 @@ export const getV2Experiment: API.OperationMethod<
   GetV2ExperimentError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetV2ExperimentRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<V2GetExperimentResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetV2ExperimentRequest>,
+  output: __S(680, __c42, 8) as any as S.Schema<V2GetExperimentResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -1984,8 +2138,8 @@ export const getV2Function: API.OperationMethod<
   GetV2FunctionError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetV2FunctionRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<V2GetFunctionResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetV2FunctionRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<V2GetFunctionResponse>,
   errors: [FunctionNotFound],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2002,8 +2156,8 @@ export const getV2FunctionRun: API.OperationMethod<
   GetV2FunctionRunError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetV2FunctionRunRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<V2GetFunctionRunResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<GetV2FunctionRunRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<V2GetFunctionRunResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2022,8 +2176,8 @@ export const getV2Functions: API.PaginatedOperationMethod<
   V2Function
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c44, 0) as any as S.Schema<GetV2FunctionsRequest>,
-    output: __S(706, __c44, 2) as any as S.Schema<V2GetFunctionsResponse>,
+    input: __S(720, __c45, 0) as any as S.Schema<GetV2FunctionsRequest>,
+    output: __S(722, __c45, 2) as any as S.Schema<V2GetFunctionsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2049,14 +2203,50 @@ export const getV2FunctionTrace: API.OperationMethod<
   GetV2FunctionTraceError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<GetV2FunctionTraceRequest>,
-  output: __S(726, __c45, 6) as any as S.Schema<V2GetFunctionTraceResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetV2FunctionTraceRequest>,
+  output: __S(742, __c46, 6) as any as S.Schema<V2GetFunctionTraceResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetV2FunctionTrace",
+}));
+
+export type GetV2ObjectInboxError = InngestOpError;
+/** Get object inbox events Fetches the unread events from an object inbox for a run. Only events that were in the inbox at the run's first request are returned. */
+export const getV2ObjectInbox: API.OperationMethod<
+  GetV2ObjectInboxRequest,
+  V2GetObjectInboxResponse,
+  GetV2ObjectInboxError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(752, __c47, 0) as any as S.Schema<GetV2ObjectInboxRequest>,
+  output: __S(755, __c47, 3) as any as S.Schema<V2GetObjectInboxResponse>,
+  errors: [],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV2ObjectInbox",
+}));
+
+export type GetV2ObjectStateError = InngestOpError;
+/** Get object state Fetches the committed state of the instance of an object function for a key, and for a scope when the function is scoped. Read-only: a caller sees whatever the last run for the key committed. A key with no instance, one that never committed, or one that has expired returns null state and no version. Send the version you already have to get unchanged: true and no state when nothing has committed since. */
+export const getV2ObjectState: API.OperationMethod<
+  GetV2ObjectStateRequest,
+  V2GetObjectStateResponse,
+  GetV2ObjectStateError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<GetV2ObjectStateRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<V2GetObjectStateResponse>,
+  errors: [],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV2ObjectState",
 }));
 
 export type GetV2SandboxError = InngestOpError;
@@ -2067,8 +2257,8 @@ export const getV2Sandbox: API.OperationMethod<
   GetV2SandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetV2SandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<V2GetSandboxResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetV2SandboxRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<V2GetSandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2085,8 +2275,8 @@ export const getV2SandboxProcess: API.OperationMethod<
   GetV2SandboxProcessError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetV2SandboxProcessRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<V2GetSandboxProcessResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<GetV2SandboxProcessRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<V2GetSandboxProcessResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2103,8 +2293,8 @@ export const getV2SandboxProcessOutput: API.OperationMethod<
   GetV2SandboxProcessOutputError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetV2SandboxProcessOutputRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<V2GetSandboxProcessOutputResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<GetV2SandboxProcessOutputRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<V2GetSandboxProcessOutputResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2121,8 +2311,8 @@ export const getV2SandboxSnapshot: API.OperationMethod<
   GetV2SandboxSnapshotError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetV2SandboxSnapshotRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<V2GetSandboxSnapshotResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetV2SandboxSnapshotRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<V2GetSandboxSnapshotResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2141,8 +2331,8 @@ export const listV2AppSyncs: API.PaginatedOperationMethod<
   V2Sync
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(848, __c53, 0) as any as S.Schema<ListV2AppSyncsRequest>,
-    output: __S(850, __c53, 2) as any as S.Schema<V2ListAppSyncsResponse>,
+    input: __S(896, __c56, 0) as any as S.Schema<ListV2AppSyncsRequest>,
+    output: __S(898, __c56, 2) as any as S.Schema<V2ListAppSyncsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2168,8 +2358,8 @@ export const listV2Builds: API.OperationMethod<
   ListV2BuildsError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListV2BuildsRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<V2ListBuildsResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ListV2BuildsRequest>,
+  output: __S(930, __c58, 2) as any as S.Schema<V2ListBuildsResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2186,8 +2376,8 @@ export const listV2Deploys: API.OperationMethod<
   ListV2DeploysError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListV2DeploysRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<V2ListDeploysResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ListV2DeploysRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<V2ListDeploysResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2206,8 +2396,8 @@ export const listV2Events: API.PaginatedOperationMethod<
   V2Event
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(912, __c57, 0) as any as S.Schema<ListV2EventsRequest>,
-    output: __S(914, __c57, 2) as any as S.Schema<V2ListEventsResponse>,
+    input: __S(976, __c61, 0) as any as S.Schema<ListV2EventsRequest>,
+    output: __S(978, __c61, 2) as any as S.Schema<V2ListEventsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2235,8 +2425,8 @@ export const listV2Experiments: API.PaginatedOperationMethod<
   V2Experiment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(928, __c58, 0) as any as S.Schema<ListV2ExperimentsRequest>,
-    output: __S(946, __c59, 2) as any as S.Schema<V2ListExperimentsResponse>,
+    input: __S(992, __c62, 0) as any as S.Schema<ListV2ExperimentsRequest>,
+    output: __S(1010, __c63, 2) as any as S.Schema<V2ListExperimentsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2264,8 +2454,8 @@ export const listV2Experiments2: API.PaginatedOperationMethod<
   V2Experiment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(976, __c61, 0) as any as S.Schema<ListV2Experiments2Request>,
-    output: __S(946, __c59, 2) as any as S.Schema<V2ListExperimentsResponse>,
+    input: __S(1024, __c64, 0) as any as S.Schema<ListV2Experiments2Request>,
+    output: __S(1010, __c63, 2) as any as S.Schema<V2ListExperimentsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2293,8 +2483,8 @@ export const listV2FunctionRuns: API.PaginatedOperationMethod<
   V2FunctionRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c62, 0) as any as S.Schema<ListV2FunctionRunsRequest>,
-    output: __S(609, __c38, 1) as any as S.Schema<V2ListFunctionRunsResponse>,
+    input: __S(1040, __c65, 0) as any as S.Schema<ListV2FunctionRunsRequest>,
+    output: __S(657, __c41, 1) as any as S.Schema<V2ListFunctionRunsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2322,8 +2512,8 @@ export const listV2InsightsEventSchemas: API.PaginatedOperationMethod<
   V2InsightsEventSchema
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1008, __c63, 0) as any as S.Schema<ListV2InsightsEventSchemasRequest>,
-    output: __S(1011, __c63, 3) as any as S.Schema<V2ListInsightsEventSchemasResponse>,
+    input: __S(1056, __c66, 0) as any as S.Schema<ListV2InsightsEventSchemasRequest>,
+    output: __S(1059, __c66, 3) as any as S.Schema<V2ListInsightsEventSchemasResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2349,8 +2539,8 @@ export const listV2InsightsTables: API.OperationMethod<
   ListV2InsightsTablesError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListV2InsightsTablesRequest>,
-  output: __S(1029, __c64, 5) as any as S.Schema<V2ListInsightsTablesResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ListV2InsightsTablesRequest>,
+  output: __S(1077, __c67, 5) as any as S.Schema<V2ListInsightsTablesResponse>,
   errors: [Forbidden],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2369,8 +2559,8 @@ export const listV2Runs: API.PaginatedOperationMethod<
   V2FunctionRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1040, __c65, 0) as any as S.Schema<ListV2RunsRequest>,
-    output: __S(609, __c38, 1) as any as S.Schema<V2ListRunsResponse>,
+    input: __S(1088, __c68, 0) as any as S.Schema<ListV2RunsRequest>,
+    output: __S(657, __c41, 1) as any as S.Schema<V2ListRunsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2398,8 +2588,8 @@ export const listV2Sandboxes: API.PaginatedOperationMethod<
   V2Sandbox
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1056, __c66, 0) as any as S.Schema<ListV2SandboxesRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<V2ListSandboxesResponse>,
+    input: __S(1104, __c69, 0) as any as S.Schema<ListV2SandboxesRequest>,
+    output: __S(1106, __c69, 2) as any as S.Schema<V2ListSandboxesResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2427,8 +2617,8 @@ export const listV2SandboxProcesses: API.PaginatedOperationMethod<
   V2SandboxProcess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1072, __c67, 0) as any as S.Schema<ListV2SandboxProcessesRequest>,
-    output: __S(1074, __c67, 2) as any as S.Schema<V2ListSandboxProcessesResponse>,
+    input: __S(1120, __c70, 0) as any as S.Schema<ListV2SandboxProcessesRequest>,
+    output: __S(1122, __c70, 2) as any as S.Schema<V2ListSandboxProcessesResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2456,8 +2646,8 @@ export const listV2SandboxSnapshots: API.PaginatedOperationMethod<
   V2SandboxSnapshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1088, __c68, 0) as any as S.Schema<ListV2SandboxSnapshotsRequest>,
-    output: __S(1090, __c68, 2) as any as S.Schema<V2ListSandboxSnapshotsResponse>,
+    input: __S(1136, __c71, 0) as any as S.Schema<ListV2SandboxSnapshotsRequest>,
+    output: __S(1138, __c71, 2) as any as S.Schema<V2ListSandboxSnapshotsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2485,8 +2675,8 @@ export const listV2SessionKeys: API.PaginatedOperationMethod<
   V2SessionKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1104, __c69, 0) as any as S.Schema<ListV2SessionKeysRequest>,
-    output: __S(1107, __c69, 3) as any as S.Schema<V2ListSessionKeysResponse>,
+    input: __S(1152, __c72, 0) as any as S.Schema<ListV2SessionKeysRequest>,
+    output: __S(1155, __c72, 3) as any as S.Schema<V2ListSessionKeysResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2514,8 +2704,8 @@ export const listV2SessionRuns: API.PaginatedOperationMethod<
   V2SessionRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c70, 0) as any as S.Schema<ListV2SessionRunsRequest>,
-    output: __S(1123, __c70, 3) as any as S.Schema<V2ListSessionRunsResponse>,
+    input: __S(1168, __c73, 0) as any as S.Schema<ListV2SessionRunsRequest>,
+    output: __S(1171, __c73, 3) as any as S.Schema<V2ListSessionRunsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2543,8 +2733,8 @@ export const listV2Sessions: API.PaginatedOperationMethod<
   V2SessionGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1136, __c71, 0) as any as S.Schema<ListV2SessionsRequest>,
-    output: __S(1140, __c71, 4) as any as S.Schema<V2ListSessionsResponse>,
+    input: __S(1184, __c74, 0) as any as S.Schema<ListV2SessionsRequest>,
+    output: __S(1188, __c74, 4) as any as S.Schema<V2ListSessionsResponse>,
     errors: [],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -2570,8 +2760,8 @@ export const pauseV2Function: API.OperationMethod<
   PauseV2FunctionError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<PauseV2FunctionRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<V2PauseFunctionResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<PauseV2FunctionRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<V2PauseFunctionResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2588,8 +2778,8 @@ export const pauseV2Functions: API.OperationMethod<
   PauseV2FunctionsError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<PauseV2FunctionsRequest>,
-  output: __S(1186, __c74, 2) as any as S.Schema<V2PauseFunctionsResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<PauseV2FunctionsRequest>,
+  output: __S(1234, __c77, 2) as any as S.Schema<V2PauseFunctionsResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2606,8 +2796,8 @@ export const pauseV2Sandbox: API.OperationMethod<
   PauseV2SandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<PauseV2SandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<V2PauseSandboxResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<PauseV2SandboxRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<V2PauseSandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2624,8 +2814,8 @@ export const readV2SandboxFile: API.OperationMethod<
   ReadV2SandboxFileError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ReadV2SandboxFileRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<ReadV2SandboxFileResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ReadV2SandboxFileRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<ReadV2SandboxFileResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2642,8 +2832,8 @@ export const resumeV2Function: API.OperationMethod<
   ResumeV2FunctionError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ResumeV2FunctionRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<V2ResumeFunctionResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ResumeV2FunctionRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<V2ResumeFunctionResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2660,8 +2850,8 @@ export const resumeV2Functions: API.OperationMethod<
   ResumeV2FunctionsError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ResumeV2FunctionsRequest>,
-  output: __S(1186, __c74, 2) as any as S.Schema<V2ResumeFunctionsResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ResumeV2FunctionsRequest>,
+  output: __S(1234, __c77, 2) as any as S.Schema<V2ResumeFunctionsResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2678,8 +2868,8 @@ export const resumeV2Sandbox: API.OperationMethod<
   ResumeV2SandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ResumeV2SandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<V2ResumeSandboxResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<ResumeV2SandboxRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<V2ResumeSandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2696,8 +2886,8 @@ export const signalV2SandboxProcess: API.OperationMethod<
   SignalV2SandboxProcessError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<SignalV2SandboxProcessRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<SignalV2SandboxProcessResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<SignalV2SandboxProcessRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<SignalV2SandboxProcessResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2714,8 +2904,8 @@ export const startV2SandboxProcess: API.OperationMethod<
   StartV2SandboxProcessError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<StartV2SandboxProcessRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<V2StartSandboxProcessResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<StartV2SandboxProcessRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<V2StartSandboxProcessResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2740,8 +2930,8 @@ export const syncV2App: API.OperationMethod<
   SyncV2AppError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<SyncV2AppRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<V2SyncAppResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<SyncV2AppRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<V2SyncAppResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -2758,6 +2948,24 @@ export const syncV2App: API.OperationMethod<
   span: "SyncV2App",
 }));
 
+export type UnarchiveV2FunctionError = BadRequest | Forbidden | NotFound | InngestOpError;
+/** Unarchive a function Unarchives a function and restores its last synced configuration. Returns HTTP 200 with isArchived set to false. Cloud only. */
+export const unarchiveV2Function: API.OperationMethod<
+  UnarchiveV2FunctionRequest,
+  V2UnarchiveFunctionResponse,
+  UnarchiveV2FunctionError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c86, 0) as any as S.Schema<UnarchiveV2FunctionRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<V2UnarchiveFunctionResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnarchiveV2Function",
+}));
+
 export type V2CancelDeployError = InngestOpError;
 /** Cancel an unfinished deploy */
 export const v2CancelDeploy: API.OperationMethod<
@@ -2766,8 +2974,8 @@ export const v2CancelDeploy: API.OperationMethod<
   V2CancelDeployError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<V2CancelDeployRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2DeployResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<V2CancelDeployRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<V2DeployResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2784,8 +2992,8 @@ export const v2CommitDeploy: API.OperationMethod<
   V2CommitDeployError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<V2CommitDeployRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2DeployResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<V2CommitDeployRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<V2DeployResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2795,15 +3003,15 @@ export const v2CommitDeploy: API.OperationMethod<
 }));
 
 export type V2CreateDeployError = InngestOpError;
-/** Create a deploy Provide config from the selected apps entry in inngest.toml with exactly one of serve or connect. Memory defaults to 2048 MiB, CPU to 1 vCPU, and connect replicas to 1. Serve path defaults to /api/inngest and an omitted port is discovered from the image's exposed ports at launch. Omitted serve_config settings use node defaults. Upload one linux/amd64 docker-save tar or tar.gz to upload_url in a PUT request with every header in upload_headers, then commit the upload to build a function artifact. Runtime ENV, ENTRYPOINT, and CMD come from the image. Requires image-build access. */
+/** Create a deploy Build and docker save one linux/amd64 image locally. All image fields are required: tag (tag only, e.g. local), architecture (amd64), uploadSizeBytes (archive byte count), and uploadSha256 (archive SHA256, 64 lowercase hex characters without a prefix). Provide config from the selected apps entry in inngest.toml with exactly one of serve or connect. Example: {"name":"hello-compute","tag":"local","architecture":"amd64","uploadSizeBytes":123,"uploadSha256":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","config":{"serve":{"port":8080,"path":"/api/inngest"}}}. Use the actual size and hash of your archive. Memory defaults to 2048 MiB, CPU to 1 vCPU, and connect replicas to 1. Serve path defaults to /api/inngest and an omitted port is discovered from the image's exposed ports at launch. Omitted serve_config settings use node defaults. PUT the tar or tar.gz to uploadUrl with every uploadHeaders entry and Content-Length equal to uploadSizeBytes; allow enough time for large uploads. After the PUT succeeds, call commit_deploy with name and data.id, then poll get_deploy until ready or failed. Ready means the artifact is published; for serve apps, also wait for data.sync.status to be synced, or inspect a failed sync before invoking a function. Runtime ENV, ENTRYPOINT, and CMD come from the image. Requires image-build access. */
 export const v2CreateDeploy: API.OperationMethod<
   V2CreateDeployRequest,
   V2CreateDeployResponse,
   V2CreateDeployError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1365, __c85, 5) as any as S.Schema<V2CreateDeployRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<V2CreateDeployResponse>,
+  input: __S(1445, __c90, 5) as any as S.Schema<V2CreateDeployRequest>,
+  output: __S(1446, __c90, 6) as any as S.Schema<V2CreateDeployResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2820,8 +3028,8 @@ export const v2DestroySandbox: API.OperationMethod<
   V2DestroySandboxError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<V2DestroySandboxRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<V2DestroySandboxResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<V2DestroySandboxRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<V2DestroySandboxResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2838,8 +3046,8 @@ export const v2GetDeploy: API.OperationMethod<
   V2GetDeployError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<V2GetDeployRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<V2DeployResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<V2GetDeployRequest>,
+  output: __S(1408, __c88, 0) as any as S.Schema<V2DeployResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2861,8 +3069,8 @@ export const v2QueryInsights: API.OperationMethod<
   V2QueryInsightsError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<V2QueryInsightsRequest>,
-  output: __S(1422, __c88, 14) as any as S.Schema<V2QueryInsightsResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<V2QueryInsightsRequest>,
+  output: __S(1502, __c93, 14) as any as S.Schema<V2QueryInsightsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2883,8 +3091,8 @@ export const v2QueryInsightsPrompt: API.OperationMethod<
   V2QueryInsightsPromptError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<V2QueryInsightsPromptRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<V2QueryInsightsPromptResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<V2QueryInsightsPromptRequest>,
+  output: __S(1522, __c95, 2) as any as S.Schema<V2QueryInsightsPromptResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2901,8 +3109,8 @@ export const v2Rerun: API.OperationMethod<
   V2RerunError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1457, __c91, 1) as any as S.Schema<V2RerunRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<V2RerunResponse>,
+  input: __S(1537, __c96, 1) as any as S.Schema<V2RerunRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<V2RerunResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2919,8 +3127,8 @@ export const v2StreamSandboxLogs: API.OperationMethod<
   V2StreamSandboxLogsError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<V2StreamSandboxLogsRequest>,
-  output: __S(1490, __c93, 2) as any as S.Schema<V2StreamSandboxLogsResponse2>,
+  input: __S(1552, __c97, 0) as any as S.Schema<V2StreamSandboxLogsRequest>,
+  output: __S(1570, __c98, 2) as any as S.Schema<V2StreamSandboxLogsResponse2>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2937,8 +3145,8 @@ export const v2StreamSandboxProcessOutput: API.OperationMethod<
   V2StreamSandboxProcessOutputError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<V2StreamSandboxProcessOutputRequest>,
-  output: __S(1490, __c93, 2) as any as S.Schema<V2StreamSandboxProcessOutputResponse2>,
+  input: __S(1600, __c100, 0) as any as S.Schema<V2StreamSandboxProcessOutputRequest>,
+  output: __S(1570, __c98, 2) as any as S.Schema<V2StreamSandboxProcessOutputResponse2>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2955,8 +3163,8 @@ export const v2WriteSandboxFile: API.OperationMethod<
   V2WriteSandboxFileError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<V2WriteSandboxFileRequest>,
-  output: __S(1538, __c96, 2) as any as S.Schema<V2WriteSandboxFileResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<V2WriteSandboxFileRequest>,
+  output: __S(1618, __c101, 2) as any as S.Schema<V2WriteSandboxFileResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -2973,8 +3181,8 @@ export const waitV2SandboxProcess: API.OperationMethod<
   WaitV2SandboxProcessError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<WaitV2SandboxProcessRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<V2WaitSandboxProcessResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<WaitV2SandboxProcessRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<V2WaitSandboxProcessResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -3000,25 +3208,6 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.String),
-          until: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2TimeRange" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cachedUntil: S.optional(S.String),
-          fetchedAt: S.optional(S.String),
-          timeRange: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "V2ResponseMetadata" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           appId: S.optional(S.String),
           error: S.optional(__S(0, __c0, 0)),
           id: S.optional(S.String),
@@ -3028,13 +3217,71 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(16, __c1, 0)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2SyncAppResponse" });
   }
 }
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          until: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2TimeRange" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cachedUntil: S.optional(S.String),
+          fetchedAt: S.optional(S.String),
+          timeRange: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "V2ResponseMetadata" });
+  }
+}
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          buildId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/builds/{buildId}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelV2BuildRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          architecture: S.optional(S.String),
+          artifactDigest: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          error: S.optional(S.String),
+          finishedAt: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          tag: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2Build" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(64, __c4, 0)),
+        }),
+      ).annotate({ identifier: "V2BuildResponse" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3044,7 +3291,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CancelV2RunRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3055,13 +3302,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(64, __c4, 0)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(112, __c7, 0)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2CancelRunResponse" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3072,40 +3319,36 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CommitV2BuildRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          architecture: S.optional(S.String),
-          tag: S.optional(S.String),
-          uploadSha256: S.optional(S.String),
-          uploadSizeBytes: S.optional(S.String),
+          architecture: S.String,
+          tag: S.String,
+          uploadSha256: S.String,
+          uploadSizeBytes: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/builds/{name}", code: 200 })),
       ).annotate({ identifier: "CreateV2BuildRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1584, __c99, 0)),
+          data: S.optional(__S(64, __c4, 0)),
           expiresAt: S.optional(S.String),
-          uploadHeaders: S.optional(__S(112, __c7, 0)),
+          uploadHeaders: S.optional(__S(160, __c10, 0)),
           uploadUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2CreateBuildResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3140,13 +3383,13 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(145, __c9, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(177, __c11, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2CreateCancellationResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3155,7 +3398,7 @@ function __c10(j: number): any {
           functionId: S.String.pipe(T.Label()),
           from: S.String,
           name: S.String,
-          statuses: __S(176, __c11, 0),
+          statuses: __S(208, __c13, 0),
           until: S.String,
         }).pipe(
           T.Http({
@@ -3173,42 +3416,42 @@ function __c10(j: number): any {
           functionId: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          statuses: S.optional(__S(176, __c11, 0)),
+          statuses: S.optional(__S(208, __c13, 0)),
           until: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2Replay" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(161, __c10, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(193, __c12, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2CreateReplayResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(112, __c7, 0)),
+          environment: S.optional(__S(160, __c10, 0)),
           image: S.optional(S.String),
           memoryMb: S.optional(S.Number),
           name: S.optional(S.String),
-          secrets: S.optional(__S(240, __c15, 0)),
+          secrets: S.optional(__S(272, __c17, 0)),
           snapshotId: S.optional(S.String),
           vcpu: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateV2SandboxRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3218,7 +3461,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "V2SandboxResponseMetadata" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3229,13 +3472,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "V2SandboxResourceSpec" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3247,7 +3490,7 @@ function __c16(j: number): any {
           imageDigest: S.optional(S.String),
           imageRef: S.optional(S.String),
           name: S.optional(S.String),
-          resources: S.optional(__S(224, __c14, 0)),
+          resources: S.optional(__S(256, __c16, 0)),
           startedAt: S.optional(S.String),
           status: S.optional(S.String),
           vpcId: S.optional(S.String),
@@ -3255,18 +3498,18 @@ function __c16(j: number): any {
       ).annotate({ identifier: "V2Sandbox" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(256, __c16, 0)),
-          metadata: S.optional(__S(208, __c13, 0)),
+          data: S.optional(__S(288, __c18, 0)),
+          metadata: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "V2CreateSandboxResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3277,18 +3520,18 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateV2SandboxSnapshotRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(320, __c20, 0)),
-          metadata: S.optional(__S(208, __c13, 0)),
+          data: S.optional(__S(352, __c22, 0)),
+          metadata: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "V2CreateSandboxSnapshotResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3301,7 +3544,7 @@ function __c20(j: number): any {
           id: S.optional(S.String),
           memoryPackCount: S.optional(S.Number),
           name: S.optional(S.String),
-          resources: S.optional(__S(224, __c14, 0)),
+          resources: S.optional(__S(256, __c16, 0)),
           sourceImageId: S.optional(S.String),
           status: S.optional(S.String),
           storedBytes: S.optional(S.String),
@@ -3310,7 +3553,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "V2SandboxSnapshot" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3322,25 +3565,25 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          experiment: S.optional(__S(336, __c21, 0)),
+          experiment: S.optional(__S(368, __c23, 0)),
           name: S.optional(S.String),
           stepId: S.optional(S.String),
           value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "V2CreateScoreInput" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           runId: S.String.pipe(T.Label()),
-          body: __S(338, __c21, 2).pipe(T.HttpBody()),
+          body: __S(370, __c23, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/runs/{runId}/scores", code: 200 })),
       ).annotate({ identifier: "CreateV2ScoreRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          experiment: S.optional(__S(336, __c21, 0)),
+          experiment: S.optional(__S(368, __c23, 0)),
           name: S.optional(S.String),
           runId: S.optional(S.String),
           stepId: S.optional(S.String),
@@ -3348,32 +3591,14 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "V2Score" });
     case 5:
-      return S.Array(__S(340, __c21, 4));
+      return S.Array(__S(372, __c23, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(341, __c21, 5)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(373, __c23, 5)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2CreateScoreResponse" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/snapshots/{snapshotId}", code: 200 })),
-      ).annotate({ identifier: "DeleteV2SandboxSnapshotRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "DeleteV2SandboxSnapshotResponse",
-      });
   }
 }
 function __c24(j: number): any {
@@ -3381,29 +3606,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          command: S.optional(__S(240, __c15, 0)),
-          cwd: S.optional(S.String),
-          environment: S.optional(__S(112, __c7, 0)),
-          timeout: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/exec", code: 200 })),
-      ).annotate({ identifier: "ExecV2SandboxRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          encoding: S.optional(S.String),
-          exitCode: S.optional(S.Number),
-          stderr: S.optional(S.String),
-          stdout: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2ExecSandboxData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(385, __c24, 1)),
-          metadata: S.optional(__S(208, __c13, 0)),
-        }),
-      ).annotate({ identifier: "V2ExecSandboxResponse" });
+          appId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/apps/{appId}", code: 200 })),
+      ).annotate({ identifier: "DeleteV2AppRequest" });
   }
 }
 function __c25(j: number): any {
@@ -3411,17 +3616,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appId: S.String.pipe(T.Label()),
-          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
-        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}", code: 200 })),
-      ).annotate({ identifier: "GetV2AppRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           data: S.optional(__S(417, __c26, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
-      ).annotate({ identifier: "V2GetAppResponse" });
+      ).annotate({ identifier: "V2DeleteAppResponse" });
   }
 }
 function __c26(j: number): any {
@@ -3460,6 +3658,65 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          snapshotId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/snapshots/{snapshotId}", code: 200 })),
+      ).annotate({ identifier: "DeleteV2SandboxSnapshotRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "DeleteV2SandboxSnapshotResponse",
+      });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          command: S.optional(__S(272, __c17, 0)),
+          cwd: S.optional(S.String),
+          environment: S.optional(__S(160, __c10, 0)),
+          timeout: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/exec", code: 200 })),
+      ).annotate({ identifier: "ExecV2SandboxRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          encoding: S.optional(S.String),
+          exitCode: S.optional(S.Number),
+          stderr: S.optional(S.String),
+          stdout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2ExecSandboxData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(465, __c29, 1)),
+          metadata: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "V2ExecSandboxResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
+        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}", code: 200 })),
+      ).annotate({ identifier: "GetV2AppRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
@@ -3471,14 +3728,14 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(433, __c27, 1),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
+          data: __S(497, __c31, 1),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
         }),
       ).annotate({ identifier: "V2GetAppsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3490,7 +3747,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "V2Page" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3502,13 +3759,13 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(480, __c30, 0)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(544, __c34, 0)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2GetAppSyncResponse" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3527,7 +3784,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "V2Sync" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3537,25 +3794,25 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetV2BuildRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           eventId: S.String.pipe(T.Label()),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/events/{eventId}", code: 200 })),
       ).annotate({ identifier: "GetV2EventRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(529, __c33, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(593, __c37, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2GetEventResponse" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3573,13 +3830,13 @@ function __c33(j: number): any {
           occurredAt: S.optional(S.String),
           payload: S.optional(S.Unknown),
           receivedAt: S.optional(S.String),
-          source: S.optional(__S(528, __c33, 0)),
+          source: S.optional(__S(592, __c37, 0)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2Event" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3587,27 +3844,17 @@ function __c34(j: number): any {
           eventId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/events/{eventId}/runs", code: 200 })),
       ).annotate({ identifier: "GetV2EventRunsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2AppRef" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app: S.optional(__S(560, __c35, 0)),
+          app: S.optional(__S(1664, __c104, 0)),
           id: S.optional(S.String),
           name: S.optional(S.String),
           slug: S.optional(S.String),
@@ -3615,7 +3862,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "V2FunctionRef" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3629,7 +3876,7 @@ function __c37(j: number): any {
         S.Struct({
           batchId: S.optional(S.String),
           cronSchedule: S.optional(S.String),
-          eventIds: S.optional(__S(240, __c15, 0)),
+          eventIds: S.optional(__S(272, __c17, 0)),
           eventName: S.optional(S.String),
           isBatch: S.optional(S.Boolean),
         }),
@@ -3637,37 +3884,37 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(560, __c35, 0)),
-          deferredFrom: S.optional(__S(592, __c37, 0)),
+          app: S.optional(__S(1664, __c104, 0)),
+          deferredFrom: S.optional(__S(640, __c40, 0)),
           durationMs: S.optional(S.String),
           endedAt: S.optional(S.String),
-          function: S.optional(__S(576, __c36, 0)),
+          function: S.optional(__S(624, __c39, 0)),
           id: S.optional(S.String),
           isDeferred: S.optional(S.Boolean),
           output: S.optional(S.Unknown),
           queuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           status: S.optional(S.String),
-          trigger: S.optional(__S(593, __c37, 1)),
+          trigger: S.optional(__S(641, __c40, 1)),
         }),
       ).annotate({ identifier: "V2FunctionRun" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(594, __c37, 2));
+      return S.Array(__S(642, __c40, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(608, __c38, 0),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
+          data: __S(656, __c41, 0),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
         }),
       ).annotate({ identifier: "V2GetEventRunsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3694,7 +3941,7 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "V2ExperimentVariantWeight" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3705,17 +3952,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "V2ExperimentVariantMetric" });
     case 4:
-      return S.Array(__S(627, __c39, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(628, __c39, 4)),
+          metrics: S.optional(__S(676, __c42, 4)),
           runCount: S.optional(S.Number),
           variantName: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2ExperimentVariantMetrics" });
     case 6:
-      return S.Array(__S(629, __c39, 5));
+      return S.Array(__S(677, __c42, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3723,20 +3970,20 @@ function __c39(j: number): any {
           id: S.optional(S.String),
           lastSeen: S.optional(S.String),
           selectionStrategy: S.optional(S.String),
-          variantWeights: S.optional(__S(626, __c39, 2)),
-          variants: S.optional(__S(630, __c39, 6)),
+          variantWeights: S.optional(__S(674, __c42, 2)),
+          variants: S.optional(__S(678, __c42, 6)),
         }),
       ).annotate({ identifier: "V2ExperimentDetail" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(631, __c39, 7)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(679, __c42, 7)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
       ).annotate({ identifier: "V2GetExperimentResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3748,7 +3995,1301 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetV2FunctionRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runId: S.String.pipe(T.Label()),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/runs/{runId}", code: 200 })),
+      ).annotate({ identifier: "GetV2FunctionRunRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(642, __c40, 2)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2GetFunctionRunResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
+        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}/functions", code: 200 })),
+      ).annotate({ identifier: "GetV2FunctionsRequest" });
+    case 1:
+      return S.Array(__S(1695, __c105, 15));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(721, __c45, 1),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2GetFunctionsResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runId: S.String.pipe(T.Label()),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/runs/{runId}/trace", code: 200 })),
+      ).annotate({ identifier: "GetV2FunctionTraceRequest" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(740, __c46, 4)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          isUser: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          scope: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          values: S.optional(__S(160, __c10, 0)),
+        }),
+      ).annotate({ identifier: "V2TraceSpanMetadata" });
+    case 3:
+      return S.Array(__S(738, __c46, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          children: S.optional(__S(737, __c46, 1)),
+          durationMs: S.optional(S.String),
+          endedAt: S.optional(S.String),
+          groupKind: S.optional(S.String),
+          id: S.optional(S.String),
+          input: S.optional(S.Unknown),
+          metadata: S.optional(__S(739, __c46, 3)),
+          name: S.optional(S.String),
+          origin: S.optional(S.String),
+          output: S.optional(S.Unknown),
+          queuedAt: S.optional(S.String),
+          startedAt: S.optional(S.String),
+          status: S.optional(S.String),
+          stepId: S.optional(S.String),
+          stepOp: S.optional(S.String),
+          stepType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2TraceSpan" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          rootSpan: S.optional(__S(740, __c46, 4)),
+          runId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2FunctionTrace" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(741, __c46, 5)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2GetFunctionTraceResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runId: S.String.pipe(T.Label()),
+          inbox: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/execution/runs/{runId}/object/inboxes/{inbox}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV2ObjectInboxRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.optional(S.Unknown),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2ObjectInboxEvent" });
+    case 2:
+      return S.Array(__S(753, __c47, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(754, __c47, 2)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2GetObjectInboxResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Query()),
+          version: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/apps/{appId}/functions/{functionId}/object", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetV2ObjectStateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.Unknown),
+          unchanged: S.optional(S.Boolean),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2ObjectState" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(769, __c48, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2GetObjectStateResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}", code: 200 })),
+      ).annotate({ identifier: "GetV2SandboxRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          processId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/processes/{processId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetV2SandboxProcessRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.optional(__S(272, __c17, 0)),
+          endedAt: S.optional(S.String),
+          exitCode: S.optional(S.Number),
+          id: S.optional(S.String),
+          pid: S.optional(S.Number),
+          startedAt: S.optional(S.String),
+          state: S.optional(S.String),
+          terminationSignal: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2SandboxProcess" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(816, __c51, 0)),
+          metadata: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "V2GetSandboxProcessResponse" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          processId: S.String.pipe(T.Label()),
+          tailBytes: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/sandboxes/{sandboxId}/processes/{processId}/output",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV2SandboxProcessOutputRequest" });
+    case 1:
+      return S.Array(__S(864, __c54, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          chunks: S.optional(__S(849, __c53, 1)),
+        }),
+      ).annotate({ identifier: "V2GetSandboxProcessOutputData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(850, __c53, 2)),
+          metadata: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "V2GetSandboxProcessOutputResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          at: S.optional(S.String),
+          data: S.optional(S.String),
+          encoding: S.optional(S.String),
+          stream: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2SandboxLogChunk" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          snapshotId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}", code: 200 })),
+      ).annotate({ identifier: "GetV2SandboxSnapshotRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}/syncs", code: 200 })),
+      ).annotate({ identifier: "ListV2AppSyncsRequest" });
+    case 1:
+      return S.Array(__S(544, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(897, __c56, 1),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListAppSyncsResponse" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(0, __c0, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(912, __c57, 0)),
+        }),
+      ).annotate({ identifier: "V2ErrorResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/builds", code: 200 })),
+      ).annotate({ identifier: "ListV2BuildsRequest" });
+    case 1:
+      return S.Array(__S(64, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(929, __c58, 1)),
+        }),
+      ).annotate({ identifier: "V2ListBuildsResponse" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deploys", code: 200 })),
+      ).annotate({ identifier: "ListV2DeploysRequest" });
+    case 1:
+      return S.Array(__S(961, __c60, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(945, __c59, 1)),
+        }),
+      ).annotate({ identifier: "V2ListDeploysResponse" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(S.String),
+          status: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2DeploySync" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          architecture: S.optional(S.String),
+          artifactDigest: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          error: S.optional(S.String),
+          finishedAt: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.optional(S.String),
+          sync: S.optional(__S(960, __c60, 0)),
+          tag: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2Deploy" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/events", code: 200 })),
+      ).annotate({ identifier: "ListV2EventsRequest" });
+    case 1:
+      return S.Array(__S(593, __c37, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(977, __c61, 1),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListEventsResponse" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          appId: S.optional(S.String.pipe(T.Query())),
+          functionId: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/experiments", code: 200 })),
+      ).annotate({ identifier: "ListV2ExperimentsRequest" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          firstSeen: S.optional(S.String),
+          function: S.optional(__S(624, __c39, 0)),
+          id: S.optional(S.String),
+          lastSeen: S.optional(S.String),
+          selectionStrategy: S.optional(S.String),
+          totalRuns: S.optional(S.Number),
+          variantCount: S.optional(S.Number),
+          variants: S.optional(__S(272, __c17, 0)),
+        }),
+      ).annotate({ identifier: "V2Experiment" });
+    case 1:
+      return S.Array(__S(1008, __c63, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1009, __c63, 1),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListExperimentsResponse" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/apps/{appId}/functions/{functionId}/experiments",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListV2Experiments2Request" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+          timeField: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          isDeferred: S.optional(S.Boolean.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/apps/{appId}/functions/{functionId}/runs", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListV2FunctionRunsRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/insights/events/schemas", code: 200 })),
+      ).annotate({ identifier: "ListV2InsightsEventSchemasRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          schema: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "V2InsightsEventSchema" });
+    case 2:
+      return S.Array(__S(1057, __c66, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1058, __c66, 2),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListInsightsEventSchemasResponse" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/insights/tables", code: 200 })),
+      ).annotate({ identifier: "ListV2InsightsTablesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2InsightsTableColumn" });
+    case 2:
+      return S.Array(__S(1073, __c67, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(1074, __c67, 2)),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2InsightsTable" });
+    case 4:
+      return S.Array(__S(1075, __c67, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1076, __c67, 4)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2ListInsightsTablesResponse" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+          timeField: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          appId: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          functionId: S.optional(__S(272, __c17, 0).pipe(T.Query())),
+          isDeferred: S.optional(S.Boolean.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          include: S.optional(__S(208, __c13, 0).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/runs", code: 200 })),
+      ).annotate({ identifier: "ListV2RunsRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
+      ).annotate({ identifier: "ListV2SandboxesRequest" });
+    case 1:
+      return S.Array(__S(288, __c18, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1105, __c69, 1),
+          metadata: S.optional(__S(240, __c15, 0)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSandboxesResponse" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/processes", code: 200 })),
+      ).annotate({ identifier: "ListV2SandboxProcessesRequest" });
+    case 1:
+      return S.Array(__S(816, __c51, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1121, __c70, 1),
+          metadata: S.optional(__S(240, __c15, 0)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSandboxProcessesResponse" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/snapshots", code: 200 })),
+      ).annotate({ identifier: "ListV2SandboxSnapshotsRequest" });
+    case 1:
+      return S.Array(__S(352, __c22, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1137, __c71, 1),
+          metadata: S.optional(__S(240, __c15, 0)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSandboxSnapshotsResponse" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sessions", code: 200 })),
+      ).annotate({ identifier: "ListV2SessionKeysRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2SessionKey" });
+    case 2:
+      return S.Array(__S(1153, __c72, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1154, __c72, 2),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSessionKeysResponse" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sessionKey: S.String.pipe(T.Label()),
+          sessionId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/sessions/{sessionKey}/{sessionId}/runs", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListV2SessionRunsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endedAt: S.optional(S.String),
+          eventName: S.optional(S.String),
+          function: S.optional(__S(624, __c39, 0)),
+          id: S.optional(S.String),
+          queuedAt: S.optional(S.String),
+          startedAt: S.optional(S.String),
+          status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2SessionRun" });
+    case 2:
+      return S.Array(__S(1169, __c73, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1170, __c73, 2),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSessionRunsResponse" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sessionKey: S.String.pipe(T.Label()),
+          search: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          until: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sessions/{sessionKey}", code: 200 })),
+      ).annotate({ identifier: "ListV2SessionsRequest" });
+    case 1:
+      return S.Array(__S(624, __c39, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failedRunCount: S.optional(S.Number),
+          failureRate: S.optional(S.Number),
+          functions: S.optional(__S(1185, __c74, 1)),
+          id: S.optional(S.String),
+          lastActiveAt: S.optional(S.String),
+          runCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2SessionGroup" });
+    case 3:
+      return S.Array(__S(1186, __c74, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1187, __c74, 3),
+          metadata: S.optional(__S(33, __c2, 1)),
+          page: S.optional(__S(512, __c32, 0)),
+        }),
+      ).annotate({ identifier: "V2ListSessionsResponse" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/apps/{appId}/functions/{functionId}/pause", code: 200 }),
+        ),
+      ).annotate({ identifier: "PauseV2FunctionRequest" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionIds: __S(272, __c17, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/functions/pause", code: 200 })),
+      ).annotate({ identifier: "PauseV2FunctionsRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(0, __c0, 0)),
+          function: S.optional(__S(1695, __c105, 15)),
+          functionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2FunctionPauseResult" });
+    case 1:
+      return S.Array(__S(1232, __c77, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1233, __c77, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2PauseFunctionsResponse" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/pause", code: 200 })),
+      ).annotate({ identifier: "PauseV2SandboxRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/files", code: 200 })),
+      ).annotate({ identifier: "ReadV2SandboxFileRequest" });
+    case 1:
+      return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ReadV2SandboxFileResponse",
+      });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/apps/{appId}/functions/{functionId}/resume", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResumeV2FunctionRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionIds: __S(272, __c17, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/functions/resume", code: 200 })),
+      ).annotate({ identifier: "ResumeV2FunctionsRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/resume", code: 200 })),
+      ).annotate({ identifier: "ResumeV2SandboxRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          processId: S.String.pipe(T.Label()),
+          includeChildren: S.optional(S.Boolean),
+          signal: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sandboxes/{sandboxId}/processes/{processId}/signals",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SignalV2SandboxProcessRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          command: S.optional(__S(272, __c17, 0)),
+          cwd: S.optional(S.String),
+          environment: S.optional(__S(160, __c10, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/processes", code: 200 })),
+      ).annotate({ identifier: "StartV2SandboxProcessRequest" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
+          url: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/syncs", code: 200 })),
+      ).annotate({ identifier: "SyncV2AppRequest" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps/{appId}/functions/{functionId}/unarchive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnarchiveV2FunctionRequest" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deployId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/deploys/{deployId}/cancel", code: 200 })),
+      ).annotate({ identifier: "V2CancelDeployRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(961, __c60, 1)),
+        }),
+      ).annotate({ identifier: "V2DeployResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          deployId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/deploys/{name}/{deployId}/commit", code: 200 })),
+      ).annotate({ identifier: "V2CommitDeployRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          replicas: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2DeployConnectConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2DeployServeConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          idle: S.optional(S.String),
+          lifetime: S.optional(S.String),
+          maxRequests: S.optional(S.Number),
+          multiplex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2DeployServeRuntimeConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cpu: S.optional(S.Number),
+          memory: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2DeploySpec" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          connect: S.optional(__S(1440, __c90, 0)),
+          description: S.optional(S.String),
+          serve: S.optional(__S(1441, __c90, 1)),
+          serveConfig: S.optional(__S(1442, __c90, 2)),
+          spec: S.optional(__S(1443, __c90, 3)),
+        }),
+      ).annotate({ identifier: "V2DeployConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          architecture: S.String,
+          config: __S(1444, __c90, 4),
+          tag: S.String,
+          uploadSha256: S.String,
+          uploadSizeBytes: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/deploys/{name}", code: 200 })),
+      ).annotate({ identifier: "V2CreateDeployRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(961, __c60, 1)),
+          expiresAt: S.optional(S.String),
+          uploadHeaders: S.optional(__S(160, __c10, 0)),
+          uploadUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2CreateDeployResponse" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/sandboxes/{sandboxId}", code: 200 })),
+      ).annotate({ identifier: "V2DestroySandboxRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deployId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/deploys/{deployId}", code: 200 })),
+      ).annotate({ identifier: "V2GetDeployRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/insights/query", code: 200 })),
+      ).annotate({ identifier: "V2QueryInsightsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          wildcard: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "V2InsightsPathSegment" });
+    case 2:
+      return S.Array(__S(1489, __c93, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          hint: S.optional(S.String),
+          path: S.optional(__S(1490, __c93, 2)),
+        }),
+      ).annotate({ identifier: "V2InsightsPathHint" });
+    case 4:
+      return S.Array(__S(1491, __c93, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          pathHints: S.optional(__S(1492, __c93, 4)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2InsightsOutputColumn" });
+    case 6:
+      return S.Array(__S(1493, __c93, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          context: S.optional(S.String),
+          end: S.optional(S.Number),
+          start: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "V2InsightsDiagnosticPosition" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          position: S.optional(__S(1495, __c93, 7)),
+          severity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2InsightsDiagnostic" });
+    case 9:
+      return S.Array(__S(1496, __c93, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          limited: S.optional(S.Boolean),
+          primaryTable: S.optional(S.String),
+          tables: S.optional(__S(272, __c17, 0)),
+        }),
+      ).annotate({ identifier: "V2InsightsQueryInfo" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(1504, __c94, 0)),
+        }),
+      ).annotate({ identifier: "V2InsightsRow" });
+    case 12:
+      return S.Array(__S(1499, __c93, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(1494, __c93, 6)),
+          diagnostics: S.optional(__S(1497, __c93, 9)),
+          info: S.optional(__S(1498, __c93, 10)),
+          rows: S.optional(__S(1500, __c93, 12)),
+        }),
+      ).annotate({ identifier: "V2QueryInsightsData" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1501, __c93, 13)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2QueryInsightsResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/insights/query/prompt", code: 200 })),
+      ).annotate({ identifier: "V2QueryInsightsPromptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          sql: S.optional(S.String),
+          summary: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2QueryInsightsPromptData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1521, __c95, 1)),
+          metadata: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "V2QueryInsightsPromptResponse" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          input: S.optional(__S(1504, __c94, 0)),
+          stepId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2RerunFromStep" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          runId: S.String.pipe(T.Label()),
+          fromStep: S.optional(__S(1536, __c96, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/runs/{runId}/rerun", code: 200 })),
+      ).annotate({ identifier: "V2RerunRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          follow: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/logs", code: 200 })),
+      ).annotate({ identifier: "V2StreamSandboxLogsRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          details: S.optional(__S(1585, __c99, 1)),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RpcStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(864, __c54, 0)),
+        }),
+      ).annotate({ identifier: "V2StreamSandboxLogsResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(1568, __c98, 0)),
+          result: S.optional(__S(1569, __c98, 1)),
+        }),
+      ).annotate({ identifier: "V2StreamSandboxLogsResponse2" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _type: S.optional(S.String.pipe(T.Body("@type"))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProtobufAny" });
+    case 1:
+      return S.Array(__S(1584, __c99, 0));
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          processId: S.String.pipe(T.Label()),
+          tailBytes: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/sandboxes/{sandboxId}/processes/{processId}/output/stream",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "V2StreamSandboxProcessOutputRequest" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          path: S.optional(S.String.pipe(T.Query())),
+          mode: S.optional(S.String.pipe(T.Query())),
+          contentType: S.optional(S.String),
+          data: S.optional(S.String),
+          extensions: S.optional(__S(1585, __c99, 1)),
+        }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandboxId}/files", code: 200 })),
+      ).annotate({ identifier: "V2WriteSandboxFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bytesWritten: S.optional(S.Number),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2WriteSandboxFileData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1617, __c101, 1)),
+          metadata: S.optional(__S(240, __c15, 0)),
+        }),
+      ).annotate({ identifier: "V2WriteSandboxFileResponse" });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          processId: S.String.pipe(T.Label()),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/sandboxes/{sandboxId}/processes/{processId}/wait",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "WaitV2SandboxProcessRequest" });
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Label()),
+          functionId: S.String.pipe(T.Label()),
+          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps/{appId}/functions/{functionId}/archive",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ArchiveV2FunctionRequest" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2FunctionApp" });
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3759,7 +5300,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "V2FunctionCancellationConfiguration" });
     case 1:
-      return S.Array(__S(656, __c41, 0));
+      return S.Array(__S(1680, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3771,12 +5312,12 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          limit: S.optional(__S(658, __c41, 2)),
+          limit: S.optional(__S(1682, __c105, 2)),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2FunctionConcurrencyConfiguration" });
     case 4:
-      return S.Array(__S(659, __c41, 3));
+      return S.Array(__S(1683, __c105, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3826,15 +5367,15 @@ function __c41(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          cancellations: S.optional(__S(657, __c41, 1)),
-          concurrency: S.optional(__S(660, __c41, 4)),
-          debounce: S.optional(__S(661, __c41, 5)),
-          eventsBatch: S.optional(__S(662, __c41, 6)),
+          cancellations: S.optional(__S(1681, __c105, 1)),
+          concurrency: S.optional(__S(1684, __c105, 4)),
+          debounce: S.optional(__S(1685, __c105, 5)),
+          eventsBatch: S.optional(__S(1686, __c105, 6)),
           priority: S.optional(S.String),
-          rateLimit: S.optional(__S(663, __c41, 7)),
-          retries: S.optional(__S(664, __c41, 8)),
-          singleton: S.optional(__S(665, __c41, 9)),
-          throttle: S.optional(__S(666, __c41, 10)),
+          rateLimit: S.optional(__S(1687, __c105, 7)),
+          retries: S.optional(__S(1688, __c105, 8)),
+          singleton: S.optional(__S(1689, __c105, 9)),
+          throttle: S.optional(__S(1690, __c105, 10)),
         }),
       ).annotate({ identifier: "V2FunctionConfiguration" });
     case 12:
@@ -3853,1203 +5394,32 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "V2FunctionTrigger" });
     case 14:
-      return S.Array(__S(669, __c41, 13));
+      return S.Array(__S(1693, __c105, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(560, __c35, 0)),
-          configuration: S.optional(__S(667, __c41, 11)),
-          failureHandler: S.optional(__S(668, __c41, 12)),
+          app: S.optional(__S(1664, __c104, 0)),
+          configuration: S.optional(__S(1691, __c105, 11)),
+          failureHandler: S.optional(__S(1692, __c105, 12)),
           id: S.optional(S.String),
           isArchived: S.optional(S.Boolean),
           isPaused: S.optional(S.Boolean),
           name: S.optional(S.String),
           slug: S.optional(S.String),
-          triggers: S.optional(__S(670, __c41, 14)),
+          triggers: S.optional(__S(1694, __c105, 14)),
         }),
       ).annotate({ identifier: "V2Function" });
   }
 }
-function __c42(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(671, __c41, 15)),
-          metadata: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(1695, __c105, 15)),
+          metadata: S.optional(__S(33, __c2, 1)),
         }),
-      ).annotate({ identifier: "V2GetFunctionResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runId: S.String.pipe(T.Label()),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/runs/{runId}", code: 200 })),
-      ).annotate({ identifier: "GetV2FunctionRunRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(594, __c37, 2)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2GetFunctionRunResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
-        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}/functions", code: 200 })),
-      ).annotate({ identifier: "GetV2FunctionsRequest" });
-    case 1:
-      return S.Array(__S(671, __c41, 15));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(705, __c44, 1),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2GetFunctionsResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runId: S.String.pipe(T.Label()),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/runs/{runId}/trace", code: 200 })),
-      ).annotate({ identifier: "GetV2FunctionTraceRequest" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(724, __c45, 4)));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          isUser: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          scope: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          values: S.optional(__S(112, __c7, 0)),
-        }),
-      ).annotate({ identifier: "V2TraceSpanMetadata" });
-    case 3:
-      return S.Array(__S(722, __c45, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          children: S.optional(__S(721, __c45, 1)),
-          durationMs: S.optional(S.String),
-          endedAt: S.optional(S.String),
-          groupKind: S.optional(S.String),
-          id: S.optional(S.String),
-          input: S.optional(S.Unknown),
-          metadata: S.optional(__S(723, __c45, 3)),
-          name: S.optional(S.String),
-          origin: S.optional(S.String),
-          output: S.optional(S.Unknown),
-          queuedAt: S.optional(S.String),
-          startedAt: S.optional(S.String),
-          status: S.optional(S.String),
-          stepId: S.optional(S.String),
-          stepOp: S.optional(S.String),
-          stepType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2TraceSpan" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          rootSpan: S.optional(__S(724, __c45, 4)),
-          runId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2FunctionTrace" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(725, __c45, 5)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2GetFunctionTraceResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}", code: 200 })),
-      ).annotate({ identifier: "GetV2SandboxRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          processId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/processes/{processId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetV2SandboxProcessRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          command: S.optional(__S(240, __c15, 0)),
-          endedAt: S.optional(S.String),
-          exitCode: S.optional(S.Number),
-          id: S.optional(S.String),
-          pid: S.optional(S.Number),
-          startedAt: S.optional(S.String),
-          state: S.optional(S.String),
-          terminationSignal: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2SandboxProcess" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(768, __c48, 0)),
-          metadata: S.optional(__S(208, __c13, 0)),
-        }),
-      ).annotate({ identifier: "V2GetSandboxProcessResponse" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          processId: S.String.pipe(T.Label()),
-          tailBytes: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/sandboxes/{sandboxId}/processes/{processId}/output",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetV2SandboxProcessOutputRequest" });
-    case 1:
-      return S.Array(__S(816, __c51, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          chunks: S.optional(__S(801, __c50, 1)),
-        }),
-      ).annotate({ identifier: "V2GetSandboxProcessOutputData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(802, __c50, 2)),
-          metadata: S.optional(__S(208, __c13, 0)),
-        }),
-      ).annotate({ identifier: "V2GetSandboxProcessOutputResponse" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          at: S.optional(S.String),
-          data: S.optional(S.String),
-          encoding: S.optional(S.String),
-          stream: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2SandboxLogChunk" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          snapshotId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots/{snapshotId}", code: 200 })),
-      ).annotate({ identifier: "GetV2SandboxSnapshotRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/apps/{appId}/syncs", code: 200 })),
-      ).annotate({ identifier: "ListV2AppSyncsRequest" });
-    case 1:
-      return S.Array(__S(480, __c30, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(849, __c53, 1),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListAppSyncsResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/builds", code: 200 })),
-      ).annotate({ identifier: "ListV2BuildsRequest" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1584, __c99, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(880, __c55, 0)),
-        }),
-      ).annotate({ identifier: "V2ListBuildsResponse" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deploys", code: 200 })),
-      ).annotate({ identifier: "ListV2DeploysRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/events", code: 200 })),
-      ).annotate({ identifier: "ListV2EventsRequest" });
-    case 1:
-      return S.Array(__S(529, __c33, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(913, __c57, 1),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListEventsResponse" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          appId: S.optional(S.String.pipe(T.Query())),
-          functionId: S.optional(S.String.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/experiments", code: 200 })),
-      ).annotate({ identifier: "ListV2ExperimentsRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          firstSeen: S.optional(S.String),
-          function: S.optional(__S(576, __c36, 0)),
-          id: S.optional(S.String),
-          lastSeen: S.optional(S.String),
-          selectionStrategy: S.optional(S.String),
-          totalRuns: S.optional(S.Number),
-          variantCount: S.optional(S.Number),
-          variants: S.optional(__S(240, __c15, 0)),
-        }),
-      ).annotate({ identifier: "V2Experiment" });
-    case 1:
-      return S.Array(__S(944, __c59, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(945, __c59, 1),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListExperimentsResponse" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(0, __c0, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(960, __c60, 0)),
-        }),
-      ).annotate({ identifier: "V2ErrorResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/apps/{appId}/functions/{functionId}/experiments",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListV2Experiments2Request" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          timeField: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          isDeferred: S.optional(S.Boolean.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/apps/{appId}/functions/{functionId}/runs", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListV2FunctionRunsRequest" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/insights/events/schemas", code: 200 })),
-      ).annotate({ identifier: "ListV2InsightsEventSchemasRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          schema: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "V2InsightsEventSchema" });
-    case 2:
-      return S.Array(__S(1009, __c63, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1010, __c63, 2),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListInsightsEventSchemasResponse" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/insights/tables", code: 200 })),
-      ).annotate({ identifier: "ListV2InsightsTablesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2InsightsTableColumn" });
-    case 2:
-      return S.Array(__S(1025, __c64, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          columns: S.optional(__S(1026, __c64, 2)),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2InsightsTable" });
-    case 4:
-      return S.Array(__S(1027, __c64, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1028, __c64, 4)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2ListInsightsTablesResponse" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-          timeField: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          appId: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          functionId: S.optional(__S(240, __c15, 0).pipe(T.Query())),
-          isDeferred: S.optional(S.Boolean.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/runs", code: 200 })),
-      ).annotate({ identifier: "ListV2RunsRequest" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
-      ).annotate({ identifier: "ListV2SandboxesRequest" });
-    case 1:
-      return S.Array(__S(256, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1057, __c66, 1),
-          metadata: S.optional(__S(208, __c13, 0)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSandboxesResponse" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/processes", code: 200 })),
-      ).annotate({ identifier: "ListV2SandboxProcessesRequest" });
-    case 1:
-      return S.Array(__S(768, __c48, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1073, __c67, 1),
-          metadata: S.optional(__S(208, __c13, 0)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSandboxProcessesResponse" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/snapshots", code: 200 })),
-      ).annotate({ identifier: "ListV2SandboxSnapshotsRequest" });
-    case 1:
-      return S.Array(__S(320, __c20, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1089, __c68, 1),
-          metadata: S.optional(__S(208, __c13, 0)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSandboxSnapshotsResponse" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          search: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sessions", code: 200 })),
-      ).annotate({ identifier: "ListV2SessionKeysRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2SessionKey" });
-    case 2:
-      return S.Array(__S(1105, __c69, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1106, __c69, 2),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSessionKeysResponse" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sessionKey: S.String.pipe(T.Label()),
-          sessionId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/sessions/{sessionKey}/{sessionId}/runs", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListV2SessionRunsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          endedAt: S.optional(S.String),
-          eventName: S.optional(S.String),
-          function: S.optional(__S(576, __c36, 0)),
-          id: S.optional(S.String),
-          queuedAt: S.optional(S.String),
-          startedAt: S.optional(S.String),
-          status: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2SessionRun" });
-    case 2:
-      return S.Array(__S(1121, __c70, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1122, __c70, 2),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSessionRunsResponse" });
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sessionKey: S.String.pipe(T.Label()),
-          search: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          until: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sessions/{sessionKey}", code: 200 })),
-      ).annotate({ identifier: "ListV2SessionsRequest" });
-    case 1:
-      return S.Array(__S(576, __c36, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          failedRunCount: S.optional(S.Number),
-          failureRate: S.optional(S.Number),
-          functions: S.optional(__S(1137, __c71, 1)),
-          id: S.optional(S.String),
-          lastActiveAt: S.optional(S.String),
-          runCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2SessionGroup" });
-    case 3:
-      return S.Array(__S(1138, __c71, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1139, __c71, 3),
-          metadata: S.optional(__S(17, __c1, 1)),
-          page: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "V2ListSessionsResponse" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/apps/{appId}/functions/{functionId}/pause", code: 200 }),
-        ),
-      ).annotate({ identifier: "PauseV2FunctionRequest" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionIds: __S(240, __c15, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/functions/pause", code: 200 })),
-      ).annotate({ identifier: "PauseV2FunctionsRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(0, __c0, 0)),
-          function: S.optional(__S(671, __c41, 15)),
-          functionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2FunctionPauseResult" });
-    case 1:
-      return S.Array(__S(1184, __c74, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1185, __c74, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2PauseFunctionsResponse" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/pause", code: 200 })),
-      ).annotate({ identifier: "PauseV2SandboxRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          path: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/files", code: 200 })),
-      ).annotate({ identifier: "ReadV2SandboxFileRequest" });
-    case 1:
-      return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
-        identifier: "ReadV2SandboxFileResponse",
-      });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/apps/{appId}/functions/{functionId}/resume", code: 200 }),
-        ),
-      ).annotate({ identifier: "ResumeV2FunctionRequest" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          functionIds: __S(240, __c15, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/functions/resume", code: 200 })),
-      ).annotate({ identifier: "ResumeV2FunctionsRequest" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/resume", code: 200 })),
-      ).annotate({ identifier: "ResumeV2SandboxRequest" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          processId: S.String.pipe(T.Label()),
-          includeChildren: S.optional(S.Boolean),
-          signal: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/sandboxes/{sandboxId}/processes/{processId}/signals",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SignalV2SandboxProcessRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          command: S.optional(__S(240, __c15, 0)),
-          cwd: S.optional(S.String),
-          environment: S.optional(__S(112, __c7, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/processes", code: 200 })),
-      ).annotate({ identifier: "StartV2SandboxProcessRequest" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Label()),
-          xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
-          url: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps/{appId}/syncs", code: 200 })),
-      ).annotate({ identifier: "SyncV2AppRequest" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deployId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/deploys/{deployId}/cancel", code: 200 })),
-      ).annotate({ identifier: "V2CancelDeployRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          deployId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/deploys/{name}/{deployId}/commit", code: 200 })),
-      ).annotate({ identifier: "V2CommitDeployRequest" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          replicas: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2DeployConnectConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.optional(S.String),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2DeployServeConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          idle: S.optional(S.String),
-          lifetime: S.optional(S.String),
-          maxRequests: S.optional(S.Number),
-          multiplex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2DeployServeRuntimeConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.optional(S.Number),
-          memory: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2DeploySpec" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          connect: S.optional(__S(1360, __c85, 0)),
-          description: S.optional(S.String),
-          serve: S.optional(__S(1361, __c85, 1)),
-          serveConfig: S.optional(__S(1362, __c85, 2)),
-          spec: S.optional(__S(1363, __c85, 3)),
-        }),
-      ).annotate({ identifier: "V2DeployConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          architecture: S.optional(S.String),
-          config: S.optional(__S(1364, __c85, 4)),
-          tag: S.optional(S.String),
-          uploadSha256: S.optional(S.String),
-          uploadSizeBytes: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/deploys/{name}", code: 200 })),
-      ).annotate({ identifier: "V2CreateDeployRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/sandboxes/{sandboxId}", code: 200 })),
-      ).annotate({ identifier: "V2DestroySandboxRequest" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deployId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/deploys/{deployId}", code: 200 })),
-      ).annotate({ identifier: "V2GetDeployRequest" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          query: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/insights/query", code: 200 })),
-      ).annotate({ identifier: "V2QueryInsightsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          wildcard: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "V2InsightsPathSegment" });
-    case 2:
-      return S.Array(__S(1409, __c88, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          hint: S.optional(S.String),
-          path: S.optional(__S(1410, __c88, 2)),
-        }),
-      ).annotate({ identifier: "V2InsightsPathHint" });
-    case 4:
-      return S.Array(__S(1411, __c88, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          pathHints: S.optional(__S(1412, __c88, 4)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2InsightsOutputColumn" });
-    case 6:
-      return S.Array(__S(1413, __c88, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          context: S.optional(S.String),
-          end: S.optional(S.Number),
-          start: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "V2InsightsDiagnosticPosition" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-          position: S.optional(__S(1415, __c88, 7)),
-          severity: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2InsightsDiagnostic" });
-    case 9:
-      return S.Array(__S(1416, __c88, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          limited: S.optional(S.Boolean),
-          primaryTable: S.optional(S.String),
-          tables: S.optional(__S(240, __c15, 0)),
-        }),
-      ).annotate({ identifier: "V2InsightsQueryInfo" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(1424, __c89, 0)),
-        }),
-      ).annotate({ identifier: "V2InsightsRow" });
-    case 12:
-      return S.Array(__S(1419, __c88, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          columns: S.optional(__S(1414, __c88, 6)),
-          diagnostics: S.optional(__S(1417, __c88, 9)),
-          info: S.optional(__S(1418, __c88, 10)),
-          rows: S.optional(__S(1420, __c88, 12)),
-        }),
-      ).annotate({ identifier: "V2QueryInsightsData" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1421, __c88, 13)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2QueryInsightsResponse" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prompt: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/insights/query/prompt", code: 200 })),
-      ).annotate({ identifier: "V2QueryInsightsPromptRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sql: S.optional(S.String),
-          summary: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2QueryInsightsPromptData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1441, __c90, 1)),
-          metadata: S.optional(__S(17, __c1, 1)),
-        }),
-      ).annotate({ identifier: "V2QueryInsightsPromptResponse" });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          input: S.optional(__S(1424, __c89, 0)),
-          stepId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2RerunFromStep" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          runId: S.String.pipe(T.Label()),
-          fromStep: S.optional(__S(1456, __c91, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/runs/{runId}/rerun", code: 200 })),
-      ).annotate({ identifier: "V2RerunRequest" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          follow: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/logs", code: 200 })),
-      ).annotate({ identifier: "V2StreamSandboxLogsRequest" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.Number),
-          details: S.optional(__S(1505, __c94, 1)),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RpcStatus" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(816, __c51, 0)),
-        }),
-      ).annotate({ identifier: "V2StreamSandboxLogsResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(1488, __c93, 0)),
-          result: S.optional(__S(1489, __c93, 1)),
-        }),
-      ).annotate({ identifier: "V2StreamSandboxLogsResponse2" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _type: S.optional(S.String.pipe(T.Body("@type"))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProtobufAny" });
-    case 1:
-      return S.Array(__S(1504, __c94, 0));
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          processId: S.String.pipe(T.Label()),
-          tailBytes: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/sandboxes/{sandboxId}/processes/{processId}/output/stream",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "V2StreamSandboxProcessOutputRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          path: S.optional(S.String.pipe(T.Query())),
-          mode: S.optional(S.String.pipe(T.Query())),
-          contentType: S.optional(S.String),
-          data: S.optional(S.String),
-          extensions: S.optional(__S(1505, __c94, 1)),
-        }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandboxId}/files", code: 200 })),
-      ).annotate({ identifier: "V2WriteSandboxFileRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bytesWritten: S.optional(S.Number),
-          path: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2WriteSandboxFileData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1537, __c96, 1)),
-          metadata: S.optional(__S(208, __c13, 0)),
-        }),
-      ).annotate({ identifier: "V2WriteSandboxFileResponse" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          processId: S.String.pipe(T.Label()),
-          timeout: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/sandboxes/{sandboxId}/processes/{processId}/wait",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "WaitV2SandboxProcessRequest" });
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          buildId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/builds/{buildId}/cancel", code: 200 })),
-      ).annotate({ identifier: "CancelV2BuildRequest" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          architecture: S.optional(S.String),
-          artifactDigest: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          error: S.optional(S.String),
-          finishedAt: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          tag: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2Build" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1584, __c99, 0)),
-        }),
-      ).annotate({ identifier: "V2BuildResponse" });
+      ).annotate({ identifier: "V2ArchiveFunctionResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

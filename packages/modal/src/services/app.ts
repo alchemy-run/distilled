@@ -34,7 +34,13 @@ export class AppAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The app doesn't exist (gRPC NOT_FOUND). */
 export class AppNotFound
@@ -46,7 +52,13 @@ export class AppNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
@@ -179,6 +191,8 @@ export interface TaskLogsBatch {
   rootFunctionId: string;
   ttlDays: number;
   sandboxId: string;
+  /** Set for sessions of a persistent Sandbox */
+  sxId: string;
 }
 export type TaskLogsBatchList = Array<TaskLogsBatch>;
 export interface AppFetchLogsResponse {
@@ -1779,6 +1793,7 @@ function __c23(j: number): any {
           rootFunctionId: S.String,
           ttlDays: S.Number,
           sandboxId: S.String,
+          sxId: S.String,
         }),
       ).annotate({ identifier: "TaskLogsBatch" });
     case 4:

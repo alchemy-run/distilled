@@ -99,7 +99,7 @@ export interface EmailContent {
   /** Subject of the email message */
   subject: string;
   /** Plain text version of the email message. */
-  plainText?: string | Redacted.Redacted<string> | undefined;
+  plainText?: Redacted.Redacted<string> | undefined;
   /** Html version of the email message. */
   html?: string | undefined;
 }

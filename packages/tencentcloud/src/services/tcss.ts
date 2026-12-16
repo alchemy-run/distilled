@@ -85,7 +85,7 @@ export type ConnDetectConfigList = Array<ConnDetectConfig>;
 export interface AddAssetImageRegistryRegistryDetailRequest {
   Name: string;
   Username: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Url: string;
   RegistryType: string;
   NetType: string;
@@ -97,7 +97,7 @@ export interface AddAssetImageRegistryRegistryDetailRequest {
   NeedScan?: boolean | undefined;
   SyncMode?: number | undefined;
   WebhookUrl?: string | undefined;
-  WebhookToken?: string | Redacted.Redacted<string> | undefined;
+  WebhookToken?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2195,7 +2195,7 @@ export type RegistryConnDetectResultList = Array<RegistryConnDetectResult>;
 export interface DescribeAssetImageRegistryRegistryDetailResponse {
   Name?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RegistryType?: string | undefined;
   RegistryVersion?: string | undefined;
@@ -2208,7 +2208,7 @@ export interface DescribeAssetImageRegistryRegistryDetailResponse {
   SyncMode?: number | undefined;
   NeedScan?: boolean | undefined;
   WebhookUrl?: string | undefined;
-  WebhookToken?: string | Redacted.Redacted<string> | undefined;
+  WebhookToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAssetImageRegistryRegistryListRequest {
@@ -6738,7 +6738,7 @@ export interface ModifySecLogDeliveryKafkaSettingRequest {
   InstanceName?: string | undefined;
   Domain?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   LogTypeList?: SecLogDeliveryKafkaSettingInfoList | undefined;
   AccessType?: number | undefined;
   KafkaVersion?: string | undefined;
@@ -7037,7 +7037,7 @@ export interface UpdateAndPublishNetworkFirewallPolicyYamlDetailResponse {
 export interface UpdateAssetImageRegistryRegistryDetailRequest {
   Name: string;
   Username: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Url: string;
   RegistryType: string;
   NetType: string;

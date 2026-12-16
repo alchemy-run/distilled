@@ -29,12 +29,14 @@ export interface OIDCTokenExchangeRequest {
   /** OIDC trust the workload identity token is verified against. */
   oidcTrustId?: string | undefined;
   /** JWT issued to the workload by the trust's OIDC issuer. */
-  identityToken?: string | Redacted.Redacted<string> | undefined;
+  identityToken?: Redacted.Redacted<string> | undefined;
 }
 export interface OIDCTokenExchangeResponse {
   /** Modal access token that acts as the trust's service user. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresInSeconds: number;
+  /** Workspace of the trust's service user. */
+  workspaceId: string;
 }
 export type OIDCTokenExchangeError = ModalOpError;
 /** OIDC workload identity */
@@ -71,6 +73,7 @@ function __c0(j: number): any {
         S.Struct({
           accessToken: S.String.pipe(T.SensitiveValue({})),
           expiresInSeconds: S.Number,
+          workspaceId: S.String,
         }),
       ).annotate({ identifier: "OIDCTokenExchangeResponse" });
   }

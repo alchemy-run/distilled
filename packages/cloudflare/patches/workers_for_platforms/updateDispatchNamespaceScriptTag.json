@@ -1,0 +1,22 @@
+{
+  "description": "Align workers_for_platforms#DispatchNamespacesScriptsTagsUpdate with distilled cloudflare/workers-for-platforms putDispatchNamespaceScriptTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptTag/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#UpdateDispatchNamespaceScriptTag/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_for_platforms#DispatchNamespaceScriptNotFound"
+        }
+      ]
+    }
+  ]
+}

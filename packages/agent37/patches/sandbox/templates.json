@@ -1,0 +1,171 @@
+{
+  "description": "Template and build facts the page gives in prose (https://www.agent37.com/docs/agents-api/templates). Its endpoint table describes four answers in words: `POST /v1/templates` \"`201` with the new workspace template\", `GET /v1/templates/{name}` \"`200` with one template, system or workspace\", `PATCH /v1/templates/{name}` \"`200` with the updated workspace template\", `GET /v1/template-builds/{id}` \"`200` with the build, including the published template once it succeeds\". The build is the logs answer without the log: \"`GET /v1/template-builds/{id}` returns the build; `GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log\". A build's `status`: \"`created` (waiting for the context and `start`), `building` (the Docker build is running), `ingesting` (build done; the image is being copied into private storage), `succeeded`, or `failed`.\" Its `error`, `template`, `started` and `finished` come and go with the status: \"On `failed`, the reason as `{ \\\"code\\\", \\\"message\\\" }`\", \"On `succeeded`, the published result\", \"Set once it starts\", \"Set once it succeeds or fails\". The rest is the templates page again. An edit clears two fields with `null`: \"`default_port` (send `null` to clear it back to the `3737` fallback), `entrypoint` (send `null` to go back to the image's own command)\". `upload_url`: \"It is a bearer credential: send no Agent37 key to it, and do not log or share it.\" `secrets`: \"Build secrets, `{ \\\"<id>\\\": \\\"<value>\\\" }`. Each id [...] is mounted for `RUN --mount=type=secret,id=<id>` steps [...] and never written into the image.\" `offset` on the logs request is the number the answer gives: \"`GET /v1/template-builds/{id}/logs?offset=N` returns the same fields plus a chunk of build log starting at `offset`. Pass the returned `offset` back to tail incrementally\", where the answer's field is \"**offset** `integer`\"; a URL shows only text, so the example's `offset=0` types nothing.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#CreateTemplate/output/target",
+      "value": "com.agent37.sandbox#Template"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetTemplate/output/target",
+      "value": "com.agent37.sandbox#Template"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#UpdateTemplate/output/target",
+      "value": "com.agent37.sandbox#Template"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#TemplateBuildStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "CREATED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "created"
+            }
+          },
+          "BUILDING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "building"
+            }
+          },
+          "INGESTING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ingesting"
+            }
+          },
+          "SUCCEEDED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "succeeded"
+            }
+          },
+          "FAILED": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "failed"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#TemplateBuild",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "status": {
+            "target": "com.agent37.sandbox#TemplateBuildStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "error": {
+            "target": "com.agent37.sandbox#TemplateBuildError"
+          },
+          "template": {
+            "target": "com.agent37.sandbox#TemplateBuildResult"
+          },
+          "created": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "started": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          },
+          "finished": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuild/output/target",
+      "value": "com.agent37.sandbox#TemplateBuild"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#CreateTemplateBuildResponse/members/status/target",
+      "value": "com.agent37.sandbox#TemplateBuildStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#StartTemplateBuildResponse/members/status/target",
+      "value": "com.agent37.sandbox#TemplateBuildStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsResponse/members/status/target",
+      "value": "com.agent37.sandbox#TemplateBuildStatus"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsResponse/members/template/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsResponse/members/started/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsResponse/members/finished/traits/smithy.api#required"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#UpdateTemplateRequest/members/default_port/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#UpdateTemplateRequest/members/entrypoint/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateTemplateBuildResponse/members/upload_url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#StartTemplateBuildRequestSecretsMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#GetTemplateBuildLogsRequest/members/offset/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

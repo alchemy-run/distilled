@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptChannelRequest {
@@ -350,6 +362,8 @@ export interface ListChannelsRequest {
   viewed?: boolean | undefined;
   /** `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests. */
   requested?: boolean | undefined;
+  /** `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one. */
+  has_messages?: boolean | undefined;
   /** The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after. */
   order?: ListChannelsRequestOrder | (string & {}) | undefined;
   /** Members to include for private and support channels, with their public profiles. `current` includes current members. `current_and_deleted` also includes former members, marked with `deleted_at`. Omit or pass `null` to leave out members. */
@@ -360,7 +374,7 @@ export interface ListChannelsRequest {
   direction?: ListChannelsRequestDirection | (string & {}) | undefined;
   /** Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache. */
   include_deleted?: boolean | undefined;
-  /** Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after. */
+  /** Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after. */
   updated_after?: string | undefined;
   /** Return only channels created before this ISO 8601 timestamp. */
   created_before?: string | undefined;
@@ -430,12 +444,16 @@ export type ExternalMessageEmailStatus =
   | "refused_spam"
   | "delayed";
 export interface ExternalMessageEmail {
+  /** When the recipient first clicked a link in the email, as an ISO 8601 timestamp. `null` when no click was reported. */
+  clicked_at: string | null;
   /** The address the email was sent from. */
   from_address: string | null;
   /** The email's ID, prefixed `emsg_`. */
   id: string;
   /** Always `email_message`. */
   object: ExternalMessageEmailObject;
+  /** When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported. */
+  opened_at: string | null;
   /** The delivery status for this email. */
   status: ExternalMessageEmailStatus;
   /** The email's subject. */
@@ -1317,6 +1335,7 @@ function __c19(j: number): any {
           pinned: S.optional(S.Boolean.pipe(T.Query())),
           viewed: S.optional(S.Boolean.pipe(T.Query())),
           requested: S.optional(S.Boolean.pipe(T.Query())),
+          has_messages: S.optional(S.Boolean.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           include_members: S.optional(S.String.pipe(T.Query())),
           include_last_message: S.optional(S.Boolean.pipe(T.Query())),
@@ -1388,9 +1407,11 @@ function __c19(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          clicked_at: S.NullOr(S.String),
           from_address: S.NullOr(S.String),
           id: S.String,
           object: S.String,
+          opened_at: S.NullOr(S.String),
           status: S.String,
           subject: S.NullOr(S.String),
           to_address: S.NullOr(S.String),

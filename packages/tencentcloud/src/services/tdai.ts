@@ -466,7 +466,7 @@ export interface DescribeServiceAccessKeyRequest {
   region?: string | undefined;
 }
 export interface DescribeServiceAccessKeyResponse {
-  AuthKey?: string | Redacted.Redacted<string> | undefined;
+  AuthKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DestroyMemoryPlusSpaceRequest {
@@ -580,7 +580,7 @@ export interface RemoveChatResponse {
 }
 export interface StartAgentTaskRequest {
   InstanceId: string;
-  InstanceToken?: string | Redacted.Redacted<string> | undefined;
+  InstanceToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

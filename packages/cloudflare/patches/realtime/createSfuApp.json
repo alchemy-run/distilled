@@ -1,0 +1,14 @@
+{
+  "description": "Align calls#SfuCreate with distilled cloudflare/calls createSfu",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#CreateSfuApp/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

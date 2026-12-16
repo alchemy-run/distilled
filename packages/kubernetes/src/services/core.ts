@@ -39,7 +39,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -50,7 +56,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +73,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ConnectCoreV1DeleteNamespacedPodProxyRequest {
   /** object name and auth scope, such as for teams and projects */
@@ -3149,11 +3167,11 @@ export interface IoK8sApiCoreV1ResourceQuota {
 }
 /** data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4 */
 export type CreateCoreV1NamespacedSecretRequestDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** stringData allows specifying non-binary secret data in string form. It is provided as a write-only input field for convenience. All keys and values are merged into the data field on write, overwriting any existing values. The stringData field is never output when reading from the API. */
 export type CreateCoreV1NamespacedSecretRequestStringDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateCoreV1NamespacedSecretRequest {
   /** object name and auth scope, such as for teams and projects */
@@ -3182,12 +3200,10 @@ export interface CreateCoreV1NamespacedSecretRequest {
   type?: string | undefined;
 }
 /** data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4 */
-export type IoK8sApiCoreV1SecretDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type IoK8sApiCoreV1SecretDataMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** stringData allows specifying non-binary secret data in string form. It is provided as a write-only input field for convenience. All keys and values are merged into the data field on write, overwriting any existing values. The stringData field is never output when reading from the API. */
 export type IoK8sApiCoreV1SecretStringDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Secret holds secret data of a certain type. The total bytes of the values in the Data field must be less than MaxSecretSize bytes. */
 export interface IoK8sApiCoreV1Secret {
@@ -3459,7 +3475,7 @@ export interface IoK8sApiAuthenticationV1TokenRequestStatus {
   /** expirationTimestamp is the time of expiration of the returned token. */
   expirationTimestamp?: string | undefined;
   /** token is the opaque bearer token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCoreV1NamespacedServiceAccountTokenRequest {
   /** object name and auth scope, such as for teams and projects */
@@ -7710,11 +7726,11 @@ export interface ReplaceCoreV1NamespacedResourceQuotaStatusRequest {
 }
 /** data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4 */
 export type ReplaceCoreV1NamespacedSecretRequestDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** stringData allows specifying non-binary secret data in string form. It is provided as a write-only input field for convenience. All keys and values are merged into the data field on write, overwriting any existing values. The stringData field is never output when reading from the API. */
 export type ReplaceCoreV1NamespacedSecretRequestStringDataMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface ReplaceCoreV1NamespacedSecretRequest {
   /** object name and auth scope, such as for teams and projects */

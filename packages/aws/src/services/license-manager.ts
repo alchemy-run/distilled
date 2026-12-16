@@ -701,7 +701,7 @@ export type TokenString = string;
 export interface CreateTokenResponse {
   TokenId?: string | undefined;
   TokenType?: TokenType | undefined;
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteGrantRequest {
   GrantArn: string;
@@ -754,11 +754,11 @@ export interface ExtendLicenseConsumptionResponse {
   Expiration?: string | undefined;
 }
 export interface GetAccessTokenRequest {
-  Token: string | redacted.Redacted<string>;
+  Token: redacted.Redacted<string>;
   TokenProperties?: string[] | undefined;
 }
 export interface GetAccessTokenResponse {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
 }
 export interface GetGrantRequest {
   GrantArn: string;
@@ -1581,7 +1581,9 @@ export type CreateGrantError =
 /**
  * Creates a grant for the specified license. A grant shares the use of license
  * entitlements with a specific Amazon Web Services account, an organization, or an
- * organizational unit (OU). For more information, see Granted licenses in License Manager in the *License Manager User Guide*.
+ * organizational unit (OU). For more information, see Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  *
  * Set the type of grant with the `GrantType` field:
  *
@@ -1635,7 +1637,9 @@ export type CreateGrantVersionError =
   | CommonErrors;
 /**
  * Creates a new version of the specified grant. For more information, see
- * Granted licenses in License Manager in the *License Manager User Guide*.
+ * Granted licenses in License Manager
+ * in the
+ * License Manager User Guide.
  */
 export const createGrantVersion: API.OperationMethod<
   CreateGrantVersionRequest & RegionInput,

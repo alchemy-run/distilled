@@ -33,7 +33,7 @@ export interface PXFDatasourceS3 {
   /** Public key to access S3 storage. */
   accessKey?: string | undefined;
   /** Secret key to access S3 storage. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** Manages a fast upload of big files to S3 storage. In case of the `false` value, the PXF generates files on disk before sending them to the S3 storage. In case of the `true` value, the PXF generates files in RAM (the PXF writes to disc only if there is not enough RAM). The fast upload is enabled by default. */
   fastUpload?: boolean | undefined;
   /** S3 storage address. The default value is `storage.yandexcloud.net` used for Yandex Object Storage. */
@@ -47,7 +47,7 @@ export interface PXFDatasourceJDBC {
   /** Username of the DB owner. */
   user?: string | undefined;
   /** Password of the DB owner. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of rows to read in an external table, in a batch. The default value is `100`. */
   statementBatchSize?: string | undefined;
   /** Number of rows to fetch (buffer) when reading from an external table. The default value is `1000`. */

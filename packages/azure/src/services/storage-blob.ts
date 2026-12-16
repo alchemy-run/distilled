@@ -44,7 +44,13 @@ export class BlobAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "BlobAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the blob does not exist. Code `BlobNotFound`. */
 export class BlobNotFound
@@ -56,7 +62,13 @@ export class BlobNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "BlobNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the container already exists. Code `ContainerAlreadyExists`. */
 export class ContainerAlreadyExists
@@ -68,7 +80,13 @@ export class ContainerAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ContainerAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the request carries no valid credential (missing, malformed or expired token, bad SAS signature). Codes `AuthenticationFailed`, `NoAuthenticationInformation`, `InvalidAuthenticationInfo`. / */
 export class StorageAuthenticationFailed
@@ -84,7 +102,13 @@ export class StorageAuthenticationFailed
       { headers: { "x-ms-error-code": "NoAuthenticationInformation" } },
       { headers: { "x-ms-error-code": "InvalidAuthenticationInfo" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. / */
 export class StorageAuthorizationFailure
@@ -99,7 +123,13 @@ export class StorageAuthorizationFailure
       { headers: { "x-ms-error-code": "AuthorizationFailure" } },
       { headers: { "x-ms-error-code": "KeyBasedAuthenticationNotPermitted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the container, queue, share or filesystem is still being deleted, so a create with the same name fails; retry after a delay. Codes `ContainerBeingDeleted`, `QueueBeingDeleted`, `ShareBeingDeleted`, `FilesystemBeingDeleted`. / */
 export class StorageBeingDeleted
@@ -116,7 +146,13 @@ export class StorageBeingDeleted
       { headers: { "x-ms-error-code": "ShareBeingDeleted" } },
       { headers: { "x-ms-error-code": "FilesystemBeingDeleted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the operation (e.g. Set Blob Expiry) needs an account with a hierarchical namespace. Code `HierarchicalNamespaceNotEnabled`. / */
 export class StorageHierarchicalNamespaceNotEnabled
@@ -131,7 +167,13 @@ export class StorageHierarchicalNamespaceNotEnabled
       },
     ).pipe(C.withBadRequestError),
     [{ headers: { "x-ms-error-code": "HierarchicalNamespaceNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: a blob legal hold or immutability policy operation on a container without version-level immutability. Code `ImmutableStorageWithVersioningIsNotEnabled`. / */
 export class StorageImmutabilityNotEnabled
@@ -143,7 +185,13 @@ export class StorageImmutabilityNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ headers: { "x-ms-error-code": "ImmutableStorageWithVersioningIsNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: a lease blocks the operation, or the request names the wrong lease. Codes `LeaseAlreadyPresent`, `LeaseIdMissing`, `LeaseIdMismatchWithBlobOperation`, `LeaseIdMismatchWithContainerOperation`, `LeaseNotPresentWithBlobOperation`, `LeaseNotPresentWithContainerOperation`. / */
 export class StorageLeaseConflict
@@ -162,7 +210,13 @@ export class StorageLeaseConflict
       { headers: { "x-ms-error-code": "LeaseNotPresentWithBlobOperation" } },
       { headers: { "x-ms-error-code": "LeaseNotPresentWithContainerOperation" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: Abort Copy Blob found no pending copy to abort. Code `NoPendingCopyOperation`. */
 export class StorageNoPendingCopyOperation
@@ -174,7 +228,13 @@ export class StorageNoPendingCopyOperation
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "NoPendingCopyOperation" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File): the directory or file already exists. Code `ResourceAlreadyExists`. */
 export class StorageResourceAlreadyExists
@@ -186,7 +246,13 @@ export class StorageResourceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ResourceAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type AppendBlobAppendBlockFromUrlRequestXMsEncryptionAlgorithm = "AES256";
 export type AppendBlobAppendBlockFromUrlRequestXMsFileRequestIntent = "backup";
@@ -211,7 +277,7 @@ export interface AppendBlobAppendBlockFromUrlRequest {
   /** Specify the transactional md5 for the body, to be validated by the service. */
   contentMD5?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -248,14 +314,14 @@ export interface AppendBlobAppendBlockFromUrlRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** Valid value is backup */
   xMsFileRequestIntent?:
     | AppendBlobAppendBlockFromUrlRequestXMsFileRequestIntent
     | (string & {})
     | undefined;
   /** Optional. Specifies the source encryption key to use to encrypt the source data provided in the request. */
-  xMsSourceEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsSourceEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided. */
   xMsSourceEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-source-encryption-key is provided. */
@@ -499,7 +565,7 @@ export interface BlobQueryRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -748,7 +814,7 @@ export interface BlockAppendBlobAppendRequest {
   /** Optional conditional header, used only for the Append Block operation. A number indicating the byte offset to compare. Append Block will succeed only if the append position is equal to this number. If it is not, the request will fail with the AppendPositionConditionNotMet error (HTTP status code 412 - Precondition Failed). */
   xMsBlobConditionAppendpos?: number | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -875,7 +941,7 @@ export interface BlockBlobStageBlockRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -938,7 +1004,7 @@ export interface BlockBlobStageBlockFromURLRequest {
   /** Specify the crc64 calculated for the range of bytes that must be read from the copy source. */
   xMsSourceContentCrc64?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -961,14 +1027,14 @@ export interface BlockBlobStageBlockFromURLRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** Valid value is backup */
   xMsFileRequestIntent?:
     | BlockBlobStageBlockFromURLRequestXMsFileRequestIntent
     | (string & {})
     | undefined;
   /** Optional. Specifies the source encryption key to use to encrypt the source data provided in the request. */
-  xMsSourceEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsSourceEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided. */
   xMsSourceEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-source-encryption-key is provided. */
@@ -1012,7 +1078,7 @@ export interface ClearPageBlobPagesRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -1315,7 +1381,7 @@ export interface CopyBlobFromURLRequest {
   /** Specified if a legal hold should be set on the blob. */
   xMsLegalHold?: boolean | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** Optional. Version 2019-07-07 and later. Specifies the name of the encryption scope to use to encrypt the data provided in the request. If not specified, encryption is performed with the default account encryption scope. For more information, see Encryption at Rest for Azure Storage Services. */
   xMsEncryptionScope?: string | undefined;
   /** Optional, default 'replace'. Indicates if source tags should be copied or replaced with the tags specified by x-ms-tags. */
@@ -1419,7 +1485,7 @@ export interface CreateAppendBlobRequest {
   /** Optional. Sets the blob's Content-Disposition header. */
   xMsBlobContentDisposition?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -1490,7 +1556,7 @@ export interface CreateBlobSnapshotRequest {
   /** The timeout parameter is expressed in seconds. For more information, see <a href="https://learn.microsoft.com/rest/api/storageservices/setting-timeouts-for-blob-service-operations">Setting Timeouts for Blob Service Operations.</a> */
   timeout?: number | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -1585,7 +1651,7 @@ export interface CreateContainerSessionRequest {
 }
 export interface SessionCredentials {
   /** An opaque token used to authorize subsequent requests in the session. Must be treated as a security credential. */
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   /** Only returned when AuthenticationType is HMAC. A symmetric encryption key used to sign requests in the session using the Shared Key protocol. */
   SessionKey?: string | undefined;
 }
@@ -1637,7 +1703,7 @@ export interface CreatePageBlobRequest {
   /** Optional. Sets the blob's Content-Disposition header. */
   xMsBlobContentDisposition?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -1823,7 +1889,7 @@ export interface DownloadBlobRequest {
   /** Specifies the response content should be returned as a structured message and specifies the message schema version and properties. */
   xMsStructuredBody?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -2006,7 +2072,7 @@ export interface GetBlobLayoutRequest {
   /** Specify an ETag value to operate only on blobs without a matching value. */
   ifNoneMatch?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -2172,7 +2238,7 @@ export interface GetBlobPropertiesRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -2777,7 +2843,7 @@ export interface ListBlockBlobCommitBlockRequest {
   /** Optional. Sets the blob's Content-Disposition header. */
   xMsBlobContentDisposition?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -3279,7 +3345,7 @@ export interface PutBlockBlobBlobFromUrlRequest {
   /** Optional. Sets the blob's Content-Disposition header. */
   xMsBlobContentDisposition?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -3322,7 +3388,7 @@ export interface PutBlockBlobBlobFromUrlRequest {
   /** Optional, default is true. Indicates if properties from the source blob should be copied. */
   xMsCopySourceBlobProperties?: boolean | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** Optional, default 'replace'. Indicates if source tags should be copied or replaced with the tags specified by x-ms-tags. */
   xMsCopySourceTagOption?:
     | PutBlockBlobBlobFromUrlRequestXMsCopySourceTagOption
@@ -3334,7 +3400,7 @@ export interface PutBlockBlobBlobFromUrlRequest {
     | (string & {})
     | undefined;
   /** Optional. Specifies the source encryption key to use to encrypt the source data provided in the request. */
-  xMsSourceEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsSourceEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided. */
   xMsSourceEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-source-encryption-key is provided. */
@@ -3480,7 +3546,7 @@ export interface ResizePageBlobRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -3787,7 +3853,7 @@ export interface SetBlobMetadataRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -4176,7 +4242,7 @@ export interface UploadBlockBlobRequest {
   /** Optional. Sets the blob's Content-Disposition header. */
   xMsBlobContentDisposition?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -4265,7 +4331,7 @@ export interface UploadPageBlobPagesRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -4350,7 +4416,7 @@ export interface UploadPageBlobPagesFromURLRequest {
   /** The range of bytes to which the source range would be written. The range should be 512 aligned and range-end is required. */
   xMsRange: string;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -4389,14 +4455,14 @@ export interface UploadPageBlobPagesFromURLRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** Valid value is backup */
   xMsFileRequestIntent?:
     | UploadPageBlobPagesFromURLRequestXMsFileRequestIntent
     | (string & {})
     | undefined;
   /** Optional. Specifies the source encryption key to use to encrypt the source data provided in the request. */
-  xMsSourceEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsSourceEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided source encryption key. Must be provided if the x-ms-source-encryption-key header is provided. */
   xMsSourceEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the source encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-source-encryption-key is provided. */

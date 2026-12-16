@@ -1,10 +1,3 @@
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * AxiomProtocol -- hand-written.
  *
@@ -27,6 +20,14 @@ import {
  *             `{ error, message }` (edge-query) -- unified by a lenient
  *             extractor; the HTTP status stays the authoritative signal.
  */
+
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

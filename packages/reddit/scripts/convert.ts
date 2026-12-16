@@ -5,6 +5,7 @@
  * Input:  specs/spec-mirror-reddit-ads/specs/openapi.json  (spec submodule)
  * Output: .generated-specs/ads.json
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

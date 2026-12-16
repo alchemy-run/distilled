@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Neon
  * Effect SDK.
@@ -15,6 +14,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * snake_case fields), so no member renaming or wire dictionaries appear
  * here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
@@ -48,19 +49,15 @@ const neonSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (connection URIs, passwords, API keys): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (connection URIs, passwords, API keys): the schema member
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
   memberSchema: (m, ref) =>
     SENSITIVE_TRAIT in m.traits
       ? `S.Union([${ref(m.target)}, S.Redacted(${ref(m.target)}, { disallowJsonEncode: true })])`
-      : undefined,
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
       : undefined,
 
   shapeOverride: ({ name, def }) => {

@@ -7,6 +7,7 @@
  * `UploadPart` calls, Google sends its chunks one by one to a resumable
  * session.
  */
+
 import * as Stream from "effect/Stream";
 
 /** A body to upload. A stream is read once. */

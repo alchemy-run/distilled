@@ -24,6 +24,7 @@
  * failure is the method's own error. Each function sends one request and
  * never retries it: what to send next is the caller's decision.
  */
+
 import type * as API from "@distilled.cloud/core/api";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
 import { InvalidInput } from "@distilled.cloud/core/protocol-http";

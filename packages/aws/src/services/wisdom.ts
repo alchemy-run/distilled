@@ -229,7 +229,7 @@ export interface CreateContentRequest {
 }
 export type ContentType = string;
 export type ContentStatus = string;
-export type Url = string | redacted.Redacted<string>;
+export type Url = redacted.Redacted<string>;
 export interface ContentData {
   contentArn: string;
   contentId: string;
@@ -243,7 +243,7 @@ export interface ContentData {
   metadata: { [key: string]: string | undefined };
   tags?: { [key: string]: string | undefined } | undefined;
   linkOutUri?: string | undefined;
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   urlExpiry: Date;
 }
 export interface CreateContentResponse {
@@ -287,20 +287,20 @@ export interface CreateKnowledgeBaseResponse {
   knowledgeBase?: KnowledgeBaseData | undefined;
 }
 export type QuickResponseName = string;
-export type QuickResponseContent = string | redacted.Redacted<string>;
-export type QuickResponseDataProvider = { content: string | redacted.Redacted<string> };
+export type QuickResponseContent = redacted.Redacted<string>;
+export type QuickResponseDataProvider = { content: redacted.Redacted<string> };
 export type QuickResponseType = string;
-export type GroupingCriteria = string | redacted.Redacted<string>;
-export type GroupingValue = string | redacted.Redacted<string>;
-export type GroupingValues = (string | redacted.Redacted<string>)[];
+export type GroupingCriteria = redacted.Redacted<string>;
+export type GroupingValue = redacted.Redacted<string>;
+export type GroupingValues = redacted.Redacted<string>[];
 export interface GroupingConfiguration {
-  criteria?: string | redacted.Redacted<string> | undefined;
-  values?: (string | redacted.Redacted<string>)[] | undefined;
+  criteria?: redacted.Redacted<string> | undefined;
+  values?: redacted.Redacted<string>[] | undefined;
 }
 export type QuickResponseDescription = string;
 export type ShortCutKey = string;
-export type Channel = string | redacted.Redacted<string>;
-export type Channels = (string | redacted.Redacted<string>)[];
+export type Channel = redacted.Redacted<string>;
+export type Channels = redacted.Redacted<string>[];
 export type LanguageCode = string;
 export interface CreateQuickResponseRequest {
   knowledgeBaseId: string;
@@ -311,13 +311,13 @@ export interface CreateQuickResponseRequest {
   description?: string | undefined;
   shortcutKey?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type QuickResponseStatus = string;
-export type QuickResponseContentProvider = { content: string | redacted.Redacted<string> };
+export type QuickResponseContentProvider = { content: redacted.Redacted<string> };
 export interface QuickResponseContents {
   plainText?: QuickResponseContentProvider | undefined;
   markdown?: QuickResponseContentProvider | undefined;
@@ -338,7 +338,7 @@ export interface QuickResponseData {
   shortcutKey?: string | undefined;
   lastModifiedBy?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -456,8 +456,8 @@ export interface ImportJobData {
   knowledgeBaseArn: string;
   importJobType: string;
   status: string;
-  url: string | redacted.Redacted<string>;
-  failedRecordReport?: string | redacted.Redacted<string> | undefined;
+  url: redacted.Redacted<string>;
+  failedRecordReport?: redacted.Redacted<string> | undefined;
   urlExpiry: Date;
   createdTime: Date;
   lastModifiedTime: Date;
@@ -494,7 +494,7 @@ export interface ContentReference {
   contentArn?: string | undefined;
   contentId?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type HighlightOffset = number;
 export interface Highlight {
   beginOffsetInclusive?: number | undefined;
@@ -502,7 +502,7 @@ export interface Highlight {
 }
 export type Highlights = Highlight[];
 export interface DocumentText {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   highlights?: Highlight[] | undefined;
 }
 export interface Document {
@@ -523,9 +523,9 @@ export interface RecommendationData {
 export type RecommendationList = RecommendationData[];
 export type RecommendationTriggerType = string;
 export type RecommendationSourceType = string;
-export type QueryText = string | redacted.Redacted<string>;
+export type QueryText = redacted.Redacted<string>;
 export interface QueryRecommendationTriggerData {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type RecommendationTriggerData = { query: QueryRecommendationTriggerData };
 export type RecommendationIdList = string[];
@@ -659,7 +659,7 @@ export interface QuickResponseSummary {
   description?: string | undefined;
   lastModifiedBy?: string | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type QuickResponseSummaryList = QuickResponseSummary[];
@@ -690,7 +690,7 @@ export interface NotifyRecommendationsReceivedResponse {
 }
 export interface QueryAssistantRequest {
   assistantId: string;
-  queryText: string | redacted.Redacted<string>;
+  queryText: redacted.Redacted<string>;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -788,7 +788,7 @@ export interface QuickResponseSearchResultData {
   groupingConfiguration?: GroupingConfiguration | undefined;
   shortcutKey?: string | undefined;
   lastModifiedBy?: string | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
   attributesNotInterpolated?: string[] | undefined;
   attributesInterpolated?: string[] | undefined;
@@ -825,7 +825,7 @@ export interface StartContentUploadRequest {
 export type Headers = { [key: string]: string | undefined };
 export interface StartContentUploadResponse {
   uploadId: string;
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   urlExpiry: Date;
   headersToInclude: { [key: string]: string | undefined };
 }
@@ -884,7 +884,7 @@ export interface UpdateQuickResponseRequest {
   shortcutKey?: string | undefined;
   removeShortcutKey?: boolean | undefined;
   isActive?: boolean | undefined;
-  channels?: (string | redacted.Redacted<string>)[] | undefined;
+  channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
 }
 export interface UpdateQuickResponseResponse {

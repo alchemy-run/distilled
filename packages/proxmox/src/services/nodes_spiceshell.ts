@@ -33,7 +33,7 @@ export interface PostNodesByNodeSpiceshellRequest {
 }
 export interface PostNodesByNodeSpiceshellResult {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   proxy: string;
   "tls-port": number;
   type: string;

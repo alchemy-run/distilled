@@ -191,7 +191,7 @@ export interface CreateLocalizationsRequest {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -260,7 +260,7 @@ export interface CreateLocalizationsResponse {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -762,7 +762,7 @@ export interface GetBrandingResponse {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -958,7 +958,7 @@ export interface GetLocalizationsResponse {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -1298,7 +1298,7 @@ export interface OrganizationalBrandingLocalization {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -1490,7 +1490,7 @@ export interface UpdateBrandingRequest {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -1559,7 +1559,7 @@ export interface UpdateBrandingResponse {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -1681,7 +1681,7 @@ export interface UpdateLocalizationsRequest {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */
@@ -1750,7 +1750,7 @@ export interface UpdateLocalizationsResponse {
   /** A relative URL for the customCSS property that is combined with a CDN base URL from the cdnList to provide the version served by a CDN. Read-only. */
   customCSSRelativeUrl?: string | null | undefined;
   /** A string to replace the default 'Forgot my password' hyperlink text on the sign-in form. This text must be in Unicode format and not exceed 256 characters. */
-  customForgotMyPasswordText?: string | Redacted.Redacted<string> | null | undefined;
+  customForgotMyPasswordText?: Redacted.Redacted<string> | null | undefined;
   /** A string to replace the default 'Privacy and Cookies' hyperlink text in the footer. This text must be in Unicode format and not exceed 256 characters. */
   customPrivacyAndCookiesText?: string | null | undefined;
   /** A custom URL to replace the default URL of the 'Privacy and Cookies' hyperlink in the footer. This URL must be in ASCII format or non-ASCII characters must be URL encoded, and not exceed 128 characters. */

@@ -844,7 +844,7 @@ export interface DescribeAgentInstallationTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeAgentInstallationTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAgentInstallCommandRequest {
@@ -1738,8 +1738,8 @@ export interface AssetUserDetail {
   HomePath?: string | undefined;
   Shell?: string | undefined;
   ShellLoginStatus?: number | undefined;
-  PasswordChangeTime?: string | Redacted.Redacted<string> | undefined;
-  PasswordDueTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordChangeTime?: Redacted.Redacted<string> | undefined;
+  PasswordDueTime?: Redacted.Redacted<string> | undefined;
   PasswordLockDays?: number | undefined;
   Remark?: string | undefined;
   GroupName?: string | undefined;
@@ -1802,8 +1802,8 @@ export interface AssetUserBaseInfo {
   HomePath?: string | undefined;
   Shell?: string | undefined;
   ShellLoginStatus?: number | undefined;
-  PasswordChangeTime?: string | Redacted.Redacted<string> | undefined;
-  PasswordDueTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordChangeTime?: Redacted.Redacted<string> | undefined;
+  PasswordDueTime?: Redacted.Redacted<string> | undefined;
   PasswordLockDays?: number | undefined;
   PasswordStatus?: number | undefined;
   UpdateTime?: string | undefined;
@@ -2968,7 +2968,7 @@ export interface DescribeBaselineWeakPasswordListRequest {
 }
 export interface BaselineWeakPassword {
   PasswordId: number;
-  WeakPassword: string | Redacted.Redacted<string>;
+  WeakPassword: Redacted.Redacted<string>;
   CreateTime?: string | undefined;
   ModifyTime?: string | undefined;
 }
@@ -3391,7 +3391,7 @@ export interface DescribeDirectConnectInstallCommandRequest {
 }
 export interface DescribeDirectConnectInstallCommandResponse {
   Ip?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeEmergencyVulListRequest {

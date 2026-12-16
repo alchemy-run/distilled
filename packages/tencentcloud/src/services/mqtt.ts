@@ -220,7 +220,7 @@ export interface CreateJWTAuthenticatorRequest {
   InstanceId: string;
   Algorithm: string;
   From: string;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
   PublicKey?: string | undefined;
   Status?: string | undefined;
   Remark?: string | undefined;
@@ -261,7 +261,7 @@ export interface CreateTopicResponse {
 export interface CreateUserRequest {
   InstanceId: string;
   Username: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1096,7 +1096,7 @@ export interface DescribeUserListRequest {
 }
 export interface MQTTUserItem {
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   CreatedTime?: number | undefined;
   ModifiedTime?: number | undefined;
@@ -1264,7 +1264,7 @@ export interface ModifyJWTAuthenticatorRequest {
   InstanceId: string;
   Algorithm?: string | undefined;
   From?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
   PublicKey?: string | undefined;
   Status?: string | undefined;
   Remark?: string | undefined;

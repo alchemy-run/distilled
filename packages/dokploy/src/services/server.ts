@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BuildServersRequest {}
@@ -118,7 +127,7 @@ export interface GetServerDefaultCommandRequest {
 export type GetServerDefaultCommandResponse = unknown;
 export interface GetServerMetricsRequest {
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   dataPoints: string;
 }
 export type GetServerMetricsResponse = unknown;
@@ -155,7 +164,7 @@ export interface SetupServerMonitoringRequestMetricsConfigServerThresholds {
 export interface SetupServerMonitoringRequestMetricsConfigServer {
   refreshRate: number;
   port: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   urlCallback: string;
   retentionDays: number;
   cronJob: string;

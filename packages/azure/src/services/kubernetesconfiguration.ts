@@ -494,11 +494,11 @@ export interface ServicePrincipalDefinition {
   /** The tenant Id for authenticating a Service Principal */
   tenantId?: string | null | undefined;
   /** The client secret for authenticating a Service Principal */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded certificate used to authenticate a Service Principal */
-  clientCertificate?: string | Redacted.Redacted<string> | null | undefined;
+  clientCertificate?: Redacted.Redacted<string> | null | undefined;
   /** The password for the certificate used to authenticate a Service Principal */
-  clientCertificatePassword?: string | Redacted.Redacted<string> | null | undefined;
+  clientCertificatePassword?: Redacted.Redacted<string> | null | undefined;
   /** Specifies whether to include x5c header in client claims when acquiring a token to enable subject name / issuer based authentication for the Client Certificate */
   clientCertificateSendChain?: boolean | undefined;
 }
@@ -520,9 +520,9 @@ export interface AzureBlobDefinition {
   /** Parameters to authenticate using Service Principal. */
   servicePrincipal?: ServicePrincipalDefinition | undefined;
   /** The account key (shared key) to access the storage account */
-  accountKey?: string | Redacted.Redacted<string> | null | undefined;
+  accountKey?: Redacted.Redacted<string> | null | undefined;
   /** The Shared Access token to access the storage container */
-  sasToken?: string | Redacted.Redacted<string> | null | undefined;
+  sasToken?: Redacted.Redacted<string> | null | undefined;
   /** Parameters to authenticate using a Managed Identity. */
   managedIdentity?: ManagedIdentityDefinition | undefined;
   /** Name of a local secret on the Kubernetes cluster to use as the authentication secret rather than the managed or user-provided configuration secrets. */
@@ -569,11 +569,11 @@ export interface VerifyDefinition {
 /** Parameters to authenticate using TLS config for OCI repository. */
 export interface TlsConfigDefinition {
   /** Base64-encoded certificate used to authenticate a client with the OCI repository. */
-  clientCertificate?: string | Redacted.Redacted<string> | null | undefined;
+  clientCertificate?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded private key used to authenticate a client with the OCI repository. */
-  privateKey?: string | Redacted.Redacted<string> | null | undefined;
+  privateKey?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded CA certificate used to verify the server. */
-  caCertificate?: string | Redacted.Redacted<string> | null | undefined;
+  caCertificate?: Redacted.Redacted<string> | null | undefined;
 }
 /** Parameters to reconcile to the OCIRepository source kind type. */
 export interface OCIRepositoryDefinition {
@@ -649,7 +649,7 @@ export type FluxConfigurationPropertiesInputKustomizationsMap = {
 };
 /** Key-value pairs of protected configuration settings for the configuration */
 export type FluxConfigurationPropertiesInputConfigurationProtectedSettingsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Properties to create a Flux Configuration resource */
 export interface FluxConfigurationPropertiesInput {
@@ -736,7 +736,7 @@ export type FluxConfigurationPropertiesKustomizationsMap = {
 };
 /** Key-value pairs of protected configuration settings for the configuration */
 export type FluxConfigurationPropertiesConfigurationProtectedSettingsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Compliance state of the applied object showing whether the applied object has come into a ready state on the cluster. */
 export type ObjectStatusDefinitionComplianceState =
@@ -1512,7 +1512,7 @@ export type PatchExtensionPropertiesConfigurationSettingsMap = {
 };
 /** Configuration settings that are sensitive, as name-value pairs for configuring this extension. */
 export type PatchExtensionPropertiesConfigurationProtectedSettingsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Updatable properties of an Extension Patch Request */
 export interface PatchExtensionProperties {
@@ -1611,11 +1611,11 @@ export interface ServicePrincipalPatchDefinition {
   /** The tenant Id for authenticating a Service Principal */
   tenantId?: string | null | undefined;
   /** The client secret for authenticating a Service Principal */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded certificate used to authenticate a Service Principal */
-  clientCertificate?: string | Redacted.Redacted<string> | undefined;
+  clientCertificate?: Redacted.Redacted<string> | undefined;
   /** The password for the certificate used to authenticate a Service Principal */
-  clientCertificatePassword?: string | Redacted.Redacted<string> | null | undefined;
+  clientCertificatePassword?: Redacted.Redacted<string> | null | undefined;
   /** Specifies whether to include x5c header in client claims when acquiring a token to enable subject name / issuer based authentication for the Client Certificate */
   clientCertificateSendChain?: boolean | undefined;
 }
@@ -1634,9 +1634,9 @@ export interface AzureBlobPatchDefinition {
   /** Parameters to authenticate using Service Principal. */
   servicePrincipal?: ServicePrincipalPatchDefinition | undefined;
   /** The account key (shared key) to access the storage account */
-  accountKey?: string | Redacted.Redacted<string> | null | undefined;
+  accountKey?: Redacted.Redacted<string> | null | undefined;
   /** The Shared Access token to access the storage container */
-  sasToken?: string | Redacted.Redacted<string> | null | undefined;
+  sasToken?: Redacted.Redacted<string> | null | undefined;
   /** Parameters to authenticate using a Managed Identity. */
   managedIdentity?: ManagedIdentityDefinition | undefined;
   /** Name of a local secret on the Kubernetes cluster to use as the authentication secret rather than the managed or user-provided configuration secrets. */

@@ -42,7 +42,13 @@ export class DigitalTwinComponentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "ComponentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the event route does not exist. Azure error code: `EventRouteNotFound` / */
 export class DigitalTwinEventRouteNotFound
@@ -54,7 +60,13 @@ export class DigitalTwinEventRouteNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "EventRouteNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the import or delete job does not exist. The 404 carries no code, only "There is no job available that matches the provided id ..." (matched by message). / */
 export class DigitalTwinJobNotFound
@@ -71,7 +83,13 @@ export class DigitalTwinJobNotFound
         message: { includes: "There is no job available that matches the provided id" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: a model with this ID already exists (HTTP 409). Azure error code: `ModelAlreadyExists`, or a 409 with no code and "Some of the model ids already exist" (matched by message). / */
 export class DigitalTwinModelAlreadyExists
@@ -86,7 +104,13 @@ export class DigitalTwinModelAlreadyExists
       { body: { "/error/code": "ModelAlreadyExists" } },
       { message: { includes: "Some of the model ids already exist" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the model does not exist. Azure error code: `ModelNotFound` / */
 export class DigitalTwinModelNotFound
@@ -98,7 +122,13 @@ export class DigitalTwinModelNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "ModelNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: other models still reference this model (HTTP 409). Azure error code: `ModelReferencesNotDeleted` / */
 export class DigitalTwinModelReferencesNotDeleted
@@ -113,7 +143,13 @@ export class DigitalTwinModelReferencesNotDeleted
       },
     ).pipe(C.withConflictError),
     [{ body: { "/error/code": "ModelReferencesNotDeleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the digital twin does not exist. Azure error code: `DigitalTwinNotFound` / */
 export class DigitalTwinNotFound
@@ -125,7 +161,13 @@ export class DigitalTwinNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "DigitalTwinNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the relationship does not exist. Azure error code: `RelationshipNotFound` / */
 export class DigitalTwinRelationshipNotFound
@@ -140,7 +182,13 @@ export class DigitalTwinRelationshipNotFound
       },
     ).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "RelationshipNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the twin still has relationships, so it cannot be deleted. Azure error code: `RelationshipsNotDeleted` / */
 export class DigitalTwinRelationshipsNotDeleted
@@ -155,7 +203,13 @@ export class DigitalTwinRelationshipsNotDeleted
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/error/code": "RelationshipsNotDeleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Digital Twins data plane: the target twin of a relationship does not exist. Azure error code: `TargetTwinNotFound` / */
 export class DigitalTwinTargetNotFound
@@ -167,7 +221,13 @@ export class DigitalTwinTargetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TargetTwinNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddDeleteJobRequest {
   /** The service endpoint URL. */

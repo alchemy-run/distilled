@@ -32,7 +32,7 @@ const TELEMETRY = {
 export interface DspaResourceAccount {
   ResourceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
 }
 export type DspaResourceAccountList = Array<DspaResourceAccount>;
 export interface AuthorizeDSPAMetaResourcesRequest {
@@ -505,7 +505,7 @@ export interface CreateDSPASelfBuildMetaResourceRequest {
   ResourceVip: string;
   ResourceVPort: number;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   ResourceName?: string | undefined;
   InstanceType?: string | undefined;
   InstanceValue?: string | undefined;
@@ -2781,7 +2781,7 @@ export interface UpdateDSPASelfBuildResourceRequest {
   ResourceId: string;
   ResourceVPort?: number | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AuthRange?: string | undefined;
   ResourceName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

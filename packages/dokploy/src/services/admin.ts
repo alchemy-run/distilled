@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface SetupAdminMonitoringRequestMetricsConfigServerThresholds {
@@ -64,7 +70,7 @@ export interface SetupAdminMonitoringRequestMetricsConfigServerThresholds {
 export interface SetupAdminMonitoringRequestMetricsConfigServer {
   refreshRate: number;
   port: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   urlCallback: string;
   retentionDays: number;
   cronJob: string;

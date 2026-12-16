@@ -1,0 +1,15 @@
+{
+  "description": "The spec names the item of SetTransactionCategoriesResponse.errors `SetTransactionCategoryError`. The generator names the error union of the setTransactionCategory operation `SetTransactionCategoryError` too, so the two exports collide (TS2300 duplicate identifier). Rename the response item to `SetTransactionCategoryFailure`; the wire format does not change.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.mercury.api#SetTransactionCategoryError",
+      "path": "/shapes/com.mercury.api#SetTransactionCategoryFailure"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.mercury.api#SetTransactionCategoriesResponseErrorsList/member/target",
+      "value": "com.mercury.api#SetTransactionCategoryFailure"
+    }
+  ]
+}
