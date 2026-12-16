@@ -3002,6 +3002,7 @@ export type DBClusterGroupStatus =
   | "deleting"
   | "modifying"
   | "incompatible-restore"
+  | "upgrading"
   | (string & {});
 export interface DBClusterGroupPendingModifiedValues {
   EngineVersion?: string | undefined;
@@ -6073,6 +6074,7 @@ export interface RestoreDBInstanceFromDBSnapshotMessage {
   EngineLifecycleSupport?: string | undefined;
   AdditionalStorageVolumes?: AdditionalStorageVolume[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
+  KmsKeyId?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
   MasterUserSecretKmsKeyId?: string | undefined;
 }
@@ -6203,6 +6205,7 @@ export interface RestoreDBInstanceToPointInTimeMessage {
   EngineLifecycleSupport?: string | undefined;
   AdditionalStorageVolumes?: AdditionalStorageVolume[] | undefined;
   TagSpecifications?: TagSpecification[] | undefined;
+  KmsKeyId?: string | undefined;
   ManageMasterUserPassword?: boolean | undefined;
   MasterUserSecretKmsKeyId?: string | undefined;
 }
@@ -19561,6 +19564,7 @@ function __c251(j: number): any {
           EngineLifecycleSupport: S.optional(S.String),
           AdditionalStorageVolumes: S.optional(__S(929, __c29, 1)),
           TagSpecifications: S.optional(__S(897, __c28, 1)),
+          KmsKeyId: S.optional(S.String),
           ManageMasterUserPassword: S.optional(S.Boolean),
           MasterUserSecretKmsKeyId: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -19695,6 +19699,7 @@ function __c253(j: number): any {
           EngineLifecycleSupport: S.optional(S.String),
           AdditionalStorageVolumes: S.optional(__S(929, __c29, 1)),
           TagSpecifications: S.optional(__S(897, __c28, 1)),
+          KmsKeyId: S.optional(S.String),
           ManageMasterUserPassword: S.optional(S.Boolean),
           MasterUserSecretKmsKeyId: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
