@@ -403,12 +403,8 @@ export interface OpenApiConvertOptions {
   readonly headerParams?: boolean;
   /**
    * Convert `format: binary` strings to blobs and include binary
-   * responses of any media type. A request body that is only the bytes
-   * (`format: binary` under `application/octet-stream`, `image/png`, ...)
-   * becomes a `body` blob sent as that media type (`bodyMediaType`; a media
-   * type range is sent as `application/octet-stream`). Opt in only when the
-   * provider's generator and protocol support binary inputs and outputs.
-   * Default false.
+   * responses of any media type. Opt in only when the provider's
+   * generator and protocol support binary inputs and outputs. Default false.
    */
   readonly binaryTypes?: boolean;
   /**
@@ -2240,8 +2236,6 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
       // ---- Request body (json > form-urlencoded > multipart) ----
       let contentType: "form-urlencoded" | "multipart" | undefined;
-      // The media type of a body that is the raw bytes (`format: binary`),
-      // read only when binary types are on.
       let binaryBodyType: string | undefined;
       let bodySchema: any;
       let bodyRequired = false;
@@ -2264,12 +2258,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           bodySchema = content["multipart/form-data"].schema;
           contentType = "multipart";
         } else if (ctx.binaryTypes) {
-          // The whole body is the bytes (`application/octet-stream`, `image/png`,
-          // ...): the caller passes them as `body` and they are sent as they are.
           for (const [type, media] of Object.entries<any>(content)) {
             if (deref(ctx, media?.schema)?.format !== "binary") continue;
             bodySchema = media.schema;
-            // A range (`*/*`) names no media type to send: the bytes are opaque.
             binaryBodyType = type.includes("*") ? "application/octet-stream" : type;
             break;
           }
@@ -2299,8 +2290,6 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           // surface.
           const conv = convertSchema(ctx, bodySchema, `${opName}RequestBody`, 0, "in");
           if (conv.target !== PRELUDE.Document) {
-            // A binary body has nothing else to say what the bytes are, so the
-            // schema's description documents the member.
             const bodyDoc =
               binaryBodyType === undefined
                 ? undefined
