@@ -2101,6 +2101,29 @@ export interface CreateBranchAuthOidcPrincipalRequest {
   /** The ID of an existing, non-expiring Postgres role on this branch from `list_roles`. */
   role_id: string;
 }
+/** Whether this target is the primary branch or a dedicated read replica */
+export type PostgresClusterAuthOidcAudiencesItemKind = "primary" | "dedicated_read_replica";
+/** The region in which the target runs */
+export interface PostgresClusterAuthOidcAudiencesItemRegion {
+  /** The slug of the region */
+  slug: string;
+  /** Name of the region */
+  display_name: string;
+}
+export interface PostgresClusterAuthOidcAudiencesItem {
+  /** The ID of the branch or dedicated read replica */
+  id: string;
+  /** Whether this target is the primary branch or a dedicated read replica */
+  kind: PostgresClusterAuthOidcAudiencesItemKind;
+  /** The name of the branch or dedicated read replica */
+  name: string;
+  /** The region in which the target runs */
+  region: PostgresClusterAuthOidcAudiencesItemRegion | null;
+  /** The audience that OIDC tokens must use for this target */
+  audience: string;
+}
+/** The audiences that OIDC tokens must use for the primary branch and each dedicated read replica */
+export type PostgresClusterAuthOidcAudiencesList = Array<PostgresClusterAuthOidcAudiencesItem>;
 /** The OIDC provider */
 export type PostgresClusterAuthOidcTrustProvider = "aws";
 /** The OIDC issuer settings */
@@ -2123,6 +2146,8 @@ export interface PostgresClusterAuth {
   oidc_enabled: boolean;
   /** The audience that OIDC tokens must use for this branch */
   oidc_audience: string;
+  /** The audiences that OIDC tokens must use for the primary branch and each dedicated read replica */
+  oidc_audiences: PostgresClusterAuthOidcAudiencesList;
   /** The OIDC issuer settings */
   oidc_trust: PostgresClusterAuthOidcTrust | null;
   /** When the settings were last updated */
@@ -3117,6 +3142,7 @@ export type CreateOrganizationCustomRoleRequestPermissionsItem =
   | "manage_organization_webhooks"
   | "pay_organization_invoice"
   | "read_oauth_authorizations"
+  | "read_oauth_trusted_issuers"
   | "read_oidc_trusts"
   | "remove_organization_member"
   | "remove_team_member"
@@ -3268,6 +3294,7 @@ export type OrganizationCustomRolePermissionsItemAction =
   | "manage_organization_webhooks"
   | "pay_organization_invoice"
   | "read_oauth_authorizations"
+  | "read_oauth_trusted_issuers"
   | "read_oidc_trusts"
   | "remove_organization_member"
   | "remove_team_member"
@@ -12557,6 +12584,7 @@ export type UpdateOrganizationCustomRoleRequestPermissionsItem =
   | "manage_organization_webhooks"
   | "pay_organization_invoice"
   | "read_oauth_authorizations"
+  | "read_oauth_trusted_issuers"
   | "read_oidc_trusts"
   | "remove_organization_member"
   | "remove_team_member"
@@ -13589,7 +13617,7 @@ export const createBranchAuthOidcPrincipal: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5408, __c338, 0) as any as S.Schema<CreateBranchAuthOidcPrincipalRequest>,
-  output: __S(5425, __c339, 1) as any as S.Schema<PostgresClusterAuth>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14317,7 +14345,7 @@ export const deleteBranchAuthOidcPrincipal: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6704, __c419, 0) as any as S.Schema<DeleteBranchAuthOidcPrincipalRequest>,
-  output: __S(5425, __c339, 1) as any as S.Schema<PostgresClusterAuth>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15452,7 +15480,7 @@ export const getBranchAuth: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetBranchAuthRequest>,
-  output: __S(5425, __c339, 1) as any as S.Schema<PostgresClusterAuth>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -20253,7 +20281,7 @@ export const updateBranchAuth: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4881, __c305, 1) as any as S.Schema<UpdateBranchAuthRequest>,
-  output: __S(5425, __c339, 1) as any as S.Schema<PostgresClusterAuth>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -30064,20 +30092,40 @@ function __c339(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          slug: S.String,
+          display_name: S.String,
+        }),
+      ).annotate({ identifier: "PostgresClusterAuthOidcAudiencesItemRegion" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          name: S.String,
+          region: S.NullOr(__S(5424, __c339, 0)),
+          audience: S.String,
+        }),
+      ).annotate({ identifier: "PostgresClusterAuthOidcAudiencesItem" });
+    case 2:
+      return S.Array(__S(5425, __c339, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           provider: S.String,
           issuer_url: S.String,
           max_token_lifetime_seconds: S.NullOr(S.Number),
           max_token_age_seconds: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "PostgresClusterAuthOidcTrust" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.NullOr(S.String),
           scram_enabled: S.Boolean,
           oidc_enabled: S.Boolean,
           oidc_audience: S.String,
-          oidc_trust: S.NullOr(__S(5424, __c339, 0)),
+          oidc_audiences: __S(5426, __c339, 2),
+          oidc_trust: S.NullOr(__S(5427, __c339, 3)),
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PostgresClusterAuth" });
