@@ -343,6 +343,7 @@ export type ActiveFeatureFlag =
   | "RAILQL"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
+  | "SANDBOX_TOOLS"
   | "TRACING"
   | "VERIFIERS"
   | "VM_STORAGE_TRACES";
@@ -383,6 +384,7 @@ export type ActivePlatformFlag =
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
+  | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
   | "MCP_OAUTH_CIMD"
   | "MCP_OAUTH_SCOPE_CHALLENGES"
@@ -513,6 +515,9 @@ export type CloudAgentBlockedKind = "AUTH" | "PERMISSION" | "QUESTION";
 export type CloudAgentCheckpointStatus = "FAILED" | "IN_PROGRESS" | "SUCCEEDED";
 
 export type CloudAgentSourceStatus = "CLONING" | "FAILED" | "READY";
+
+/** Where a cloud agent's stack is: Jev still picking, nothing needed, handed to the engine, running, or failed. */
+export type CloudAgentStackState = "ASSESSING" | "FAILED" | "NONE" | "STARTING" | "UP";
 
 /** The current lifecycle state of a cloud agent. */
 export type CloudAgentStatus =
@@ -789,6 +794,7 @@ export type PlatformFeatureFlag =
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
   | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
+  | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
   | "MCP_OAUTH_CIMD"
   | "MCP_OAUTH_SCOPE_CHALLENGES"
@@ -1515,6 +1521,7 @@ export interface FeatureFlagToggleInput {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
+    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES";
@@ -2784,7 +2791,21 @@ export interface CloudAgentSource {
   readonly repo: string;
   readonly repos: ReadonlyArray<CloudAgentRepository> | null;
   readonly serviceId: string | null;
+  readonly stack: CloudAgentStack | null;
   readonly status: "CLONING" | "FAILED" | "READY" | null;
+}
+
+/** The services a cloud agent's task needs running in its own machine, as picked from its first message, and how their bring-up with `railway stack` went. Names only. */
+export interface CloudAgentStack {
+  readonly basis: string | null;
+  readonly dependencies: ReadonlyArray<string>;
+  readonly failedServices: ReadonlyArray<string> | null;
+  readonly leftOut: ReadonlyArray<string>;
+  readonly reason: string | null;
+  readonly services: ReadonlyArray<string>;
+  readonly state: "ASSESSING" | "FAILED" | "NONE" | "STARTING" | "UP";
+  readonly updatedAt: string;
+  readonly why: string | null;
 }
 
 /** Task lifecycle and correlation. Read cloudAgentTask for the latest session response. */
@@ -4260,6 +4281,7 @@ export interface PlatformFeatureFlagStatus {
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
+    | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
     | "MCP_OAUTH_CIMD"
     | "MCP_OAUTH_SCOPE_CHALLENGES"
@@ -5763,6 +5785,7 @@ export interface TeamMember {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
+    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -6015,6 +6038,7 @@ export interface User {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
+    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -6066,6 +6090,7 @@ export interface User {
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
     | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
+    | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
     | "MCP_OAUTH_CIMD"
     | "MCP_OAUTH_SCOPE_CHALLENGES"
@@ -6430,6 +6455,7 @@ export interface WorkspaceMember {
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
+    | "SANDBOX_TOOLS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
@@ -6759,6 +6785,12 @@ export const CloudAgentSource: TypeMeta = {
   name: "CloudAgentSource",
   get fields() {
     return CloudAgentSourceFields;
+  },
+};
+export const CloudAgentStack: TypeMeta = {
+  name: "CloudAgentStack",
+  get fields() {
+    return CloudAgentStackFields;
   },
 };
 export const CloudAgentTask: TypeMeta = {
@@ -9404,7 +9436,20 @@ const CloudAgentSourceFields: TypeMeta["fields"] = {
   repo: scalarField("repo"),
   repos: listField("repos", CloudAgentRepository),
   serviceId: scalarField("serviceId"),
+  stack: objectField("stack", CloudAgentStack),
   status: scalarField("status"),
+};
+
+const CloudAgentStackFields: TypeMeta["fields"] = {
+  basis: scalarField("basis"),
+  dependencies: scalarField("dependencies"),
+  failedServices: scalarField("failedServices"),
+  leftOut: scalarField("leftOut"),
+  reason: scalarField("reason"),
+  services: scalarField("services"),
+  state: scalarField("state"),
+  updatedAt: scalarField("updatedAt"),
+  why: scalarField("why"),
 };
 
 const CloudAgentTaskFields: TypeMeta["fields"] = {
@@ -15556,6 +15601,8 @@ export const Railway = {
     ]),
   deploymentRollback: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
     rootLeaf("mutation", "deploymentRollback", false, args, { id: "String!" }, globalErrors),
+  deploymentSleep: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
+    rootLeaf("mutation", "deploymentSleep", false, args, { id: "String!" }, globalErrors),
   deploymentStop: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
