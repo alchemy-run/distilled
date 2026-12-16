@@ -1084,8 +1084,15 @@ export interface AssignmentDataSourceInput {
   /** The end of the assignment data window, in Unix milliseconds */
   endTime?: number | undefined;
 }
-/** The attributes that this iteration's results can be sliced by, whose values come from flag evaluation events */
+/** Deprecated, use <code>attributeFilters</code> instead. The attributes that this iteration's results can be sliced by, whose values come from flag evaluation events */
 export type IterationInputAttributesList = Array<string>;
+export interface AttributeFilterInput {
+  /** The attribute to slice this iteration's results by */
+  key: string;
+  /** The key of the attribute data source this attribute's values come from. Omit it for an attribute collected from flag evaluation events. */
+  sourceKey?: string | undefined;
+}
+export type AttributeFilterInputs = Array<AttributeFilterInput>;
 export interface IterationInput {
   /** The expected outcome of this experiment */
   hypothesis: string;
@@ -1109,8 +1116,10 @@ export interface IterationInput {
   reallocationFrequencyMillis?: number | undefined;
   /** The ID of the covariate CSV */
   covariateId?: string | undefined;
-  /** The attributes that this iteration's results can be sliced by, whose values come from flag evaluation events */
+  /** Deprecated, use <code>attributeFilters</code> instead. The attributes that this iteration's results can be sliced by, whose values come from flag evaluation events */
   attributes?: IterationInputAttributesList | undefined;
+  /** The attributes that this iteration's results can be sliced by. Each entry can name the attribute data source its values come from, or omit it for an attribute collected from flag evaluation events. Send this field or <code>attributes</code>, not both. */
+  attributeFilters?: AttributeFilterInputs | undefined;
 }
 /** Tags for the experiment */
 export type CreateExperimentRequestTagsList = Array<string>;
@@ -1341,7 +1350,7 @@ export interface DependentMetricGroupRepWithMetrics {
   /** The metrics in the metric group */
   metrics?: DependentMetricGroupRepWithMetricsMetricsList | undefined;
 }
-/** The attributes this iteration slices results by, whose values come from flag evaluation events. */
+/** Deprecated, use <code>attributeFilters</code> instead. The attributes this iteration slices results by, whose values come from flag evaluation events. */
 export type IterationRepAttributesList = Array<string>;
 export interface ParameterRep {
   variationId?: string | undefined;
@@ -1399,6 +1408,16 @@ export interface IterationAssignmentDataSourceRep {
   /** The end of the assignment data window, in Unix milliseconds */
   endTime?: number | undefined;
 }
+export interface IterationAttributeFilterRep {
+  /** The attribute key */
+  key: string;
+  /** The key of the attribute data source this attribute's values come from. Omitted when the values come from flag evaluation events. */
+  sourceKey?: string | undefined;
+  /** The display name of the attribute data source */
+  sourceName?: string | undefined;
+}
+/** Every attribute this iteration slices results by, each naming the attribute data source its values come from. The superset of <code>attributes</code>. */
+export type IterationRepAttributeFiltersList = Array<IterationAttributeFilterRep>;
 export interface IterationRep {
   /** The iteration ID */
   _id?: string | undefined;
@@ -1432,7 +1451,7 @@ export interface IterationRep {
   primaryFunnel?: DependentMetricGroupRepWithMetrics | undefined;
   /** The unit of randomization for this iteration */
   randomizationUnit?: string | undefined;
-  /** The attributes this iteration slices results by, whose values come from flag evaluation events. */
+  /** Deprecated, use <code>attributeFilters</code> instead. The attributes this iteration slices results by, whose values come from flag evaluation events. */
   attributes?: IterationRepAttributesList | undefined;
   /** Details on the variations you are testing in the experiment */
   treatments?: IterationRepTreatmentsList | undefined;
@@ -1446,6 +1465,8 @@ export interface IterationRep {
   covariateInfo?: CovariateInfoRep | undefined;
   /** The custom assignment data source configuration for this iteration */
   assignmentDataSource?: IterationAssignmentDataSourceRep | undefined;
+  /** Every attribute this iteration slices results by, each naming the attribute data source its values come from. The superset of <code>attributes</code>. */
+  attributeFilters?: IterationRepAttributeFiltersList | undefined;
 }
 /** Details on the previous iterations for this experiment. */
 export type ExperimentPreviousIterationsList = Array<IterationRep>;
@@ -9381,8 +9402,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c35, 8) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(1172, __c36, 20) as any as S.Schema<Experiment>,
+  input: __S(1130, __c35, 10) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(1174, __c36, 22) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -10991,7 +11012,7 @@ export const getExperiment: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetExperimentRequest>,
-  output: __S(1172, __c36, 20) as any as S.Schema<Experiment>,
+  output: __S(1174, __c36, 22) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -12722,7 +12743,7 @@ export type PatchExperimentError =
   | Conflict
   | UnprocessableEntity
   | LaunchDarklyOpError;
-/** Patch experiment Update an experiment. Updating an experiment uses the semantic patch format. To make a semantic patch request, you must append `domain-model=launchdarkly.semanticpatch` to your `Content-Type` header. To learn more, read [Updates using semantic patch](https://launchdarkly.com/docs/api#updates-using-semantic-patch). ### Instructions Semantic patch requests support the following `kind` instructions for updating experiments. #### updateName > **Deprecated**: `updateName` will be removed in a future version. Use `updateExperimentFields` instead. Updates the experiment name. ##### Parameters - `value`: The new name. Here's an example: ```json { "instructions": [{ "kind": "updateName", "value": "Example updated experiment name" }] } ``` #### updateDescription > **Deprecated**: `updateDescription` will be removed in a future version. Use `updateExperimentFields` instead. Updates the experiment description. ##### Parameters - `value`: The new description. Here's an example: ```json { "instructions": [{ "kind": "updateDescription", "value": "Example updated description" }] } ``` #### updateExperimentFields Updates one or more fields on an experiment or its current iteration. Each field update specifies an operation (`add`, `update`, or `remove`) and an optional value. Which fields are mutable depends on the current iteration status. To discover which fields and operations are allowed, expand `mutableFieldsByStatus` on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. ##### Parameters - `value`: An object mapping field names to field updates. Each field update has the following properties: - `operation`: The operation to perform. One of `add`, `update`, or `remove`. - `value`: The new value for the field. Required for `add` and `update` operations. To find which fields are supported and which operations are allowed for each iteration status, expand `mutableFieldsByStatus` on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. Here's an example: ```json { "instructions": [{ "kind": "updateExperimentFields", "value": { "name": { "operation": "update", "value": "Updated experiment name" }, "tags": { "operation": "add", "value": ["tag1", "tag2"] } } }] } ``` ##### Custom assignment source fields If your experiment reads its assignment data from your data warehouse, two additional fields control the assignment source it uses. Use `assignmentDataSource` to attach an assignment source to an iteration, change which source it points at, or detach it. Its value is an object with the following properties: - `key`: (Required) The key of the assignment data source. - `experimentId`: The experiment identifier in the assignment data source. You can omit this while the experiment is a draft, but you must set it before you start the experiment. - `startTime`: (Optional) The start of the assignment data window, in Unix milliseconds. - `endTime`: (Optional) The end of the assignment data window, in Unix milliseconds. This must be later than `startTime`. To detach the assignment source, send `null` as the value. You can only change this field while the iteration is still a draft. Use `assignmentDataSourceWindow` to change only the dates on an assignment source that is already attached. Its value is an object with the same `startTime` and `endTime` properties. The iteration must already have an assignment source. This is how you adjust the dates after an iteration has run, because the source itself is fixed at that point. Multi-armed bandits use flags for assignment, so they support neither field. Here's an example: ```json { "instructions": [{ "kind": "updateExperimentFields", "value": { "assignmentDataSource": { "operation": "update", "value": { "key": "my-assignment-data-source", "experimentId": "experiment-123", "startTime": 1690000000000, "endTime": 1690600000000 } } } }] } ``` #### saveAndStartNewIteration Stops the current running iteration, creates a new iteration from it, optionally applies field updates, and starts the new iteration. This is a convenience instruction that combines stopping, updating, and starting in a single operation. ##### Parameters - `changeJustification`: (Optional) The reason for stopping and starting a new iteration. - `value`: (Optional) An object mapping field names to field updates, using the same format as `updateExperimentFields`. These updates are applied to the new iteration before it is started. Here's an example: ```json { "instructions": [{ "kind": "saveAndStartNewIteration", "changeJustification": "Adjusting hypothesis based on early results", "value": { "hypothesis": { "operation": "update", "value": "Updated hypothesis text" } } }] } ``` #### startIteration Starts a new iteration for this experiment. You must [create a new iteration](https://launchdarkly.com/docs/api/experiments/create-iteration) before calling this instruction. An iteration may not be started until it meets the following criteria: * Its associated flag is toggled on and is not archived * Its `randomizationUnit` is set * At least one of its `treatments` has a non-zero `allocationPercent` ##### Parameters - `changeJustification`: The reason for starting a new iteration. Required when you call `startIteration` on an already running experiment, otherwise optional. Here's an example: ```json { "instructions": [{ "kind": "startIteration", "changeJustification": "It's time to start a new iteration" }] } ``` #### stopIteration Stops the current iteration for this experiment. ##### Parameters - `winningTreatmentId`: The ID of the winning treatment. Treatment IDs are returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the `_id` of each element in the `treatments` array. - `winningReason`: The reason for the winner Here's an example: ```json { "instructions": [{ "kind": "stopIteration", "winningTreatmentId": "3a548ec2-72ac-4e59-8518-5c24f5609ccf", "winningReason": "Example reason to stop the iteration" }] } ``` #### archiveExperiment Archives this experiment. Archived experiments are hidden by default in the LaunchDarkly user interface. You cannot start new iterations for archived experiments. Here's an example: ```json { "instructions": [{ "kind": "archiveExperiment" }] } ``` #### restoreExperiment Restores an archived experiment. After restoring an experiment, you can start new iterations for it again. Here's an example: ```json { "instructions": [{ "kind": "restoreExperiment" }] } ``` */
+/** Patch experiment Update an experiment. Updating an experiment uses the semantic patch format. To make a semantic patch request, you must append `domain-model=launchdarkly.semanticpatch` to your `Content-Type` header. To learn more, read [Updates using semantic patch](https://launchdarkly.com/docs/api#updates-using-semantic-patch). ### Instructions Semantic patch requests support the following `kind` instructions for updating experiments. #### updateName > **Deprecated**: `updateName` will be removed in a future version. Use `updateExperimentFields` instead. Updates the experiment name. ##### Parameters - `value`: The new name. Here's an example: ```json { "instructions": [{ "kind": "updateName", "value": "Example updated experiment name" }] } ``` #### updateDescription > **Deprecated**: `updateDescription` will be removed in a future version. Use `updateExperimentFields` instead. Updates the experiment description. ##### Parameters - `value`: The new description. Here's an example: ```json { "instructions": [{ "kind": "updateDescription", "value": "Example updated description" }] } ``` #### updateExperimentFields Updates one or more fields on an experiment or its current iteration. Each field update specifies an operation (`add`, `update`, or `remove`) and an optional value. Which fields are mutable depends on the current iteration status. To discover which fields and operations are allowed, expand `mutableFieldsByStatus` on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. ##### Parameters - `value`: An object mapping field names to field updates. Each field update has the following properties: - `operation`: The operation to perform. One of `add`, `update`, or `remove`. - `value`: The new value for the field. Required for `add` and `update` operations. To find which fields are supported and which operations are allowed for each iteration status, expand `mutableFieldsByStatus` on the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. Here's an example: ```json { "instructions": [{ "kind": "updateExperimentFields", "value": { "name": { "operation": "update", "value": "Updated experiment name" }, "tags": { "operation": "add", "value": ["tag1", "tag2"] } } }] } ``` ##### Custom assignment source fields If your experiment reads its assignment data from your data warehouse, two additional fields control the assignment source it uses. Use `assignmentDataSource` to attach an assignment source to an iteration, change which source it points at, or detach it. Its value is an object with the following properties: - `key`: (Required) The key of the assignment data source. - `experimentId`: The experiment identifier in the assignment data source. You can omit this while the experiment is a draft, but you must set it before you start the experiment. - `startTime`: (Optional) The start of the assignment data window, in Unix milliseconds. - `endTime`: (Optional) The end of the assignment data window, in Unix milliseconds. This must be later than `startTime`. To detach the assignment source, send `null` as the value. You can only change this field while the iteration is still a draft. Use `assignmentDataSourceWindow` to change only the dates on an assignment source that is already attached. Its value is an object with the same `startTime` and `endTime` properties. The iteration must already have an assignment source. This is how you adjust the dates after an iteration has run, because the source itself is fixed at that point. Multi-armed bandits use flags for assignment, so they support neither field. Here's an example: ```json { "instructions": [{ "kind": "updateExperimentFields", "value": { "assignmentDataSource": { "operation": "update", "value": { "key": "my-assignment-data-source", "experimentId": "experiment-123", "startTime": 1690000000000, "endTime": 1690600000000 } } } }] } ``` ##### Attribute filter fields Use `attributeFilters` to set or add attributes to slice iteration results by. This field supersedes `attributes`, which is deprecated. Send `attributeFilters` or `attributes`, not both. Its value is an array of objects, each with the following properties: - `key`: (Required) The attribute key. - `sourceKey`: (Optional) The key of the attribute data source this attribute's values come from. Omit it for an attribute collected from flag evaluation events. Here's an example: ```json { "instructions": [{ "kind": "updateExperimentFields", "value": { "attributeFilters": { "operation": "update", "value": [ { "key": "country" }, { "key": "plan_tier", "sourceKey": "my-attribute-data-source" } ] } } }] } ``` #### saveAndStartNewIteration Stops the current running iteration, creates a new iteration from it, optionally applies field updates, and starts the new iteration. This is a convenience instruction that combines stopping, updating, and starting in a single operation. ##### Parameters - `changeJustification`: (Optional) The reason for stopping and starting a new iteration. - `value`: (Optional) An object mapping field names to field updates, using the same format as `updateExperimentFields`. These updates are applied to the new iteration before it is started. Here's an example: ```json { "instructions": [{ "kind": "saveAndStartNewIteration", "changeJustification": "Adjusting hypothesis based on early results", "value": { "hypothesis": { "operation": "update", "value": "Updated hypothesis text" } } }] } ``` #### startIteration Starts a new iteration for this experiment. You must [create a new iteration](https://launchdarkly.com/docs/api/experiments/create-iteration) before calling this instruction. An iteration may not be started until it meets the following criteria: * Its associated flag is toggled on and is not archived * Its `randomizationUnit` is set * At least one of its `treatments` has a non-zero `allocationPercent` ##### Parameters - `changeJustification`: The reason for starting a new iteration. Required when you call `startIteration` on an already running experiment, otherwise optional. Here's an example: ```json { "instructions": [{ "kind": "startIteration", "changeJustification": "It's time to start a new iteration" }] } ``` #### stopIteration Stops the current iteration for this experiment. ##### Parameters - `winningTreatmentId`: The ID of the winning treatment. Treatment IDs are returned as part of the [Get experiment](https://launchdarkly.com/docs/api/experiments/get-experiment) response. They are the `_id` of each element in the `treatments` array. - `winningReason`: The reason for the winner Here's an example: ```json { "instructions": [{ "kind": "stopIteration", "winningTreatmentId": "3a548ec2-72ac-4e59-8518-5c24f5609ccf", "winningReason": "Example reason to stop the iteration" }] } ``` #### archiveExperiment Archives this experiment. Archived experiments are hidden by default in the LaunchDarkly user interface. You cannot start new iterations for archived experiments. Here's an example: ```json { "instructions": [{ "kind": "archiveExperiment" }] } ``` #### restoreExperiment Restores an archived experiment. After restoring an experiment, you can start new iterations for it again. Here's an example: ```json { "instructions": [{ "kind": "restoreExperiment" }] } ``` */
 export const patchExperiment: API.OperationMethod<
   PatchExperimentRequest,
   Experiment,
@@ -12730,7 +12751,7 @@ export const patchExperiment: API.OperationMethod<
   LaunchDarklyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4864, __c152, 0) as any as S.Schema<PatchExperimentRequest>,
-  output: __S(1172, __c36, 20) as any as S.Schema<Experiment>,
+  output: __S(1174, __c36, 22) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: LaunchDarklyServiceErrors,
   protocol: LaunchDarklyProtocol,
@@ -14459,7 +14480,7 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1172, __c36, 20));
+      return S.Array(__S(1174, __c36, 22));
   }
 }
 function __c10(j: number): any {
@@ -15014,7 +15035,7 @@ function __c34(j: number): any {
           isDirty: S.optional(S.Boolean),
           createdAt: S.Number,
           updatedAt: S.Number,
-          baseExperiment: __S(1172, __c36, 20),
+          baseExperiment: __S(1174, __c36, 22),
           relatedExperiments: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "HoldoutDetailRep" });
@@ -15065,6 +15086,15 @@ function __c35(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          sourceKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AttributeFilterInput" });
+    case 8:
+      return S.Array(__S(1127, __c35, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           hypothesis: S.String,
           canReshuffleTraffic: S.optional(S.Boolean),
           metrics: __S(1217, __c38, 1),
@@ -15077,9 +15107,10 @@ function __c35(j: number): any {
           reallocationFrequencyMillis: S.optional(S.Number),
           covariateId: S.optional(S.String),
           attributes: S.optional(__S(9280, __c290, 0)),
+          attributeFilters: S.optional(__S(1128, __c35, 8)),
         }),
       ).annotate({ identifier: "IterationInput" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           projectKey: S.String.pipe(T.Label()),
@@ -15088,7 +15119,7 @@ function __c35(j: number): any {
           description: S.optional(S.String),
           maintainerId: S.optional(S.String),
           key: S.String,
-          iteration: __S(1127, __c35, 7),
+          iteration: __S(1129, __c35, 9),
           holdoutId: S.optional(S.String),
           tags: S.optional(__S(9280, __c290, 0)),
           methodology: S.optional(S.String),
@@ -15248,6 +15279,16 @@ function __c36(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          sourceKey: S.optional(S.String),
+          sourceName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IterationAttributeFilterRep" });
+    case 18:
+      return S.Array(__S(1169, __c36, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           _id: S.optional(S.String),
           hypothesis: S.String,
           status: S.String,
@@ -15271,11 +15312,12 @@ function __c36(j: number): any {
           layerSnapshot: S.optional(__S(1166, __c36, 14)),
           covariateInfo: S.optional(__S(1167, __c36, 15)),
           assignmentDataSource: S.optional(__S(1168, __c36, 16)),
+          attributeFilters: S.optional(__S(1170, __c36, 18)),
         }),
       ).annotate({ identifier: "IterationRep" });
-    case 18:
-      return S.Array(__S(1169, __c36, 17));
-    case 19:
+    case 20:
+      return S.Array(__S(1171, __c36, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           not_started: S.optional(__S(1184, __c37, 0)),
@@ -15283,7 +15325,7 @@ function __c36(j: number): any {
           stopped: S.optional(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "MutableFieldsByStatusRep" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           _id: S.optional(S.String),
@@ -15300,13 +15342,13 @@ function __c36(j: number): any {
           tags: S.optional(__S(9280, __c290, 0)),
           _links: __S(9056, __c283, 0),
           holdoutId: S.optional(S.String),
-          currentIteration: S.optional(__S(1169, __c36, 17)),
+          currentIteration: S.optional(__S(1171, __c36, 19)),
           type: S.optional(S.String),
           _access: S.optional(__S(9251, __c289, 3)),
-          draftIteration: S.optional(__S(1169, __c36, 17)),
-          previousIterations: S.optional(__S(1170, __c36, 18)),
+          draftIteration: S.optional(__S(1171, __c36, 19)),
+          previousIterations: S.optional(__S(1172, __c36, 20)),
           analysisConfig: S.optional(__S(1152, __c36, 0)),
-          mutableFieldsByStatus: S.optional(__S(1171, __c36, 19)),
+          mutableFieldsByStatus: S.optional(__S(1173, __c36, 21)),
         }),
       ).annotate({ identifier: "Experiment" });
   }
@@ -15361,7 +15403,7 @@ function __c40(j: number): any {
           holdoutAmount: S.String,
           createdAt: S.Number,
           updatedAt: S.Number,
-          baseExperiment: __S(1172, __c36, 20),
+          baseExperiment: __S(1174, __c36, 22),
           experiments: S.optional(__S(10945, __c342, 1)),
         }),
       ).annotate({ identifier: "HoldoutRep" });
